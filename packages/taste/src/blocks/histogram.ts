@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, list, reference, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, list, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { number } from "../number-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
@@ -146,7 +146,7 @@ export const histogram = defineBlock({
   guidance:
     "Give the first bin edge, one bin width and a count per bin: every bin is the same width. Re-cut unequal ranges to one width, or show named classes with the bar block. Close a long thin tail into one open last bin (open: last), or the values below a floor into an open first bin. Name the measure and its unit once in measure, and set focus to the bins the title is about. Use five to thirty bins.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 400 }),
+  minimum: { w: "{sizing.histogram.minimum.w}", h: "{sizing.histogram.minimum.h}" },
   props: {
     title: text("Most claims are paid within eight weeks, but one in seven takes over twelve", titleMeaning),
     subtitle: text("Share of home insurance claims paid in FY26, %", subtitleMeaning),

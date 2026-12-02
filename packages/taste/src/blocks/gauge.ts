@@ -1,11 +1,10 @@
-import { BlockPropertyError, blockRules, reference, text } from "../block-props.js"
+import { BlockPropertyError, reference, text } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ hole: 0.75 })
 const block = "gauge"
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const unknown = "n/a"
@@ -79,7 +78,7 @@ export const gauge = defineBlock({
   guidance:
     'Give one value on a scale with fixed limits, such as a share of capacity or a score out of 100, and its target. The arc fills from the minimum; a value off the scale prints with "above range" or "below range", a missing one as n/a. Several measures go to the bar block, or to target against actual when each has a target; one measure over time to the column or line block; a measure with no fixed maximum, such as revenue, to the KPI block.',
   layout: "plot",
-  minimum: { regular: blockRules({ w: 480 }), compact: blockRules({ w: 400 }) },
+  minimum: { regular: { w: "{sizing.gauge}" }, compact: { w: "{sizing.gauge.minimum.compact.w}" } },
   forms,
   props: {
     title: text("Recycling reached 48%, seven points short of the 55% target", titleMeaning),
@@ -108,16 +107,17 @@ export const gauge = defineBlock({
     const said = (each: number) => shown(each, digits, suffix)
     const filled = value === null ? 0 : shareOf(value, reading)
     const dial = dials[form]
+    const hole = kit.number("{layout.region.gauge.holeShare}")
     const marks: readonly Child[] = [
-      kit.part("slice", { name: "Track", turn: "half", hole: rules.hole, shade: "lightest" }),
+      kit.part("slice", { name: "Track", turn: "half", hole, shade: "lightest" }),
       ...(filled === 0
         ? []
-        : [kit.part("slice", { name: "Fill", turn: "half", to: filled, hole: rules.hole, emphasis: "emphasised" })]),
+        : [kit.part("slice", { name: "Fill", turn: "half", to: filled, hole, emphasis: "emphasised" })]),
       kit.part("target-mark", {
         name: "Target",
         orientation: "radial",
         at: shareOf(target!, reading),
-        hole: rules.hole,
+        hole,
       }),
     ]
     const readout: LayoutFrame = {
@@ -126,7 +126,7 @@ export const gauge = defineBlock({
       props: {
         sizing: { w: "fill", h: "hug" },
         layout: { mode: "column", gap: 0, padding: none, align: "bottom-center" },
-        plot: { x: [-rules.hole, rules.hole], y: 0, align: "bottom-center" },
+        plot: { x: [-hole, hole], y: 0, align: "bottom-center" },
       },
       children: [
         kit.part(

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, rows, series, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -15,11 +15,7 @@ import {
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 }),
-  margin: 0.35,
-  half: fixedFacts.half,
-})
+const rules = counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 })
 const gutter = "{sizing.controlGutter}"
 const words = [
   "Lower control\nlimit",
@@ -37,7 +33,7 @@ export const controlChart = defineBlock({
   guidance:
     "Use 2 to 40 observations in sample order. Give established limits and their method. This chart highlights observations outside a control limit. For a longer series, use additional panels. Use a line chart until a baseline is established.",
   layout: "plot",
-  minimum: blockRules({ w: 1080, h: 520 }),
+  minimum: { w: "{sizing.controlChart.minimum.w}", h: "{sizing.controlChart.minimum.h}" },
   props: {
     title: text("One wait-time spike exceeded the control limit", titleMeaning),
     subtitle: text("Weekly median check-in wait (min), Riverside clinic, Aug–Oct 2026", subtitleMeaning),
@@ -90,7 +86,7 @@ export const controlChart = defineBlock({
     const phases = limits.map(([start, levels], i) => {
       const from = periods.indexOf(start)
       const next = limits[i + 1]
-      const to = next === undefined ? periods.length - 1 : periods.indexOf(next[0]) - rules.half
+      const to = next === undefined ? periods.length - 1 : periods.indexOf(next[0]) - fixedFacts.half
       const [lo, centre, hi, warnLo, warnHi] = levels
       if (
         (i === 0 ? from !== 0 : from <= periods.indexOf(limits[i - 1]![0])) ||
@@ -111,10 +107,11 @@ export const controlChart = defineBlock({
         )
       return { start, from, to, lo, hi, levels }
     })
+    const margin = kit.number("{layout.region.controlChart.limitMargin}")
     const widest = Math.max(...phases.map(({ lo, hi }) => hi - lo))
     const ticks = niceTicks(
       [
-        ...phases.flatMap(({ lo, hi }) => [lo - widest * rules.margin, hi + widest * rules.margin]),
+        ...phases.flatMap(({ lo, hi }) => [lo - widest * margin, hi + widest * margin]),
         ...values.flatMap((value) => (value === null ? [] : [value])),
       ],
       false,
@@ -134,7 +131,7 @@ export const controlChart = defineBlock({
                 "reference-line",
                 { name: `${name}: ${start}` },
                 {
-                  plot: { x: [i === 0 ? from : from - rules.half, to], y: value },
+                  plot: { x: [i === 0 ? from : from - fixedFacts.half, to], y: value },
                 },
               )
             : kit.part(
@@ -149,7 +146,7 @@ export const controlChart = defineBlock({
                   on: "columns",
                 },
                 {
-                  plot: { x: [i === 0 ? from : from - rules.half, to] },
+                  plot: { x: [i === 0 ? from : from - fixedFacts.half, to] },
                 },
               ),
           ...(i !== phases.length - 1 || k >= rules.limits
@@ -213,7 +210,7 @@ export const controlChart = defineBlock({
               kit.part(
                 "reference-line",
                 { name: `Phase starts: ${start}`, orientation: "vertical" },
-                { plot: { x: from - rules.half } },
+                { plot: { x: from - fixedFacts.half } },
               ),
             ),
           ...paths,

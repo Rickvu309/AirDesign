@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, type Row, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, names, type Row, series, text, keysOf } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import {
   chartFrame,
@@ -23,7 +23,7 @@ export const line = defineBlock({
   guidance:
     "Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 560 }),
+  minimum: { w: "{sizing.line.minimum.w}", h: "{sizing.line.minimum.h}" },
   props: {
     title: text("Pilot stores convert 1.2 points more than control since the pilot", titleMeaning),
     subtitle: text("Store conversion rate by week, pilot and control stores, W1–W8, %", subtitleMeaning),

@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ fewest: 3, most: 20 }), valueRoom: 0.15 })
+const rules = counts({ fewest: 3, most: 20 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noData = "No data"
 const sides = ["left", "right"] as const
@@ -104,7 +104,7 @@ export const butterfly = defineBlock({
   guidance:
     "Two groups, one per half, across one list of categories in their natural order, such as age bands of equal width; with no natural order, rank them by one group. Give each group's shares, not counts, when the groups differ in size, and amounts that make up each group, never rates. A missing value prints No data at the zero line. The gap in each category goes to a diverging bar.",
   layout: "grid",
-  minimum: blockRules({ w: 720 }),
+  minimum: { w: "{sizing.butterfly.minimum.w}" },
   props: {
     title: text("Women on staff are younger: 54% are under 40, against 38% of men", titleMeaning),
     subtitle: text("Staff aged 20 to 64 by five-year age band, % of women and of men, 2026 headcount", subtitleMeaning),
@@ -133,7 +133,7 @@ export const butterfly = defineBlock({
     const shownRows = readRows(groups, given)
     const values = shownRows.flatMap(([, pair]) => pair.flatMap((value) => (value === null ? [] : [value])))
     const digits = digitsOf(values)
-    const ceiling = Math.max(1, ...values) / (1 - rules.valueRoom)
+    const ceiling = Math.max(1, ...values) / (1 - kit.number("{layout.region.butterfly.valueRoom}"))
     const keys = keysOf(
       shownRows.map(([name]) => name),
       (at) => `Category ${String(at + 1)}`,

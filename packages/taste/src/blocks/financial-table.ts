@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   choice,
   filled,
   keysOf,
@@ -19,14 +18,8 @@ import { defineBlock } from "./define-block.js"
 import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "./table.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ lines: 12, periods: 6, standardPeriods: 4 }),
-  labelShare: 0.43,
-  ...counts({ precision: 8 }),
-  fiveWide: 1320,
-  sixWide: 1480,
-})
-const minimum = blockRules({ w: 1140, h: 510 })
+const rules = counts({ lines: 12, periods: 6, standardPeriods: 4, precision: 8 })
+const minimum = { w: "{sizing.financialTable.minimum.w}", h: "{sizing.financialTable.minimum.h}" } as const
 const advice = "Split a longer statement after a subtotal and repeat the period headers."
 const roles = choice(["line", "detail", "subtotal"], "line")
 const words = filled("")
@@ -89,8 +82,10 @@ export const financialTable = defineBlock({
     "Give comparable periods and one currency and scale. List statement lines in order, with subtotals below their components. Mark details for indentation and give any row with an exceptional unit its own label. Deductions entered as negative numbers print in brackets. Use null when unavailable. Use up to four periods on 4:3 or six on 16:9.",
   layout: "grid",
   minimum: ({ periods }) => {
-    if (periods.length === rules.periods) return { ...minimum, w: rules.sixWide }
-    return periods.length > rules.standardPeriods ? { ...minimum, w: rules.fiveWide } : minimum
+    if (periods.length === rules.periods) return { ...minimum, w: "{sizing.financialTable.minimum.sixPeriods.w}" }
+    return periods.length > rules.standardPeriods
+      ? { ...minimum, w: "{sizing.financialTable.minimum.fivePeriods.w}" }
+      : minimum
   },
   props: {
     title: text("Operating profit nearly doubled in two years", titleMeaning),
@@ -161,7 +156,8 @@ export const financialTable = defineBlock({
         ),
       ]
     })
-    const labelFr = (periods.length * rules.labelShare) / (1 - rules.labelShare)
+    const labelShare = kit.number("{layout.region.financialTable.labelShare}")
+    const labelFr = (periods.length * labelShare) / (1 - labelShare)
     return {
       type: "frame",
       name: "Financial table",

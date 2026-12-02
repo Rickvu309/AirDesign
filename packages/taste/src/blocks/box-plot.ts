@@ -1,14 +1,5 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  keysOf,
-  list,
-  type Property,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
@@ -16,16 +7,14 @@ import { defineBlock } from "./define-block.js"
 import { groupChart, groupPlot, groupTicks } from "./group-plot.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  w: 960,
-  h: 440,
-  pitch: 165,
-  scaleRoom: 160,
-  ...counts({ most: 8, listed: 64, groupFields: 3, summaryFields: 5, outliers: 7 }),
-  outlierReach: 0.4,
-  edgeMedianReach: 0.36,
-  fence: 1.5,
-})
+const rules = counts({ most: 8, listed: 64, groupFields: 3, summaryFields: 5, outliers: 7, baseGroups: 4 })
+const minimumWidths = [
+  "{sizing.boxPlot.minimum.w}",
+  "{sizing.boxPlot.minimum.groups5.w}",
+  "{sizing.boxPlot.minimum.groups6.w}",
+  "{sizing.boxPlot.minimum.groups7.w}",
+  "{sizing.boxPlot.minimum.groups8.w}",
+] as const
 const advice = "Shorten the group names or split the groups into aligned small multiples with the same value scale."
 const methods = ["fences", "extrema"] as const
 const half = 1 / 2
@@ -63,7 +52,7 @@ function checkGroups(groups: readonly Group[], whiskers: (typeof methods)[number
     if (summary === null && outliers.length === 0) continue
     if (summary !== null) {
       const [low, q1, median, q3, high] = summary
-      const reach = (q3 - q1) * rules.fence
+      const reach = (q3 - q1) * fixedFacts.boxPlotFence
       const ordered = low <= q1 && q1 <= median && median <= q3 && q3 <= high
       const consistent =
         whiskers === "extrema"
@@ -93,6 +82,8 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
   const whisker = (name: string, caps: "start" | "end", y: readonly [number, number]) =>
     kit.part("whisker", { name: `${name} whisker: ${key}`, orientation: "vertical", caps }, { plot: { x, y } })
   const edge = median === q1 || median === q3
+  const medianReach = kit.number("{layout.region.boxPlot.edgeMedianReach}")
+  const outlierReach = kit.number("{layout.region.boxPlot.outlierReach}")
   return [
     ...(low === q1 ? [] : [whisker("Lower", "end", [low, q1])]),
     ...(q3 === high ? [] : [whisker("Upper", "start", [q3, high])]),
@@ -103,7 +94,7 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
       ? kit.part(
           "reference-line",
           { name: `Median: ${key}`, orientation: "horizontal", emphasis: "emphasised" },
-          { plot: { x: q1 === q3 ? x : [x - rules.edgeMedianReach, x + rules.edgeMedianReach], y: median } },
+          { plot: { x: q1 === q3 ? x : [x - medianReach, x + medianReach], y: median } },
         )
       : kit.part("gridline", { name: `Median: ${key}`, tone: "gap" }, { plot: { x, y: median } }),
     ...outliers
@@ -114,7 +105,7 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
           { name: `Outlier: ${key} ${String(at + 1)}`, fill: "ring" },
           {
             plot: {
-              x: outliers.length === 1 ? x : x + (at / (outliers.length - 1) - half) * rules.outlierReach * 2,
+              x: outliers.length === 1 ? x : x + (at / (outliers.length - 1) - half) * outlierReach * 2,
               y,
             },
           },
@@ -130,7 +121,10 @@ export const boxPlot = defineBlock({
   guidance:
     "Use the same units and quartile calculation for every group. With fences, give the outermost observations within 1.5 box heights of the quartiles as whisker endpoints and list observations beyond those fences as outlier points. With extrema, give the minimum and maximum and leave outliers empty. For missing quartiles give null for the summary and no outliers. Use up to eight groups and allow 165 pixels per group plus 160 for the scale and edges.",
   layout: "plot",
-  minimum: ({ groups }) => ({ w: Math.max(rules.w, rules.scaleRoom + groups.length * rules.pitch), h: rules.h }),
+  minimum: ({ groups }) => ({
+    w: minimumWidths[Math.max(0, groups.length - rules.baseGroups)] ?? minimumWidths[0],
+    h: "{sizing.boxPlot.minimum.h}",
+  }),
   props: {
     title: text("Laser weld cycle times vary the least", titleMeaning),
     subtitle: text("Weld cycle time by process, Dayton plant, April to June 2025, seconds", subtitleMeaning),

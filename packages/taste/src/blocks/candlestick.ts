@@ -1,19 +1,11 @@
-import { BlockPropertyError, blockRules, filled, list, type Property, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, list, type Property, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart, groupTicks } from "./group-plot.js"
 
-const rules = blockRules({
-  w: 900,
-  h: 430,
-  ...counts({ fewest: 2, most: 60, labelled: 4 }),
-  bodyShare: 0.82,
-  ...counts({ fields: 4 }),
-  closeIndex: 3,
-  scaleInset: 0.04,
-})
+const rules = counts({ fewest: 2, most: 60, labelled: 4, fields: 4 })
 const advice = "Use fewer periods, aggregate to a larger valid trading period, or use a closing-price line."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const shadowBox = {
@@ -85,7 +77,7 @@ export const candlestick = defineBlock({
   guidance:
     "Name one instrument in the heading and give the trading cadence and dates. Supply trading periods in increasing ISO date order, with one complete price tuple or null per period. Use one currency throughout. Keep missing periods in the list and explain the gap.",
   layout: "plot",
-  minimum: { w: rules.w, h: rules.h },
+  minimum: { w: "{sizing.candlestick.minimum.w}", h: "{sizing.candlestick.minimum.h}" },
   props: {
     title: text("Northbank Grid rebounded after mid-June", titleMeaning),
     subtitle: text("Northbank Grid share price, New York market, June 2025, US dollars", subtitleMeaning),
@@ -153,13 +145,11 @@ export const candlestick = defineBlock({
       at: tickChoices.map((at) => ticks.at[at]!),
       printed: tickChoices.map((at) => `${currency}${ticks.printed[at]!}`),
     }
-    const inset = (ticks.high - ticks.low) * rules.scaleInset
+    const inset = (ticks.high - ticks.low) * kit.number("{layout.region.candlestick.scaleInset}")
     const labelled = periodTicks(sessions.length)
     const note = [
       "Hollow: closed above open. Filled: closed below open.",
-      ...(sessions.some(([, row]) => row !== null && row[0] === row[rules.closeIndex])
-        ? ["Flat: open and close matched."]
-        : []),
+      ...(sessions.some(([, row]) => row !== null && row[0] === row.at(-1)) ? ["Flat: open and close matched."] : []),
       gapNote,
       sourceLine,
     ]
@@ -172,7 +162,7 @@ export const candlestick = defineBlock({
         sizing: { w: "fill", h: "fill" },
         layout: {
           mode: "plot",
-          x: { kind: "band", count: sessions.length, share: rules.bodyShare },
+          x: { kind: "band", count: sessions.length, share: kit.number("{layout.region.candlestick.bodyShare}") },
           y: { kind: "linear", min: ticks.low - inset, max: ticks.high + inset },
           padding: { ...flat, r: "{space.200}" },
         },

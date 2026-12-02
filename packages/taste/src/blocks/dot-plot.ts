@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   choice,
   type Emphasis,
   names,
@@ -16,7 +15,7 @@ import { chartHeader, digitsOf, focusMeaning, shown, subtitleMeaning, suffixMean
 import { defineBlock } from "./define-block.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ most: 35 }), joinFrom: 0.06 })
+const rules = counts({ most: 35 })
 const orders = ["value", "gap", "given"] as const
 const joins = ["change", "gap"] as const
 type Order = (typeof orders)[number]
@@ -85,7 +84,7 @@ export const dotPlot = defineBlock({
   guidance:
     "Give each row one or two values, one per dot named in dots, the earlier or base value first. Set join to change for two points in time, drawn as an arrow, or to gap for two groups at once, drawn as a line. The scale need not start at zero. A null value draws no dot and prints n/a; say why in note.",
   layout: "plot",
-  minimum: blockRules({ w: 640 }),
+  minimum: { w: "{sizing.dotPlot.minimum.w}" },
   props: {
     title: text("Online sales gained share in all seven markets, most in Poland", titleMeaning),
     subtitle: text("Online share of group sales by market, FY21 and FY25, %", subtitleMeaning),
@@ -132,6 +131,7 @@ export const dotPlot = defineBlock({
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
     const low = Math.min(...values)
     const high = Math.max(...values)
+    const joinFrom = kit.number("{layout.region.dotPlot.joinFromShare}")
     const span = high > low ? high - low : 1
     const digits = digitsOf(values)
     const lightOf = (name: string): Emphasis => (focus === "" ? "default" : name === focus ? "emphasised" : "muted")
@@ -143,7 +143,7 @@ export const dotPlot = defineBlock({
       const [first, second] = dotted.length === 2 ? dotted : []
       const rising = first !== undefined && second !== undefined && second.value > first.value
       const joined =
-        first !== undefined && second !== undefined && Math.abs(second.value - first.value) >= rules.joinFrom * span
+        first !== undefined && second !== undefined && Math.abs(second.value - first.value) >= joinFrom * span
       const tied = first !== undefined && second !== undefined && second.value === first.value
       const linked = light === "emphasised" ? "emphasised" : "default"
       const joining = !joined

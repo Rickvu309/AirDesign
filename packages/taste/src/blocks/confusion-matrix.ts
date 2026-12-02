@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, names, reference, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, list, names, reference, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
@@ -8,7 +8,6 @@ import { heatScale } from "./heat-scale.js"
 import { none, ruledGrid, stacked, type RuledRow } from "./table.js"
 
 const rules = counts({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
-const minimum = blockRules({ w: 850, h: 540, crowdedW: 940, crowdedH: 680, compactSide: 100 })
 const advice = "Use a table of the most common errors or show a smaller matrix and name the subset."
 const integer = new Intl.NumberFormat("en-US")
 const stub = "{sizing.confusionMatrix.stub.w}"
@@ -45,8 +44,14 @@ export const confusionMatrix = defineBlock({
   layout: "grid",
   minimum: ({ classes }) =>
     classes.length > rules.regular
-      ? { w: minimum.crowdedW, h: minimum.crowdedH - (rules.most - classes.length) * minimum.compactSide }
-      : { w: minimum.w, h: minimum.h },
+      ? {
+          w: "{sizing.confusionMatrix.w}",
+          h:
+            classes.length === rules.most
+              ? "{sizing.confusionMatrix.minimum.fiveClasses.h}"
+              : "{sizing.confusionMatrix.minimum.fourClasses.h}",
+        }
+      : { w: "{sizing.confusionMatrix.minimum.w}", h: "{sizing.confusionMatrix.minimum.h}" },
   props: {
     title: text("Shipping misread as returns is the top error", titleMeaning),
     subtitle: filled("US support test set · 2,400 held-out tickets, 2025", "the dataset, evaluation split and period"),
