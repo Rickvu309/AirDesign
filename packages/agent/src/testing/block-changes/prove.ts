@@ -69,6 +69,16 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     subtitle: "Customers by age band, % of each channel, FY26",
   },
   "calendar-heat-map": { title: "Summer weekends bring the highest rentals" },
+  candlestick: {
+    title: "Harbour Wire closed higher on the last day",
+    subtitle: "Harbour Wire share price, Toronto market, June 2025, Canadian dollars",
+    sessions: [
+      ["2025-06-02", [42, 43, 40, 41]],
+      ["2025-06-03", [41, 45, 41, 44]],
+    ],
+    cadence: "Daily, 2–3 June 2025",
+    currency: "$",
+  },
   "cohort-table": { metric: "Share of paid subscriptions still active" },
   column: {
     rows: [
@@ -159,6 +169,14 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     title: "",
   },
   "financial-table": { units: "US dollars, millions" },
+  "forest-plot": {
+    title: "Early enrolment favours treatment",
+    studies: [
+      ["Early enrolment", [0.78, 0.61, 1.02, 2]],
+      ["Late enrolment", null],
+    ],
+    orderNote: "Subgroups ordered by enrolment period.",
+  },
   gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
   "heat-map": {
     columns: ["Q1", "Q2", "Q3", "Q4"],
@@ -326,6 +344,26 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     ],
     focus: "Online",
     title: "",
+  },
+  "survival-curve": {
+    title: "Relapse-free survival fell to 70% in the pilot",
+    subtitle: "Relapse-free survival in the Haven pilot, Canada, 2024–2025",
+    timeUnit: "Months since enrolment",
+    riskTimes: [0, 4, 8],
+    arms: [
+      [
+        "Pilot",
+        "solid",
+        [
+          [0, 100],
+          [2, 89],
+          [4, 82],
+          [8, 70],
+        ],
+        [90, 58, 33],
+        [3, 7],
+      ],
+    ],
   },
   "target-against-actual": {
     rows: [

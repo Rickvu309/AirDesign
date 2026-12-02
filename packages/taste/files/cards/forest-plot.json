@@ -1,0 +1,137 @@
+{
+  "name": "forest-plot",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare estimates and their intervals across studies or subgroups on a common effect scale.",
+  "references": [
+    {
+      "title": "Cochrane Handbook graph recommendations, Figure 1, dietary advice for cholesterol reduction",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/graph-recommendations",
+      "what was measured": "Plot axis and full figure data width from Study or Subgroup label to plot edge. Measured 157 / 672 on the source figure or page (23.4%).",
+      "page": 9
+    },
+    {
+      "title": "Bristol Myers Squibb, CheckMate 649, public ODAC slides",
+      "url": "https://www.fda.gov/media/182208/download",
+      "what was measured": "CG-15. Hazard ratio axis and full data table width. Measured 372 / 1172 on the source figure or page (31.7%).",
+      "page": 15
+    },
+    {
+      "title": "Bristol Myers Squibb, KarMMa-3, public ODAC briefing document",
+      "url": "https://www.fda.gov/media/176990/download",
+      "what was measured": "Figure 4.1-2. Hazard ratio axis and full data table width. Measured 230 / 761 on the source figure or page (30.2%).",
+      "page": 35
+    }
+  ],
+  "rules": [
+    {
+      "id": "forest-plot-paired-rows",
+      "rule": "Can the reader trace each study or subgroup name across one row to its estimate and confidence interval?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "§3 and recommendations 3.7, 3.12–3.13"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-effect-scale",
+      "rule": "Does the plot show one horizontal effect scale, with ratio measures spaced on a log scale but labelled in their original, anti-logged values?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendations 3.3 (“The effect measure should be along the horizontal axis”) and 3.4 (“plotted on the log scale. The labels on the axis, however, should be on the original (anti-logged) scale”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-null",
+      "rule": "Does the effect axis mark the position of no intervention effect with a reference line?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendation 3.5 (“A reference line should be drawn at the position of no intervention effect”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-coverage",
+      "rule": "Is the confidence level of the intervals stated, with any rows at a different level clearly labelled?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendation 3.8 (“The level of confidence for confidence intervals should be stated … any differences must be clearly labelled”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-directions",
+      "rule": "Does the figure state which side of the axis favours each alternative when the effect has a direction of benefit?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendation 3.9 (“The directions of effect should be clearly shown, preferably directly below the plot”). JAMA puts them at the top; D67 sets the default below the axis"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-weight",
+      "rule": "Where the point marks differ in size, does the figure say that size shows each row’s weight or amount of information?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendation 3.11 (“The size of the block … should usually relate to the amount of information in the study”); JAMA, Forest plot (“proportionally sized boxes represent the weight of each study”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-order",
+      "rule": "Do the rows follow a meaningful order, such as by study identifier, date of publication, duration or dose?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendation 3.15 (“Studies should have a meaningful order. Often this is alphabetical by study identifier, or according to date of publication … duration or dose”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "forest-plot-pooled",
+      "rule": "When individual results and a pooled result share the plot, is the pooled result set apart by a distinct mark and is its analysis method stated?",
+      "source": {
+        "id": "W4-QUAN-CO",
+        "section": "Recommendations 3.16–3.17"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1200 × 410 px for up to five rows. Allow 380 px for subgroup names, 345 px for the effect scale, 220 px for the numerical interval, and 255 px for spacing and optional context. “Prior exposure to treatment” is 364 px at 28 px in Geist and “0.78 (0.61–1.02)” is 171 px at 24 px. Allow 48 px per one-line row and 170 px for headings, axis, direction labels, note and one wrapped line. “Favours treatment” is 208 px at 24 px, wider than half the 345 px axis, so a direction label longer than about 170 px wraps to two lines under its half. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two estimates with intervals on the common scale. Show a pooled row only when supplied and appropriate."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to ten one-line data rows including any pooled result at 48 px pitch, plus 170 px for headings, axis, direction labels and source: 650 px inside 680. Budget a wrapped line as 34 px and reduce the row count accordingly. Above that, split across slides and repeat the axis and direction labels."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a study or subgroup name at word boundaries and expand its row. Keep the name, mark and printed estimate paired to that row."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep a named subgroup row when it belongs in the comparison and annotate “Not estimable” if no valid estimate and interval can be drawn. Use an outward arrow and the full printed interval only when displaying an interval that exceeds an explicitly cropped axis."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse mixed effect definitions, ratios at or below zero or unusable interval ordering. Split outcomes or measures across separately labelled plots, or report one estimate as text."
+    }
+  ],
+  "measures": [
+    {
+      "id": "forest-plot-axis-share",
+      "what": "Graphical effect axis as a share of the complete table width",
+      "how": "Divide the horizontal effect axis length by the data table width from the study label edge to the last data column or plot edge. Exclude the title and footnote.",
+      "min": 23,
+      "max": 32,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. Examples mix a pooled review figure and public subgroup displays. The review carries more supporting columns. Historical clinical examples use linear ratio scales; the Cochrane recommendation governs the card."
+    }
+  ]
+}

@@ -190,6 +190,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "30-60-90",
   "business-model-canvas",
   "callout-box",
+  "candlestick",
   "customer-quote",
   "definition",
   "five-forces",

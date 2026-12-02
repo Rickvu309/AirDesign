@@ -1,0 +1,768 @@
+{
+  "block": "forest-plot",
+  "definition": "sha256:175d24662c581b32ff89312000756fb822ff713960b9e0f3e93b3353635f133f",
+  "checklist": "sha256:b531da388f8f59343c7dbbbb63130e27dc747eaf36ed007e59479f208fe4fced",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Aspen · 2021 lines up with its square, whiskers and 0.74 (0.55–0.99), and the other rows follow the same alignment."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "The single horizontal hazard-ratio scale puts 0.5, 1 and 2 at equal intervals, showing equal distances for doublings."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "A thin gray line rises from the tick labelled 1 through the study rows."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The footer states that the whiskers show 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Favours treatment appears left of 1 and Favours control appears right of it."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "The Maple square is visibly larger than Spruce’s, and the footer says square area shows weight."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "The study labels progress by enrolment year from Aspen in 2021 to Spruce in 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "A blue diamond identifies the pooled row, and the footer names random-effects, inverse-variance pooling."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study heads the name column, Hazard ratio heads the numerical column, and the effect labels flank 1."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The value heading repeats hazard ratio from the title, and Pooled estimate uses the same pooled wording as the footer."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Study names, ratio values, ticks and direction labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Aspen through Spruce are short names and fit next to their years."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal strokes are confidence whiskers with square point marks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The study names on the Canadian trial chart are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Hazard ratio and confidence intervals are written out in the figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy study and direction labels and the slate explanatory line sit on near-white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The right-hand numbers tabulate point estimates and intervals for a forest plot."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Squares and a diamond mark ratios, with no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The capped strokes are explicitly identified as confidence intervals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Separate study estimates are plotted without a connecting line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All reported ratios and interval endpoints are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The table uses compact ratios such as 0.74 and 1.05."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark numbers in the Hazard ratio column are clearly legible on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold heading above the forest plot states that a pooled hazard ratio of 0.84 favours treatment."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline’s 0.84 agrees with the pooled row and its diamond sits on the side labelled Favours treatment."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The pooled hazard ratio headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the pooled hazard ratio and its value."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies time to relapse, the Northlake trial programme, Canada and 2021–2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title introduces a forest plot of trial effects."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the exhibit as a trial analysis of time to relapse."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline and slate subtitle contrast with near-white."
+      }
+    },
+    "consulting": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "The Cedar label, blue point, interval and 0.88 (0.65–1.19) share a row, as do the other studies and pooled result."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "The effect axis is labelled 0.5, 1 and 2 at equal spacing, with Birch’s 1.05 point just right of 1."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "A vertical reference at hazard ratio 1 spans the plotting area."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The note under the axis says that whiskers show 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "The labels below the axis assign its left half to treatment and its right half to control."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "The blue squares vary in area and the caption explicitly assigns area to weight."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Aspen, Cedar, Maple, Birch and Spruce follow successive enrolment years from 2021 through 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "The pooled estimate uses a blue diamond below a divider and the footer states the random-effects, inverse-variance method."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study and Hazard ratio label their respective columns and the direction cues sit on their sides of the axis."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hazard ratio in the column heading matches the headline, and the footnote calls the plotted intervals whiskers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The two columns and all scale labels are horizontally typeset."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The study column shows short names and years with plenty of room."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The study names accompany points and capped confidence intervals."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names use sans serif type on this Canadian trial exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both the ratio measure and the interval type are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The study names and axis cues are near-black and the footer is dark gray on a light slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The estimates are listed in a dedicated column beside interval marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The plot shows square point marks and whiskers, with no column series."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The note identifies the strokes as confidence intervals for the estimates."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The plotted estimates are individual study points, with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The right column contains only positive hazard ratios and bounds."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are compact, with two decimal places on estimates and interval endpoints."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The ratio and interval numerals are nearly black on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold heading gives the pooled treatment finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 0.84 diamond and its interval sit on the treatment-favouring side, as stated in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase gives the pooled result of 0.84 and the line immediately gives its direction."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Time to relapse, programme, country and 2021–2025 are all printed beneath the headline."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title sits above a statistical exhibit of study estimates."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The named measure is a trial hazard ratio for relapse."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark gray subtitle stand against near-white."
+      }
+    },
+    "editorial": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each study name aligns with a rust square and whisker and the matching estimate and interval on the right."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "The 0.5–1 and 1–2 spans have matching widths on the single ratio axis."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "The vertical rule crosses the horizontal scale at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The first footer sentence specifies 95% confidence intervals for the whiskers."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "The two captions below the scale say Favours treatment on the left and Favours control on the right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Square area shows weight is printed below the plot, where the study squares visibly differ in size."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "The study years increase one year at a time down the five rows."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "The rust diamond sits in a separated pooled row and the note specifies random-effects, inverse-variance pooling."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two headings identify study names and hazard ratios, while the labels under the plot name the direction of benefit."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The ratio column and main headline both use hazard ratio, and the pooled row matches the footer’s pooled wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The data rows, column headings and effect labels read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Study names such as Spruce and the years are shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels belong to study estimates drawn with squares and whiskers."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The five study labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart spells out hazard ratio and confidence intervals."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark labels and brown-gray explanation contrast with the cream canvas."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The right column lists point estimates and interval values beside the forest marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart displays horizontal intervals with point marks rather than columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The ranges are identified in the caption as 95% confidence intervals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Each study has an independent estimate and interval on its own row."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The estimates and their bounds are all above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The right-hand ratios use short values such as 0.79 and 1.05."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The numerical column is in near-black text on light cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold title naming the 0.84 pooled result stands above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names treatment as favoured and the pooled diamond and whisker lie entirely left of 1."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading states its finding in eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The pooled estimate opens the headline, with context reserved for the subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives time to relapse, the Northlake trial programme, Canada and 2021–2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title refers to a pooled statistical estimate displayed in a forest plot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies a Northlake clinical trial programme and time to relapse."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark title and brown-gray subtitle both contrast with cream."
+      }
+    },
+    "midnight": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "The pale study names and numeric intervals line up across each row with the matching blue mark and white whiskers."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "The single ratio axis gives 0.5, 1 and 2 at equal horizontal distances for the two doublings."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "A gray vertical rule spans the rows at hazard ratio 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The footnote expressly identifies the whiskers as 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Treatment is named beneath the left side of the ratio axis and control beneath the right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "The caption explains square area as weight, and the Maple square is larger than the Spruce square."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "The study years ascend from 2021 at the top to 2025 immediately above the pooled row."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "A periwinkle diamond distinguishes the bottom row and the footer identifies random-effects, inverse-variance pooling."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white Study and Hazard ratio headings sit over the respective columns and direction text sits below the appropriate halves."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The hazard ratio and pooled wording in the labels match the terms used by the title and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names, ratios, ticks and benefit cues all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every short study name is displayed in full with its year."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal strokes are capped intervals attached to point estimates."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The study labels are sans serif on the Canadian trial plot."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart uses the written-out terms hazard ratio and confidence intervals."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and the light blue-gray key are readable against dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The numerical column reports ratios and bounds beside forest plot point marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns beside the value labels."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The labelled numbers are hazard ratios and the whiskers depict confidence intervals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Study estimates appear as separate squares and whiskers without a trend line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every estimate and confidence bound shown is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The hazard ratios and confidence bounds are printed to two decimal places."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White ratio text contrasts strongly with the dark navy field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bright bold heading above the chart announces the pooled result."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The pooled row reads 0.84 and its diamond falls left of 1 in the treatment direction."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The main title is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the pooled hazard ratio and value before giving the direction."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies time to relapse, Northlake trial programme, Canada and 2021–2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The heading describes a clinical forest plot with a pooled estimate."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline and subtitle describe an analysis of relapse risk in a trial programme."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title text and very light blue-gray subtitle text stand out on navy."
+      }
+    },
+    "neutral": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Birch · 2024 aligns with its square just right of 1, matching whisker and 1.05 (0.78–1.41), like the other study rows."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Equal spacing from 0.5 to 1 and from 1 to 2 shows a log scale labelled in hazard-ratio values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "A vertical gray line extends from the null tick at 1 through the plot."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The caption explicitly assigns a 95% confidence level to the whiskers."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Favours treatment sits under the left side and Favours control under the right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "The figure explains that the varying blue square areas show weight."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "The five study rows are ordered chronologically by their displayed enrolment years."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "The separated bottom row has a diamond and the note states the random-effects, inverse-variance method."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two column headers distinguish study names from hazard ratios and the side labels map to the plot halves."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hazard ratio is written the same way in the title and numerical column heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Chart ticks, row labels and direction annotations are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The study categories use short names, each followed by its enrolment year."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Rows label estimates with confidence whiskers rather than horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The study column is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The column heading spells out hazard ratio and the footer spells out confidence intervals."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The names, category cues and dark gray footer all contrast with the near-white canvas."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The values align with forest plot estimates in a separate column."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns carry numerical labels in this point-and-interval chart."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The numeric bounds correspond to confidence whiskers as described in the footer."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The marks are separate study estimates and a pooled estimate."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Only positive ratio values are shown, including the confidence bounds."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The value column uses two decimal places, including 0.84 in the pooled row."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals contrast with the near-white figure."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline appears above the study and plot headings."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The pooled mark is at 0.84 on the treatment-favouring side, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The pooled finding uses eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the pooled result and keeps the trial context in the subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle provides time to relapse, Northlake trial programme, Canada and 2021–2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title names a pooled study finding and accompanies a forest plot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading describes the hazard ratio for time to relapse in a trial programme."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title and dark gray subtitle are both legible on near-white."
+      }
+    },
+    "technical": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "The Maple · 2023 row, for example, lines up with its navy square and 0.79 (0.64–0.98)."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "A single axis uses equal physical intervals for 0.5 to 1 and 1 to 2, labelled as untransformed ratios."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "The reference line runs vertically through the central tick at hazard ratio 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "The footer says the capped whiskers represent 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "The treatment and control benefit labels appear below the left and right halves respectively."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "The navy point squares differ in size and the explanation says square area shows weight."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "The study dates increase from 2021 through 2025 above the pooled row."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "A navy diamond marks the pooled estimate, and the line beneath the chart gives random-effects, inverse-variance pooling."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study and Hazard ratio sit directly above their two columns and the axis captions identify the sides."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The column heading uses hazard ratio exactly as the main heading does."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row labels, axis cues and headers read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each study name and year fits without cropping or ellipsis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The study rows contain interval whiskers and point marks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The study names are sans serif in this Canadian trial chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visual uses hazard ratio and confidence intervals in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy labels and slate note contrast with the pale blue-gray background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The numeric values are a tabulated series of hazard ratios and confidence limits."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical bars or columns are present in the exhibit."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The plotted ranges are explicitly identified as confidence intervals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Separate forest marks show five study results and one pooled result."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The value column contains positive estimates and positive interval endpoints only."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The plotted estimates and bounds use compact two-decimal labels."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value column is dark navy against pale blue-gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline at upper left identifies the pooled hazard ratio finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline agrees with the displayed pooled estimate of 0.84 and its treatment-side position."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The main headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the pooled measure and result before stating whom it favours."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the outcome, Northlake programme, Canada and 2021–2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The heading introduces a forest plot of clinical study estimates."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header names time to relapse in a Canadian trial programme."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle use dark navy and slate against a pale blue-gray slide."
+      }
+    }
+  }
+}
