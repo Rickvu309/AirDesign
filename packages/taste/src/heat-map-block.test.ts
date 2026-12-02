@@ -109,11 +109,11 @@ describe("the heat map block", () => {
   })
 
   it("cites the source of the values under the grid, or leaves the line out", () => {
-    const map = drawn({})
+    const map = drawn({ source: "GP practice vaccination records, October 2025 to March 2026" })
     expect(map.text("Source").chars).toBe("Source: GP practice vaccination records, October 2025 to March 2026")
     expect(map.at("Source").y).toBeGreaterThan(map.at("Cell: 75 and over / London").y)
     expect(drawn({ source: "Source: council survey" }).text("Source").chars).toBe("Source: council survey")
-    expect(drawn({ source: "" }).has("Source")).toBe(false)
+    expect(drawn({}).has("Source")).toBe(false)
   })
 
   it("keeps the rows and columns in the order given, names each row beside its cells and each column above them", () => {

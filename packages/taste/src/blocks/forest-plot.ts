@@ -5,6 +5,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = counts({
   minimumRows: 2,
@@ -193,7 +194,12 @@ function effectScale(intervals: readonly Interval[], from: number, to: number) {
 }
 
 function rowText(kit: Kit, name: string, words: string, x: readonly [number, number], y: number) {
-  return kit.part("label", { name, text: words, size: "caption" }, { plot: { x, y } })
+  const part = name.startsWith("Interval text: ") || name === "Pooled interval" ? "value-label" : "label"
+  return kit.part(
+    part,
+    { name, text: words, ...(part === "value-label" ? { side: "none" } : { size: "caption" }) },
+    { plot: { x, y } },
+  )
 }
 
 const resultToInterval = ([value, lower, upper]: Weighted): Interval => [value, lower, upper]
@@ -204,14 +210,10 @@ function estimate(kit: Kit, key: string, result: Interval, y: number, of: (ratio
   return [
     kit.part("whisker", { name: `Interval: ${key}` }, { plot: { x: [of(lower), of(upper)], y } }),
     square === undefined
-      ? kit.part(
-          "milestone",
-          { name: `Pooled estimate: ${key}`, shape: "diamond", size: "large", emphasis: "emphasised" },
-          { plot },
-        )
+      ? kit.part("point", { name: `Pooled estimate: ${key}`, shape: "diamond", emphasis: "emphasised" }, { plot })
       : kit.part(
-          "segment",
-          { name: `Estimate: ${key}`, emphasis: "emphasised" },
+          "point",
+          { name: `Estimate: ${key}`, shape: "square", emphasis: "emphasised" },
           {
             box: { x: 0, y: 0, w: square, h: square, rotation: 0, flipH: false, flipV: false },
             sizing: { w: "fixed", h: "fixed" },
@@ -250,15 +252,16 @@ export const forestPlot = defineBlock({
     title: text("Pooled hazard ratio of 0.84 favours treatment", titleMeaning),
     subtitle: text("Time to relapse, Northlake trial programme, Canada, 2021–2025", subtitleMeaning),
     orderNote: filled("Studies by enrolment year."),
-    sourceLine: text("Illustrative study estimates."),
+    source: sourceProperty,
     studies: studiesProperty,
     pooled: summary,
     pooledMethod: text("", "the method for a pooled result, such as Random-effects, inverse variance"),
   },
+  renamed: { sourceLine: "source" },
   variants: [],
   forms: ["regular", "compact"],
   advice,
-  build: ({ title, subtitle, orderNote, sourceLine, studies, pooled: requestedPool, pooledMethod }, kit, form) => {
+  build: ({ title, subtitle, orderNote, source, studies, pooled: requestedPool, pooledMethod }, kit, form) => {
     const pooled = pooledOf(studies, requestedPool)
     const method = requestedPool === "sample" ? sampleMethod : pooledMethod
     const count = studies.length + Number(pooled !== null)
@@ -350,14 +353,16 @@ export const forestPlot = defineBlock({
               rowText(kit, "Pooled interval", reported(pooled), [valueStart, 1], rowEnd),
               ...estimate(kit, "All studies", pooled, rowEnd, scale.of),
             ]),
-        kit.part("reference-line", { name: "Effect axis" }, { plot: { x: [from, to], y: axis } }),
-        ...scale.ticks.map(([x, ratio]) =>
-          kit.part(
-            "value-label",
-            { name: `Ratio: ${String(ratio)}`, text: String(ratio), side: "below" },
-            { plot: { x, y: axis } },
-          ),
-        ),
+        kit.part("value-axis", {
+          name: "Effect",
+          baseline: "default",
+          baselineName: "Effect axis",
+          baselineSpan: [from, to],
+          side: "bottom",
+          at: axis,
+          spacing: "close",
+          ticks: scale.ticks.map(([at, ratio]) => ({ at, text: String(ratio) })),
+        }),
         ...["treatment", "control"].map((word, at) =>
           kit.part(
             "label",
@@ -384,11 +389,10 @@ export const forestPlot = defineBlock({
       orderNote,
       "Square area shows weight.",
       ...(pooled === null ? [] : [`Pooled: ${method}.`]),
-      sourceLine,
     ]
       .filter(Boolean)
       .join(" ")
-    const frame = chartFrame("Forest plot", "{layout.region.body.w}", { title, subtitle }, plot, kit, note)
+    const frame = chartFrame("Forest plot", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, note)
     return {
       ...frame,
       props: {

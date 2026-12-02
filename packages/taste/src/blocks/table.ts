@@ -71,6 +71,10 @@ export function ruledHeading(
   return kit.part("header-row", { name, side }, { ...layout, children })
 }
 
+export function plottedRow(kit: Kit, name: string, children: readonly Child[]): Child {
+  return kit.part("row", { name, rule: "plot" }, { children })
+}
+
 export function ruledRows(
   kit: Kit,
   {
@@ -81,6 +85,7 @@ export function ruledRows(
     grid,
     heading,
     headingRule = "header-row",
+    tableRules = false,
   }: {
     readonly header: readonly Child[]
     readonly body: readonly (readonly Child[])[]
@@ -89,6 +94,7 @@ export function ruledRows(
     readonly grid: Grid
     readonly heading?: (at: number) => boolean
     readonly headingRule?: "header-row" | "rule"
+    readonly tableRules?: boolean
   },
 ): readonly Child[] {
   const headingOf = (
@@ -104,7 +110,10 @@ export function ruledRows(
     const name = rowNames[at] ?? ""
     const last = at === body.length - 1
     if (heading?.(at) === true) return headingOf(name, children, grid("body"))
-    if (total && last) return headingOf(name, children, grid("body"), "top")
+    if (total && last)
+      return tableRules
+        ? kit.part("rule", { name, treatment: "table total" }, { ...grid("body"), children })
+        : headingOf(name, children, grid("body"), "top")
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
     return kit.part("row", { name }, { ...grid("body"), children })
   }
@@ -192,15 +201,41 @@ function tableFrame(
   const total = body.length > 1 && isTotal(body.at(-1)?.[0] ?? "")
   const cellsOf = (row: readonly string[], role: "head" | "body", bold: (column: number) => boolean, lit: boolean) =>
     row.map((words, column) => {
-      const content = {
+      const emphasis = lit || column === focusColumn ? "emphasised" : "default"
+      const weight = bold(column) ? "bold" : "regular"
+      const align = aligns[column] === "end" ? "right" : "left"
+      const name = names[column]
+      if (block === "table") {
+        if (column === 0)
+          return kit.part("label", {
+            name,
+            text: words,
+            treatment: role === "head" ? "table heading" : "table stub",
+            align,
+            weight,
+            emphasis,
+          })
+        if (role === "body" && align === "right")
+          return kit.part("value-label", {
+            name,
+            text: words,
+            treatment: "table",
+            figures: "tabular",
+            align,
+            weight,
+            emphasis,
+          })
+      }
+      if (rowLabels && role === "body" && column === 0)
+        return kit.part("label", { name, text: words, weight, emphasis, table: role })
+      return kit.part("cell", {
         name: names[column],
         text: words,
-        weight: bold(column) ? "bold" : "regular",
-        emphasis: lit || column === focusColumn ? "emphasised" : "default",
-      }
-      return rowLabels && role === "body" && column === 0
-        ? kit.part("label", { ...content, table: role })
-        : kit.part("cell", { ...content, role, align: aligns[column] })
+        role,
+        align: aligns[column],
+        weight,
+        emphasis,
+      })
     })
   const grid = gridOf(shared(shares), "{space.350}", (kind) => ({
     t: kind === "head" ? 0 : "{space.150}",
@@ -222,6 +257,7 @@ function tableFrame(
         rowNames,
         total,
         grid,
+        tableRules: block === "table",
       }),
       ...sourceLine(kit, source),
     ],

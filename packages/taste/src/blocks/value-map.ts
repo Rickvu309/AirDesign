@@ -4,6 +4,7 @@ import type { LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 import { heatScale } from "./heat-scale.js"
 import { flat, geography, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "./map.js"
 
@@ -71,10 +72,7 @@ export const valueMap = defineBlock({
       type: "a list of [code, value] pairs with distinct area codes, ITL125CD for UK regions or ADM0_A3 for Natural Earth countries, and a number or null for missing data",
     },
     midpoint: reference(null, "a meaningful pivot such as 0 for no change, or null for one scale from low to high"),
-    source: text(
-      "Northfield Research, Work Location Survey, 2025",
-      "the source of the data, or empty for boundary attribution alone",
-    ),
+    source: sourceProperty,
   },
   variants: [],
   build: ({ title, subtitle, geography, quantity, measure, suffix, rates, midpoint, source }, kit, form) => {

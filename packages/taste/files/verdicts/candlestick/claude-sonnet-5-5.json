@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
-  "definition": "sha256:64e1fbdd9aaddd00c1a29d0bdd2f7fa2611448b0e0a4aec268af257872762832",
-  "checklist": "sha256:a1a4ed798c17b5b0b75238100763d10ff8d1bd3323320e91851918aba5115a1b",
+  "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+  "checklist": "sha256:43a1a957064ef98baf665b4ca1971febb94f91864f8747fe54cbd405d6c76895",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -11,517 +11,301 @@
     "clinical": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles, one per weekday, left to right from 2 Jun to 27 Jun with date ticks in order."
+        "evidence": "19 candles, one per trading day, evenly spaced left to right from 2 Jun to 27 Jun (19 Jun holiday skipped); tick labels 10 Jun and 18 Jun land on the 7th and 13th candles."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Each candle has a thin wick and a wider body on one $48 to $58 axis."
+        "evidence": "Each candle has a thin wick for high/low and a wider body for open/close, all read against one $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow body means closed above open and filled blue means closed below, used on every candle."
+        "evidence": "Hollow body for closed above open and filled blue for closed below, applied to all candles."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Hollow versus filled shape plus the note 'Hollow: closed above open. Filled: closed below open.' with a single hue."
+        "evidence": "Direction is shown by hollow versus filled shape, and a text note 'Hollow: closed above open. Filled: closed below open.' sits under the chart."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Title and subtitle name Northbank Grid; axis title says 'Daily, 2-27 June 2025'."
+        "evidence": "Title and subtitle name one instrument, Northbank Grid share price; axis caption says 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis labels $48-$58 and dates plainly name price and day; subtitle names the instrument."
+        "evidence": "Axis labels $48-$58 and date ticks plus subtitle name the price scale and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms 'share price', 'Daily' and 'closed above open' match between subtitle, axis and footnote."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All tick labels and axis titles are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; date labels are short ('10 Jun')."
+        "evidence": "'share price', 'Daily' and 'closed above open' wording is consistent with the subtitle and source line."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with category labels in this chart."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun' for June, a standard month abbreviation; no invented ones."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey axis labels on white are clearly above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Northbank Grid rebounded after mid-June' above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states a rebound after mid-June, which the rising candles from 10 Jun show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 6 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the subject 'Northbank Grid rebounded'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (share price), market (New York), period (June 2025) and unit (US dollars)."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names Northbank Grid, share price in US dollars, June 2025."
+        "evidence": "Slate axis labels and dark date labels on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and slate-grey subtitle on white pass 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'AirDesign worked example: Northbank Grid daily OHLC prices, June 2025 (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 6:1."
       }
     },
     "consulting": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles in date order from 2 Jun to 27 Jun on the x axis."
+        "evidence": "19 evenly spaced daily candles in time order, 2 Jun to 27 Jun."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Thin wicks and wider bodies on one $48-$58 scale."
+        "evidence": "Wicks and bodies on a single $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow bodies for up periods and solid bright blue for down periods across all candles."
+        "evidence": "Hollow for up days, filled blue for down days across all candles."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Hollow versus solid fill and the footnote explaining it; not hue alone."
+        "evidence": "Hollow/filled shape plus the text note under the chart."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Subtitle names Northbank Grid share price; axis says 'Daily, 2-27 June 2025'."
+        "evidence": "Heading names Northbank Grid; axis caption says 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Price and date labels are clear on what they measure."
+        "evidence": "Axis labels and subtitle name price and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Share price', 'Daily' and 'closed above open' used the same way throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names present."
+        "evidence": "Consistent 'share price' / 'daily' wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun'; no invented abbreviation."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey axis labels on white are dark enough, about 5:1 or better."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Northbank Grid rebounded after mid-June'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the rebound visible in the rising right half."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the subject and the key movement."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, New York market, June 2025, US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Instrument, price in US dollars and period all named in the subtitle."
+        "evidence": "Grey and dark labels on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and mid-grey subtitle on white are legible, above 4.5:1."
+        "evidence": "Near-black title, grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northbank Grid daily OHLC prices, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "editorial": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles ordered left to right, 2 Jun to 27 Jun."
+        "evidence": "19 evenly spaced daily candles in time order."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Thin wicks and wider rust bodies share one $48-$58 axis."
+        "evidence": "Wicks and bodies on a single $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow for closed above open, filled rust for closed below, on every candle."
+        "evidence": "Hollow for up days, filled rust for down days."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Hollow versus filled plus the printed note; one hue only."
+        "evidence": "Hollow/filled shape plus the text note."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Subtitle names Northbank Grid; axis title 'Daily, 2-27 June 2025'."
+        "evidence": "Heading names Northbank Grid; axis caption 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clearly name price levels and dates."
+        "evidence": "Axis labels and subtitle name price and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain terms in subtitle, axis title and footnote."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-grey labels on cream stay well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the mid-June rebound seen in the chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and verb open the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, market, month and currency."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Instrument, share price in US dollars and June 2025 shown."
+        "evidence": "Grey and dark labels on cream."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream pass AA."
+        "evidence": "Near-black title, warm grey subtitle on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northbank Grid daily OHLC prices, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5:1."
       }
     },
     "midnight": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles in date order, 2 Jun to 27 Jun."
+        "evidence": "19 evenly spaced daily candles in time order."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Wicks and bodies drawn on one $48-$58 scale."
+        "evidence": "Wicks and bodies on a single $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow outline for up periods and solid light blue for down periods, consistent."
+        "evidence": "Hollow outline for up days, filled light blue for down days."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Hollow versus filled shape and the footnote key."
+        "evidence": "Hollow/filled shape plus the text note."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Northbank Grid named in subtitle; axis says 'Daily, 2-27 June 2025'."
+        "evidence": "Heading names Northbank Grid; axis caption 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis labels clearly name price and date."
+        "evidence": "Axis labels and subtitle name price and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match across subtitle, axis and footnote."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey and white text on near-black navy clearly above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on the dark ground."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the rebound visible in the chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and movement first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, market, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Instrument, price in dollars and June 2025 given."
+        "evidence": "Light grey and white labels on dark navy."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy exceed 4.5:1."
+        "evidence": "White title, light grey subtitle on dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northbank Grid daily OHLC prices, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 6:1."
       }
     },
     "neutral": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles ordered along the date axis from 2 Jun to 27 Jun."
+        "evidence": "19 evenly spaced daily candles in time order."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Thin wicks with wider bodies on one dollar scale."
+        "evidence": "Wicks and bodies on a single $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow for up, solid blue for down, applied to all candles."
+        "evidence": "Hollow for up days, filled blue for down days."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Fill difference and the printed hollow/filled note."
+        "evidence": "Hollow/filled shape plus the text note."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Subtitle names Northbank Grid share price; axis 'Daily, 2-27 June 2025'."
+        "evidence": "Heading names Northbank Grid; axis caption 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are clear about price and dates."
+        "evidence": "Axis labels and subtitle name price and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent plain terms in subtitle, axis and note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey labels on white pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the mid-June rebound the candles show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and key movement."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, market, month and currency."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Instrument, measure with unit and period are readable."
+        "evidence": "Grey and dark labels on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and grey subtitle on white pass AA."
+        "evidence": "Near-black title, grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northbank Grid daily OHLC prices, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "technical": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "About 20 candles in order, 2 Jun to 27 Jun."
+        "evidence": "19 evenly spaced daily candles in time order."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Wicks and bodies on one $48-$58 axis."
+        "evidence": "Wicks and bodies on a single $48-$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow for up and solid navy for down, same on all candles."
+        "evidence": "Hollow for up days, filled navy for down days."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "Hollow versus filled shape with the footnote key."
+        "evidence": "Hollow/filled shape plus the text note."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Northbank Grid in subtitle; axis title 'Daily, 2-27 June 2025'."
+        "evidence": "Heading names Northbank Grid; axis caption 'Daily, 2-27 June 2025'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Price and date labels are plain and clear."
+        "evidence": "Axis labels and subtitle name price and days."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same terms across subtitle, axis and footnote."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Jun'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate labels on near-white pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy-black title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the rebound visible after mid-June."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and movement lead."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, market, June 2025 and US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Instrument, price in US dollars, period all present."
+        "evidence": "Slate and dark labels on near-white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white pass AA."
+        "evidence": "Navy title, slate subtitle on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northbank Grid daily OHLC prices, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white about 6:1."
       }
     }
   }

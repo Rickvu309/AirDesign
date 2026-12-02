@@ -199,7 +199,6 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "gauge",
   "hero-picture",
   "histogram",
-  "kpi",
   "list",
   "number-with-picture",
   "org-chart",
@@ -221,6 +220,17 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
 ])
 
 const coordinatedGrids: Readonly<Record<string, () => void>> = {
+  "calendar-heat-map": () => {
+    const sample = sampleOf("calendar-heat-map")
+    const years = sample.years
+    if (!Array.isArray(years)) throw new Error("The calendar sample needs both years")
+    const oneYear = { ...sample, years: years.slice(1) }
+    const before = placed("calendar-heat-map", oneYear)
+    const { w, h } = doom.propOf(rootOf(before), "box")!
+    const fresh = typedOver(placed("calendar-heat-map", sample, { w, h }), "2025", "Last year")
+    const after = rebuilt(typedOver(before, "2025", "Last year"), sample)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
   "confusion-matrix": () => {
     const before = placed("confusion-matrix", {})
     const reversed = {
@@ -234,6 +244,18 @@ const coordinatedGrids: Readonly<Record<string, () => void>> = {
     const { w, h } = doom.propOf(rootOf(before), "box")!
     const fresh = typedOver(placed("confusion-matrix", reversed, { w, h }), "141", "140")
     const after = rebuilt(typedOver(before, "141", "140"), reversed)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
+  kpi: () => {
+    const props = sampleOf("kpi", "row")
+    const figures = props.figures
+    if (!Array.isArray(figures)) throw new Error("The KPI row sample needs figures")
+    const before = placed("kpi", props)
+    const { w, h } = doom.propOf(rootOf(before), "box")!
+    const reordered = { ...props, figures: figures.toReversed() }
+    const typed = "Margin on Nordic sales"
+    const fresh = typedOver(placed("kpi", reordered, { w, h }), "Nordics gross margin", typed)
+    const after = rebuilt(typedOver(before, "Nordics gross margin", typed), reordered)
     expect(textsOf(after)).toEqual(textsOf(fresh))
   },
   "sensitivity-table": () => {

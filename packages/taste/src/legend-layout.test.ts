@@ -114,11 +114,6 @@ const debt = [
     reason: "The answer key names the rating symbols in use.",
   },
   {
-    file: "measure-history.ts",
-    blocks: ["kpi-dashboard", "sparkline-table"],
-    reason: "The caution key explains a missed target beside the note.",
-  },
-  {
     file: "sequence-diagram.ts",
     blocks: ["sequence-diagram"],
     reason: "The message key explains the different arrow treatments.",
@@ -132,16 +127,6 @@ const debt = [
     file: "target-against-actual.ts",
     blocks: ["target-against-actual"],
     reason: "The actual bar and target tick have their own labels.",
-  },
-  {
-    file: "calendar-heat-map.ts",
-    blocks: ["calendar-heat-map"],
-    reason: "A labelled no-record swatch sits beside the color scale.",
-  },
-  {
-    file: "bubble-map.ts",
-    blocks: ["bubble-map"],
-    reason: "The size key explains bubble diameters with example values.",
   },
 ]
 it("lays out a key with the legend part, up to the listed debt", () => {

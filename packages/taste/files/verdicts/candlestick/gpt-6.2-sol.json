@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
-  "definition": "sha256:64e1fbdd9aaddd00c1a29d0bdd2f7fa2611448b0e0a4aec268af257872762832",
-  "checklist": "sha256:a1a4ed798c17b5b0b75238100763d10ff8d1bd3323320e91851918aba5115a1b",
+  "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
+  "checklist": "sha256:43a1a957064ef98baf665b4ca1971febb94f91864f8747fe54cbd405d6c76895",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -11,517 +11,301 @@
     "clinical": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "Nineteen single candles run through the daily trading positions from 2 Jun to 27 Jun."
+        "evidence": "The 19 equally spaced candles run from 2 to 27 June, matching four trading weeks minus Juneteenth."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Thin vertical wicks extend beyond the broad bodies against the common $48–$58 scale."
+        "evidence": "Each blue candle has a narrow upper and lower wick and a wider body against the $48–$58 axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "The blue candles use hollow and filled bodies consistently for higher and lower closes."
+        "evidence": "Outlined bodies and filled blue bodies consistently mark closes above and below open."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "The footer explicitly pairs hollow with above-open and filled with below-open closes."
+        "evidence": "The caption explicitly maps ‘Hollow’ to closed above open and ‘Filled’ to closed below open."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "The heading names Northbank Grid and the time axis says Daily, 2–27 June 2025."
+        "evidence": "The heading names Northbank Grid share price and the time axis states daily, 2–27 June 2025."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The dollar ticks align to price levels and the June ticks sit beneath the corresponding candles."
+        "evidence": "Dollar labels sit next to price gridlines and date labels below their candle positions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Dollar ticks match the subtitle’s US-dollar price description, and the key uses above and below open."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Price ticks, date ticks and the daily cadence caption all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The axis uses short June dates and the full instrument name fits in the heading."
+        "evidence": "The dollar ticks match ‘US dollars’ in the subtitle, and ‘daily’ appears in both the time-axis caption and source."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plotted marks are candlesticks, so there are no horizontal bar category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The illustrative market chart uses sans serif text for its date ticks."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The shortened month Jun is spelled out as June in the axis caption."
+        "answer": "n/a",
+        "evidence": "The marks are vertical candlesticks with no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark date text and slate price ticks and key stand against a near-white background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Northbank Grid rebound headline sits directly above the subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline calls out the rebound visible from the midmonth low near $48 to late-June levels near $56."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline reads Northbank Grid rebounded after mid-June, six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the instrument and rebound before naming when it happened."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names share price, New York market, June 2025 and US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading belongs to a price chart with candle marks and axes."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle give Northbank Grid, share price in US dollars and June 2025."
+        "evidence": "Dark dates and slate price ticks and direction text stand out on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark slate subtitle are set on an almost white field."
+        "evidence": "The navy headline and slate subtitle are dark against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names AirDesign’s simulated Northbank Grid daily OHLC prices example for June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate source text contrasts with the white background."
       }
     },
     "consulting": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "One candle occupies each of the 19 successive trading positions between the first and last June ticks."
+        "evidence": "Nineteen candles cover the daily New York market sequence from Monday 2 June to Friday 27 June, with the holiday excluded."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Each broad blue rectangle has thin whiskers on the single vertical dollar scale."
+        "evidence": "Thin high–low lines extend from wider open–close bodies on the same dollar grid."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "The electric-blue outlines and solid bodies implement the same hollow-versus-filled convention across the series."
+        "evidence": "The early and late blue marks use the same hollow-up and filled-down body convention."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "The text below the time axis explains which close the hollow and filled versions represent."
+        "evidence": "A readable line states the meanings of hollow and filled, which are distinguishable by interior fill."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Northbank Grid is the one named stock and the horizontal caption specifies daily trading from 2–27 June 2025."
+        "evidence": "Northbank Grid is the named instrument and the x-axis reads ‘Daily, 2–27 June 2025’."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Dates mark candle positions and the $48 through $58 labels mark horizontal price lines."
+        "evidence": "The y tick labels align with price guide lines, and the x labels align below the appropriate daily positions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Dollar symbols on the price scale agree with US dollars in the subtitle, and the fill key uses plain closing-price language."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The dollar amounts, dates and fill explanation all read left to right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The four shown date ticks fit at full size and no long category appears."
+        "evidence": "The dollar tick notation agrees with US dollars in the subtitle, and the source describes the same Northbank Grid series."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Only candlestick marks appear in the chart area."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The June ticks are sans serif on this illustrative share-price chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The caption spells out June underneath the abbreviated Jun ticks."
+        "answer": "n/a",
+        "evidence": "No labels are attached to horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date labels are nearly black and dollar labels and key are dark gray on near-white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A prominent bold line above the plot states that Northbank Grid rebounded after mid-June."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The stated rebound matches a rise from candles near $48 in the middle to candles near $56 on the right."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The main heading fits in six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Northbank Grid rebounded comes first, followed by the time qualifier."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the stock’s share price, market, month and currency."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of a share-price time series rather than a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Northbank Grid, US-dollar share price and June 2025 appear in the two heading lines."
+        "evidence": "Dates, the direction note and dollar labels are dark on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title text and dark gray subtitle text sit on an off-white background."
+        "evidence": "Near-black headline and dark-grey subtitle stand out on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the AirDesign worked example of June 2025 Northbank Grid daily OHLC prices as simulated."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey footer text remains dark on white."
       }
     },
     "editorial": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "The 19 rust-colored candles occupy successive trading slots along the June date axis."
+        "evidence": "The time axis anchors nineteen ordered candles with ticks at 2, 10, 18 and 27 June, consistent with the New York trading calendar."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "The thin rust wicks and wider bodies all align to the same labelled dollar grid."
+        "evidence": "The rust candles each combine a thin high–low wick and a wider open–close rectangle on one vertical dollar axis."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Hollow and solid rust bodies distinguish the two close directions throughout the plot."
+        "evidence": "Hollow and filled rust bodies use one direction convention throughout."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "A caption names the hollow and filled treatments and says whether each closed above or below open."
+        "evidence": "The note spells out hollow above open and filled below open, and the treatment is visible without hue."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "The heading identifies Northbank Grid and the date caption explicitly says Daily."
+        "evidence": "The heading names Northbank Grid share price and the axis states ‘Daily, 2–27 June 2025’."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Dollar ticks sit alongside the matching grid lines and June dates sit beneath the matching candlesticks."
+        "evidence": "Price ticks mark their gridlines, dates sit beneath their candle centres, and the note defines the two marks."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The price scale uses dollars as named in the subtitle, and the caption describes closes above or below open."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The date and price labels are set on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The only category-like ticks are compact dates such as 18 Jun."
+        "evidence": "The date line and subtitle both refer to June 2025, and the price axis matches the US-dollar context."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rust rectangles are candle bodies with wicks and there are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The June ticks use sans serif type in the illustrative market exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The abbreviated June ticks are backed by the full month name in the time caption."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars beside category labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The ticks and fill key use dark lettering against a pale cream slide."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Northbank Grid headline is identifiable above the differently weighted subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The rust candles climb from the central trough to the highest candle at the far right, matching the rebound headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The rebound headline contains six words including the hyphenated mid-June."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words give Northbank Grid and the rebound before the timing."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle spells out share price, New York market, June 2025 and US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visible chart title describes a stock price finding."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading identifies the instrument and the subtitle names its share price, currency and month."
+        "evidence": "Near-black dates and dark warm-grey prices and direction note contrast with cream."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black and dark brown-gray heading text contrast with the cream background."
+        "evidence": "The near-black title and warm-grey subtitle are distinct on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source attributes the simulated June 2025 Northbank Grid daily OHLC prices to the named AirDesign worked example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm-grey source text stands out on cream."
       }
     },
     "midnight": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "There are 19 distinct candle positions from 2 Jun on the left to 27 Jun on the right."
+        "evidence": "The nineteen ordered positions span 2 to 27 June 2025, as expected for the stated New York daily trading period."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "The periwinkle wick tips show extremes on the same dollar grid as the wider open-close rectangles."
+        "evidence": "Thin blue wicks mark highs and lows and broader hollow or filled bodies show opens and closes against one dollar scale."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "The candles consistently alternate between navy interiors and solid periwinkle interiors according to the fill convention."
+        "evidence": "Hollow and filled blue marks retain a single convention through the dip and rebound."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "The readable footer explains hollow and filled, and either body treatment remains distinguishable by fill."
+        "evidence": "The explanation explicitly ties hollow to a higher close and filled to a lower close."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "The heading names Northbank Grid and the bottom caption reads Daily, 2–27 June 2025."
+        "evidence": "The header names Northbank Grid share price and ‘Daily, 2–27 June 2025’ titles the time axis."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Left-side dollar ticks name price levels and labels under the baseline name dates."
+        "evidence": "The price ticks align with their horizontal rules and the date ticks align below their candles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Dollar ticks agree with the subtitle’s US dollars and the key names above-open and below-open closes."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The price levels, dates and cadence caption are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The displayed date labels are short and fit with ample space between them."
+        "evidence": "The dollar axis and subtitle use consistent money notation, and the date description is consistent with June 2025."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The navy plot presents vertical candles with wicks."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The date ticks are sans serif on this market chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "June is written out in the caption directly below the Jun dates."
+        "answer": "n/a",
+        "evidence": "The chart’s vertical candlesticks have no horizontal bar labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The light date labels and blue-gray price labels and key stand out on deep navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white rebound headline appears above the lighter-weight context line."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The chart bottoms out near $48 around the middle and ends near $56, matching the title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The top line is a six-word sentence."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The chart names Northbank Grid and its rebound before specifying mid-June."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle includes the measure, New York market, June 2025 and US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title introduces a candlestick price chart."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two header lines supply Northbank Grid, share price in US dollars and June 2025."
+        "evidence": "White dates and light blue-grey prices and direction wording contrast with dark navy."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline text and light blue-gray subtitle text contrast with the dark navy slide."
+        "evidence": "White title and light slate subtitle stand out against the dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the AirDesign simulated June 2025 Northbank Grid daily OHLC price example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate source text is clear on navy."
       }
     },
     "neutral": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "Nineteen candles are laid out one per trading position along the increasing June dates."
+        "evidence": "Nineteen ordered candles fit the four-week 2–27 June New York trading window, which has one market holiday."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Slim blue wicks and broader candle bodies use one vertical scale from $48 to $58."
+        "evidence": "Every day has a blue wick and wider price body positioned on the same $48–$58 scale."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "The same hollow and solid royal-blue body treatments recur from the first candle to the last."
+        "evidence": "The same blue fill convention distinguishes rising and falling closes at both ends of the series."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "The footer tells the reader that hollow is an above-open close and filled is a below-open close."
+        "evidence": "Hollow and filled bodies are visible, and the caption tells which encodes each direction."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "Northbank Grid is named above the plot and the time axis spells out the daily period."
+        "evidence": "The title and subtitle identify Northbank Grid shares, and the x-axis states the daily date range."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The price labels correspond to the horizontal grid and date labels align with candles beneath the plot."
+        "evidence": "Price numbers align with the grid, date text aligns with the relevant time positions, and note text names both fill treatments."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The scale shows dollar amounts as described in the subtitle and the key uses everyday above and below wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both axes’ tick labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The June date ticks are compact and the instrument name is written out."
+        "evidence": "Dollar prices on the y-axis match the subtitle’s US dollars, and June also appears in the dates."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The figure has no horizontal bar series or bar category column."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The dates are in sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The tick abbreviation Jun is expanded as June in the axis caption and subtitle."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar marks."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray dollar ticks and near-black dates contrast with the near-white plot."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold rebound statement is the first line above the price scale."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The right half climbs visibly from the mid-June low toward $56, supporting the rebound claim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The instrument and rebound are named before the date reference."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives Northbank Grid share price, New York market and June 2025, with US dollars as the unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title accompanies a conventional dollar-versus-date price plot."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title names the instrument and the subtitle gives the measure, currency and month."
+        "evidence": "Date labels are black and price labels and the direction note dark grey on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is almost black and the subtitle dark gray against near-white."
+        "evidence": "The black headline and grey subtitle stand out against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source gives the simulated Northbank Grid daily OHLC worked dataset, June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey source lettering contrasts with white."
       }
     },
     "technical": {
       "candlestick-periods": {
         "answer": "yes",
-        "evidence": "The daily sequence shows 19 distinct candles across the 2–27 June trading window."
+        "evidence": "The daily run contains nineteen candles in chronological order, consistent with trading days between 2 and 27 June 2025."
       },
       "candlestick-price-range": {
         "answer": "yes",
-        "evidence": "Narrow navy wicks and wider open-close boxes share the vertical grid from $48 through $58."
+        "evidence": "Each of the nineteen marks has thin upper and lower wick strokes and a broad body on the single dollar scale."
       },
       "candlestick-direction": {
         "answer": "yes",
-        "evidence": "Each candle uses one of the same two treatments, a solid navy body or a navy outline with a hollow center."
+        "evidence": "The chart consistently distinguishes closes above and below open using hollow versus solid blue."
       },
       "candlestick-direction-key": {
         "answer": "yes",
-        "evidence": "The line beneath the chart assigns above-open closes to hollow bodies and below-open closes to filled bodies."
+        "evidence": "The text cue defines exactly how to interpret each visible body fill."
       },
       "candlestick-series": {
         "answer": "yes",
-        "evidence": "The headline identifies Northbank Grid and the time axis states Daily, 2–27 June 2025."
+        "evidence": "Northbank Grid share price is specified in the header and the time-axis caption explicitly gives daily cadence and dates."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The left labels denote dollar values, and the bottom ticks and caption give the dates and frequency."
+        "evidence": "Gridlines carry aligned dollar ticks and four date ticks line up with their candles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The dollar notation matches US dollars in the subtitle, with plain close and open wording in the fill key."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The ticks, caption and key have horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The dates are short and the full Northbank Grid name fits in the heading."
+        "evidence": "The axis currency agrees with ‘US dollars’ in the header, and the footer refers to the same named stock and month."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only plotted marks are vertical candles."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The horizontal date ticks appear in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Jun is explained by the spelled-out June date range directly beneath the ticks."
+        "answer": "n/a",
+        "evidence": "The chart draws vertical candles and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy and slate ticks and the slate fill key contrast clearly with the pale blue-gray canvas."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold heading at the upper left states the rebound."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading describes the upswing after the low around the center of the plot."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The six-word heading fits on one line."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Northbank Grid rebounded precedes the date qualifier."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle supplies share price, New York market, June 2025 and US dollars."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading is for a share-price plot with a time axis."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Northbank Grid, share price in US dollars and June 2025 are all visible in the header."
+        "evidence": "Navy dates and slate dollar labels and caption contrast with pale blue-grey."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is dark navy and the subtitle is slate against very light blue-gray."
+        "evidence": "Dark navy headline and slate subtitle stand out against the pale background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source specifies the simulated AirDesign Northbank Grid daily OHLC prices for June 2025."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark-slate source line is distinct on pale blue-grey."
       }
     }
   }

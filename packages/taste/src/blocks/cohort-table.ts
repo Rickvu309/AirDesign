@@ -4,6 +4,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { heatReading } from "./heat-reading.js"
 import { heatScale } from "./heat-scale.js"
 import { monthOf } from "./month-periods.js"
 import { fitTableWidth, none, ruledGrid, stacked, type RuledRow } from "./table.js"
@@ -191,11 +192,12 @@ export const cohortTable = defineBlock({
               at + columns.length,
               monthWidth,
               [
-                kit.part("heat-cell", {
-                  name: rate === null ? `Missing: ${key}` : `Rate: ${key}`,
-                  value: rate === null ? "" : `${rate.toFixed(digits)}%`,
-                  fill: rate === null ? "missing" : rampFill(scale.ramp, scale.stepOf(rate)),
-                }),
+                heatReading(
+                  kit,
+                  rate === null ? `Missing: ${key}` : `Rate: ${key}`,
+                  rate === null ? missing : `${rate.toFixed(digits)}%`,
+                  rate === null ? "missing" : rampFill(scale.ramp, scale.stepOf(rate)),
+                ),
               ],
               true,
             )

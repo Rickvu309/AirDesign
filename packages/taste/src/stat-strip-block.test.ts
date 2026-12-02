@@ -176,9 +176,9 @@ describe("the stat strip", () => {
     const { texts } = drawn({})
     const sources = texts.filter(({ name }) => name.startsWith("Source"))
     expect(sources.map(({ chars }) => chars)).toEqual([
-      "Finance close pack, Q4 2026",
-      "CRM extract, December 2026",
-      "Customer survey, November 2026 (n=1,240)",
+      "Source: Finance close pack, Q4 2026",
+      "Source: CRM extract, December 2026",
+      "Source: Delivery survey, Nov 2026 (n=1,240)",
     ])
     const labels = texts.filter(({ name }) => name.startsWith("Label"))
     for (const [at, source] of sources.entries()) expect(source.box.y).toBeGreaterThan(labels[at]!.box.y)

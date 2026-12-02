@@ -1,383 +1,335 @@
 {
   "block": "stat-strip",
-  "definition": "sha256:c232b2a274365bc40fc0d018f00e659710aac5d4c6f2cd9a77187dc50c2054d3",
-  "checklist": "sha256:fe31760f9d8d94e9dc4a393cc5a8e5f8881387ce6c5d0ed89131895a4a00ef3c",
+  "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+  "checklist": "sha256:59f91fdfc3a7b8f7ac28fe91e01ba842fcd9453fae3c26d2956f1f651e703811",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures are shown: $96M, 1.9M and 4.6."
+        "evidence": "Three figures are printed across the strip: $96M, 1.9M and 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three use matching bold dark numerals and matching smaller labels."
+        "evidence": "All three use the same heavy number style and matching regular-weight labels."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "The dollar sign denotes currency, members are counted, and the rating is out of 5."
+        "evidence": "The dollar sign and M mark sales, M and ‘members’ mark the count, and ‘out of 5’ defines the rating."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label sits immediately below the number in its column."
+        "evidence": "Each description is left-aligned directly beneath its number in the same column."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "The strip uses rules above the figures and shows no icons."
+        "answer": "n/a",
+        "evidence": "The strip shows text and separator rules without icons."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "Each number has a text label and the strip has no icons."
+        "answer": "n/a",
+        "evidence": "No icons are shown alongside the three labels."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "The finance close pack, CRM extract and customer survey appear beneath their own figures."
+        "evidence": "Separate finance, CRM and survey notes sit beneath their associated figures."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels name FY26 online sales, Nordic loyalty members and average delivery rating."
+        "evidence": "The first label identifies $96M as online sales in FY26, with similarly direct labels for the other figures."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Online sales, loyalty members and delivery rating are named directly, with no competing terminology."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All three labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each metric name fits on one line without clipping."
+        "answer": "n/a",
+        "evidence": "The labels supply the measure names. The separate notes name source artifacts rather than restate the metrics."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The metric labels are set in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There is no technical figure and no shortened metric name used to squeeze a label into place."
+        "answer": "n/a",
+        "evidence": "The three rules above the numbers are separators, with no horizontal data bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal figures and labels and dark blue-gray source notes sit against white."
+        "evidence": "Dark numbers and labels stand out on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each source is named and dated: Finance close pack Q4 2026, December 2026 CRM extract and November 2026 delivery survey."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate note text contrasts with the white canvas."
       }
     },
     "consulting": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "There are three numbers in the row."
+        "evidence": "The row has three figures: sales, loyalty membership and a delivery rating."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The navy serif numerals use a common size and the three sans serif metric names share a style."
+        "evidence": "All three figures share the same large serif face, with matching sans-serif labels beneath."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M carries a dollar sign, 1.9M counts members, and 4.6 is a rating out of 5."
+        "evidence": "Sales uses $M, loyalty counts millions of members and the rating is marked out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "The sales, membership and rating labels all begin directly under their respective values."
+        "evidence": "Every label begins immediately beneath the left edge of its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "Only rules and text appear in the three columns."
+        "answer": "n/a",
+        "evidence": "No icons appear next to the values."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "The three metric names are written out and no icons appear."
+        "answer": "n/a",
+        "evidence": "The exhibit uses a text label for each figure with no icon."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column has a separate note below the label: Finance close pack, CRM extract or Customer survey."
+        "evidence": "The Q4 finance pack, December CRM extract and November survey each have a separate note."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels specify what was sold, who is counted and what was rated."
+        "evidence": "1.9M is paired with ‘Loyalty members in the Nordics’, and the other two pairings are equally direct."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The metric names use ordinary terms such as online sales and loyalty members throughout the exhibit."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All three metric names follow a horizontal baseline."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the full delivery rating label fits on one line."
+        "answer": "n/a",
+        "evidence": "The descriptions name the figures, and the adjacent notes only identify their sources."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The fine lines above the metrics are rules, with no horizontal bars encoding data."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels beneath the serif figures use sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This is a metrics strip with plainly named measures and no technical figure."
+        "answer": "n/a",
+        "evidence": "The strip contains no chart bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The labels and numerals are dark navy and the source lines are dark gray against a near-white field."
+        "evidence": "The near-black text and serif numbers are strong on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The notes identify and date the finance close pack, CRM extract and delivery survey, including the survey sample size."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Scale and shade make the dark grey source text legible against white."
       }
     },
     "editorial": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "The strip presents three figures across the cream slide."
+        "evidence": "The strip displays three large values in separate columns."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The serif numbers have matching scale and weight, with a consistent sans serif label style below them."
+        "evidence": "The same serif size and weight and same sans-serif label style apply to all three."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "Currency is marked with $, the membership count names members, and the rating label gives a scale of 5."
+        "evidence": "$96M states currency and scale, 1.9M counts members, and the 4.6 label states the scale out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each metric name shares a left edge with the value directly above it."
+        "evidence": "Each description sits below its own large number and has ample separation from the next figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No metric has an icon."
+        "answer": "n/a",
+        "evidence": "Only figures, text and thin rules are shown. There are no icons."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "Text names all three metrics below the numbers, with no icons in the row."
+        "answer": "n/a",
+        "evidence": "No labels have companion icons."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "The finance, CRM and survey notes appear separately at the base of their respective columns."
+        "evidence": "Each measure has its own source line below its description."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The sales label specifies online and FY26, the members label specifies the Nordics, and the rating label specifies delivery."
+        "evidence": "The line ‘Average delivery rating out of 5’ is directly below 4.6."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Ordinary names such as loyalty members and average delivery rating are used with no conflicting phrasing."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The metric names are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The labels fit between column boundaries, including Loyalty members in the Nordics."
+        "answer": "n/a",
+        "evidence": "No exhibit prose repeats the measure names outside their labels. The separate lines are attributions."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide contains no horizontal bar chart."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The lettering in Online sales in FY26 and the other labels is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slide presents business measures in plain language and contains no technical figure."
+        "answer": "n/a",
+        "evidence": "The figures are text, and the three upper rules are dividers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black metric text and brown-gray source notes are distinct from the cream background."
+        "evidence": "Near-black numbers and descriptions contrast with cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer under each item identifies the particular dated close pack, extract or survey."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark warm-grey source notes are distinct on cream."
       }
     },
     "midnight": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three light figures span the dark slide."
+        "evidence": "The three white figures are $96M, 1.9M and 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "$96M, 1.9M and 4.6 use the same large light number style and the labels match in size and color."
+        "evidence": "All three share a large white sans-serif number style and matching white text labels."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "The first figure is in dollars, the next counts members, and the last is scored out of 5."
+        "evidence": "The numbers and descriptions establish millions of dollars, millions of members, and a rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each white label sits directly below the number with which it shares a left edge."
+        "evidence": "Each white label sits directly under the figure in its own column."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "The dark strip shows no icons beside or above the figures."
+        "answer": "n/a",
+        "evidence": "The dark strip uses no icons."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "All metric names are written out and there are no icons."
+        "answer": "n/a",
+        "evidence": "No icons sit beside the labels."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Separate blue-gray notes name the finance close pack, CRM extract and customer survey."
+        "evidence": "Each label has an individual light-slate source note for its different dataset."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels distinguish FY26 online sales, Nordic loyalty membership and delivery rating."
+        "evidence": "The positioning links each figure directly to its sales, membership or delivery label."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels describe the business measures in ordinary language, including the scale for the rating."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Each of the three white metric labels reads left to right on one line."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full delivery rating label fits in the right-hand column."
+        "answer": "n/a",
+        "evidence": "The three metric phrases appear once as labels, with separate lines only for the source names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The thin top rules do not encode values and no horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Each metric name uses sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slide contains three business metrics and no technical figure requiring a glossary."
+        "answer": "n/a",
+        "evidence": "The horizontal lines above the figures are separators without data values."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white labels and lighter blue-gray source notes are clear against deep navy."
+        "evidence": "White figures and labels contrast strongly with deep navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The individual notes specify Finance close pack Q4 2026, CRM extract December 2026 and Delivery survey November 2026, n=1,240."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey notes are legible on deep navy."
       }
     },
     "neutral": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "The strip contains a sales figure, a membership figure and a rating."
+        "evidence": "The strip contains exactly three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The three black numbers share weight and size, and their labels share one smaller style."
+        "evidence": "The large black figures share the same sizing and face, and their labels use a consistent regular-weight style."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "The figures indicate dollars, a count of loyalty members and a score out of 5."
+        "evidence": "The labels and number symbols give $M, millions of members and a rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "The first word of each label starts under the corresponding number in its column."
+        "evidence": "A short vertical gap pairs each description with its own number, with wide space between columns."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons appear in any of the three columns."
+        "answer": "n/a",
+        "evidence": "No icons are visible in the three columns."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "Each figure has a written label and no accompanying icon."
+        "answer": "n/a",
+        "evidence": "Labels appear directly under values without icons."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "The source line below each label identifies that figure's own source and date."
+        "evidence": "Finance, CRM and survey each get a distinct note below the relevant statistic."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label names its measure and includes the applicable period, region or rating scale."
+        "evidence": "Direct placement connects $96M to online sales, 1.9M to loyalty members and 4.6 to delivery rating."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The strip uses online sales, loyalty members and delivery rating as its only names for the measures."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All metric labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The Nordic membership and delivery rating labels fit in full."
+        "answer": "n/a",
+        "evidence": "The source lines identify artifacts and do not supply alternate names for the three measures."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No labels sit beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The three metric labels are in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There is no technical figure and the names of the measures are written out."
+        "answer": "n/a",
+        "evidence": "There are no horizontal data bars beside labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black values and labels and dark gray source notes sit on white."
+        "evidence": "The black figures and descriptions clearly contrast with white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Every note identifies a dated source, from the Q4 finance close pack through the November delivery survey."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey source text stands out from white."
       }
     },
     "technical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "The row has exactly three figures: $96M, 1.9M and 4.6."
+        "evidence": "Three figures sit in one row: $96M, 1.9M and 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three figures use the same bold navy numeral style and the names below match in size and weight."
+        "evidence": "Three heavy navy figures use the same typography, with equally styled descriptions."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "The slide gives dollars for sales, members for the second count, and out of 5 for the rating."
+        "evidence": "The sales figure prints $ and M, the membership description supplies the counted unit, and the rating says out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "The three labels have the same left edges as the values immediately above them."
+        "evidence": "Labels and figures share left edges within each of the three columns."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "The only graphics around the metrics are the three fine rules."
+        "answer": "n/a",
+        "evidence": "The presentation has no icons."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "The values have written names and no icon appears alongside them."
+        "answer": "n/a",
+        "evidence": "There are no icons alongside the text descriptions."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "The Q4 finance pack, December CRM extract and November survey are listed under their own figures."
+        "evidence": "Each measure carries its own source note below it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels identify online sales, loyalty members in a specified region and an average rating for delivery."
+        "evidence": "The label directly beneath 1.9M identifies Nordic loyalty members, and both neighbouring measures are labelled the same way."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The measures use familiar names such as online sales and loyalty members, with no alternative terms elsewhere on the slide."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The three labels have level baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All three metric names, including the full rating description, fit without truncation."
+        "answer": "n/a",
+        "evidence": "The descriptions are the only measure wording. The additional text cites each source."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars representing the three values."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The metric labels have clean sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "This business strip names each measure in words and has no technical figure with compressed labels."
+        "answer": "n/a",
+        "evidence": "Thin top separators do not encode amounts as bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy lettering and dark slate source notes are legible on the pale blue-gray background."
+        "evidence": "Dark navy values and labels contrast with pale blue-grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The finance close pack and CRM extract have explicit dates, and the delivery survey includes November 2026 and n=1,240."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate citation text stands out against pale blue-grey."
       }
     }
   }

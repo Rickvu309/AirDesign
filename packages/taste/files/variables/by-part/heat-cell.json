@@ -2,6 +2,7 @@
   "part.heat-cell.edge": "{color.rule}",
   "part.heat-cell.edge.weight": "{stroke.thin}",
   "part.heat-cell.focus": "{stroke.regular}",
+  "part.heat-cell.marker.size": "{space.150}",
   "part.heat-cell.empty": "{color.ramp.empty}",
   "part.heat-cell.empty.weight": "{stroke.thin}",
   "part.heat-cell.faded": "{opacity.300}",

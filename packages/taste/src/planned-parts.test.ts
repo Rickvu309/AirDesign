@@ -41,6 +41,15 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
   ],
   bubble: [{ named: ["Training"] }],
   "resource-plan": [{ bars: "show" }],
+  "stat-strip": [
+    {
+      figures: [
+        { figure: "12", label: "Hubs", icon: "map-pin" },
+        { figure: "4", label: "Regions", icon: "map" },
+        { figure: "8", label: "Markets", icon: "globe" },
+      ],
+    },
+  ],
 }
 
 function missingParts() {

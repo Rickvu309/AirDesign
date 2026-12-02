@@ -60,10 +60,12 @@ function columnsOf(histories: readonly History[], periods: readonly string[], ki
       align: "end",
       content: ({ latest, misses }) => [
         ...(misses ? [kit.part("status-mark", { name: "Status", state: "caution" })] : []),
-        kit.part("cell", {
+        kit.part("value-label", {
           name: "Value",
           text: latest ?? "No data",
-          align: "end",
+          treatment: "table",
+          figures: "tabular",
+          align: "right",
           weight: "bold",
           emphasis: latest === undefined ? "muted" : "default",
         }),

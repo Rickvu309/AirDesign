@@ -5,13 +5,24 @@ export const tile = definePart({
   name: "tile",
   group: "container",
   tier: "simple",
-  props: { name: text("Tile"), surface: choice(["filled", "clear"], "filled"), emphasis },
+  props: { name: text("Tile"), surface: choice(["filled", "clear", "neutral"], "filled"), emphasis },
   variants: emphases,
-  settings: { fills: { default: "accent1", emphasised: "accent1", muted: "background2" } },
-  build: ({ name, surface, emphasis }, { fills }, content) => ({
+  settings: {
+    neutral: { fill: "background2", weight: "{part.tile.neutral.weight}" },
+    fills: { default: "accent1", emphasised: "accent1", muted: "background2" },
+  },
+  build: ({ name, surface, emphasis }, { fills, neutral }, content) => ({
     type: "frame",
     name,
-    props: surface === "clear" ? {} : { fills: [{ kind: "solid", color: { var: fills[emphasis] } }] },
+    props:
+      surface === "clear"
+        ? {}
+        : {
+            fills: [{ kind: "solid", color: { var: surface === "neutral" ? neutral.fill : fills[emphasis] } }],
+            ...(surface === "neutral"
+              ? { strokes: [], stroke: { weight: neutral.weight, align: "inside", dash: "solid" } }
+              : {}),
+          },
     children: content,
   }),
 })

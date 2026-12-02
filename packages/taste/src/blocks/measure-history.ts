@@ -85,7 +85,6 @@ export function readHistories(
   })
 }
 
-const hug = { w: "hug", h: "hug" } as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export function attentionKey(histories: readonly History[], note: string, kit: Kit): LayoutFrame {
@@ -100,15 +99,15 @@ export function attentionKey(histories: readonly History[], note: string, kit: K
     children: [
       ...(flagged
         ? [
-            {
-              type: "frame",
-              name: "Key: misses",
-              props: { sizing: hug, layout: { mode: "row", gap: "{space.100}", padding: flat, align: "center-left" } },
-              children: [
-                kit.part("status-mark", { name: "Key mark", state: "caution" }),
-                kit.part("label", { name: "Key words", text: "Misses its target", size: "caption", fit: "hug" }),
-              ],
-            } satisfies LayoutFrame,
+            kit.part(
+              "legend",
+              {
+                name: "Caution key",
+                sampleSize: "native",
+                entries: [{ part: "status-mark", words: "Misses its target", props: { state: "caution" } }],
+              },
+              { sizing: { w: "hug", h: "hug" } },
+            ),
           ]
         : []),
       kit.part("label", { name: "Note", text: note, size: "caption", emphasis: "muted" }),

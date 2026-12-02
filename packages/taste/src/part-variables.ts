@@ -81,6 +81,7 @@ import targetMark from "../files/variables/by-part/target-mark.json" with { type
 import thresholdLabel from "../files/variables/by-part/threshold-label.json" with { type: "json" }
 import tick from "../files/variables/by-part/tick.json" with { type: "json" }
 import tickBox from "../files/variables/by-part/tick-box.json" with { type: "json" }
+import tile from "../files/variables/by-part/tile.json" with { type: "json" }
 import timeAxis from "../files/variables/by-part/time-axis.json" with { type: "json" }
 import titledBox from "../files/variables/by-part/titled-box.json" with { type: "json" }
 import track from "../files/variables/by-part/track.json" with { type: "json" }
@@ -171,6 +172,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "threshold-label": thresholdLabel,
   tick,
   "tick-box": tickBox,
+  tile,
   "time-axis": timeAxis,
   "titled-box": titledBox,
   track,

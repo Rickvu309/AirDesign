@@ -1,21 +1,315 @@
 {
   "block": "financial-table",
-  "definition": "sha256:4a405661bde5788315997eada487a1477e6bb08d0fb87f2f3bbb8704885429d1",
-  "checklist": "sha256:94bfd41fa93148e3b5d071cb046d249fc5a7f75eb235d89338cec0e39f97cd80",
+  "definition": "sha256:1c23c6cf7822672c4f1d5f6d730dba3f99fe2393fcfa5a44d6fd37bf02dc8293",
+  "checklist": "sha256:2f8949b2469231d3ead69f2d602565dc59f7af15421cb2d1f805920b68a53185",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "financial-table-order": {
         "answer": "yes",
-        "evidence": "Net sales, cost of sales, gross profit, opex, operating profit, tax, net income; each subtotal below its lines."
+        "evidence": "Net sales, cost of sales, gross profit, S&A, R&D, operating profit, income tax, net income run in statement order; 26.9-15.8-7.2=3.9 and 3.9-1.0=2.9 foot."
       },
       "financial-table-subtotals": {
         "answer": "yes",
-        "evidence": "Gross profit, operating profit and net income are bold; net income has a rule above."
+        "evidence": "Gross profit, operating profit and net income are bold, and net income has a dark rule above it."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23, FY24, FY25 sit in three parallel right-aligned columns under distinct headers."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' is stated once at the top-left header; no per-share exception occurs."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Cost of sales, S&A, R&D and income tax are indented under bold subtotal lines."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Every deduction is in parentheses, e.g. (24.6), (15.8), (1.0); no minus signs mixed in."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels like 'Gross profit' and 'Income tax' name the line each number belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says 'Operating profit' and the row is labelled 'Operating profit'; same term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a text table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate row labels on white are far above 4.5:1; grey-blue header labels still read clearly."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns drawn."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives use parentheses consistently."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are in USD millions to one decimal, at most three digits (e.g. 61.2)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on white background, high contrast."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives Northwind Tools plc, income statement, actual, fiscal years to 31 March; USD millions in header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate subtitle on white, well over 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Line-item text cells are left-aligned in the first column."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text is dark on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'Northwind Tools income statement (simulated)' as the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey source line on white reads comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Lines run net sales to net income in statement order; each subtotal sits below the lines it sums and the figures foot."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Gross profit, operating profit, net income in bold; heavy rule above net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23, FY24, FY25 as three parallel columns with their own headers."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' appears once in the header row."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Detail lines are indented beneath bold subtotals."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "All deductions shown in parentheses."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row label names its statement line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Operating profit' in the title matches the row label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black labels and mid-grey header labels on white pass 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Parentheses used for every negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal in USD millions, three digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on white."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names Northwind Tools plc, income statement, actual, fiscal years to 31 March; USD millions in header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and grey subtitle on white, high contrast."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Line-item labels are left-aligned."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer rows or columns, only row rules."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark cell text on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names the Northwind Tools income statement."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white is about 5.7:1."
+      }
+    },
+    "editorial": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Statement order kept; gross profit 26.9, operating profit 3.9 and net income 2.9 foot from the lines above."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Bold gross profit, operating profit, net income; dark rule above net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "Three parallel FY23, FY24, FY25 columns with headers."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' stated once in the header cell."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented detail lines below bold subtotal rows."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Parentheses on every deduction, none with minus signs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels name each statement line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'Operating profit' equals the row label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and warm grey headers on cream pass 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives in parentheses."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal in millions, max three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on cream."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives company, statement, actual scenario and fiscal years; USD millions in header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title, warm grey subtitle on cream, above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Line labels left-aligned."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream cells."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Northwind Tools income statement dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source text on cream is above 4.5:1."
+      }
+    },
+    "midnight": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Lines follow statement order and subtotals foot (30.3 = 56.4-26.1)."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "White bold subtotals; bright rule above net income."
       },
       "financial-table-periods": {
         "answer": "yes",
@@ -23,505 +317,283 @@
       },
       "financial-table-units": {
         "answer": "yes",
-        "evidence": "'USD millions' stated once in the header; no exceptions."
+        "evidence": "'USD millions' stated once in the header."
       },
       "financial-table-hierarchy": {
         "answer": "yes",
-        "evidence": "Detail lines are indented and subtotals flush left in bold."
+        "evidence": "Indented detail rows under bold subtotals."
       },
       "financial-table-negatives": {
         "answer": "yes",
-        "evidence": "All deductions in parentheses."
+        "evidence": "Parentheses for all deductions."
       },
-      "cell-numeric-alignment": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbers share a right edge in each column."
+        "evidence": "Row labels name each line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Operating profit' consistent between title and row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light blue-grey headers on dark navy are well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Parentheses throughout."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal in millions."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark navy."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names company, statement, actual, fiscal years; USD millions in header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy pass 4.5:1."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Row labels left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All values to one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one appears."
+        "evidence": "Text cells left-aligned."
       },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
-      },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white."
+        "evidence": "Light text on dark navy cells."
       },
-      "header-present": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "Bold title 'Operating profit nearly doubled in two years'."
+        "evidence": "Names the Northwind Tools income statement."
       },
-      "header-finding": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Operating profit goes 3.9 to 7.6, nearly double."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with operating profit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives company, statement, actual and fiscal years to 31 March."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Northwind Tools plc, USD millions and FY23 to FY25 actual are all shown."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white."
-      }
-    },
-    "consulting": {
-      "financial-table-order": {
-        "answer": "yes",
-        "evidence": "Standard income statement order with subtotals below their lines."
-      },
-      "financial-table-subtotals": {
-        "answer": "yes",
-        "evidence": "Subtotals bold; net income ruled."
-      },
-      "financial-table-periods": {
-        "answer": "yes",
-        "evidence": "FY23 to FY25 parallel columns."
-      },
-      "financial-table-units": {
-        "answer": "yes",
-        "evidence": "'USD millions' once at top left."
-      },
-      "financial-table-hierarchy": {
-        "answer": "yes",
-        "evidence": "Indented detail lines under bold subtotals."
-      },
-      "financial-table-negatives": {
-        "answer": "yes",
-        "evidence": "Deductions consistently in brackets."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right-aligned columns."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal everywhere."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Operating profit 3.9 to 7.6."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Operating profit first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives company, statement, actual, fiscal years."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Entity, USD millions, FY23-FY25 actual shown."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark title, grey subtitle on white."
-      }
-    },
-    "editorial": {
-      "financial-table-order": {
-        "answer": "yes",
-        "evidence": "Statement order with subtotals under lines."
-      },
-      "financial-table-subtotals": {
-        "answer": "yes",
-        "evidence": "Bold subtotals and ruled net income."
-      },
-      "financial-table-periods": {
-        "answer": "yes",
-        "evidence": "FY23 to FY25 parallel columns."
-      },
-      "financial-table-units": {
-        "answer": "yes",
-        "evidence": "'USD millions' once."
-      },
-      "financial-table-hierarchy": {
-        "answer": "yes",
-        "evidence": "Indented detail lines."
-      },
-      "financial-table-negatives": {
-        "answer": "yes",
-        "evidence": "Brackets for all deductions."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Shared right edges."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Operating profit 3.9 to 7.6."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Operating profit first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Company, statement, actual, fiscal years in subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Entity, unit and periods all identifiable."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and grey subtitle on cream."
-      }
-    },
-    "midnight": {
-      "financial-table-order": {
-        "answer": "yes",
-        "evidence": "Statement order with subtotals under lines."
-      },
-      "financial-table-subtotals": {
-        "answer": "yes",
-        "evidence": "Bold subtotals and light rule above net income."
-      },
-      "financial-table-periods": {
-        "answer": "yes",
-        "evidence": "FY23 to FY25 parallel columns."
-      },
-      "financial-table-units": {
-        "answer": "yes",
-        "evidence": "'USD millions' once."
-      },
-      "financial-table-hierarchy": {
-        "answer": "yes",
-        "evidence": "Indented details under bold subtotals."
-      },
-      "financial-table-negatives": {
-        "answer": "yes",
-        "evidence": "Brackets for deductions."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right-aligned numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left-aligned labels."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White text on near-black navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Operating profit 3.9 to 7.6."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Operating profit first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has company, statement, actual, years."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Entity, unit, periods all shown."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark."
+        "evidence": "Light grey-blue source line on dark navy is above 4.5:1."
       }
     },
     "neutral": {
       "financial-table-order": {
         "answer": "yes",
-        "evidence": "Statement order with subtotals under lines."
+        "evidence": "Statement order retained; subtotals follow the lines they sum and foot."
       },
       "financial-table-subtotals": {
         "answer": "yes",
-        "evidence": "Bold subtotals and ruled net income."
+        "evidence": "Bold subtotals and a dark rule above net income."
       },
       "financial-table-periods": {
         "answer": "yes",
-        "evidence": "FY23 to FY25 parallel columns."
+        "evidence": "FY23-FY25 in three aligned columns with headers."
       },
       "financial-table-units": {
         "answer": "yes",
-        "evidence": "'USD millions' once."
+        "evidence": "'USD millions' once in the header row."
       },
       "financial-table-hierarchy": {
         "answer": "yes",
-        "evidence": "Indented detail lines."
+        "evidence": "Indented detail lines under bold section subtotals."
       },
       "financial-table-negatives": {
         "answer": "yes",
-        "evidence": "Brackets for all deductions."
+        "evidence": "All deductions in parentheses."
       },
-      "cell-numeric-alignment": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Shared right edges."
+        "evidence": "Row labels name each statement line."
       },
-      "cell-text-alignment": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Left-aligned labels."
+        "evidence": "Title and row both say 'Operating profit'."
       },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
-      "cell-leading-zero": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "No sub-one decimals."
+        "evidence": "Black labels and grey headers on white pass 4.5:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
       },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
       },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
-      "header-finding": {
+      "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "Operating profit 3.9 to 7.6."
+        "evidence": "Parentheses for every negative."
       },
-      "header-length": {
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "One decimal, three digits maximum."
       },
-      "header-front-loaded": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Operating profit first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Company, statement, actual, years given."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Black numerals on white."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Entity, unit, periods identifiable."
+        "evidence": "Subtitle gives company, statement, actual, fiscal years; USD millions in header."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and grey subtitle on white."
+        "evidence": "Black title and grey subtitle on white."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text labels left-aligned."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white cells."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Northwind Tools income statement."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source on white is about 5.7:1."
       }
     },
     "technical": {
       "financial-table-order": {
         "answer": "yes",
-        "evidence": "Statement order with subtotals under lines."
+        "evidence": "Statement order kept; gross profit, operating profit and net income foot (3.9-1.0=2.9)."
       },
       "financial-table-subtotals": {
         "answer": "yes",
-        "evidence": "Bold subtotals and ruled net income."
+        "evidence": "Bold subtotals, dark rule above net income."
       },
       "financial-table-periods": {
         "answer": "yes",
-        "evidence": "FY23 to FY25 parallel columns."
+        "evidence": "FY23, FY24, FY25 columns in parallel with headers."
       },
       "financial-table-units": {
         "answer": "yes",
-        "evidence": "'USD millions' once."
+        "evidence": "'USD millions' stated once in header."
       },
       "financial-table-hierarchy": {
         "answer": "yes",
-        "evidence": "Indented details under bold subtotals."
+        "evidence": "Detail lines indented beneath bold subtotals."
       },
       "financial-table-negatives": {
         "answer": "yes",
-        "evidence": "Brackets for deductions."
+        "evidence": "Parentheses on all deductions."
       },
-      "cell-numeric-alignment": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Right-aligned columns."
+        "evidence": "Row labels identify each line."
       },
-      "cell-text-alignment": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Left-aligned labels."
+        "evidence": "'Operating profit' in title and row."
       },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal throughout."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
-      "cell-leading-zero": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "No sub-one decimals."
+        "evidence": "Dark navy labels and slate headers on off-white pass 4.5:1."
       },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "No spacer rows."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
       },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
       },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on near-white."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
-      "header-finding": {
+      "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "Operating profit 3.9 to 7.6."
+        "evidence": "Negatives all in parentheses."
       },
-      "header-length": {
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "One decimal in millions."
       },
-      "header-front-loaded": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Operating profit first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Company, statement, actual, years given."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Dark navy numerals on off-white."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Entity, unit, periods identifiable."
+        "evidence": "Subtitle names company, statement, actual and fiscal years; USD millions in header."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title, slate subtitle on near-white."
+        "evidence": "Dark navy title and slate subtitle on off-white."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels left-aligned."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on off-white cells."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Northwind Tools income statement."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source line on off-white is above 4.5:1."
       }
     }
   }

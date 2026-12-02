@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, right } from "./testing/drawn-chart.js"
+import { sampleOf } from "./testing/samples.js"
 
 const numbersIn = (d: string) => [...d.matchAll(/-?[0-9.]+/g)].map(([each]) => Number(each))
 const arcRadii = (d: string) => [...d.matchAll(/A([0-9.]+) ([0-9.]+) /g)].map(([, rx, ry]) => [Number(rx), Number(ry)])
@@ -13,6 +14,14 @@ const fillEnd = (chart: ReturnType<typeof drawn>) => {
 }
 
 describe("the gauge block", () => {
+  it("names the county and period for the reported reading and target", () => {
+    const chart = drawn("gauge", sampleOf("gauge"))
+    expect(chart.text("Subtitle").chars).toContain("Buckinghamshire")
+    expect(chart.text("Subtitle").chars).toContain("year to June 2025")
+    expect(chart.text("Value").chars).toBe("48.2%")
+    expect(chart.text("Comparison").chars).toBe("Target 50.9%")
+  })
+
   it("fills a round half arc from the minimum on a light track and prints the value large inside it", () => {
     const chart = drawn("gauge", {})
     const dial = chart.at("Dial")

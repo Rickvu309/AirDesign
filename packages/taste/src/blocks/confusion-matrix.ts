@@ -4,6 +4,7 @@ import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { heatReading } from "./heat-reading.js"
 import { heatScale } from "./heat-scale.js"
 import { none, ruledGrid, stacked, type RuledRow } from "./table.js"
 
@@ -132,12 +133,13 @@ export const confusionMatrix = defineBlock({
               },
             },
             children: [
-              kit.part("heat-cell", {
-                name: `${count === null ? "Unreported" : "Count"}: ${label} / ${classes[col]}`,
-                value: count === null ? "n/a" : integer.format(count),
-                emphasis: "emphasised",
-                fill: count === null ? "missing" : rampFill(scale.ramp, scale.stepOf(count)),
-              }),
+              heatReading(
+                kit,
+                `${count === null ? "Unreported" : "Count"}: ${label} / ${classes[col]}`,
+                count === null ? "n/a" : integer.format(count),
+                count === null ? "missing" : rampFill(scale.ramp, scale.stepOf(count)),
+                "emphasised",
+              ),
             ],
           })),
         ],

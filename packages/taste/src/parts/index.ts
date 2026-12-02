@@ -217,7 +217,7 @@ export function kitFor(
   {
     variables = variablesOf(newDeckTheme, formats[0]!.size),
     used = () => {},
-  }: { readonly variables?: Variables; readonly used?: (part: string, owner: string) => void } = {},
+  }: { readonly variables?: Variables; readonly used?: (part: string, owner: string, props: unknown) => void } = {},
 ): Kit {
   return {
     number: (reference) => numberVariable(variables, reference.slice(1, -1)),
@@ -231,7 +231,7 @@ export function kitFor(
       if (holds && part.group !== "container") throw new Error(`${owner.name}: ${name} holds no content`)
       const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
       checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
-      used(name, owner.name)
+      used(name, owner.name, props)
       const node = part.build(props, kitFor(part, { variables, used }), children)
       if (layout !== undefined && node.props?.layout !== undefined)
         throw new Error(`${owner.name}: ${name} lays out its own content`)

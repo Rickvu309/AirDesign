@@ -1,4 +1,6 @@
 {
+  "part.range-bar.candle.flatWeight": "{part.reference-line.weight}",
+  "part.range-bar.candle.weight": "{part.highlight.weight}",
   "part.range-bar.fade.start": 0.5,
   "part.range-bar.gap": "{space.050}",
   "part.range-bar.radius": "{radius.small}",

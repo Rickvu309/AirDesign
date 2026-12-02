@@ -229,12 +229,10 @@ function axisOffenders({ file, source }: Source): string[] {
 }
 
 const valueAxisDebt = [
-  "blocks/candlestick.ts: valueTicks",
   "blocks/chart.ts: gridline",
   "blocks/chart.ts: tick",
   "blocks/chart.ts: tick",
   "blocks/fan-chart.ts: valueTicks",
-  "blocks/forest-plot.ts: tick",
   "blocks/gap-analysis.ts: acrossLabels",
   "blocks/interval-plot.ts: tick",
   "blocks/mekko.ts: tick",

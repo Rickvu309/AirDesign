@@ -1,7 +1,7 @@
 {
   "block": "sensitivity-table",
   "definition": "sha256:7d7ba8009e40fd29cf610714142e897bda0f8a7f15a1f8d0f52789c14b4f06ce",
-  "checklist": "sha256:635c1c42cf09ac2328f48a99d86a8402d80b40fe739cd3f5c9576c8749c9a8d1",
+  "checklist": "sha256:8f4e57a0d8b51b1fd6916bce4a4d288c5103f3952c41e97a9f1e25a214cd0937",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -11,709 +11,349 @@
     "clinical": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Rows labelled Discount rate, % (7.0-9.0); columns under Perpetuity growth rate, % (1.0-3.0)."
+        "evidence": "'Discount rate, %' down the rows and 'Perpetuity growth rate, %' across the columns."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "All 25 intersections show a value per share; none blank."
+        "evidence": "All 25 intersections hold a per-share value, e.g. 8.0 and 2.0 gives 39.20."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "Rows rise 7.0 to 9.0 and columns rise 1.0 to 3.0 in even steps."
+        "evidence": "Rows 7.0 to 9.0 and columns 1.0 to 3.0 both ascend."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "Both headings carry %, subtitle says Equity value per share, US$."
+        "evidence": "Both headers carry %, subtitle says equity value per share, US$."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "Blue outline on 39.20 plus bold, caption 'Base case outlined'; value readable without colour."
+        "evidence": "Base case cell outlined and bold, with 'Base case outlined' note; 39.20 readable without colour."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
-        "evidence": "One result (equity value per share) across the discount-by-growth grid."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Numbers in each column share a right edge under the right-aligned headers."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No ordinary text cells; row labels are numeric and the 'Discount rate' header is left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Every result has two decimals; every axis value one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No value below one appears."
+        "evidence": "The grid varies two assumptions for one result, equity value per share."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows separated by thin rules, no empty rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values in the grid."
+        "evidence": "Rows separated by hairlines; no empty rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; grey header text still clearly legible."
+        "evidence": "Dark numerals on white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold headline above the table."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline says base case $39.20, $36.18 at 8.5% discount rate; both are in the grid."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Northwind's base case $39.20 a share."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, company and 2025 year-end valuation; no geography applies."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle gives unit US$, measure equity value per share, Northwind Tools, 2025 year-end."
+        "evidence": "Dark values on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and mid-grey subtitle on white."
+        "evidence": "Black title and slate headers on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis labels Discount rate and Perpetuity growth rate sit clearly over their values."
+        "evidence": "Axis headers name both assumptions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline's 'discount rate' matches the row label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Title's 'discount rate' matches the row header."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels are right-aligned to a common edge anyway."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations beyond % and US$."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey labels on white are readable at large size."
+        "evidence": "Slate header labels and dark row labels on white."
       }
     },
     "consulting": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Discount rate, % down the rows; Perpetuity growth rate, % across columns."
+        "evidence": "Discount rate on rows, perpetuity growth rate across columns, both labelled."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "Every one of 25 cells holds a number."
+        "evidence": "Every intersection has a value."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "7.0 to 9.0 down, 1.0 to 3.0 across, ascending."
+        "evidence": "Both series ascend."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "% in both headings, US$ per share in the subtitle."
+        "evidence": "% on both headers and US$ per share in subtitle."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "Blue box and bold on 39.20, caption 'Base case outlined'."
+        "evidence": "Blue outline and bold on 39.20, explained by 'Base case outlined'."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
-        "evidence": "Single result, equity value per share, across the grid."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Decimals line up on a shared right edge per column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No text body cells; header label left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Two decimals throughout the results."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one shown."
+        "evidence": "One result, equity value per share."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline row dividers only, no blank rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
+        "evidence": "No empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black numbers on white."
+        "evidence": "Black numerals on white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold headline at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states $39.20 base and $36.18 at 8.5%, both visible."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key base-case value comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, company, period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "US$, equity value per share, Northwind Tools, 2025 year-end in subtitle."
+        "evidence": "Black values on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline, grey subtitle on white."
+        "evidence": "Dark title and grey headers on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis titles clearly name each assumption."
+        "evidence": "Both axes named."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Discount rate' used in headline and label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "'Discount rate' used in title and header."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a right edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only % and US$."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey axis titles readable on white."
+        "evidence": "Grey header labels about 5.7:1 on white."
       }
     },
     "editorial": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Discount rate, % on rows and Perpetuity growth rate, % on columns."
+        "evidence": "Two labelled assumption series, rows and columns."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "All intersections filled with values."
+        "evidence": "All intersections show a value."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "Both axes ascend in steps of 0.5."
+        "evidence": "Ascending on both dimensions."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "Headings show %, subtitle shows US$ equity value per share."
+        "evidence": "% in headers, US$ per share in subtitle."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "Rust outline and bold on 39.20 with 'Base case outlined' note."
-      },
-      "sensitivity-table-focus": {
-        "answer": "yes",
-        "evidence": "One outcome measure across the assumption pairs."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align in every column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No text column besides left-aligned header."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All results two decimals."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values under one."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Only thin rules between rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Nothing missing."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold headline above subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline's $39.20 and $36.18 (8.5% row, 2.0 column) appear in the grid."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with base case value."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, company, period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not applicable, no diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Unit, measure and valuation date given in subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headline; grey-brown subtitle readable on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles name the assumptions."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Discount rate' consistent between headline and axis."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text only."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey header text on cream is legible at this size."
-      }
-    },
-    "midnight": {
-      "sensitivity-table-assumptions": {
-        "answer": "yes",
-        "evidence": "Discount rate, % rows; Perpetuity growth rate, % columns."
-      },
-      "sensitivity-table-outcome": {
-        "answer": "yes",
-        "evidence": "Every cell has a value."
-      },
-      "sensitivity-table-order": {
-        "answer": "yes",
-        "evidence": "Ascending 7.0-9.0 and 1.0-3.0."
-      },
-      "sensitivity-table-units": {
-        "answer": "yes",
-        "evidence": "% in both headings, US$ in subtitle."
-      },
-      "sensitivity-table-highlight": {
-        "answer": "yes",
-        "evidence": "Light-blue outline plus bold on 39.20, caption 'Base case outlined'."
+        "evidence": "Rust outline and bold on 39.20, noted below."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
         "evidence": "Single result across the grid."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Shared right edges per column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No text body cells; header left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Two decimals in all results."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Dividers only, no empty rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "evidence": "No empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White numbers on dark navy."
+        "evidence": "Dark text on cream."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White bold headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline values 39.20 and 36.18 appear in the grid."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Base case value leads."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, company and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "US$, equity value per share, 2025 year-end stated."
+        "evidence": "Dark values on cream."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and light blue-grey subtitle on dark navy."
+        "evidence": "Near-black title and warm grey headers on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis titles are clear."
+        "evidence": "Axis labels name assumptions."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same 'discount rate' term in headline and label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "'Discount rate' consistent."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue-grey axis titles on dark navy are readable."
+        "evidence": "Warm grey header labels on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "Rows are discount rate, columns perpetuity growth rate, both labelled."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "All 25 cells filled."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "Ascending on both axes."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "% on headers, US$ per share in subtitle."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "Blue outline and bold on 39.20 with 'Base case outlined' note."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "One result measure."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark navy."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values on dark navy."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue headers on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axes named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue labels on dark navy above 4.5:1."
       }
     },
     "neutral": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Discount rate, % down rows; Perpetuity growth rate, % across."
+        "evidence": "Two named assumption series."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "All 25 intersections show values."
+        "evidence": "Every intersection has a value."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "Both dimensions ascend evenly."
+        "evidence": "Ascending both ways."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "% on both axes, US$ per share in subtitle."
+        "evidence": "% and US$ per share stated."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "Blue outline and bold on 39.20 with caption."
+        "evidence": "Outlined and bold 39.20 with note."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
-        "evidence": "One measure, equity value per share."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align per column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No ordinary text cells; header left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Two decimals throughout."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values under one."
+        "evidence": "Single result."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row rules only."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Nothing missing."
+        "evidence": "No spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Black on white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold headline present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline figures visible in the table."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key base-case number comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, company, period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle states unit, measure and period."
+        "evidence": "Black values on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark headline, grey subtitle on white."
+        "evidence": "Black title and grey headers on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis titles name the assumptions."
+        "evidence": "Axes named."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent 'discount rate'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Consistent term."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey axis titles readable on white."
+        "evidence": "Grey header labels on white about 5.7:1."
       }
     },
     "technical": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Discount rate, % rows; Perpetuity growth rate, % columns."
+        "evidence": "Rows and columns each labelled with an assumption."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "Each intersection holds a value."
+        "evidence": "All intersections have values."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "Ascending along both axes."
+        "evidence": "Ascending along both dimensions."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "% in headings; US$ equity value per share in subtitle."
+        "evidence": "% on headers, US$ per share in subtitle."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "Navy outline and bold on 39.20, 'Base case outlined' caption."
+        "evidence": "Blue outline and bold 39.20, explained below the grid."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
-        "evidence": "Single outcome across assumption pairs."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Columns right-aligned to shared edge."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "No text body cells; header left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Two decimals everywhere."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values under one."
+        "evidence": "One result for the whole grid."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules only, no blank rows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "evidence": "No empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on near-white."
+        "evidence": "Dark text on off-white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold headline at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "39.20 and 36.18 are visible in the grid as stated."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "15 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with base case value."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, company, period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Unit, measure, period in subtitle."
+        "evidence": "Dark values on off-white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark headline and slate subtitle on near-white."
+        "evidence": "Dark title and slate headers on off-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis titles are clear."
+        "evidence": "Axes named."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Discount rate' matches across headline and label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Consistent term."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate axis titles readable on near-white."
+        "evidence": "Slate headers on off-white above 4.5:1."
       }
     }
   }

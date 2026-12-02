@@ -1,6 +1,7 @@
 {
+  "part.rule.faded": "{opacity.200}",
+  "part.rule.total.weight": "{part.header-row.weight}",
   "part.rule.weight.default": "{stroke.thin}",
   "part.rule.weight.emphasised": "{stroke.heavy}",
-  "part.rule.weight.muted": "{stroke.thin}",
-  "part.rule.faded": "{opacity.200}"
+  "part.rule.weight.muted": "{stroke.thin}"
 }

@@ -1,383 +1,335 @@
 {
   "block": "stat-strip",
-  "definition": "sha256:c232b2a274365bc40fc0d018f00e659710aac5d4c6f2cd9a77187dc50c2054d3",
-  "checklist": "sha256:fe31760f9d8d94e9dc4a393cc5a8e5f8881387ce6c5d0ed89131895a4a00ef3c",
+  "definition": "sha256:52d1ab16a99990df7da62831c4f682a3f21fc7d6eae7cb9e55d37080100eb1e5",
+  "checklist": "sha256:59f91fdfc3a7b8f7ac28fe91e01ba842fcd9453fae3c26d2956f1f651e703811",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures in a row: $96M, 1.9M, 4.6, each under its own rule line."
+        "evidence": "Three figures ($96M, 1.9M, 4.6) in the strip."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three numbers are the same large bold sans size and colour; labels and source lines match across columns."
+        "evidence": "All three numbers share one bold size and style, and all labels share one size."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M carries currency and M; 1.9M is named 'Loyalty members'; 4.6 is 'out of 5' in its label."
+        "evidence": "$96M carries currency and M; 1.9M is described as 'Loyalty members'; 4.6 is 'rating out of 5'."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label sits directly under its number inside a 528px column, with 48px gaps between columns."
+        "evidence": "Each label sits directly under its own figure, about 40 px away, far from neighbouring figures."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons are shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons are shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each figure has its own grey source line: Finance close pack Q4 2026, CRM extract December 2026, Customer survey November 2026."
+        "evidence": "Each figure has its own source line: Finance close pack, CRM extract, Delivery survey."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels 'Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5' name what each number counts."
+        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' name their figures."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words (sales, members, rating); no conflicting exhibit text on the slide."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long enough to need shortening; none is truncated."
+        "evidence": "Labels use plain terms consistent with their source lines (sales/Finance, members/CRM, delivery rating/Delivery survey)."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on the slide, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are in a sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26, CRM, Q4 and n= appear; they are standard and none looks invented to fit."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate labels and slate-grey source lines on white are well above 4.5:1."
+        "evidence": "Near-black labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each source line names a particular dataset and date, e.g. 'Delivery survey, Nov 2026 (n=1,240)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 6:1."
       }
     },
     "consulting": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures: $96M, 1.9M, 4.6, in three columns."
+        "evidence": "Three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The three serif numbers share one size and navy colour; labels and sources match across columns."
+        "evidence": "All three serif numbers share one size and style; labels equal."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M shows currency; members and 'out of 5' appear in the labels of the other two."
+        "evidence": "$96M, 1.9M members, rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label and source line sits directly under its own number within its column."
+        "evidence": "Each label sits directly under its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons shown; rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons shown; rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column ends with its own source line (Finance close pack, CRM extract, Customer survey n=1,240)."
+        "evidence": "Each figure has its own source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label states what is counted: online sales, loyalty members, delivery rating."
+        "evidence": "Labels name what each figure counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms used; no other exhibit text to conflict."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels fit on one line, nothing truncated."
+        "evidence": "Labels consistent with source lines."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide; does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "FY26, CRM, Q4, n= are conventional; no invented abbreviation."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy labels and mid-grey source text on white clear 4.5:1."
+        "evidence": "Near-black labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each names a dataset and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "editorial": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures across the cream slide: $96M, 1.9M, 4.6."
+        "evidence": "Three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "Numbers are identical in size and serif style, labels identical sans; none stands out."
+        "evidence": "All three serif numbers share one size and style; labels equal."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M has currency; 'Loyalty members' and 'out of 5' give the units for the other two."
+        "evidence": "$96M, 1.9M members, rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Label and source sit directly under each number, left-aligned with it."
+        "evidence": "Each label sits directly under its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each figure has its own source line beneath its label."
+        "evidence": "Each figure has its own source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels name online sales, loyalty members and delivery rating clearly."
+        "evidence": "Labels name what each figure counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording; no conflicting text elsewhere."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; all labels fit one line."
+        "evidence": "Labels consistent with source lines."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY26, CRM, Q4, n= appear, all standard."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black labels and warm grey sources on cream are comfortably above 4.5:1."
+        "evidence": "Near-black labels on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each names a dataset and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5:1."
       }
     },
     "midnight": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures on the navy slide: $96M, 1.9M, 4.6."
+        "evidence": "Three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three white numbers share one size and weight; labels and source lines match."
+        "evidence": "All three white numbers share one size and style; labels equal."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "Currency on $96M; members and 'out of 5' stated in labels."
+        "evidence": "$96M, 1.9M members, rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label sits right under its number, with wide gaps between columns."
+        "evidence": "Each label sits directly under its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column has its own source line in muted blue-grey."
+        "evidence": "Each figure has its own source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels say what each figure measures."
+        "evidence": "Labels name what each figure counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms; nothing contradicting them."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No truncation or overly long label."
+        "evidence": "Labels consistent with source lines."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "FY26, CRM, Q4, n= are standard, none invented."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels and light blue-grey source text on dark navy are well above 4.5:1."
+        "evidence": "White labels on dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each names a dataset and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 6:1."
       }
     },
     "neutral": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures: $96M, 1.9M, 4.6."
+        "evidence": "Three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "Same size, weight and colour for all three numbers; labels and sources are uniform."
+        "evidence": "All three numbers share one size and style; labels equal."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M carries currency; the other two give members and 'out of 5' in labels."
+        "evidence": "$96M, 1.9M members, rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label directly below its number, left-aligned in its own column."
+        "evidence": "Each label sits directly under its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each figure carries its own grey source line."
+        "evidence": "Each figure has its own source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clearly name what is counted."
+        "evidence": "Labels name what each figure counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording, no conflict."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels all fit on one line."
+        "evidence": "Labels consistent with source lines."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; sans serif used."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "FY26, CRM, Q4, n= are standard abbreviations."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and mid-grey sources on white pass 4.5:1."
+        "evidence": "Near-black labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each names a dataset and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "technical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three figures: $96M, 1.9M, 4.6 on an off-white slide."
+        "evidence": "Three figures."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "Numbers are the same bold size and navy colour; label and source styles match."
+        "evidence": "All three navy numbers share one size and style; labels equal."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M shows currency; 'members' and 'out of 5' sit in the labels."
+        "evidence": "$96M, 1.9M members, rating out of 5."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Label and source directly under each number in its own column."
+        "evidence": "Each label sits directly under its own figure."
       },
       "strip-icons-one-set": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-icons-labelled": {
-        "answer": "yes",
-        "evidence": "No icons shown."
+        "answer": "n/a",
+        "evidence": "No icons are shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column has its own source line, e.g. Customer survey, November 2026 (n=1,240)."
+        "evidence": "Each figure has its own source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels state sales, loyalty members and delivery rating plainly."
+        "evidence": "Labels name what each figure counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms; no other text to conflict."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; nothing truncated."
+        "evidence": "Labels consistent with source lines."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "FY26, CRM, Q4, n= are conventional, none made up to fit."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels and slate-grey sources on near-white are above 4.5:1."
+        "evidence": "Dark labels on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each names a dataset and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white about 6:1."
       }
     }
   }

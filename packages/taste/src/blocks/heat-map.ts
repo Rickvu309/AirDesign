@@ -15,6 +15,7 @@ import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 import { heatScale } from "./heat-scale.js"
 import { none as flat, tableGrid } from "./table.js"
 
@@ -134,10 +135,7 @@ export const heatMap = defineBlock({
     ),
     suffix: text("%", suffixMeaning),
     note: text("", noteMeaning),
-    source: text(
-      "GP practice vaccination records, October 2025 to March 2026",
-      'text naming the dataset, publication or survey behind the values, written after "Source:", or "" for none',
-    ),
+    source: sourceProperty,
   },
   variants: [],
   forms: ["large", "regular"],
@@ -252,22 +250,10 @@ export const heatMap = defineBlock({
       },
       children: [kit.part("color-scale", { ramp, labels: "steps", ranges: ranges.map(range) })],
     })
-    const cited = source.trim().replace(/^source:\s*/iu, "")
     return {
       ...frame,
       props: { ...frame.props, sizing: { w: "fixed", h: "hug" } },
-      children: [
-        ...frame.children,
-        ...(cited === ""
-          ? []
-          : [
-              kit.part(
-                "label",
-                { name: "Source", text: `Source: ${cited}`, size: "caption", emphasis: "muted" },
-                { sizing: { w: "fill", h: "hug" } },
-              ),
-            ]),
-      ],
+      children: [...frame.children, ...sourceLine(kit, source)],
     }
   },
   advice: "Keep the rows the title is about, group the rest under named headings, or split the grid across slides.",
