@@ -83,6 +83,23 @@ describe("Aira's tools", () => {
 })
 
 describe("readTurn", () => {
+  it("retains source files on the user message across tool calls", () => {
+    const document = {
+      type: "document",
+      title: "Quarterly results.csv",
+      source: { type: "text", media_type: "text/plain", data: "Quarter,Revenue\nQ3,4200000" },
+    }
+    const image = { type: "image", source: { type: "base64", media_type: "image/webp", data: "UklGRg==" } }
+    const withSources = { role: "user", content: [document, image, { type: "text", text: ask.content }] }
+    const messages = [withSources, reading, readAnswer]
+    expect(readTurn({ deck, messages })).toEqual({ ok: true, deck, messages })
+    expect(readTurn({ deck, messages: [{ role: "user", content: [document] }] })).toMatchObject({ ok: true })
+    refused([{ role: "user", content: Array.from({ length: 6 }, () => document) }])
+    refused([{ role: "user", content: [{ ...document, source: { ...document.source, data: "\\".repeat(50_000) } }] }])
+    refused([{ role: "user", content: [{ ...image, source: { ...image.source, media_type: "image/svg+xml" } }] }])
+    refused([{ role: "user", content: [{ ...image, source: { type: "url", url: "https://example.com/asset" } }] }])
+  })
+
   it("reads the person's text as the first turn of a run", () => {
     expect(readTurn({ deck, messages: [ask] })).toEqual({ ok: true, deck, messages: [ask] })
   })

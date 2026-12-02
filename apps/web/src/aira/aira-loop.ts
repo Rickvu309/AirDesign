@@ -19,65 +19,13 @@ import { takeTurn, waitForTurn } from "@/aira/aira-turn"
 import { continueRequest, turnContext, userMessage } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
 import { callPlan, type PlanEvent } from "@/aira/aira-run"
+import type { Attachment } from "@/aira/aira-attachments"
+import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
-export type ToolState = "working" | "done" | "refused" | "stopped"
-
-export type AiraStep =
-  | { readonly kind: "text"; readonly text: string }
-  | { readonly kind: "added"; readonly text: string }
-  | {
-      readonly kind: "tool"
-      readonly id: string
-      readonly name: string
-      readonly state: ToolState
-      readonly summary?: string
-      readonly refusal?: string
-      readonly bakedLayouts?: readonly string[] | undefined
-      readonly fontIssue?: FontIssue
-    }
-  | { readonly kind: "retry" }
-
-export type AiraEnd =
-  | "working"
-  | "done"
-  | "stopped"
-  | "failed"
-  | "overloaded"
-  | "connection-lost"
-  | "turn-open"
-  | "cut-off"
-  | "out-of-usage"
-  | "signed-out"
-  | "country"
-  | "off"
-  | "malformed"
-  | "undone"
-
-export type AiraExchange = {
-  readonly asked: string
-  readonly steps: readonly AiraStep[]
-  readonly run?: Run
-  readonly end: AiraEnd
-  readonly runs: readonly string[]
-  readonly undoRefused?: true
-  readonly undoFailed?: true | "size"
-  readonly kept?: readonly string[]
-  readonly later?: readonly string[]
-  readonly left?: readonly string[]
-  readonly waiting?: readonly string[]
-}
-
-export type AiraChat = {
-  readonly deck: string
-  readonly history: readonly ModelMessage[]
-  readonly requestAt?: number
-  readonly answers: readonly ToolAnswer[]
-  readonly exchanges: readonly AiraExchange[]
-  readonly usage: WeekUsage | null
-}
+export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
 export type AiraEvent =
-  | { readonly type: "ask"; readonly text: string }
+  | { readonly type: "ask"; readonly text: string; readonly files?: readonly Attachment[] }
   | { readonly type: "retry" }
   | { readonly type: "add"; readonly text: string }
   | { readonly type: "text"; readonly text: string }
@@ -195,12 +143,20 @@ function ended(steps: readonly AiraStep[]): readonly AiraStep[] {
 
 export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
   switch (event.type) {
-    case "ask":
+    case "ask": {
+      const { openingSources: _, ...before } = chat
+      const files = event.files ?? []
+      const exchange: AiraExchange = { asked: event.text, steps: [], end: "working", runs: [] }
       return {
-        ...chat,
+        ...before,
         requestAt: chat.history.length,
-        exchanges: [...chat.exchanges, { asked: event.text, steps: [], end: "working", runs: [] }],
+        ...(files.length === 0 ? {} : { openingSources: files.map(({ source }) => source) }),
+        exchanges: [
+          ...chat.exchanges,
+          files.length === 0 ? exchange : { ...exchange, files: files.map(({ details }) => details) },
+        ],
       }
+    }
     case "retry":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
     case "add":
@@ -214,8 +170,9 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
         steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
       }))
     case "replied": {
+      const { openingSources: _, ...before } = chat
       const next: AiraChat = {
-        ...chat,
+        ...before,
         requestAt: event.requestAt,
         history: [...event.messages.map(sentWithoutScreenshots), { role: "assistant", content: event.content }],
         answers: [],
@@ -377,8 +334,23 @@ function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): Air
   return runs === exchange.runs ? exchange : { ...exchange, runs }
 }
 
-export function askAira(start: AiraChat, asked: string, options: AskOptions): Promise<AiraChat> {
-  return converse(start, { type: "ask", text: asked }, userMessage(start.answers, asked), options)
+export function askAira(
+  start: AiraChat,
+  asked: string,
+  options: AskOptions,
+  files: readonly Attachment[] = [],
+): Promise<AiraChat> {
+  const first: AiraEvent = files.length === 0 ? { type: "ask", text: asked } : { type: "ask", text: asked, files }
+  return converse(
+    start,
+    first,
+    userMessage(
+      start.answers,
+      asked,
+      files.map(({ source }) => source),
+    ),
+    options,
+  )
 }
 
 export function retryAira(start: AiraChat, options: AskOptions, request?: string): Promise<AiraChat> {
@@ -387,10 +359,11 @@ export function retryAira(start: AiraChat, options: AskOptions, request?: string
   const waiting = start.answers.length > 0
   const inProgress = start.requestAt !== undefined && start.requestAt < start.history.length && last?.end !== "done"
   const resume = last?.end === "cut-off" ? start.history.length > 0 : !waiting && inProgress
+  const retry = waiting && start.openingSources === undefined ? undefined : asked
   return converse(
     start,
     { type: "retry" },
-    userMessage(start.answers, request ?? (resume ? continueRequest : waiting ? undefined : asked)),
+    userMessage(start.answers, request ?? (resume ? continueRequest : retry), start.openingSources),
     options,
   )
 }

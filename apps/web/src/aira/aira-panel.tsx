@@ -22,10 +22,12 @@ import { AiraHistoryMenu } from "@/aira/aira-history-menu"
 import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage, type UsageLoad } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
+import { readAttachments, type Attachment } from "@/aira/aira-attachments"
 
 export type AiraStart = {
   readonly chat?: AiraChat
   readonly draft?: string
+  readonly files?: readonly Attachment[]
   readonly request?: string
   readonly usage?: () => Promise<UsageLoad>
 }
@@ -62,6 +64,12 @@ export function AiraPanel({
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(start.draft ?? "")
+  const [files, setFiles] = useState(start.files ?? [])
+  const [reading, setReading] = useState(false)
+  const [fileError, setFileError] = useState<string>()
+  const [dropping, setDropping] = useState(false)
+  const readingFiles = useRef<ReturnType<typeof readAttachments> | null>(null)
+  const dragDepth = useRef(0)
   const [queued, setQueued] = useState<readonly string[]>([])
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
@@ -88,7 +96,7 @@ export function AiraPanel({
   const notOffered = !available || last?.end === "country"
   const blocked = notOffered ? airaCopy.unavailable : last?.end === "malformed" ? airaCopy.malformedBlocked : limit
   const empty = chat.exchanges.length === 0
-  const asked = chat.exchanges[0]?.asked
+  const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
   const { viewport, content, away, toLatest, onScroll } = useConversationFollow(empty)
   const history = useChatHistory({
     deck,
@@ -105,6 +113,7 @@ export function AiraPanel({
   useEffect(
     () => () => {
       stopper.current?.abort()
+      readingFiles.current = null
     },
     [],
   )
@@ -189,14 +198,15 @@ export function AiraPanel({
     else setDraft((now) => (now === "" ? left : `${left}\n${now}`))
   }
 
-  function ask(said: string) {
+  function ask(said: string, sources: readonly Attachment[] = []) {
     const text = said.trim()
-    if (text === "" || blocked !== undefined || undoing) return false
+    if ((text === "" && sources.length === 0) || blocked !== undefined || undoing) return false
     toLatest()
     if (!working) {
-      void run((chat, options) => askAira(chat, text, options))
+      void run((chat, options) => askAira(chat, text, options, sources))
       return true
     }
+    if (sources.length > 0) return false
     waiting.current.push(text)
     setQueued([...waiting.current])
     return true
@@ -219,12 +229,55 @@ export function AiraPanel({
 
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
+    const now = latest.current
+    const last = now.exchanges.at(-1)
+    if (
+      last?.files !== undefined &&
+      now.openingSources === undefined &&
+      (now.requestAt === undefined || now.requestAt === now.history.length)
+    ) {
+      setDraft(last.asked)
+      setFileError(airaCopy.reattachFiles)
+      field.current?.focus()
+      return
+    }
     toLatest()
     void run((chat, options) => retryAira(chat, options, request))
   }
 
   function send() {
-    if (ask(draft)) setDraft("")
+    if (readingFiles.current === null && ask(draft, files)) {
+      setDraft("")
+      clearFiles()
+    }
+  }
+
+  function clearFiles() {
+    readingFiles.current = null
+    setFiles([])
+    setReading(false)
+    setFileError(undefined)
+  }
+
+  function removeFile(index: number) {
+    setFiles((before) => before.filter((_, at) => at !== index))
+    setFileError(undefined)
+    field.current?.focus()
+  }
+
+  async function attach(picked: readonly File[]) {
+    if (picked.length === 0 || readingFiles.current !== null || blocked !== undefined || working) return
+    setReading(true)
+    setFileError(undefined)
+    field.current?.focus()
+    const read = readAttachments(files, picked)
+    readingFiles.current = read
+    const { files: next, refusal } = await read
+    if (readingFiles.current !== read) return
+    readingFiles.current = null
+    setFiles(next)
+    setFileError(refusal === undefined ? undefined : airaCopy.fileRefusal[refusal])
+    setReading(false)
   }
 
   async function undo(exchange: number, focus = true) {
@@ -240,6 +293,7 @@ export function AiraPanel({
   }
 
   function newChat() {
+    clearFiles()
     setActivity(undefined)
     waiting.current = []
     setQueued([])
@@ -260,11 +314,47 @@ export function AiraPanel({
     waiting.current = []
     setQueued([])
     setDraft("")
+    clearFiles()
     shown({ ...picked, usage: latest.current.usage })
   }
 
   const agent = (
-    <div ref={panel} className="relative flex min-h-0 flex-1 flex-col" hidden={hidden} data-aira-panel>
+    <div
+      ref={panel}
+      className="relative flex min-h-0 flex-1 flex-col"
+      hidden={hidden}
+      data-aira-panel
+      onDragEnter={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return
+        dragDepth.current += 1
+        if (blocked === undefined && !working && !reading) setDropping(true)
+      }}
+      onDragLeave={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return
+        dragDepth.current = Math.max(0, dragDepth.current - 1)
+        if (dragDepth.current === 0) setDropping(false)
+      }}
+      onDragOver={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return
+        event.preventDefault()
+        event.dataTransfer.dropEffect = blocked === undefined && !working && !reading ? "copy" : "none"
+      }}
+      onDrop={(event) => {
+        if (event.dataTransfer.files.length === 0) return
+        event.preventDefault()
+        event.stopPropagation()
+        dragDepth.current = 0
+        setDropping(false)
+        void attach(Array.from(event.dataTransfer.files))
+      }}
+      onPaste={(event) => {
+        const pasted = Array.from(event.clipboardData.files)
+        if (pasted.length === 0) return
+        event.preventDefault()
+        event.stopPropagation()
+        void attach(pasted)
+      }}
+    >
       <div data-slot="conversation-head" className="flex h-11 shrink-0 items-center justify-between gap-2 pr-3 pl-3">
         <span className="flex min-w-0 flex-1">
           <AiraHistoryMenu
@@ -367,6 +457,12 @@ export function AiraPanel({
         working={working}
         blocked={blocked}
         field={field}
+        files={files.map(({ details }) => details)}
+        reading={reading}
+        dropping={dropping}
+        fileError={fileError}
+        onFiles={(picked) => void attach(picked)}
+        onRemove={removeFile}
         onFocusChange={(focused) => {
           inComposer.current = focused
         }}

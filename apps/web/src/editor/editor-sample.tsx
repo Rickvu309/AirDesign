@@ -74,6 +74,26 @@ const done = chatOf({
   runs: ["sample-run"],
 })
 
+const reviewDraft = "Build a deck for the board from these sources."
+const files = [
+  {
+    details: { name: "Q3 board review.pdf", bytes: 4_875, kind: "document" },
+    source: {
+      type: "document",
+      title: "Q3 board review.pdf",
+      source: { type: "text", media_type: "text/plain", data: "Revenue reached $4.2M." },
+    },
+  },
+  {
+    details: { name: "Revenue.csv", bytes: 21, kind: "document" },
+    source: {
+      type: "document",
+      title: "Revenue.csv",
+      source: { type: "text", media_type: "text/plain", data: "Quarter,Revenue\nQ3,$4.2M" },
+    },
+  },
+] satisfies NonNullable<AiraStart["files"]>
+
 export const airaSamples = {
   working: {
     chat: chatOf({
@@ -97,6 +117,21 @@ export const airaSamples = {
     chat: done,
     draft:
       "Make the revenue chart tell the story faster. Lead with the 2025 number, then show the trend across all five years. Keep our colors and label each bar with its value. Add one takeaway line under the title, and cut the source note down to a single line so the slide breathes.",
+  },
+  draftFiles: { files, draft: reviewDraft },
+  sentFiles: {
+    chat: {
+      ...done,
+      exchanges: [
+        {
+          asked: reviewDraft,
+          files: files.map(({ details }) => details),
+          steps: [{ kind: "text", text: "Revenue reached $4.2M in Q3. I’ll lead with that number." }],
+          end: "done",
+          runs: [],
+        },
+      ],
+    },
   },
 } satisfies Record<string, AiraStart>
 

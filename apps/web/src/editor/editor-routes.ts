@@ -2,6 +2,8 @@ export const editorRoutes = {
   agentWorking: "/screens/s42-01-editor-agent-working",
   agentComplete: "/screens/s42-02-editor-agent-run-complete",
   agentLong: "/screens/s42-04-editor-agent-long-message",
+  agentDraftFiles: "/screens/s42-05-editor-agent-composer-with-files",
+  agentSentFiles: "/screens/s42-06-editor-agent-sent-files",
   designPanel: "/screens/s43-02-editor-tools-design-panel",
   shapes: "/screens/s43-04-editor-tools-shapes",
   shapesExpanded: "/screens/s43-05-editor-tools-shapes-expanded",

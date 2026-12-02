@@ -26,9 +26,11 @@ import { replyPieces, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
+import type { AttachmentDetails } from "@/aira/aira-attachments"
+import { AiraFileChips } from "@/aira/aira-file-chips"
 
 type Segment =
-  | { readonly from: "user"; readonly text: string }
+  | { readonly from: "user"; readonly text: string; readonly files?: readonly AttachmentDetails[] | undefined }
   | { readonly from: "assistant"; readonly steps: readonly AiraStep[] }
 
 const cardClass =
@@ -38,7 +40,7 @@ const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
 
 function segments(exchange: AiraExchange): Segment[] {
-  const found: Segment[] = [{ from: "user", text: exchange.asked }]
+  const found: Segment[] = [{ from: "user", text: exchange.asked, files: exchange.files }]
   for (const step of exchange.steps) {
     const last = found.at(-1)
     if (step.kind === "added") found.push({ from: "user", text: step.text })
@@ -48,12 +50,15 @@ function segments(exchange: AiraExchange): Segment[] {
   return found
 }
 
-export function Asked({ text }: { text: string }) {
+export function Asked({ text, files = [] }: { text: string; files?: readonly AttachmentDetails[] | undefined }) {
   return (
     <Message from="user">
-      <MessageContent className="rounded-[var(--shape-dialog)] bg-line px-3.5 py-2.5 leading-[1.5] break-words whitespace-pre-wrap">
-        {text}
-      </MessageContent>
+      <AiraFileChips files={files} className="justify-end" />
+      {text === "" ? null : (
+        <MessageContent className="rounded-[var(--shape-dialog)] bg-line px-3.5 py-2.5 leading-[1.5] break-words whitespace-pre-wrap">
+          {text}
+        </MessageContent>
+      )}
     </Message>
   )
 }
@@ -511,7 +516,7 @@ export function ExchangeView({
     <>
       {parts.map((part, index) =>
         part.from === "user" ? (
-          <Asked key={index} text={part.text} />
+          <Asked key={index} text={part.text} files={part.files} />
         ) : (
           <Message key={index} from="assistant">
             {index === parts.length - 1 ? activity : null}
