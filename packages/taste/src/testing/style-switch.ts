@@ -20,7 +20,13 @@ const by = () => {
   } as doom.LandBy
 }
 
-type Style = (typeof styles)[number]
+type Look = { readonly id: string; readonly theme: doom.Theme }
+
+const families = styles.map(({ id, theme, variants }) => ({
+  base: { id, theme },
+  variants: variants.map(({ name, theme }) => ({ id: `${id}/${name}`, theme })),
+}))
+const looks = families.flatMap(({ base, variants }) => [base, ...variants])
 type Rebuild = ReturnType<typeof rebuildOf>
 
 function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
@@ -116,7 +122,7 @@ export const testStyleSwitches = (need: Need) =>
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
 
-    const placed = ({ id, theme }: Style, size: doom.Props["size"]) =>
+    const placed = ({ id, theme }: Look, size: doom.Props["size"]) =>
       remembered(placements, `${id} ${String(size.w)}x${String(size.h)}`, () => {
         const fold = doom.doomFromTree({
           theme,
@@ -133,15 +139,31 @@ export const testStyleSwitches = (need: Need) =>
       expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
     }
 
-    it.each(styles)(
-      "paints and holds what a fresh placement does, also rebuilt, after $id switches to every other style",
-      (from) => {
-        for (const to of styles.filter((each) => each !== from))
-          expectSwitched(placed(from, wide), "theme", to.theme, placed(to, wide), `${from.id} to ${to.id}`)
-      },
-    )
+    for (const format of formats) {
+      const { name: formatName, size } = format
+      const expectLook = (from: Look, to: Look) =>
+        expectSwitched(
+          placed(from, size),
+          "theme",
+          to.theme,
+          placed(to, size),
+          `${from.id} to ${to.id} / ${formatName}`,
+        )
 
-    it.each(styles)(
+      describe(formatName, () => {
+        it.each(families)("matches fresh placement after $base.id switches to every other base style", ({ base }) => {
+          for (const { base: to } of families) if (to !== base) expectLook(base, to)
+        })
+
+        for (const { base, variants } of families)
+          for (const variant of variants) {
+            it(`matches fresh placement after ${base.id} switches to ${variant.id}`, () => expectLook(base, variant))
+            it(`matches fresh placement after ${variant.id} switches to ${base.id}`, () => expectLook(variant, base))
+          }
+      })
+    }
+
+    it.each(looks)(
       "paints and holds what a fresh placement does, also rebuilt, after $id switches from wide to 4:3",
       (from) => expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`),
     )

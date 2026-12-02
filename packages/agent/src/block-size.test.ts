@@ -1,86 +1,9 @@
-import * as doom from "@airdesign/doom"
-import { blocks, formats, newDeckTheme, styles } from "@airdesign/taste"
+import { blocks, formats, styles } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { callTool, type DeckHost, type Session } from "./index.js"
-import { memoryDecks } from "./testing/memory-decks.js"
-
-const estimate = doom.measureWith({})
-
-const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =>
-  problems.filter(({ code }) => code !== "missing-image")
-
-function agent(size: doom.Props["size"]) {
-  const decks = memoryDecks(
-    () => doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
-  )
-  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
-  let minted = 0
-  let calls = 0
-  const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
-  const execute = async (script: string, deck?: string) => {
-    session.once = `call${String((calls += 1))}`
-    const { ok, fields } = await callTool(
-      "airdesign_execute",
-      { script, ...(deck === undefined ? {} : { deck }) },
-      session,
-      host,
-    )
-    return { ok, fields: fields as Record<string, any> }
-  }
-  return {
-    execute,
-    made: async () => {
-      const { ok, fields } = await execute("createDeck()")
-      expect(ok, JSON.stringify(fields)).toBe(true)
-      return fields as { deck: string; slides: string[] }
-    },
-  }
-}
+import { agent, ignoringEmptyPictures } from "./testing/block-size.js"
 
 describe("a block's size", () => {
-  for (const { name: format, size } of formats)
-    for (const { id: style } of styles)
-      describe(`${style} / ${format}`, () => {
-        const by = agent(size)
-        it.each([...blocks()])(
-          "draws $name without problems inside its room at its minimum, default and one-and-a-half size",
-          async ({ name: block, minimum, ...listed }) => {
-            const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
-            expect(created.ok, JSON.stringify(created.fields)).toBe(true)
-            const { deck, slides } = created.fields as { deck: string; slides: string[] }
-            const whole = "fills" in listed
-            const answer = await by.execute(
-              `
-              const v = variables({})
-              const at = ${whole} ? { x: 0, y: 0 } : { x: v["layout.margin.side"], y: 0 }
-              const room = ${whole}
-                ? { w: v["layout.slide.w"], h: v["layout.slide.h"] }
-                : { w: v["layout.region.body.w"], h: v["layout.region.body.h"] }
-              const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
-              const { w, h } = get({ target: own }).box
-              const large = { ...at, w: Math.min(w * 1.5, room.w), h: Math.min(h * 1.5, room.h) }
-              remove({ target: own })
-              ;[{ ...at, ...${JSON.stringify(minimum)} }, { ...at, w, h }, large].map((box) => {
-                const placed = insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box })
-                const { problems, box: drawn } = get({ target: placed })
-                return { problems, pastTheBody: Math.max(0, Math.ceil(drawn.h - room.h)) }
-              })
-            `,
-              deck,
-            )
-            expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-            const fits = { problems: [], pastTheBody: 0 }
-            const drawn = answer.fields.result.map((size: { problems: { code: string }[]; pastTheBody: number }) => ({
-              ...size,
-              problems: ignoringEmptyPictures(size.problems),
-            }))
-            expect(drawn, `${block} in ${style}`).toEqual([fits, fits, fits])
-            expect(ignoringEmptyPictures(answer.fields.problems ?? []), `${block} in ${style}`).toEqual([])
-          },
-        )
-      })
-
   it("refuses content that runs past the slide's body in the box it is placed in, on insert and on update, naming the room and the fix", async () => {
     const by = agent(formats[0]!.size)
     const { deck, slides } = await by.made()

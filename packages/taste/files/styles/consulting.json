@@ -136,6 +136,10 @@
   },
   "variants": {
     "dense": {
+      "variables": {
+        "part.header.minor": "{size.24}",
+        "part.label.minor": "{size.24}"
+      },
       "textStyles": {
         "heading": {
           "size": 36
