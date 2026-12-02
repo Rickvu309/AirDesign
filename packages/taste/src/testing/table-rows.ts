@@ -32,6 +32,7 @@ const nonTables = new Map([
 
 function tableKit(kit: Kit): Kit {
   return {
+    ...kit,
     part: (...args) => tableFrame(kit.part(...args)),
   }
 }
@@ -227,6 +228,7 @@ export function testTableRows(need: Need) {
     it.skipIf(reason !== undefined)(reason === undefined ? block.name : `${block.name}: ${reason}`, () => {
       const base = kitFor(block)
       const kit: Kit = {
+        ...base,
         part: (name, props, place) => {
           const node = base.part(name, props, place)
           const isHeading = name === "header" || (name === "cell" && props?.role === "head")

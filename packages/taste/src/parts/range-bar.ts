@@ -1,4 +1,3 @@
-import settings from "../../files/variables/by-part/range-bar.json" with { type: "json" }
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
@@ -23,9 +22,9 @@ export const rangeBar = definePart({
       muted: { color: "text", opacity: "{part.range-bar.tint.muted}" },
     },
     behind: "background",
-    fade: settings["part.range-bar.fade.start"],
+    fade: "{part.range-bar.fade.start}",
   },
-  build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }) => ({
+  build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }, _content, kit) => ({
     type: "frame",
     name,
     props: {
@@ -58,7 +57,7 @@ export const rangeBar = definePart({
                   angle: 0,
                   stops: [
                     { at: 0, color: { var: tints[emphasis].color } },
-                    { at: fade, color: { var: tints[emphasis].color } },
+                    { at: kit.number(fade), color: { var: tints[emphasis].color } },
                     { at: 1, color: { var: behind } },
                   ],
                   ...(fill === "tint" ? { opacity: tints[emphasis].opacity } : {}),

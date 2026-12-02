@@ -1,10 +1,11 @@
 import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
-import { readdirSync, readFileSync } from "node:fs"
+import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
+import type { Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
 import { baseVariables } from "./variables.js"
@@ -221,23 +222,26 @@ describe("part settings", () => {
   ]
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
-  const named = parts.map(({ name, props }) => {
-    const kit = kitFor({ name: name === "swatch" ? "legend" : "sample" })
+  const named = parts.map((part) => {
+    const { name, props } = part
     const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
     const pairs = name === "leader-line" ? [{ backing: "photo", end: "arrow" }] : []
-    const source = readFileSync(new URL(`./parts/${name}.ts`, import.meta.url), "utf8")
-    const ownSettings = [...source.matchAll(/\bsettings\["(part\.[\w.-]+)"\]/g)].map(([, key]) => key!)
+    const kit = kitFor(part)
+    const numbers = new Set<string>()
+    const observed: Kit = {
+      ...kit,
+      number(reference) {
+        numbers.add(reference.slice(1, -1))
+        return kit.number(reference)
+      },
+    }
+    const aliases = [{}, ...choices(props), ...pairs].flatMap((choice) =>
+      namedBy(part.build({ ...sample, ...choice }, observed), name),
+    )
     return {
       part: name,
       settings: Object.keys(partVariablesByName[name] ?? {}),
-      names: [
-        ...new Set([
-          ...ownSettings,
-          ...[{}, ...choices(props), ...pairs].flatMap((choice) =>
-            namedBy(kit.part(name, { ...sample, ...choice }), name),
-          ),
-        ]),
-      ],
+      names: [...new Set([...numbers, ...aliases])],
     }
   })
 

@@ -130,8 +130,10 @@ export function partsOf(name: string): readonly string[] {
   const used = new Set<string>()
   definition.build(
     {},
-    kitFor(definition, (part, owner) => {
-      if (owner !== "legend" || part !== "label") used.add(part)
+    kitFor(definition, {
+      used: (part, owner) => {
+        if (owner !== "legend" || part !== "label") used.add(part)
+      },
     }),
   )
   return [...used]
@@ -243,14 +245,15 @@ export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }
 }
 
 function drawing(definition: Definition, raw: unknown, deck: Deck) {
-  const kit = kitFor(definition)
+  const variables = variablesOf(deck.theme, deck.size)
+  const kit = kitFor(definition, { variables })
   return (form: string): TreeNode => {
     const { frame, props } = definition.build(raw, kit, form)
     const advice = definition.bodyWidthAdvice
     const tree = resolvedTree(definition.name, frame, deck)
     const sizing = (tree.props as Settable).sizing
     if (advice !== undefined && sizing?.minW !== undefined) {
-      const width = Number(variablesOf(deck.theme, deck.size)["layout.region.body.w"])
+      const width = kit.number("{layout.region.body.w}")
       if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
     }
     const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }

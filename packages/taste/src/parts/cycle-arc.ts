@@ -1,4 +1,3 @@
-import settings from "../../files/variables/by-part/cycle-arc.json" with { type: "json" }
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
@@ -31,8 +30,9 @@ export const cycleArc = definePart({
     head: "triangle",
     route: "curve",
     gap: "{part.cycle-arc.gap}",
-    nearHead: settings["part.cycle-arc.label.nearHead"],
+    nearHead: "{part.cycle-arc.label.nearHead}",
     landing: { "first-third": 1 / fixedFacts.thirdsInWhole, "last-third": 2 / fixedFacts.thirdsInWhole },
   },
-  build: lineLayer,
+  build: (props, { nearHead, ...settings }, _content, kit) =>
+    lineLayer(props, { ...settings, nearHead: kit.number(nearHead) }),
 })

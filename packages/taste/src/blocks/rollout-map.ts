@@ -1,4 +1,3 @@
-import plan from "../../files/variables/by-need/plan.json" with { type: "json" }
 import { BlockPropertyError, blockRules, filled, items, rows, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -8,8 +7,6 @@ import { defineBlock } from "./define-block.js"
 import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "./map.js"
 
 const rules = counts({ least: 3, areas: 12, sites: 1 })
-const { base: sizes } = plan
-const room = { w: sizes["sizing.rolloutMap.w"], h: sizes["sizing.rolloutMap.h"] }
 const regionCodes = {
   TLC: { name: "North East", rail: "right", ...blockRules({ x: -1.72, y: 55.18, at: 55.5 }) },
   TLD: { name: "North West", rail: "left", ...blockRules({ x: -3.05, y: 54.18, at: 53.75 }) },
@@ -34,7 +31,7 @@ function regionLabel(code: RegionCode, phase: number | null, extent: ReturnType<
   const { name, x, y, rail, at } = regionCodes[code]
   const target = `Region anchor: ${code}`
   const label = `Region label: ${code}`
-  const gap = sizes["sizing.rolloutMap.leaderGap"] / extent.scale
+  const gap = kit.number("{sizing.rolloutMap.leaderGap}") / extent.scale
   const west = extent.west - gap
   const east = extent.east + gap
   return [
@@ -173,7 +170,13 @@ export const rolloutMap = defineBlock({
       regions.map(([code]) => code),
       "regions",
     )
-    const extent = mapExtent(areas, room, sizes["sizing.rolloutMap.inset"], sizes["sizing.rolloutMap.rail"])
+    const room = { w: kit.number("{sizing.rolloutMap.w}"), h: kit.number("{sizing.rolloutMap.h}") }
+    const extent = mapExtent(
+      areas,
+      room,
+      kit.number("{sizing.rolloutMap.inset}"),
+      kit.number("{sizing.rolloutMap.rail}"),
+    )
     const phaseOf = new Map(regions)
     const map = mapPlot(extent, [
       ...areas.map((region) => {

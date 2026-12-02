@@ -1,4 +1,3 @@
-import core from "../../files/variables/core.json" with { type: "json" }
 import { BlockPropertyError, blockRules, choice, filled, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
@@ -26,8 +25,6 @@ const rooms = {
   regular: { w: mapSize.width, h: mapSize.height },
   compact: { w: mapSize.width, h: mapSize.compactHeight },
 }
-const circle = core["size.80"]
-const dot = core["space.100"]
 const printed = new Intl.NumberFormat("en-GB", { maximumSignificantDigits: rules.samplePlaces })
 const samples = blockRules({ largest: 1, middle: 0.25, smallest: 0.0625 })
 
@@ -104,6 +101,8 @@ export const bubbleMap = defineBlock({
       )
     if (geography === "countries" && areas.length === 0)
       throw new BlockPropertyError("areas", "Give the Natural Earth country codes for the area you want to show.")
+    const circle = kit.number("{size.80}")
+    const dot = kit.number("{space.100}")
     const regions = regionsOf(geography, geography === "uk" ? [] : areas, "areas")
     const extent = mapExtent(regions, rooms[form], mapSize.inset, named.length > 0 ? mapSize.labelRoom : circle / 2)
     const places = placesWithin(sites, extent)
