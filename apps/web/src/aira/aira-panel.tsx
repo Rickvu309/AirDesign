@@ -77,6 +77,7 @@ export function AiraPanel({
   const returnToComposer = useRef(false)
   const sentOnce = useRef(false)
   const last = chat.exchanges.at(-1)
+  const todo = last === undefined ? undefined : settledByRuns(last, undoneRun)
   const working = last?.end === "working"
   const busy = working || settling || undoing
   useEffect(() => {
@@ -360,8 +361,13 @@ export function AiraPanel({
           ? ""
           : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
-      {last === undefined || last.end === "undone" ? null : (
-        <AiraTasks key={`${history.openId}-${String(chat.exchanges.length)}`} steps={last.steps} />
+      {todo === undefined || todo.end === "undone" ? null : (
+        <AiraTasks
+          key={`${history.openId}-${String(chat.exchanges.length)}`}
+          steps={todo.steps}
+          history={chat.history}
+          activeTool={activity?.tool}
+        />
       )}
       <AiraComposer
         draft={draft}
