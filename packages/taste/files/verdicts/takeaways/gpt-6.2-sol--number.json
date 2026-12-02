@@ -1,0 +1,385 @@
+{
+  "block": "takeaways",
+  "variant": "number",
+  "definition": "sha256:8d162d43b94c9aa5785dac60c9876ef5f2fa5e098fdbcc0608a702b3d132ee62",
+  "checklist": "sha256:b66e2a35a9c8949fa2df2f9d5891a6aaef7eec173dd493d45b4db896815cc334",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "The four leads assert demand for 40 stores, near-Nordic costs, an online opening and payback within the limit."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four circles number the four takeaways."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "The leads run from eight to eleven words, treating 36-month as one word."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "The numbers put the main expansion case first, then costs and competition, and close with investment payback."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold black leads sit above regular slate evidence, including the footfall comparison under demand."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Each of the four full-width rows follows the previous one in one column."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "The block ends with the payback evidence on the same white field and no extra callout."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This is a takeaway stack without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The four findings are written out, without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart in the takeaway block."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The bold lines are row leads and there is no ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The explanatory text belongs to individual takeaways, with no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide summarizes retail expansion and has no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The last row discusses payback in prose, without an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark row leads and slate support contrast on white, and the dark badges carry white digits."
+      }
+    },
+    "consulting": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each bold line gives an outcome, including the projection of 26-month payback against a 36-month limit."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "The four rows are visibly marked 1 through 4."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Even the longer costs and payback leads are only eleven words each."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "The first takeaway gives the market case. Costs and competitive position follow before the closing payback check."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each heavy lead is followed underneath by smaller regular-weight evidence."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four horizontal dividers begin four stacked rows with a shared text start."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "The fourth support line is the end of the block and there is no added takeaway panel."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide uses a text summary and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "A conclusion heads each row instead of a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart for the length rule."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The lead phrases head prose rows, without an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart subtitle. The regular lines support specific numbered conclusions."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The block gives retail conclusions without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Cost and return observations are part of a summary, without an IBCS chart or exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy leads, dark gray support and white-on-navy numerals have strong contrast."
+      }
+    },
+    "editorial": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "The leads are claims about what demand can support, where costs land, who sells online and when stores pay back."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four dark circles mark four takeaways."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "All leads fit below twenty words, with the longest at eleven."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "The numbered reading order opens with demand for the rollout and closes by testing the return against the limit."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Black bold conclusions sit above smaller brown-gray explanatory lines."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "The cream layout contains four stacked full-width rows with no side-by-side points."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "There is no So what label, and the last point is followed by plain cream space."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart to title. The slide holds four text takeaways."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The text summarizes findings in prose without a chart exhibit."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "This block is not an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title is present on the cream slide."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The supporting sentences are attached to separate leads, with no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide describes market and financial implications without C4 architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The store payback statement is a prose conclusion rather than an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text, brown-gray support and reversed badge numerals are distinct against their respective grounds."
+      }
+    },
+    "midnight": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "All four white leads make a claim the reader can retain, including that market leaders sell only offline and leave an online opening."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "The light badges count four takeaways."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Every white lead is eight to eleven words long."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "The slide moves from demand through costs and competitors to the final investment test."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "White bold leads appear above pale blue-gray regular support lines in every row."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One continuous vertical stack places each numbered takeaway below the previous one."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "Navy is the background for the whole slide and no separate So what box appears beneath item 4."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart in the dark text stack."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The numbered findings do not accompany a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "An ONS-style chart is absent from the slide."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The row leads stand on their own and no ONS chart title appears."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle above the numbered rows."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide presents expansion takeaways with no C4 drawing."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The payback and cost figures are embedded in prose without an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White leads and pale support contrast with navy, and dark digits stand out inside pale circles."
+      }
+    },
+    "neutral": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each bold line states a conclusion, with the last expressly comparing payback to the limit."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "The list contains four numbered conclusions."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "The short leads contain no more than eleven words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Demand leads the case, operating costs and competition follow, and payback closes the case."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each regular gray line directly beneath its bold lead supplies supporting facts."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "The four rows use a shared start and run down a single column."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No separate panel follows the last line about annual store profit, and there is no So what heading."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The block has four written conclusions and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The numbered observations are presented as text, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart in the near-white layout."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The visible heads introduce their own points without an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The image has no statistical subtitle. The lines underneath each lead are evidence for that point."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide presents a business case summary without architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The cost and payback details form part of a prose summary without financial exhibit notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark leads and gray evidence contrast against near-white, with white digits on black circles."
+      }
+    },
+    "technical": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "The leads give four concrete findings, from capacity for 40 stores to payback within the limit."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "The block has four points, numbered 1 to 4."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "The longest lead is eleven words with 36-month counted as one."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "The points progress from the reason to expand through operating and competitive conditions to the payback result."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each dark navy lead is bold and followed by one regular-weight slate supporting line."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "The rules span a single column containing one conclusion and its evidence per row."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "The light ground continues below the fourth row without a So what label or a separate dark box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide is a text summary with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The findings appear as four statements without a chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style statistical chart appears in the block."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The reading order belongs to takeaway rows without an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The small lines are row-specific evidence and there is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The schematic-looking dividers separate prose, and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Payback is stated in prose and the slide contains no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy leads and blue-gray support stand out against pale blue-gray, and white digits contrast with navy badges."
+      }
+    }
+  }
+}

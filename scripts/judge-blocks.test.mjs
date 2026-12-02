@@ -14,7 +14,8 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { commitFolder, judgeText, judgingCommit, restamped } from "./judge-blocks.mjs"
+import { commitFolder, judgingCommit, restamped } from "./judge-blocks.mjs"
+import { judgeText } from "./judge-sheet.mjs"
 
 const roots = []
 process.on("exit", () => {
@@ -150,7 +151,7 @@ const judgeFolder = destination()
 const judgeScripts = path.join(judgeFolder, "..", "scripts")
 mkdirSync(judgeFolder)
 mkdirSync(judgeScripts)
-for (const file of ["judge-blocks.mjs", "package-build.mjs"]) {
+for (const file of ["judge-blocks.mjs", "judge-sheet.mjs", "package-build.mjs"]) {
   copyFileSync(fileURLToPath(new URL(file, import.meta.url)), path.join(judgeScripts, file))
 }
 writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets }))
@@ -200,6 +201,26 @@ assert.equal(recorded.definition, sheets[0].definition)
 assert.equal(recorded.checklist, sheets[0].checklist)
 assert.deepEqual(recorded.answers, { standard: fullKpi, editorial: fullKpi })
 assert.equal(existsSync(path.join(verdicts, "callout-box/judge.json")), true)
+
+const row = { ...sheets[0], variant: "row", rules: [{ ...alone.rules[0], variants: ["row"] }] }
+writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [row] }))
+const unavailable = { answer: "n/a", evidence: "No number row is shown." }
+const rowAnswers = Object.fromEntries(row.styles.map((style) => [`kpi--row-${style}.png`, { "kpi.rule": unavailable }]))
+const refused = record(rowAnswers)
+assert.equal(refused.status, 1, refused.stderr)
+assert.match(refused.stderr, /kpi--row-standard\.png:.*Required rule ids: kpi\.rule/)
+assert.equal(existsSync(path.join(verdicts, "kpi/judge--row.json")), false)
+assert.match(judgeText([row]), /Required for this variant/)
+const disguised = record({
+  ...rowAnswers,
+  "kpi--row-standard.png": { "kpi.rule": { answer: "yes", evidence: "This rule does not apply." } },
+})
+assert.match(disguised.stderr, /kpi--row-standard\.png:.*Required rule ids: kpi\.rule/)
+const rowRecorded = record(
+  Object.fromEntries(row.styles.map((style) => [`kpi--row-${style}.png`, { "kpi.rule": yes }])),
+)
+assert.equal(rowRecorded.status, 0, rowRecorded.stderr)
+assert.equal(JSON.parse(readFileSync(path.join(verdicts, "kpi/judge--row.json"), "utf8")).variant, "row")
 
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)

@@ -1,0 +1,361 @@
+{
+  "block": "principles",
+  "variant": "plain",
+  "definition": "sha256:10698dd6027273e28da9c6fe1fa646e2d52123336ecbe87f7666086a6815b0f6",
+  "checklist": "sha256:fc3c71ff2f2980f72e84ea79a521488190d4b2ab340537b4c23e20ae21926c93",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles in rows, within three to five."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name is a single instruction, e.g. 'Close a store before opening one', none joined by 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are six words each, set in bold in a left column apart from regular-weight explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give reasons, e.g. 'Sales targets pushed managers to discount, which cost us 2 points of margin'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each takes a contestable side such as 'Pay bonuses on profit, not sales'."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names are imperatives: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide holds four principle rows and no statistical chart, so a chart title does not apply."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no headline to judge."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline present."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title present."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "All text is near-black on white, far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name carries one instruction."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six-word bold names separated from regular explanations by weight and column."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation gives a reason or fact, such as online orders growing 38% a year."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "'Put delivery ahead of floor space' picks a side one could dispute."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Close, Put, Let, Pay: all imperatives."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Only text rows of principles and explanations; there is no chart whose title could be judged."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle; not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and near-black text on white."
+      }
+    },
+    "editorial": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Single idea per name, none with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six-word bold names left, lighter regular text right."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations say why, e.g. managers 'see their trade first'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "'Let managers set their own rotas' is an arguable position."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All names begin with an imperative verb."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "A two-column text layout of principles on cream, with no statistical chart present."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline exists."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline exists."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title exists."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle; not a chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream, strong contrast."
+      }
+    },
+    "midnight": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one idea."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six-word bold white names against regular-weight explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation gives a practical reason or number."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "'Pay bonuses on profit, not sales' chooses a side."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Close, Put, Let, Pay are all imperatives."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Dark slide with principle names and explanations only; no statistical chart to title."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy, very high contrast."
+      }
+    },
+    "neutral": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "One instruction per name."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six words each, bold against regular explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give reasons such as the 2019 overspend."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "'Close a store before opening one' could be argued against."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four start with imperative verbs."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Bold names beside explanations, no chart anywhere, so the chart-title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark grey text on white."
+      }
+    },
+    "technical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name expresses one idea."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six-word bold navy names beside regular body text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation says what it means in practice, e.g. head office sets hours and budget."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "'Put delivery ahead of floor space' takes a clear side."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Names are all imperatives."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Principle rows only and no statistical chart, so there is nothing for this rule to test."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white."
+      }
+    }
+  }
+}

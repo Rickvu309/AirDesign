@@ -59,6 +59,7 @@
     },
     {
       "id": "column-grouped-time",
+      "variants": ["grouped"],
       "rule": "On a general-audience time series with more than one series, are the series drawn as lines or small multiples rather than grouped columns? An IBCS primary-versus-reference scenario pair is the exception.",
       "source": {
         "id": "AF-C",

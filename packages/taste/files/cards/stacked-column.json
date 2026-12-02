@@ -101,6 +101,7 @@
     },
     {
       "id": "stack-hundred",
+      "variants": ["100%"],
       "rule": "In the 100% variant, does every column reach exactly 100%?",
       "source": {
         "id": "ONS-STACK-BAR",

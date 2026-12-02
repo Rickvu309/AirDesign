@@ -124,12 +124,12 @@ export function needMap(): string {
     .join("\n")
 }
 
-export function partsOf(name: string): readonly string[] {
+export function partsOf(name: string, props: unknown = {}): readonly string[] {
   const definition = registered.get(name)
   if (definition === undefined) return []
   const used = new Set<string>()
   definition.build(
-    {},
+    props,
     kitFor(definition, {
       used: (part, owner) => {
         if (owner !== "legend" || part !== "label") used.add(part)

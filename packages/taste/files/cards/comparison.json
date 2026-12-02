@@ -95,6 +95,7 @@
     },
     {
       "id": "comparison-versus-order",
+      "variants": ["versus"],
       "rule": "In the versus variant, does the current or baseline state sit left of the proposed state, with both headings naming their state?",
       "source": {
         "id": "REF-BCG-NYCHA",

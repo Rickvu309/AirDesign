@@ -4,7 +4,7 @@ import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
 import { type Format, formats } from "../variables.js"
 import { addressed } from "./sample-pictures.js"
-import { type Companion, companionOf, sampleOf } from "./samples.js"
+import { type Companion, companionOf, defaultVariantOf, sampleOf, variantsOf } from "./samples.js"
 
 export const bases = ["standard", "references", "measured, no published source", "convention"] as const
 const readable = ["full", "summary"]
@@ -15,6 +15,7 @@ export type Rule = {
   readonly rule: string
   readonly source: { readonly id: string; readonly section: string }
   readonly basis: (typeof bases)[number]
+  readonly variants?: readonly string[]
 }
 export type Measure = {
   readonly id: string
@@ -31,10 +32,12 @@ export type Card = {
   readonly measures: readonly Measure[]
   readonly instead?: readonly string[]
 }
-export type Check = { readonly card: string; readonly id: string; readonly rule: string }
+export type Check = Pick<Rule, "id" | "rule" | "variants"> & { readonly card: string }
 export type Sheet = {
   readonly block: string
   readonly format: string
+  readonly variant?: string
+  readonly defaultSample?: true
   readonly styles: readonly string[]
   readonly definition: string
   readonly checklist: string
@@ -72,6 +75,12 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
       throw new CardError(`${name} ${String(rule.id)}: basis must be one of ${bases.join(", ")}`)
     if (typeof rule.id !== "string" || typeof rule.rule !== "string")
       throw new CardError(`${name}: every rule needs an id and a question`)
+    const variants: unknown = rule.variants
+    if (
+      variants !== undefined &&
+      !(Array.isArray(variants) && variants.every((variant) => typeof variant === "string" && variant !== ""))
+    )
+      throw new CardError(`${name} ${rule.id}: variants must be a list of names`)
   }
   const instead: unknown = card.instead
   if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
@@ -150,10 +159,15 @@ export const ownCode: DrawingCode = { block, sampleOf, styles, format: formats[0
 
 const shown = ({ id: _id, children, ...layer }: doom.Resolved): unknown => ({ ...layer, children: children.map(shown) })
 
-export function drawingsOf(name: string, { block, sampleOf, styles, format, doom }: DrawingCode = ownCode) {
+export function drawingsOf(
+  name: string,
+  { block, sampleOf, styles, format, doom }: DrawingCode = ownCode,
+  variant?: string,
+) {
   const measure = doom.measureWith({})
+  const sample = sampleOf(name, variant)
   return styles.map(({ id, theme }) => {
-    const tree = block(name, sampleOf(name), { theme, size: format.size })
+    const tree = block(name, sample, { theme, size: format.size })
     const props = tree.props as doom.Props
     const atOrigin = { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0 } } }
     const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [atOrigin] }] })
@@ -168,30 +182,63 @@ export function drawingsOf(name: string, { block, sampleOf, styles, format, doom
   })
 }
 
-export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
+export function checklistOf(
+  name: string,
+  all: ReadonlyMap<string, Card> = cards(),
+  variant?: string,
+): readonly Check[] {
   if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
-  const parts = partsOf(name).filter((part) => all.get(part)?.kind === "part")
+  const base = variant === undefined || variant === defaultVariantOf(name)
   const instead = new Set(all.get(name)?.instead ?? [])
-  const held = parts.flatMap((card) =>
-    (all.get(card)?.rules ?? []).flatMap(({ id, rule }) => (instead.has(id) ? [] : [{ card, id, rule }])),
-  )
-  const parted = new Set(parts.flatMap((card) => (all.get(card)?.rules ?? []).map(({ id }) => id)))
-  for (const id of instead)
-    if (!parted.has(id)) throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
-  return [...(all.get(name)?.rules ?? []).map(({ id, rule }) => ({ card: name, id, rule })), ...held]
+  const checks = (card: string): readonly Check[] =>
+    (all.get(card)?.rules ?? []).map(({ id, rule, variants }) => ({
+      card,
+      id,
+      rule,
+      ...(variants === undefined ? {} : { variants }),
+    }))
+  const partChecks = partsOf(name, base ? undefined : sampleOf(name, variant))
+    .filter((part) => all.get(part)?.kind === "part")
+    .flatMap(checks)
+  if (base)
+    for (const id of instead)
+      if (!partChecks.some((check) => check.id === id))
+        throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
+  return [...checks(name), ...partChecks.filter(({ id }) => !instead.has(id))]
 }
 
-export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards(), format = ownCode.format): Sheet {
-  const rules = checklistOf(name, all)
+export function sheetOf(
+  name: string,
+  all: ReadonlyMap<string, Card> = cards(),
+  format = ownCode.format,
+  variant = defaultVariantOf(name),
+): Sheet {
+  const rules = checklistOf(name, all, variant)
   const companion = companionOf(name)
   return {
     block: name,
     format: format.name,
     styles: ownCode.styles.map(({ id }) => id),
-    definition: digest(drawingsOf(name, { ...ownCode, format })),
-    checklist: digest(rules),
+    ...(variant === undefined ? {} : { variant }),
+    ...(variant !== undefined && variant === defaultVariantOf(name) ? { defaultSample: true } : {}),
+    definition: digest(drawingsOf(name, { ...ownCode, format }, variant)),
+    checklist: digest(rules.map(({ card, id, rule }) => ({ card, id, rule }))),
     rules,
-    props: addressed(sampleOf(name)),
+    props: addressed(sampleOf(name, variant)),
     ...(companion === undefined ? {} : { companion }),
   }
+}
+
+export function sheetsOf(
+  name: string,
+  all: ReadonlyMap<string, Card> = cards(),
+  format = ownCode.format,
+): readonly Sheet[] {
+  const base = sheetOf(name, all, format)
+  return [
+    base,
+    ...variantsOf(name)
+      .filter((variant) => variant !== base.variant)
+      .map((variant) => sheetOf(name, all, format, variant)),
+  ]
 }

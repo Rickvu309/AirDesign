@@ -56,6 +56,7 @@
     },
     {
       "id": "process-one-direction",
+      "variants": ["chevron"],
       "rule": "Does the whole flow run in one direction, either left to right or top to bottom?",
       "source": {
         "id": "BPMN",
@@ -92,6 +93,7 @@
     },
     {
       "id": "process-shared-row",
+      "variants": ["chevron"],
       "rule": "Do all steps sit on one row (or one column when vertical) with the same height, each touching or pointing at the next?",
       "source": {
         "id": "REF-BCG-NYCHA",

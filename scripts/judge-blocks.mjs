@@ -5,6 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { imageOf, inapplicable, judgeText, requiredFor, sheetName, variantSuffix } from "./judge-sheet.mjs"
 import { packageBuild } from "./package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -12,7 +13,7 @@ const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airde
 const shots = path.join(repo, "scripts/judge-shots.mjs")
 const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
-  node scripts/judge-blocks.mjs render <folder> [block ...] [--format <wide|standard>]
+  node scripts/judge-blocks.mjs render <folder> [block ...] [--format <wide|standard>] [--variant <name>]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
   node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model>
@@ -24,7 +25,8 @@ const usage = `usage:
       --judged-at names the code judged for verdicts written on commits not on origin/main, such as the
       branch tip before a rebase
   node scripts/judge-blocks.mjs drawings <checkout> [block ...] [--format <wide|standard>]
-      prints each block's laid-out drawing in every style from the build in <checkout>, as restamp reads it`
+      prints each block's laid-out drawing in every style from the build in <checkout>, as restamp reads it
+      --variant <name> selects a named sample`
 
 const stop = (message) => {
   process.stderr.write(`${message}\n`)
@@ -60,8 +62,6 @@ export const commitFolder = async (folder, write) => {
   }
 }
 
-const imageOf = (block, style) => `${block}-${style}.png`
-
 const verifying = (args, env = process.env) =>
   execFileSync(process.execPath, [verify, ...args], {
     cwd: repo,
@@ -70,61 +70,14 @@ const verifying = (args, env = process.env) =>
     stdio: ["ignore", "pipe", "inherit"],
   })
 
-export const judgeText = (sheets) => `If any file named below is missing, stop and report it; do not answer.
-
-# Block judge
-
-${sheets
-  .map(
-    ({ block, rules, styles }) =>
-      `- **${block}**: Answer all ${rules.length} ${rules.length === 1 ? "rule" : "rules"} for each of its ${styles.length} ${styles.length === 1 ? "image" : "images"}: ${rules.length} x ${styles.length} answers.`,
-  )
-  .join("\n")}
-
-**Folder total: ${sheets.reduce((total, { rules, styles }) => total + rules.length * styles.length, 0)} answers.**
-
-You check slide images against yes-or-no rules. This folder holds:
-
-- \`images/\`, each a ${sheets[0].format === "standard" ? "1440" : "1920"} by 1080 slide that shows one block in one style, named \`<block>-<style>.png\`;
-- \`images.json\`, which names the block each image shows.
-${sheets.some(({ companion }) => companion !== undefined) ? `\nSome slides also show content above the block, such as a chart above a callout box, because the block qualifies it. Judge only the block \`images.json\` names, and use the content above only for rules about where the block sits.\n` : ""}
-Read only this file, \`images.json\` and the images.
-
-View every image yourself and write every answer and its evidence yourself: no script may produce answers or templated evidence.
-
-## What to do
-
-1. Look at one image at a time and judge it on its own. Any image may break no rule, one rule or several.
-2. Take the block from \`images.json\`. Answer every rule listed for that block below, and no other rule.
-3. Answer "yes" when the image follows the rule and "no" when it breaks it. Judge only what you can see. When a rule cannot apply to this image, for example it asks about bars and the block has none, answer "yes".
-4. For each answer, write one line of evidence: what in the image made you answer that way.
-5. Answer every rule for every image. Do not skip one and do not answer "unsure".
-
-${sheets
-  .map(
-    ({ block, rules }) =>
-      `## Rules for ${block}\n\n| Rule id | Question |\n|---|---|\n${rules.map(({ id, rule }) => `| \`${id}\` | ${rule} |`).join("\n")}`,
-  )
-  .join("\n\n")}
-
-## Output
-
-Write one JSON object, keyed by image and then by rule id, to the file you were asked for:
-
-\`\`\`json
-{ "${imageOf(sheets[0].block, sheets[0].styles[0])}": { "${sheets[0].rules[0].id}": { "answer": "yes", "evidence": "one line of what you saw" } } }
-\`\`\`
-
-Every answer is exactly \`"yes"\` or \`"no"\`, lower case.
-`
-
 function formatOf(formats, name) {
   const format = formats.find((format) => format.name === name)
   if (format === undefined) throw new Error(`Unknown slide format ${name}`)
   return format
 }
 
-async function render(folder, names, formatName) {
+async function render(folder, names, formatName, variant) {
+  if (variant !== undefined && names.length === 0) throw new Error("Name a block when selecting a variant.")
   let rendered
   await commitFolder(folder, async (partial) => {
     const images = path.join(partial, "images")
@@ -132,29 +85,32 @@ async function render(folder, names, formatName) {
     const { run } = JSON.parse(verifying(["launch"]).trim().split("\n").at(-1))
     try {
       const taste = await packageBuild(repo, "@airdesign/taste")
-      const { sheetOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+      const { sheetOf, sheetsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
       const size = formatOf(taste.formats, formatName)
-      const sheets = (names.length > 0 ? names : taste.blocks().map(({ name }) => name)).map((name) =>
-        sheetOf(name, undefined, size),
+      const blocks = new Map(taste.blocks().map((block) => [block.name, block]))
+      const sheets = [...new Set(names.length > 0 ? names : blocks.keys())].flatMap((name) =>
+        variant === undefined ? sheetsOf(name, undefined, size) : [sheetOf(name, undefined, size, variant)],
       )
       const { format, styles } = sheets[0]
       const env = {
         ...process.env,
         JUDGE_SHOTS: JSON.stringify({
-          blocks: sheets.map(({ block, props, companion }) => ({
-            block,
-            props,
-            companion,
-            whole: taste.blocks().find(({ name }) => name === block)?.fills === "slide",
+          blocks: sheets.map((sheet) => ({
+            block: sheet.block,
+            props: sheet.props,
+            companion: sheet.companion,
+            images: Object.fromEntries(styles.map((style) => [style, imageOf(sheet, style)])),
+            whole: blocks.get(sheet.block)?.fills === "slide",
           })),
           format,
           styles,
           out: images,
         }),
       }
+      verifying(["doctor", run])
       process.stdout.write(verifying(["journey", run, shots], env))
       const shown = Object.fromEntries(
-        sheets.flatMap(({ block }) => styles.map((style) => [imageOf(block, style), block])),
+        sheets.flatMap((sheet) => styles.map((style) => [imageOf(sheet, style), sheetName(sheet)])),
       )
       writeFileSync(path.join(partial, "images.json"), `${JSON.stringify(shown, null, 1)}\n`)
       writeFileSync(path.join(partial, "judge.md"), judgeText(sheets))
@@ -172,7 +128,7 @@ async function render(folder, names, formatName) {
     }
   })
   process.stdout.write(
-    `${folder}: ${String(Object.keys(rendered.shown).length)} images of ${rendered.sheets.map(({ block }) => block).join(", ")}\n`,
+    `${folder}: ${String(Object.keys(rendered.shown).length)} images of ${rendered.sheets.map(sheetName).join(", ")}\n`,
   )
 }
 
@@ -180,33 +136,43 @@ function record(folder, answersFile, { vendor, model }) {
   if (typeof vendor !== "string" || typeof model !== "string") return stop(usage)
   const { sheets } = JSON.parse(readFileSync(path.join(folder, "manifest.json"), "utf8"))
   const answers = JSON.parse(readFileSync(answersFile, "utf8"))
-  const gaps = sheets.flatMap(({ block, styles, rules }) =>
-    styles.flatMap((style) => {
-      const image = imageOf(block, style)
+  const gaps = sheets.flatMap((sheet) =>
+    sheet.styles.flatMap((style) => {
+      const { rules } = sheet
+      const image = imageOf(sheet, style)
       const given = answers?.[image] ?? {}
       const count = Object.keys(given).length
       const missing = []
       const invalid = []
-      for (const { id } of rules) {
+      const required = []
+      for (const rule of rules) {
+        const { id } = rule
         const answer = given[id]
         if (!Object.hasOwn(given, id)) missing.push(id)
-        else if ((answer?.answer !== "yes" && answer?.answer !== "no") || typeof answer.evidence !== "string")
-          invalid.push(id)
+        else if (!["yes", "no", "n/a"].includes(answer?.answer) || typeof answer.evidence !== "string") invalid.push(id)
+        else if (
+          requiredFor(sheet, rule) &&
+          (answer.answer === "n/a" || (answer.answer === "yes" && inapplicable(answer)))
+        )
+          required.push(id)
       }
-      if (count === rules.length && missing.length === 0 && invalid.length === 0) return []
+      if (count === rules.length && missing.length === 0 && invalid.length === 0 && required.length === 0) return []
       const details = [`${image}: expected ${rules.length} answers, got ${count}.`]
       if (missing.length > 0) details.push(`Missing rule ids: ${missing.join(", ")}.`)
-      if (invalid.length > 0) details.push(`No yes or no with evidence for rule ids: ${invalid.join(", ")}.`)
+      if (invalid.length > 0) details.push(`No yes, no or n/a with evidence for rule ids: ${invalid.join(", ")}.`)
+      if (required.length > 0) details.push(`Required rule ids: ${required.join(", ")}. Answer yes or no.`)
       return [details.join(" ")]
     }),
   )
   if (gaps.length > 0) return stop(`Cannot record answers:\n${gaps.join("\n")}`)
   const date = new Date().toISOString().slice(0, 10)
-  for (const { block, format = "wide", definition, checklist, styles, rules } of sheets) {
+  for (const sheet of sheets) {
+    const { block, format = "wide", variant, definition, checklist, styles, rules } = sheet
     if (format !== "wide" && format !== "standard") throw new Error(`Unknown slide format ${format}`)
     const verdict = {
       block,
       ...(format === "wide" ? {} : { format }),
+      ...(variant === undefined ? {} : { variant }),
       definition,
       checklist,
       judge: { vendor, model },
@@ -214,7 +180,7 @@ function record(folder, answersFile, { vendor, model }) {
       answers: Object.fromEntries(
         styles.map((style) => [
           style,
-          Object.fromEntries(rules.map(({ id }) => [id, answers[imageOf(block, style)][id]])),
+          Object.fromEntries(rules.map(({ id }) => [id, answers[imageOf(sheet, style)][id]])),
         ]),
       ),
     }
@@ -222,7 +188,7 @@ function record(folder, answersFile, { vendor, model }) {
       repo,
       "packages/taste/files/verdicts",
       block,
-      `${model.replaceAll(/[^a-z0-9.-]/gi, "-")}${format === "wide" ? "" : `-${format}`}.json`,
+      `${model.replaceAll(/[^a-z0-9.-]/gi, "-")}${format === "wide" ? "" : `-${format}`}${variantSuffix(sheet)}.json`,
     )
     mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, `${JSON.stringify(verdict, null, 2)}\n`)
@@ -272,9 +238,9 @@ export const restamped = ({ verdict, filed, then, now }) =>
       ? { stale: firstDifference(then.drawings, now.drawings) ?? "its drawing changed" }
       : { verdict: { ...verdict, definition: now.definition } }
 
-async function drawings(checkout, names, formatName) {
+async function drawings(checkout, names, formatName, variant) {
   const { digest, drawingsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
-  const { block, styles, formats } = await packageBuild(checkout, "@airdesign/taste")
+  const { block, blocks, styles, formats } = await packageBuild(checkout, "@airdesign/taste")
   const doom = await packageBuild(checkout, "@airdesign/doom")
   const { sheetOf } = await packageBuild(checkout, "@airdesign/taste", "testing/index.js")
   const { sampleOf } = await packageBuild(checkout, "@airdesign/taste", "testing/samples.js").catch(() => ({
@@ -282,12 +248,12 @@ async function drawings(checkout, names, formatName) {
   }))
   const format = formatOf(formats, formatName)
   const code = { block, sampleOf, styles, format, doom }
-  const drawn = names.map((name) => {
-    const each = drawingsOf(name, code)
+  const drawn = (names.length === 0 ? blocks().map(({ name }) => name) : names).map((name) => {
+    const each = drawingsOf(name, code, variant)
     return [
       name,
       {
-        own: sheetOf(name, undefined, format).definition,
+        own: sheetOf(name, undefined, format, variant).definition,
         definition: digest(each),
         drawings: Object.fromEntries(each),
       },
@@ -310,10 +276,10 @@ async function restamp(judgedAt) {
   const { formats } = await packageBuild(repo, "@airdesign/taste")
   const { digest, drawingsOf, ownCode } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
   const today = new Map()
-  const todayOf = (block, formatName = "wide") => {
-    const key = `${block}/${formatName}`
+  const todayOf = (block, formatName = "wide", variant) => {
+    const key = JSON.stringify([block, formatName, variant])
     if (!today.has(key)) {
-      const drawn = drawingsOf(block, { ...ownCode, format: formatOf(formats, formatName) })
+      const drawn = drawingsOf(block, { ...ownCode, format: formatOf(formats, formatName) }, variant)
       today.set(key, { definition: digest(drawn), drawings: Object.fromEntries(drawn) })
     }
     return today.get(key)
@@ -325,7 +291,7 @@ async function restamp(judgedAt) {
         .map((file) => `${verdictsDir}/${block}/${file}`),
     )
     .map((file) => ({ file, verdict: JSON.parse(readFileSync(path.join(repo, file), "utf8")) }))
-    .filter(({ verdict }) => verdict.definition !== todayOf(verdict.block, verdict.format).definition)
+    .filter(({ verdict }) => verdict.definition !== todayOf(verdict.block, verdict.format, verdict.variant).definition)
   const unfiled = behind.filter(
     ({ file, verdict }) => JSON.stringify(fileAt("HEAD", file)?.answers) !== JSON.stringify(verdict.answers),
   )
@@ -337,7 +303,7 @@ async function restamp(judgedAt) {
   for (const each of behind) {
     const judged = judgingCommit(each.file)
     const code = judgedAt !== undefined && !onMain(judged) ? judgedAt : judged
-    const key = `${code}/${each.verdict.format ?? "wide"}`
+    const key = JSON.stringify([code, each.verdict.format ?? "wide", each.verdict.variant])
     byCode.set(key, [...(byCode.get(key) ?? []), { ...each, judged }])
   }
   const stale = []
@@ -350,7 +316,7 @@ async function restamp(judgedAt) {
   let installed
   try {
     for (const [key, jobs] of byCode) {
-      const [code, format] = key.split("/")
+      const [code, format, variant] = JSON.parse(key)
       if (!existsSync(scratch)) git(["worktree", "add", "--detach", scratch, code])
       git(["checkout", "--detach", "--force", code], scratch)
       const lockfile = git(["rev-parse", `${code}:pnpm-lock.yaml`]).trim()
@@ -365,7 +331,15 @@ async function restamp(judgedAt) {
       let then
       try {
         then = JSON.parse(
-          run(process.execPath, [fileURLToPath(import.meta.url), "drawings", scratch, ...blocks, "--format", format]),
+          run(process.execPath, [
+            fileURLToPath(import.meta.url),
+            "drawings",
+            scratch,
+            ...blocks,
+            "--format",
+            format,
+            ...(variant === null ? [] : ["--variant", variant]),
+          ]),
         )
       } catch {
         then = undefined
@@ -378,7 +352,7 @@ async function restamp(judgedAt) {
                 verdict,
                 filed: fileAt(judged, file),
                 then: then[verdict.block],
-                now: todayOf(verdict.block, format),
+                now: todayOf(verdict.block, format, verdict.variant),
               })
         if (result.verdict !== undefined)
           writeFileSync(path.join(repo, file), `${JSON.stringify(result.verdict, null, 2)}\n`)
@@ -403,15 +377,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const at = rest.indexOf(`--${name}`)
     return at === -1 ? undefined : rest[at + 1]
   }
-  const formatAt = rest.indexOf("--format")
-  const names = rest.filter((_, at) => formatAt === -1 || (at !== formatAt && at !== formatAt + 1))
+  const options = ["--format", "--variant"]
+  const names = rest.filter((arg, at) => !options.includes(arg) && !options.includes(rest[at - 1]))
   const format = flag("format") ?? "wide"
   try {
-    if (command === "render" && folder !== undefined) await render(path.resolve(folder), names, format)
+    if (command === "render" && folder !== undefined) await render(path.resolve(folder), names, format, flag("variant"))
     else if (command === "record" && folder !== undefined && rest[0] !== undefined)
       record(path.resolve(folder), path.resolve(rest[0]), { vendor: flag("vendor"), model: flag("model") })
     else if (command === "restamp") await restamp(folder === "--judged-at" ? rest[0] : undefined)
-    else if (command === "drawings" && folder !== undefined) await drawings(path.resolve(folder), names, format)
+    else if (command === "drawings" && folder !== undefined)
+      await drawings(path.resolve(folder), names, format, flag("variant"))
     else stop(usage)
   } catch (error) {
     stop(error instanceof Error ? error.message : String(error))

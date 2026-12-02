@@ -1,0 +1,385 @@
+{
+  "block": "kpi",
+  "variant": "muted",
+  "definition": "sha256:d3d3f0e3b5eeb21dfa62f82bb812acbb952115390f551038a16022e7488bfb21",
+  "checklist": "sha256:ae0098dfe0815f48fcec44169eefc47c8b1a09cefa713f6c33f2194b03234130",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' gives target, prior year and direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Slate-grey '41%' carries the percent unit."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "A single figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Muted grey-blue 41% is still the largest and boldest text in the block."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label sits directly under the number."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Plain number, no gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label names gross margin in the Nordics."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black label and slate comparison text on white clear 4.5:1; number is large text."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' shows comparisons with signed direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "'41%' has the unit."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Grey serif 41% is much larger than anything else even though muted in colour."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label directly below the number."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label names the measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label and grey comparison text on white at or above 4.5:1; grey large number above 3:1."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Comparison line with target and FY25 and signed changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Brown-grey '41%' includes the unit."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large serif number is the most prominent text despite muted brown-grey colour."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label directly beneath."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label identifies gross margin in the Nordics."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label and brown-grey comparison on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' shows comparisons and direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Grey-blue '41%' has the percent sign."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large muted blue-grey 41% is still the biggest text on the slide."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "White label right under the number."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label identifies measure and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White label and light grey-blue text on navy exceed 4.5:1; muted number is large and well above 3:1."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Comparison line gives target and prior year with +6 and +12 pts."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Grey '41%' includes the unit."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large bold grey number outsizes the label and comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label immediately below."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label names the measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label and mid-grey comparison on white pass 4.5:1."
+      }
+    },
+    "technical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' with signs."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Slate '41%' has the unit."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Big bold slate number is the most prominent element."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label directly below the number."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label says gross margin in the Nordics."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label and slate comparison text on near-white pass 4.5:1."
+      }
+    }
+  }
+}
