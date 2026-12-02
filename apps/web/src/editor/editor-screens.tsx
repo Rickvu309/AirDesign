@@ -34,6 +34,13 @@ export const screens = {
     />
   ),
   [editorRoutes.runFailed]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.failed }} />,
+  [editorRoutes.agentOverloaded]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.overloaded }} />,
+  [editorRoutes.agentConnectionLost]: () => (
+    <EditorSample start={{ panel: "agent", aira: airaSamples.connectionLost }} />
+  ),
+  [editorRoutes.agentTurnOpen]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.turnOpen }} />,
+  [editorRoutes.agentCutOff]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.cutOff }} />,
+  [editorRoutes.agentOutOfUsage]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.limit }} />,
   [editorRoutes.offline]: () => (
     <EditorSample start={{ panel: "agent", aira: airaSamples.done, save: saveSamples.offline }} />
   ),

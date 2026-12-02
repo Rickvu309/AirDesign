@@ -207,11 +207,11 @@ describe("Aira's loop in the browser", () => {
       [edited],
     )
     const { done } = await asking(airaChat(deck), "Retitle", link)
-    expect(done.exchanges[0]?.end).toBe("failed")
+    expect(done.exchanges[0]?.end).toBe("connection-lost")
     expect(done.exchanges[0]?.runs).toEqual(["run-1"])
     expect(done.answers.map((answer) => answer.tool_use_id)).toEqual(["call_1"])
     const again = await asking(done, "Again", link)
-    expect(again.done.exchanges[1]?.end).toBe("failed")
+    expect(again.done.exchanges[1]?.end).toBe("connection-lost")
     expect(link.turnsSent()[2]?.at(-1)).toEqual({
       role: "user",
       content: [done.answers[0], { type: "text", text: "Again" }],
@@ -238,7 +238,7 @@ describe("Aira's loop in the browser", () => {
     const link = scripted(
       [
         { lines: [ended([editCall])] },
-        { lines: [{ type: "end", ok: false, usage }] },
+        { lines: [{ type: "end", ok: false, refusal: "unavailable", usage }] },
         { lines: [said("Done"), ended([{ type: "text", text: "Done" }])] },
       ],
       [edited],

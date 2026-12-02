@@ -1,9 +1,76 @@
 import { readTurn } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
-import { airaChat, askAira } from "./aira-loop"
-import { asking, call, deck, edit, editCall, edited, ended, read, scripted, stop } from "./testing/aira-loop-script"
+import { airaChat, askAira, retryAira } from "./aira-loop"
+import {
+  asking,
+  call,
+  deck,
+  edit,
+  editCall,
+  edited,
+  ended,
+  read,
+  scripted,
+  stop,
+  usage,
+} from "./testing/aira-loop-script"
 
 describe("long Aira requests", () => {
+  it("continues a cut reply through its finished tool calls and accepts the next complete reply", async () => {
+    const link = scripted(
+      [{ lines: [{ ...ended([editCall]), stop: "max_tokens" }] }, { lines: [ended([{ type: "text", text: "Done" }])] }],
+      [edited],
+    )
+    const { done, shown } = await asking(airaChat(deck), "Retitle", link)
+    expect(link.toolsSent()).toEqual([edit, stop])
+    expect(link.turnsSent()[1]?.at(-1)).toMatchObject({
+      content: [
+        { type: "tool_result", tool_use_id: "call_1" },
+        { type: "text", text: expect.stringMatching(/continue/iu) },
+      ],
+    })
+    expect(shown.slice(0, -1).map((chat) => chat.exchanges[0]?.end)).not.toContain("done")
+    expect(done.exchanges[0]?.end).toBe("done")
+  })
+
+  it("ends a third consecutive cut as cut off, even when the tool input cap leaves no reply blocks", async () => {
+    const cut = { lines: [{ ...ended([]), stop: "max_tokens" }] }
+    const link = scripted([cut, cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
+    const { done, shown } = await asking(airaChat(deck), "Retitle", link)
+    expect(done.exchanges[0]?.end).toBe("cut-off")
+    expect(shown.map((chat) => chat.exchanges[0]?.end)).not.toContain("done")
+    expect(link.turnsSent()).toHaveLength(3)
+    for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
+    const retried = await retryAira(done, { fetch: link.send, signal: new AbortController().signal, show: () => {} })
+    expect(retried.exchanges[0]?.end).toBe("done")
+    expect(link.turnsSent()[3]?.at(-1)).toMatchObject({ role: "user", content: expect.stringMatching(/continue/iu) })
+    expect(link.toolsSent()).toEqual([])
+  })
+
+  it("starts a new continuation budget after a complete tool turn", async () => {
+    const cut = { lines: [{ ...ended([{ type: "text", text: "Still working" }]), stop: "max_tokens" }] }
+    const link = scripted(
+      [cut, cut, { lines: [ended([editCall])] }, cut, cut, { lines: [ended([{ type: "text", text: "Done" }])] }],
+      [edited],
+    )
+    const { done } = await asking(airaChat(deck), "Retitle", link)
+    expect(done.exchanges[0]).toMatchObject({ end: "done", runs: ["run-1"] })
+    expect(link.turnsSent()).toHaveLength(6)
+    expect(link.toolsSent()).toEqual([edit, stop])
+  })
+
+  it.each([
+    { turn: { lines: [{ type: "end", ok: false, refusal: "overloaded", usage }] }, end: "overloaded" },
+    { turn: { lines: [{ type: "text", text: "Working on it" }] }, end: "connection-lost" },
+    { turn: { status: 409, body: { refusal: "open", usage } }, end: "turn-open" },
+    { turn: { status: 402, body: { refusal: "allowance", usage } }, end: "out-of-usage" },
+  ])("ends a refused or interrupted turn as $end", async ({ turn, end }) => {
+    const link = scripted([turn], [])
+    const { done } = await asking(airaChat(deck), "Retitle", link)
+    expect(done.exchanges[0]?.end).toBe(end)
+    expect(link.toolsSent()).toEqual([])
+  })
+
   it.each([
     { count: 105, result: "A slide read" },
     { count: 30, result: "🟢".repeat(2_500) },

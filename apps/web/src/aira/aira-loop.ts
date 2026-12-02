@@ -11,12 +11,12 @@ import {
   type ToolAnswer,
   type ToolCall,
 } from "@airdesign/catalog"
-import { cappedScreenshots, readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
+import { readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { sendTool, type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
-import { takeTurn } from "@/aira/aira-turn"
-import { turnContext } from "@/aira/aira-context"
+import { takeTurn, waitForTurn } from "@/aira/aira-turn"
+import { continueRequest, turnContext, userMessage } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
 import { callPlan, type PlanEvent } from "@/aira/aira-run"
 
@@ -42,6 +42,10 @@ export type AiraEnd =
   | "done"
   | "stopped"
   | "failed"
+  | "overloaded"
+  | "connection-lost"
+  | "turn-open"
+  | "cut-off"
   | "out-of-usage"
   | "signed-out"
   | "country"
@@ -132,6 +136,7 @@ type Called = {
 const tools = projectTools(catalog)
 const opOf: ReadonlyMap<string, AgentOp> = new Map(tools.map((tool) => [tool.name, tool.op]))
 const stopTool = tools.find((tool) => tool.op === "stop_run")?.name ?? ""
+const continuationLimit = 2
 
 export function airaChat(deck: string): AiraChat {
   return { deck, history: [], answers: [], exchanges: [], usage: null }
@@ -265,12 +270,6 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
   }
 }
 
-function userMessage(given: readonly ToolAnswer[], text: string | undefined): ModelMessage {
-  const answers = cappedScreenshots(given)
-  if (answers.length === 0) return { role: "user", content: text ?? "" }
-  return { role: "user", content: text === undefined ? answers : [...answers, { type: "text", text }] }
-}
-
 function interruptedAnswer(call: ToolCall): ToolAnswer {
   return toolAnswer(
     call.id,
@@ -286,19 +285,6 @@ function untilStopped(work: Promise<unknown>, signal: AbortSignal): Promise<void
   return new Promise((resolve) => {
     void work.then(() => resolve())
     signal.addEventListener("abort", () => resolve(), { once: true })
-  })
-}
-
-function waitForTurn(ms: number, signal: AbortSignal): Promise<void> {
-  if (signal.aborted) return Promise.resolve()
-  return new Promise((resolve) => {
-    const finish = () => {
-      clearTimeout(timer)
-      signal.removeEventListener("abort", finish)
-      resolve()
-    }
-    const timer = setTimeout(finish, ms)
-    signal.addEventListener("abort", finish, { once: true })
   })
 }
 
@@ -396,12 +382,15 @@ export function askAira(start: AiraChat, asked: string, options: AskOptions): Pr
 }
 
 export function retryAira(start: AiraChat, options: AskOptions, request?: string): Promise<AiraChat> {
-  const asked = start.exchanges.at(-1)?.asked ?? ""
+  const last = start.exchanges.at(-1)
+  const asked = last?.asked ?? ""
   const waiting = start.answers.length > 0
+  const inProgress = start.requestAt !== undefined && start.requestAt < start.history.length && last?.end !== "done"
+  const resume = last?.end === "cut-off" ? start.history.length > 0 : !waiting && inProgress
   return converse(
     start,
     { type: "retry" },
-    userMessage(start.answers, request ?? (waiting ? undefined : asked)),
+    userMessage(start.answers, request ?? (resume ? continueRequest : waiting ? undefined : asked)),
     options,
   )
 }
@@ -431,6 +420,7 @@ async function converse(
   let sent = opening
   const closed = new Set<string>(first.type === "retry" ? (chat.exchanges.at(-1)?.runs ?? []) : [])
   let rpc = 1
+  let continuations = 0
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
   for (;;) {
@@ -451,13 +441,16 @@ async function converse(
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
-    update({ type: "replied", ...context, content: turned.content, usage: turned.usage })
+    const capped = turned.stop === "max_tokens"
+    const content: readonly ReplyBlock[] =
+      capped && turned.content.length === 0 ? [{ type: "text", text: "My reply was cut off." }] : turned.content
+    update({ type: "replied", ...context, content, usage: turned.usage })
     const calls = turned.content.filter((block) => block.type === "tool_use")
-    if (calls.length === 0) {
+    if (calls.length === 0 && !capped) {
       update({ type: "end", end: "done" })
       break
     }
-    await untilStopped(opened, signal)
+    if (calls.length > 0) await untilStopped(opened, signal)
     for (const call of calls) {
       if (signal.aborted) {
         update({ type: "answered", answer: stoppedAnswer(call), state: "stopped", run: undefined })
@@ -498,9 +491,14 @@ async function converse(
       update({ type: "end", end: "stopped" })
       break
     }
+    if (capped && continuations === continuationLimit) {
+      update({ type: "end", end: "cut-off" })
+      break
+    }
+    continuations = capped ? continuations + 1 : 0
     const more = options.added?.()
     if (more !== undefined) update({ type: "add", text: more })
-    sent = userMessage(chat.answers, more)
+    sent = userMessage(chat.answers, more ?? (capped ? continueRequest : undefined))
   }
   const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: chat.deck, once: cut.once })
   if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id })

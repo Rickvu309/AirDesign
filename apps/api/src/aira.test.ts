@@ -256,7 +256,7 @@ describe("POST /aira/turn answers unavailable and charges nothing", () => {
         {
           type: "end",
           ok: false,
-          refusal: "unavailable",
+          refusal: name.startsWith("overloaded") ? "overloaded" : "unavailable",
           usage: { used: 0, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
         },
       ])

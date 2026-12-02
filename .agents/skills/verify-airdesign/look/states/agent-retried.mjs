@@ -6,7 +6,7 @@ import { editor } from "../editor-screen.mjs"
 async function drive(kit) {
   await openAgent(kit)
   const reply = "Your title now leads with the Q3 number."
-  await scriptTurns(kit, [[{ type: "end", ok: false }], said(reply)])
+  await scriptTurns(kit, [[{ type: "end", ok: false, refusal: "unavailable" }], said(reply)])
   const side = kit.page.locator("[data-editor-panel]")
   const composer = side.getByRole("textbox", { name: "Ask Aira" })
   await composer.fill("Make the title lead with the Q3 number")

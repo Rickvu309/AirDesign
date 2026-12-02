@@ -34,6 +34,7 @@ export function airaActivityAfter(
     case "running":
       return stepLine(event.name, "working") === null ? previous : { phase: "tool", tool: event.id }
     case "answered":
+    case "replied":
       return { phase: "next" }
     case "end":
       return event.end === "stopped" ? { phase: "stopped" } : undefined

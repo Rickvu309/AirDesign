@@ -21,8 +21,8 @@ export type Played =
       readonly content: readonly ReplyBlock[]
       readonly counts: Counts
     }
-  | { readonly kind: "released" }
-  | { readonly kind: "dropped"; readonly started: Reported | null }
+  | { readonly kind: "released"; readonly refusal: "unavailable" | "overloaded" }
+  | { readonly kind: "dropped"; readonly started: Reported | null; readonly refusal?: "overloaded" }
 
 type Building =
   | { readonly type: "text"; text: string }
@@ -47,9 +47,13 @@ function countOf(value: unknown): number | undefined {
 }
 
 function unavailable(status: number, type: string, message: string): boolean {
-  if (status === 429 || status === 529) return true
-  if (type === "rate_limit_error" || type === "overloaded_error") return true
+  if (status === 429 || overloaded(status, type)) return true
+  if (type === "rate_limit_error") return true
   return status === 400 && /usage limits/i.test(message)
+}
+
+export function overloaded(status: number, type: string): boolean {
+  return status === 529 || type === "overloaded_error"
 }
 
 function begin(block: unknown): Building | undefined {
@@ -79,29 +83,37 @@ function grow(block: Building | undefined, delta: unknown): string | undefined {
   return undefined
 }
 
-function inputOf(json: string): Readonly<Record<string, unknown>> {
+function inputOf(json: string): Readonly<Record<string, unknown>> | undefined {
   try {
     const input: unknown = JSON.parse(json)
     if (typeof input === "object" && input !== null && !Array.isArray(input)) return input as Record<string, unknown>
-  } catch {
-    return {}
-  }
-  return {}
+  } catch {}
+  return undefined
 }
 
-function finished(block: Building): ReplyBlock | undefined {
-  if (block.type === "tool_use") return { type: "tool_use", id: block.id, name: block.name, input: inputOf(block.json) }
+function finished(block: Building, closed: boolean, cut: boolean): ReplyBlock | undefined {
+  if (block.type === "tool_use") {
+    if (!closed) return undefined
+    const input = inputOf(block.json)
+    if (cut && input === undefined) return undefined
+    return { type: "tool_use", id: block.id, name: block.name, input: input ?? {} }
+  }
   if (block.type === "text") return block.text.length === 0 ? undefined : { type: "text", text: block.text }
-  if (block.type === "thinking") return { type: "thinking", thinking: block.thinking, signature: block.signature }
+  if (block.type === "thinking") {
+    if (cut && (!closed || block.signature === "")) return undefined
+    return { type: "thinking", thinking: block.thinking, signature: block.signature }
+  }
   return { type: "redacted_thinking", data: block.data }
 }
 
 export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<AiraEvent, Played> {
   const blocks = new Map<number, Building>()
+  const closed = new Set<number>()
   let started: unknown
   let final: unknown
   let stop = "end_turn"
   let begun = false
+  let refusal: "overloaded" | undefined
   try {
     for await (const event of events) {
       const type = fieldOf(event, "type")
@@ -116,20 +128,20 @@ export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<Aira
         const piece = grow(blocks.get(index), fieldOf(event, "delta"))
         if (piece !== undefined && piece.length > 0) yield { type: "text", text: piece }
       } else if (type === "content_block_stop") {
+        closed.add(index)
         const block = blocks.get(index)
-        if (block?.type === "tool_use")
-          yield { type: "tool", id: block.id, name: block.name, input: inputOf(block.json) }
+        const input = block?.type === "tool_use" ? inputOf(block.json) : undefined
+        if (block?.type === "tool_use" && input !== undefined)
+          yield { type: "tool", id: block.id, name: block.name, input }
       } else if (type === "message_delta") {
         final = fieldOf(event, "usage")
         stop = textOf(fieldOf(event, "delta"), "stop_reason") ?? stop
       } else if (type === "error") {
         const error = fieldOf(event, "error")
-        if (
-          !begun &&
-          final === undefined &&
-          unavailable(0, textOf(error, "type") ?? "", textOf(error, "message") ?? "")
-        ) {
-          return { kind: "released" }
+        const errorType = textOf(error, "type") ?? ""
+        if (overloaded(0, errorType)) refusal = "overloaded"
+        if (!begun && final === undefined && unavailable(0, errorType, textOf(error, "message") ?? "")) {
+          return { kind: "released", refusal: refusal ?? "unavailable" }
         }
         break
       }
@@ -137,19 +149,21 @@ export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<Aira
   } catch {}
   const pick = (name: string): number => countOf(fieldOf(final, name)) ?? countOf(fieldOf(started, name)) ?? 0
   if (final === undefined) {
-    if (!begun) return { kind: "dropped", started: null }
     return {
       kind: "dropped",
-      started: {
-        input: pick("input_tokens"),
-        write5m: pick("cache_creation_input_tokens"),
-        read: pick("cache_read_input_tokens"),
-      },
+      ...(refusal === undefined ? {} : { refusal }),
+      started: !begun
+        ? null
+        : {
+            input: pick("input_tokens"),
+            write5m: pick("cache_creation_input_tokens"),
+            read: pick("cache_read_input_tokens"),
+          },
     }
   }
   const content = [...blocks.entries()]
     .sort(([left], [right]) => left - right)
-    .flatMap(([, block]) => finished(block) ?? [])
+    .flatMap(([index, block]) => finished(block, closed.has(index), stop === "max_tokens") ?? [])
   return {
     kind: "settled",
     stop,

@@ -85,6 +85,10 @@ export const airaSamples = {
   },
   done: { chat: done },
   failed: { chat: chatOf({ steps: [said, step("execute", 2, "done")], end: "failed", runs: ["sample-run"] }) },
+  overloaded: { chat: chatOf({ steps: [], end: "overloaded", runs: [] }) },
+  connectionLost: { chat: chatOf({ steps: [said], end: "connection-lost", runs: [] }) },
+  turnOpen: { chat: chatOf({ steps: [], end: "turn-open", runs: [] }) },
+  cutOff: { chat: chatOf({ steps: [], end: "cut-off", runs: [] }) },
   limit: {
     chat: chatOf({ steps: [said], end: "out-of-usage", runs: [] }, spent),
     usage: usageReader(spent),

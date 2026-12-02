@@ -4,7 +4,12 @@ import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire
 import { fieldsOf } from "@/lib/fields-of"
 
 type Turned =
-  | { readonly kind: "replied"; readonly content: readonly ReplyBlock[]; readonly usage: WeekUsage }
+  | {
+      readonly kind: "replied"
+      readonly stop: string
+      readonly content: readonly ReplyBlock[]
+      readonly usage: WeekUsage
+    }
   | { readonly kind: "wait"; readonly ms: number }
   | { readonly kind: "ended"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
 
@@ -16,11 +21,25 @@ async function refusedTurn(response: Response): Promise<Turned> {
     if (Number.isSafeInteger(seconds) && seconds > 0 && seconds <= 300) return { kind: "wait", ms: seconds * 1_000 }
   }
   if (response.status === 402) return { kind: "ended", end: "out-of-usage", usage }
+  if (response.status === 409 && body?.refusal === "open") return { kind: "ended", end: "turn-open", usage }
   if (response.status === 401) return { kind: "ended", end: "signed-out", usage }
   if (response.status === 403 && body?.refusal === "country") return { kind: "ended", end: "country", usage }
   if (response.status === 403 && body?.refusal === "off") return { kind: "ended", end: "off", usage }
   if (response.status === 400) return { kind: "ended", end: "malformed", usage }
   return { kind: "ended", end: "failed", usage }
+}
+
+export function waitForTurn(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve()
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer)
+      signal.removeEventListener("abort", finish)
+      resolve()
+    }
+    const timer = setTimeout(finish, ms)
+    signal.addEventListener("abort", finish, { once: true })
+  })
 }
 
 export async function takeTurn(
@@ -31,7 +50,7 @@ export async function takeTurn(
   signal: AbortSignal,
   update: (event: AiraEvent) => void,
 ): Promise<Turned> {
-  const cut: Turned = { kind: "ended", end: "failed" }
+  const cut: Turned = { kind: "ended", end: "connection-lost" }
   try {
     const response = await send(airaRoutes.turn.path, {
       method: airaRoutes.turn.method,
@@ -45,8 +64,12 @@ export async function takeTurn(
       if (line === undefined) continue
       if (line.type === "text") update({ type: "text", text: line.text })
       else if (line.type === "tool") update({ type: "tool", id: line.id, name: line.name })
-      else if (line.ok) return { kind: "replied", content: line.content, usage: line.usage }
-      else return { kind: "ended", end: "failed", usage: line.usage }
+      else if (line.ok) return { kind: "replied", stop: line.stop, content: line.content, usage: line.usage }
+      else {
+        const end =
+          line.refusal === "overloaded" ? "overloaded" : line.refusal === "dropped" ? "connection-lost" : "failed"
+        return { kind: "ended", end, usage: line.usage }
+      }
     }
   } catch {
     return signal.aborted ? { kind: "ended", end: "stopped" } : cut

@@ -153,6 +153,81 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
     .toEqual(["stopped"])
 })
 
+test("Aira names five interrupted replies and each card offers a working action", async ({ page, context, stack }) => {
+  const { airaRoutes, countryHeader } = await import("../../packages/catalog/src/index.ts")
+  const opened = await openEditor(page, context, stack)
+  const initial = (await saved(stack, opened)).rev
+  const side = page.locator("[data-editor-panel]")
+  const paths: string[] = []
+  page.on("request", (request) => paths.push(new URL(request.url()).pathname))
+  const complete = "Lead with the claim. Then show the evidence."
+
+  async function recover(failure: keyof typeof airaCopy.interrupted, action: string = airaCopy.retry) {
+    const card = side.locator("[data-aira-failed]")
+    await expect(card.getByText(airaCopy.interrupted[failure].title, { exact: true })).toBeVisible()
+    await expect(card).toContainText(airaCopy.noEdits)
+    await expect(card.getByRole("button")).toHaveCount(1)
+    await card.getByRole("button", { name: action }).click()
+    await expect(side.getByText(complete, { exact: true })).toHaveCount(failure === "connection-lost" ? 2 : 1)
+    await expect(card).toHaveCount(0)
+    await side.getByRole("button", { name: airaCopy.newChat }).click()
+    await expect(side.getByText(airaCopy.welcome)).toBeVisible()
+  }
+
+  stack.aira({ name: "overloaded.sse" }, { name: "turn.sse" })
+  await ask(page, asked)
+  await recover("overloaded")
+
+  stack.aira({ name: "dropped.sse" }, { name: "turn.sse" })
+  await ask(page, asked)
+  await expect(side.getByText(complete, { exact: true })).toBeVisible()
+  await recover("connection-lost")
+
+  stack.aira({ name: "turn.sse", holdAfter: 3 }, { name: "turn.sse" })
+  const held = stack.hold()
+  const other = fetch(new URL(airaRoutes.turn.path, stack.origin), {
+    method: airaRoutes.turn.method,
+    headers: { cookie: opened.cookie, "content-type": "application/json", [countryHeader]: "US" },
+    body: JSON.stringify({ deck: opened.deck, messages: [{ role: "user", content: "Read the title" }] }),
+  }).then(async (reply) => {
+    await reply.text()
+    return reply.status
+  })
+  try {
+    await Promise.race([
+      held,
+      other.then((status) => {
+        throw new Error(`The other reply ended before the hold with status ${String(status)}`)
+      }),
+    ])
+    await ask(page, asked)
+    await expect(side.getByText(airaCopy.interrupted["turn-open"].title, { exact: true })).toBeVisible()
+  } finally {
+    stack.release()
+    expect(await other).toBe(200)
+  }
+  await recover("turn-open")
+
+  const cut = { name: "cut-tool.sse", fill: { deck: opened.deck } }
+  stack.aira(cut, cut, cut, { name: "turn.sse" })
+  const from = paths.length
+  await ask(page, asked)
+  await expect(side.getByText(airaCopy.interrupted["cut-off"].title, { exact: true })).toBeVisible()
+  expect(paths.slice(from).filter((path) => path === airaRoutes.turn.path)).toHaveLength(3)
+  await expect(side.locator("[data-tool-state]")).toHaveCount(0)
+  await recover("cut-off", airaCopy.continueReply)
+  expect(paths).not.toContain(stack.mcp)
+  expect((await saved(stack, opened)).rev).toBe(initial)
+
+  await stack.exhaust(opened.cookie)
+  await ask(page, asked)
+  await expect(side.getByText(productCopy.usageLimitTitle, { exact: true })).toBeVisible()
+  await expect(side.getByRole("textbox", { name: /^Available again/u })).toBeDisabled()
+  await side.getByRole("link", { name: airaCopy.viewUsage }).click()
+  await expect(page).toHaveURL(/\/settings\/usage$/u)
+  await expect(page.getByText(productCopy.usageTitle, { exact: true }).first()).toBeVisible()
+})
+
 test("Aira checks a slide before marking its plan row done and restores the Run after reload", async ({
   page,
   context,

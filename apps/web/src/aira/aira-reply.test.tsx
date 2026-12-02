@@ -85,6 +85,22 @@ describe("a step that is running", () => {
 })
 
 describe("a request that could not finish", () => {
+  it.each([
+    ["overloaded", airaCopy.interrupted.overloaded.title, airaCopy.retry],
+    ["connection-lost", airaCopy.interrupted["connection-lost"].title, airaCopy.retry],
+    ["turn-open", airaCopy.interrupted["turn-open"].title, airaCopy.retry],
+    ["cut-off", airaCopy.interrupted["cut-off"].title, airaCopy.continueReply],
+    ["out-of-usage", productCopy.usageLimitTitle, airaCopy.viewUsage],
+  ] satisfies readonly (readonly [AiraEnd, string, string])[])(
+    "gives %s its own card and action",
+    (end, title, action) => {
+      const markup = view(exchange([], end, ["r1"]), () => undefined)
+      expect(plain(markup)).toContain(title)
+      expect(plain(markup)).toContain(airaCopy.editsKept)
+      expect(plain(markup)).toContain(action)
+    },
+  )
+
   it("offers Try again when it failed and a retry can work", () => {
     expect(view(exchange([], "failed"), () => undefined)).toContain(airaCopy.retry)
   })
