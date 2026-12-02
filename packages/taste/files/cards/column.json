@@ -75,10 +75,26 @@
     },
     {
       "id": "column-gap",
+      "exceptVariants": {
+        "grouped": "Clustered columns use the AF-C spacing rule for clustered bars."
+      },
       "rule": "Is the gap between columns narrower than a column?",
       "source": {
         "id": "AF-C",
         "section": "Formatting bar charts / Gaps between bars"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-cluster-spacing",
+      "variants": ["grouped"],
+      "exceptVariants": {
+        "single": "Single columns have no clusters."
+      },
+      "rule": "Is each gap between adjacent clusters wider than one column?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting clustered bar charts / Gaps between bars and clusters"
       },
       "basis": "standard"
     },
@@ -157,6 +173,16 @@
       "max": 3.75,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits. Low values are two-column panels; high values are runs of 11 to 18 columns."
+    },
+    {
+      "id": "column-cluster-gap",
+      "applicability": ["grouped"],
+      "what": "Number of gaps between clusters that are too narrow",
+      "how": "Measure from the right edge of each cluster to the left edge of the next. Count the gap if it is at most as wide as the widest column in either cluster.",
+      "min": 0,
+      "max": 0,
+      "unit": "gaps",
+      "basis": "Standard. AF-C, Formatting clustered bar charts / Gaps between bars and clusters."
     }
   ]
 }

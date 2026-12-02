@@ -73,7 +73,11 @@
     {
       "id": "bar-grouped-spacing",
       "variants": ["grouped"],
-      "rule": "On a grouped chart, are gaps between clusters visibly wider than gaps within a cluster?",
+      "exceptVariants": {
+        "single": "Single bars have no clusters.",
+        "stacked": "Stack segments are adjacent within each category."
+      },
+      "rule": "Is each gap between adjacent clusters wider than one bar?",
       "when": "grouped bars",
       "source": {
         "id": "AF-C",
@@ -163,6 +167,16 @@
       "max": 74.5,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. The examples are positive-only. Treat this range as descriptive when wrapping, signs or unusually long labels alter the layout."
+    },
+    {
+      "id": "bar-cluster-gap",
+      "applicability": ["grouped"],
+      "what": "Number of gaps between clusters that are too narrow",
+      "how": "Measure from the trailing edge of each cluster to the leading edge of the next. Count the gap if it is at most as wide as the thickest bar in either cluster.",
+      "min": 0,
+      "max": 0,
+      "unit": "gaps",
+      "basis": "Standard. AF-C, Formatting clustered bar charts / Gaps between bars and clusters."
     }
   ]
 }
