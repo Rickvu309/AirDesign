@@ -10,7 +10,6 @@ import {
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
-  type RefObject,
 } from "react"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -127,7 +126,7 @@ function Rule() {
 }
 
 export function DeckStage({
-  root,
+  caught,
   view,
   id,
   name,
@@ -141,7 +140,7 @@ export function DeckStage({
   insets,
   exitFullscreen,
 }: {
-  readonly root: RefObject<HTMLDivElement | null>
+  readonly caught: () => doom.Rev
   readonly view: doom.Doom
   readonly id: string
   readonly name: string
@@ -378,7 +377,6 @@ export function DeckStage({
 
   return (
     <div
-      ref={root}
       className="deck-view deck-view-stage flex h-dvh"
       data-deck-view-ready={id}
       data-deck-view-look={look}
@@ -398,6 +396,7 @@ export function DeckStage({
           <div className={cn("absolute inset-0", !grid && "invisible")} inert={!grid}>
             <DeckCanvas
               handle={canvas}
+              caught={caught}
               view={view}
               layout={layout}
               current={at}

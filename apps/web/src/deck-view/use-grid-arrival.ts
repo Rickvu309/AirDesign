@@ -4,27 +4,23 @@ import { agentArrivals } from "@/editing/agent-arrivals"
 import { playArrival, reducedMotion, type Playing } from "@/editing/trace-spark"
 
 type Arrival = {
-  readonly kind: "made" | "changed"
   readonly surface: HTMLElement
   readonly layer: HTMLElement
 }
 
 type Running = { readonly layer: HTMLElement; readonly node: HTMLElement; readonly play: Playing }
 
-function inView(surface: HTMLElement): boolean {
-  if (surface.closest("[inert]") !== null) return false
-  const board = surface.closest("[data-deck-canvas]")
-  if (board === null) return true
+function inView(board: HTMLElement, surface: HTMLElement): boolean {
   const tile = surface.getBoundingClientRect()
   const room = board.getBoundingClientRect()
   return tile.right > room.left && tile.left < room.right && tile.bottom > room.top && tile.top < room.bottom
 }
 
-export function useViewArrival(
+export function useGridArrival(
   ref: RefObject<HTMLDivElement | null>,
   view: doom.Doom,
   caught: () => doom.Rev,
-  inline: boolean,
+  active: boolean,
 ) {
   const seen = useRef(view)
   const pending = useRef(new Map<doom.NodeId, Arrival>())
@@ -46,13 +42,13 @@ export function useViewArrival(
       motion.removeEventListener("change", stop)
       stop()
     }
-  }, [inline])
+  }, [active])
 
   useLayoutEffect(() => {
     const before = seen.current
     seen.current = view
     const root = ref.current
-    if (root === null || reducedMotion().matches) return
+    if (root === null || !active || reducedMotion().matches) return
     const waiting = pending.current
     const running = playing.current
     for (const [id, { play }] of running)
@@ -61,34 +57,31 @@ export function useViewArrival(
         running.delete(id)
       }
 
-    const { made, changed } = agentArrivals(before, view, caught())
-    if (made.size > 0 || changed.size > 0) {
+    const { made } = agentArrivals(before, view, caught())
+    if (made.size > 0) {
       const surfaces = new Map(
         [...root.querySelectorAll<HTMLElement>("[data-view-paint]")]
-          .filter(inView)
+          .filter((surface) => inView(root, surface))
           .map((surface) => [surface.dataset.viewPaint, surface]),
       )
-      for (const id of [...made, ...changed]) {
+      for (const id of made) {
         const surface = surfaces.get(doom.slideOf(view, id) ?? undefined)
         const layer = surface?.querySelector<HTMLElement>("[data-view-arrival]")
-        if (surface !== undefined && layer != null)
-          waiting.set(id, { layer, surface, kind: made.has(id) ? "made" : (waiting.get(id)?.kind ?? "changed") })
+        if (surface !== undefined && layer != null) waiting.set(id, { layer, surface })
       }
     }
-    for (const id of waiting.keys())
-      if (!made.has(id) && !changed.has(id) && view.revs.get(id) !== before.revs.get(id)) waiting.delete(id)
+    for (const id of waiting.keys()) if (!made.has(id) && view.revs.get(id) !== before.revs.get(id)) waiting.delete(id)
     if (waiting.size === 0 && running.size === 0) return
 
     let order = 0
-    const onScreen = (layer: HTMLElement) => root.contains(layer) && layer.closest("[inert]") === null
     const paint = () => {
       for (const [id, { layer, node, play }] of running)
-        if (!onScreen(layer) || !root.contains(node)) {
+        if (!root.contains(layer) || !root.contains(node)) {
           play.stop()
           running.delete(id)
         }
-      for (const [id, { kind, surface, layer }] of waiting) {
-        if (!onScreen(layer) || !inView(surface) || !view.nodes.has(id)) {
+      for (const [id, { surface, layer }] of waiting) {
+        if (!root.contains(layer) || !inView(root, surface) || !view.nodes.has(id)) {
           waiting.delete(id)
           continue
         }
@@ -103,7 +96,7 @@ export function useViewArrival(
         if (node === null) continue
         const width = layer.offsetWidth
         const scale = width === 0 ? 1 : layer.getBoundingClientRect().width / width
-        const play = playArrival(layer, node, kind, order++, scale)
+        const play = playArrival(layer, node, "made", order++, scale)
         running.set(id, { layer, node, play })
         void play.ended.then(() => {
           if (running.get(id)?.play === play) running.delete(id)
@@ -120,11 +113,11 @@ export function useViewArrival(
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["data-fonts-pending", "inert"],
+        attributeFilter: ["data-fonts-pending"],
       })
     return () => {
       observer.disconnect()
       observing.current = null
     }
-  }, [ref, view, caught, inline])
+  }, [ref, view, caught, active])
 }

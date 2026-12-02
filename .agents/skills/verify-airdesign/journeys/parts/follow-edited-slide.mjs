@@ -83,54 +83,20 @@ export async function followEditedSlide({ kit, deck, first, cookie, view, execut
   await tile.click()
   await unfaulted(expect(view.locator(`[data-view-slide="${third}"]`)).toBeVisible())
   const slide = view.locator(`[data-view-slide="${third}"]`)
-  const frame = await execute({
-    deck,
-    script: `insert({ parent: ${JSON.stringify(third)}, kind: "frame", box: { x: 960, y: 500, w: 720, h: 360 } })`,
-  })
-  const parent = frame.structuredContent.result
-  await expect(slide.locator(`[data-node="${parent}"]`)).toBeVisible()
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  const slideTrace = slide.locator("[data-view-arrival] svg")
-  const addSpark = async (to) => {
-    await freezeArrival(slide)
-    await execute({
-      deck,
-      script: `insert({ parent: ${JSON.stringify(to)}, kind: "shape", shape: "rect", fill: "accent1", box: { x: 40, y: 40, w: 400, h: 100 } })`,
-    })
-    await unfaulted(expect(slideTrace).toBeVisible())
-  }
-  await addSpark(parent)
-  await page.locator("#view").evaluate((frame) => (frame.style.width = "840px"))
-  await expect(slideTrace).toHaveCount(0)
-  await addSpark(parent)
-  await execute({ deck, script: `update({ target: ${JSON.stringify(parent)}, hidden: true })` })
-  await expect(slideTrace).toHaveCount(0)
-  await addSpark(third)
+  await freezeArrival(slide)
+  const focused = await execute({
+    deck,
+    script: `insert({ parent: ${JSON.stringify(third)}, kind: "shape", shape: "rect", fill: "accent1", box: { x: 40, y: 40, w: 400, h: 100 } })`,
+  })
+  const focusedLayer = slide.locator(`[data-node="${focused.structuredContent.result}"]`)
+  await expect(focusedLayer).toBeVisible()
+  expect(await focusedLayer.evaluate((node) => node.getAnimations().length)).toBe(0)
   const thumbIcon = view.locator(`[data-view-thumb="${third}"] + [data-slide-card] [data-node="${icon}"] svg`)
   await expect(thumbIcon).toHaveCSS("width", "240px")
-  await view.locator("[data-view-thumb]").nth(1).click()
-  await expect(view.locator("[data-view-slide]")).not.toHaveAttribute("data-view-slide", third)
-  const next = view.locator("[data-view-slide]")
-  await expect(next.locator("[data-view-arrival] > *")).toHaveCount(0)
-  const nextSlide = await next.getAttribute("data-view-slide")
-  const concealed = await execute({
-    deck,
-    script: `
-      const hidden = insert({ parent: ${JSON.stringify(nextSlide)}, kind: "shape", shape: "rect", hidden: true, box: { x: 120, y: 420, w: 240, h: 240 } })
-      const visible = insert({ parent: ${JSON.stringify(nextSlide)}, kind: "shape", shape: "rect", box: { x: 500, y: 420, w: 240, h: 240 } });
-      ({ hidden, visible })
-    `,
-  })
-  const { hidden, visible } = concealed.structuredContent.result
-  await expect(next.locator(`[data-node="${visible}"]`)).toBeVisible()
-  await expect(next.locator(`[data-node="${hidden}"]`)).toHaveCount(0)
-  await execute({ deck, script: `update({ target: ${JSON.stringify(hidden)}, hidden: false })` })
-  const revealed = next.locator(`[data-node="${hidden}"]`)
-  await expect(revealed).toBeVisible()
-  expect(await revealed.evaluate((node) => node.getAnimations().length)).toBe(0)
   await page.emulateMedia({ reducedMotion: "reduce" })
   note(
-    "The 240 px icon keeps its authored size in the grid and filmstrip. The next live edit draws a spark outline at the layer's screen bounds through a zoom. Reduced motion reveals the finished layer, and resizing, hiding a parent, or navigating clears the spark from the slide.",
+    "The 240 px icon keeps its authored size in the grid and filmstrip. The next live edit draws a spark outline at the layer's screen bounds through a zoom. Reduced motion and focused slide view show the finished layer immediately.",
   )
   note(
     `An outside agent edited slide 3 (${third}) without screenshot(). Its grid tile painted the edit at once, and the chat made slide 3 current as soon as it received the answer.`,
