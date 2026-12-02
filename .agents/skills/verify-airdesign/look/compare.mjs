@@ -13,6 +13,7 @@ export const regions = [
   { name: "decks header", selector: "[data-decks-header]" },
   { name: "settings header", selector: "[data-settings-header]" },
   { name: "settings content", selector: "[data-settings-content]" },
+  { name: "feedback dialog", selector: "[data-feedback-dialog]" },
   { name: "editor sidebar", selector: "[data-editor-sidebar]" },
   { name: "sidebar head", selector: "[data-editor-sidebar] > :first-child" },
   {

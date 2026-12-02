@@ -18,12 +18,17 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) {
+function DialogOverlay({
+  className,
+  variant = "default",
+  ...props
+}: DialogPrimitive.Backdrop.Props & { variant?: "default" | "dimmed" }) {
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/10 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
+        "fixed inset-0 isolate z-50 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
+        variant === "dimmed" ? "bg-black/25 motion-reduce:transition-none" : "bg-black/10",
         className,
       )}
       {...props}
@@ -31,12 +36,18 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   )
 }
 
-function DialogPopup({ className, ...props }: DialogPrimitive.Popup.Props) {
+function DialogPopup({
+  className,
+  variant = "default",
+  ...props
+}: DialogPrimitive.Popup.Props & { variant?: "default" | "form" }) {
   return (
     <DialogPrimitive.Popup
       data-slot="dialog-popup"
       className={cn(
         "transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-starting-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150",
+        variant === "form" &&
+          "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl bg-background p-6 text-foreground shadow-[var(--shadow-confirmation)] outline-none motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -101,11 +112,21 @@ function DialogFooter({
   )
 }
 
-function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+function DialogTitle({
+  className,
+  variant = "default",
+  ...props
+}: DialogPrimitive.Title.Props & { variant?: "default" | "section" }) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("font-heading text-base leading-none font-medium", className)}
+      className={cn(
+        "font-heading",
+        variant === "section"
+          ? "text-[length:var(--type-section)] leading-5.5 font-semibold"
+          : "text-base leading-none font-medium",
+        className,
+      )}
       {...props}
     />
   )

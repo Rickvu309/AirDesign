@@ -17,7 +17,7 @@ let editorCopy: typeof import("@/copy/editor-copy").editorCopy
 beforeAll(async () => {
   const module = "jsdom"
   const { JSDOM } = await import(module)
-  window = new JSDOM("<!doctype html><html><body></body></html>").window
+  window = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true }).window
   for (const [name, value] of Object.entries({
     window,
     document: window.document,
@@ -26,6 +26,10 @@ beforeAll(async () => {
     Element: window.Element,
     Node: window.Node,
     MouseEvent: window.MouseEvent,
+    MutationObserver: window.MutationObserver,
+    requestAnimationFrame: window.requestAnimationFrame.bind(window),
+    cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+    getComputedStyle: window.getComputedStyle.bind(window),
     IS_REACT_ACT_ENVIRONMENT: true,
   }))
     vi.stubGlobal(name, value)
@@ -45,7 +49,7 @@ async function openPanel() {
   const root = createRoot(host)
   const run = { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
   const finish = vi.fn()
-  await act(async () => root.render(createElement(ActionsPanel, { run, finish })))
+  await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
   const input = host.querySelector("input")
   if (input === null) throw new Error("search")
   const type = (text: string) =>
@@ -295,5 +299,41 @@ it("lays the icon grid out in the same number of columns the arrow keys step by"
     expect(panel.highlighted()?.getAttribute("aria-label")).toBe(icons[columns])
   } finally {
     await act(async () => panel.root.unmount())
+  }
+})
+
+it("opens Send feedback from the editor's Actions panel", async () => {
+  const { EditorToolbar } = await import("./editor-toolbar")
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const onActionsOpen = vi.fn()
+  try {
+    await act(async () =>
+      root.render(
+        createElement(EditorToolbar, {
+          deck: "deck-1",
+          tool: "move",
+          onTool: vi.fn(),
+          actionsOpen: true,
+          onActionsOpen,
+          run: { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() },
+          panel: "design",
+          onPanel: vi.fn(),
+        }),
+      ),
+    )
+    const row = [...window.document.querySelectorAll<HTMLElement>("[role='option']")].find(
+      (item) => item.textContent === "Send feedback",
+    )
+    expect(row).toBeDefined()
+    await act(async () => row?.click())
+    expect(onActionsOpen).toHaveBeenCalledWith(false)
+    expect(window.document.querySelector("[role='dialog'] [data-slot='dialog-title']")?.textContent).toBe(
+      "Send feedback",
+    )
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
   }
 })

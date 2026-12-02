@@ -289,6 +289,7 @@ export function CanvasStage({
         ? null
         : createPortal(
             <EditorToolbar
+              deck={deck}
               tool={tool}
               onTool={onTool}
               actionsOpen={actionsOpen}

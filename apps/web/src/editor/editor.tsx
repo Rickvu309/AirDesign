@@ -324,6 +324,7 @@ function Editing({
             }
             bar={
               <EditorToolbar
+                deck={id}
                 tool={tool}
                 onTool={(next) => {
                   setTool(next)
