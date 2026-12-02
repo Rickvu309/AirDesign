@@ -17,6 +17,7 @@ export type StartSettings = {
   readonly hosts: readonly string[] | undefined
   readonly commit: string | undefined
   readonly smokeToken: string | undefined
+  readonly linear: LinearSettings | undefined
   readonly resendKey: string
   readonly resendFrom: string
   readonly r2: R2Settings | undefined
@@ -28,6 +29,25 @@ export type StartSettings = {
     readonly host: string | undefined
     readonly internalEmails: string | undefined
   }
+}
+
+export type LinearSettings = {
+  readonly key: string
+  readonly teamId: string
+  readonly stateId: string
+  readonly feedback: string
+  readonly agent: string
+}
+
+function linearSettings(env: Environment): LinearSettings | undefined {
+  const {
+    LINEAR_API_KEY: key,
+    LINEAR_TEAM_ID: teamId,
+    LINEAR_TRIAGE_STATE_ID: stateId,
+    LINEAR_FEEDBACK_LABEL_ID: feedback,
+    LINEAR_AGENT_LABEL_ID: agent,
+  } = env
+  return key && teamId && stateId && feedback && agent ? { key, teamId, stateId, feedback, agent } : undefined
 }
 
 export type AiraStart = {
@@ -114,6 +134,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     hosts: configuredHosts(env.API_HOSTS),
     commit: nonEmpty(env.RAILWAY_GIT_COMMIT_SHA),
     smokeToken: nonEmpty(env.SMOKE_TOKEN),
+    linear: linearSettings(env),
     resendKey,
     resendFrom,
     r2,

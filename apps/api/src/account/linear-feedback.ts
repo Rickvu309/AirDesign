@@ -1,3 +1,4 @@
+import type { LinearSettings } from "../platform/start-settings.js"
 import type { Sql } from "../platform/pool.js"
 
 type Report = {
@@ -17,17 +18,9 @@ const createIssue =
 const findIssue = "query FeedbackIssue($id: String!) { issue(id: $id) { id } }"
 
 export function linearFeedback(
-  env: Readonly<Record<string, string | undefined>>,
+  { key, teamId, stateId, feedback, agent }: LinearSettings,
   send = fetch,
-): FeedbackSender | undefined {
-  const {
-    LINEAR_API_KEY: key,
-    LINEAR_TEAM_ID: teamId,
-    LINEAR_TRIAGE_STATE_ID: stateId,
-    LINEAR_FEEDBACK_LABEL_ID: feedback,
-    LINEAR_AGENT_LABEL_ID: agent,
-  } = env
-  if (!key || !teamId || !stateId || !feedback || !agent) return undefined
+): FeedbackSender {
   const request = async (query: string, variables: Record<string, unknown>) => {
     const reply = await send("https://api.linear.app/graphql", {
       method: "POST",

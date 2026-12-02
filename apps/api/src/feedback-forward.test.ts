@@ -3,13 +3,7 @@ import { openPool } from "./index.js"
 import { forwardFeedback, linearFeedback } from "./account/linear-feedback.js"
 import { postgresInfo } from "./testing/harness.js"
 
-const env = {
-  LINEAR_API_KEY: "test",
-  LINEAR_TEAM_ID: "air",
-  LINEAR_TRIAGE_STATE_ID: "triage",
-  LINEAR_FEEDBACK_LABEL_ID: "feedback",
-  LINEAR_AGENT_LABEL_ID: "agent",
-}
+const linear = { key: "test", teamId: "air", stateId: "triage", feedback: "feedback", agent: "agent" }
 let db: ReturnType<typeof openPool>
 beforeAll(async () => {
   db = openPool((await postgresInfo()).session)
@@ -31,7 +25,7 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
   let down = true
   const issues = new Set<string>()
   let creates = 0
-  const send = linearFeedback(env, async (url, init) => {
+  const send = linearFeedback(linear, async (url, init) => {
     expect(String(url)).toBe("https://api.linear.app/graphql")
     if (down) return new Response(null, { status: 503 })
     const { query, variables } = JSON.parse(String(init?.body))
@@ -52,8 +46,6 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
     expect(variables.id).toBe(report.id)
     return Response.json({ data: { issue: issues.has(report.id) ? { id: report.id } : null } })
   })
-  expect(linearFeedback({})).toBeUndefined()
-  if (!send) throw Error("Missing sender")
   const stored = async () =>
     (await db.query("select linear_issue from session.feedback where id=$1", [report.id])).rows[0]?.linear_issue
   await forwardFeedback(db, send)

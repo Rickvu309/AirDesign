@@ -46,9 +46,8 @@ session.on("error", () => undefined)
 deck.on("error", () => undefined)
 const listen = new DeckListen(listenUrl)
 const originals = r2 === undefined ? undefined : new R2OriginalStore(r2)
-const forwardFeedback = linearFeedback(process.env)
 const server = createApi({
-  ...(forwardFeedback && { forwardFeedback }),
+  ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
   session,
   deck,
   listen,
