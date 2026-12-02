@@ -223,11 +223,12 @@ function gridPlan(context: Context, layout: Grid, flow: readonly Node[], w: numb
   const rowTracks = [...layout.rows, ...Array.from({ length: rowCount - layout.rows.length }, () => "hug" as const)]
   const innerW = w === null ? null : Math.max(0, w - padding.l - padding.r)
   const innerH = h === null ? null : Math.max(0, h - padding.t - padding.b)
-  const natural = new Map(cells.map((cell) => [cell.node.id, sizeOf(context, cell.node, null, null)] as const))
   const columns = tracksOf(layout.columns, innerW, gap, (index) =>
     Math.max(
       0,
-      ...cells.filter((cell) => cell.col === index && cell.cols === 1).map((cell) => natural.get(cell.node.id)!.w),
+      ...cells
+        .filter((cell) => cell.col === index && cell.cols === 1)
+        .map((cell) => sizeOf(context, cell.node, null, null).w),
     ),
   )
   const rows = tracksOf(rowTracks, innerH, gap, (index) =>
@@ -379,9 +380,13 @@ function groupSize(kids: readonly Placed[], size: Size): Size {
 
 function plan(context: Context, container: Node, w: number | null, h: number | null): Plan {
   const layout = layoutOf(container)
-  const children = childrenOf(context, container.id).filter((child) => !isLine(child))
-  const flowing = layout.mode === "none" ? [] : children.filter((child) => prop(child, "absolute") !== true)
-  const loose = children.filter((child) => !flowing.includes(child))
+  const flowing: Node[] = []
+  const loose: Node[] = []
+  for (const child of childrenOf(context, container.id)) {
+    if (isLine(child)) continue
+    if (layout.mode === "none" || prop(child, "absolute") === true) loose.push(child)
+    else flowing.push(child)
+  }
   const freed = loose.map((child) => {
     const stored = storedBox(child)
     const size = sizeOf(context, child, null, null)
@@ -426,6 +431,11 @@ function arrange(
 
 function placeHidden(context: Context, boxes: Map<NodeId, LayoutBox>, node: Node): void {
   const inclusive: Context = { ...context, showHidden: node.id }
+  const children = childrenOf(inclusive, node.id)
+  if (!children.some((child) => prop(child, "hidden") === true && !isLine(child))) {
+    for (const child of children) if (child.type === "frame" && boxes.has(child.id)) placeHidden(context, boxes, child)
+    return
+  }
   const mode = modes(node)
   const laid = boxes.get(node.id)
   const w = mode.w === "hug" ? null : (laid?.w ?? null)

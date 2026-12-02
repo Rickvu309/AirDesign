@@ -189,10 +189,8 @@ function spec<K extends PropName>(reader: Reader<Props[K]>, conflict: PropSpec<K
 
 const readOrder: Reader<OrderKey> = (raw) => readOrderKey(raw) ?? reject()
 const readId: Reader<NodeId> = (raw) => readNodeId(raw) ?? reject()
-const readOptionalParent: Reader<Props["parent"]> = oneOf<Props["parent"]>(
-  (raw) => (raw === null ? null : reject()),
-  object({ id: readId, at: readOrder }),
-)
+const readParent = object({ id: readId, at: readOrder })
+const readOptionalParent: Reader<Props["parent"]> = (raw) => (raw === null ? null : readParent(raw))
 const corner = px(0, 100_000)
 const readBox = object({
   x: px(),

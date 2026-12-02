@@ -291,21 +291,24 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
   required: R,
   optional?: O,
 ): Reader<Required<R> & Optional<O>> {
-  const allowed = new Set([...Object.keys(required), ...Object.keys(optional ?? {})])
+  const requiredFields = Object.entries(required)
+  const optionalFields = Object.entries(optional ?? {})
+  const requiredKeys = requiredFields.map(([key]) => key)
+  const allowed = new Set([...requiredKeys, ...optionalFields.map(([key]) => key)])
   const accepted: Expectation = { code: "one-of", options: [...allowed] }
   const read = (raw: unknown) => {
     const found = plain(raw)
     for (const key of Object.keys(found)) if (!allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
     const built: Record<string, unknown> = {}
-    for (const [key, reader] of Object.entries(required)) {
+    for (const [key, reader] of requiredFields) {
       if (!Object.hasOwn(found, key)) throw new Reject("shape", key, "missing", expectationOf(reader))
       built[key] = naming(key, () => reader(found[key]))
     }
-    for (const [key, reader] of Object.entries(optional ?? {}))
+    for (const [key, reader] of optionalFields)
       if (Object.hasOwn(found, key)) built[key] = naming(key, () => reader(found[key]))
     return built as Required<R> & Optional<O>
   }
-  requiredOf.set(read, Object.keys(required))
+  requiredOf.set(read, requiredKeys)
   return read
 }
 

@@ -158,7 +158,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const id = readNodeId(node.id)
   if (shown && id !== undefined) {
     if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk, label: lineLabel(node, box, chain) })
-    if (slide.rules.contrast !== undefined) {
+    if (slide.rules.contrast !== undefined && inked.length > 0) {
       const { contrast } = slide.rules
       const large = onSlide(slide, contrast.large.size)
       const low = lowContrast(contrast, large, slide.base, slide.backings.slice(0, below), node.id, inked, alpha)
@@ -348,6 +348,7 @@ const rounded = (rect: Rect): Rect => ({
 })
 
 function judgeKids(slide: Slide, kids: readonly Placed[]): void {
+  if (kids.every(({ inks }) => inks.length === 0)) return
   for (const [at, back] of kids.entries())
     for (const front of kids.slice(at + 1)) {
       const area = crossed(back, front)
@@ -380,6 +381,36 @@ function judgeEdges(slide: Slide, top: Placed): void {
   slide.found.push({ code: "off-slide", node: top.node.id as NodeId, past, whole })
 }
 
+export function slideLayoutProblems(
+  doom: Doom,
+  id: NodeId,
+  layers: readonly Resolved[],
+  measure: Measure,
+  rules: ProblemRules,
+  missing: MissingGlyphs = new Map(),
+): readonly LayoutProblem[] {
+  const { theme, size } = deckOf(doom)
+  const found: LayoutProblem[] = []
+  const slide: Slide = {
+    doom,
+    theme,
+    measure,
+    rules,
+    size,
+    found,
+    missing,
+    base: slideBase(slideBackground(doom, id)),
+    backings: [],
+    letters: [],
+    strokes: [],
+  }
+  const tops = layers.map((node) => place(slide, node, 0, 0, []))
+  judgeKids(slide, tops)
+  judgeStrokes(slide)
+  for (const top of tops) judgeEdges(slide, top)
+  return found
+}
+
 export function layoutProblems(
   doom: Doom,
   slides: readonly NodeId[],
@@ -387,30 +418,11 @@ export function layoutProblems(
   rules: ProblemRules,
   missing: MissingGlyphs = new Map(),
 ): readonly LayoutProblem[] {
-  const { theme, size } = deckOf(doom)
-  const found: LayoutProblem[] = []
-  for (const id of slides) {
-    if (doom.nodes.get(id)?.type !== "slide") continue
-    const base = slideBase(slideBackground(doom, id))
-    const slide: Slide = {
-      doom,
-      theme,
-      measure,
-      rules,
-      size,
-      found,
-      missing,
-      base,
-      backings: [],
-      letters: [],
-      strokes: [],
-    }
-    const tops = resolveSlide(doom, id, measure).map((node) => place(slide, node, 0, 0, []))
-    judgeKids(slide, tops)
-    judgeStrokes(slide)
-    for (const top of tops) judgeEdges(slide, top)
-  }
-  return found
+  return slides.flatMap((id) =>
+    doom.nodes.get(id)?.type !== "slide"
+      ? []
+      : slideLayoutProblems(doom, id, resolveSlide(doom, id, measure), measure, rules, missing),
+  )
 }
 
 export function unmeasuredTexts(doom: Doom, slides: readonly NodeId[], missing: MissingGlyphs): readonly NodeId[] {
