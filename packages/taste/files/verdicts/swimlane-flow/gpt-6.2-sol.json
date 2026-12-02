@@ -1,7 +1,7 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
-  "checklist": "sha256:66f5b8cd24bdd5648b3b051c1bdc94bc94dcda8070830ca90d93220a4a1f0836",
+  "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

@@ -31,6 +31,7 @@
   "rules": [
     {
       "id": "header-present",
+      "scope": ["statistical-chart"],
       "rule": "Does the statistical chart have an identifiable title?",
       "source": {
         "id": "AF-C",
@@ -40,6 +41,7 @@
     },
     {
       "id": "header-finding",
+      "scope": ["statistical-chart"],
       "rule": "On a general-audience finding-led chart, does the headline state the main finding visible in the exhibit?",
       "source": {
         "id": "ONS-TEXT",
@@ -49,6 +51,7 @@
     },
     {
       "id": "header-length",
+      "scope": ["ons"],
       "rule": "For an ONS-style chart, is the headline 15 words or fewer?",
       "source": {
         "id": "ONS-TEXT",
@@ -58,6 +61,7 @@
     },
     {
       "id": "header-front-loaded",
+      "scope": ["ons"],
       "rule": "For an ONS-style chart, does the title put the key information first?",
       "source": {
         "id": "ONS-TEXT",
@@ -67,6 +71,7 @@
     },
     {
       "id": "header-statistical-context",
+      "scope": ["statistical-chart"],
       "rule": "If a general-audience statistical chart uses a subtitle, does it identify the measure, geographic coverage and time period where applicable?",
       "source": {
         "id": "AF-C",
@@ -76,6 +81,7 @@
     },
     {
       "id": "header-scope",
+      "scope": ["c4"],
       "rule": "For a C4 diagram, does the title identify the diagram type and scope?",
       "source": {
         "id": "C4N",
@@ -85,6 +91,7 @@
     },
     {
       "id": "header-financial-subject",
+      "scope": ["ibcs"],
       "rule": "For an IBCS exhibit title, can the reader identify the reporting unit, measure with unit, and period or scenario where applicable?",
       "source": {
         "id": "IBCS",

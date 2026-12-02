@@ -1,7 +1,7 @@
 {
   "block": "cohort-table",
   "definition": "sha256:afd53961a3947dbab646f56b74f9b8200c8eb2180861e34bcf23e01fa858c9b7",
-  "checklist": "sha256:d571b09aa1fc25cfc709ca33bd7ddaa695bf1050685f1106c8b1d36b147f4edb",
+  "checklist": "sha256:03b4d25e4e3ee8143740f11964e43719a6b81535ca519047bc684c6674a27466",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

@@ -1,7 +1,7 @@
 {
   "block": "sequence-diagram",
   "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
-  "checklist": "sha256:7fa4ab44864bf25fed4f417e19d937ad79f35ab6413ccfb91fc62939e6fae495",
+  "checklist": "sha256:726ff5de2974e1e8c545805872b4dd1ccc39d0bbc8b199e73c461544ec4b6ff5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

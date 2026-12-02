@@ -1,7 +1,7 @@
 {
   "block": "decision-tree",
   "definition": "sha256:aba2285fd865d8f908f9f73a6e32913d723b5837c4fc9ad1098f9a88a4758745",
-  "checklist": "sha256:aac325c1e1d286f6927f36c39b215cd58595b729f62f16ecfd5094fba3151098",
+  "checklist": "sha256:d7e1b0a335f54e96d7c48811363dc8c3ca5dfa53c77450e25289050a1d5879e9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

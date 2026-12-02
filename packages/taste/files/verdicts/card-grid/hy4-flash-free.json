@@ -1,7 +1,7 @@
 {
   "block": "card-grid",
   "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
-  "checklist": "sha256:5805b4af07345a0d58884384aee5a5e81b28c45444a4df7f6dec624398c475b8",
+  "checklist": "sha256:65ebd3ce49cecc95f41d8f3328944bca64c4c3c01ad09ebe06fe6886378e5a58",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

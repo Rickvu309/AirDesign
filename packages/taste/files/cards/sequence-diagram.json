@@ -1,6 +1,7 @@
 {
   "name": "sequence-diagram",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "graph",
   "job": "Explain the exchanges in one scenario. Participants occupy vertical lifelines, and message events are read down each lifeline. Use a dependency map for durable prerequisites and an architecture diagram for the static system.",
   "references": [

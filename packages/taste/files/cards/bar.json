@@ -1,6 +1,7 @@
 {
   "name": "bar",
   "kind": "block",
+  "exhibits": ["ibcs", "ons", "statistical-chart"],
   "layout": "plot",
   "job": "Compare values across items using horizontal lengths. Long category names fit beside the bars. Group related series to compare them within each category, or stack additive components to show how they make up each total.",
   "references": [

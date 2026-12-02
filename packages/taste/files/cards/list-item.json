@@ -44,6 +44,7 @@
     },
     {
       "id": "list-item-unordered",
+      "variants": ["list/bullet"],
       "rule": "If sequence and priority are immaterial, do the entries use bullets?",
       "source": {
         "id": "MSL",
@@ -62,6 +63,7 @@
     },
     {
       "id": "list-item-one-sentence",
+      "scope": ["gov-uk"],
       "rule": "For a GOV.UK-style bullet list, is each item at most one sentence?",
       "source": {
         "id": "GOVAZ",

@@ -1,7 +1,7 @@
 {
   "block": "learning-objectives",
   "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
-  "checklist": "sha256:e473cf2d289aa6e27f4a33d4d4e3092a9c551658506cfc8f1ff1e202178dd13e",
+  "checklist": "sha256:3a87cb0b075c1d109066018bc854a2c303cca2cca164fec61155dd1237f1ac69",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

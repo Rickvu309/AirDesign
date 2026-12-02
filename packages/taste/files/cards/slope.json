@@ -1,6 +1,7 @@
 {
   "name": "slope",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "One straight line per item between two points in time or two conditions. Use it to show who rose and who fell.",
   "references": [

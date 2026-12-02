@@ -1,7 +1,7 @@
 {
   "block": "funnel",
   "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
-  "checklist": "sha256:027ae6e1466efe2c85ef89e3a241783b6978b8ead077ec52668ce5d8292e11f0",
+  "checklist": "sha256:519455f35995939c4975f8b17ea96179388f86255361be5f9d56772c33345861",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

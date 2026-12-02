@@ -1,6 +1,7 @@
 {
   "name": "budget-table",
   "kind": "block",
+  "exhibits": ["ibcs"],
   "layout": "grid",
   "job": "Show what a plan costs: one cost line per row, the periods as columns from earliest to latest, and a total for the whole plan. Use it when the reader must see what is spent when. A financial table is a statement with revenue, subtotals and profit; a table holds other exact figures.",
   "references": [

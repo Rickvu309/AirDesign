@@ -1,7 +1,7 @@
 {
   "block": "stakeholder-map",
   "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
-  "checklist": "sha256:1de909bf5f86dd39266524019b646d488180b3026f04c5436a6f4b07f8af0fb8",
+  "checklist": "sha256:3a8a60c9b4c93582f6020ce125803a3fefe82654e5595a152bc59025b5e6898e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

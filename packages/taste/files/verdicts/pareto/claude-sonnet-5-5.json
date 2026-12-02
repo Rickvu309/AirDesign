@@ -1,7 +1,7 @@
 {
   "block": "pareto",
   "definition": "sha256:9ed94ded14c01994154ad4f58026ac9449546305a56a303025c7192ef15895a0",
-  "checklist": "sha256:f95f6c10d0bec06935cf9003ddf070dfb1f34ad05b0392cee70aab8931489865",
+  "checklist": "sha256:8eed7ba4f167bc1a5f44a15e49ad57e381ad7c27c7730bcad0ff81989bb7babb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

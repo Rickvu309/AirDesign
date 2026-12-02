@@ -1,7 +1,7 @@
 {
   "block": "forest-plot",
   "definition": "sha256:175d24662c581b32ff89312000756fb822ff713960b9e0f3e93b3353635f133f",
-  "checklist": "sha256:b531da388f8f59343c7dbbbb63130e27dc747eaf36ed007e59479f208fe4fced",
+  "checklist": "sha256:d7447c4b76d7093728f90ac6359d86889e8ac95baa9b74146cc1ac56bad1c3f5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

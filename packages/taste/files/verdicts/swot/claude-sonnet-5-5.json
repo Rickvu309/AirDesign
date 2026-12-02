@@ -1,7 +1,7 @@
 {
   "block": "swot",
   "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
-  "checklist": "sha256:3d58a5d3bb0c6ec2cf656338c70343c4b3aef87d407797de249cce179f0a3e19",
+  "checklist": "sha256:6db74438af01fd9366d3fb4bca98452ef73cb3ed4238b56acb1d80895b011ea4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "do-and-dont",
   "definition": "sha256:1ac7b098b29d5fa6593368f792adf300228b10708bc724b10a78e7f72ca9730e",
-  "checklist": "sha256:634b098c90e250c64158e4e5919e589c7b36748a38787f971fc2d8313b6abac9",
+  "checklist": "sha256:9f68c8cd9c1126a8caf37da1e79f26317bfb67fc9a9de717038fe24a2fc07b59",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

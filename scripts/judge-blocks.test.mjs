@@ -151,7 +151,7 @@ const judgeFolder = destination()
 const judgeScripts = path.join(judgeFolder, "..", "scripts")
 mkdirSync(judgeFolder)
 mkdirSync(judgeScripts)
-for (const file of ["judge-blocks.mjs", "judge-sheet.mjs", "package-build.mjs"]) {
+for (const file of ["judge-blocks.mjs", "judge-restamp.mjs", "judge-sheet.mjs", "package-build.mjs"]) {
   copyFileSync(fileURLToPath(new URL(file, import.meta.url)), path.join(judgeScripts, file))
 }
 writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets }))
@@ -222,6 +222,22 @@ const rowRecorded = record(
 assert.equal(rowRecorded.status, 0, rowRecorded.stderr)
 assert.equal(JSON.parse(readFileSync(path.join(verdicts, "kpi/judge--row.json"), "utf8")).variant, "row")
 
+const listCard = JSON.parse(
+  readFileSync(new URL("../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
+)
+const unordered = listCard.rules.find(({ id }) => id === "list-item-unordered")
+const numberedList = { ...alone, block: "list", variant: "number", rules: [unordered] }
+const bulletList = { ...numberedList, variant: "bullet", defaultSample: true }
+writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [numberedList] }))
+const numberedRecorded = record({
+  "list--number-standard.png": { [unordered.id]: { answer: "n/a", evidence: "The complaints are ranked." } },
+})
+assert.equal(numberedRecorded.status, 0, numberedRecorded.stderr)
+writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets: [bulletList] }))
+const bulletRefused = record({ "list-standard.png": { [unordered.id]: unavailable } })
+assert.equal(bulletRefused.status, 1, bulletRefused.stderr)
+assert.match(bulletRefused.stderr, /Required rule ids: list-item-unordered/)
+
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)
 const inHistory = (...args) => execFileSync("git", args, { cwd: history, encoding: "utf8" }).trim()
@@ -251,7 +267,7 @@ assert.equal(judgingCommit(verdictFile, history), judgedAgain, "new answers are 
 const verdict = { block: "kpi", definition: "sha256:tree", checklist: "sha256:rules", answers }
 const drawing = { standard: { background: [], layers: [{ box: { x: 0, y: 0, w: 480, h: 120 }, children: [] }] } }
 const taller = { standard: { background: [], layers: [{ box: { x: 0, y: 0, w: 480, h: 132 }, children: [] }] } }
-const now = { definition: "sha256:drawing", drawings: drawing }
+const now = { definition: "sha256:drawing", checklist: verdict.checklist, drawings: drawing }
 assert.deepEqual(
   restamped({
     verdict,
@@ -283,5 +299,45 @@ assert.equal(
   true,
   "a verdict that did not hold its block's own definition when judged takes today's definition",
 )
+
+const keptRule = { card: "kpi", id: "kpi.rule", rule: "Is the number clear?" }
+const droppedRule = { card: "label", id: "label.ons", rule: "Is the ONS label on one line?" }
+const oldSheet = {
+  own: verdict.definition,
+  definition: verdict.definition,
+  drawings: drawing,
+  checklist: verdict.checklist,
+  styles: ["standard", "editorial"],
+  rules: [keptRule, droppedRule],
+}
+const scopedSheet = { ...oldSheet, checklist: "sha256:scoped", rules: [keptRule] }
+const evidenceFrom = (vendor, dropped, editorial = dropped) => ({
+  ...verdict,
+  judge: { vendor },
+  answers: {
+    standard: { ...answers.standard, [droppedRule.id]: dropped },
+    editorial: { ...answers.standard, [droppedRule.id]: editorial },
+  },
+})
+const firstJudge = evidenceFrom("first", unavailable)
+const secondJudge = evidenceFrom("second", { answer: "yes", evidence: "This rule does not apply." })
+const scopeStamp = (peer, today = scopedSheet) =>
+  restamped({ verdict: firstJudge, filed: firstJudge, then: oldSheet, now: today, peers: [firstJudge, peer] })
+
+for (const accepted of [yes, { answer: "yes", evidence: "The one-line label reads ‘Not applicable’." }])
+  assert.deepEqual(scopeStamp(evidenceFrom("second", unavailable, accepted)), {
+    verdict: { ...firstJudge, checklist: scopedSheet.checklist },
+  })
+const failedRule = { answer: "no", evidence: "The label has two lines." }
+assert.match(
+  scopeStamp(evidenceFrom("second", unavailable, failedRule)).stale,
+  /label\.ons was answered no by second in editorial/,
+)
+assert.match(scopeStamp(evidenceFrom("first", unavailable)).stale, /two vendors/)
+const missingImage = { ...secondJudge, answers: { standard: secondJudge.answers.standard } }
+assert.match(scopeStamp(missingImage).stale, /second in editorial/)
+assert.match(scopeStamp(secondJudge, { ...scopedSheet, definition: "changed" }).stale, /drawing/)
+assert.match(scopeStamp(secondJudge, { ...scopedSheet, rules: [{ ...keptRule, rule: "Changed?" }] }).stale, /subset/)
+assert.deepEqual(scopeStamp(secondJudge), { verdict: { ...firstJudge, checklist: scopedSheet.checklist } })
 
 console.log("judge-blocks tests passed")

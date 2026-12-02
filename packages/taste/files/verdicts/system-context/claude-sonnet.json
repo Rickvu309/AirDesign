@@ -1,7 +1,7 @@
 {
   "block": "system-context",
   "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
-  "checklist": "sha256:d48f5d792d703d6c253984917f6f06c56a5bcb967656c0957f83b3c093ac6b06",
+  "checklist": "sha256:692dfd96c04655ca23126477768b957a715362482361aae64d7e517dbed34e09",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet"

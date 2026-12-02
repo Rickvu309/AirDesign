@@ -1,7 +1,7 @@
 {
   "block": "gantt",
   "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
-  "checklist": "sha256:97da4d10c0d221579fa16c29d30021ddea3f1f34ba0b83c10836ebc2805ad456",
+  "checklist": "sha256:41d05b7f76bc89063ac4ee752694f8679365ced07cab3d3d7604a4fc220b9258",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

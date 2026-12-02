@@ -1,7 +1,7 @@
 {
   "block": "radar",
   "definition": "sha256:02bb346d3c0db1486172411f1e8be35dfe977167507ce52915495c67ffd583bd",
-  "checklist": "sha256:9d7ee53dd088e5aeee1a563796ad9de06d4910dbb17c6768d179dbd066bca326",
+  "checklist": "sha256:eedc2e1f42bbeaf80ac9670221b087f45f3a6fabf1466a3f912710370c1357be",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

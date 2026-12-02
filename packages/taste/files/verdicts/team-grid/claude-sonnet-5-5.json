@@ -1,7 +1,7 @@
 {
   "block": "team-grid",
   "definition": "sha256:d7a39e757bac884ee9598accae93fed80e99a78f6d43949c7d280e86fedf6f44",
-  "checklist": "sha256:93adbb559927397f89db860f18802504540782a7121c31f181f76929425764ba",
+  "checklist": "sha256:b68131a2d2bbd8aea566ffaf928f7f34229f237f2f27473c39cbfa78b162830d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

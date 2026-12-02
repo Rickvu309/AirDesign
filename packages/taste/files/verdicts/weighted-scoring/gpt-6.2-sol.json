@@ -1,7 +1,7 @@
 {
   "block": "weighted-scoring",
   "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:81f32a7eee2c5569a89beb1cd6f0eef890a43063aca95a3448a9ef6536857852",
+  "checklist": "sha256:0fb05325d1731357825624eea13548e11ccb33f698000d03e14f2eed81af72d0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

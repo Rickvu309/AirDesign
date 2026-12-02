@@ -1,7 +1,7 @@
 {
   "block": "situation-complication-resolution",
   "definition": "sha256:aceb45e92a6c034b5f5629f6460c80f03e5e3c037f3be1cb99332d70d309d901",
-  "checklist": "sha256:30a9cbae364deb803975a64c9d6efe6f081aff656a828f4a2aa75c5cbac2f1be",
+  "checklist": "sha256:72e588cecf064e63218e4ec40203cb42361eeeb467448a727d57fd4fd131359d",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

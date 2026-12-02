@@ -1,7 +1,7 @@
 {
   "block": "progress-bars",
   "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
-  "checklist": "sha256:2efb179d5438e02a09d0b0c1dc48fe88560a1d92fbf18c443e868339e98dd652",
+  "checklist": "sha256:b5b2934fa4b833a6556de4404dc30281aeb28a063aff00e36e5fe3a01ad75237",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

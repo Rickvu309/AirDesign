@@ -1,7 +1,7 @@
 {
   "block": "lesson-plan",
   "definition": "sha256:299a36d7af4f436fa2a38dea8fd6d32d5cc20ebe05bb57dda340594e178a848c",
-  "checklist": "sha256:4cd54efcdb1c3d48c37420a244cde48f7985ce87667100ae417d88227acf4694",
+  "checklist": "sha256:f77467a4e5268cf3b5cd29c3af1ce0ac67b70eb627f79e5fd79c3b508b70964b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

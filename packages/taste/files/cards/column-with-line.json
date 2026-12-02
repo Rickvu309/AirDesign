@@ -1,6 +1,7 @@
 {
   "name": "column with line",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "Columns for one measure and a line for another. Use it to relate a quantity to a rate.",
   "references": [

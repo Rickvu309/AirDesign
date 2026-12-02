@@ -1,7 +1,7 @@
 {
   "block": "use-of-funds",
   "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
-  "checklist": "sha256:71058b8e2894ca8fb0d01083a5789e056f55644a23c8344501960e2447e4cf02",
+  "checklist": "sha256:fd7f52db6d0ad65c7a9adf905983d74dd9818d4d38d423f596ca57f3f27dc382",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

@@ -1,6 +1,7 @@
 {
   "name": "formula-breakdown",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "sequence",
   "job": "Teach what one formula means. Keep the exact expression intact and map every symbol or grouped term to a plain-language explanation, with units and material assumptions. Use a driver equation to quantify the drivers of a result.",
   "references": [

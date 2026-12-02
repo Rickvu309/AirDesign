@@ -2,7 +2,7 @@
   "block": "business-model-canvas",
   "format": "standard",
   "definition": "sha256:e9e89d28f2dbfea771ad7d23b5401ccc0482e6121c85428a375e1c042d27e820",
-  "checklist": "sha256:7856b917aba7444830bce81f3f4f70e09efc5d81f7ddd2c474c304d60df421bb",
+  "checklist": "sha256:4129dcf552376ddb0887479e0056e835bb42c874f65ccaa79433a3f980ff5a35",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

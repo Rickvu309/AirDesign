@@ -1,7 +1,7 @@
 {
   "block": "case-card",
   "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
-  "checklist": "sha256:bb5d8fbefeaf7690dc49b397edbb2cce26f00fe80926ffeeee6921824754f467",
+  "checklist": "sha256:80e63510528ca39bc3d84097793493f127f0ca2677f00d8d1d730b4ffdddb486",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

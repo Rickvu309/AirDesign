@@ -1,7 +1,7 @@
 {
   "block": "press-mentions",
   "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
-  "checklist": "sha256:399cc5776132f5217fbe8a6bb920ae8b762dd1534913707c4497a6cc21e16b92",
+  "checklist": "sha256:602aa9e248f8a8b9c441d6905a85050b79ca48b72ec7f411dff0275c5ff68309",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

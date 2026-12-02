@@ -1,7 +1,7 @@
 {
   "block": "fan-chart",
   "definition": "sha256:b7d175755e5305d50e2f97698f6529db9917074a4516674f74cfc2f6e10014a9",
-  "checklist": "sha256:c010119cfc70bb6d807b9a9035c596be25a7538084a6cb8235ba57498a9fe3d8",
+  "checklist": "sha256:d4258006d8a5602f43f49977a75a0e37994f5fa769fa57979a7fdc902eade127",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

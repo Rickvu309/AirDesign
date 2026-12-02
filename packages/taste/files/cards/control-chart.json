@@ -1,6 +1,7 @@
 {
   "name": "control-chart",
   "kind": "block",
+  "exhibits": ["statistical-chart", "technical-figure"],
   "layout": "plot",
   "job": "Monitor a process in time or sample order and show variation relative to its process limits.",
   "references": [

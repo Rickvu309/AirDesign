@@ -1,6 +1,7 @@
 {
   "name": "bump chart",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Lines that show each item's rank in each of three or more periods, rank 1 at the top. Use it to show how an order changed over time when the rank matters more than the values.",
   "references": [

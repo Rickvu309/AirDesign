@@ -1,6 +1,7 @@
 {
   "name": "scatter",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Points placed on two measures, one point per item. Use it to show whether two things move together, and which items sit apart.",
   "references": [

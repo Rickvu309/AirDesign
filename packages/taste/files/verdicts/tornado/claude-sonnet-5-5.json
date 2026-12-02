@@ -1,7 +1,7 @@
 {
   "block": "tornado",
   "definition": "sha256:1b976f2b57660d719783e5247be8b54bb91c50af422b2f3c59c01ab2dfc28110",
-  "checklist": "sha256:18a35be6497bd8dceaf55115ae2f619a2db34e5cfd2396767fc94f3124493655",
+  "checklist": "sha256:754f58f537304e495bf4781f636257533d2ce87891ccf72267cb2866868a8ede",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

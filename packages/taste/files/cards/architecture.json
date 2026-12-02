@@ -1,6 +1,7 @@
 {
   "name": "architecture",
   "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
   "layout": "graph",
   "job": "Components in groups with the links between them. Use it to show how a system is built: what the parts are, how they are grouped, and which part calls or feeds which.",
   "references": [

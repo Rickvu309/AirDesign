@@ -1,7 +1,7 @@
 {
   "block": "persona",
   "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
-  "checklist": "sha256:d1779a52e5b71469dcd534c437cfcaf6bb935f7ba45efe81b55cdfe1e186d6a2",
+  "checklist": "sha256:300fbfeda3b21c8971f075a0faa3b31e10e71936ab950a5c76efbe7243b68b88",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

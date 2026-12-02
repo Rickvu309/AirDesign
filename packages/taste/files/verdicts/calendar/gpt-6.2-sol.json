@@ -1,7 +1,7 @@
 {
   "block": "calendar",
   "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
-  "checklist": "sha256:54f65f128d09a09984fed2cb7f55088e3e3ad35cdd13458c272ca3d441b13f11",
+  "checklist": "sha256:9fe720337e9f54d4076566aa403c4b0359ea81dfa2daf39fa76b1ab49890eeed",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

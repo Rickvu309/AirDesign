@@ -1,7 +1,7 @@
 {
   "block": "myth-and-fact",
   "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
-  "checklist": "sha256:f72449bb214e4c57fe853c45ad5d687cbf76512e97c2ac0ea4266f05adce6ffd",
+  "checklist": "sha256:27419ad82b26d04db095b353531a5f69d8b43fcce644ab76ceca8bbef2fa22a8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

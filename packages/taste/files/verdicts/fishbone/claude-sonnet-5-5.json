@@ -1,7 +1,7 @@
 {
   "block": "fishbone",
   "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:ce68d3cf93f8d7c7a53e39b47c3e039671bd2496576e141cac6e4ab02c447d34",
+  "checklist": "sha256:7825ca9f474d4d8a27eb7b027438516b82c64894dd694c14672e7b667174de20",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

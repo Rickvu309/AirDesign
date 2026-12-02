@@ -1,6 +1,7 @@
 {
   "name": "pareto",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Rank contributors to one problem and show how much of the total the leading contributors account for.",
   "references": [

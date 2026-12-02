@@ -1,6 +1,7 @@
 {
   "name": "box-plot",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Compare the location and spread of distributions on a common scale, with individually visible outliers where the whisker convention calls for them.",
   "references": [

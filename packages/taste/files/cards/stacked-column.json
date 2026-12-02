@@ -1,6 +1,7 @@
 {
   "name": "stacked column",
   "kind": "block",
+  "exhibits": ["ibcs", "ons", "statistical-chart"],
   "layout": "plot",
   "job": "Columns split into parts; 100% as a variant. Use it when showing totals and what they are made of.",
   "references": [

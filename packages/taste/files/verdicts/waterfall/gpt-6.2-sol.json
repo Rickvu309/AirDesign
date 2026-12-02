@@ -1,7 +1,7 @@
 {
   "block": "waterfall",
   "definition": "sha256:334f9e5fb418a0725401b092a0172dac5b0de406bc37c2a8dc05e3bca481c728",
-  "checklist": "sha256:4fe7665a711c80f70c60854a74e98b5c6ce29120f37d803a4e1f0209518f5a06",
+  "checklist": "sha256:c5c2494ec924b1a46f23d39ca2d4b1b1c67d15bb4d7938c20407cdc9faf9a1e6",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

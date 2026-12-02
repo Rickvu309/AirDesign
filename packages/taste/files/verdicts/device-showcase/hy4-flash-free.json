@@ -1,7 +1,7 @@
 {
   "block": "device-showcase",
   "definition": "sha256:0c1ec61961f856df7aaca11d45dab6c740bc014e029d6f8eb602b1edb79404fb",
-  "checklist": "sha256:25e4a7eb07a24a76e652b09a5c63e75e99972b2186173db4a14ab7ea53e9df09",
+  "checklist": "sha256:e4da5176bbb22785fccbafe5094aa239f62fcebb995a5c4b68ffb9a6f035cc12",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

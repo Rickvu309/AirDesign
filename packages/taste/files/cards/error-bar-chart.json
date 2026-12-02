@@ -1,6 +1,7 @@
 {
   "name": "error-bar-chart",
   "kind": "block",
+  "exhibits": ["statistical-chart", "technical-figure"],
   "layout": "plot",
   "job": "Compare point estimates and explicitly named uncertainty intervals on a shared quantitative axis.",
   "references": [

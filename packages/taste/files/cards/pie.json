@@ -1,6 +1,7 @@
 {
   "name": "pie",
   "kind": "block",
+  "exhibits": ["ons", "statistical-chart"],
   "layout": "plot",
   "variants": ["donut"],
   "job": "Wedges of a whole, with the donut as a variant. Use it to show two to five parts of one total when one part dominates.",

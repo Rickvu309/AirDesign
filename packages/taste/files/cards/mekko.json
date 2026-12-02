@@ -1,6 +1,7 @@
 {
   "name": "mekko",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "Show both the relative size of groups and how each group splits into the same components.",
   "references": [

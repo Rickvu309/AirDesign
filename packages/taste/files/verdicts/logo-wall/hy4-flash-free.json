@@ -1,7 +1,7 @@
 {
   "block": "logo-wall",
   "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
-  "checklist": "sha256:ff04de17dabd05f49a2fb8881eacee41282df59aaaaccbec8fdfe040b0a665d6",
+  "checklist": "sha256:6414e2815d2b32556683c6ee693eaa35b817ad2a6bf250d6b02ebbf438bd9bd2",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

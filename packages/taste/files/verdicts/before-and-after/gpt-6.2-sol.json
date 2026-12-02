@@ -1,7 +1,7 @@
 {
   "block": "before-and-after",
   "definition": "sha256:d17ac2fed46c2e72ebd0375d29203c1a6aedcb9b723a157853729848553b2ba0",
-  "checklist": "sha256:0568963c848962f7bb95be1e2691bae50bc58fc372c76ef92a03caafc387bfb3",
+  "checklist": "sha256:f5dfff34a485b43e7aa8004b19bb39b362430892ae9ffb6ea4fcfbdaa72b6fe9",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

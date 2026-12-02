@@ -1,6 +1,7 @@
 {
   "name": "cost-benefit",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Set what an investment costs against what it returns, in one unit and on one basis, and show the net result, so the reader sees whether the investment pays and when.",
   "references": [

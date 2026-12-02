@@ -1,7 +1,7 @@
 {
   "block": "share-box",
   "definition": "sha256:f0eb52c1efa9d631a3280ad59cac2c38325ff1283d5803a715a1325a4ad23c80",
-  "checklist": "sha256:07b518b2358f754bf25507e6efdae8b0a741d3dce359e41b4ae617a2419c340b",
+  "checklist": "sha256:ff10b8863f058d3fa88746efc5b9595560e5e00585649ab891ba2f8b5b02875f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

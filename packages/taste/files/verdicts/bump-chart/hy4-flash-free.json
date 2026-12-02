@@ -1,7 +1,7 @@
 {
   "block": "bump-chart",
   "definition": "sha256:d3db0c1f0cac402e0d7a555917f2d73abb26f239be34b0a1080216d46fd5b150",
-  "checklist": "sha256:804590528659ac2dd15d7e05de1e10515c67b631a32cd1f9e1500271475a6c0a",
+  "checklist": "sha256:0edb49be47ad668309183db4b039bea3c813e85e01a8e462169acc3875e27928",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

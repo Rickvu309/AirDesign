@@ -1,7 +1,7 @@
 {
   "block": "slope",
   "definition": "sha256:eb269c9abd64ce7bef36a3f43812bc24737adaa59f631d9a08b72e5d85d499fe",
-  "checklist": "sha256:c701aa76ffac2986cb301e4cbd821bda18a1dbfeefa662da414d0da0def425d5",
+  "checklist": "sha256:7a8c2dfc2fd7ea8e61c4bd956f46d015524fdceb2cc62fdfb91208b3ae6f28a0",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

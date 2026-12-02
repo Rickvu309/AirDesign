@@ -1,7 +1,7 @@
 {
   "block": "five-forces",
   "definition": "sha256:f99f818c5dfb232845453cd4ef7add1d5733e8a082a8278f9fb6aa97f02155a8",
-  "checklist": "sha256:dccdf4ec2972502baa0ddf4503b83ece3d886b4ef4a32495ef9bd65a257d6344",
+  "checklist": "sha256:e17118c3602c476bb5d7f9636ce93c8e063a28e06fb4f58d7a5eacd4559278f0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

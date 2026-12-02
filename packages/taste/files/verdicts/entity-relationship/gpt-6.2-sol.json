@@ -1,7 +1,7 @@
 {
   "block": "entity-relationship",
   "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
-  "checklist": "sha256:ca6c94ec8aaabc4a91458ca153cae836b56645921ce7b58ada9114d4f71306b2",
+  "checklist": "sha256:7b28bf7125ae851247103dc3a555e321a4a9f26c5316e764529fb3afeb94de0f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

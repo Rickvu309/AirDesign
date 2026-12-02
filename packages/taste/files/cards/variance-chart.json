@@ -1,6 +1,7 @@
 {
   "name": "variance chart",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "Bars above and below a zero line for each item's gap to plan, budget or the prior period. Use it to show where results beat or missed the reference, and by how much.",
   "references": [

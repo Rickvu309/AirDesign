@@ -1,6 +1,7 @@
 {
   "name": "column",
   "kind": "block",
+  "exhibits": ["ibcs", "ons", "statistical-chart"],
   "layout": "plot",
   "job": "Vertical bars, one per item or period; grouped as a variant. Use it when comparing a few items or periods.",
   "references": [

@@ -1,7 +1,7 @@
 {
   "block": "pipeline",
   "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
-  "checklist": "sha256:de825989c8fc379d9fc0427bc019fdaac3f0b0e7211654c7786f4e2968f8b6fb",
+  "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

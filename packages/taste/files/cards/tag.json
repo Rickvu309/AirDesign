@@ -52,6 +52,7 @@
     },
     {
       "id": "tag-sentence-case",
+      "scope": ["gov-uk"],
       "rule": "For a GOV.UK-style status tag, is the label in sentence case?",
       "source": {
         "id": "GOVTAG",
@@ -70,6 +71,7 @@
     },
     {
       "id": "tag-align-with-peers",
+      "scope": ["carbon"],
       "rule": "Is a group of Carbon-style tags vertically aligned with nearby text or components?",
       "source": {
         "id": "CTAG",

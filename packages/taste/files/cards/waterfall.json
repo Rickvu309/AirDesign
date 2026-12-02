@@ -1,6 +1,7 @@
 {
   "name": "waterfall",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "Bars that step from a start value to an end value. Use it when explaining what moved a number.",
   "references": [

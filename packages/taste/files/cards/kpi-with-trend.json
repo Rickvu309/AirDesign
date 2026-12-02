@@ -1,6 +1,7 @@
 {
   "name": "KPI with trend",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "A big number with a small line of its history. Use it when the level and the direction both matter.",
   "references": [

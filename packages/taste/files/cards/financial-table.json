@@ -1,6 +1,7 @@
 {
   "name": "financial-table",
   "kind": "block",
+  "exhibits": ["ibcs"],
   "layout": "grid",
   "job": "Show a financial statement with exact figures, its component lines, and the subtotal structure.",
   "references": [

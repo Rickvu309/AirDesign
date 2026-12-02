@@ -1,6 +1,7 @@
 {
   "name": "composition bar",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "One bar split into the parts of a whole. Use it to show a single breakdown without a full chart.",
   "references": [

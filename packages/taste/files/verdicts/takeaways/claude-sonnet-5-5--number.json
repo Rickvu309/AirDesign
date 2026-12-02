@@ -2,7 +2,7 @@
   "block": "takeaways",
   "variant": "number",
   "definition": "sha256:8d162d43b94c9aa5785dac60c9876ef5f2fa5e098fdbcc0608a702b3d132ee62",
-  "checklist": "sha256:b66e2a35a9c8949fa2df2f9d5891a6aaef7eec173dd493d45b4db896815cc334",
+  "checklist": "sha256:4345a0d902017cb581c5dbdbedbdfda16e1c0969e2f4e4c33816cbb770e820e9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "node-name",
+      "scope": ["architecture-diagram"],
       "rule": "In an architecture diagram, does each node have a visible name?",
       "source": {
         "id": "C4C",
@@ -34,6 +35,7 @@
     },
     {
       "id": "node-type",
+      "scope": ["c4"],
       "rule": "In a C4 diagram, is each node’s type explicitly identified?",
       "source": {
         "id": "C4N",
@@ -43,6 +45,7 @@
     },
     {
       "id": "node-responsibility",
+      "scope": ["c4"],
       "rule": "In a C4 diagram, does each node explain its main responsibility at a glance?",
       "source": {
         "id": "C4N",
@@ -52,6 +55,7 @@
     },
     {
       "id": "node-technology",
+      "scope": ["c4"],
       "rule": "For a C4 container or component, does the node identify its technology?",
       "source": {
         "id": "C4N",
@@ -61,6 +65,7 @@
     },
     {
       "id": "node-shape",
+      "scope": ["c4"],
       "rule": "If shape, size or border style carries a meaning in a C4 diagram, can the reader recover it from the diagram key?",
       "source": {
         "id": "C4C",
@@ -70,6 +75,7 @@
     },
     {
       "id": "node-gateway",
+      "scope": ["bpmn"],
       "rule": "In a BPMN diagram, is each gateway shown as a diamond with a single thin outline?",
       "source": {
         "id": "BPMN",
@@ -79,6 +85,7 @@
     },
     {
       "id": "node-colour",
+      "scope": ["c4"],
       "rule": "If node colour carries a C4 meaning, is each colour used consistently across nodes?",
       "source": {
         "id": "C4N",

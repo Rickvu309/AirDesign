@@ -1,6 +1,7 @@
 {
   "name": "histogram",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Columns that count how many items fall in each equal range of one measure. Use it to show how values are distributed: their spread, their skew, a tail.",
   "references": [

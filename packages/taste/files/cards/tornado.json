@@ -1,6 +1,7 @@
 {
   "name": "tornado",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Show which one-at-a-time input changes have the largest effect on one modeled result.",
   "references": [

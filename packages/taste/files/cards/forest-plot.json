@@ -1,6 +1,7 @@
 {
   "name": "forest-plot",
   "kind": "block",
+  "exhibits": ["statistical-chart", "technical-figure"],
   "layout": "plot",
   "job": "Compare estimates and their intervals across studies or subgroups on a common effect scale.",
   "references": [

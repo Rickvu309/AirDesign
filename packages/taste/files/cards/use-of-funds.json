@@ -1,6 +1,7 @@
 {
   "name": "use-of-funds",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "State the amount being raised and show how it will be allocated across specific uses.",
   "references": [

@@ -1,7 +1,7 @@
 {
   "block": "critical-path",
   "definition": "sha256:3721b815ff4fb79fab12b53b79357646b897e33598a0bde16d2ac9887bea4345",
-  "checklist": "sha256:66d4d1e903916b4b5092934db6f12a8e2eaedb65e9626c05336165bccad1e569",
+  "checklist": "sha256:6dd822e2c3d53d2327b859b3ceb8f3a0cffef479fe6d958c6fb184633257aac4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

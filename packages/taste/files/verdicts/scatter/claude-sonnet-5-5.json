@@ -1,7 +1,7 @@
 {
   "block": "scatter",
   "definition": "sha256:d8700ee8486e223a52a0fbc898dc3938b56438321b5b4016aa3a3d383190e94e",
-  "checklist": "sha256:25fe2a9a2f540b85175bd8ebd8554fb77009888a213f3e4d420115bcc3dcaf9d",
+  "checklist": "sha256:c10acae24a0791d4f9f96c24e0b54197febad3513796a47cb2eab1943f78f3bd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

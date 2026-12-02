@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "cell-numeric-alignment",
+      "scope": ["uk-government-table"],
       "rule": "In a UK government demonstration table, do numeric cells in each column share a right edge?",
       "source": {
         "id": "AF-T",
@@ -34,6 +35,7 @@
     },
     {
       "id": "cell-text-alignment",
+      "scope": ["ibcs"],
       "rule": "For a text column in an IBCS table, are ordinary text cells left-aligned?",
       "source": {
         "id": "IBCS",
@@ -43,6 +45,7 @@
     },
     {
       "id": "cell-precision",
+      "scope": ["uk-government-table"],
       "rule": "In a UK government demonstration table, do comparable numbers in a column use the same precision?",
       "source": {
         "id": "AF-T",
@@ -52,6 +55,7 @@
     },
     {
       "id": "cell-leading-zero",
+      "scope": ["uk-government-table"],
       "rule": "In a UK government demonstration table, does a decimal smaller than one include a leading zero?",
       "source": {
         "id": "AF-T",
@@ -70,6 +74,7 @@
     },
     {
       "id": "cell-missing",
+      "scope": ["urban-institute"],
       "rule": "In an Urban Institute-style exhibit, is a missing table value marked with an em dash?",
       "source": {
         "id": "URB",

@@ -1,7 +1,7 @@
 {
   "block": "workstreams",
   "definition": "sha256:5272bb03a66090796d7ef4ecd82c5a8e60e6d9b2879b24ad3b4942060f4544f9",
-  "checklist": "sha256:f44e949c3a732bcb040b749bfb1bfe16b077cdba354da0d8764e1c832371f629",
+  "checklist": "sha256:8112062de810c47a18ca53f30dca78178f336f7b13ac5a11f10fd123bfa83a19",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

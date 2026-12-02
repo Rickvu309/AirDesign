@@ -1,6 +1,7 @@
 {
   "name": "gap-analysis",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Compare current and target values on a shared scale and mark the remaining gap.",
   "references": [

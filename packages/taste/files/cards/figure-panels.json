@@ -1,6 +1,7 @@
 {
   "name": "figure-panels",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "grid",
   "job": "Present related scientific subfigures as one figure, using lettered panels and a shared caption that explains how the parts fit together.",
   "references": [

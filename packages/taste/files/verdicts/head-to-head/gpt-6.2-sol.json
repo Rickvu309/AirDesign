@@ -1,7 +1,7 @@
 {
   "block": "head-to-head",
   "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
-  "checklist": "sha256:47bd6c7976350ab8d77f27706e9d4aeb2228ea844d48f703d9e009d0124690a4",
+  "checklist": "sha256:5b2170bbd9f500857fa5bd586e84965162be0bf9b5684bf2c28d6a5d0bd36f89",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

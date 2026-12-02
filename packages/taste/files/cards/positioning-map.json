@@ -1,6 +1,7 @@
 {
   "name": "positioning-map",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Plot named players against two attributes customers use to distinguish offerings. Use it when relative position is the takeaway.",
   "references": [

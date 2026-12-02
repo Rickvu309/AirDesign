@@ -1,7 +1,7 @@
 {
   "block": "quiz-question",
   "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
-  "checklist": "sha256:750e41caa562c3090a9fa797c91546decc0fc40d10f0c3f6b0ded1d3d6e4f28c",
+  "checklist": "sha256:9383f691e57903df56a31f10864dab9033dc5ba8f8bd6609e80a36956aeddf64",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

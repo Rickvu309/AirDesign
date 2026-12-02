@@ -1,6 +1,7 @@
 {
   "name": "range-chart",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Compare low-to-high estimates of the same outcome across methods against a named reference value.",
   "references": [

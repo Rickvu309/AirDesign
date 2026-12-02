@@ -1,7 +1,7 @@
 {
   "block": "stacked-column",
   "definition": "sha256:3947ca8c51f60353ddf6cf8150bf17fad5a49dbb5b8959f74a18891ffda8cc7b",
-  "checklist": "sha256:dedc1c93f6bc068e0aac8a881988497f5f29b418840686366658f2129e91d109",
+  "checklist": "sha256:2fd54d2e74a9a063e9a1f8fdc57d886518ac6dd1cfe61f3e4499bc748f201e40",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
