@@ -105,15 +105,16 @@ export const rankingTable = defineBlock({
       ])
     const changeOf = (said: string): Child => {
       const words = said.trim()
-      if (fresh.test(words)) return kit.part("cell", { name: "Moved", text: "New", weight: "bold" })
+      if (fresh.test(words))
+        return kit.part("delta", { name: "Moved", wording: "New", emphasis: "emphasised", treatment: "table" })
       const [, sign = "", places = "0"] = moved.exec(words) ?? []
       const mark = places === "0" ? marks.flat : sign === "+" ? marks.up : marks.down
-      return kit.part("cell", { name: "Moved", text: `${mark} ${places}` })
+      return kit.part("delta", { name: "Moved", wording: `${mark} ${places}`, treatment: "table" })
     }
     const row = ({ name: item, value, change }: (typeof ranked)[number], at: number): readonly Child[] => [
-      holder("Rank", "body", [kit.part("cell", { name: "Rank", text: String(ranks[at]), weight: "bold" })]),
+      holder("Rank", "body", [kit.part("marker-number", { name: "Rank", number: ranks[at], treatment: "rank" })]),
       holder("Name", "body", [kit.part("cell", { name: "Name", text: item })]),
-      holder("Value", "body", [kit.part("cell", { name: "Value", text: value, align: "end" })]),
+      holder("Value", "body", [kit.part("value-label", { name: "Value", text: value, align: "right", table: "body" })]),
       holder("Change", "body", [changeOf(change)]),
     ]
     const grid = gridOf(

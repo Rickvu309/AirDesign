@@ -15,10 +15,11 @@ export const titledBox = definePart({
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
     spacing: choice(["regular", "compact", "fields", "list"], "regular"),
-    treatment: choice(["strip", "panel"], "strip"),
+    treatment: choice(["strip", "panel", "ruled"], "strip"),
   },
   variants: emphases,
   settings: {
+    ruled: { gap: "{part.titled-box.ruled.gap}", inset: "{part.titled-box.ruled.inset}" },
     styles: { regular: "body", small: "body2", caption: "caption" },
     radius: "{part.titled-box.radius}",
     weight: "{part.titled-box.weight}",
@@ -57,9 +58,19 @@ export const titledBox = definePart({
   },
   build: (
     { name, title, emphasis, size, spacing, treatment },
-    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks, panel },
+    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks, panel, ruled },
     content,
   ) => {
+    if (treatment === "ruled")
+      return {
+        type: "frame",
+        name,
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: { mode: "column", gap: ruled.gap, padding: { ...flat, t: ruled.inset }, align: "top-left" },
+        },
+        children: content,
+      }
     const { inset, strip, gap } = spaces[spacing]
     if (treatment === "panel")
       return panelLayer(

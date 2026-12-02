@@ -1,527 +1,335 @@
 {
   "block": "maturity-assessment",
   "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
-  "checklist": "sha256:8707d29a3877c3a313d0ce21da1827331933c7b9e77c3606d4a540a804e73e40",
+  "checklist": "sha256:16c9f3851ab711d6242b80ba1a2004ef922d570b4217b2665f7f0ff0aefa4db7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each of the seven rows shows a grey 'Current' tag and a blue 'Target' tag on the same line, so the gap reads across the row."
+        "evidence": "Each of the 7 area rows holds its Current chip and its Target chip on the same line (Release checks: Current at 1, Target at 4)"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One header lists 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive once, and every row uses those columns."
+        "evidence": "One header ladder 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive, named once in reading order and shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Tags are worded 'Current' and 'Target', and a coinciding row (Service ownership) says 'Both' with the footer key 'Both = current and target'."
+        "evidence": "Chips are worded Current, Target and Both, with a grey chip against a blue chip; Service ownership shows 'Both' where they coincide"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Levels are named stages in equal columns; no differences, bars or percentages are drawn between them."
+        "evidence": "Levels are placed in labelled columns with no bars, arrows or gap numbers that would treat steps as measured amounts"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Header reads 'Platform operations maturity model' and footer 'Q3 2026 assessment · Q1 2027 targets'."
+        "evidence": "Corner header 'Platform operations maturity model' and footnote 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names (Release checks, Incident response, etc.) sit at the left of their tag rows; column names sit over the columns."
+        "evidence": "Bold area names and the numbered level names say what each row and column is"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline 'Release checks' matches the row label, and Current/Target match the footer key."
+        "evidence": "Chip words Current, Target, Both match the footnote 'Both = current and target'"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All row and column labels are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Row names are short two-word phrases and none is truncated."
+        "answer": "n/a",
+        "evidence": "Longest area name 'Service monitoring' is short"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn; the grid uses tags instead, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations used."
+        "evidence": "Only the plain quarter labels Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark row labels and grey footer on white are readable."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Tags read 'Current', 'Target' and 'Both', one word each."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Every tag renders on a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' is an adjective and 'Target' a descriptive status word; 'Both' is defined in the footer key."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Tags are capitalised as 'Current', 'Target', 'Both' with only the first letter upper case."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Each tag spells out its meaning in words, independent of the grey or blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags sit vertically centred on the same baseline as their row label and share column centres down the table."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Every 'Target' tag is the same blue fill and every 'Current' tag the same light grey fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text on solid blue and dark grey text on light grey fill are both clearly readable."
+        "evidence": "Measured: area names 14.4:1, grey headings and footnote 6.4:1, Current chip 5.8:1, Target chip 6.4:1"
       }
     },
     "consulting": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each row pairs a grey 'Current' tag with a blue 'Target' tag on one line."
+        "evidence": "Each area row holds its Current and Target chips on one line"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "A single header row lists levels 1 to 5 (Ad hoc to Adaptive) once, and the rows share those columns."
+        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Current and Target are separate words and fills; coinciding Service ownership shows 'Both' with a key in the footer."
+        "evidence": "Chips worded Current, Target, Both with grey against bright blue; Both marks Service ownership"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Equal named columns with tags only; no numeric differences or bars are drawn."
+        "evidence": "No bars or gap numbers; levels are labelled columns"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Corner header 'Platform operations maturity model' and footer 'Q3 2026 assessment · Q1 2027 targets' state model and period."
+        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names at the left clearly name each area; columns are named in the header."
+        "evidence": "Area names and level names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline and row names match, and tag words match the footer key."
+        "evidence": "Chip words match the footnote key"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Row names are short and complete."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this matrix, so rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif type."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black row labels and mid-grey footer on white are readable."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Tag text is 'Current', 'Target' or 'Both' only."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All tags are on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' and 'Target' are descriptive status words and 'Both' is explained in the key."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of each tag is capitalised."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning is in the text, not just the grey versus blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags line up with row labels vertically and with column centres horizontally."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "All 'Target' tags are the same bright blue and all 'Current' tags the same light grey."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on strong blue and dark grey on light grey are readable."
+        "evidence": "Measured: area names 17.4:1, headings 5.8:1, Current chip 5.1:1, Target chip 5.7:1"
       }
     },
     "editorial": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each row shows a beige 'Current' tag next to a rust 'Target' tag, so each gap reads along the row."
+        "evidence": "Each area row holds its Current and Target chips on one line"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive serves all rows."
+        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "'Current', 'Target' and a 'Both' tag for the coinciding row are distinguished by words, with the footer defining 'Both'."
+        "evidence": "Chips worded Current, Target, Both with beige against rust; Both marks Service ownership"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Stages are named columns with tags only; no measured distances shown."
+        "evidence": "No bars or gap numbers; levels are labelled columns"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "'Platform operations maturity model' header and 'Q3 2026 assessment · Q1 2027 targets' footer."
+        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels on the left clearly name each area."
+        "evidence": "Area names and level names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline and row names agree; tag words match the footer key."
+        "evidence": "Chip words match the footnote key"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Row names are short."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; rule not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black row labels and warm grey footer on cream are readable."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "No tag wraps."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' and 'Target' are descriptive status words; 'Both' is keyed in the footer."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only first letters are capitalised."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Words carry the meaning, not just the beige versus rust fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags are on the same vertical centre as their row label and align in columns."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Every 'Target' tag is the same rust fill and every 'Current' the same beige fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on rust is strong; the taupe text on the beige 'Current' tag is a bit lighter but still legible."
+        "evidence": "Measured: area names 15.4:1, headings 6.0:1, Current chip 5.2:1, Target chip 5.3:1, rust title 5.3:1"
       }
     },
     "midnight": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each row has a dark slate 'Current' pill and a bright blue 'Target' pill side by side."
+        "evidence": "Each area row holds its Current and Target pills on one line"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One header lists the five levels Ad hoc to Adaptive once, shared by all rows."
+        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Current and Target are words, and the coinciding row says 'Both' with footer key 'Both = current and target'."
+        "evidence": "Pills worded Current, Target, Both with dark against light blue; Both marks Service ownership"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "No bars, deltas or numbers between levels; only named stages and tags."
+        "evidence": "No bars or gap numbers; levels are labelled columns"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Header 'Platform operations maturity model' and footer 'Q3 2026 assessment · Q1 2027 targets'."
+        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White row names at the left identify each area."
+        "evidence": "Area names and level names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline, row names and footer key use matching plain wording."
+        "evidence": "Pill words match the footnote key"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Row names are short and untruncated."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif type."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey text on dark navy is high contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each tag fits on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' and 'Target' are descriptive; 'Both' is explained in the key."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Tags use first-letter capital only."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The words, not only the slate versus blue fill, tell the status."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills share a vertical centre with row labels and line up in the level columns."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "All 'Target' pills are the same blue and all 'Current' pills the same dark slate."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on bright blue and light grey text on dark slate pills both read clearly."
+        "evidence": "Measured: area names 16.7:1, headings 7.4:1, Current pill 6.3:1, Target pill 6.7:1"
       }
     },
     "neutral": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each row shows a grey 'Current' pill beside a blue 'Target' pill."
+        "evidence": "Each area row holds its Current and Target pills on one line"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "The header names levels 1 to 5 once and all rows use the same columns."
+        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Words Current, Target and Both separate the roles, with the 'Both' key in the footer."
+        "evidence": "Pills worded Current, Target, Both with grey against blue; Both marks Service ownership"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "No distances or quantities drawn between levels; just named stages."
+        "evidence": "No bars or gap numbers; levels are labelled columns"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets' name model and period."
+        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels at the left name each area clearly."
+        "evidence": "Area names and level names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline and row labels match; tag terms match the footer key."
+        "evidence": "Pill words match the footnote key"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so rule not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif text."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black row labels and grey footer on white are readable."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All tags are single-line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current and Target are descriptive status words; Both is keyed."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "First-letter capital only."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning is spelled out in text rather than colour alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills are centred on the row label line and align in columns."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "All Target pills share the same blue; all Current pills share light grey."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on blue and grey text on pale grey pills are legible."
+        "evidence": "Measured: area names 17.6:1, headings 6.0:1, Current pill 5.4:1, Target pill 5.9:1"
       }
     },
     "technical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each row puts a pale 'Current' tag next to a dark blue 'Target' tag."
+        "evidence": "Each area row holds its Current and Target chips on one line"
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "A single header gives levels 1 Ad hoc through 5 Adaptive once for all rows."
+        "evidence": "One header ladder 1 Ad hoc to 5 Adaptive shared by every row"
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Words Current, Target and Both separate them, with footer 'Both = current and target'."
+        "evidence": "Chips worded Current, Target, Both with pale grey against navy; Both marks Service ownership"
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Only named stage columns and tags are shown; no measured gaps."
+        "evidence": "No bars or gap numbers; levels are labelled columns"
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Corner header 'Platform operations maturity model' and footer naming Q3 2026 assessment and Q1 2027 targets."
+        "evidence": "'Platform operations maturity model' and 'Q3 2026 assessment · Q1 2027 targets'"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Left row labels clearly name each area."
+        "evidence": "Area names and level names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline, row names and tag terms agree with the footer."
+        "evidence": "Chip words match the footnote key"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Row names are short and complete."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars drawn, so rule not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif type."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "Only Q3 and Q1"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy row labels and slate footer on near-white are readable."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Single-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Tags sit on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current and Target are descriptive status words; Both is keyed in the footer."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Initial capital only."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The words carry the status, not only the pale versus dark blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags share the row's vertical centre and align by column."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "All Target tags are the same dark blue; all Current tags the same pale grey."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark blue and slate on pale grey tags are clearly readable."
+        "evidence": "Measured: area names 15.9:1, headings 7.2:1, Current chip 6.7:1, Target chip 7.5:1"
       }
     }
   }

@@ -3,5 +3,6 @@
   "part.arrow.weight.stem": "{part.branch.weight.default}",
   "part.arrow.weight.default": "{stroke.regular}",
   "part.arrow.weight.emphasised": "{stroke.heavy}",
-  "part.arrow.weight.muted": "{stroke.thin}"
+  "part.arrow.weight.muted": "{stroke.thin}",
+  "part.arrow.axis-head.size": "{part.axis.arrow}"
 }

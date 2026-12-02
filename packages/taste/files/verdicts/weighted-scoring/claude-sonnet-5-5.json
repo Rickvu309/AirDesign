@@ -1,767 +1,935 @@
 {
   "block": "weighted-scoring",
   "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:0fb05325d1731357825624eea13548e11ccb33f698000d03e14f2eed81af72d0",
+  "checklist": "sha256:a0b09538908209f9915dcba0a18f0e56b44de18d0c33fb8845f8c09e6b80ff76",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "35%, 25%, 20%, 20% sit under the four criterion headers and add to 100%."
+        "evidence": "35%, 25%, 20%, 20% printed under each criterion heading; they add to 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "Note above the table reads 'Scored from 0, worst, to 100, best'; every score cell is between 30 and 90."
+        "evidence": "Caption 'Scored from 0, worst, to 100, best' names both ends; all scores are 30-90"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Right-most bold 'Weighted total' column gives 74, 67, 63, 60, one per option, after the four score columns."
+        "evidence": "Bold 'Weighted total' column at the far right after the four criterion scores"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Totals run 74, 67, 63, 60 from the top row down, best first."
+        "evidence": "Totals run 74, 67, 63, 60 from top to bottom"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "Shared service carries a blue 'Chosen' tag and has the top total, so no override reason is owed."
+        "evidence": "Shared service is tagged 'Chosen' and has the highest total (74), so no further reason needed"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "Criteria are service quality, room to grow, ease of delivery, staff support; no cost column anywhere."
+        "evidence": "No cost criterion among the four weighted columns"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Only four criteria, below the seven that would need grouping."
+        "answer": "n/a",
+        "evidence": "Only four criteria, under the grouping threshold"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "'Keep in-house' has a grey 'Current' tag and a full score row (50, 30, 90, 85) with total 60."
+        "evidence": "Keep in-house carries the 'Current' tag and is scored 50/30/90/85 = 60 like the others"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column headers name each criterion and the left column names each option; nothing ambiguous."
+        "evidence": "Column headings (Service quality..) and row names (Shared service..) say what each number is"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Weighted total' and the scale note use plain words and nothing else in the block names the same thing differently."
+        "evidence": "Caption 'Scored' and headings 'Weighted total' use the same plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All headers and row labels are set horizontally."
+        "evidence": "All headings and row labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label is 'Ease of delivery'; no label is long or cut."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this block, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are in a sans serif face (Source Sans style)."
+        "evidence": "All labels in a sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations; every label is spelled out."
+        "evidence": "No abbreviations apart from %"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured header and note grey (76,98,114) on white is about 6.4:1, above 4.5:1."
+        "evidence": "Measured: grey headings 6.4:1, caption 6.4:1, row names above 13:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Score numbers in each column share a right edge under their header (855, 1076, 1297, 1518, 1783)."
+        "evidence": "Numbers in each criterion column share one right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names (Shared service ... Keep in-house) are all left-aligned at x=136."
+        "evidence": "Option names are left-aligned in the first column"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Every number is a whole number; totals are rounded to integers (73.75 shown as 74)."
+        "evidence": "All scores and totals are whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear, so no missing leading zero."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer row or column."
+        "evidence": "Rows separated by thin rules, no empty spacer rows or columns"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No cell is empty or missing a value; every option has all four scores."
+        "answer": "n/a",
+        "evidence": "Every cell holds a value"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Score text is near-black on white or on the pale row fill; header grey about 6.4:1."
+        "evidence": "Measured: scores 13:1 on the shaded row and 14:1 on white"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags read 'Chosen' and 'Current', one word each."
+        "evidence": "Tags 'Chosen' and 'Current' are one word"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Both tags render on a single line."
+        "evidence": "Both tags render on one line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' are descriptive status words."
+        "evidence": "'Chosen' and 'Current' are descriptive status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Both tags start with a capital and the rest is lower case."
+        "evidence": "Tags capitalised only on the first letter"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Meaning is in the words 'Chosen' and 'Current', not only the blue or grey fill."
+        "evidence": "The words themselves state the status, not the fill"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag is vertically centred on its row text (y about 455 and 643) and both end at x=635."
+        "evidence": "Tags sit on the same centre line as the option names in their rows"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Each status appears once; 'Chosen' is blue and 'Current' is grey, no repeated tag with a different fill."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White on blue (0,94,184) measures 6.4:1; dark text on the pale grey 'Current' tag is about 13:1."
+        "evidence": "Measured: white on blue 'Chosen' 6.4:1, dark on grey 'Current' 13:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are at most two digits"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 13-14:1 against their backgrounds"
       }
     },
     "consulting": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "Weights 35%, 25%, 20%, 20% are printed under each criterion name and sum to 100%."
+        "evidence": "35%, 25%, 20%, 20% under each criterion; total 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "Caption 'Scored from 0, worst, to 100, best' names both ends of one scale for all four columns."
+        "evidence": "'Scored from 0, worst, to 100, best' above the table"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Bold 'Weighted total' column at the far right holds 74, 67, 63, 60, one per option."
+        "evidence": "Bold 'Weighted total' column last, after the criterion scores"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Rows descend 74, 67, 63, 60 so the best option is first."
+        "evidence": "74, 67, 63, 60 descending"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "'Chosen' is on Shared service, which has the highest total; no exception to explain."
+        "evidence": "'Chosen' tag on Shared service, which has the top total"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "No cost criterion or cost column; only service quality, growth, delivery and staff support are scored."
+        "evidence": "No cost among the criteria"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Four criteria only, grouping not needed."
+        "answer": "n/a",
+        "evidence": "Only four criteria"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "Keep in-house is tagged 'Current' and scored 50/30/90/85 to a total of 60 like the rest."
+        "evidence": "Keep in-house tagged 'Current' and scored like the rest (60)"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each criterion header sits over its own column and each option name starts its row."
+        "evidence": "Headings and row names are clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words throughout; the caption and column titles do not use a second term for the same thing."
+        "evidence": "'Scored' and 'Weighted total' consistent"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every header is horizontal text."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the longest is 'Ease of delivery' and it fits on one line."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars, so nothing to align."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is a sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations at all."
+        "evidence": "No invented abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Header and caption grey (101,101,101) on white measures about 5.8:1."
+        "evidence": "Measured: grey headings 5.8:1, caption 5.8:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Numbers in each column are right-aligned to the same edge as their header."
+        "evidence": "Numbers in each column share a right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names share a left edge at x=136."
+        "evidence": "Option names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All values are two-digit whole numbers; no mixed precision."
+        "evidence": "All whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing comes from row padding and hairlines; no blank spacer rows or columns."
+        "evidence": "Rules between rows, no spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "answer": "n/a",
+        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black numbers on white or pale grey fill; header grey 5.8:1."
+        "evidence": "Measured 15-17:1 for scores"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' are single words."
+        "evidence": "One-word tags"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag is one line."
+        "evidence": "Single line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Both tags are status adjectives or participles."
+        "evidence": "'Chosen', 'Current' are status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Capital first letter only."
+        "evidence": "Sentence case"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The word on the tag carries the meaning, independent of the bright blue or grey."
+        "evidence": "Words carry the status"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Tags sit on the same baseline band as the option name beside them and share a right edge at x=635."
+        "evidence": "Tags centred on the same line as option names"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Chosen blue and Current grey each appear once and differ by status."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White on bright blue (34,81,255) is about 5.7:1; dark on light grey about 15:1."
+        "evidence": "Measured: white on bright blue 5.7:1; Current 15:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 15-17:1"
       }
     },
     "editorial": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "35%, 25%, 20%, 20% appear under Service quality, Room to grow, Ease of delivery, Staff support and total 100%."
+        "evidence": "35%, 25%, 20%, 20% beneath criteria, adding to 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "'Scored from 0, worst, to 100, best' above the table sets one scale for every score."
+        "evidence": "'Scored from 0, worst, to 100, best'"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Last column 'Weighted total' in bold: 74, 67, 63, 60 for the four options."
+        "evidence": "Bold 'Weighted total' column last"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Totals descend down the rows, 74 first and 60 last."
+        "evidence": "74, 67, 63, 60 descending"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "The rust 'Chosen' tag is on Shared service, the top scorer, so nothing needs justifying."
+        "evidence": "'Chosen' on the top-total option"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "No cost appears as a criterion or anywhere in the table."
+        "evidence": "No cost criterion"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Only four criteria, so grouping is not required."
+        "answer": "n/a",
+        "evidence": "Four criteria only"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "'Keep in-house' wears a beige 'Current' tag and has full scores and a total of 60."
+        "evidence": "'Current' Keep in-house scored 60"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers sit above their columns and option names lead their rows."
+        "evidence": "Headings and names clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms, no competing synonyms for the same thing."
+        "evidence": "Consistent plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; none shortened or clipped."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the block."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are set in a sans serif (geometric grotesque), not a serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations used."
+        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Header brown-grey (107,93,82) on cream (251,248,243) measures about 6.0:1."
+        "evidence": "Measured: warm grey headings 6.0:1 on cream"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Numbers in every column end on the same right edge (about 855, 1076, 1297, 1518, 1783)."
+        "evidence": "Right edges align in every numeric column"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names are left-aligned in the first column."
+        "evidence": "Option names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All numbers are integers, including the rounded totals."
+        "evidence": "All whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal values."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty rows or columns; separation is hairlines and padding."
+        "evidence": "Rules between rows, no spacers"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "Every cell has a value."
+        "answer": "n/a",
+        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on cream or the slightly darker beige highlight row, well above 4.5:1."
+        "evidence": "Measured 13-15:1"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "One-word tags."
+        "evidence": "One-word tags"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' each on one line."
+        "evidence": "Single line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' are descriptive status words."
+        "evidence": "Descriptive status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Initial capital only."
+        "evidence": "Sentence case"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Words carry the meaning; fill is rust versus beige but not needed to read it."
+        "evidence": "Words carry the status"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Tags are centred on the row text height and right edges both at x=635."
+        "evidence": "Tags sit on the option names' centre line"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Each status tag appears once with its own fill."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Cream on rust (167,77,38) is about 5.3:1; dark on beige about 13:1."
+        "evidence": "Measured: cream on rust 'Chosen' 5.3:1; Current 13.4:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 13-15:1"
       }
     },
     "midnight": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "35%, 25%, 20%, 20% printed under the four criterion names; they sum to 100%."
+        "evidence": "35%, 25%, 20%, 20% beneath criteria, total 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "Grey caption 'Scored from 0, worst, to 100, best' names both ends of the scale."
+        "evidence": "'Scored from 0, worst, to 100, best'"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Bold right-hand 'Weighted total' column with 74, 67, 63, 60."
+        "evidence": "Bold 'Weighted total' column last"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Rows are sorted 74, 67, 63, 60, best first."
+        "evidence": "74, 67, 63, 60 descending"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "Blue 'Chosen' pill sits on Shared service, which has the highest total."
+        "evidence": "'Chosen' on the top-total option"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "No cost criterion or column; scored criteria are the four listed."
+        "evidence": "No cost criterion"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Four criteria, no grouping needed."
+        "answer": "n/a",
+        "evidence": "Four criteria only"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "'Keep in-house' has a dark 'Current' pill and a full scored row totalling 60."
+        "evidence": "'Current' Keep in-house scored 60"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each header names the column beneath it and each row starts with its option name."
+        "evidence": "Headings and names clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is plain and consistent between caption and headers."
+        "evidence": "Consistent plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; nothing truncated."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars here."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Header grey (154,166,186) on navy (14,22,38) measures about 7.4:1."
+        "evidence": "Measured: grey headings 7.4:1 on dark navy"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Numbers in each column are right-aligned to the same x as their header."
+        "evidence": "Right edges align in every numeric column"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names left-aligned at the same x."
+        "evidence": "Option names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Whole numbers only; totals rounded consistently."
+        "evidence": "All whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns; hairlines and padding separate rows."
+        "evidence": "Rules between rows, no spacers"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No gaps in the grid."
+        "answer": "n/a",
+        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-white numbers (244,246,250) on navy are about 16:1, also on the slightly lighter highlight row."
+        "evidence": "Measured 14-17:1"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Single-word tags."
+        "evidence": "One-word tags"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each pill is one line."
+        "evidence": "Single line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' are status words."
+        "evidence": "Descriptive status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Capital first letter, rest lower case."
+        "evidence": "Sentence case"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Pill text says what it means; colour is secondary."
+        "evidence": "Words carry the status"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Pills are vertically centred with the option names and end at x=635."
+        "evidence": "Pills sit on the option names' centre line"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One 'Chosen' (light blue) and one 'Current' (dark navy); no repeated tag changes fill."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light blue (107,155,255) is about 6.7:1; light text on dark pill about 14:1."
+        "evidence": "Measured: dark on light-blue 'Chosen' 6.7:1; Current 14:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 14-17:1"
       }
     },
     "neutral": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "Percent weights 35, 25, 20, 20 sit beneath each criterion header and add to 100%."
+        "evidence": "35%, 25%, 20%, 20% beneath criteria, total 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "'Scored from 0, worst, to 100, best' is printed above the header row."
+        "evidence": "'Scored from 0, worst, to 100, best'"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Bold 'Weighted total' at the right: 74, 67, 63, 60, one per row."
+        "evidence": "Bold 'Weighted total' column last"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Totals fall from 74 down to 60 down the rows."
+        "evidence": "74, 67, 63, 60 descending"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "Blue 'Chosen' tag on Shared service, which is also the highest total."
+        "evidence": "'Chosen' on the top-total option"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "No cost anywhere, so it cannot be scored as a criterion."
+        "evidence": "No cost criterion"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Only four criteria."
+        "answer": "n/a",
+        "evidence": "Four criteria only"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "'Keep in-house' tagged 'Current' with its own scores and total 60."
+        "evidence": "'Current' Keep in-house scored 60"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers and row names plainly name criteria and options."
+        "evidence": "Headings and names clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain terms used throughout, no synonyms."
+        "evidence": "Consistent plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; none shortened."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the block."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is sans serif (Inter style)."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Header grey (95,100,107) on white is about 6.0:1."
+        "evidence": "Measured: grey headings 6.0:1 on white"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Right edges line up in each numeric column (about 855, 1076, 1297, 1518, 1783)."
+        "evidence": "Right edges align in every numeric column"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names left-aligned."
+        "evidence": "Option names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All integers."
+        "evidence": "All whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No blank spacer rows or columns."
+        "evidence": "Rules between rows, no spacers"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells filled."
+        "answer": "n/a",
+        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black numbers (22,25,29) on white, about 17:1."
+        "evidence": "Measured 16-18:1"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "'Chosen' and 'Current' are one word each."
+        "evidence": "One-word tags"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag is on one line."
+        "evidence": "Single line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Both are status adjectives."
+        "evidence": "Descriptive status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Sentence case."
+        "evidence": "Sentence case"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Status readable from the word itself."
+        "evidence": "Words carry the status"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag is centred on its row text and both end at x=635."
+        "evidence": "Pills sit on the option names' centre line"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Two different statuses, each appears once; no inconsistency."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White on blue (47,91,211) about 5.9:1; dark on pale grey about 16:1."
+        "evidence": "Measured: white on blue 'Chosen' 5.9:1; Current 16:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 16-18:1"
       }
     },
     "technical": {
       "ws-weights-shown": {
         "answer": "yes",
-        "evidence": "35%, 25%, 20%, 20% beneath the criterion headers, totalling 100%."
+        "evidence": "35%, 25%, 20%, 20% beneath criteria, total 100%"
       },
       "ws-one-scale": {
         "answer": "yes",
-        "evidence": "'Scored from 0, worst, to 100, best' printed above the table."
+        "evidence": "'Scored from 0, worst, to 100, best'"
       },
       "ws-total-per-option": {
         "answer": "yes",
-        "evidence": "Right-most bold 'Weighted total' column: 74, 67, 63, 60."
+        "evidence": "Bold 'Weighted total' column last"
       },
       "ws-order": {
         "answer": "yes",
-        "evidence": "Descending totals 74, 67, 63, 60 down the rows."
+        "evidence": "74, 67, 63, 60 descending"
       },
       "ws-choice-explained": {
         "answer": "yes",
-        "evidence": "Navy 'Chosen' tag on Shared service, the top total; no reason needed."
+        "evidence": "'Chosen' on the top-total option"
       },
       "ws-cost-apart": {
         "answer": "yes",
-        "evidence": "No cost column or criterion."
+        "evidence": "No cost criterion"
       },
       "ws-criteria-grouped": {
-        "answer": "yes",
-        "evidence": "Four criteria; no grouping needed."
+        "answer": "n/a",
+        "evidence": "Four criteria only"
       },
       "ws-baseline-scored": {
         "answer": "yes",
-        "evidence": "Keep in-house tagged 'Current' and scored in full (50, 30, 90, 85 = 60)."
+        "evidence": "'Current' Keep in-house scored 60"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column headers and row names are unambiguous."
+        "evidence": "Headings and names clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording consistent between caption and headers."
+        "evidence": "Consistent plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars to align."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif face throughout."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Header slate (70,85,110) on (248,250,255) measures about 7.2:1."
+        "evidence": "Measured: slate headings 7.2:1 on near-white"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Numbers share a right edge per column, matching header right edges."
+        "evidence": "Right edges align in every numeric column"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Option names left-aligned at x=136."
+        "evidence": "Option names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Integers only."
+        "evidence": "All whole numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns."
+        "evidence": "Rules between rows, no spacers"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No empty cells."
+        "answer": "n/a",
+        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy numbers (21,30,50) on near-white, about 15:1."
+        "evidence": "Measured 15-16:1"
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "One-word tags."
+        "evidence": "One-word tags"
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Both tags on one line."
+        "evidence": "Single line"
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Status words, not nouns."
+        "evidence": "Descriptive status words"
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Initial capital only."
+        "evidence": "Sentence case"
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Words state the status; the fill is not the only cue."
+        "evidence": "Words carry the status"
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Tags vertically centred on row text and right edges both at x=635."
+        "evidence": "Tags sit on the option names' centre line"
       },
       "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Each status tag used once, with its own fill."
+        "answer": "n/a",
+        "evidence": "Each status appears once"
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Light on dark blue (36,79,159) about 7.5:1; dark on pale grey about 15:1."
+        "evidence": "Measured: white on navy 'Chosen' 7.5:1; Current 14.8:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers 15-16:1"
       }
     }
   }

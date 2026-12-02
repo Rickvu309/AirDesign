@@ -1,6 +1,7 @@
 import { choice, level, emphasis, emphases, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { ratingGlyph, ratingLevels, ratingSizes } from "./rating.js"
 import { textLayer } from "./text-layer.js"
 import { answers, tickPath } from "./tick-box.js"
 
@@ -37,8 +38,8 @@ export const statusMark = definePart({
   props: {
     name: text("Mark"),
     state: choice(states, "neutral"),
-    size: choice(markSizes, "regular"),
-    treatment: choice(["signal", "checkbox", "rating", "step-number", "step-dot"], "signal"),
+    size: choice([...markSizes, "small"], "regular"),
+    treatment: choice(["signal", "checkbox", "rating", "rating-glyph", "step-number", "step-dot"], "signal"),
     answer: choice(answers, "to do"),
     stepState: choice(stepStates, "later"),
     step: level(1, 9),
@@ -57,7 +58,19 @@ export const statusMark = definePart({
       words: "label",
       onInk: "background",
     },
-    sizes: { regular: "{part.status-mark.size}", large: "{part.status-mark.size.large}" },
+    sizes: {
+      regular: "{part.status-mark.size}",
+      large: "{part.status-mark.size.large}",
+      small: "{part.status-mark.size}",
+    },
+    rating: {
+      sizes: { regular: "{part.status-mark.rating.regular}", small: "{part.status-mark.rating.small}" },
+      weight: "{part.status-mark.rating.weight}",
+      ink: "{part.status-mark.rating.ink}",
+      faded: "{part.status-mark.rating.faded}",
+    },
+    ratingValues: { positive: ratingLevels, caution: ratingLevels / 2, negative: 0 },
+    unknown: { text: "—", look: { style: "label", hug: true } },
     length: "{part.status-mark.length}",
     weight: "{part.status-mark.weight}",
     arm: "{part.status-mark.arm}",
@@ -76,6 +89,15 @@ export const statusMark = definePart({
   build: ({ name, state, size, emphasis, treatment, answer, stepState, step, label }, settings, _content, kit) => {
     if (treatment === "checkbox") return kit.part("tick-box", { name, state: answer, emphasis })
     if (treatment === "rating") return kit.part("tag", { name, text: label, emphasis })
+    if (treatment === "rating-glyph") {
+      const { rating, ratingValues, unknown } = settings
+      return state === "neutral"
+        ? textLayer({ name, text: unknown.text, emphasis, align: "center" }, unknown.look)
+        : ratingGlyph(
+            { name, level: ratingValues[state], size: size === ratingSizes[1] ? "small" : "regular", emphasis },
+            rating,
+          )
+    }
     if (treatment === "step-number" || treatment === "step-dot") {
       const { dot, current, number, tick, weight, radius, words, onInk } = settings.step
       const sized = (w: Named, h: Named) => ({

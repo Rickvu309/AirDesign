@@ -1,4 +1,5 @@
 import { focusIn, items, text } from "../block-props.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
@@ -19,6 +20,7 @@ export const twoByTwo = defineBlock({
     compact: { w: "{sizing.twoByTwo.minimum.compact.w}", h: "{sizing.twoByTwo.minimum.compact.h}" },
   },
   props: {
+    title: text("", titleMeaning),
     yAxis: text("Market growth"),
     xAxis: text("Our share today"),
     quadrants: items(
@@ -35,13 +37,14 @@ export const twoByTwo = defineBlock({
   },
   variants: [],
   forms: ["regular", "compact"],
-  build: ({ yAxis, xAxis, quadrants: given, focus }, kit, form) => {
+  build: ({ title, yAxis, xAxis, quadrants: given, focus }, kit, form) => {
     const { inset, action: size } = looks[form]
     const lit = focusIn(
       "two-by-two",
       focus,
       given.map(({ action }) => action),
     )
+    const up = kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" })
     return {
       type: "frame",
       name: "Two by two",
@@ -59,7 +62,17 @@ export const twoByTwo = defineBlock({
         layout: { mode: "column", gap: "{gap.related}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
       },
       children: [
-        kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" }),
+        title.trim() === ""
+          ? up
+          : {
+              type: "frame",
+              name: "Heading",
+              props: {
+                sizing: { w: "fill", h: "hug" },
+                layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+              },
+              children: [kit.part("header", { name: "Title", text: title, size }), up],
+            },
         {
           type: "frame",
           name: "Chart",
@@ -92,8 +105,12 @@ export const twoByTwo = defineBlock({
                   },
                   children: given.map(({ action, members }, at) =>
                     kit.part(
-                      "card",
-                      { name: quadrants[at] ?? "", emphasis: action === lit ? "emphasised" : "default" },
+                      "cell",
+                      {
+                        role: "quadrant",
+                        name: quadrants[at] ?? "",
+                        emphasis: action === lit ? "emphasised" : "default",
+                      },
                       {
                         sizing: { w: "fill", h: "fill" },
                         cell: { row: Math.floor(at / 2), col: at % 2 },

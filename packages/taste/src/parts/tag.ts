@@ -1,8 +1,40 @@
-import { textFromMarkdown } from "@airdesign/doom"
+import { type ColorVar, textFromMarkdown } from "@airdesign/doom"
 
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import type { TemplateNode } from "../block-tree.js"
+import { type Emphasis, choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { aligns, textLayer } from "./text-layer.js"
+
+type TagLook = {
+  readonly fills: Readonly<Record<Emphasis, ColorVar>>
+  readonly inks: Readonly<Record<Emphasis, ColorVar>>
+  readonly across: `{${string}}`
+  readonly down: `{${string}}`
+  readonly radius: `{${string}}`
+}
+
+export function tagBadge(
+  { name, words, emphasis }: { name: string; words: string; emphasis: Emphasis },
+  { fills, inks, across, down, radius }: TagLook,
+): TemplateNode {
+  const written = textFromMarkdown(words, "label")
+  return {
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "rect" },
+      sizing: { w: "hug", h: "hug" },
+      radius,
+      fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
+      text: {
+        ...written,
+        spans: [{ end: written.chars.length, color: { var: inks[emphasis] } }],
+        resize: "widthAndHeight",
+        padding: { t: down, r: across, b: down, l: across },
+      },
+    },
+  }
+}
 
 export const tag = definePart({
   name: "tag",
@@ -12,11 +44,12 @@ export const tag = definePart({
     name: text("Tag"),
     text: text("Tag"),
     emphasis,
-    appearance: choice(["pill", "inline"], "pill"),
+    appearance: choice(["pill", "inline", "label"], "pill"),
     align: choice(aligns, "left"),
   },
   variants: emphases,
   settings: {
+    label: { style: "label" },
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
     across: "{part.tag.inset.x}",
@@ -24,24 +57,9 @@ export const tag = definePart({
     radius: "{part.tag.radius}",
     inline: { style: "caption" },
   },
-  build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, inline }) => {
-    if (appearance === "inline") return textLayer({ name, text: words, emphasis, align }, inline)
-    const written = textFromMarkdown(words, "label")
-    return {
-      type: "shape",
-      name,
-      props: {
-        geometry: { kind: "rect" },
-        sizing: { w: "hug", h: "hug" },
-        radius,
-        fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
-        text: {
-          ...written,
-          spans: [{ end: written.chars.length, color: { var: inks[emphasis] } }],
-          resize: "widthAndHeight",
-          padding: { t: down, r: across, b: down, l: across },
-        },
-      },
-    }
+  build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, inline, label }) => {
+    if (appearance !== "pill")
+      return textLayer({ name, text: words, emphasis, align }, appearance === "inline" ? inline : label)
+    return tagBadge({ name, words, emphasis }, { fills, inks, across, down, radius })
   },
 })

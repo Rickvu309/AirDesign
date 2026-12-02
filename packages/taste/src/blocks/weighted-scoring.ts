@@ -186,13 +186,19 @@ export const weightedScoring = defineBlock({
         holder(at + 1, "body", [
           value === undefined
             ? kit.part("label", { name: "Score", text: notScored, size: "caption", align: "right", emphasis: "muted" })
-            : kit.part("cell", { name: "Score", text: String(value), align: "end" }),
+            : kit.part("value-label", { name: "Score", text: String(value), align: "right", table: "body" }),
         ]),
       ),
       holder(totalColumn, "body", [
         option.total === undefined
           ? kit.part("label", { name: "Score", text: incomplete, size: "caption", align: "right", emphasis: "muted" })
-          : kit.part("cell", { name: "Score", text: String(Math.round(option.total)), align: "end", weight: "bold" }),
+          : kit.part("value-label", {
+              name: "Score",
+              text: String(Math.round(option.total)),
+              align: "right",
+              table: "body",
+              weight: "bold",
+            }),
       ]),
     ]
     const grid = gridOf(

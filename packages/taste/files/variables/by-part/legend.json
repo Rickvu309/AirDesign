@@ -19,5 +19,9 @@
   "part.legend.proportional.row": 34,
   "part.legend.proportional.w": "{size.80}",
   "part.legend.proportionalGap": "{space.150}",
-  "part.legend.proportionalPad": "{space.100}"
+  "part.legend.proportionalPad": "{space.100}",
+  "part.legend.answer.gap": "{space.300}",
+  "part.legend.rating.gap": "{space.200}",
+  "part.legend.rating.near": "{space.150}",
+  "part.legend.key.foot": "{space.200}"
 }

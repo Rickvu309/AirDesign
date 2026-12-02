@@ -5,7 +5,8 @@ import { type Plotted, plotted } from "../plotted-property.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { measuresPlot } from "./two-measures.js"
+import { sourceProperty } from "./source-line.js"
+import { measurePlot } from "./two-measures.js"
 
 const rules = counts({ least: 4, most: 11, slots: 9 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -85,22 +86,21 @@ export const positioningMap = defineBlock({
   layout: "plot",
   minimum: { w: "{sizing.positioningMap.minimum.w}", h: "{sizing.positioningMap.minimum.h}" },
   props: {
-    title: text("Cedar costs least among e-bikes that reach 80 km", titleMeaning),
-    subtitle: text("List price and tested range, UK step-through e-bikes, Q3 2026", subtitleMeaning),
-    across: filled("List price (£)", "the attribute across, with its unit"),
-    up: filled("Tested range (km)", "the attribute up, with its unit"),
-    source: filled("Illustrative list prices and range tests", "where the two scores come from"),
-    focal: filled("Cedar", "the name of the focal offering"),
+    title: text("Lyriq pairs 303 miles of range with a 7-hour charge", titleMeaning),
+    subtitle: text("Range (mi) vs. 240 V charge time (h) · 2025 U.S. electric SUVs", subtitleMeaning),
+    across: filled("240 V charge time (hours)", "the attribute across, with its unit"),
+    up: filled("EPA range (miles)", "the attribute up, with its unit"),
+    source: sourceProperty,
+    focal: filled("Cadillac Lyriq 19 kW", "the name of the focal offering"),
     items: {
       ...plotted(
         [
-          ["Cedar", 1500, 86],
-          ["Alder", 900, 38],
-          ["Birch", 1150, 51],
-          ["Elm", 1675, 61],
-          ["Hazel", 2025, 88],
-          ["Willow", 2200, 72],
-          ["Rowan", 2380, 97],
+          ["Cadillac Lyriq 19 kW", 7, 303],
+          ["Mini Countryman SE", 8, 204],
+          ["Chevrolet Equinox EV", 9.5, 307],
+          ["Toyota bZ4X", 11, 228],
+          ["Tesla Model Y", 12, 311],
+          ["Nissan Ariya", 14, 257],
         ],
         { min: 0, max: rules.most },
       ),
@@ -130,15 +130,23 @@ export const positioningMap = defineBlock({
     const groups = positions(plotted, keys)
     const numbers = new Map(groups.flatMap(({ players, number }) => players.map(([name]) => [name, number] as const)))
     const unplotted = items.filter((item) => !known(item)).map(([name]) => name)
-    const plot = measuresPlot(
-      xs,
-      ys,
-      () => [
-        ...ys.at.slice(1).map((y) => kit.part("gridline", { name: `Range guide: ${String(y)}` }, { plot: { y } })),
-        ...markers(groups, xs, ys, focal, kit),
-      ],
-      kit,
-    )
+    const plot = measurePlot(xs, ys, [
+      kit.part("value-axis", {
+        name: "Range",
+        side: "left",
+        ticks: ys.at.map((at, i) => ({ at, text: ys.printed[i] ?? null, gridline: i > 0 })),
+        baseline: "default",
+        emphasis: "muted",
+      }),
+      kit.part("value-axis", {
+        name: "Charge time",
+        side: "bottom",
+        ticks: xs.at.map((at, i) => ({ at, text: xs.printed[i] ?? null })),
+        baseline: "default",
+        emphasis: "muted",
+      }),
+      ...markers(groups, xs, ys, focal, kit),
+    ])
     const axes: LayoutFrame = {
       type: "frame",
       name: "Map axes",
@@ -155,7 +163,7 @@ export const positioningMap = defineBlock({
     return chartFrame(
       "Positioning map",
       "{layout.region.positioningMap.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Map and player key",
@@ -190,7 +198,7 @@ export const positioningMap = defineBlock({
                 return [
                   kit.part("label", {
                     name: `Player: ${keys.get(name)!}`,
-                    text: name === focal ? `**${line} (focal)**` : line,
+                    text: name === focal ? `**${line}**` : line,
                     size: "caption",
                   }),
                 ]
@@ -210,7 +218,6 @@ export const positioningMap = defineBlock({
         ],
       },
       kit,
-      `Source: ${source}`,
     )
   },
   advice: "Use a comparison for a small set or split the map by market segment.",

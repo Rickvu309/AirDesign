@@ -197,6 +197,28 @@ export function chartHeader(header: { readonly title: string; readonly subtitle:
   }
 }
 
+export function withTitle(kit: Kit, title: string, body: LayoutFrame): LayoutFrame {
+  if (title.trim() === "") return body
+  const { box, layout, ...props } = body.props ?? {}
+  return {
+    type: "frame",
+    name: body.name,
+    props: {
+      ...props,
+      ...(box === undefined ? {} : { box }),
+      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    },
+    children: [
+      kit.part("header", { name: "Title", text: title, size: "small" }),
+      {
+        ...body,
+        name: "Contents",
+        props: { ...(layout === undefined ? {} : { layout }), sizing: { w: "fill", h: "hug" } },
+      },
+    ],
+  }
+}
+
 export type ExhibitText = {
   readonly title: string
   readonly subtitle: string

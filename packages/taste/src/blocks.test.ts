@@ -239,6 +239,8 @@ describe("part settings", () => {
     "status-mark": [
       { treatment: "step-number", stepState: "done" },
       { treatment: "step-dot", stepState: "current" },
+      { treatment: "rating-glyph", state: "positive" },
+      { treatment: "rating-glyph", state: "caution", size: "small", emphasis: "muted" },
     ],
   }
   const named = parts.map((part) => {

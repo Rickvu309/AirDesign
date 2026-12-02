@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { markPart } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { solidPoint } from "./point.js"
 import { textLayer } from "./text-layer.js"
 
 export const highlight = definePart({
@@ -9,6 +10,7 @@ export const highlight = definePart({
   tier: "compound",
   props: {
     name: text("Highlight"),
+    treatment: choice(["area", "point"], "area"),
     look: choice(["fill", "ring", "signal", "critical-task", "finding"], "fill"),
     round: choice(["all", "top", "bottom", "none"], "all"),
     task: text(""),
@@ -21,6 +23,11 @@ export const highlight = definePart({
   variants: emphases,
   settings: {
     signalSize: "{part.highlight.signalSize}",
+    point: {
+      size: "{part.highlight.point.size}",
+      paint: { color: { var: "accent1" } },
+      edge: { weight: "{part.highlight.point.edge}", color: "background" },
+    },
     fill: "background2",
     ring: "accent1",
     weight: "{part.highlight.weight}",
@@ -30,10 +37,11 @@ export const highlight = definePart({
     nodeWeight: "{part.highlight.nodeWeight}",
   },
   build: (
-    { name, look, round, task, taskId, duration, text, size },
-    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding },
+    { name, look, round, task, taskId, duration, text, size, treatment },
+    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding, point },
     kit,
   ) => {
+    if (treatment === "point") return markPart(solidPoint(name, point))
     if (look === "signal")
       return kit.part(
         "point",

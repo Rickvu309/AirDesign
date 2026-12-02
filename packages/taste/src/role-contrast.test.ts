@@ -88,6 +88,8 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.tick-box.lit", "color.surface.default", 3],
   ["part.rating.ink", "color.surface.default", 3],
   ["part.rating.ink", "color.surface.raised", 3],
+  ["part.status-mark.rating.ink", "color.surface.default", 3],
+  ["part.status-mark.rating.ink", "color.surface.raised", 3],
   ["part.leader-line.photo.ink", "part.leader-line.photo.halo", 3],
   ["part.leader-line.photo.halo", "part.leader-line.photo.ink", 3],
   ["part.scale-bar.ink", "part.scale-bar.halo", 4.5],

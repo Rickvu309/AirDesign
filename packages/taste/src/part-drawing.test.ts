@@ -162,7 +162,6 @@ const nonValueGridlines: Readonly<Record<string, string>> = {
   "blocks/diverging-bar.ts": "Total rule",
   "blocks/forest-plot.ts": "Pooled separator",
   "blocks/gantt.ts": "Gridline ",
-  "blocks/positioning-map.ts": "Range guide: ",
   "blocks/roadmap.ts": "Gridline ",
 }
 
@@ -233,7 +232,6 @@ const valueAxisDebt = [
   "blocks/chart.ts: tick",
   "blocks/chart.ts: tick",
   "blocks/fan-chart.ts: valueTicks",
-  "blocks/gap-analysis.ts: acrossLabels",
   "blocks/interval-plot.ts: tick",
   "blocks/mekko.ts: tick",
   "blocks/mekko.ts: valueLabels",
@@ -281,15 +279,10 @@ describe("only parts draw layers", () => {
     expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual(valueAxisDebt)
   })
 
-  it("rejects separate scale layers and allows the existing positioning guide", () => {
-    const guide = 'kit.part("gridline", { name: `Range guide: ${y}` }, { plot: { y } })'
+  it("rejects standalone gridlines and ticks on a positioning map", () => {
     const file = "blocks/positioning-map.ts"
-    expect(axisOffenders({ file, source: guide })).toEqual([])
-    expect(axisOffenders({ file, source: `${guide}; ${guide}; kit.part("tick")` })).toEqual([
-      `${file}: gridline`,
-      `${file}: tick`,
-    ])
-    expect(axisOffenders({ file: "blocks/new.ts", source: guide })).toEqual(["blocks/new.ts: gridline"])
+    const source = 'kit.part("gridline", { name: "Range guide" }); kit.part("tick")'
+    expect(axisOffenders({ file, source })).toEqual([`${file}: gridline`, `${file}: tick`])
   })
 
   it("only reads settings for parts the block places, up to the listed debt", () => {

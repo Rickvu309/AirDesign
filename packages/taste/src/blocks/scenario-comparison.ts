@@ -1,5 +1,6 @@
 import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../block-props.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
+import { titleMeaning, withTitle } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 4, assumptions: 4 })
@@ -14,6 +15,7 @@ export const scenarioComparison = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.scenarioComparison.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     measure: filled("Operating profit, 2028", "the measure every case's figure reports, with its unit or year"),
     cases: items(
       ["name", "figure", "likelihood"],
@@ -37,7 +39,7 @@ export const scenarioComparison = defineBlock({
     marker: itemOrder(),
   },
   variants: [],
-  build: ({ measure, cases, assumptions, marker }, kit) => {
+  build: ({ title, measure, cases, assumptions, marker }, kit) => {
     if (assumptions.length === 0)
       throw new BlockPropertyError(
         "assumptions",
@@ -70,7 +72,7 @@ export const scenarioComparison = defineBlock({
           kit.part("header", { name: "Name", text: name, size: "small" }),
           ...(tagged === 0
             ? []
-            : [kit.part("label", { name: "Likelihood", text: likelihood, size: "small", emphasis: "muted" })]),
+            : [kit.part("tag", { name: "Likelihood", text: likelihood, appearance: "label", emphasis: "muted" })]),
         ]),
       },
       {
@@ -93,13 +95,17 @@ export const scenarioComparison = defineBlock({
         ]),
       })),
     ]
-    return cardColumns(kit, {
-      name: "Scenarios",
-      keys,
-      rows,
-      gutter: kit.number("{layout.region.scenarioComparison.gutterShare}"),
-      joined: false,
-    })
+    return withTitle(
+      kit,
+      title,
+      cardColumns(kit, {
+        name: "Scenarios",
+        keys,
+        rows,
+        gutter: kit.number("{layout.region.scenarioComparison.gutterShare}"),
+        joined: false,
+      }),
+    )
   },
   advice: "Keep three or four assumptions per case and move the rest to a note.",
 })

@@ -78,17 +78,7 @@ function keysIn(node: Placed, insideKey = false): readonly string[] {
 const debt = [
   { file: "composition-bar.ts", blocks: ["composition-bar"], reason: "swatchKey names the ordered segment fills." },
   { file: "diverging-bar.ts", blocks: ["diverging-bar"], reason: "swatchKey names the diverging ramp's responses." },
-  {
-    file: "gap-analysis.ts",
-    blocks: ["gap-analysis"],
-    reason: "swatchKey explains current and target beside the reading note.",
-  },
   { file: "mekko.ts", blocks: ["mekko"], reason: "swatchKey names component fills." },
-  {
-    file: "risk-matrix.ts",
-    blocks: ["risk-matrix"],
-    reason: "The risk column uses swatchKey's entries for the three ramps.",
-  },
   { file: "tornado.ts", blocks: ["tornado"], reason: "swatchKey identifies the two scenario tones." },
   { file: "waffle.ts", blocks: ["waffle"], reason: "swatchKey names the categories and keys the empty remainder." },
   {
@@ -103,16 +93,6 @@ const debt = [
   },
   { file: "radar.ts", blocks: ["radar"], reason: "The profile key names solid and dashed lines." },
   { file: "pictogram.ts", blocks: ["pictogram"], reason: "The mark key explains what a unit represents." },
-  {
-    file: "scorecard.ts",
-    blocks: ["scorecard"],
-    reason: "The scale key pairs status lights or ratings with their meanings.",
-  },
-  {
-    file: "answer-marks.ts",
-    blocks: ["competitor-grid", "feature-matrix"],
-    reason: "The answer key names the rating symbols in use.",
-  },
   {
     file: "survival-curve.ts",
     blocks: ["survival-curve"],

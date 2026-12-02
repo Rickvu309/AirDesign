@@ -4,5 +4,7 @@
   "part.track.faded": "{opacity.300}",
   "part.track.stepThickness": "{part.step-indicator.weight}",
   "part.track.dial.opacity": "{part.slice.shade.lightest}",
-  "part.track.dial.weight": "{part.slice.gap}"
+  "part.track.dial.weight": "{part.slice.gap}",
+  "part.track.band.thickness": "{sizing.marker}",
+  "part.track.band.opacity": "{part.bar.faded}"
 }

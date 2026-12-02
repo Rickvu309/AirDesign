@@ -3,5 +3,9 @@
   "part.point.edge": "{stroke.thin}",
   "part.point.muted": "{color.series.muted}",
   "part.point.ring": "{stroke.regular}",
-  "part.point.size": "{sizing.dot}"
+  "part.point.size": "{sizing.dot}",
+  "part.point.pin": "{part.milestone.size}",
+  "part.point.tag.inset.x": "{part.tag.inset.x}",
+  "part.point.tag.inset.y": "{part.tag.inset.y}",
+  "part.point.tag.radius": "{part.tag.radius}"
 }

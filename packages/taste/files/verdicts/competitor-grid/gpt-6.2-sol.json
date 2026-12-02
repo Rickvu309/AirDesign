@@ -1,551 +1,719 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:26c3e74d1ba55ed8ef34de7f2b1aef1b30e3f90c4111b1f3df85d85ed7029ced",
+  "checklist": "sha256:fc83fad98f458e97915e91320aeeda1006192a5d149a244036e8097f38d8904e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "Northwind, Contoso, Fabrikam and Tailspin each start a separate row with the attributes to their right."
+        "evidence": "Company names start their own rows."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "The pale Ours row has entries under the same Customers, Pricing, Self-serve and Regions headings."
+        "evidence": "Ours has the same four attributes and the only blue-gray row band."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "Four attributes follow Company."
+        "evidence": "There are four attributes: Customers, Pricing, Self-serve and Regions."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "Tailspin's Customers dash is keyed as “Not known,” and Contoso's empty ring is keyed as “No.”"
+        "evidence": "All cells have entries, and Tailspin's dash means Not known in the key."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "After Ours the known customer counts descend from 48,000 to 31,000 to 9,500, followed by the unknown count."
+        "evidence": "After Ours, known customer counts descend 48,000, 31,000, 9,500, with unknown last."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "A disk, half disk and ring distinguish the three self-serve statuses."
+        "evidence": "Full, half-filled and hollow circles convey the states."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Each rival row includes pricing, self-serve and regions in addition to the customer field."
+        "evidence": "All rows show multiple attributes, including pricing and regions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The status symbols sit directly beneath Self-serve, aligned with the company rows."
+        "evidence": "Headers sit over the associated count, text and circle columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key uses “Yes,” “Partly,” “No” and “Not known” for the visible response states."
+        "evidence": "The key uses plain terms Yes, Partly, No and Not known."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The column headers and key are horizontal."
+        "evidence": "All table and key labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the longest rival name, Northwind, fits at the beginning of its row."
+        "answer": "n/a",
+        "evidence": "No company label needs shortening."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Self-serve is encoded with circles, and there are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The heading and company name letterforms are sans serif."
+        "answer": "n/a",
+        "evidence": "This is a commercial grid without government chart context."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The Regions cells use the conventional EU and US initialisms."
+        "answer": "n/a",
+        "evidence": "EU and US are conventional region labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate header and legend text stands out on the white background."
+        "evidence": "Dark company names and blue-gray headings contrast against pale backgrounds."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The customer counts share a right edge just before Pricing."
+        "answer": "n/a",
+        "evidence": "The company comparison has no government demo context."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The Company, Pricing and Regions text cells share left edges within their columns."
+        "answer": "n/a",
+        "evidence": "The exhibit has no IBCS table designation."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The four known customer figures are all whole counts."
+        "answer": "n/a",
+        "evidence": "The customer counts are plain integers in a commercial table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "There are no fractional decimal values."
+        "answer": "n/a",
+        "evidence": "No decimal values occur."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The row dividers separate five populated rows and every column serves an attribute or name."
+        "evidence": "Fine rules separate the populated company rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "Tailspin's unknown customer count uses an em dash."
+        "answer": "n/a",
+        "evidence": "Tailspin has a keyed dash, on a grid without Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark body text retains strong contrast on white and on the light Ours band."
+        "evidence": "Dark text, blue circles and the dash stand out on the light background."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The circles and unknown dash require decoding by the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The grid compares companies and attributes without a single IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No mark is part of a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on white."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The symbol key has no ONS context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and fill extent match between key and table."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Blue-gray key text contrasts with white."
       }
     },
     "consulting": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "Northwind through Tailspin appear as individual rows, each named at left with four attribute columns."
+        "evidence": "Ours and each of the four rivals open separate table rows."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "Only Ours receives the gray band and it has a value in each shared attribute column."
+        "evidence": "Ours shares the four columns and is the sole shaded row."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "The columns compare Customers, Pricing, Self-serve and Regions."
+        "evidence": "The grid compares four attributes."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "The final row has a dash for unknown Customers, and the open ring elsewhere explicitly means No."
+        "evidence": "Tailspin's keyed dash is distinct from Contoso's hollow No and no cells are blank."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "The rows after Ours go from 48,000 to 31,000 to 9,500 customers, then the company with an unknown count."
+        "evidence": "The known rival counts descend and the missing count comes last."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Contoso's ring, Fabrikam's half circle and Northwind's disk differ by fill pattern."
+        "evidence": "The three circle fill patterns encode Yes, Partly and No independently of hue."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Northwind alone illustrates the breadth with a count, per-seat pricing, self-serve status and regions."
+        "evidence": "Every company has pricing, self-serve and region entries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Customers header ends over the count column, and the region lists begin under Regions."
+        "evidence": "The headings align with the named columns and the names lead each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“Per seat” and “Per account” are direct answers to the Pricing heading."
+        "evidence": "The key spells out the four states in everyday words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The legend and all header text are horizontal."
+        "evidence": "Headers, names and key entries are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Northwind and Fabrikam both fit in full on a single line."
+        "answer": "n/a",
+        "evidence": "All company and attribute labels fit at full length."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "None of the labels sit beside a horizontal bar."
+        "answer": "n/a",
+        "evidence": "The marks are circles with no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Company and attribute labels use sans serif letterforms."
+        "answer": "n/a",
+        "evidence": "The table does not identify a government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The region shorthand consists of familiar EU and US forms."
+        "answer": "n/a",
+        "evidence": "Its region abbreviations are conventional."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark header and key text is clearly legible on white."
+        "evidence": "Gray headers and navy names contrast on white or gray."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The last digits of 48,000, 31,000 and 9,500 share the same edge."
+        "answer": "n/a",
+        "evidence": "No UK government demonstration context is shown."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Per seat, Per account and Per usage begin at the same left edge in Pricing."
+        "answer": "n/a",
+        "evidence": "No IBCS table framing appears."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "Every displayed customer count is a whole number with a thousands separator."
+        "answer": "n/a",
+        "evidence": "This competitor display has no government data context."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No cell contains a decimal below one."
+        "answer": "n/a",
+        "evidence": "No values need a decimal leading zero."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and cell padding separate the data without a blank row or column."
+        "evidence": "Rules separate the five actual rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "The Tailspin count is shown as an em dash."
+        "answer": "n/a",
+        "evidence": "The missing count is a keyed dash on a commercial grid."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black values are clear against both the gray first row and the white rival rows."
+        "evidence": "Deep navy cell text and vivid blue circles stand apart from light fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "A key is useful for decoding partially filled and open circles."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a multi-attribute grid without a single plotted series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The circle fills are not stacks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No enclosing box appears around the key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The key has no ONS designation."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each key pattern repeats in the relevant table cells."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray legend labels show on white."
       }
     },
     "editorial": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "The four rivals are named at the start of separate rows under Company, with attributes running across."
+        "evidence": "Every cream-grid row starts with the company's name."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "Ours answers the same four questions as the rivals and is the sole row with a cream-tan band."
+        "evidence": "Ours uses the same attribute cells and is the only darker cream row."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "Four headers after Company name the attributes."
+        "evidence": "Four columns of attributes follow Company."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "Tailspin's count is a keyed unknown dash, and every other attribute has a word, number or status symbol."
+        "evidence": "The dashed Tailspin count is identified as Not known, while No uses an open circle."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "Known rival counts are sorted largest to smallest, with Tailspin's unknown at the bottom."
+        "evidence": "Northwind, Contoso and Fabrikam descend by customers, and unknown Tailspin is last."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The terracotta marks use full, half and outline fills that stay distinct without hue."
+        "evidence": "Solid, half and hollow rust circles are distinguishable by fill."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Each rival has a pricing model, a self-serve answer and a regional footprint."
+        "evidence": "The table compares customers, pricing, self-serve and regions across the field."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Self-serve is centered over its mark column, and Tailspin starts the bottom row."
+        "evidence": "The left names and column headings identify each data point."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The grid uses “Not known” for the dash and simple pricing labels such as “Per usage.”"
+        "evidence": "Yes, Partly, No and Not known use plain descriptions."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The legend words, headers and competitor names all read across the page."
+        "evidence": "All labels read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All four rival names fit in full at the left."
+        "answer": "n/a",
+        "evidence": "None of the company names is unusually long."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block contains discrete circle marks and no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar marks."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Company and attribute labels are sans serif."
+        "answer": "n/a",
+        "evidence": "No government chart context is visible."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and US are conventional shorthand in the geographic list."
+        "answer": "n/a",
+        "evidence": "EU and US are ordinary geographic initialisms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark warm-gray labels stand out from the cream ground."
+        "evidence": "Brown headings and near-black company names contrast with cream."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The customer numbers end on one vertical line before the Pricing column."
+        "answer": "n/a",
+        "evidence": "This sales comparison is not a UK government demonstration."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Company names, the pricing descriptions and the region lists each align to their column's left edge."
+        "answer": "n/a",
+        "evidence": "No IBCS text table context is present."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The known Customers values all use integer counts."
+        "answer": "n/a",
+        "evidence": "Customer counts have no government demo context."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values include a decimal point."
+        "answer": "n/a",
+        "evidence": "Numbers are whole customer counts."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Each row is occupied, and thin rules create the separating rhythm."
+        "evidence": "Fine rules provide separation without any spacer rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "The unknown Tailspin customer value has an em dash."
+        "answer": "n/a",
+        "evidence": "Tailspin's dash is defined, with no Urban Institute indication."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black cell text contrasts with both the cream and tan fields."
+        "evidence": "Dark text and rust circles visibly contrast with cream fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key gives meanings for four repeated marks that are not directly labelled."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No one-series IBCS chart appears."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The circles are individual status marks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is unenclosed on off-white."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The cream competitor key has no ONS context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The fill shapes and dash match entries to cells."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Brown key lettering stands out on an off-white background."
       }
     },
     "midnight": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "Each rival name opens its own row and the attributes are in columns beside it."
+        "evidence": "Five named company rows run left to right across their attributes."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "The lighter navy row behind Ours contains the same four attributes as every rival row."
+        "evidence": "The rounded navy band singles out Ours, using the same four columns."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "Customers, Pricing, Self-serve and Regions make four attributes."
+        "evidence": "Four attributes are shown after Company."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "The legend distinguishes the No ring from the unknown dash used for Tailspin's customer count, and no cell is blank."
+        "evidence": "Every cell has a value, circle or keyed unknown dash."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "Northwind, Contoso and Fabrikam descend by customers, and Tailspin is last with no known count."
+        "evidence": "The listed rival counts descend from 48,000 to 9,500 with the unknown at the bottom."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The bright blue marks have filled, half-filled and hollow interiors."
+        "evidence": "Full, partial and hollow circles convey the states in grayscale."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Even Tailspin carries a pricing model, a self-serve answer and a region list."
+        "evidence": "Every company has several attributes, including pricing and region."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Customers label aligns with its values, and the company names identify each horizontal line."
+        "evidence": "The blue-gray headings sit directly above the relevant cells."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The legend spells out the meanings in ordinary words above the table."
+        "evidence": "The key expressly names Yes, Partly, No and Not known."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The column and company labels all run horizontally."
+        "evidence": "The grid labels, company names and key are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Long entries such as Northwind and “EU, US, Asia” fit within their columns."
+        "answer": "n/a",
+        "evidence": "Every company name fits intact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear in this grid."
+        "answer": "n/a",
+        "evidence": "No horizontal bars accompany the labels."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are set in sans serif type."
+        "answer": "n/a",
+        "evidence": "There is no UK government chart designation."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only geographic initialisms shown are the standard EU and US."
+        "answer": "n/a",
+        "evidence": "The only abbreviated region labels are commonplace EU and US."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Pale slate headings and legend text are clearly legible against navy."
+        "evidence": "White company names and light blue-gray headings contrast on navy."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The printed customer counts end on a shared right edge."
+        "answer": "n/a",
+        "evidence": "The comparison is not a government demonstration."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The Pricing descriptions and region lists start at fixed left positions."
+        "answer": "n/a",
+        "evidence": "The dark commercial grid has no IBCS text-table context."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "All printed customer counts use whole numbers."
+        "answer": "n/a",
+        "evidence": "The customer counts are not UK government demo figures."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No fraction written as a decimal appears."
+        "answer": "n/a",
+        "evidence": "There are no decimal entries."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "There are fine gaps and dividers between populated rows, with no empty grid track."
+        "evidence": "Rules separate populated rows without empty rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "A light em dash fills Tailspin's missing count cell."
+        "answer": "n/a",
+        "evidence": "The missing count is a keyed unknown in a commercial grid."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White body text stands out on both dark row backgrounds."
+        "evidence": "White lettering and blue status circles stand out on dark navy."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key explains status patterns not spelled out inside cells."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Multiple attributes and companies are shown, not a single IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack is drawn."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits freely on dark navy."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "There is no ONS key context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The same solid, half, open and dash patterns appear in the grid."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray legend words contrast with dark navy."
       }
     },
     "neutral": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "Northwind, Contoso, Fabrikam and Tailspin each begin a row followed by the same attribute columns."
+        "evidence": "Ours, Northwind, Contoso, Fabrikam and Tailspin each begin a row."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "Only Ours is on the rounded pale band and it has all four comparison fields."
+        "evidence": "The single rounded gray band marks Ours without changing its attributes."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "Four attributes are named in the header after Company."
+        "evidence": "The field is compared on four named attributes."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "The key decodes Tailspin's dash as unknown, and the other status cells are filled with marks or words."
+        "evidence": "A keyed dash supplies the unknown count and a hollow circle separately shows No."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "Following Ours, the known size figures descend from 48,000 to 9,500, with unknown Tailspin last."
+        "evidence": "After Ours, printed rival counts decrease, followed by the unknown."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The ring for Contoso and half circle for Fabrikam differ from the fully shaded Yes mark."
+        "evidence": "The self-serve marks use solid, half and hollow fills."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "The comparison gives each company a count field, pricing, self-serve and regions."
+        "evidence": "Every row reports pricing, self-serve and coverage as well as customer count or status."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Regions heading sits over the geography values and each rival name labels its own line."
+        "evidence": "Left labels identify the companies and the top labels identify their attributes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The self-serve legend describes its states with “Yes,” “Partly,” “No” and “Not known.”"
+        "evidence": "The key uses ordinary status words, including Not known."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The bold company names, headings and key are horizontal."
+        "evidence": "The full grid uses horizontal labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Company names are short enough to display in full."
+        "answer": "n/a",
+        "evidence": "Company names are short and all shown in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Status symbols appear without any horizontal bar or adjacent bar labels."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are visible."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The company names and headers have sans serif letterforms."
+        "answer": "n/a",
+        "evidence": "There is no government-chart context."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EU and US retain their usual geographic meanings."
+        "answer": "n/a",
+        "evidence": "The geographic abbreviations are standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray key and heading text is clear on the nearly white table."
+        "evidence": "Gray column labels and dark company names contrast on white or pale gray."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The customer counts align on their final digit."
+        "answer": "n/a",
+        "evidence": "No UK government demonstration is identified."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Left edges are shared within Company, Pricing and Regions."
+        "answer": "n/a",
+        "evidence": "The table has no IBCS text-column context."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The visible customer counts all show whole customers."
+        "answer": "n/a",
+        "evidence": "The customer count is not presented as UK government sample data."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No entry is a decimal below one."
+        "answer": "n/a",
+        "evidence": "No decimals appear."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The pale first row is itself populated, and rules separate the remaining occupied rows."
+        "evidence": "The rows are separated by fine gray lines."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "Tailspin has an em dash in Customers."
+        "answer": "n/a",
+        "evidence": "The Tailspin dash is explicitly keyed without Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black values stand out on white and on the pale highlighted band."
+        "evidence": "The dark cells and cobalt marks contrast on pale fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The status key translates the fills and the dash that carry meaning in the table."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "There is no single-series IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The marks do not stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits in open white space above the table."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "There is no visible ONS key treatment."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Readers can match symbols by the filled portion or dash shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray legend words contrast on white."
       }
     },
     "technical": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "The four rival rows open with the names Northwind, Contoso, Fabrikam and Tailspin, followed by the attributes."
+        "evidence": "Each row opens with its own company label, and attributes form columns."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "Ours is the single blue-gray row and has the same four fields as the rows beneath it."
+        "evidence": "Only Ours is banded and it has the same four attributes."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "The grid has four attribute columns next to Company."
+        "evidence": "Four attribute headings follow Company."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "Tailspin's dash is explicitly unknown in the key and Contoso's open circle is explicitly No."
+        "evidence": "Every cell contains an entry and the key distinguishes No from Not known."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "Of the rivals, Northwind has 48,000 customers, Contoso 31,000 and Fabrikam 9,500, shown in that order before the unknown."
+        "evidence": "The ranked known counts after Ours run 48,000, 31,000 and 9,500, then a dash."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Solid, half-filled and outlined circles provide distinct readings at Self-serve."
+        "evidence": "Yes, Partly and No use three visibly different circle fills."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Pricing, self-serve and regions accompany each company's customer field."
+        "evidence": "Each competitor has multiple independent attributes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The dark blue circle column is directly under Self-serve and the names identify rows at left."
+        "evidence": "Column labels and row names align with the corresponding cell entries."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headings and direct entries use ordinary terms such as Customers and Per account."
+        "evidence": "The key defines the statuses using familiar words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The key and all row and column labels read horizontally."
+        "evidence": "The text runs horizontally throughout."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full name Northwind is visible on one line in the name column."
+        "answer": "n/a",
+        "evidence": "All company labels fit unshortened."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are circles and text but no horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category and company labels are sans serif."
+        "answer": "n/a",
+        "evidence": "The competitor display has no UK government chart attribution."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The region shorthand uses the conventional forms EU and US."
+        "answer": "n/a",
+        "evidence": "The region names use established EU and US abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep slate headings and key text contrast visibly against the pale blue-gray field."
+        "evidence": "Slate headers and dark names stand out on light blue-gray."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The count column is right-aligned across all known values."
+        "answer": "n/a",
+        "evidence": "The customer table has no UK government demo context."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Pricing terms and region names align to their respective left edges."
+        "answer": "n/a",
+        "evidence": "No IBCS text table appears."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The known customer counts all use zero decimal places."
+        "answer": "n/a",
+        "evidence": "These are whole commercial customer counts."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No fractional decimal is printed."
+        "answer": "n/a",
+        "evidence": "No decimals are printed."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules separate adjacent data rows and none of the columns is empty."
+        "evidence": "Fine lines and padding separate all five populated rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "The Tailspin customer count is represented by an em dash."
+        "answer": "n/a",
+        "evidence": "The unknown count uses a keyed dash outside Urban Institute context."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy body text and the missing-value dash remain clear on the pale table background."
+        "evidence": "Navy text and blue status marks contrast with the light backgrounds."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The repeated patterns and dash need the concise key to name their status."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The grid has several attributes and no one-series IBCS plot."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No segments form a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No frame surrounds the key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The key is not presented as ONS style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill pattern and dash shape distinguish the marks independently of hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The slate key labels contrast against the pale blue-gray slide."
       }
     }
   }

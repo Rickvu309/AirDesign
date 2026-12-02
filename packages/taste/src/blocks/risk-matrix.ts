@@ -3,7 +3,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { plotted } from "../plotted-property.js"
 import { rampFill, rampSteps } from "../ramps.js"
-import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { none as flat, tableGrid } from "./table.js"
 
@@ -100,13 +100,12 @@ export const riskMatrix = defineBlock({
         if (impact === undefined)
           return rampSteps.map((likelihood) =>
             kit.part(
-              "label",
+              "axis",
               {
+                treatment: "ordinal",
                 name: `Likelihood: ${String(likelihood)}`,
                 text: String(likelihood),
                 align: "center",
-                size: "caption",
-                emphasis: "muted",
               },
               { cell: { row, col: likelihood }, sizing: { w: "fill", h: "hug" } },
             ),
@@ -130,12 +129,11 @@ export const riskMatrix = defineBlock({
               layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.100}" }, align: "center-right" },
             },
             children: [
-              kit.part("label", {
+              kit.part("axis", {
+                treatment: "ordinal",
                 name: `Impact: ${String(impact)}`,
                 text: `${impacts[row]} ${String(impact)}`,
                 align: "right",
-                size: "caption",
-                emphasis: "muted",
                 fit: "hug",
               }),
             ],
@@ -152,13 +150,20 @@ export const riskMatrix = defineBlock({
             const ids = cells.get(at) ?? []
             const value = ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" ")
             return kit.part(
-              "heat-cell",
+              "cell",
+              { name: `Risk slot: ${at}`, role: "grid-slot" },
               {
-                name: `Cell: ${at}`,
-                value,
-                fill: method === "none" ? "empty" : rampFill("sequential", zoneSteps[zone]),
+                cell: { row, col: likelihood },
+                sizing: { w: "fill", h: "fill" },
+                layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
+                children: [
+                  kit.part("heat-cell", {
+                    name: `Cell: ${at}`,
+                    value,
+                    fill: method === "none" ? "empty" : rampFill("sequential", zoneSteps[zone]),
+                  }),
+                ],
               },
-              { cell: { row, col: likelihood } },
             )
           }),
         ]
@@ -226,16 +231,19 @@ export const riskMatrix = defineBlock({
                       text: "**Priority by likelihood × impact**",
                       size: "caption",
                     }),
-                    ...swatchKey(
-                      zones.map((zone) => ({
-                        key: zone,
-                        name: `Priority: ${zone}`,
-                        words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
-                        swatch: { fill: rampFill("sequential", zoneSteps[zone]) },
-                        mark: "heat-cell",
-                      })),
-                      kit,
-                    ).children,
+                    kit.part(
+                      "legend",
+                      {
+                        name: "Priority key",
+                        flow: "column",
+                        entries: zones.map((zone) => ({
+                          part: "heat-cell",
+                          words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
+                          props: { fill: rampFill("sequential", zoneSteps[zone]) },
+                        })),
+                      },
+                      { sizing: { w: "fill", h: "hug" } },
+                    ),
                   ]),
             ],
           },

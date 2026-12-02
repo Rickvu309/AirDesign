@@ -16,6 +16,9 @@ export const delta = definePart({
   props: {
     name: text("Delta"),
     value: magnitude("12%"),
+    treatment: choice(["indicator", "table"], "indicator"),
+    wording: text(""),
+    align: choice(["left", "right"], "left"),
     direction: choice(directions, "up"),
     better: choice(["up", "down"], "up"),
     mark: choice(["arrow", "sign"], "arrow"),
@@ -26,10 +29,20 @@ export const delta = definePart({
   variants: emphases,
   settings: {
     comparison: { style: "body2", color: { var: "text2" } },
+    table: { style: "body2", fill: true, alignV: "top" },
+    missing: "—",
     styles: { regular: "body", small: "label" },
     inks: { good: "{part.delta.good}", bad: "{part.delta.bad}", neutral: "{part.delta.neutral}" },
   },
-  build: ({ name, value, direction, better, mark, size, comparison, emphasis }, { styles, inks, comparison: look }) => {
+  build: (
+    { name, value, direction, better, mark, size, comparison, emphasis, treatment, wording, align },
+    { styles, inks, table, missing, comparison: look },
+  ) => {
+    if (treatment === "table")
+      return textLayer(
+        { name, text: wording.trim() === "" ? missing : wording, emphasis: "default", align },
+        { ...table, bold: emphasis === "emphasised", ...(align === "right" ? { figures: "tabular" } : {}) },
+      )
     if (comparison !== "") return textLayer({ name, text: comparison, emphasis }, look)
     const chars = `${marks[mark][direction]}${value}`
     const meaning = direction === "flat" || emphasis === "muted" ? "neutral" : direction === better ? "good" : "bad"

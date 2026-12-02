@@ -82,6 +82,7 @@
   "inset.text": "{space.200}",
   "inset.card": "{space.350}",
   "inset.timeline.step": "{space.600}",
+  "sizing.peerFocus": 36,
   "sizing.blockFit.widthStep": 8,
   "sizing.dot": 16,
   "sizing.bubble.smallest": 8,

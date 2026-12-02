@@ -154,7 +154,8 @@ export const maturityAssessment = defineBlock({
                             layout: { mode: "row" as const, gap: 0, padding: flat, align: "center-center" as const },
                           },
                           children: [
-                            kit.part("tag", {
+                            kit.part("point", {
+                              treatment: "label",
                               name: `${label}: ${key}`,
                               text: label,
                               emphasis: label === "Current" ? "muted" : "emphasised",

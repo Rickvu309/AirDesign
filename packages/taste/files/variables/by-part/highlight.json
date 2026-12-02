@@ -3,5 +3,7 @@
   "part.highlight.weight": "{stroke.thin}",
   "part.highlight.radius": "{radius.card}",
   "part.highlight.nodeTint": "{part.node.done}",
-  "part.highlight.nodeWeight": "{part.node.weight}"
+  "part.highlight.nodeWeight": "{part.node.weight}",
+  "part.highlight.point.size": "{sizing.peerFocus}",
+  "part.highlight.point.edge": "{part.point.edge}"
 }

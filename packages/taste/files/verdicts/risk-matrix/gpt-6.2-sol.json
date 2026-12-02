@@ -1,369 +1,25 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:bc92fc0c9a34a0e90cb4a8e2a4558d6278069e1fb5b3e6111d8b4726aecaab3b",
-  "checklist": "sha256:bc8de861b357e02b60394681ba67c3a3113239b582a23141dd3a8dd5ee6752d7",
+  "definition": "sha256:e9c3bf01d0cea6c716dbb0cad0dc37872e917a25c9cc86c8051efaa49fd70df6",
+  "checklist": "sha256:13f6e41d6d62ccd66b0e461effd035cd5bb37e650f4b9cf52357c9be5074a6fe",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "risk-matrix-01": {
         "answer": "yes",
-        "evidence": "R1 through R6 each occur in one grid cell, with R2 and R3 sharing likelihood 4 and impact 4."
+        "evidence": "R1 through R6 each occur once in the grid."
       },
       "risk-matrix-02": {
         "answer": "yes",
-        "evidence": "Both axis captions say 1 lowest and 5 highest, with likelihood rising rightward and impact rising upward."
+        "evidence": "Both say 1 lowest and 5 highest, with numbers rising right and up."
       },
       "risk-matrix-03": {
         "answer": "yes",
-        "evidence": "The three blue fills are keyed to Monitor below 8, Review from 8 to 14, and Act at 15 or above."
-      },
-      "risk-matrix-04": {
-        "answer": "yes",
-        "evidence": "The subtitle defines the likelihood as at least one event in the next 12 months."
-      },
-      "risk-matrix-05": {
-        "answer": "yes",
-        "evidence": "R2 and R3 appear side by side with a clear space and have separate names in the key."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The Risks list expands each cell code into the corresponding risk name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The priority key uses likelihood and impact, the same names used in the axis captions."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The row names, bottom scores, in-cell codes and key read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Impact labels such as Catastrophic and Significant fit beside the rows in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The graphic is a five-by-five matrix of cells with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The impact categories and risk names appear in sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every R code used in the grid is defined in the Risks key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text sits on the lighter cells and white text on navy, with the mid-blue R5 label measuring about 4.54:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line about three grocery supply risks is clearly the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "R1, R2 and R3 occupy the Act zone, supporting the title’s count of three."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the count and the subject, Three grocery supply risks."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The operational subtitle identifies supply risk ratings and the next-12-month window."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a likelihood-impact grid and shows no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title covers operational supply risks with no financial reporting measure."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark headline and slate subtitle contrast with the white slide."
-      }
-    },
-    "consulting": {
-      "risk-matrix-01": {
-        "answer": "yes",
-        "evidence": "Each of the six risk codes appears once in the matrix at one row-column intersection."
-      },
-      "risk-matrix-02": {
-        "answer": "yes",
-        "evidence": "The captions define 1 and 5 as the endpoints, and the scores run left to right and bottom to top."
-      },
-      "risk-matrix-03": {
-        "answer": "yes",
-        "evidence": "The priority legend assigns Monitor, Review and Act and their numeric thresholds to the three fills."
-      },
-      "risk-matrix-04": {
-        "answer": "yes",
-        "evidence": "The line under the headline specifies at least one event within the next 12 months."
-      },
-      "risk-matrix-05": {
-        "answer": "yes",
-        "evidence": "The shared dark-blue cell has readable R2 and R3 codes that resolve to two separate entries."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The six codes in the grid match six individually named risks at right."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The priority heading and the axis labels use the same likelihood and impact terminology."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even the impact caption above the vertical scale reads left to right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The impact row names and each item in the Risks list fit without truncation."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The graphic uses colored scoring cells and contains no bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The impact categories and the risk names use sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The right-hand key explains R1 through R6 in full words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark R5 text on medium blue measures about 5.66:1, and the act-cell codes use white against deep blue."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold navy sentence above the matrix functions as its title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "One risk in the top Act cell and two in the next Act cell give the three named in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is six words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the number of grocery supply risks at issue."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies supply risk ratings and defines their 12-month operational horizon."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The graphic shows rated supply risks and contains no C4 diagram scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit shows likelihood and impact scores, with no financial report title to complete."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy headline text and gray subtitle text stand out against white."
-      }
-    },
-    "editorial": {
-      "risk-matrix-01": {
-        "answer": "yes",
-        "evidence": "R1 to R6 each appear in a single cell located by the numbered likelihood and impact scales."
-      },
-      "risk-matrix-02": {
-        "answer": "yes",
-        "evidence": "Each axis calls 1 lowest and 5 highest, with Minor 1 at the bottom and likelihood 1 at the left."
-      },
-      "risk-matrix-03": {
-        "answer": "yes",
-        "evidence": "The peach-to-brown fills are explained by a key giving the Monitor, Review and Act score ranges."
-      },
-      "risk-matrix-04": {
-        "answer": "yes",
-        "evidence": "At least one event in the next 12 months appears in the subtitle."
-      },
-      "risk-matrix-05": {
-        "answer": "yes",
-        "evidence": "The shared cell shows spaced R2 and R3 codes, and the key names both risks separately."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Cell codes match the risks listed to the right, while each impact category sits next to its own row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Likelihood and impact are used consistently in the axis captions and the priority heading."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The row labels and in-cell codes stay horizontal, as do both axis captions."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category text such as Catastrophic 5 and Significant 4 fits on single lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This matrix has rectangular cells and no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The impact level names and risk names are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The Risks key defines each identifier used inside the matrix."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark R5 label contrasts with its terracotta cell at about 5.18:1, and the dark brown cells use light text."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large bold line at the top is set apart above the smaller subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The dark brown Act zone contains exactly three keyed risks, matching the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Three grocery supply risks comes first in the heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names supply risk ratings and the next 12 months as the scoring window."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No software-system diagram is present in the risk grid."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is a grocery supply risk exhibit with operational ratings and no financial reporting unit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The brown-black headline and dark brown-gray subtitle are set on a cream canvas."
-      }
-    },
-    "midnight": {
-      "risk-matrix-01": {
-        "answer": "yes",
-        "evidence": "The six codes each appear once in the grid, and the two risks scoring 4 by 4 share that cell."
-      },
-      "risk-matrix-02": {
-        "answer": "yes",
-        "evidence": "Impact 1 is at the bottom and likelihood 1 is on the left, with both captions defining 1 as lowest and 5 as highest."
-      },
-      "risk-matrix-03": {
-        "answer": "yes",
-        "evidence": "The navy, medium blue and pale blue zones have named priorities and score thresholds in the key."
-      },
-      "risk-matrix-04": {
-        "answer": "yes",
-        "evidence": "The subtitle explicitly gives a next-12-month window for at least one event."
-      },
-      "risk-matrix-05": {
-        "answer": "yes",
-        "evidence": "R2 and R3 can be read separately in the light-blue cell and looked up individually in the list."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each cell code points to a matching named entry in the Risks list."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The priority heading repeats the two axis terms, likelihood and impact."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All the matrix text, including the impact caption and scores, reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest visible impact label, Catastrophic 5, fits on one line in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The marks are square grid cells and there are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The row labels and risk key use sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The six R codes used as cell labels are spelled out individually in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The medium-blue R5 cell uses pale text at about 5.20:1, and the pale Act cells switch to dark text."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large near-white sentence at the top is the chart headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The light-blue Act zone holds R1, R2 and R3, the three risks stated in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding headline consists of six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with the count of grocery supply risks and ends with the required action."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The context line names supply risk ratings and gives the next-12-month likelihood period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a risk scoring matrix and includes no C4 components."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The risk grid has no IBCS exhibit or financial reporting subject."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-white headline and light gray-blue subtitle are legible against deep navy."
-      }
-    },
-    "neutral": {
-      "risk-matrix-01": {
-        "answer": "yes",
-        "evidence": "There is one placement per risk, with R5 at likelihood 3 and impact 3 and R6 at likelihood 2 and impact 1."
-      },
-      "risk-matrix-02": {
-        "answer": "yes",
-        "evidence": "The axis captions define both endpoints and the grid orders them ascending to the right and upward."
-      },
-      "risk-matrix-03": {
-        "answer": "yes",
-        "evidence": "A three-swatch key describes the Monitor, Review and Act zones and their likelihood-times-impact thresholds."
+        "evidence": "The key gives Monitor <8, Review 8–14 and Act ≥15."
       },
       "risk-matrix-04": {
         "answer": "yes",
@@ -371,157 +27,1005 @@
       },
       "risk-matrix-05": {
         "answer": "yes",
-        "evidence": "The 4-by-4 cell contains two clear codes, and the Risks list identifies their two different names."
+        "evidence": "R2 and R3 share a cell with a visible gap and separate entries in the risk list."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The R1 through R6 labels identify individual risks through the numbered names at right."
+        "evidence": "The Risks list expands every code in the grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The terms likelihood and impact carry through from the axes to the priority key."
+        "evidence": "Likelihood and impact recur unchanged in the priority key."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The axis captions, row names, codes and legend are set horizontally."
+        "evidence": "Axes and risk IDs are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All of the row names fit without shortening, including the longest, Catastrophic 5."
+        "answer": "n/a",
+        "evidence": "Impact levels fit in full and the risk codes are mapped in the side list."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are only colored matrix cells and no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif type is used for the row categories and the risk names."
+        "answer": "n/a",
+        "evidence": "The grocery matrix gives no UK government context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every code in a scoring cell has a full expansion in the risk key."
+        "evidence": "R1 through R6 are explicitly defined in the Risks list."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "R5’s near-black text on medium periwinkle measures about 5.91:1, and the dark Act cells have white text."
+        "evidence": "White IDs sit on dark navy cells and dark IDs on lighter blue."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "This is a grid rather than a bar, area or column chart."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There is only one panel."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "The 1–5 scores are ordinal levels."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "The axes are likelihood and impact rather than time."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All impact levels and likelihood numbers are horizontal."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "The ordinal axes have no physical measurement unit."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate axis labels sit on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The rows and columns give ordinal coordinates rather than numeric table cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numeric table cells appear."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimal numbers."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Uniform thin white gaps delineate the 5×5 matrix without spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Empty zones contain no assigned risk rather than a missing value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The IDs switch from dark text on light blue to white on navy."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The side key decodes repeated risk IDs and explains priority cutoffs once."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "There is no single-series IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The risk squares are not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The risk and priority keys are open on white."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS chart-key context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Priority is recoverable from axis products and thresholds, and risks match by ID."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key uses dark lettering on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence above the subtitle serves as the title."
+        "evidence": "The bold headline titles the matrix."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The three codes inside navy Act cells substantiate the headline."
+        "evidence": "R1, R2 and R3 fall within Act, matching the headline's three risks."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is six words."
+        "answer": "n/a",
+        "evidence": "No ONS chart context is indicated."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words state the number and type of risks."
+        "answer": "n/a",
+        "evidence": "No ONS headline context is given."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the measure as supply risk ratings and the horizon as the next 12 months."
+        "evidence": "The subtitle specifies supply risk ratings and the next 12 months."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The matrix depicts risk scores and no C4 system or container scope."
+        "answer": "n/a",
+        "evidence": "The matrix is not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide reports an operational risk assessment with no IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit title context appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and dark gray subtitle stand out against white."
+        "evidence": "The dark headline and slate subtitle stand out on white."
+      }
+    },
+    "consulting": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each code appears at one grid coordinate, including each of R2 and R3."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "The labelled directions are likelihood rightward and impact upward."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "The key names all three levels and their threshold bands."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "The subtitle says at least one event in the next 12 months."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "The two codes in the shared 4 by 4 cell can be read separately."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The code list names the six risks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The priority heading repeats the axis terms likelihood and impact."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Cell IDs and axis labels read left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The category words fit and code expansions are visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart context is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every short identifier is expanded in Risks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text is on white or lighter blue and white text is on deep blue."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bar, column or area chart appears."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There is only one 5×5 panel."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "The scores represent ordinal categories."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "There is no timeline axis."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Ticks 1 through 5 and impact labels are horizontal."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "The scores have no units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey axis type sits on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The grid has codes rather than UK government numeric table cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS text column is shown."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numeric table measures are present."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "All axis and threshold numbers are whole."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Narrow white gutters divide the twenty-five cells."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "A blank square means no assigned risk."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White codes sit on dark blue and dark codes sit on lighter blue."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key gives risk names and threshold ranges absent in the grid."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS single series is shown."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments are shown."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The legend is an open column with no surrounding shape."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "No ONS key context is shown."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The numbers on the axes and cutoff formula identify zones without the blue shades."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Risk names and key labels are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The matrix has a bold grocery supply headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three IDs in Act agree with the finding."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart context is given."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS title context is shown."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names supply risk ratings and the 12-month window."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 view is present."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This is not identified as an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark grey subtitle sit on white."
+      }
+    },
+    "editorial": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "The six IDs each occupy one likelihood-by-impact cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Impact rises bottom to top and likelihood rises left to right, both with endpoints named."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Beige, mid-rust and dark rust have Monitor, Review and Act thresholds."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the next 12 months."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "R2 and R3 remain separate in the shared cell and in the key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The identifiers in cells track to the adjacent names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis terms also appear in the key's priority formula."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The category names, IDs and ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The impact categories fit and risk names appear in the adjacent list."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government context is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The short IDs have full names to their right."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White IDs are on deep rust and dark IDs on lighter shades."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a matrix of squares, with no bars."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Only one matrix is present."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "The headings show ordered impact and likelihood scores."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Time is stated in the subtitle rather than plotted."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Impact words and likelihood ticks read horizontally."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "There are no physical units on the rating axes."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-grey axis labels contrast against cream."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Cells carry risk IDs rather than numeric data values."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numeric table precision applies."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The scale and cutoffs use integers."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gaps divide the complete 5×5 grid."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Unoccupied squares do not represent unknown entries."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The filled cells use white on deep rust or dark ink on lighter rust."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The side key expands compact IDs and gives a single definition of the zones."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS single-series chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked marks appear."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Both keys are directly on the cream background."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The summary does not show ONS context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Risk codes match their text and zone thresholds can be read from score positions."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark captions contrast with cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The grocery risk headline sits above the matrix."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Three IDs in the darkest Act bins support the title."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart context is identified."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS title context is identified."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Supply risk ratings and at least one event in the next 12 months are stated."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a risk grid, with no C4 architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS report title is indicated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and subtitle appear on cream."
+      }
+    },
+    "midnight": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "R1 to R6 each appear in one cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Likelihood rises to the right and impact rises up, both with 1 and 5 explained."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "The key assigns three cutoff bands to the three blue fills."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "The subtitle states the next 12 months as the likelihood horizon."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "R2 and R3 are separately readable inside one light-blue square."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The right-side list maps each code to a full risk name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Priority by likelihood × impact uses the same words as the axes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All plotted text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Impact labels fit and the short risk IDs are decoded."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The graphic has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government context."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The six alphanumeric codes are defined in plain language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text sits in darker cells and dark text on pale blue."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "Only the risk grid is plotted."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "The matrix is a single panel."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "The axes show ordinal ratings."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis is shown."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis numbers and rating words are horizontal."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "The rating scales do not use measurement units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate axis text sits on deep navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no numeric data cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The matrix has no IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no printed numeric cell measures."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal numbers appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Dark gutters separate all five rows and columns without spacer cells."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Unoccupied cells indicate no assigned risks."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark IDs contrast with pale blue and white IDs with the deeper blues."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key explains the short IDs and thresholds without repeating them in cells."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "This is not a single IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The grid contains no stacked series."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The keys are unboxed on navy."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "No ONS-style key context appears."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Score products and printed cutoff ranges identify zones independently of shade."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White legend text stands out against navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent white headline names the risk finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "R1 plus the paired R2 and R3 are in Act cells."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart context appears."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS headline context is visible."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the measure and the 12-month likelihood period."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS title context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light slate headings contrast against navy."
+      }
+    },
+    "neutral": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each of the six listed IDs is assigned once in the grid."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Both axes label 1 lowest and 5 highest, increasing right and up."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "The three swatches have named ranges and thresholds."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "At least one event in the next 12 months is stated."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "R2 and R3 have a visible space between their IDs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Risks list identifies the marks by code."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Likelihood and impact are identical in axis and key phrasing."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All grid labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even Catastrophic fits in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All short risk IDs are defined in the adjacent list."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark IDs sit on light or mid-blue and white on dark navy."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "There are no bars, columns or plotted areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "There is a single matrix panel."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "The scale is an ordinal risk score."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "The two axes are risk criteria."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All tick numbers and impact categories read left to right."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Neither rating has units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Slate axis text contrasts on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The cells carry IDs rather than UK government numeric table values."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no comparable numeric measures in cells."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No sub-one decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The gutters separate actual grid rows and columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Empty cells are unused scores rather than missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White and dark ID text use contrasting cell fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The open side key supplies the full names and cutoffs once."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The graphic has no IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There are no stacks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "There is no decorative box around either key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart-key context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The zone can be calculated from axis positions and the key thresholds."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black legend text sits on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line above the subtitle names the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Three individual risk IDs lie in Act cells."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart context."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS title context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names supply risk ratings and defines the 12-month event period."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS reporting context appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle use dark type on white."
       }
     },
     "technical": {
       "risk-matrix-01": {
         "answer": "yes",
-        "evidence": "All six codes appear in exactly one matrix location, each defined by one numbered row and column."
+        "evidence": "Each ID appears in only one score coordinate."
       },
       "risk-matrix-02": {
         "answer": "yes",
-        "evidence": "Both axes state 1 lowest and 5 highest and show the numbers ascending rightward and upward."
+        "evidence": "Impact and likelihood are labelled 1 lowest and 5 highest and progress up and right."
       },
       "risk-matrix-03": {
         "answer": "yes",
-        "evidence": "The legend pairs the three blue fills with priority names and the product-of-scores thresholds."
+        "evidence": "The priority key defines Monitor, Review and Act by product cutoffs."
       },
       "risk-matrix-04": {
         "answer": "yes",
-        "evidence": "The subtitle says the likelihood is for at least one event in the next 12 months."
+        "evidence": "The next 12 months is specified under the title."
       },
       "risk-matrix-05": {
         "answer": "yes",
-        "evidence": "R2 and R3 are separately readable in the shared Act cell, with their full names beside the grid."
+        "evidence": "The cell with R2 and R3 keeps the IDs apart and the key expands each."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The in-cell codes have a one-to-one correspondence with the six entries in the Risks list."
+        "evidence": "Each matrix code has a named risk in the side list."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The rule for priority calculation uses the exact axis words likelihood and impact."
+        "evidence": "The key repeats the same likelihood and impact terms as the axes."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Words and scores, including the captions for both axes, are horizontally set."
+        "evidence": "All axis and cell text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The impact levels and the names in the risk key are fully visible on single lines."
+        "answer": "n/a",
+        "evidence": "Impact category names fit unchanged."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart is made of cells and has no horizontal bar labels."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are drawn."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category labels have sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "The risk matrix has no UK government context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The risk list explains R1 to R6, leaving no unidentified code on the grid."
+        "evidence": "Every short risk identifier is defined next to the matrix."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark R5 label on slate blue measures about 4.84:1, with light text on the darkest cells."
+        "evidence": "White IDs are used on navy cells and dark IDs on lighter cells."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "This is a risk grid without bar, column or area marks."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Only one matrix is shown."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "Ticks score ordinal levels from 1 to 5."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "Time is not one of the axes."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Impact labels and likelihood ticks are horizontal."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "The rating axes use unitless levels."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-grey axis labels contrast against pale grey."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No UK government numeric cells are shown."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The grid does not contain an IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The cells use risk IDs instead of numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal values appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The 25 real cells are separated by fine gaps only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Cells with no assigned risk are valid blank positions."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The lightest cells have dark IDs and the navy cells have white IDs."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The side keys expand compact identifiers and state the zone cutoffs once."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The grid is not an IBCS single-series chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments are present."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Risk and priority keys sit freely on pale grey."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "No ONS-style key context is shown."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Axis scores and the printed product rule identify priority without the blue fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key entries sit on pale grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline sits above the smaller risk-rating subtitle."
+        "evidence": "A large bold grocery risk headline titles the grid."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The three risks requiring action appear as R1, R2 and R3 in the darkest keyed zone."
+        "evidence": "R1, R2 and R3 occupy Act cells, supporting the stated count."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains six words."
+        "answer": "n/a",
+        "evidence": "No ONS chart context appears."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with Three grocery supply risks."
+        "answer": "n/a",
+        "evidence": "No ONS headline context appears."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies supply risk ratings and the likelihood window of the next 12 months."
+        "evidence": "Supply risk ratings and the 12-month event horizon are written in the subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a scored matrix with no software architecture diagram."
+        "answer": "n/a",
+        "evidence": "The matrix is not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart assesses supply risks without a financial reporting measure or unit."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit title context appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy and dark slate title text contrast against the light blue-gray background."
+        "evidence": "Navy headline and slate subtitle sit on pale grey."
       }
     }
   }
