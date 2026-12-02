@@ -3,12 +3,37 @@ import type { playArrival } from "@/editing/trace-spark"
 const edge = 3
 const labelRoom = 29
 const labelWidth = 100
+const easeOut = "cubic-bezier(0.22, 1, 0.36, 1)"
 
-type Landing = { readonly x: number; readonly y: number; readonly above: boolean }
+type Point = { readonly x: number; readonly y: number }
+type Landing = Point & { readonly above: boolean }
+
+export function cursorFlight(from: Point, to: Point, height: number) {
+  const distance = Math.hypot(to.x - from.x, to.y - from.y)
+  const lift = Math.min(32, distance * 0.18)
+  const middleY = (from.y + to.y) / 2
+  const bend = middleY >= lift ? -lift : Math.min(lift, height - middleY)
+  return {
+    duration: Math.min(280, 160 + distance * 0.32),
+    points: Array.from({ length: 9 }, (_, step) => {
+      const t = step / 8
+      return {
+        x: from.x + (to.x - from.x) * t,
+        y: from.y + (to.y - from.y) * t + 2 * bend * t * (1 - t),
+      }
+    }),
+  }
+}
+
+const translated = ({ x, y }: Point) => `translate(${x}px, ${y}px)`
 
 export function hideAgentCursor(cursor: HTMLDivElement | null) {
-  if (cursor === null) return
-  cursor.style.visibility = "hidden"
+  if (cursor === null || !cursor.hasAttribute("data-target")) return
+  cursor.style.transform = getComputedStyle(cursor).transform
+  const label = cursor.lastElementChild
+  if (label instanceof HTMLElement) label.style.opacity = getComputedStyle(label).opacity
+  for (const animation of cursor.getAnimations({ subtree: true }))
+    if (!(animation instanceof CSSTransition)) animation.cancel()
   delete cursor.dataset.target
 }
 
@@ -59,23 +84,58 @@ export function pointAgentCursor(
   target: string,
   name: string,
   { x, y, above }: Landing,
-  slideWidth: number,
+  { clientWidth, clientHeight }: { readonly clientWidth: number; readonly clientHeight: number },
 ) {
   const style = getComputedStyle(cursor)
-  const from = style.visibility === "hidden" ? `translate(${x}px, ${y + (above ? -16 : 16)}px)` : style.transform
+  const matrix = new DOMMatrix(style.transform === "none" ? undefined : style.transform)
+  const from =
+    style.visibility === "hidden"
+      ? {
+          x: Math.min(clientWidth, Math.max(0, x + (x < clientWidth / 2 ? 28 : -28))),
+          y: Math.min(clientHeight, Math.max(0, y + (above ? -30 : 30))),
+        }
+      : { x: matrix.e, y: matrix.f }
   cursor
     .getAnimations()
     .find((animation) => animation.id === "travel")
     ?.cancel()
-  cursor.style.transform = `translate(${x}px, ${y}px)`
-  cursor.style.removeProperty("visibility")
+  cursor.style.transform = translated({ x, y })
   cursor.dataset.target = target
   cursor.dataset.vertical = above ? "above" : "below"
-  cursor.dataset.side = x + labelWidth > slideWidth && x > labelWidth ? "left" : "right"
-  if (cursor.lastElementChild !== null) cursor.lastElementChild.textContent = name
-  const travel = cursor.animate([{ transform: from }, { transform: cursor.style.transform }], {
-    duration: 220,
-    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-  })
+  cursor.dataset.side = x + labelWidth > clientWidth && x > labelWidth ? "left" : "right"
+  const label = cursor.lastElementChild
+  if (label !== null) label.textContent = name
+  const flight = cursorFlight(from, { x, y }, clientHeight)
+  const travel = cursor.animate(
+    flight.points.map((point) => ({ transform: translated(point) })),
+    {
+      duration: flight.duration,
+      easing: easeOut,
+    },
+  )
   travel.id = "travel"
+  if (label instanceof HTMLElement) {
+    label.style.removeProperty("opacity")
+    for (const animation of label.getAnimations()) animation.cancel()
+    label.animate([{ opacity: 0 }, { opacity: 1 }], {
+      delay: flight.duration - 40,
+      duration: 125,
+      fill: "backwards",
+      easing: easeOut,
+    })
+  }
+  const landing = cursor.querySelector("[data-agent-landing]")
+  if (landing === null) return
+  for (const animation of landing.getAnimations()) animation.cancel()
+  landing.animate(
+    [
+      { opacity: 0.55, scale: 0.65 },
+      { opacity: 0, scale: 1.45 },
+    ],
+    {
+      delay: flight.duration,
+      duration: 180,
+      easing: easeOut,
+    },
+  )
 }

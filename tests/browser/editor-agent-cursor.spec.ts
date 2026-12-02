@@ -7,15 +7,16 @@ import { openEditor } from "./editor-deck"
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-async function holdTrace(page: Page) {
-  await page.evaluate(() => {
+async function holdTrace(page: Page, holdCursor = false) {
+  await page.evaluate((holdCursor) => {
     const animate = Element.prototype.animate
     Element.prototype.animate = function (...args) {
       const animation = animate.apply(this, args)
       if (this.closest("[data-agent-arrival], [data-slide-paint]") !== null) animation.pause()
+      if (holdCursor && this.closest("[data-agent-cursor]") !== null) animation.pause()
       return animation
     }
-  })
+  }, holdCursor)
 }
 
 test("a batch points to a visible ellipse instead of an off-slide layer", async ({ page, context, stack }) => {
@@ -60,7 +61,7 @@ test("a batch points to a visible ellipse instead of an off-slide layer", async 
 
 test("the cursor leaves when another tab removes the edited layer's frame", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
-  await holdTrace(page)
+  await holdTrace(page, true)
   const canvas = page.locator("[data-slide-box]")
   const cursor = canvas.locator("[data-agent-cursor]")
   const call = agentCall(stack, await connectClaudeCode(stack, opened.cookie))
@@ -86,6 +87,12 @@ test("the cursor leaves when another tab removes the edited layer's frame", asyn
   })
   expect(nested.ok, JSON.stringify(nested)).toBe(true)
   await expect(cursor).toHaveAttribute("data-target", String(nested.result))
+  const inFlight = await cursor.evaluate((element) => {
+    const travel = element.getAnimations().find((animation) => animation.id === "travel")
+    if (travel === undefined) throw new Error("Expected a cursor flight")
+    travel.currentTime = 55
+    return getComputedStyle(element).transform
+  })
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   const removed = await stack.post(
     doomRoutes.edit.path,
@@ -102,4 +109,5 @@ test("the cursor leaves when another tab removes the edited layer's frame", asyn
   expect(removed.json).toMatchObject({ ok: true })
   await expect(group).toHaveCount(0)
   await expect(cursor).not.toHaveAttribute("data-target")
+  await expect(cursor).toHaveCSS("transform", inFlight)
 })
