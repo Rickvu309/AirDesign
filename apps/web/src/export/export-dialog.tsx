@@ -215,11 +215,15 @@ export function ExportDialog({
                   />
                 </OptionRow>
               ) : null}
-              {problem === null ? null : (
-                <p id={problemId} role="alert" className="pl-31.5 text-[length:var(--type-dense)] text-danger-text">
-                  {problem}
-                </p>
-              )}
+              {choice.slides === "range" || problem !== null ? (
+                <div className="min-h-[2lh] pl-31.5 text-[length:var(--type-dense)] leading-ui-tight text-danger-text">
+                  {problem !== null && (
+                    <p id={problemId} role="alert">
+                      {problem}
+                    </p>
+                  )}
+                </div>
+              ) : null}
               <p className="text-[length:var(--type-dense)] leading-ui-tight text-muted-foreground">
                 {exportCopy.printWindow}
               </p>
