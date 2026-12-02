@@ -1,14 +1,19 @@
 {
-  "part.titled-box.radius": "{radius.card}",
-  "part.titled-box.weight": "{stroke.thin}",
-  "part.titled-box.outline": "{color.rule}",
-  "part.titled-box.inset": "{inset.card}",
-  "part.titled-box.strip": "{space.150}",
-  "part.titled-box.gap": "{gap.related}",
+  "part.titled-box.compact.gap": "{space.100}",
   "part.titled-box.compact.inset": "{space.200}",
   "part.titled-box.compact.strip": "{space.100}",
-  "part.titled-box.compact.gap": "{space.100}",
   "part.titled-box.fields.gap": "{space.025}",
   "part.titled-box.fields.inset": "{space.075}",
-  "part.titled-box.fields.strip": "{space.050}"
+  "part.titled-box.fields.strip": "{space.050}",
+  "part.titled-box.gap": "{gap.related}",
+  "part.titled-box.inset": "{inset.card}",
+  "part.titled-box.list.inset": "{space.050}",
+  "part.titled-box.outline": "{color.rule}",
+  "part.titled-box.panel.gap": "{part.panel.gap.compact}",
+  "part.titled-box.panel.inset": "{part.panel.inset.compact}",
+  "part.titled-box.panel.radius": "{part.panel.radius}",
+  "part.titled-box.panel.weight": "{part.panel.weight}",
+  "part.titled-box.radius": "{radius.card}",
+  "part.titled-box.strip": "{space.150}",
+  "part.titled-box.weight": "{stroke.thin}"
 }

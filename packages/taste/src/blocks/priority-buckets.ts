@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -18,12 +18,14 @@ const buckets = [
 const itemsList = (fallback: readonly string[], meaning: string) =>
   list(filled(""), fallback, rules.mostPerBucket, `a list of up to ${String(rules.mostPerBucket)} ${meaning}`)
 
-function bucketOf(kit: Kit, title: string, said: readonly string[], prop: string): Child {
+function bucketOf(kit: Kit, title: string, said: readonly string[], prop: string, marker: ListMarker): Child {
   const keys = keysOf(said)
   const content: readonly Child[] =
     said.length === 0
       ? [kit.part("note", { name: "Empty", text: "None", emphasis: "muted" })]
-      : said.map((words, at) => kit.part("list-item", { name: `Item: ${keys[at]!}`, text: words, size: "small" }))
+      : said.map((words, at) =>
+          kit.part("list-item", { name: `Item: ${keys[at]!}`, text: words, size: "small", marker, startAt: at + 1 }),
+        )
   return kit.part(
     "titled-box",
     { name: `Bucket: ${prop}`, title, emphasis: prop === "must" ? "emphasised" : "default" },
@@ -59,9 +61,10 @@ export const priorityBuckets = defineBlock({
     could: itemsList(["Gift vouchers", "Loyalty points"], "items the release could have"),
     wont: itemsList(["Mobile app", "Pricing in euros"], "items out of scope this time"),
     undecided: itemsList([], "items whose priority is not agreed yet, listed under the buckets"),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ scope, undecided, ...given }, kit) => {
+  build: ({ scope, undecided, marker, ...given }, kit) => {
     const placed = buckets.flatMap(({ prop, title }) => given[prop].map((item) => ({ item: item.trim(), prop, title })))
     const twice = placed.find(({ item }, at) => placed.findIndex((other) => other.item === item) !== at)
     if (twice !== undefined) {
@@ -103,7 +106,7 @@ export const priorityBuckets = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
           },
-          children: buckets.map(({ prop, title }) => bucketOf(kit, title, given[prop], prop)),
+          children: buckets.map(({ prop, title }) => bucketOf(kit, title, given[prop], prop, marker)),
         },
         ...(pending.length === 0
           ? []

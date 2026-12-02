@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "./index.js"
+import { sampleOf } from "./testing/samples.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -70,6 +71,43 @@ describe("goal-tree", () => {
 
   it("draws its default tree without a problem", () => {
     expect(drawn({}).problems()).toEqual([])
+  })
+
+  it("gives the sample's operational goals measures in their own units", () => {
+    const tree = drawn(sampleOf("goal-tree"))
+    expect(tree.words("Reduce store power use")).toMatch(/target .* GWh\/yr, now .* GWh\/yr/i)
+    expect(tree.words("Lower the energy unit price")).toMatch(/target .*\/kWh, now .*\/kWh/i)
+    expect(tree.words("Reduce cost of loaded trips")).toContain("truck fill 80% vs 62%")
+    expect(tree.words("Reduce cost of empty return trips")).toContain("2.1M vs 3.4M empty miles")
+  })
+
+  it("reconciles every parent in the sample at target and current with the operator shown", () => {
+    const tree = drawn(sampleOf("goal-tree"))
+    const root = "Cut operating costs by 2027"
+    const energy = "Reduce energy costs"
+    const logistics = "Reduce logistics costs"
+    const overhead = "Reduce overhead costs"
+    const powerUse = "Reduce store power use"
+    const unitPrice = "Lower the energy unit price"
+    const loaded = "Reduce cost of loaded trips"
+    const empty = "Reduce cost of empty return trips"
+    const amounts = (name: string, prefix: string, unit: string): readonly [number, number] => {
+      const value = `${prefix}(\\d+(?:\\.\\d+)?)${unit}`
+      const match = tree.words(name)?.match(new RegExp(`target ${value}, now ${value}`, "i"))
+      expect(match, name).toBeTruthy()
+      return [Number(match?.[1]), Number(match?.[2])]
+    }
+    const costs = (name: string) => amounts(name, "€", "M")
+    const energyUse = amounts(powerUse, "", " GWh/yr")
+    const perKwh = amounts(unitPrice, "€", "/kWh")
+    expect(costs(energy)).toEqual(energyUse.map((gwh, at) => gwh * perKwh[at]!))
+    expect(costs(logistics)).toEqual(costs(loaded).map((cost, at) => cost + costs(empty)[at]!))
+    expect(costs(root)).toEqual(costs(energy).map((cost, at) => cost + costs(logistics)[at]! + costs(overhead)[at]!))
+    for (const child of [energy, logistics, overhead]) expect(tree.words(`${root} to ${child}`)).toBe("+")
+    for (const child of [powerUse, unitPrice]) expect(tree.words(`${energy} to ${child}`)).toBe("×")
+    for (const child of [loaded, empty]) expect(tree.words(`${logistics} to ${child}`)).toBe("+")
+    expect(tree.words(energy)).toContain("Annual energy cost:")
+    expect(tree.words(logistics)).toContain("Annual logistics cost:")
   })
 
   const refused = (props: object) => () => block("goal-tree", props, { theme, size })

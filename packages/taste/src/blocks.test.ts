@@ -216,14 +216,22 @@ describe("part settings", () => {
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
   const ownedBy = (key: string, part: string) => key.startsWith(`part.${part}.`)
-  const namedBy = (node: TemplateNode, owner: string, insidePart = partNamesOf(node).length > 0): readonly string[] => [
-    ...namedIn(node.props ?? {}, "").filter((key) => !insidePart || ownedBy(key, owner)),
-    ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(node) || isPart(child))),
-  ]
+  const namedBy = (node: TemplateNode, owner: string, insidePart = false): readonly string[] => {
+    const sharesLayer = partNamesOf(node).filter((part) => part !== owner)
+    return [
+      ...namedIn(node.props ?? {}, "").filter((key) =>
+        insidePart ? ownedBy(key, owner) : sharesLayer.every((part) => !ownedBy(key, part)),
+      ),
+      ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(node) || isPart(child))),
+    ]
+  }
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
-  const pairs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
+  const presentations: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
     "leader-line": [{ backing: "photo", end: "arrow" }],
+    "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
+    node: [{ treatment: "panel", emphasis: "emphasised" }],
+    "titled-box": [{ treatment: "panel", emphasis: "emphasised" }],
     legend: [
       { treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] },
       { sampleSize: "proportional", flow: "column", entries: [{ part: "bubble", words: "100", diameter: 70 }] },
@@ -236,6 +244,10 @@ describe("part settings", () => {
   const named = parts.map((part) => {
     const { name, props } = part
     const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
+    const cases =
+      name === "flow-arrow"
+        ? [{}, ...choices(props), ...choices(props).map((choice) => ({ from: "Start", to: "End", ...choice }))]
+        : [{}, ...choices(props)]
     const kit = kitFor(part)
     const numbers = new Set<string>()
     const observed: Kit = {
@@ -245,7 +257,7 @@ describe("part settings", () => {
         return kit.number(reference)
       },
     }
-    const aliases = [{}, ...choices(props), ...(pairs[name] ?? [])].flatMap((choice) =>
+    const aliases = [...cases, ...(presentations[name] ?? [])].flatMap((choice) =>
       namedBy(part.build({ ...sample, ...choice }, observed), name),
     )
     return {

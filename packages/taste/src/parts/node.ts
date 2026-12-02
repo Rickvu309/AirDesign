@@ -1,6 +1,9 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
-import { aligns, textLayer } from "./text-layer.js"
+import { aligns, textAfter, textLayer } from "./text-layer.js"
+import { markPart, partNamesOf, type TemplateNode } from "../block-tree.js"
+import { cardLayer } from "./card.js"
+import { panelLayer } from "./panel.js"
 
 export const tones = ["quiet", "light"] as const
 export const kinds = ["step", "decision", "start", "end"] as const
@@ -20,7 +23,7 @@ export const node = definePart({
     tone: choice([...tones, "plain", "soft"], "quiet"),
     kind: choice(kinds, "step"),
     outline: choice(outlines, "solid"),
-    size: choice(["regular", "small", "detail"], "regular"),
+    size: choice(["regular", "small", "detail", "participant"], "regular"),
     inset: choice(["default", "compact"], "default"),
     align: choice(aligns, "left"),
     context: text(""),
@@ -28,6 +31,9 @@ export const node = definePart({
     technology: text(""),
     does: text(""),
     detail: choice(["description", "duration"], "description"),
+    textPart: choice(["node", "label"], "node"),
+    detailPart: choice(["text", "tag", "value-label"], "text"),
+    treatment: choice(["shape", "card", "panel"], "shape"),
   },
   variants: [...emphases, ...kinds],
   settings: {
@@ -55,6 +61,19 @@ export const node = definePart({
     },
     compactInset: "{part.node.inset.compact}",
     styles: { regular: "body", small: "body2", detail: "caption" },
+    labelSizes: { regular: "regular", small: "secondary", detail: "caption" },
+    participant: {
+      height: "{part.node.participant.height}",
+      inset: "{part.node.participant.inset}",
+      radius: "{part.node.participant.radius}",
+    },
+    card: { fill: "background2", outline: "accent1", weight: "{part.node.card.weight}" },
+    panel: {
+      inset: "{part.node.panel.inset}",
+      gap: "{part.node.panel.gap}",
+      radius: "{part.node.panel.radius}",
+      weight: "{part.node.panel.weight}",
+    },
   },
   build: (
     {
@@ -70,32 +89,101 @@ export const node = definePart({
       technology,
       does,
       detail: detailKind,
+      textPart,
+      detailPart,
+      treatment,
       ...words
     },
-    { fills, light, soft, outline, weight, border, borders, shapes, insets, compactInset, styles },
-    _content,
+    {
+      fills,
+      light,
+      soft,
+      outline,
+      weight,
+      border,
+      borders,
+      shapes,
+      insets,
+      compactInset,
+      styles,
+      participant,
+      labelSizes,
+      card,
+      panel,
+    },
+    content,
     kit,
   ) => {
+    if (treatment === "card") return cardLayer({ name: words.name, emphasis }, card, content)
+    if (treatment === "panel")
+      return panelLayer(
+        { name: words.name, title: words.text, emphasis, density: "compact" },
+        panel,
+        content,
+        kit.part("label", {
+          name: `${words.name} title`,
+          text: words.text,
+          size: "caption",
+          weight: "bold",
+          emphasis: emphasis === "muted" ? "muted" : "default",
+        }),
+      )
+    if (size === "participant") {
+      const { name, text } = words
+      const { height, inset, radius } = participant
+      const focused = emphasis === "emphasised"
+      return {
+        type: "frame",
+        name,
+        props: {
+          radius,
+          fills: [{ kind: "solid", color: { var: focused ? "accent1" : "background2" } }],
+          box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+        },
+        children: [
+          textLayer(
+            { name: `${name} label`, text, align: "center", emphasis: emphasis === "muted" ? "muted" : "default" },
+            { style: "label", bold: true, inset, color: { var: focused ? "background" : "text" } },
+          ),
+        ],
+      }
+    }
     const kindOf = [type, technology].filter((each) => each !== "").join(": ")
-    const detail = [kindOf === "" ? "" : `[${kindOf}]`, does].filter((each) => each !== "")
-    const plain = context === "" && detail.length === 0
+    const separate = detailPart !== "text" && does.trim() !== ""
+    const detail = [kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter((each) => each !== "")
+    const plain = context === "" && detail.length === 0 && !separate
     const said = plain
       ? words
       : { ...words, text: [context, `**${words.text}**`, ...detail].filter((each) => each !== "").join("\n") }
     const step = kind === "step"
-    const display = { ...said, emphasis: emphasis === "muted" ? "muted" : "default" } as const
+    const ink = emphasis === "muted" ? "muted" : "default"
+    const bold = plain && inkWeight === "default"
+    const padding = inset === "compact" ? compactInset : insets[size]
     const layer =
       detailKind === "duration"
         ? kit.part("value-label", {
-            ...display,
+            ...said,
+            emphasis: ink,
             treatment: inset === "compact" ? "compact-node-detail" : "node-detail",
           })
-        : textLayer(display, {
-            style: styles[size],
-            bold: plain && inkWeight === "default",
-            alignV: "center",
-            ...(step ? { inset: inset === "compact" ? compactInset : insets[size] } : {}),
-          })
+        : textPart === "label"
+          ? kit.part("label", { ...said, emphasis: ink, size: labelSizes[size], weight: bold ? "bold" : "regular" })
+          : textLayer({ ...said, emphasis: ink }, { style: styles[size], bold })
+    const detailLayer = separate
+      ? kit.part(detailPart, {
+          name: `${words.name} detail`,
+          text: does,
+          emphasis: ink,
+          align: words.align,
+          ...(detailPart === "tag" ? { appearance: "inline" } : { side: "none" }),
+        })
+      : undefined
+    const titleText = layer.props?.text
+    const detailText = detailLayer?.props?.text
+    if (typeof titleText !== "object") throw new Error("node: its name draws as text")
+    const written = typeof detailText === "object" ? textAfter(titleText, detailText) : titleText
     const dashed = line === "dashed"
     const ringed =
       emphasis === "emphasised"
@@ -105,10 +193,15 @@ export const node = definePart({
           : dashed
             ? { color: border, weight: borders.dashed }
             : undefined
-    return {
+    const drawn: TemplateNode = {
       ...layer,
       props: {
         ...layer.props,
+        text: {
+          ...written,
+          alignV: "center",
+          ...(step && detailKind !== "duration" ? { padding: { t: padding, r: padding, b: padding, l: padding } } : {}),
+        },
         ...(step ? {} : { geometry: shapes[kind] }),
         fills: [
           {
@@ -121,5 +214,6 @@ export const node = definePart({
         stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },
     }
+    return detailLayer === undefined ? drawn : markPart(drawn, ...partNamesOf(detailLayer))
   },
 })

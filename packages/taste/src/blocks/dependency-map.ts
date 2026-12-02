@@ -82,6 +82,7 @@ export const dependencyMap = defineBlock({
             align: "center",
             tone: root === item ? "light" : "quiet",
             does: status === "unresolved" ? "Unresolved" : "",
+            detailPart: "tag",
             outline: status === "unresolved" ? "dashed" : "solid",
           },
           {

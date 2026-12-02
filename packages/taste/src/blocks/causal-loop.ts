@@ -108,11 +108,16 @@ ${loop.name}${
 Target: ${loop.goal}`
       : ""
   }`
-  return inCell(`Loop: ${loop.id}`, cell, kit.part("label", { name: loop.id, text, size: "caption", align: "center" }))
+  return inCell(
+    `Loop: ${loop.id}`,
+    cell,
+    kit.part("tag", { name: loop.id, text, appearance: "inline", align: "center" }),
+  )
 }
 
 function curve(kit: Kit, edge: Link, direction: string, ports: { departure?: string; landing?: string } = {}) {
-  return kit.part("cycle-arc", {
+  return kit.part("arrow", {
+    route: "curve",
     name: edge.name,
     from: edge.start,
     to: edge.end,

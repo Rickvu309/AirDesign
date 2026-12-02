@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, list, text, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 6, inputLimit: 20 })
@@ -26,9 +26,10 @@ export const learningObjectives = defineBlock({
       ],
       rules.inputLimit,
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ heading, objectives }, kit) => {
+  build: ({ heading, objectives, marker }, kit) => {
     if (objectives.length < rules.fewest)
       throw new BlockPropertyError("objectives", "learning-objectives: give at least two observable learner outcomes.")
     if (objectives.length > rules.most)
@@ -74,7 +75,8 @@ export const learningObjectives = defineBlock({
             kit.part("list-item", {
               name: `Objective: ${keys[at]!}`,
               text: action,
-              marker: "bullet",
+              marker,
+              startAt: at + 1,
               size: "small",
             }),
           ),

@@ -1,431 +1,623 @@
 {
   "block": "flowchart",
   "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
-  "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
+  "checklist": "sha256:7ca91d6423351a9bbd377b8427e62f4670f0344916138cbf6ca4b97ef5437dbc",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond 'Receipts in order?' has a Yes exit to Pay the claim and a No exit down to Ask the employee."
+        "evidence": "Diamond 'Receipts in order?' has two exits, Yes to Pay the claim and No to Ask the employee to fix them"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "Diamond text is the question 'Receipts in order?' with Yes/No answers."
+        "evidence": "Decision is worded as a yes/no question ending in a question mark"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Right exit is labelled Yes and lower exit labelled No, covering both answers."
+        "evidence": "Both exits carry labels, Yes and No, covering both answers"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Oval 'Claim filed' starts the flow and the heavy-outlined oval 'Claim paid' ends it; the loop returns to Check the receipts."
+        "evidence": "Oval 'Claim filed' starts the flow and a heavier-outlined oval 'Claim paid' ends it"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Main path runs left to right; the No branch returns to Check the receipts as a return link."
+        "evidence": "Main flow runs left to right; the fix loop returns up to Check the receipts as a return link"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Rectangles for steps, one diamond for the decision, ovals only for start and end."
+        "evidence": "All steps are rectangles, the one decision is a diamond, start and end are ovals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "All links share one solid line and one arrow head, so no key is needed."
+        "answer": "n/a",
+        "evidence": "All links use one solid arrow style, so no key is needed"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "Links run in gaps between nodes; the return link goes left then up without crossing any node; labels Yes and No sit on their own links without overlap."
+        "evidence": "Links run through gaps between nodes; the return link goes round beneath without crossing a node; labels do not collide"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Claim filed, Check, diamond, Pay and Claim paid all sit on one horizontal line; the fix step hangs below."
+        "evidence": "Claim filed, Check, decision, Pay the claim and Claim paid share one horizontal centre line; the fix step drops below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node carries a visible text name."
+        "evidence": "Every node has a visible bold name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; shapes are the usual flowchart ones."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN here; the one decision diamond has a single thin outline anyway."
+        "answer": "n/a",
+        "evidence": "Plain flowchart, not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All nodes share one pale fill; no C4 colour meaning."
+        "answer": "n/a",
+        "evidence": "Not C4; all nodes share one pale fill"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text on very pale grey-blue fill and white background, well above 4.5:1."
+        "evidence": "Dark slate bold text on pale grey fill"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on the exits they name"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording; receipts and claim repeat across nodes"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and pale fills"
       }
     },
     "consulting": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond has a Yes exit rightwards and a No exit downwards."
+        "evidence": "Diamond has Yes and No exits"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "Diamond reads 'Receipts in order?', a yes/no question."
+        "evidence": "'Receipts in order?' is a question with yes/no answers"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Both exits carry labels, Yes and No."
+        "evidence": "Exits labelled Yes and No"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Oval 'Claim filed' is the single start; thick oval 'Claim paid' is the end."
+        "evidence": "Claim filed oval start; Claim paid oval with heavier outline as end"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Flow reads left to right with the fix loop drawn as a return link back to Check the receipts."
+        "evidence": "Left to right with a return link for the fix loop"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Rectangles for steps, one diamond for the decision, ovals for terminals."
+        "evidence": "Rectangles for steps, diamond for the decision, ovals for terminals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "Only one line style and arrow head used."
+        "answer": "n/a",
+        "evidence": "One solid arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "Links stay between nodes, return link passes below Check without touching any node, no overlapping labels."
+        "evidence": "Links pass between nodes; the return link loops under without crossing a node"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Five main-path nodes share one baseline; the corrective step is below."
+        "evidence": "Main path nodes share one baseline; fix step is below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nodes show a text name."
+        "evidence": "Every node has a visible name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers shown, rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 meaning carried by shape."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN; the diamond has a single thin outline."
+        "answer": "n/a",
+        "evidence": "Not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Every node uses the same light grey fill."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy bold text on light grey and white, high contrast."
+        "evidence": "Near-black navy text on light grey fill"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on their exits"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light fills"
       }
     },
     "editorial": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond sends Yes to Pay the claim and No down to Ask the employee."
+        "evidence": "Diamond splits into Yes and No"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "Diamond text 'Receipts in order?' is a question."
+        "evidence": "'Receipts in order?' is a closed question"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Exits are labelled Yes and No."
+        "evidence": "Yes and No labels on both exits"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Oval 'Claim filed' begins, thick oval 'Claim paid' ends; the No path loops back."
+        "evidence": "Claim filed oval starts; heavier Claim paid oval ends"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Left to right throughout, loop shown as a return link."
+        "evidence": "Left-to-right flow, loop drawn as return link"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Rectangles for steps, diamond for the decision, ovals for start and end."
+        "evidence": "Rectangles for steps, one diamond, ovals for terminals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "All links are the same brown solid line with one arrow head."
+        "answer": "n/a",
+        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "No link crosses a node and the Yes and No labels sit alone on their links."
+        "evidence": "Links run through gaps; return link goes beneath"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Main-path nodes are on one horizontal line, branch below."
+        "evidence": "Main-path nodes share a baseline; fix step sits below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node has a visible name."
+        "evidence": "Every node has a name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4, no shape meaning to key."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN; diamond is single thin line."
+        "answer": "n/a",
+        "evidence": "Not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "One beige fill for all nodes."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on beige and cream, strong contrast."
+        "evidence": "Near-black text on beige fill"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on their exits"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream and beige"
       }
     },
     "midnight": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond has Yes exit right and No exit down."
+        "evidence": "Diamond has Yes and No exits"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "'Receipts in order?' is a yes/no question."
+        "evidence": "'Receipts in order?' is a closed question"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Yes and No labels on the two exits."
+        "evidence": "Yes and No labels on both exits"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Oval 'Claim filed' start and heavy-outlined oval 'Claim paid' end."
+        "evidence": "Claim filed oval starts; Claim paid oval with brighter heavier outline ends"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Reads left to right; loop is a return link."
+        "evidence": "Left to right with a return link below"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Steps are rectangles, decision is the diamond, ovals only for terminals."
+        "evidence": "Rectangles for steps, diamond for decision, ovals for terminals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "One line style and one arrow head, no key needed."
+        "answer": "n/a",
+        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "Links stay in gaps; return link runs below without crossing nodes; labels do not collide."
+        "evidence": "Links stay in gaps; return link loops under the decision without crossing nodes"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Five main nodes on one row, corrective step below."
+        "evidence": "Main-path nodes share a baseline; fix step below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nodes carry readable names."
+        "evidence": "Every node has a white bold name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4, nothing to key."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN; diamond has a thin single outline."
+        "answer": "n/a",
+        "evidence": "Not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All nodes share the same dark navy fill."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy, very high contrast; link labels light on dark."
+        "evidence": "White text on dark navy nodes"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on their exits"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and page"
       }
     },
     "neutral": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond has Yes to Pay the claim and No to Ask the employee."
+        "evidence": "Diamond has Yes and No exits"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "Diamond text is the question 'Receipts in order?'."
+        "evidence": "'Receipts in order?' is a closed question"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Yes and No label the two exits."
+        "evidence": "Both exits labelled Yes and No"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Single start oval 'Claim filed', end oval 'Claim paid' with thicker outline."
+        "evidence": "Claim filed oval start; heavier Claim paid oval end"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Left to right, the No branch returns via a return link."
+        "evidence": "Left to right with a return link for the loop"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Rectangles for steps, diamond for the decision, ovals for start and end."
+        "evidence": "Rectangles for steps, diamond for the decision, ovals for terminals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "Links are uniform grey solid lines with one arrow head."
+        "answer": "n/a",
+        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "No link passes through a node; labels are clear of other text."
+        "evidence": "Links run through gaps; return link loops beneath without crossing a node"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Main-path nodes share one baseline with the branch below."
+        "evidence": "Main-path nodes share a baseline; fix step below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node has a visible name."
+        "evidence": "Every node has a visible name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4, nothing to key."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN; diamond single thin outline."
+        "answer": "n/a",
+        "evidence": "Not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All nodes use the same pale grey fill."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on pale grey and white."
+        "evidence": "Near-black text on very pale grey fill"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on their exits"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and pale fills"
       }
     },
     "technical": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Diamond splits into Yes (right) and No (down)."
+        "evidence": "Diamond has Yes and No exits"
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "Diamond reads 'Receipts in order?' over two lines, a question."
+        "evidence": "'Receipts in order?' (wrapped on two lines) is a closed question"
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Yes and No labels on both exits."
+        "evidence": "Yes and No labels on both exits"
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Oval 'Claim filed' start; thick oval 'Claim paid' end."
+        "evidence": "Claim filed oval starts; heavier Claim paid oval ends"
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Left to right with a return link for the fix loop."
+        "evidence": "Left to right with a return link below"
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Steps rectangles, decision diamond, terminals ovals."
+        "evidence": "Rectangles for steps, diamond for decision, ovals for terminals"
       },
       "flowchart-link-key": {
-        "answer": "yes",
-        "evidence": "Single line style and arrow head, no key required."
+        "answer": "n/a",
+        "evidence": "One arrow style only"
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "Links pass through gaps only; Yes and No labels sit clear of nodes and each other."
+        "evidence": "Links stay in gaps; return link loops under without crossing nodes"
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Main-path nodes aligned on one row, fix step below."
+        "evidence": "Main-path nodes share a baseline; fix step below"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nodes are named."
+        "evidence": "Every node has a visible name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4, does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4, nothing to key."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN; the diamond is a thin single outline."
+        "answer": "n/a",
+        "evidence": "Not BPMN"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All nodes share one pale blue-grey fill."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey, high contrast."
+        "evidence": "Dark navy text on pale blue-grey fill"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit on their exits"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on off-white and pale fills"
       }
     }
   }

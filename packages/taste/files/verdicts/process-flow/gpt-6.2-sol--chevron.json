@@ -1,0 +1,217 @@
+{
+  "block": "process-flow",
+  "variant": "chevron",
+  "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+  "checklist": "sha256:0218efa81efa295a8849d3444135f7ad61ae3e0b67bf69589a32c8a87b4392b0",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons run from Collect samples to Release report."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Collection and logging provide samples for testing, and verification precedes release."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All five tips point right with a single reading path."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Collect, Log, Run, Verify and Release each start a one-line command."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is saturated blue, completed steps share pale blue, and pending steps retain dark text."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One chevron style carries every join."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The five equal-height chevrons share top and bottom edges and point into the next position."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Match bottle IDs to sites stays in the column under Log samples, as the other details do under their steps."
+      }
+    },
+    "consulting": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "There are five steps, including the blue Run tests step."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Samples are collected and logged before testing, and readings are checked before release."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "Each right-pointing tip continues along the same horizontal row."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "All headings are single-line verb-object commands, including Verify results and Release report."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Vivid blue singles out Run tests, lavender marks the two earlier steps, and the light-gray steps have dark labels."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "The spaces between steps repeat the same directional shape."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The five identically tall steps share a row, with each tip aimed at the following notch."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Check readings against controls wraps within the column beneath Verify results, and each other detail remains under its own step."
+      }
+    },
+    "editorial": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five named stages appear across the beige slide."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The sample workflow proceeds from gathering through testing and checking to sending signed results."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "The rust chevron and all four neighboring chevrons point right."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Each single-line heading pairs an imperative verb with its object."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Rust highlights Run tests, muted terracotta marks earlier steps, and the beige pending steps carry dark labels."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Every transition uses the same chevron tip and notch."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "All five steps have the same top and bottom alignment and point to the next slot."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Measure lead and copper remains below Run tests and clear of the adjacent Verify results column."
+      }
+    },
+    "midnight": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five labeled chevrons are visible against the dark canvas."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The results must come from the tests before they can be verified and released."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "The first through last arrow shapes all face right."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Collect samples through Release report are parallel commands on single lines."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Bright blue singles out Run tests, the earlier steps use medium blue, and the dark pending steps retain white lettering."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "The gaps all use one repeated chevron connection."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The chevrons have one height and form a single row of tips aimed into the next notch."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The wrapped site leads line remains in the Release report column, and the other captions stay below their own steps."
+      }
+    },
+    "neutral": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five step titles span the single chevron strip."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The path goes from collecting and logging samples to testing, verifying and releasing results."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "The five arrow profiles advance from left to right."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Each heading is a brief single-line action with a verb and an object."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Royal blue emphasizes Run tests, periwinkle marks the preceding steps, and pending labels stay dark on light gray."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "There is one repeated connector shape between the steps."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The five chevrons share the same height and horizontal alignment, with each pointing toward its neighbor."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Draw water at each outlet and the four other explanations stay within their respective step columns."
+      }
+    },
+    "technical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "The diagram uses five named chevrons."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The release depends on the results check, which follows the test of the logged samples."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "The chevrons point right across the entire row."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Every command heading fits on one line, including Collect samples and Release report."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Dark blue distinguishes Run tests, slate blue marks completed steps, and dark text keeps both pending steps legible."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "The links are all implied by the same chevron profile."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "All five step shapes line up at the same height and aim toward the following step."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Even the wrapped Measure lead and copper detail remains inside the width beneath Run tests."
+      }
+    }
+  }
+}

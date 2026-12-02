@@ -12,6 +12,7 @@ export const bigNumber = definePart({
     emphasis,
     size: choice(["regular", "medium", "small", "donut-centre"], "regular"),
     align: choice(aligns, "left"),
+    figures: choice(["tabular", "default"], "tabular"),
   },
   variants: emphases,
   settings: {
@@ -23,6 +24,6 @@ export const bigNumber = definePart({
     },
     figures: "tabular",
   },
-  build: ({ size, ...words }, { looks, figures }) =>
-    textLayer(words, { ...looks[size], ...(size === "donut-centre" ? {} : { figures }) }),
+  build: ({ size, figures: spacing, ...words }, { looks, figures }) =>
+    textLayer(words, { ...looks[size], ...(size !== "donut-centre" && spacing === "tabular" ? { figures } : {}) }),
 })

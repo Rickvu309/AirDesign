@@ -218,33 +218,33 @@ export const systemContext = defineBlock({
                     { w: 0, h: "{sizing.systemContext.rankGap}" },
                   ),
                 ]),
-            {
-              type: "frame",
-              name: "Focus card",
-              props: {
+            kit.part(
+              "boundary",
+              { name: "Focus card", outline: "contents" },
+              {
                 cell: { row: slots.left.row, col: slots.top.col },
                 sizing: { w: "fill", h: "fill" },
                 layout: { mode: "column", gap: 0, padding: flat, align: "top-center" },
+                children: [
+                  badgeSpace("Focus"),
+                  kit.part(
+                    "node",
+                    {
+                      name: "System in scope",
+                      text: system,
+                      type: "Software System",
+                      does: description,
+                      tone: "soft",
+                      emphasis: "emphasised",
+                      size: "detail",
+                      inset: "compact",
+                      align: "center",
+                    },
+                    { sizing: { w: "fill", h: "fill" } },
+                  ),
+                ],
               },
-              children: [
-                badgeSpace("Focus"),
-                kit.part(
-                  "node",
-                  {
-                    name: "System in scope",
-                    text: system,
-                    type: "Software System",
-                    does: description,
-                    tone: "soft",
-                    emphasis: "emphasised",
-                    size: "detail",
-                    inset: "compact",
-                    align: "center",
-                  },
-                  { sizing: { w: "fill", h: "fill" } },
-                ),
-              ],
-            },
+            ),
             ...cards,
             ...arrows,
           ],

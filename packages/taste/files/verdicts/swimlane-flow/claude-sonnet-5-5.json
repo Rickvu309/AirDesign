@@ -1,407 +1,599 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
-  "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+  "checklist": "sha256:58cbd3413eb4ca6f36f97a4ae6b6d6e2122d491a726badf2415fb8b1354e1624",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Three lanes labelled Customer, Store team and Finance, each name written once in the left column."
+        "evidence": "Three lanes named once each in the left band: Customer, Store team, Finance."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "All three lane rows start at x=120 and end at the same right edge near x=1800, with the End oval inside that shared span."
+        "evidence": "All three lanes run from the name band to the right edge at x=1800, sharing start and end edges."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Start, Returns the item, Sees the refund and End sit in the Customer row, Checks the item and Logs the return in Store team, Refunds the card in Finance; no box touches a divider."
+        "evidence": "Each step box and the Start and End ovals sit wholly between its lane's divider lines."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Names sit in a pale grey-blue column at the left edge, apart from the step boxes."
+        "evidence": "Lane names sit in a shaded column at the left, apart from the steps."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Steps advance left to right; the drops to Store team and Finance and the climb back to Customer each end in an arrowhead at the receiving lane's box."
+        "evidence": "Flow reads left to right, with elbow arrows crossing into the receiving lane at each hand-off."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "One Start oval at the left of the Customer lane and one End oval at the right; the single arrow chain runs Start to End."
+        "evidence": "An oval labelled Start leads in and an oval labelled End closes the only path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "No decision diamonds are drawn, so there are no exits that need labels."
+        "answer": "n/a",
+        "evidence": "No decision step in this flow."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No step carries a pain-point, system or focus mark; all step boxes share one pale fill."
+        "answer": "n/a",
+        "evidence": "No marked steps (no pain point or focus marks); only standard Start and End ovals."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All seven nodes (Start, five steps, End) carry a readable text label."
+        "evidence": "Every step has a visible name such as 'Refunds the card'."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "This is a swimlane flow, not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present; the rule does not apply to this flow."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes are present; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 meaning rides on shape; ovals are labelled Start and End and steps are plain rectangles."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are drawn."
+        "answer": "n/a",
+        "evidence": "No gateways or BPMN diamonds."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour coding; every step box uses the same pale fill and both ovals share one outline colour."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate bold text on pale grey-blue and white backgrounds, far above 4.5:1."
+        "evidence": "Dark text on pale grey step boxes, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane names and step names are on the things they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms, e.g. 'return' and 'refund' used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including lane names, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale lane band and boxes."
       }
     },
     "consulting": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Lanes read Customer, Store team, Finance; one owner per lane, named once in the left column."
+        "evidence": "Lanes Customer, Store team, Finance each named once at left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The three lane dividers and bands run edge to edge from x=120 to x=1800, so every lane shares the same start and end."
+        "evidence": "Lanes all run to the same right edge."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Each grey step box lies fully between its lane's dividers: Customer holds Returns the item and Sees the refund, Store team holds Checks and Logs, Finance holds Refunds the card."
+        "evidence": "Every step and oval sits inside one lane."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Lane names stand in a separate light grey column at the far left of the lanes."
+        "evidence": "Lane names in a grey band at left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Reading goes left to right; each lane change is a grey elbow arrow whose head lands on the next step inside the receiving lane."
+        "evidence": "Left to right, with elbow hand-off arrows into the next lane."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "A Start oval opens the Customer lane and an End oval closes it; the one path reaches End."
+        "evidence": "Start and End ovals mark the one path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "The flow has no decision points, so no exit labels are needed."
+        "answer": "n/a",
+        "evidence": "No decision step."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No highlighted or marked steps; every step box is the same light grey."
+        "answer": "n/a",
+        "evidence": "No marked steps."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every oval and box shows its name in bold text."
+        "evidence": "Every step is named."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so node types are not required here."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 container or component view; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Shape carries no C4 meaning; only Start/End ovals versus rectangular steps, each labelled."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways appear in the flow."
+        "answer": "n/a",
+        "evidence": "No gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning; all step boxes are one grey and both ovals match each other."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy bold text on light grey and white, comfortably above 4.5:1."
+        "evidence": "Near-black text on light grey boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane and step names sit on what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey."
       }
     },
     "editorial": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance each get one lane with the owner named once in the left column."
+        "evidence": "Lanes Customer, Store team, Finance each named once at left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "Lane rules and bands all stretch from x=120 to the same right edge at x=1800, none shorter than the others."
+        "evidence": "Lanes all run to the same right edge."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Beige step boxes sit wholly inside their rows: Returns and Sees the refund in Customer, Checks and Logs in Store team, Refunds the card in Finance."
+        "evidence": "Every step and oval sits inside one lane."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Lane names are set in a darker beige column on the left, separate from the steps."
+        "evidence": "Lane names in a beige band at left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Flow moves left to right; brown arrows carry each hand-off down to Store team, down to Finance and back up to Customer, with heads on the receiving boxes."
+        "evidence": "Left to right, hand-offs cross lanes with elbow arrows."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "One Start oval at the top left and one End oval at the top right, joined by a single path."
+        "evidence": "Start and End ovals mark the one path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "No decision diamonds, so no exits to label."
+        "answer": "n/a",
+        "evidence": "No decision step."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No steps are flagged with a mark; all boxes share the same beige fill."
+        "answer": "n/a",
+        "evidence": "No marked steps."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Start, End and each of the five step boxes show a visible name."
+        "evidence": "Every step is named."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "This is a swimlane flow rather than a C4 diagram; not applicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this image; not applicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes; not applicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning is used; ovals are named Start and End."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways are drawn in this flow."
+        "answer": "n/a",
+        "evidence": "No gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour coding; steps use one beige and ovals one outline colour consistently."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown bold text on cream and beige, well over 4.5:1."
+        "evidence": "Near-black text on beige boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane and step names sit on what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige."
       }
     },
     "midnight": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Three lanes named Customer, Store team and Finance in the left column, one owner each."
+        "evidence": "Lanes Customer, Store team, Finance each named once at left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "Lane divider lines and name bands all span x=120 to x=1800, giving every lane the same start and end edges."
+        "evidence": "Lane divider lines all run to the same right edge."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Each slightly lighter navy step box stays inside its lane: Customer, Store team or Finance; none overlaps a divider line."
+        "evidence": "Every step and oval sits inside one lane."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Names sit in a lighter navy column at the left, apart from the step boxes."
+        "evidence": "Lane names in a slightly lighter navy band at left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Steps run left to right; pale blue-grey elbow arrows with heads land in the receiving lane at each hand-off."
+        "evidence": "Left to right, hand-off arrows cross into receiving lanes."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "Start oval opens the Customer lane at left and End oval closes it at right; one path joins them."
+        "evidence": "Start and End ovals mark the one path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "No decision shapes are present, so no exit labels are required."
+        "answer": "n/a",
+        "evidence": "No decision step."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No marked steps; every step box has the same navy fill."
+        "answer": "n/a",
+        "evidence": "No marked steps."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node, from Start to End, has a white text label."
+        "evidence": "Every step is named."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 container or component diagram; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 meaning carried by shape; ovals are labelled Start and End."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are present."
+        "answer": "n/a",
+        "evidence": "No gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour coding; all steps share one navy fill and both ovals share one outline."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White bold text on dark navy fills and the near-black navy background, very high contrast."
+        "evidence": "White text on dark navy boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane and step names sit on what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy."
       }
     },
     "neutral": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Lanes Customer, Store team and Finance are each named once in the left column."
+        "evidence": "Lanes Customer, Store team, Finance each named once at left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "All lane rows run from x=120 to the same right edge at x=1800, with Start and End inside the shared span."
+        "evidence": "Lanes all run to the same right edge."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Every light grey step box sits between its own lane's divider lines; the Customer lane holds Start, Returns, Sees the refund and End."
+        "evidence": "Every step and oval sits inside one lane."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Lane names occupy a pale grey-lavender column at the left, separate from the step boxes."
+        "evidence": "Lane names in a pale grey band at left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Reads left to right; dark grey elbow arrows with heads enter the receiving lane's box at each hand-off, including the climb back to Customer."
+        "evidence": "Left to right, hand-offs cross into receiving lanes."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "One Start oval at left and one End oval at right; the single path reaches End."
+        "evidence": "Start and End ovals mark the one path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "No decisions appear, so there are no exits to label."
+        "answer": "n/a",
+        "evidence": "No decision step."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No steps are marked; all boxes carry the same light grey fill."
+        "answer": "n/a",
+        "evidence": "No marked steps."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All seven nodes show a bold text name."
+        "evidence": "Every step is named."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Swimlane flow, not C4; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 meaning is hung on shape, size or border; ovals are simply labelled Start and End."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are drawn."
+        "answer": "n/a",
+        "evidence": "No gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour coding; all steps use one grey fill and both ovals the same dark outline."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on light grey and white, far above 4.5:1."
+        "evidence": "Near-black text on very light grey boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane and step names sit on what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey."
       }
     },
     "technical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance are the three lanes, each owner named once in the left column."
+        "evidence": "Lanes Customer, Store team, Finance each named once at left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "Every lane divider and band runs from x=120 to x=1800, so all lanes share one start edge and one end edge."
+        "evidence": "Lanes all run to the same right edge."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Pale blue-grey step boxes each fit inside one row: Returns and Sees the refund in Customer, Checks and Logs in Store team, Refunds the card in Finance."
+        "evidence": "Every step and oval sits inside one lane."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "Lane names are in a pale blue-grey column at the left edge, apart from the steps."
+        "evidence": "Lane names in a pale blue-grey band at left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Flow advances left to right; dark navy elbow arrows with heads end inside the receiving lane at each lane change."
+        "evidence": "Left to right, hand-offs cross into receiving lanes."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "A Start oval begins the Customer lane and an End oval ends it; the one path leads to End."
+        "evidence": "Start and End ovals mark the one path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "No decision diamonds are shown, so nothing needs an exit label."
+        "answer": "n/a",
+        "evidence": "No decision step."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "No highlighted or marked steps; all boxes use the same pale fill."
+        "answer": "n/a",
+        "evidence": "No marked steps."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every oval and rectangle shows its name in bold text."
+        "evidence": "Every step is named."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so node types are not called for."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape key needed; ovals say Start and End and steps are rectangles."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "answer": "n/a",
+        "evidence": "No gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning; steps all share one pale fill and ovals one navy outline."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold text on pale blue-grey and off-white, well above 4.5:1."
+        "evidence": "Dark navy text on pale blue-grey boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane and step names sit on what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale fills."
       }
     }
   }

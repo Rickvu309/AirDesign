@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, text, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, text, counts } from "../block-props.js"
 import type { LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -20,7 +20,7 @@ function area(
   title: string,
   written: string,
   cell: NonNullable<LayoutProps["cell"]>,
-  financial = false,
+  marker: ListMarker,
 ) {
   const lines = written
     .split("\n")
@@ -32,23 +32,32 @@ function area(
       `business-model-canvas: keep at most ${limit.entries} entries in ${title}. ${advice}`,
     )
   return kit.part(
-    "panel",
+    "titled-box",
     {
       name: title,
       title,
-      density: "compact",
+      treatment: "panel",
+      spacing: "list",
       emphasis: field === "value" ? "emphasised" : "default",
     },
     {
       sizing: fill,
       cell,
       children: [
-        kit.part("label", {
-          name: `${title} entries`,
-          text: lines.length === 0 ? "To be validated" : lines.join(financial ? " · " : "\n"),
-          size: "caption",
-          emphasis: lines.length === 0 ? "muted" : "default",
-        }),
+        lines.length === 0
+          ? kit.part("label", {
+              name: `${title} entries`,
+              text: "To be validated",
+              size: "caption",
+              emphasis: "muted",
+            })
+          : kit.part("list-item", {
+              name: `${title} entries`,
+              marker,
+              text: lines.join("\n"),
+              size: "caption",
+              spacing: "compact",
+            }),
       ],
     },
   )
@@ -60,9 +69,13 @@ export const businessModelCanvas = defineBlock({
   layout: "grid",
   purpose: "Show how one business model creates, delivers and earns from its value.",
   guidance: `${advice} Leave an area empty to show To be validated. Use a value proposition or comparison for a narrower message.`,
-  minimum: { w: "{sizing.businessModelCanvas.minimum.w}", h: "{sizing.businessModelCanvas.minimum.h}" },
+  minimum: {
+    default: { w: "{sizing.businessModelCanvas.regularMinimum.w}", h: "{sizing.businessModelCanvas.minimum.h}" },
+    compact: { w: "{sizing.businessModelCanvas.minimum.w}", h: "{sizing.businessModelCanvas.minimum.h}" },
+  },
   advice,
   variants: [],
+  forms: ["default", "compact"],
   props: {
     heading: filled("Employers pay for on-site bike servicing", "the finding about how the model works"),
     partners: entries("Parts dealers\nBike shops"),
@@ -74,10 +87,12 @@ export const businessModelCanvas = defineBlock({
     customers: entries("Office employers\nCampus operators"),
     costs: entries("Wages\nVan leases\nSpare parts"),
     revenue: entries("Annual contracts\nParts sales"),
+    marker: itemOrder(),
   },
   build: (
-    { heading, partners, activities, resources, value, relationships, channels, customers, costs, revenue },
+    { heading, partners, activities, resources, value, relationships, channels, customers, costs, revenue, marker },
     kit,
+    form,
   ) => ({
     type: "frame",
     name: "Business model canvas",
@@ -112,7 +127,14 @@ export const businessModelCanvas = defineBlock({
               layout: {
                 mode: "grid",
                 columns: Object.values(bays).map((bay) =>
-                  bay === bays.customers ? { fr: "{sizing.business-model-canvas.customer-share}" } : share,
+                  bay === bays.customers
+                    ? {
+                        fr:
+                          form === "compact"
+                            ? "{sizing.business-model-canvas.compact-customer-share}"
+                            : "{sizing.business-model-canvas.customer-share}",
+                      }
+                    : share,
                 ),
                 rows: [share, share],
                 gap,
@@ -120,13 +142,27 @@ export const businessModelCanvas = defineBlock({
               },
             },
             children: [
-              area(kit, "partners", "Key Partners", partners, { row: 0, col: bays.partners, rowSpan: 2 }),
-              area(kit, "activities", "Key Activities", activities, { row: 0, col: bays.activities }),
-              area(kit, "resources", "Key Resources", resources, { row: 1, col: bays.activities }),
-              area(kit, "value", "Value Propositions", value, { row: 0, col: bays.value, rowSpan: 2 }),
-              area(kit, "relationships", "Customer Relationships", relationships, { row: 0, col: bays.relationships }),
-              area(kit, "channels", "Channels", channels, { row: 1, col: bays.relationships }),
-              area(kit, "customers", "Customer Segments", customers, { row: 0, col: bays.customers, rowSpan: 2 }),
+              area(kit, "partners", "Key Partners", partners, { row: 0, col: bays.partners, rowSpan: 2 }, marker),
+              area(kit, "activities", "Key Activities", activities, { row: 0, col: bays.activities }, marker),
+              area(kit, "resources", "Key Resources", resources, { row: 1, col: bays.activities }, marker),
+              area(kit, "value", "Value Propositions", value, { row: 0, col: bays.value, rowSpan: 2 }, marker),
+              area(
+                kit,
+                "relationships",
+                "Customer Relationships",
+                relationships,
+                { row: 0, col: bays.relationships },
+                marker,
+              ),
+              area(kit, "channels", "Channels", channels, { row: 1, col: bays.relationships }, marker),
+              area(
+                kit,
+                "customers",
+                "Customer Segments",
+                customers,
+                { row: 0, col: bays.customers, rowSpan: 2 },
+                marker,
+              ),
             ],
           },
           {
@@ -146,8 +182,8 @@ export const businessModelCanvas = defineBlock({
               layout: { mode: "grid", columns: [share, share], rows: [share], gap, padding: flat },
             },
             children: [
-              area(kit, "costs", "Cost Structure", costs, { row: 0, col: 0 }, true),
-              area(kit, "revenue", "Revenue Streams", revenue, { row: 0, col: 1 }, true),
+              area(kit, "costs", "Cost Structure", costs, { row: 0, col: 0 }, marker),
+              area(kit, "revenue", "Revenue Streams", revenue, { row: 0, col: 1 }, marker),
             ],
           },
         ],

@@ -17,10 +17,11 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
-    heads: choice(["one", "both"], "one"),
+    heads: choice(["none", "one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
-    route: choice(["elbow", "straight"], "elbow"),
+    route: choice(["elbow", "straight", "curve"], "elbow"),
+    labelPosition: choice(["middle", "near-head"], "middle"),
     departure: choice(landings, "middle"),
     landing: choice(landings, "middle"),
     message: choice(["", ...messageKinds], ""),
@@ -36,14 +37,28 @@ export const arrow = definePart({
     },
     head: "triangle",
     gap: "{part.arrow.gap}",
+    stemWeight: "{part.arrow.weight.stem}",
     landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
   },
-  build: ({ message, external, route, ...props }, look) =>
-    lineLayer(props, {
-      ...look,
-      route,
-      ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
-      head: external === "end" ? "circle" : message === "signal" || message === "reply" ? "arrow" : look.head,
-      ...(external === "start" ? { tail: "circle" } : {}),
-    }),
+  build: ({ message, external, route, heads, labelPosition, ...props }, { stemWeight, ...look }, _content, kit) =>
+    route === "curve"
+      ? kit.part("cycle-arc", { ...props, labelPosition })
+      : lineLayer(
+          { ...props, heads: heads === "both" ? "both" : "one" },
+          {
+            ...look,
+            route,
+            ...(heads === "none" ? { weights: { ...look.weights, default: stemWeight } } : {}),
+            ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
+            head:
+              external === "end"
+                ? "circle"
+                : message === "signal" || message === "reply"
+                  ? "arrow"
+                  : heads === "none"
+                    ? "none"
+                    : look.head,
+            ...(external === "start" ? { tail: "circle" } : {}),
+          },
+        ),
 })

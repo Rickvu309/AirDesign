@@ -1,7 +1,7 @@
 {
   "block": "participant-flow",
   "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-  "checklist": "sha256:91daa6f34d981f999bb6bc8e000a96bb4e5171a6153055fdb0136967097fe27b",
+  "checklist": "sha256:b7c276a872a6baf6a422bbd68061af0740a2ae3f3a4194c880cb2a90c64578c9",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -11,733 +11,901 @@
     "clinical": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The eligibility box shows 128 assessed and branches to 20 excluded, broken down as 12 ineligible, 6 declined and 2 with schedule conflicts."
+        "evidence": "The entry shows 128 assessed and 20 excluded, split into 12 ineligible, 6 declined and 2 schedule conflicts."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The arrow from Randomised (n = 108) splits to Text reminders and Usual care, each labelled Allocated (n = 54)."
+        "evidence": "Randomised 108 branches to Text reminders 54 and Usual care 54."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The text reminder arm shows 52 received and 51 completed treatment, and usual care shows 54 received and 54 completed."
+        "evidence": "Text reminders shows 52 received and 51 completed, and Usual care shows 54 and 54."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The left column shows 51 completed and 3 unreachable, while the right column shows 53 completed and 1 moved away."
+        "evidence": "The groups show 51 completed and 3 lost versus 53 completed and 1 lost."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The bottom boxes show 51 analysed and 3 excluded for no visit record on the left, and 53 analysed and 1 excluded for the same reason on the right."
+        "evidence": "The primary analysis reports 51 and 53 analysed, with 3 and 1 excluded for no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "From shared enrolment the arrows split into two columns, with nonreceipt, follow-up losses and analysis exclusions in the relevant rows within each arm."
+        "evidence": "After common enrolment, each named group has a separate downward path with losses at the corresponding phases."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The four bold labels at left align with their rows, and the two arm names sit inside their blue allocation boxes."
+        "evidence": "Phase names sit beside the rows and case counts beside their events."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle's Text reminders and usual care are repeated as the two arm names."
+        "evidence": "Text reminders and Usual care in the subtitle match the allocation names."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Box labels and the two lines of Primary analysis are all horizontal."
+        "evidence": "All text reads horizontally, including both lines of Primary analysis."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both arm names are short and shown in full."
+        "answer": "n/a",
+        "evidence": "The phase and group names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The blue rectangles contain flow steps connected by arrows, with no horizontal data bars."
+        "answer": "n/a",
+        "evidence": "The diagram uses flow boxes without value bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text reminders, Usual care and the phase labels have sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "The subtitle identifies an illustrative trial."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The trial arms are written out and their counts use standard n notation."
+        "evidence": "The subtitle establishes participant counts, and conventional n notation is used throughout."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark phase labels on white measure 14.42:1, and dark allocation text on blue measures 7.50:1."
+        "evidence": "Dark labels stand on white, pale gray and light blue."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The named boxes describe trial steps from eligibility through analysis, so the architecture condition does not apply."
+        "answer": "n/a",
+        "evidence": "Nodes show trial phases and outcomes."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The boxes contain participant counts for trial events, with no C4 nodes."
+        "answer": "n/a",
+        "evidence": "The boxes describe a clinical trial flow."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The flow follows trial participants and shows no software responsibilities to label."
+        "answer": "n/a",
+        "evidence": "Nodes hold counts of participants."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The two arms are treatments within a trial, with no C4 container or component."
+        "answer": "n/a",
+        "evidence": "No software component appears."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The rectangles enclose stages and counts in a trial flow, so a C4 shape key is inapplicable."
+        "answer": "n/a",
+        "evidence": "Rectangles organize trial participant counts."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The connector at Randomised branches to the two trial arms, in a participant flow without BPMN gateways."
+        "answer": "n/a",
+        "evidence": "The split is random allocation in a trial."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue highlights randomisation and allocation in the trial flow, with no C4 colour code."
+        "answer": "n/a",
+        "evidence": "Blue distinguishes trial randomisation and allocation."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the blue allocation fill measures 7.50:1 and on the pale exclusion fill measures 13.02:1."
+        "evidence": "Dark text stands on both the pale gray and blue boxes."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title beginning 104 of 108 sits above the smaller subtitle."
+        "evidence": "The bold headline above the flow gives the analysed total."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's 104 analysed matches 51 plus 53 in the two analysis boxes, from 108 randomised."
+        "evidence": "The headline's 104 of 108 matches 51 plus 53 analysed from 108 randomised."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words, including its two numbers."
+        "answer": "n/a",
+        "evidence": "The slide is a trial participant-flow diagram."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase gives the key count, 104 of 108."
+        "answer": "n/a",
+        "evidence": "The diagram follows trial-flow conventions."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names an illustrative comparison of text reminders and usual care and gives participant counts through week 12."
+        "evidence": "The subtitle specifies participant counts through week 12 for an illustrative text reminder trial without a stated geography."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title describes analysis of randomised participants, so the C4 title rule does not apply."
+        "answer": "n/a",
+        "evidence": "The heading introduces an illustrative trial."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit reports participant counts through week 12, with no financial measure or IBCS context."
+        "answer": "n/a",
+        "evidence": "The headline reports participant counts."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and subtitle on white both measure 14.42:1."
+        "evidence": "Dark headline and subtitle are on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Counts are inside boxes without horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no quantitative columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks appear."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The lines are connectors between boxes."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All printed values are nonnegative participant counts."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The trial counts are exact integers of at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark n values are distinct on gray and pale blue."
       }
     },
     "consulting": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The enrolment branch connects 128 assessed to 20 excluded, listing 12 ineligible, 6 declined and 2 schedule conflicts."
+        "evidence": "The enrolment branch shows 128 assessed and 20 excluded with reasons and counts 12, 6 and 2."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The horizontal branch below randomisation terminates at two named purple boxes, each with 54 allocated."
+        "evidence": "Both named arms below Randomised are labeled Allocated n = 54."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The Text reminders box gives 52 received and 51 completed, and the Usual care box gives 54 for both."
+        "evidence": "The blue allocation boxes show 52 received and 51 completed versus 54 received and 54 completed."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The follow-up boxes give completed and lost counts of 51 and 3 for reminders, and 53 and 1 for usual care."
+        "evidence": "The left box lists 51 completed and 3 unreachable, and the right lists 53 completed and 1 moved away."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The Primary analysis row records 51 and 53 analysed and 3 and 1 excluded, with No visit record printed under both totals."
+        "evidence": "The bottom boxes give 51 and 53 analysed and exclusions of 3 and 1 due to no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Downward connectors keep the two groups in distinct columns after allocation, with withdrawal, loss and exclusion counts within the phase boxes."
+        "evidence": "Arrows keep Text reminders and Usual care in separate columns through the labeled phases, with losses in their phase boxes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold phase labels sit beside the corresponding rows, and each arm name begins its own allocation box."
+        "evidence": "The phase labels align with the appropriate box rows and each number follows its event."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The same terms Text reminders and Usual care appear in the subtitle and the boxes."
+        "evidence": "The group names repeat the comparison in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The phase labels and text inside the grey and purple boxes read left to right."
+        "evidence": "Phase, group and numeric labels all read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The compact arm names fit on one line with their allocation counts."
+        "answer": "n/a",
+        "evidence": "The wrapped Primary analysis label is only two words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Arrows link equal-width text boxes, with no horizontal bars to align against."
+        "answer": "n/a",
+        "evidence": "The diagram contains no horizontal value bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The group names and phase headings are visibly sans serif."
+        "answer": "n/a",
+        "evidence": "This is an illustrative trial exhibit."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Full group names and outcome terms accompany conventional n count notation."
+        "evidence": "Participant counts are introduced in the subtitle and n is the standard count notation throughout."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark phase labels on white measure 17.37:1, with 9.12:1 in the purple allocation boxes."
+        "evidence": "Navy text stands on white, pale gray and lavender."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each box represents a labelled trial step or arm, with no architecture diagram present."
+        "answer": "n/a",
+        "evidence": "The nodes depict trial stages."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Allocation and follow-up counts identify trial stages, so the C4 type rule is inapplicable."
+        "answer": "n/a",
+        "evidence": "The boxes hold phase events and counts."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The content is enrolment and outcomes for trial participants, with no C4 responsibilities shown."
+        "answer": "n/a",
+        "evidence": "The nodes record participant disposition."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The named groups compare treatments and do not represent C4 containers or components."
+        "answer": "n/a",
+        "evidence": "There are no software containers."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The rectangular boxes hold trial counts, with no C4 shape conventions to explain."
+        "answer": "n/a",
+        "evidence": "Rectangles belong to a trial flow diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The forks indicate screening and random assignment in a trial, so the BPMN gateway rule is inapplicable."
+        "answer": "n/a",
+        "evidence": "Random allocation is a clinical study branch."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Purple marks randomisation and allocation within a trial flow, with no C4 colour categories."
+        "answer": "n/a",
+        "evidence": "Lavender marks trial randomisation and allocation."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark box text measures 9.12:1 on purple and 15.24:1 on the grey screening exclusion fill."
+        "evidence": "Both blue and gray node fills use dark navy text."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large bold sentence above the exhibit is clearly the title."
+        "evidence": "A bold 104 of 108 headline tops the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title reports 104 analysed out of 108 randomised, matching 51 and 53 in the bottom row and 108 in the randomisation box."
+        "evidence": "The headline reports the combined analysed count visible at the bottom and the randomised denominator at enrolment."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold headline is seven words long."
+        "answer": "n/a",
+        "evidence": "The display is a trial flow diagram."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with 104 of 108 before giving the participant action."
+        "answer": "n/a",
+        "evidence": "The headline introduces a clinical trial flow outside ONS."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies the illustrative trial arms, participant counts and the endpoint at week 12."
+        "evidence": "The subtitle states the illustrative comparison and participant counts through week 12."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The headline describes trial participation and requires no C4 type or scope."
+        "answer": "n/a",
+        "evidence": "The title is about trial participants."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle report trial participant counts, with no financial exhibit shown."
+        "answer": "n/a",
+        "evidence": "The title reports analysis enrollment counts."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline and subtitle share dark blue text on white at 17.37:1."
+        "evidence": "Dark headline and subtitle stand on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The group columns contain boxes rather than value marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The numbers are raw counts with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no plotted line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All counts shown are nonnegative."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The trial counts are exact and short."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark count lettering stands on pale gray and lavender."
       }
     },
     "editorial": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The cream eligibility box gives 128 assessed, and a side arrow leads to 20 excluded with 12 ineligible, 6 declined and 2 schedule conflicts."
+        "evidence": "The 128 assessed have an exclusion branch of 20 with 12 ineligible, 6 declined and 2 scheduling conflicts."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The peach Randomised box splits to peach arm boxes reading Text reminders and Usual care, with 54 allocated in each."
+        "evidence": "The randomised box splits into Text reminders 54 and Usual care 54."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The arm boxes show receipt and completion of 52 and 51 for reminders, and 54 and 54 for usual care."
+        "evidence": "The terracotta arm boxes report received and completed counts of 52 and 51, and 54 and 54."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The cream follow-up row shows 51 completed with 3 unreachable and 53 completed with 1 moved away."
+        "evidence": "Completed and lost counts are 51 and 3 for reminders, and 53 and 1 for usual care."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "Both analysis boxes show an analysed total and a No visit record exclusion count, 51 and 3 on the left and 53 and 1 on the right."
+        "evidence": "The analysis row has 51 analysed with 3 excluded and 53 with 1 excluded, all for no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Separate downward arrows connect each arm to its follow-up and analysis boxes, with losses shown under the corresponding phase headings."
+        "evidence": "Each arm branches from enrolment into a separate column, with losses shown next to the appropriate phase labels."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The arm names are bold inside their peach boxes, and the phase headings sit immediately left of their rows."
+        "evidence": "Enrolment through Primary analysis align with the rows they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle's plain-language names for the arms match the names in the peach boxes."
+        "evidence": "The subtitle and first allocation lines both call the arms Text reminders and Usual care."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The peach and cream boxes and the margins all use horizontal labels."
+        "evidence": "All labels, including wrapped Primary analysis, are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Text reminders and Usual care are both shown in full at the start of the allocation lines."
+        "answer": "n/a",
+        "evidence": "The phase and trial-group names are brief."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The coloured rectangles are arrow-linked flow boxes, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "The exhibit displays counts in boxes."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold arm names and phase labels use sans-serif lettering."
+        "answer": "n/a",
+        "evidence": "The subtitle describes an illustrative clinical trial."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The arm and phase names are written out, with n used for participant counts."
+        "evidence": "Participant counts are named in the subtitle and shown with standard n notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark phase text on the off-white canvas measures 15.44:1 and allocation text on peach measures 8.56:1."
+        "evidence": "Near-black labels stand against cream, beige and terracotta."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The labelled rectangles track participant events, so the architecture rule is inapplicable."
+        "answer": "n/a",
+        "evidence": "Nodes depict study events and participant counts."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The diagram shows enrolment and trial arms, with no C4 node types."
+        "answer": "n/a",
+        "evidence": "The exhibit depicts clinical trial disposition."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each column records what happened to trial participants, so the C4 responsibility rule is inapplicable."
+        "answer": "n/a",
+        "evidence": "The boxes show how participants passed through a trial."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The arm boxes report treatment counts and represent no C4 components or containers."
+        "answer": "n/a",
+        "evidence": "There are no computing containers."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Peach and cream rectangles hold trial details, with no C4 shape semantics present."
+        "answer": "n/a",
+        "evidence": "Rectangles present the trial counts."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The arrows branch from eligibility and randomisation in a trial participant flow, so BPMN gateway notation is inapplicable."
+        "answer": "n/a",
+        "evidence": "Arrows trace trial allocation and attrition."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Peach highlights allocation and randomisation, with no C4 meaning attached to the colour."
+        "answer": "n/a",
+        "evidence": "Terracotta marks randomisation and allocation stages."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Box text measures 8.56:1 on the peach fill and 13.44:1 on the cream exclusion fill."
+        "evidence": "Dark captions are distinct inside the beige and terracotta boxes."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large dark bold line above the trial description is an identifiable title."
+        "evidence": "104 of 108 randomised participants were analysed is the bold headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline gives 104 analysed, which is the sum of the 51 and 53 at the bottom, and uses 108 from the randomisation box."
+        "evidence": "The two analysis counts, 51 and 53, sum to the stated 104 of 108."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline takes seven words to state the result."
+        "answer": "n/a",
+        "evidence": "The slide is an illustrative trial flow."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main count, 104 of 108, comes at the start of the headline."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a clinical flow diagram."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the illustrative trial comparison, the participant-count measure and follow-through to week 12."
+        "evidence": "The subtitle gives the arms, participant counts and the week 12 cutoff for the illustrative trial."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading reports a trial result, with no C4 view in the exhibit."
+        "answer": "n/a",
+        "evidence": "The headline reports trial counts."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle says Participant counts through week 12 in an illustrative trial, so the IBCS condition is inapplicable."
+        "answer": "n/a",
+        "evidence": "The measure is trial participants."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and subtitle lettering against the warm off-white background measures 15.44:1."
+        "evidence": "The dark headline and subtitle sit on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Numbers are printed within flow boxes."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No quantitative column marks appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The lines are flow arrows rather than plots."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Participant counts are zero or positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Exact counts shown have at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark values stand on beige and terracotta."
       }
     },
     "midnight": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "From 128 assessed, a side connector leads to 20 excluded, with lines for 12 ineligible, 6 declined and 2 schedule conflicts."
+        "evidence": "The dark screening boxes show 128 assessed and 20 excluded, with 12 ineligible, 6 declined and 2 schedule conflicts."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "Randomised (n = 108) branches to Text reminders and Usual care, with 54 allocated displayed in both blue boxes."
+        "evidence": "The split after Randomised 108 allocates 54 to each named arm."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The left blue box lists 52 received and 51 completed treatment, and the right one lists 54 received and 54 completed."
+        "evidence": "The allocation boxes show 52 received and 51 completed against 54 received and 54 completed."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The left dark follow-up box lists 51 completed and 3 lost, and the right one lists 53 completed and 1 lost."
+        "evidence": "The arms show 51 completed and 3 lost versus 53 completed and 1 lost."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The last row shows 51 analysed and 3 excluded on the left and 53 analysed and 1 excluded on the right, both with No visit record."
+        "evidence": "The final boxes show 51 and 53 analysed and 3 and 1 excluded for no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Light arrowheads connect each arm down its own column after the split, with losses printed inside each arm at the relevant stage."
+        "evidence": "The pale arrows trace separate arms from allocation through follow-up and analysis, with losses listed at their phases."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white phase headings are aligned along the left of their respective rows and the group labels begin the two blue boxes."
+        "evidence": "The labels on the left align with their phase rows and counts sit beside their event."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Text reminders and usual care are named in the subtitle and in the blue group boxes."
+        "evidence": "Text reminders and Usual care use the same terms in the subtitle and boxes."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All the light text in the rows and boxes is drawn horizontally."
+        "evidence": "All white label text reads horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both group names fit with the counts on the first line of their boxes."
+        "answer": "n/a",
+        "evidence": "The event and phase labels are brief."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The blue and navy rectangles are steps in a flowchart and the slide contains no bar series."
+        "answer": "n/a",
+        "evidence": "There are no horizontal value bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The arm names and the four phase headings use sans-serif type."
+        "answer": "n/a",
+        "evidence": "The subtitle identifies an illustrative trial."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The trial and group labels are spelled out, with conventional n for the count."
+        "evidence": "The subtitle identifies participant counts and n is used consistently as standard count notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light phase labels on the dark background measure 16.71:1 and light labels on the blue fill measure 7.96:1."
+        "evidence": "White labels stand on dark navy and medium-blue fills."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The boxes are labelled for trial participant stages and outcomes, with no architecture nodes depicted."
+        "answer": "n/a",
+        "evidence": "Nodes show trial events and figures."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The dark and blue boxes report trial stages and arm counts, with no C4 node types present."
+        "answer": "n/a",
+        "evidence": "The visual encodes clinical study phases."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Follow-up and analysis boxes describe participant outcomes, so the C4 responsibility rule does not apply."
+        "answer": "n/a",
+        "evidence": "Nodes record what happened to participants."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes denote trial cohorts and process steps, with no C4 technologies to identify."
+        "answer": "n/a",
+        "evidence": "No software component is drawn."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The rectangles contain participant-flow text, with no C4 shape or border code."
+        "answer": "n/a",
+        "evidence": "Rectangles group study-phase counts."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The split routes participants from Randomised into the two trial groups, with no BPMN gateway in the exhibit."
+        "answer": "n/a",
+        "evidence": "The branching represents study allocation."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue is used for randomisation and allocation, with navy elsewhere in the trial flow and no C4 colour categories."
+        "answer": "n/a",
+        "evidence": "Blue marks randomisation and allocation in a clinical trial."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The light box text measures 7.96:1 on blue and 14.34:1 on the dark exclusion box."
+        "evidence": "White captions are distinct on navy and medium blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large bold light headline sits at the top of the exhibit, immediately above the trial subtitle."
+        "evidence": "A large white title reports the 104 of 108 analysed figure."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's 104 of 108 matches 51 and 53 in the final row and 108 in the Randomised box."
+        "evidence": "The title matches 51 and 53 analysed from 108 randomised."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The large headline has seven words, counting the two numerals."
+        "answer": "n/a",
+        "evidence": "The diagram tracks participants in a trial."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "104 of 108 is the opening phrase in the headline."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a trial flow."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle describes the illustrative trial, names its two groups and specifies the participant count through week 12."
+        "evidence": "The subtitle specifies participant counts, the comparison and the period through week 12."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title and subtitle frame a trial result, with no C4 diagram shown."
+        "answer": "n/a",
+        "evidence": "The title introduces a trial."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading concerns analysis of randomised participants and contains no reporting unit from a financial exhibit."
+        "answer": "n/a",
+        "evidence": "The heading shows numbers of people."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The light headline and subtitle against the dark navy canvas measure 16.71:1."
+        "evidence": "White headline and subtitle stand on dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Counts sit within boxes and no horizontal bars are plotted."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The group columns are stacks of boxes without plotted bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line plot."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The slide contains only nonnegative counts."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Each exact count has at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White counts stand against dark navy or blue."
       }
     },
     "neutral": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "The first grey box gives 128 assessed and its branch shows 20 excluded, broken into 12 ineligible, 6 declined and 2 schedule conflicts."
+        "evidence": "Enrolment gives 128 assessed and 20 excluded for ineligibility, declining or schedule conflict, with counts for each reason."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The split from 108 randomised ends in two named periwinkle allocation boxes that each show n = 54."
+        "evidence": "The 108 randomised split into two named arms of 54 each."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "The intervention lines report 52 received and 51 completed for reminders, and 54 received and 54 completed for usual care."
+        "evidence": "Text reminders shows 52 received and 51 completed, and Usual care shows 54 received and 54 completed."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The two follow-up boxes show both completed and lost counts, 51 and 3 on the left and 53 and 1 on the right."
+        "evidence": "The follow-up counts show completion of 51 and 53 and losses of 3 and 1."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The analysed counts of 51 and 53 sit above excluded counts of 3 and 1, each with the reason No visit record."
+        "evidence": "The bottom row shows 51 and 53 analysed and the corresponding exclusions of 3 and 1 for no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "After the common enrolment branch, arrow pairs run down distinct columns, where nonreceipt, loss and exclusions appear in their named phase rows."
+        "evidence": "The shared entry branches into two aligned paths through three labeled stages, each with its own losses."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold margin text labels the rows and the bold inline names identify the two allocated groups."
+        "evidence": "Phase labels align with box rows and each number is placed after its event."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels Text reminders and Usual care repeat the group terms in the subtitle."
+        "evidence": "The experimental and control names match the text in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The category names and phase names sit on horizontal baselines."
+        "evidence": "The two-line Primary analysis label and other text remain horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The two group names are fully visible on the first lines of their boxes."
+        "answer": "n/a",
+        "evidence": "The phase names and group names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Only rectangular steps and arrows are visible, so the horizontal bar alignment rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars accompany the phase rows."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Group names and row names use clean sans-serif lettering."
+        "answer": "n/a",
+        "evidence": "The subject is an illustrative clinical trial."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The arm names and phase labels are spelled out and the counts use standard n notation."
+        "evidence": "Participant counts are introduced in the subtitle and use standard n notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark row labels on white measure 17.63:1 and the allocation text on periwinkle measures 9.45:1."
+        "evidence": "Near-black labels sit on white and pale fills."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The named boxes follow eligibility, assignment and outcomes in a participant trial, a context outside the architecture node rule."
+        "answer": "n/a",
+        "evidence": "The nodes are trial records."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The exhibit shows a trial workflow with no C4 node types."
+        "answer": "n/a",
+        "evidence": "The boxes give clinical trial phases."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The flow stages report participant counts and outcomes, so the C4 responsibility requirement is inapplicable."
+        "answer": "n/a",
+        "evidence": "The boxes capture disposition events."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Text reminders and usual care identify trial arms, with no container or component technology in view."
+        "answer": "n/a",
+        "evidence": "No software elements are shown."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The plain rectangles are trial steps and do not encode C4 node meanings."
+        "answer": "n/a",
+        "evidence": "Rectangles display trial numbers."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The two junctions show trial enrolment and assignment, with no BPMN gateways indicated."
+        "answer": "n/a",
+        "evidence": "The path branches at trial randomisation and screening."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The periwinkle fill highlights assignment steps, with no C4 use of colour present."
+        "answer": "n/a",
+        "evidence": "Periwinkle highlights allocation and randomisation in the trial."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text measures 9.45:1 on the periwinkle boxes and 16.00:1 on the pale grey exclusion box."
+        "evidence": "Dark node text is readable on pale gray and periwinkle."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold black line over the smaller trial subtitle is the visible title."
+        "evidence": "The 104 of 108 headline is the bold title above the boxes."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Adding the bottom totals of 51 and 53 gives the headline's 104, and the randomisation box gives its denominator of 108."
+        "evidence": "The title reports the two bottom counts summed against the randomised total."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses seven words including the numbers."
+        "answer": "n/a",
+        "evidence": "The visual is a clinical trial flow."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The analysed-to-randomised count, 104 of 108, leads the title."
+        "answer": "n/a",
+        "evidence": "The title belongs to the trial flow."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The smaller line identifies the illustrative comparison and says the measure is participant counts through week 12."
+        "evidence": "The subtitle names the illustrative trial, text reminders compared with usual care, and counts through week 12."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title covers a trial outcome and the content shows no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The header concerns an illustrative trial."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit's totals concern participants in trial groups, outside the financial reporting requirement."
+        "answer": "n/a",
+        "evidence": "The measure is a count of participants."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Both lines of the header use dark lettering on white at 17.63:1."
+        "evidence": "Dark title and subtitle text stand on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are only flow boxes and arrows."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no plotted column marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives phase counts without variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The lines only connect boxes."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative counts."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The count labels are exact small integers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals stand on pale gray and periwinkle."
       }
     },
     "technical": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "A side branch leads from 128 assessed to 20 excluded, with visible reason counts of 12 ineligible, 6 declined and 2 schedule conflicts."
+        "evidence": "Screening shows 128 assessed and 20 excluded, with reasons and counts of 12, 6 and 2."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "The link under Randomised splits to Text reminders and Usual care, each showing 54 allocated."
+        "evidence": "Both named arms show Allocated n = 54 after the randomised split."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Receipt and treatment completion are listed for both groups, 52 and 51 for reminders and 54 and 54 for usual care."
+        "evidence": "The allocation cards show 52 received and 51 completed for reminders and 54 and 54 for usual care."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "The flow gives 51 completed and 3 lost for reminders, and 53 completed and 1 lost for usual care."
+        "evidence": "The follow-up boxes give 51 complete and 3 lost, and 53 complete and 1 lost."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "The Primary analysis row lists 51 and 53 analysed, with 3 and 1 excluded for No visit record in the respective columns."
+        "evidence": "The Primary analysis boxes report 51 and 53 analysed, with exclusions of 3 and 1 for no visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Each trial arm has its own vertical sequence of arrows through follow-up and analysis, with nonreceipt, loss and exclusions visible in the corresponding rows."
+        "evidence": "Labeled rows and separate columns keep each arm traceable, with withdrawals, follow-up losses and exclusions at their phases."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The stage labels line up with the box rows, and the bold arm names appear at the start of their own boxes."
+        "evidence": "Phase labels appear beside their rows and every n follows a named event."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Text reminders and usual care are the terms used in both the subtitle and the allocation labels."
+        "evidence": "The arm names repeat the wording Text reminders and Usual care from the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text in the boxes and next to the rows reads horizontally."
+        "evidence": "Names and counts read left to right throughout."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short, occupy one line and retain their full wording."
+        "answer": "n/a",
+        "evidence": "There are no long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The similarly sized rectangles carry participant counts as flow boxes, and no horizontal data bars are shown."
+        "answer": "n/a",
+        "evidence": "The rectangular nodes do not encode values by length."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The group and row labels are rendered in sans-serif type."
+        "answer": "n/a",
+        "evidence": "The subtitle labels the exhibit an illustrative trial."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The two arm names are written out, and n is the conventional notation on every count line."
+        "evidence": "The subtitle identifies participant counts and n uses the standard sample-count notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy text measures 15.91:1 for the phase labels and 8.11:1 on the blue-grey allocation fill."
+        "evidence": "Navy text stands on blue-gray and pale blue."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The diagram labels participant trial phases and groups, with no architecture exhibit present."
+        "answer": "n/a",
+        "evidence": "The diagram shows participant disposition."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The blue-grey boxes are trial allocation steps, so the C4 type rule does not apply."
+        "answer": "n/a",
+        "evidence": "Nodes represent clinical events and groups."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The boxes report counts for eligibility, treatment and analysis, with no software responsibilities depicted."
+        "answer": "n/a",
+        "evidence": "The boxes record what occurred during a trial."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The visible groups are trial arms and there are no C4 containers or components."
+        "answer": "n/a",
+        "evidence": "There is no software container."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Rectangles hold the step labels and counts in a trial flow, with no C4 shape conventions."
+        "answer": "n/a",
+        "evidence": "Rectangles contain clinical trial counts."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "Arrow forks indicate eligibility exclusions and random assignment in a trial, with no BPMN notation."
+        "answer": "n/a",
+        "evidence": "Study screening and randomisation are the only branches."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue-grey highlights randomisation and allocation stages, with no C4 colour meaning indicated."
+        "answer": "n/a",
+        "evidence": "Slate-blue highlighting identifies trial allocation phases."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy box text measures 8.11:1 on the allocation fill and 14.79:1 on the pale exclusion fill."
+        "evidence": "Navy node text contrasts with both kinds of blue fill."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The top line uses bold larger text for the 104 of 108 result and is clearly distinguishable from the subtitle."
+        "evidence": "A bold title above the graphic states the 104 of 108 finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 104 analysed is the sum of 51 and 53 in the final boxes, and its 108 randomised matches the enrolment count."
+        "evidence": "51 analysed and 53 analysed total 104, from the 108 randomised at enrolment."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The finding headline is seven words long including both numbers."
+        "answer": "n/a",
+        "evidence": "The exhibit uses a clinical participant flow."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first three words are 104 of 108, giving the result immediately."
+        "answer": "n/a",
+        "evidence": "The heading introduces trial enrolment and completion."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle labels an illustrative trial comparing two groups and specifies participant counts through week 12."
+        "evidence": "The subtitle explains the comparison and reports participant counts through week 12 in an illustrative trial."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The prominent title identifies a result for trial participants, with no C4 diagram to scope."
+        "answer": "n/a",
+        "evidence": "The header states a clinical trial total."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible title and subtitle give trial counts and follow-up timing, outside the IBCS title rule."
+        "answer": "n/a",
+        "evidence": "The header reports people analysed."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy text for both title and subtitle measures 15.91:1 on the pale slide background."
+        "evidence": "Navy heading and subtitle stand on pale blue-gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Participant values sit on text lines without bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The two arms are flow columns without value marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The counts have no variance symbols."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Connectors show direction rather than a series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The minimum count shown is zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The values are exact integers of one to three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy n counts are distinct against the light boxes."
       }
     }
   }

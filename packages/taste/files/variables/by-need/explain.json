@@ -77,9 +77,11 @@
     "layout.region.workedExample.w": 1000,
     "sizing.architecture.minimum.w": 1144,
     "sizing.business-model-canvas.customer-share": 1,
+    "sizing.business-model-canvas.compact-customer-share": 1.11,
     "sizing.business-model-canvas.financial.h": "{space.2000}",
     "sizing.businessModelCanvas.minimum.h": 640,
     "sizing.businessModelCanvas.minimum.w": 1232,
+    "sizing.businessModelCanvas.regularMinimum.w": 1232,
     "sizing.causalLoop.minimum.h": 584,
     "sizing.causalLoop.minimum.w": 1040,
     "sizing.causalLoop.ring": 448,
@@ -163,7 +165,6 @@
     "sizing.sequenceDiagram.labelBand": 38,
     "sizing.sequenceDiagram.minimum.h": 468,
     "sizing.sequenceDiagram.minimum.w": 1164,
-    "sizing.sequenceDiagram.swatch": 56,
     "sizing.sequenceDiagram.tail": 20,
     "sizing.stageGate.minimum.moreStages.w": 1136,
     "sizing.stageGate.minimum.threeStages.w": 930,
@@ -189,7 +190,8 @@
     "sizing.workedExample.minimum.w": 931
   },
   "wide": {
-    "layout.region.cycle.w": 960
+    "layout.region.cycle.w": 960,
+    "sizing.businessModelCanvas.regularMinimum.w": 1280
   },
   "standard": {
     "layout.region.cycle.w": 960,

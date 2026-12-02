@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -44,11 +44,11 @@ function checked(parts: readonly Part[]): readonly Part[] {
   return parts
 }
 
-function wordsOf(kit: Kit, key: string, words: string): Child {
+function wordsOf(kit: Kit, key: string, words: string, marker: ListMarker): Child {
   const lines = linesOf(words)
   return lines.length === 1
     ? kit.part("note", { name: `Text: ${key}`, text: lines[0]! })
-    : kit.part("list-item", { name: `Text: ${key}`, text: lines.join("\n"), size: "small" })
+    : kit.part("list-item", { name: `Text: ${key}`, text: lines.join("\n"), size: "small", marker })
 }
 
 const cellOf = (name: string, col: number, content: Child): Child => ({
@@ -90,9 +90,11 @@ export const situationComplicationResolution = defineBlock({
       "Turn 12 city stores into delivery hubs by the end of 2027, paid for by closing our 5 weakest sites, so that same-day delivery reaches 80% of our customers.",
       "the action to take, or up to three short points, one a line",
     ),
+    marker: itemOrder(),
   },
   variants: [],
   build: (props, kit, form: Form) => {
+    const { marker } = props
     const parts = checked([
       { property: "situation", label: props.situationLabel, words: props.situation, lead: false },
       { property: "complication", label: props.complicationLabel, words: props.complication, lead: false },
@@ -107,7 +109,7 @@ export const situationComplicationResolution = defineBlock({
         size: "smaller",
         lastWords: "together",
       })
-      const said = wordsOf(kit, key, words)
+      const said = wordsOf(kit, key, words, marker)
       return kit.part(
         "card",
         { name: `Part: ${key}`, emphasis: lead ? "emphasised" : "default" },

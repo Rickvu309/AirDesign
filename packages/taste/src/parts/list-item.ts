@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text, whole } from "../block-props.js"
+import { choice, emphasis, emphases, itemOrder, text, whole } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -11,22 +11,29 @@ export const listItem = definePart({
     text: text(""),
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
-    marker: choice(["bullet", "number", "none"], "bullet"),
+    marker: itemOrder(),
+    spacing: choice(["regular", "compact"], "regular"),
+    presentation: choice(["list", "plain"], "list"),
     startAt: whole(1, 99),
     lastWords: choice(["apart", "together"], "apart"),
   },
   variants: emphases,
   settings: {
     styles: { regular: "body", small: "body2", caption: "caption" },
-    spaceAfter: "{part.list-item.spaceAfter}",
+    spaceAfter: { regular: "{part.list-item.spaceAfter}", compact: 0 },
   },
-  build: ({ size, marker, startAt, lastWords, ...words }, { styles, spaceAfter }, _content, kit) => {
-    if (marker === "none" && lastWords === "apart")
+  build: (
+    { size, marker, spacing, presentation, startAt, lastWords, ...words },
+    { styles, spaceAfter },
+    _content,
+    kit,
+  ) => {
+    if (presentation === "plain" && lastWords === "apart")
       return kit.part("label", { ...words, size: size === "small" ? "body2" : size })
     const counted = marker === "number" && startAt > 1 ? { startAt } : {}
     return textLayer(words, {
       style: styles[size],
-      ...(marker === "none" ? {} : { para: { list: marker, ...counted, spaceAfter } }),
+      ...(presentation === "plain" ? {} : { para: { list: marker, ...counted, spaceAfter: spaceAfter[spacing] } }),
       lastWordsTogether: lastWords === "together",
     })
   },

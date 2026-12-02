@@ -66,6 +66,21 @@ it("keeps all nine areas with explicit gaps and accepts up to three short entrie
   )
 })
 
+it("bullets each independent financial entry", () => {
+  const tree = block(name, {}, { theme, size: format.size })
+  const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [tree] }] })
+  const textOf = (name: string) => [...grown.doom.nodes.values()].find((node) => doom.propOf(node, "name") === name)
+  expect(doom.propOf(textOf("Cost Structure entries"), "text")?.paras.map(({ list }) => list)).toEqual([
+    "bullet",
+    "bullet",
+    "bullet",
+  ])
+  expect(doom.propOf(textOf("Revenue Streams entries"), "text")?.paras.map(({ list }) => list)).toEqual([
+    "bullet",
+    "bullet",
+  ])
+})
+
 it.each(styles)("fits three entries with a wrap in a stacked half-bay in $id", ({ theme }) => {
   const entries = Object.fromEntries(properties.map((key) => [key, "First item\nSecond item\nLast entry"]))
   for (const format of formats) {

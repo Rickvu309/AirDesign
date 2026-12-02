@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, list, text, keysOf, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -73,10 +73,11 @@ export const recommendation = defineBlock({
       ],
       16,
     ),
+    marker: itemOrder(),
   },
   variants: [],
   forms: ["beside", "beneath"],
-  build: ({ title, statement, status, heading, reasons }, kit, form) => {
+  build: ({ title, statement, status, heading, reasons, marker }, kit, form) => {
     const said = checkStatement(statement)
     const why = checkReasons(reasons)
     const keys = keysOf(why)
@@ -111,7 +112,9 @@ export const recommendation = defineBlock({
           },
           children: [
             kit.part("header", { name: "Heading", text: heading, size: "small" }),
-            ...why.map((reason, at) => kit.part("list-item", { name: `Reason: ${keys[at]!}`, text: reason })),
+            ...why.map((reason, at) =>
+              kit.part("list-item", { name: `Reason: ${keys[at]!}`, text: reason, marker, startAt: at + 1 }),
+            ),
           ],
         },
       ],

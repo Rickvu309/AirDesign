@@ -1,551 +1,935 @@
 {
   "block": "stakeholder-map",
   "definition": "sha256:9fca5eaa3899a28afe1c331fd15128c9f9d7403517a079c60d459c6791fe42d8",
-  "checklist": "sha256:3a8a60c9b4c93582f6020ce125803a3fefe82654e5595a152bc59025b5e6898e",
+  "checklist": "sha256:49118323ecae5931d5a3edc09feef9b3ec14a73c92914ccd7838d1f23d6bc9c1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The title names the proposal to open a distribution hub in Leeds."
+        "evidence": "The heading names the opening of a distribution hub in Leeds."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "All nine cards state a stance, including Against for residents, Neutral for the committee, and Unknown for Highways and the union."
+        "evidence": "All nine cards state For, Against, Neutral or Unknown below the name."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Every card states an influence level, from low for local businesses to high for the Board."
+        "evidence": "Each card states its influence. Local businesses are low and the Board is high."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Community, Council and Company head three columns with their respective stakeholders underneath."
+        "evidence": "Community, Council and Company each head a column of three cards."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "The four links are explicitly labeled Objections, Jobs case, Road funding and Traffic plan."
+        "evidence": "The four arrows read Objections, Jobs case, Road funding and Traffic plan."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "The blue-gray card fill and solid connector treatment repeat throughout, while stance and influence appear in words."
+        "answer": "n/a",
+        "evidence": "All cards use the same pale fill and all four links use one solid style."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A bold Leeds distribution hub title sits above the map columns."
+        "answer": "n/a",
+        "evidence": "The Leeds heading introduces a stakeholder map with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit maps stakeholders in a proposal and does not plot a statistical finding."
+        "answer": "n/a",
+        "evidence": "The title names the proposed opening and the exhibit maps parties."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The stakeholder map's title has six words."
+        "answer": "n/a",
+        "evidence": "The exhibit shows party relationships and uses no ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the action under consideration, opening a distribution hub."
+        "answer": "n/a",
+        "evidence": "The headline heads a stakeholder map with no ONS statistical exhibit."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The map title is followed by group headers, with no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The slide has no statistical subtitle or series."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading names the Leeds proposal above stakeholder columns, and no C4 diagram appears."
+        "answer": "n/a",
+        "evidence": "Community, Council and Company identify stakeholder groups outside a C4 hierarchy."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title introduces a stakeholder proposal and the slide has no financial exhibit."
+        "answer": "n/a",
+        "evidence": "Road funding labels a relationship and the slide reports no financial measure."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal title and slate group headings read clearly on white."
+        "evidence": "The bold very dark heading is set on white."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Every stakeholder card has a bold name above its stance and influence."
+        "answer": "n/a",
+        "evidence": "The boxes represent people and interest groups in the hub decision."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The cards identify stakeholder organizations and teams in a map, so C4 node types do not apply."
+        "answer": "n/a",
+        "evidence": "Planning committee and Board are stakeholders in a decision map."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The node lines report stance and influence in the hub proposal without any C4 system structure."
+        "answer": "n/a",
+        "evidence": "The cards give stance and influence within the stakeholder map."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The named cards are people or bodies such as the Board and planning committee, with no C4 components or containers."
+        "answer": "n/a",
+        "evidence": "The map contains no software containers or components."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Identical rectangular cards show stakeholder entries and do not carry C4 shape semantics."
+        "answer": "n/a",
+        "evidence": "The map uses equal stakeholder rectangles without C4 shape coding."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The map shows stakeholder-to-stakeholder links and no BPMN gateways."
+        "answer": "n/a",
+        "evidence": "The arrows indicate stakeholder ties and no BPMN gateways appear."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Each stakeholder card has the same pale blue-gray fill, with no C4 color code."
+        "answer": "n/a",
+        "evidence": "All stakeholder boxes share one fill outside a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and stance text stand out against pale blue-gray cards throughout the map."
+        "evidence": "The dark name and influence text stand out against the light grey cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Objections sits on the arrow from Residents’ association to Planning committee."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two Road funding and Traffic plan connectors use ordinary phrases consistent with the Council and Company labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Even on the bent Jobs case connector the caption reads left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Chamber of commerce and the other group member names fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The rectangles are stakeholder cards of equal width and no bars encode values."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The Leeds topic is shown as a stakeholder map with no UK government chart styling identified."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stakeholder and arrow labels use full words in a civic map."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-grey group headings and dark arrow captions sit on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "For and Against appear in plain card text with influence and have no separate tag."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The text below each name is a card descriptor without a tag."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Stance is part of the card’s description and no status badge is drawn."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The cards contain no GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "Neutral and Unknown are printed as card metadata without separate tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is no Carbon-style group of tags near the cards."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Repeated For and Unknown are ordinary text within stakeholder cards."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No separate tag text or tag background appears."
       }
     },
     "consulting": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "‘Opening a distribution hub in Leeds’ appears above all three groups."
+        "evidence": "Opening a distribution hub in Leeds is the main line above the map."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Each card's second line begins with For, Against, Neutral or Unknown."
+        "evidence": "Each card has a second line starting with a stance, including Unknown for Union branch."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "All nine second lines give a level, including medium for the logistics team and high for the council leader."
+        "evidence": "The second line of every card names an influence level, from low at Local businesses to high at Planning committee."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "The three gray headings label the columns Community, Council and Company."
+        "evidence": "Three named stacks separate Community, Council and Company."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Objections and Jobs case label the incoming links from Community, and Road funding and Traffic plan label the links from Company."
+        "evidence": "Objections and Jobs case name both links from the left, and Road funding and Traffic plan name those from the right."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All cards have gray fill and all links have solid gray strokes, with stance, influence and relations directly labeled."
+        "answer": "n/a",
+        "evidence": "The nine rectangles have one grey fill and the arrows share one line style."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The large dark title appears at the upper left of the exhibit."
+        "answer": "n/a",
+        "evidence": "The heading names a stakeholder decision on a map without plotted statistics."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The layout identifies interested parties around a decision and contains no statistical data plot."
+        "answer": "n/a",
+        "evidence": "The exhibit maps groups in a proposed opening and contains no statistical finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The visible title ‘Opening a distribution hub in Leeds’ fits within fifteen words."
+        "answer": "n/a",
+        "evidence": "The Leeds map uses three groups of stakeholder boxes with no ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening of the hub is the first information in the heading, followed by its location."
+        "answer": "n/a",
+        "evidence": "The headline introduces the decision on a map outside the ONS chart format."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The proposal heading has no subtitle, and the next line identifies stakeholder groups."
+        "answer": "n/a",
+        "evidence": "The main heading is followed by group names with no statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading scopes a stakeholder map to the Leeds hub, with no C4 view shown."
+        "answer": "n/a",
+        "evidence": "The heading covers a hub opening and the diagram maps stakeholder ties."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit shows who weighs in on the hub proposal without reporting financial measures."
+        "answer": "n/a",
+        "evidence": "The diagram shows influence and ties rather than a financial reporting series."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy title text and dark gray group labels stand out on white."
+        "evidence": "The large deep navy heading is on white."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the nine cards has a visible bold label, from Residents' association through Union branch."
+        "answer": "n/a",
+        "evidence": "The named boxes are parties to a planning decision."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Community, Council and Company group stakeholder entities and no C4 nodes are shown."
+        "answer": "n/a",
+        "evidence": "The groups contain stakeholders rather than C4 elements."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The cards show stakeholder names with stance and influence rather than entries in a C4 model."
+        "answer": "n/a",
+        "evidence": "Each card describes a party’s stance and influence in a decision map."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "None of the cards depicts a software container or component in C4 notation."
+        "answer": "n/a",
+        "evidence": "Board and Logistics team are organizations and the diagram shows no C4 component."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Rectangles repeat for every stakeholder and no C4 shape code is shown."
+        "answer": "n/a",
+        "evidence": "The party rectangles share a shape and there is no C4 notation."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The lines link named stakeholder cards with no gateway symbols."
+        "answer": "n/a",
+        "evidence": "There is no BPMN sequence or gateway among the stakeholder arrows."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The same soft gray appears behind all stakeholder labels, with no C4 role coloring."
+        "answer": "n/a",
+        "evidence": "All the grey rectangles are stakeholder cards in a non-C4 exhibit."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The card names and smaller stance lines use dark navy on pale gray."
+        "evidence": "Deep blue names and influence text contrast with light grey cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Traffic plan sits between Logistics team and Highways team along their arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Jobs case and Objections are plain phrases on links from the named Community parties."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Road funding, like the other line captions, remains horizontal where its arrow bends."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Residents’ association fits in its card and no category requires shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The background boxes hold names and stances and there are no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The planning map shows no UK government statistical chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The named stakeholder groups and ties use ordinary full terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The mid-dark grey group heads and navy relationship labels are drawn on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Stances are written directly on each card without a distinct tag."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The stance and influence line is plain body text rather than a tag."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The slide shows textual stances within cards without status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "None of the party cards has a GOV.UK-style badge."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "For and Neutral are card descriptions and no separate tag is drawn."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The three columns align stakeholder boxes without any Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Recurring stances are text rather than independently filled badges."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There are no tag fills behind the stance words."
       }
     },
     "editorial": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The large heading names the distribution hub opening and specifies Leeds."
+        "evidence": "The top line specifies opening a distribution hub in Leeds."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Each cream card spells out the stakeholder's stance, including Unknown for the highways team and union branch."
+        "evidence": "Written stances appear on all nine cards, including Against for Residents’ association and Neutral for Planning committee."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "All nine entries append an influence level, including medium for residents and high for the planning committee."
+        "evidence": "Each second line gives low, medium or high influence. Highways team is medium."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Community groups residents and businesses, Council groups public bodies, and Company groups company-side stakeholders."
+        "evidence": "Community, Council and Company are set above their respective aligned sets of three."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "The brown connectors carry four legible labels, Objections, Jobs case, Road funding and Traffic plan."
+        "evidence": "Each brown connector carries a caption, including Road funding pointing into Council leader."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All boxes use cream fill and all relationship lines use the same solid brown style, with meaning given by text."
+        "answer": "n/a",
+        "evidence": "Every card uses a tan fill and every relationship the same solid arrow styling."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title is placed above the Community heading and the rest of the map."
+        "answer": "n/a",
+        "evidence": "The title heads a civic stakeholder diagram without statistics."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The visual is a relationship map for a proposed hub and has no statistical finding chart."
+        "answer": "n/a",
+        "evidence": "Opening the hub is the mapped topic and there is no plotted finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The proposal title is shorter than fifteen words."
+        "answer": "n/a",
+        "evidence": "The warm-toned map contains no ONS statistical chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the hub opening before specifying Leeds."
+        "answer": "n/a",
+        "evidence": "The title names a stakeholder decision outside ONS chart conventions."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The content below the title begins directly with the three stakeholder group labels."
+        "answer": "n/a",
+        "evidence": "There is no statistical subtitle below the Leeds heading."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The map is about the named Leeds proposal and contains no C4 architecture view."
+        "answer": "n/a",
+        "evidence": "The cards belong to civic and business groups rather than a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading introduces a proposal map, and Road funding is a relationship label within it."
+        "answer": "n/a",
+        "evidence": "Road funding names the Board’s link and is unaccompanied by a reported amount."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black title and brown group headings stand out against the off-white slide."
+        "evidence": "The heading is dark brown-black on a warm off-white field."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "All nine cream rectangles include bold stakeholder names."
+        "answer": "n/a",
+        "evidence": "The named boxes are stakeholders in the Leeds hub decision."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes are named stakeholders such as the council leader and logistics team, outside C4 notation."
+        "answer": "n/a",
+        "evidence": "The subject is a planning decision with stakeholders rather than C4 types."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The card content describes stakeholder positions concerning the hub, with no C4 nodes present."
+        "answer": "n/a",
+        "evidence": "The map gives the parties’ stance and influence and depicts no C4 responsibilities."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The slide's nodes represent parties to the proposal and no C4 container or component appears."
+        "answer": "n/a",
+        "evidence": "No C4 software component or container appears."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "All stakeholders use identical rectangular cards with no C4 shape distinction."
+        "answer": "n/a",
+        "evidence": "Identical rectangular party cards are the only node shape in this stakeholder map."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The pictured rectangles and relationship arrows include no BPMN gateways."
+        "answer": "n/a",
+        "evidence": "The links identify relationships and no BPMN branching gateways are shown."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The uniform tan card fill does not identify any C4 role."
+        "answer": "n/a",
+        "evidence": "Tan rectangles have a uniform fill in this non-C4 map."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black card names and influence text are clear on the beige card backgrounds."
+        "evidence": "Names and stance lines are near-black on pale tan."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Road funding labels the bent connector from Board to Council leader."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Traffic plan and Road funding use terms in keeping with the named Highways team and Council leader."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The four connector captions and all three column labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Chamber of commerce is displayed in full and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The wide tan shapes contain stakeholder names and no data bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a civic stakeholder map with no UK government chart indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels are short civic terms with no introduced acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark connector captions and deeper brown group headings are on cream."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "For, low influence is plain text below Local businesses with no drawn tag."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The card descriptor is the only stance treatment and there are no separate tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The visible stances are lines of card text rather than status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style tag is attached to any stakeholder."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "Stances are text on the card itself and there are no colored badges."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is no Carbon-style tag group across the columns."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Unknown recurs as body text without its own fill."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The cream card backgrounds serve the whole stakeholder entry and no tag appears."
       }
     },
     "midnight": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The prominent white title names opening a distribution hub in Leeds."
+        "evidence": "A white heading over the columns names the Leeds distribution hub opening."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Every navy card gives a stance in its second line, including For for the Board and Neutral for the planning committee."
+        "evidence": "The second line of every card spells out a position, including For at the Board and Unknown at Union branch."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Each stakeholder's stance is followed by an influence level, such as low for local businesses and high for the council leader."
+        "evidence": "All nine cards include an influence level. For example Council leader is high and Logistics team is medium."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "The slate headings Community, Council and Company sit over their three respective card columns."
+        "evidence": "The dark cards are grouped below Community, Council and Company."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "All four arrows have visible relationship names, with Objections and Jobs case on the left and Road funding and Traffic plan on the right."
+        "evidence": "Objections, Jobs case, Road funding and Traffic plan are visible across the four arrows."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "The stakeholder boxes share a navy fill and the arrows share one solid slate treatment, while each stance and influence is written out."
+        "answer": "n/a",
+        "evidence": "All cards use the same dark blue fill and all links use the same solid stroke."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The white heading is visibly distinct above the stakeholder names and groups."
+        "answer": "n/a",
+        "evidence": "The hub heading titles a stakeholder map with no statistical series."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide gives qualitative stakeholder positions and links without a statistical exhibit."
+        "answer": "n/a",
+        "evidence": "The exhibit maps parties to a decision and has no general-audience statistical finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The heading ‘Opening a distribution hub in Leeds’ is within the fifteen-word limit."
+        "answer": "n/a",
+        "evidence": "No ONS chart appears in the stakeholder exhibit."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first part of the heading states the hub opening and the last two words give the location."
+        "answer": "n/a",
+        "evidence": "The only title introduces the mapped opening of the hub outside an ONS exhibit."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle between the white title and the stakeholder group labels."
+        "answer": "n/a",
+        "evidence": "Group heads follow the title and no statistical subtitle is present."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The group columns and their title describe stakeholders in the Leeds decision without showing a C4 architecture view."
+        "answer": "n/a",
+        "evidence": "The diagram links residents, public bodies and company parties with no C4 elements."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and cards are organized around a hub proposal, with no financial report title or figures shown."
+        "answer": "n/a",
+        "evidence": "Despite the Road funding connector, no financial report or value appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white map title and pale slate group headings stand out on the dark navy background."
+        "evidence": "The title is near-white on a deep navy background."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the nine navy cards carries a bold white stakeholder name."
+        "answer": "n/a",
+        "evidence": "The boxes denote named parties in the hub decision."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes identify stakeholder bodies grouped by affiliation, so C4 types do not apply."
+        "answer": "n/a",
+        "evidence": "The exhibit shows stakeholder groups outside any C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The second lines report stance and influence for the stakeholder map, with no C4 responsibilities to identify."
+        "answer": "n/a",
+        "evidence": "The boxes give stakeholder stance and influence with no C4 elements."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The named people and organizations include no software containers or components."
+        "answer": "n/a",
+        "evidence": "There are no software containers or components to annotate."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The cards repeat the same rectangular shape for each stakeholder without a C4 encoding."
+        "answer": "n/a",
+        "evidence": "The dark boxes are uniform and no C4 shape notation is in use."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "There are stakeholder cards and relationship links without a BPMN gateway."
+        "answer": "n/a",
+        "evidence": "No BPMN decision or gateway appears among the stakeholder links."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All stakeholders share the same navy fill and the map shows no C4 color scheme."
+        "answer": "n/a",
+        "evidence": "Every stakeholder uses the same navy card and no C4 colour key applies."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The white names and smaller white stance lines are clearly visible on the dark navy cards."
+        "evidence": "White names and near-white secondary lines contrast with dark blue cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Jobs case runs with the connector from Chamber of commerce to Council leader."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Objections describes the Residents’ association link in the same plain wording as the map’s other captions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card labels and arrow captions run left to right along horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Residents’ association and all remaining card names fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The navy boxes hold stakeholders and the slide has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The dark stakeholder diagram shows no UK government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The civic and business labels are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey group headings and near-white arrow captions are on deep navy."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The stance is integrated with each influence description in a card."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No separate status tag is shown alongside the name or metadata."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Unknown and Neutral appear in the card text with no status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There are no GOV.UK status tags in the dark map."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The card describes stance in plain text and contains no tag element."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No group of Carbon-style tags appears next to the cards."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The repeated stance wording is unbadged text within identical navy cards."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No individual status tag or tag fill is visible."
       }
     },
     "neutral": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The title explicitly names the proposed distribution hub opening in Leeds."
+        "evidence": "The bold title says Opening a distribution hub in Leeds."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Each stakeholder has a written stance, including Against for the residents' association and Unknown for the union branch."
+        "evidence": "Each named party has its stance on the second line. Council leader is For and Highways team is Unknown."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "Every stance line specifies influence, including high for the Board and medium for the highways team."
+        "evidence": "Every party’s descriptor gives an influence level, including medium for Chamber of commerce."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "The left, center and right card columns are labeled Community, Council and Company respectively."
+        "evidence": "There are three labeled columns, each containing the corresponding stakeholder cards."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "Objections, Jobs case, Road funding and Traffic plan each label a visible connector."
+        "evidence": "All four links include inset text. Traffic plan labels the line from Logistics team."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "All cards share a light gray treatment and all arrows use the same solid style. The cards and links state their meanings in text."
+        "answer": "n/a",
+        "evidence": "The card styling and solid arrow style do not vary across the map."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A single bold heading above the columns identifies the exhibit's topic."
+        "answer": "n/a",
+        "evidence": "The identifiable heading is on a stakeholder map with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The image shows stakeholder relationships and positions without a finding-led statistical chart."
+        "answer": "n/a",
+        "evidence": "The title identifies the subject of the map and no statistical finding is featured."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The visible heading fits within fifteen words."
+        "answer": "n/a",
+        "evidence": "The stakeholder groups and arrows do not form an ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the proposed action and closes with the location."
+        "answer": "n/a",
+        "evidence": "The hub text headlines a decision map rather than an ONS statistical exhibit."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title leads straight into the Community, Council and Company labels without a subtitle."
+        "answer": "n/a",
+        "evidence": "The slide shows one title and three group heads without a statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The scoped topic is the Leeds hub and the nodes are stakeholder groups rather than C4 architecture."
+        "answer": "n/a",
+        "evidence": "The exhibit maps a civic decision and has no C4 diagram type."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "There are no financial figures or reporting periods in this stakeholder map."
+        "answer": "n/a",
+        "evidence": "No financial measure, scenario or reporting period is charted."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title and gray group headings stand out against the white slide."
+        "evidence": "The black heading stands against the white slide."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Every rectangle has a visible bold name, including both Council and Company entries."
+        "answer": "n/a",
+        "evidence": "The named rectangles belong to a stakeholder map outside architecture notation."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The named rectangles identify parties such as local businesses and the Board, so C4 types do not apply."
+        "answer": "n/a",
+        "evidence": "Community, Council and Company group stakeholders rather than C4 nodes."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The content identifies stakeholder stances and influence without a C4 model."
+        "answer": "n/a",
+        "evidence": "The diagram lists each stakeholder’s position and influence outside a C4 model."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The map shows organizations and people with no C4 software components or containers."
+        "answer": "n/a",
+        "evidence": "The visible cards denote organizations and groups with no C4 technology nodes."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The rectangular cards all represent stakeholders and no C4 meaning is attached to shape."
+        "answer": "n/a",
+        "evidence": "The identical grey boxes do not depict a C4 shape convention."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways are visible among the stakeholder cards and relationship arrows."
+        "answer": "n/a",
+        "evidence": "Four arrows link stakeholder cards and no BPMN gateways appear."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Light gray card fill repeats across all three columns without encoding C4 roles."
+        "answer": "n/a",
+        "evidence": "There is no C4 colour encoding in the uniformly grey boxes."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and smaller stance text stand out against the light gray fills."
+        "evidence": "Dark stakeholder names and stance lines have a pale grey immediate background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Objections occupies the line into Planning committee and Traffic plan occupies the line into Highways team."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The connectors use ordinary phrases such as Jobs case, alongside spelled-out party names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No names or arrow captions turn vertically on this map."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Each short or moderate-length party name fits its card, including Planning committee."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No data bars appear next to the names."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The map does not show a UK government chart format."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels contain ordinary civic and company terms with no compressed abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Group headings are dark grey and connector labels nearly black on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Within each card the stance is ordinary text without a tag."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No standalone tag is shown beside any entry."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The stance descriptors sit below the names and carry no badge treatment."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag is present."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "Stance words live in the main card text without a separate tag."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The names and descriptors align as text, with no Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Repeated stances have no dedicated tag fill to compare."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There are no tags with their own foreground and background."
       }
     },
     "technical": {
       "stake-topic-named": {
         "answer": "yes",
-        "evidence": "The title above the map reads ‘Opening a distribution hub in Leeds’."
+        "evidence": "The main navy heading identifies the Leeds distribution hub opening."
       },
       "stake-stance-shown": {
         "answer": "yes",
-        "evidence": "Every card spells out a stance, including For for the council leader and Unknown for the highways team."
+        "evidence": "All nine cards give a readable stance, including Neutral for Planning committee and For for Board."
       },
       "stake-influence-shown": {
         "answer": "yes",
-        "evidence": "The second line of every stakeholder card identifies an influence level, with low, medium and high all visible."
+        "evidence": "Every card calls out influence, including low for Local businesses and medium for Union branch."
       },
       "stake-groups-named": {
         "answer": "yes",
-        "evidence": "Stakeholders are arranged in three titled columns, Community, Council and Company."
+        "evidence": "Community, Council and Company are explicitly named above separate card stacks."
       },
       "stake-links-labelled": {
         "answer": "yes",
-        "evidence": "The four links carry the readable labels Objections, Jobs case, Road funding and Traffic plan."
+        "evidence": "Objections, Jobs case, Road funding and Traffic plan label all four solid arrows."
       },
       "stake-marks-keyed": {
-        "answer": "yes",
-        "evidence": "Pale blue-gray fills and solid slate lines apply consistently, with stakeholder attributes and relationships spelled out."
+        "answer": "n/a",
+        "evidence": "All nine cards use the same pale blue-grey fill and the links share a single stroke treatment."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The large navy hub proposal heading is easy to identify above the map."
+        "answer": "n/a",
+        "evidence": "The Leeds heading sits over a decision map with no plotted statistics."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit shows qualitative links among interested parties without a statistical finding chart."
+        "answer": "n/a",
+        "evidence": "The map identifies parties to a proposed opening without an empirical finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is comfortably within fifteen words."
+        "answer": "n/a",
+        "evidence": "The three stakeholder columns are outside an ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening phrase identifies the decision to open a distribution hub."
+        "answer": "n/a",
+        "evidence": "The headline is for a stakeholder map rather than an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Only stakeholder group labels follow the title, with no statistical subtitle visible."
+        "answer": "n/a",
+        "evidence": "The title is followed by stakeholder group names without a statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title names the proposal and location for the stakeholder map, with no C4 diagram present."
+        "answer": "n/a",
+        "evidence": "The image shows a civic planning decision and no C4 architecture."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This map covers stakeholder positions and links without a financial exhibit."
+        "answer": "n/a",
+        "evidence": "The map gives influence ratings and relationship names with no financial measure."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy and slate header lettering is clear against the very pale blue-gray slide."
+        "evidence": "The dark navy headline sits on a nearly white blue-grey background."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the nine stakeholder cards has a distinct visible name in bold."
+        "answer": "n/a",
+        "evidence": "The rectangles name decision stakeholders rather than architectural entities."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The cards name bodies participating in the hub proposal, and C4 types do not apply."
+        "answer": "n/a",
+        "evidence": "The boxes are groups and people involved in the Leeds hub, with no C4 node type."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The figure records each body's stance and influence and shows no C4 system nodes."
+        "answer": "n/a",
+        "evidence": "The map conveys parties’ stance and influence outside an architecture exhibit."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The labels identify stakeholders such as the logistics team, with no C4 components or containers present."
+        "answer": "n/a",
+        "evidence": "None of the cards depicts a C4 container or component."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The same card shape represents each stakeholder and has no C4 meaning."
+        "answer": "n/a",
+        "evidence": "All stakeholder cards have the same rectangle shape and no C4 convention applies."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The arrows connect stakeholders directly, with no BPMN gates depicted."
+        "answer": "n/a",
+        "evidence": "The arrows show relationships and the map contains no BPMN flow."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Every card uses the same light blue-gray fill, with no C4 meaning assigned to color."
+        "answer": "n/a",
+        "evidence": "The blue-grey cards are uniform in this non-C4 exhibit."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy stakeholder names and stance lines remain distinct against the pale blue-gray cards."
+        "evidence": "The names and stance lines use deep navy on light blue-grey cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Jobs case is attached to the elbow connecting Chamber of commerce to Council leader."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms such as Road funding and Traffic plan are written out alongside the civic roles they connect."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text stays horizontal on both the straight and elbow connectors."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even the longer stakeholder names fit on one unabridged line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The cards are uniform containers for text without horizontal measure bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The Leeds map has no UK government statistical chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "All group, party and relationship names appear in full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate group labels and navy connector captions contrast with the pale slide."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The stance and influence share a plain line in each stakeholder box."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No distinct status tag is drawn on the cards."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The visible descriptors are part of the card body and no tag appears."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The slide has no GOV.UK-style tag component."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "For and Unknown are ordinary card copy and use no tag fills."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The map includes no Carbon-style tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Repeated stances have no separate fill within the cards."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There is no independent tag surface or text to compare."
       }
     }
   }

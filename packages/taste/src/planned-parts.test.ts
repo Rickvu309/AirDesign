@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest"
 
 import { partNamesOf, type TemplateNode } from "./block-tree.js"
+import { causeAndEffect } from "./blocks/cause-and-effect.js"
+import { dependencyMap } from "./blocks/dependency-map.js"
+import { howItWorks } from "./blocks/how-it-works.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
 import { movesInFamilyPr } from "./testing/planned-parts/debt.js"
@@ -15,20 +18,27 @@ const builtAs: Readonly<Record<string, readonly string[]>> = {
   "key-value-pair": ["key-value"],
 }
 
-const variantOptions: Readonly<Record<string, string>> = {
-  numbered: "number",
-  unnumbered: "plain",
-}
-
-function variantSamples({ name, props, variants }: (typeof definitions)[number]) {
-  return variants.flatMap((variant) => {
-    const value = variantOptions[variant] ?? variant
-    const matches = Object.entries(props).flatMap(([field, prop]) =>
-      "options" in prop && Array.isArray(prop.options) && prop.options.includes(value) ? [{ [field]: value }] : [],
-    )
-    if (matches.length !== 1) throw new Error(`${name}: declare a sample for ${variant}`)
-    return matches
-  })
+const optionalParts: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "cause-and-effect": {
+    causes: causeAndEffect.props.causes.default.map((cause, at) => (at === 0 ? { ...cause, evidence: "" } : cause)),
+  },
+  "dependency-map": {
+    items: dependencyMap.props.items.default.map((item) =>
+      item.rank === "3"
+        ? { ...item, layer: "Shared services" }
+        : item.rank === "4"
+          ? { ...item, status: "unresolved" }
+          : item,
+    ),
+  },
+  "how-it-works": {
+    steps: howItWorks.props.steps.default.map((step, at) => ({
+      ...step,
+      icon: ["credit-card", "coins", "chart-line", "landmark"][at],
+    })),
+  },
+  layers: { groups: [{ name: "Platform", from: "Data", to: "Infrastructure" }] },
+  "worked-example": { errorStep: "5y + 2 = 3y + 2 + 8" },
 }
 
 const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
@@ -63,8 +73,15 @@ function missingParts() {
       for (const name of partNamesOf(node)) used.add(name)
       node.children?.forEach(visit)
     }
-    for (const sample of [{}, ...variantSamples(definition), ...(additionalInputs[name] ?? [])])
-      for (const form of forms) visit(definition.build({ ...sampleOf(name), ...sample }, kit, form).frame)
+    const sample = sampleOf(name)
+    const examples = [
+      sample,
+      ...definition.variants.map((variant) => sampleOf(name, variant)),
+      ...(additionalInputs[name] ?? []).map((input) => ({ ...sample, ...input })),
+    ]
+    const optional = optionalParts[name]
+    if (optional !== undefined) examples.push({ ...sample, ...optional })
+    for (const example of examples) for (const form of forms) visit(definition.build(example, kit, form).frame)
     return required
       .filter((part) => !(builtAs[part] ?? [part]).some((name) => used.has(name)))
       .map((part) => `${part}: ${name}`)

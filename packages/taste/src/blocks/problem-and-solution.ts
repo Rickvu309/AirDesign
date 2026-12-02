@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  choice,
+  filled,
+  type Item,
+  items,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -43,7 +53,13 @@ function checkPairs(pairs: readonly Pair[]) {
   return rows
 }
 
-function pointOf(kit: Kit, name: string, lines: readonly string[], emphasis: "default" | "emphasised"): Child {
+function pointOf(
+  kit: Kit,
+  name: string,
+  lines: readonly string[],
+  emphasis: "default" | "emphasised",
+  marker: ListMarker,
+): Child {
   const said = lines.join("\n")
   return kit.part(
     "card",
@@ -59,7 +75,7 @@ function pointOf(kit: Kit, name: string, lines: readonly string[], emphasis: "de
       children: [
         lines.length === 1
           ? kit.part("label", { name: "Point", text: said })
-          : kit.part("list-item", { name: "Point", text: said }),
+          : kit.part("list-item", { name: "Point", text: said, marker }),
       ],
     },
   )
@@ -105,9 +121,10 @@ export const problemAndSolution = defineBlock({
       { min: 0, max: 16 },
     ),
     connector: choice(connectors, "arrow"),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ problem, solution, pairs, connector }, kit) => {
+  build: ({ problem, solution, pairs, connector, marker }, kit) => {
     const rows = checkPairs(pairs)
     const gutter = gutters[connector]
     const keys = keysOf(pairs.map(({ problem }) => problem))
@@ -129,8 +146,8 @@ export const problemAndSolution = defineBlock({
           const from = `Problem: ${key}`
           const to = `Solution: ${key}`
           return rowFrame(`Pair: ${key}`, gutter, [
-            pointOf(kit, from, row.problem, "default"),
-            pointOf(kit, to, row.solution, "emphasised"),
+            pointOf(kit, from, row.problem, "default", marker),
+            pointOf(kit, to, row.solution, "emphasised", marker),
             ...(connector === "arrow" ? [kit.part("arrow", { name: `Arrow: ${key}`, from, to })] : []),
           ])
         }),

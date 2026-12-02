@@ -122,6 +122,8 @@ export const stakeholderMap = defineBlock({
                 {
                   name: keys[at]!,
                   text: name,
+                  textPart: "label",
+                  detailPart: "tag",
                   does: [stances[stance as keyof typeof stances], influences[influence as keyof typeof influences]]
                     .filter((each) => each !== "")
                     .join(", "),
@@ -131,7 +133,9 @@ export const stakeholderMap = defineBlock({
               ),
             ),
             ...joins.map(({ from, to, says, step }) =>
-              kit.part("arrow", {
+              kit.part("connector", {
+                route: "elbow",
+                head: "triangle",
                 name: `${keyOf(from)} to ${keyOf(to)}`,
                 from: keyOf(from),
                 to: keyOf(to),

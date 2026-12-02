@@ -1,407 +1,599 @@
 {
   "block": "swot",
   "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
-  "checklist": "sha256:6db74438af01fd9366d3fb4bca98452ef73cb3ed4238b56acb1d80895b011ea4",
+  "checklist": "sha256:a41187e4680160f6209c2458927703ddf86757b80df0fc37f288283f5f7d22a4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "Four cards are headed Strengths, Weaknesses, Opportunities and Threats; none is missing."
+        "evidence": "Strengths, Weaknesses, Opportunities and Threats each have a headed panel"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "Strengths and Weaknesses hold the firm's own facts (240 trucks, one client at 34% of sales, 28% driver turnover) while Opportunities and Threats hold outside forces (port volume, diesel prices, rivals, grants)."
+        "evidence": "S and W list internal items (fleet, tracking, turnover); O and T list outside forces (port volume, diesel, rival, shortage)"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "The 2 by 2 reads Strengths, Weaknesses on the top row and Opportunities, Threats on the bottom, which is S-W-O-T reading order."
+        "evidence": "Reading order is Strengths, Weaknesses, then Opportunities, Threats"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "The internal pair is the top row and the external pair is the bottom row, each side by side."
+        "evidence": "Internal pair forms the top row and external pair the bottom row of a 2x2 grid"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "No helpful/harmful axis or mark is drawn; the layout still keeps Strengths and Opportunities in the left column and Weaknesses and Threats in the right."
+        "evidence": "Strengths and Opportunities share the left column; Weaknesses and Threats share the right, though no axis labels them"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Each group is cut to three short, specific points rather than a long brainstorm."
+        "evidence": "Each group is cut to three short, quantified points"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "Every bullet is a fact about position, such as Diesel up 18% this year; no action or recommendation appears."
+        "evidence": "Only the position is stated; no actions or recommendations appear"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "A blue label above the grid, Westport Haulage, FY26, names the subject once."
+        "evidence": "Blue kicker 'Westport Haulage, FY26' names the subject once above the grid"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Within each card the bullets are noun phrases of the same kind, e.g. Lowest cost per mile, Own fleet of 240 trucks, On-time delivery at 92%."
+        "evidence": "Items in each panel are short noun phrases of the same form"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The points are not sequential or ranked, so plain bullets are right."
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each card uses round bullets for its unordered points."
+        "evidence": "Unordered entries use bullet markers"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each bullet list sits under its bold group heading on a tinted band."
+        "evidence": "Each list sits under a panel heading"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a short phrase, far under one sentence."
+        "evidence": "Every bullet is a fragment, at most one sentence"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction; none has end punctuation."
+        "evidence": "No trailing semicolons, commas or conjunctions"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullets in all four cards use the same dot."
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icon-led list"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text (about #212B32) on white is roughly 14.4:1, and the blue subject label (#005EB8) on white about 6.4:1."
+        "evidence": "Dark slate text on white panel bodies"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small blue heading line 'Westport Haulage, FY26' stands above the grid as its title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not a finding-led statistical chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Heading is 3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject name comes first, then the year"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Blue (about #0b5cb5) on white, well above 4.5:1"
       }
     },
     "consulting": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "All four headings, Strengths, Weaknesses, Opportunities, Threats, are present in the grid."
+        "evidence": "All four labelled panels present"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "The top two cards list internal facts (cost per mile, own fleet, client concentration, tracking gap) and the bottom two list outside forces (port volume, rivals for sale, diesel, driver shortage)."
+        "evidence": "S and W are company-controlled; O and T are market and supply forces"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "The grid reads S and W across the top, O and T across the bottom, matching S-W-O-T."
+        "evidence": "S, W on top; O, T below, reading S-W-O-T"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "Strengths and Weaknesses share the top row; Opportunities and Threats share the bottom row."
+        "evidence": "Internal pair is the top row, external pair the bottom row"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "There is no axis or mark to check, and the helpful cards sit left with the harmful cards right in any case."
+        "evidence": "S and O in the left column, W and T in the right column"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Only three crisp points per group are shown."
+        "evidence": "Three short, quantified points per group"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "The cards report facts and trends only; nothing says what to do."
+        "evidence": "No actions shown"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "The royal-blue line Westport Haulage, FY26 above the grid names whose analysis it is."
+        "evidence": "Bright blue 'Westport Haulage, FY26' kicker names the subject"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets within each card are all short noun phrases (Driver turnover at 28%, One client, 34% of sales)."
+        "evidence": "Short noun-phrase items in each panel"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No ranking or order is implied, so unnumbered bullets fit."
+        "answer": "n/a",
+        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round bullets are used in every card."
+        "evidence": "Bullets mark the unordered items"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list is introduced by its bold group name in the grey band above it."
+        "evidence": "Panel headings introduce each list"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a brief phrase, not more than one sentence."
+        "evidence": "Each bullet is a fragment"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same dot marker is used on all twelve bullets."
+        "answer": "n/a",
+        "evidence": "No icons"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bullet text (about #051C2C) on white is about 17:1, and the #2251FF subject label on white about 5.7:1."
+        "evidence": "Near-black text on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small blue heading line above the grid acts as the title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue on white, about 5.7:1"
       }
     },
     "editorial": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "The slide shows Strengths, Weaknesses, Opportunities and Threats cards, none dropped."
+        "evidence": "Four headed panels present"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "Strengths and Weaknesses are about the haulier itself (fleet of 240 trucks, no tracking after pickup) while Opportunities and Threats are external (grants, port volume, national rival, diesel)."
+        "evidence": "S and W internal, O and T external"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "Reading order is Strengths, Weaknesses, then Opportunities, Threats in a 2 by 2."
+        "evidence": "S-W top row, O-T bottom row"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "The internal pair forms the top row and the external pair the bottom row."
+        "evidence": "Internal pair top row, external pair bottom row"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "No helpful/harmful mark or axis is drawn, so nothing conflicts; helpful cards are left and harmful right anyway."
+        "evidence": "S and O left, W and T right"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Each quadrant has just three selected points."
+        "evidence": "Three short points per group"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "The bullets describe the position only; no recommended action is present."
+        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "A rust-coloured label, Westport Haulage, FY26, above the grid names the subject once."
+        "evidence": "Rust kicker 'Westport Haulage, FY26' above the grid"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets in each group are the same kind of short noun phrase (A national rival nearby, A 7,000-driver shortage)."
+        "evidence": "Short noun-phrase items"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The items have no sequence or priority, so no numbers are needed."
+        "answer": "n/a",
+        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each quadrant uses round bullets."
+        "evidence": "Bullets mark entries"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Every list sits under its own bold quadrant heading on a cream band."
+        "evidence": "Panel headings introduce lists"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "All bullets are short phrases within a single sentence."
+        "evidence": "Each bullet is a fragment"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every bullet is the same round dot."
+        "answer": "n/a",
+        "evidence": "No icons"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text (about #231F1C) on cream is about 15.4:1 and the rust subject label (#A74D26) on cream about 5.3:1."
+        "evidence": "Near-black text on cream"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small rust heading line above the grid acts as title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Rust on cream, about 5.4:1"
       }
     },
     "midnight": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "Four rounded cards carry the headings Strengths, Weaknesses, Opportunities and Threats."
+        "evidence": "Four headed panels present"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "The top cards describe the company's own traits (lowest cost per mile, on-time at 92%, one client at 34%) and the bottom cards outside forces (diesel up 18%, grants, rivals up for sale)."
+        "evidence": "S and W internal, O and T external"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "The cards are ordered Strengths, Weaknesses over Opportunities, Threats, matching S-W-O-T."
+        "evidence": "S-W top row, O-T bottom row"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "The internal pair is the top row and the external pair the bottom row, adjacent in each case."
+        "evidence": "Internal pair top row, external pair bottom row"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "No helpful/harmful divider or axis exists to check; helpful cards still sit on the left and harmful on the right."
+        "evidence": "S and O left, W and T right"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Each card keeps three decisive points only."
+        "evidence": "Three short points per group"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "Only descriptive facts are listed; nothing prescribes action."
+        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "A light-blue line, Westport Haulage, FY26, above the cards names the subject once."
+        "evidence": "Blue kicker 'Westport Haulage, FY26' above the grid"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets within each card are parallel short noun phrases."
+        "evidence": "Short noun-phrase items"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Items are neither sequential nor ranked, so bullets are correct."
+        "answer": "n/a",
+        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round bullets mark every item."
+        "evidence": "Bullets mark entries"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list has its group heading on a slightly lighter navy band above it."
+        "evidence": "Panel headings introduce lists"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a short phrase of at most one sentence."
+        "evidence": "Each bullet is a fragment"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullet markers are the same white dot."
+        "answer": "n/a",
+        "evidence": "No icons"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-white bullet text on navy is about 16.7:1 and the light-blue subject label (#6B9BFF) on navy about 6.7:1."
+        "evidence": "White text on near-black navy"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small blue heading line above the grid acts as title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue on dark navy, above 4.5:1"
       }
     },
     "neutral": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "The grid has all four groups: Strengths, Weaknesses, Opportunities, Threats."
+        "evidence": "Four headed panels present"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "Strengths and Weaknesses list the firm's own attributes and Opportunities and Threats list outside forces such as port volume, grants, diesel and rivals."
+        "evidence": "S and W internal, O and T external"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "The 2 by 2 reads S, W on the top and O, T on the bottom."
+        "evidence": "S-W top row, O-T bottom row"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "The internal cards share the top row and the external cards share the bottom row."
+        "evidence": "Internal pair top row, external pair bottom row"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "No mark or axis separates helpful from harmful, so there is nothing to contradict; layout keeps S and O left, W and T right."
+        "evidence": "S and O left, W and T right"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Only three selected points appear in each group."
+        "evidence": "Three short points per group"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "Bullets state the position only (for example No tracking after pickup); no next steps are given."
+        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "The cobalt label Westport Haulage, FY26 above the grid names the subject once."
+        "evidence": "Blue kicker 'Westport Haulage, FY26' above the grid"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Items in each card are matching short noun phrases."
+        "evidence": "Short noun-phrase items"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The items have no order or rank, so unnumbered bullets fit."
+        "answer": "n/a",
+        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The cards use round bullets."
+        "evidence": "Bullets mark entries"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list sits beneath its bold heading in a light grey band."
+        "evidence": "Panel headings introduce lists"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a brief phrase, no more than one sentence."
+        "evidence": "Each bullet is a fragment"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same dot is used throughout."
+        "answer": "n/a",
+        "evidence": "No icons"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text (about #16191D) on white is about 17.6:1 and the #2F5BD3 subject label about 5.9:1."
+        "evidence": "Near-black text on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small blue heading line above the grid acts as title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Blue on white, above 4.5:1"
       }
     },
     "technical": {
       "swot-four-groups": {
         "answer": "yes",
-        "evidence": "Strengths, Weaknesses, Opportunities and Threats each have a card."
+        "evidence": "Four headed panels present"
       },
       "swot-internal-external": {
         "answer": "yes",
-        "evidence": "The top cards hold the company's own attributes and the bottom cards hold external conditions (port volume, rivals, diesel, driver shortage)."
+        "evidence": "S and W internal, O and T external"
       },
       "swot-order": {
         "answer": "yes",
-        "evidence": "Cards run Strengths then Weaknesses on top, Opportunities then Threats below, in S-W-O-T order."
+        "evidence": "S-W top row, O-T bottom row"
       },
       "swot-pairs-stay-together": {
         "answer": "yes",
-        "evidence": "Internal pair on the top row and external pair on the bottom row, each side by side."
+        "evidence": "Internal pair top row, external pair bottom row"
       },
       "swot-helpful-and-harmful-sides": {
         "answer": "yes",
-        "evidence": "No axis or mark splits helpful from harmful, so the rule has nothing to test; helpful cards remain on the left anyway."
+        "evidence": "S and O left, W and T right"
       },
       "swot-refined-not-raw": {
         "answer": "yes",
-        "evidence": "Each group is held to three tight points."
+        "evidence": "Three short points per group"
       },
       "swot-position-not-plan": {
         "answer": "yes",
-        "evidence": "The block states the position only and gives no actions."
+        "evidence": "No actions"
       },
       "swot-subject-named": {
         "answer": "yes",
-        "evidence": "A navy label, Westport Haulage, FY26, sits above the grid and names the subject once."
+        "evidence": "Navy-blue kicker 'Westport Haulage, FY26' above the grid"
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets in each card share the same short noun-phrase form."
+        "evidence": "Short noun-phrase items"
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No sequence or ranking is implied among the points."
+        "answer": "n/a",
+        "evidence": "Items not ranked or sequential"
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small round bullets are used for the unordered points."
+        "evidence": "Bullets mark entries"
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list is introduced by its bold group heading on a pale band."
+        "evidence": "Panel headings introduce lists"
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a short phrase and no more than one sentence."
+        "evidence": "Each bullet is a fragment"
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation"
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullets use the identical dot."
+        "answer": "n/a",
+        "evidence": "No icons"
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text (about #151E32) on the near-white card is about 15.9:1 and the #244F9F subject label about 7.5:1."
+        "evidence": "Near-black text on off-white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Small blue heading line above the grid acts as title"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Analysis grid, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "3 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-blue on off-white, above 4.5:1"
       }
     }
   }

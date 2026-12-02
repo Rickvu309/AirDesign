@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, items, keysOf, list, text, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../block-props.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
@@ -34,9 +34,10 @@ export const scenarioComparison = defineBlock({
       rules.assumptions,
       "a list of one to four assumptions, each a list with one text per case in order",
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ measure, cases, assumptions }, kit) => {
+  build: ({ measure, cases, assumptions, marker }, kit) => {
     if (assumptions.length === 0)
       throw new BlockPropertyError(
         "assumptions",
@@ -88,7 +89,7 @@ export const scenarioComparison = defineBlock({
           ...(line === 0
             ? [kit.part("label", { name: "Assumes", text: "Assumes", size: "small", emphasis: "muted" })]
             : []),
-          kit.part("list-item", { name: "Words", text: words, size: "small" }),
+          kit.part("list-item", { name: "Words", text: words, size: "small", marker }),
         ]),
       })),
     ]

@@ -1,407 +1,599 @@
 {
   "block": "driver-equation",
   "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
-  "checklist": "sha256:7f2a7cb015c33adc40ab89c5b6a8482d74dc40b8b106faf66c681d032b687300",
+  "checklist": "sha256:a663f3057dc8fb807d0797f5d9a9f6b742b9bd85454dd468fce4390d8e339a98",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign sits between the Spend box and Revenue; only Revenue $96M follows it."
+        "evidence": "One = sign before Revenue $96M; the other joins are ×"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "The two joins between Stores, Visits and Spend are bold grey-blue × signs, no arrows or lines."
+        "evidence": "Stores × Visits × Spend are joined by multiplication signs, not arrows"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both × signs and the = sign sit at about y=353, inside the 280-430 band of the term boxes."
+        "evidence": "The × and = signs sit at the vertical middle of the term boxes on one line"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue $96M is to the right of the = on the same line."
+        "evidence": "Revenue sits to the right of the = sign on the same line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each show a bold name over a lighter one-line value at identical sizes."
+        "evidence": "Stores, Visits and Spend each show a bold name over a grey value line at the same sizes; Visits only has an outline"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver (Stores, Visits, Spend) above its value, e.g. '120, nine opened this year'."
+        "evidence": "Each box names its driver beside its value: 120 stores, 40K a store, $20 a visit"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "120 x 40K x $20 gives exactly $96M, so no rounding note is needed."
+        "answer": "n/a",
+        "evidence": "Inputs reproduce the result exactly, so no rounding note is needed"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 = $96M, matching the shown result."
+        "evidence": "120 × 40K × $20 = $96M, matching the result"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The image is an equation, not a statistical chart, and shows no title; the rule does not apply."
+        "evidence": "Each term name sits directly over its own value"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led general-audience chart; rule cannot apply."
+        "evidence": "Plain terms Stores, Visits, Spend, Revenue"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart and there is no headline to count; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart with a title; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is drawn and it is not a statistical chart; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
+      "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+        "evidence": "Term names set in a sans serif"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the Revenue box does carry $96M, up 15%."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Only 40K and $96M units; no invented abbreviations in labels"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy names and mid-grey values on pale grey boxes and white are well above 4.5:1."
+        "evidence": "Dark text on pale grey boxes; slate sub-text on pale grey"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each term box shows a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4; blue outline on Visits has no key"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale fill, well above 4.5:1"
       }
     },
     "consulting": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "A single thin '=' precedes Revenue $96M; no other equals sign."
+        "evidence": "Single = before Revenue $96M"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins are thin grey × glyphs between the three term boxes."
+        "evidence": "Terms are joined by × signs"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The × and = glyphs are centred near y=354, inside the 280-428 box band."
+        "evidence": "× and = signs sit at mid-height of the boxes"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and $96M, up 15% sit right of the = on the same row."
+        "evidence": "Revenue is to the right of the = sign on the same line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three terms use a serif bold name above a grey sans value line at the same sizes."
+        "evidence": "Three boxes share serif name over grey value line at the same sizes"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend are each named in the box beside their values."
+        "evidence": "Each box names its driver: 120 stores, 40K a store, $20 a visit"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The inputs multiply exactly to $96M, so nothing needs stating."
+        "answer": "n/a",
+        "evidence": "Product is exact, no rounding"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 x 40K x $20 = 96M, equal to the shown $96M."
+        "evidence": "120 × 40K × $20 = $96M"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No title is drawn; this is an equation block rather than a statistical chart, so the rule does not apply."
+        "evidence": "Names sit directly over their values"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "Plain terms Stores, Visits, Spend, Revenue"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No headline and not ONS-style; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title and not ONS-style; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle in the block; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Term names are set in a serif, but this is not a UK government chart"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit title; rule cannot apply."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No invented abbreviations; only 40K and $96M units"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif names and #666-ish grey values on white and light grey boxes exceed 4.5:1."
+        "evidence": "Near-black names and mid-grey sub-text on light grey, above 4.5:1"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey fill"
       }
     },
     "editorial": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "Only one '=' appears, before Revenue $96M on the cream slide."
+        "evidence": "One = sign before Revenue $96M"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins are thin brown × signs; no arrows or chevrons."
+        "evidence": "× signs join the three terms"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The × and = signs sit around y=355 within the beige boxes' 280-431 span."
+        "evidence": "Signs sit at mid-height of the beige boxes"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue $96M, up 15% is to the right of the = on the same line."
+        "evidence": "Revenue to the right of the = sign on one line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend have the same serif name over sans value layout and size."
+        "evidence": "Three beige boxes share serif name over grey value at equal sizes; Visits is only outlined in rust"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each term shows its name (Stores, Visits, Spend) above its number text."
+        "evidence": "Each box names its driver beside its number"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The values multiply exactly to the result, so no rounding note is required."
+        "answer": "n/a",
+        "evidence": "Exact product, no rounding"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 x 40,000 x $20 = $96M, matching Revenue."
+        "evidence": "120 × 40K × $20 = $96M"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Equation block with no title element; not a statistical chart, so the rule does not apply."
+        "evidence": "Names sit over their own values"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "Plain terms"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No headline, not ONS-style; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title, not ONS-style; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Term names are in a serif, but this is not a UK government chart"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No invented abbreviations"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif and brown-grey sans text on cream/beige is above 4.5:1."
+        "evidence": "Dark names and warm grey sub-text on beige, above 4.5:1"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige fill"
       }
     },
     "midnight": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' leads to the single result Revenue $96M on the navy slide."
+        "evidence": "One = sign before Revenue $96M"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Joins are bold light-grey × signs between the dark term boxes."
+        "evidence": "× signs join the terms"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The signs sit at about y=358, inside the 280-431 box band."
+        "evidence": "× and = sit at mid-height of the boxes"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its value sit right of the = on the same row."
+        "evidence": "Revenue right of the = sign on the same line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend share bold white name over grey value, same sizes."
+        "evidence": "Three navy boxes share white name over grey value at equal sizes; Visits only has a blue outline"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box carries its driver name above its value text."
+        "evidence": "Each box names its driver beside its value"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "120 x 40K x $20 is exactly $96M, so no note is needed."
+        "answer": "n/a",
+        "evidence": "Exact product"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "The product of 120, 40K and $20 is $96M, as shown."
+        "evidence": "120 × 40K × $20 = $96M"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No title is drawn and it is not a statistical chart; rule does not apply."
+        "evidence": "Names sit over their values"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "Plain terms"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No headline; not ONS-style; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; not ONS-style; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
+      "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+        "evidence": "Term names in a sans serif"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No invented abbreviations"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "White names and light-grey values on dark navy (#101726-ish) are far above 4.5:1."
+        "evidence": "White names and light grey-blue sub-text on dark navy"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy boxes"
       }
     },
     "neutral": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "Exactly one '=' sign, followed by Revenue $96M, up 15%."
+        "evidence": "One = sign before Revenue $96M"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins are dark grey × glyphs, not arrows or lines."
+        "evidence": "× signs join the terms"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Signs sit near y=357 inside the 280-430 span of the light grey boxes."
+        "evidence": "Signs sit at mid-height of the boxes"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The result is at the right end of the same line, after the =."
+        "evidence": "Revenue to the right of = on one line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three terms repeat the same bold name plus grey one-line value at matching sizes."
+        "evidence": "Three grey boxes share bold name over grey value at equal sizes; Visits only outlined"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend are labelled in each box with their values."
+        "evidence": "Each box names its driver beside its value"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "Inputs reproduce $96M exactly; no rounding disclaimer required."
+        "answer": "n/a",
+        "evidence": "Exact product"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 x 40K x $20 = $96M, matching the shown result."
+        "evidence": "120 × 40K × $20 = $96M"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No title element; this equation is not a statistical chart, so the rule does not apply."
+        "evidence": "Names sit over their values"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "Plain terms"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No headline; not ONS-style; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
+      "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+        "evidence": "Term names in a sans serif"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No invented abbreviations"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names and #666-ish values on white/light grey exceed 4.5:1."
+        "evidence": "Near-black names and grey sub-text on pale grey"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey fill"
       }
     },
     "technical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "A single '=' leads to Revenue $96M, up 15%; no second equals sign."
+        "evidence": "One = sign before Revenue $96M"
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Joins are bold slate × signs between the boxes."
+        "evidence": "× signs join the terms"
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The signs sit at about y=353, inside the 280-420 band of the boxes."
+        "evidence": "Signs sit at mid-height of the boxes"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue is right of the = on the same line."
+        "evidence": "Revenue right of the = sign on one line"
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend all use identical bold name over lighter value text at equal sizes."
+        "evidence": "Three pale boxes share bold name over slate value at equal sizes; Visits only outlined in blue"
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each term states its name beside its figure, e.g. 'Visits / 40K a store each year, flat'."
+        "evidence": "Each box names its driver beside its value"
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The factors multiply exactly to the result, so no note is needed."
+        "answer": "n/a",
+        "evidence": "Exact product"
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 x 40K x $20 = $96M, the shown result."
+        "evidence": "120 × 40K × $20 = $96M"
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No title shown; not a statistical chart, so the rule does not apply."
+        "evidence": "Names sit over their values"
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "Plain terms"
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No headline; not ONS-style; rule cannot apply."
+        "evidence": "All text horizontal"
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
       },
-      "header-scope": {
+      "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+        "evidence": "Term names in a sans serif"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No invented abbreviations"
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and slate-grey values on #f1f3f9-ish boxes and the pale background exceed 4.5:1."
+        "evidence": "Near-black names and slate sub-text on pale blue-grey"
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a visible name"
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale fill"
       }
     }
   }

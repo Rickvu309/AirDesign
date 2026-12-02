@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
-import { directions, lineLayer } from "./line-layer.js"
+import { anchorSites, directions, lineEnds, lineLayer } from "./line-layer.js"
 
 export const connector = definePart({
   name: "connector",
@@ -13,6 +13,11 @@ export const connector = definePart({
     direction: choice(directions, "right"),
     route: choice(["straight", "elbow", "curve"], "straight"),
     label: text(""),
+    head: choice(["none", "triangle"], "none"),
+    weight: choice(["regular", "thin"], "regular"),
+    ends: choice(lineEnds, "touch"),
+    fromSite: choice(anchorSites, "direction"),
+    toSite: choice(anchorSites, "direction"),
     emphasis,
   },
   variants: emphases,
@@ -23,7 +28,14 @@ export const connector = definePart({
       emphasised: "{part.connector.weight.emphasised}",
       muted: "{part.connector.weight.muted}",
     },
-    head: "none",
+    thin: "{part.connector.weight.muted}",
+    gap: "{part.connector.gap}",
   },
-  build: ({ route, ...props }, look) => lineLayer(props, { ...look, route }),
+  build: ({ route, head, weight, ...props }, { thin, ...look }) =>
+    lineLayer(props, {
+      ...look,
+      head,
+      route,
+      weights: weight === "thin" ? { ...look.weights, default: thin } : look.weights,
+    }),
 })

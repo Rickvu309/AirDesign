@@ -1,5 +1,5 @@
 import { numberVariable, type Resolved } from "@airdesign/doom"
-import { BlockPropertyError, choice, focusIn, items, text, keysOf, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, focusIn, items, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
@@ -52,7 +52,7 @@ const standing = (dates: string, dated: boolean, state: string) =>
 const detail = (
   { dates, activities }: { readonly dates: string; readonly activities: string },
   key: string,
-  { dated, state, marker }: { readonly dated: boolean; readonly state: string; readonly marker: "bullet" | "number" },
+  { dated, state, marker }: { readonly dated: boolean; readonly state: string; readonly marker: ListMarker },
   kit: Kit,
 ): Child => {
   const line = standing(dates, dated, state)
@@ -104,7 +104,7 @@ export const phases = defineBlock({
       { min: 3, max: 10 },
     ),
     focus: text("Open in Benelux"),
-    marker: choice(["bullet", "number"], "number"),
+    marker: itemOrder("number"),
   },
   variants: [],
   build: ({ phases, focus, marker }, kit) => {

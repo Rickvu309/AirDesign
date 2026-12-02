@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
 
@@ -25,9 +25,10 @@ export const summaryBox = defineBlock({
       limit.listed,
       `two to five short points. ${split}`,
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ title, points }, kit) => {
+  build: ({ title, points, marker }, kit) => {
     if (points.length < limit.fewest || points.length > limit.most)
       throw new BlockPropertyError("points", `summary-box: give two to five points. ${split}`)
     const long = points.findIndex((point) => point.trim().split(/\s+/u).length > limit.words)
@@ -57,7 +58,14 @@ export const summaryBox = defineBlock({
           {
             sizing: { w: "fill", h: "hug", maxW: "{layout.region.summaryContent.w}" },
             children: points.map((text, at) =>
-              kit.part("list-item", { name: `Point: ${keys[at]!}`, text, size: "small", lastWords: "together" }),
+              kit.part("list-item", {
+                name: `Point: ${keys[at]!}`,
+                text,
+                size: "small",
+                lastWords: "together",
+                marker,
+                startAt: at + 1,
+              }),
             ),
           },
         ),

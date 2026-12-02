@@ -1,4 +1,4 @@
-import { choice, filled, list, picture, text } from "../block-props.js"
+import { itemOrder, choice, filled, list, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -24,9 +24,10 @@ export const pictureAndText = defineBlock({
       5,
     ),
     side: choice(["right", "left"], "right"),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ picture, header, points, side }, kit) => {
+  build: ({ picture, header, points, side, marker }, kit) => {
     const words = {
       type: "frame",
       name: "Points",
@@ -36,7 +37,9 @@ export const pictureAndText = defineBlock({
       },
       children: [
         ...(header === "" ? [] : [kit.part("header", { name: "Header", text: header })]),
-        ...(points.length === 0 ? [] : [kit.part("list-item", { name: "Point list", text: points.join("\n") })]),
+        ...(points.length === 0
+          ? []
+          : [kit.part("list-item", { name: "Point list", text: points.join("\n"), marker })]),
       ],
     } as const
     const shown = kit.part(

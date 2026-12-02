@@ -37,50 +37,22 @@ function point(name: string, cell: NonNullable<LayoutProps["cell"]>, at: "left" 
   }
 }
 
-function keyOf(kit: Kit, kinds: ReadonlySet<(typeof messageKinds)[number]>): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Message key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
+function keyOf(kit: Kit, kinds: ReadonlySet<(typeof messageKinds)[number]>) {
+  return kit.part(
+    "legend",
+    {
+      name: "Message key",
+      sampleSize: "message",
+      entries: messageKinds
+        .filter((kind) => kinds.has(kind))
+        .map((kind) => ({
+          part: "arrow",
+          words: namesOfKinds[kind],
+          props: { message: kind },
+        })),
     },
-    children: messageKinds
-      .filter((kind) => kinds.has(kind))
-      .map((kind) => {
-        const name = namesOfKinds[kind]
-        const swatch = `Swatch: ${name}`
-        return {
-          type: "frame",
-          name: `Key: ${name}`,
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-          },
-          children: [
-            {
-              type: "frame",
-              name: swatch,
-              props: {
-                box: {
-                  x: 0,
-                  y: 0,
-                  w: "{sizing.sequenceDiagram.swatch}",
-                  h: 0,
-                  rotation: 0,
-                  flipH: false,
-                  flipV: false,
-                },
-                sizing: { w: "fixed", h: "fill" },
-              },
-              children: [],
-            },
-            kit.part("arrow", { name: `${swatch} arrow`, from: swatch, to: swatch, direction: "left", message: kind }),
-            kit.part("label", { name: `Key label: ${name}`, text: name, size: "caption", fit: "hug" }),
-          ],
-        }
-      }),
-  }
+    { sizing: { w: "fill", h: "hug" } },
+  )
 }
 
 function fit({ drawn, doom }: Laid) {
@@ -198,7 +170,7 @@ export const sequenceDiagram = defineBlock({
         ? "{sizing.sequenceDiagram.arrowBand}"
         : "{sizing.sequenceDiagram.compactArrowBand}"
     const rows = [
-      "{part.lifeline.alignedHead}",
+      "{part.node.participant.height}",
       "{sizing.sequenceDiagram.headGap}",
       ...messages.flatMap(() => ["{sizing.sequenceDiagram.labelBand}", arrowBand] as const),
       "{sizing.sequenceDiagram.tail}",
@@ -259,8 +231,8 @@ export const sequenceDiagram = defineBlock({
                 },
                 children: [
                   kit.part(
-                    "lifeline",
-                    { name: `Lifeline: ${key} head`, participant: name, segment: "head" },
+                    "node",
+                    { name: `Lifeline: ${key} head`, text: name, size: "participant" },
                     {
                       sizing: { w: "fill", h: "fixed", maxW: "{sizing.sequenceDiagram.head}" },
                     },

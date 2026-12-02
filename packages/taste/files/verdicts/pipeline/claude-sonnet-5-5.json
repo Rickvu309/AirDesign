@@ -1,37 +1,37 @@
 {
   "block": "pipeline",
   "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
-  "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
+  "checklist": "sha256:4413eb1569f495841daaa3eef668c837fa03a5475422efcee7fc234614ecfce8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "pipeline-endpoints": {
         "answer": "yes",
-        "evidence": "Source Claims portal at left, Destination Claims ledger at right, Sort/Check/Review/Post steps between."
+        "evidence": "Source Claims portal enters, Sort claims processes, Destination Claims ledger receives the result."
       },
       "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Two lanes are workloads not regions; both start at Sort claims and end at Post decisions."
+        "answer": "n/a",
+        "evidence": "The split carries different workloads, not regional or copy lanes."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
-        "evidence": "Routine claims go to Check receipts, Flagged claims to Review exceptions; both converge on Post decisions."
+        "evidence": "Routine claims go to Check receipts, Flagged claims to Review exceptions, both rejoining at Post decisions."
       },
       "pipeline-read-order": {
         "answer": "yes",
-        "evidence": "All arrows run left to right in handoff order; branches step up and down then rejoin."
+        "evidence": "Arrows run left to right from Source to Destination."
       },
       "pipeline-single-level": {
         "answer": "yes",
-        "evidence": "Five stages on any route, each a single verb step."
+        "evidence": "Each box is one step and no route has more than 5 stages."
       },
       "pipeline-focus": {
         "answer": "yes",
-        "evidence": "Check receipts is the blue box and carries the note 'Match receipts to policy'."
+        "evidence": "The emphasised Check receipts box carries its own annotation 'Match receipts to policy'."
       },
       "header-present": {
         "answer": "yes",
@@ -39,89 +39,121 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states what the diagram shows (one ledger takes both claim types); not a statistical chart."
+        "evidence": "Title states that both claim types end in one ledger, which the diagram shows."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title is 7 words."
+        "evidence": "Title is 8 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Title opens with 'One ledger records', the key point."
+        "evidence": "Leads with 'One ledger records', the key point."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate title and node text on white or pale grey, well above 4.5:1."
+        "evidence": "Dark slate title on white."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node shows a bold name such as Sort claims or Post decisions."
+        "evidence": "Every node has a visible bold name such as Sort claims or Post decisions."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; all nodes are plain rectangles."
+        "answer": "n/a",
+        "evidence": "Not C4; blue fill marks the focus stage and is explained by its annotation."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; no gateways drawn."
+        "answer": "n/a",
+        "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; grey nodes with one blue emphasis."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey and on mid blue fill is clearly readable."
+        "evidence": "Dark text on pale grey and on light blue focus fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Small role words (Source, Destination, Routine claims) sit with the node they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title terms routine, flagged and ledger match the node text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Node labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light fills."
       }
     },
     "consulting": {
       "pipeline-endpoints": {
         "answer": "yes",
-        "evidence": "Labelled Source Claims portal and Destination Claims ledger bound the flow."
+        "evidence": "Source Claims portal to Destination Claims ledger with processing between."
       },
       "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Two lanes are workloads; shared input Sort claims and shared output Post decisions are clear."
+        "answer": "n/a",
+        "evidence": "Branches are workload types, not regions or copies."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
-        "evidence": "Routine claims and Flagged claims are named on their lanes and converge at Post decisions."
+        "evidence": "Routine claims and Flagged claims routes are labelled and converge at Post decisions."
       },
       "pipeline-read-order": {
         "answer": "yes",
-        "evidence": "Arrows go left to right throughout."
+        "evidence": "Left-to-right arrows."
       },
       "pipeline-single-level": {
         "answer": "yes",
-        "evidence": "Five stages per route, one action each."
+        "evidence": "One step per box, at most 5 stages on a route."
       },
       "pipeline-focus": {
         "answer": "yes",
-        "evidence": "Check receipts is highlighted in periwinkle and annotated 'Match receipts to policy'."
+        "evidence": "Blue emphasised box states 'Check receipts / Match receipts to policy'."
       },
       "header-present": {
         "answer": "yes",
@@ -129,167 +161,109 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the point, one ledger for both claim types."
+        "evidence": "Title states that one ledger takes both claim types."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "7 words."
+        "evidence": "8 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with 'One ledger records'."
+        "evidence": "Key point 'One ledger records' comes first."
       },
       "header-statistical-context": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white."
+        "evidence": "Dark title on white."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each box carries a bold name."
+        "evidence": "Each node shows a bold name."
       },
       "node-type": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-responsibility": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-technology": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; plain rectangles."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-gateway": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; grey nodes plus one blue emphasis."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on light grey and on periwinkle fill."
+        "evidence": "Dark text on light grey and periwinkle focus fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role words sit inside the node they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Node and title wording agree."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Node labels are sans serif although the title is serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on light."
       }
     },
     "editorial": {
       "pipeline-endpoints": {
         "answer": "yes",
-        "evidence": "Source Claims portal in, Destination Claims ledger out."
+        "evidence": "Claims portal to Claims ledger with Sort claims and Post decisions between."
       },
       "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Two workload lanes share Sort claims input and Post decisions output."
+        "answer": "n/a",
+        "evidence": "Branches are workload types."
       },
       "pipeline-branch-meaning": {
         "answer": "yes",
-        "evidence": "Routine claims and Flagged claims labelled on each lane, rejoin at Post decisions."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "All handoffs read left to right."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "Five stages on each route."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Terracotta box for Check receipts with the annotation 'Match receipts to policy'."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title on cream background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the point of the diagram."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key idea 'One ledger records' comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black title on cream."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; beige nodes with one terracotta emphasis."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and on salmon fill reads clearly."
-      }
-    },
-    "midnight": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal and Destination Claims ledger at the ends."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Lanes split from Sort claims and merge at Post decisions."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Lane boxes labelled Routine claims and Flagged claims; they converge."
+        "evidence": "Routine and Flagged branches named and merged at Post decisions."
       },
       "pipeline-read-order": {
         "answer": "yes",
@@ -297,255 +271,473 @@
       },
       "pipeline-single-level": {
         "answer": "yes",
-        "evidence": "Five stages per route."
+        "evidence": "One step per box, 5 stages at most."
       },
       "pipeline-focus": {
         "answer": "yes",
-        "evidence": "Lighter blue bordered Check receipts box with 'Match receipts to policy'."
+        "evidence": "Salmon focus box is annotated 'Check receipts / Match receipts to policy'."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White title on dark navy."
+        "evidence": "Serif title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the diagram's point."
+        "evidence": "States one ledger records both claim types."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "7 words."
+        "evidence": "8 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with 'One ledger records'."
+        "evidence": "Opens with the key point."
       },
       "header-statistical-context": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on near-black navy."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a bold white name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; dark nodes with one blue emphasis."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and on mid-blue emphasis fill is high contrast."
-      }
-    },
-    "neutral": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source and Destination nodes named at the ends."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Shared input Sort claims, shared output Post decisions, lanes named."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine claims and Flagged claims are labelled and converge."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "All arrows progress left to right."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "Five stages per route."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Blue Check receipts box with the 'Match receipts to policy' line."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the point."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key idea first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; grey nodes with one blue emphasis."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey and light blue fill."
-      }
-    },
-    "technical": {
-      "pipeline-endpoints": {
-        "answer": "yes",
-        "evidence": "Source Claims portal to Destination Claims ledger, with processing between."
-      },
-      "pipeline-parallel": {
-        "answer": "yes",
-        "evidence": "Both lanes leave Sort claims and rejoin at Post decisions."
-      },
-      "pipeline-branch-meaning": {
-        "answer": "yes",
-        "evidence": "Routine claims versus Flagged claims named in the lane boxes; they converge."
-      },
-      "pipeline-read-order": {
-        "answer": "yes",
-        "evidence": "Left to right arrows throughout."
-      },
-      "pipeline-single-level": {
-        "answer": "yes",
-        "evidence": "Five stages per route."
-      },
-      "pipeline-focus": {
-        "answer": "yes",
-        "evidence": "Darker blue Check receipts box with 'Match receipts to policy'."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the diagram's point."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'One ledger records'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on off-white."
+        "evidence": "Dark title on cream."
       },
       "node-name": {
         "answer": "yes",
         "evidence": "Every node has a bold name."
       },
       "node-type": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-responsibility": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-technology": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-shape": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not C4."
       },
       "node-gateway": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; grey nodes with one blue emphasis."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale grey and mid-blue fill."
+        "evidence": "Dark text on beige and salmon fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role words are inside the node they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Node labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on beige passes."
+      }
+    },
+    "midnight": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Source Claims portal to Destination Claims ledger, processing steps between."
+      },
+      "pipeline-parallel": {
+        "answer": "n/a",
+        "evidence": "Branches are workload types."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine and Flagged routes labelled and rejoined at Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Left-to-right arrows."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "One step per box, 5 stages at most."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Blue-outlined box reads 'Check receipts / Match receipts to policy'."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States that one ledger records both claim types."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node named in bold white."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark and mid-blue fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role words are inside their nodes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy passes."
+      }
+    },
+    "neutral": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Source Claims portal to Destination Claims ledger with steps between."
+      },
+      "pipeline-parallel": {
+        "answer": "n/a",
+        "evidence": "Branches are workload types."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine and Flagged routes labelled, merging at Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Arrows run left to right."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "One step per box, 5 stages at most."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Blue focus box carries 'Match receipts to policy'."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Sans title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States that one ledger takes both claim types."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node has a bold name."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey and light blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role words sit inside their nodes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on light passes."
+      }
+    },
+    "technical": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Source Claims portal in, Claims ledger out, steps between."
+      },
+      "pipeline-parallel": {
+        "answer": "n/a",
+        "evidence": "Branches are workload types."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine and Flagged routes labelled, converging at Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Left to right."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "One step per box, 5 stages at most."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Blue-outlined box annotated 'Match receipts to policy'."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Navy title top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States that one ledger takes both claim types."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title on near-white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node named."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale and steel-blue fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role words sit in their nodes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on light passes."
       }
     }
   }

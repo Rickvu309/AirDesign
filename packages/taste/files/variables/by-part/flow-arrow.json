@@ -1,4 +1,8 @@
 {
   "part.flow-arrow.length": "{sizing.marker}",
-  "part.flow-arrow.breadth": "{sizing.marker.small}"
+  "part.flow-arrow.breadth": "{sizing.marker.small}",
+  "part.flow-arrow.weight.default": "{part.arrow.weight.default}",
+  "part.flow-arrow.weight.emphasised": "{part.arrow.weight.emphasised}",
+  "part.flow-arrow.weight.muted": "{part.arrow.weight.muted}",
+  "part.flow-arrow.gap": "{part.arrow.gap}"
 }

@@ -1,13 +1,20 @@
 import { textFromMarkdown } from "@airdesign/doom"
 
-import { emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { aligns, textLayer } from "./text-layer.js"
 
 export const tag = definePart({
   name: "tag",
   group: "annotation",
   tier: "simple",
-  props: { name: text("Tag"), text: text("Tag"), emphasis },
+  props: {
+    name: text("Tag"),
+    text: text("Tag"),
+    emphasis,
+    appearance: choice(["pill", "inline"], "pill"),
+    align: choice(aligns, "left"),
+  },
   variants: emphases,
   settings: {
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
@@ -15,8 +22,10 @@ export const tag = definePart({
     across: "{part.tag.inset.x}",
     down: "{part.tag.inset.y}",
     radius: "{part.tag.radius}",
+    inline: { style: "caption" },
   },
-  build: ({ name, text: words, emphasis }, { fills, inks, across, down, radius }) => {
+  build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, inline }) => {
+    if (appearance === "inline") return textLayer({ name, text: words, emphasis, align }, inline)
     const written = textFromMarkdown(words, "label")
     return {
       type: "shape",

@@ -1,4 +1,13 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -54,7 +63,14 @@ const anchor = (name: string): LayoutFrame => ({
   children: [],
 })
 
-function bone(kit: Kit, category: Category, key: string, column: number, above: boolean): readonly Child[] {
+function bone(
+  kit: Kit,
+  category: Category,
+  key: string,
+  column: number,
+  above: boolean,
+  marker: ListMarker,
+): readonly Child[] {
   const said = causesOf(category)
   const causes = said.length === 0 ? [noneFound] : said
   const causeKeys = keysOf(causes)
@@ -77,11 +93,18 @@ function bone(kit: Kit, category: Category, key: string, column: number, above: 
             size: "caption",
             emphasis: "muted",
           })
-        : kit.part("list-item", { name: `Cause: ${key}: ${causeKeys[at]!}`, text: cause, size: "caption" }),
+        : kit.part("list-item", {
+            name: `Cause: ${key}: ${causeKeys[at]!}`,
+            text: cause,
+            size: "caption",
+            marker,
+            startAt: at + 1,
+          }),
     ),
     "hug",
   )
-  const line = kit.part("leader-line", {
+  const line = kit.part("branch", {
+    route: "straight",
     name: `Bone: ${key}`,
     from: `Category: ${key}`,
     to: `Joint ${String(column + 1)}`,
@@ -114,9 +137,10 @@ export const fishbone = defineBlock({
       "With two categories, argue from the causes to the result with a cause and effect block; past six, merge neighbouring categories or split the effect into two diagrams",
     ),
     note: text("Possible causes, untested"),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ effect, categories, note }, kit) => {
+  build: ({ effect, categories, note, marker }, kit) => {
     if (effect.trim() === "")
       throw new BlockPropertyError("effect", "fishbone: state the effect in the head, with its number")
     const given = checked(categories)
@@ -159,7 +183,9 @@ export const fishbone = defineBlock({
       },
       children: [
         ...joints,
-        ...given.flatMap((category, at) => bone(kit, category, keys[at]!, at < across ? at : at - across, at < across)),
+        ...given.flatMap((category, at) =>
+          bone(kit, category, keys[at]!, at < across ? at : at - across, at < across, marker),
+        ),
         kit.part(
           "node",
           { name: "Effect", text: effect, size: "detail", emphasis: "emphasised" },

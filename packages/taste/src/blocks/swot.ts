@@ -1,4 +1,4 @@
-import { BlockPropertyError, text, counts as itemCounts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, text, counts as itemCounts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -52,9 +52,11 @@ export const swot = defineBlock({
       "Port volume up 6% a year\nTwo rivals up for sale\nGrants for new trucks",
     ),
     threats: groupProperty("Threats", "Diesel up 18% this year\nA national rival nearby\nA 7,000-driver shortage"),
+    marker: itemOrder(),
   },
   variants: [],
   build: (props, kit, form) => {
+    const { marker } = props
     const words = wordSizes[form]
     const cells = groups.map(({ property, title }): Child => {
       const lines = pointsIn(property, props[property])
@@ -66,7 +68,7 @@ export const swot = defineBlock({
           children: [
             lines.length === 0
               ? kit.part("caption", { name: `${title} none`, text: none, emphasis: "muted" })
-              : kit.part("list-item", { name: `${title} points`, text: lines.join("\n"), size: words }),
+              : kit.part("list-item", { name: `${title} points`, text: lines.join("\n"), size: words, marker }),
           ],
         },
       )
@@ -80,7 +82,9 @@ export const swot = defineBlock({
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
-        ...(props.subject === "" ? [] : [kit.part("kicker", { name: "Subject", text: props.subject })]),
+        ...(props.subject === ""
+          ? []
+          : [kit.part("header", { size: "eyebrow", name: "Subject", text: props.subject })]),
         {
           type: "frame",
           name: "Groups",

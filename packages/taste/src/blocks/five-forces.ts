@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }
@@ -69,8 +69,10 @@ export const fiveForces = defineBlock({
     substitutes: evidence("Few direct rail routes"),
     substitutesRating: pressureRating("weak"),
     strongest: choice(["", ...forces.map(({ field }) => field)], "buyers"),
+    marker: itemOrder(),
   },
   build: (props, kit) => {
+    const { marker } = props
     const assessments = forces.map((force) => {
       const points = linesOf(props[force.field])
       if (points.length > limits.evidence)
@@ -130,23 +132,31 @@ export const fiveForces = defineBlock({
               const titleHasRating = detailed && assessed
               const evidence = titleHasRating ? points : [`${word}: ${driver}`, ...support]
               return kit.part(
-                "panel",
+                "node",
                 {
                   name: title,
-                  title: titleHasRating ? `${title} · ${ratingText}` : title,
-                  density: "compact",
+                  text: titleHasRating ? `${title} · ${ratingText}` : title,
+                  treatment: "panel",
                   emphasis: strongest ? "emphasised" : "default",
                 },
                 {
                   sizing: fill,
                   cell: { row, col },
                   children: [
-                    kit.part("label", {
-                      name: `${title} rating`,
-                      text: assessed ? evidence.join("\n") : "To be assessed",
-                      size: "caption",
-                      emphasis: assessed ? "default" : "muted",
-                    }),
+                    assessed
+                      ? kit.part("list-item", {
+                          name: `${title} rating`,
+                          marker,
+                          text: evidence.join("\n"),
+                          size: "caption",
+                          spacing: "compact",
+                        })
+                      : kit.part("label", {
+                          name: `${title} rating`,
+                          text: "To be assessed",
+                          size: "caption",
+                          emphasis: "muted",
+                        }),
                   ],
                 },
               )

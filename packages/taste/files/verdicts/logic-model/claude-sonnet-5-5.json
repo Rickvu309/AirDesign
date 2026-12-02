@@ -1,281 +1,233 @@
 {
   "block": "logic-model",
-  "definition": "sha256:a221e706edd5fd362152a0320979ffc2649c45288f32d2002510bba07225f197",
-  "checklist": "sha256:4ea9037a299bfecb562fb1661ab1d61863b70cd6b5d9dcfdb480e457e7a16653",
+  "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+  "checklist": "sha256:e463cc210cca093743018626ed18ebbc5b8b7444efc724520c1f62a35d8f1a68",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Columns run Inputs, Activities, Outputs, Outcomes, Impact left to right."
+        "evidence": "Left to right: Inputs, Activities, Outputs, Outcomes, then Impact."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "'Planned work' and 'Intended results' group labels, results columns in blue."
+        "evidence": "'Planned work' bracket sits over the pale Inputs/Activities boxes; 'Intended results' sits over the solid blue-headed Outputs/Outcomes/Impact boxes."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Outputs: home energy plans, insulated homes; Outcomes: less heat loss, lower bills."
+        "evidence": "Outputs hold 'Home energy plans' and 'Insulated homes'; Outcomes hold 'Less heat loss' and 'Lower heating bills'."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows link each column to the next."
+        "evidence": "Arrows join each stage to the next, so the chain reads as if-then from inputs to impact."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Assumptions sit in a separate full-width box under the columns."
+        "evidence": "'Assumptions' is a full-width box below and apart from the five stage columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "Each column has at most two short entries."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title 'Retrofit grants aim to cut fuel poverty'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the programme aim shown; not a statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject 'Retrofit grants' first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "No stage has more than two short entries; there are no branches."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate title on white; white on strong blue headers."
+        "evidence": "Dark title on white; blue 'Intended results' and slate 'Planned work' on white are above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage match: noun pairs in Inputs/Outputs, verb phrases 'Advise owners' / 'Fund insulation', 'Less heat loss' / 'Lower heating bills'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked; stage order is shown by arrows."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Stage entries use plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a stage heading such as 'Inputs'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white inside every box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each column heading sits directly over its own entries."
+        "evidence": "Stage headings Inputs, Activities, Outputs, Outcomes, Impact name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like Energy advisers, Assess homes; no jargon variance."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; all fit on one line."
+        "evidence": "Title 'fuel poverty' matches the Impact entry 'Less fuel poverty'."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on strong blue and dark text on white and pale grey."
+        "evidence": "White headings on mid-blue (about 6:1) and dark headings on pale grey."
       }
     },
     "consulting": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Inputs through Impact in order left to right."
+        "evidence": "Inputs, Activities, Outputs, Outcomes, Impact run left to right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Planned work versus Intended results labels and blue-filled result columns."
+        "evidence": "'Planned work' over pale boxes and 'Intended results' over solid blue-headed boxes separate work from results."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Plans and insulated homes under Outputs; heat loss and bills under Outcomes."
+        "evidence": "'Home energy plans', 'Insulated homes' under Outputs; 'Less heat loss', 'Lower heating bills' under Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows join every adjacent column."
+        "evidence": "Arrows link each stage to the next."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Assumptions in own box below the columns."
+        "evidence": "Full-width 'Assumptions' box sits apart below the stage columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "One or two short entries per column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the aim the model shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Retrofit grants'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "At most two short entries per stage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white; white on saturated blue headers."
+        "evidence": "Near-black serif title on white; bright blue 'Intended results' is about 5.6:1 and grey 'Planned work' above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage use matching forms."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Stage headings introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headings sit on their columns."
+        "evidence": "Stage headings name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "'Fuel poverty' appears in the title and in Impact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Column labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on bright blue is about 5:1 or better; body text near-black."
+        "evidence": "White headings on bright blue about 5.6:1; dark headings on light grey."
       }
     },
     "editorial": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Five columns in order Inputs to Impact."
+        "evidence": "Inputs, Activities, Outputs, Outcomes, Impact left to right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Beige planned columns versus terracotta result columns, with group labels."
+        "evidence": "'Planned work' over beige boxes, 'Intended results' over rust-headed boxes."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Products under Outputs, changes under Outcomes."
+        "evidence": "Direct products in Outputs, changes in Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows between all columns."
+        "evidence": "Arrows join each stage to the next."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Separate Assumptions box beneath."
+        "evidence": "Separate full-width 'Assumptions' box below the columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "Max two entries per column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title on cream."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title gives the programme aim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "At most two short entries per stage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on cream; white on rust headers is above 4.5:1."
+        "evidence": "Dark serif title on cream; rust 'Intended results' and brown-grey 'Planned work' are above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage match in form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Stage headings introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each heading labels its column."
+        "evidence": "Stage headings name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names."
+        "evidence": "'Fuel poverty' appears in the title and in Impact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None used."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on rust and dark text on cream both readable; 'Intended results' rust on cream ok."
+        "evidence": "White headings on rust about 5.9:1; dark headings on beige."
       }
     },
     "midnight": {
@@ -285,267 +237,219 @@
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Dark planned columns versus bright blue result columns."
+        "evidence": "'Planned work' over dark navy boxes, 'Intended results' over periwinkle-headed boxes."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Outputs hold plans and homes; Outcomes hold lower heat loss and bills."
+        "evidence": "'Insulated homes' under Outputs; 'Lower heating bills' under Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows connect each stage."
+        "evidence": "Light arrows connect each stage to the next."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Assumptions box separate under the stage columns."
+        "evidence": "Separate full-width 'Assumptions' box below the columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "Two short entries at most."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title on dark navy."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the aim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "At most two short entries per stage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on near-black; dark text on light blue headers."
+        "evidence": "White title on near-black navy; periwinkle 'Intended results' and grey 'Planned work' are above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage match in form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Stage headings introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headings tied to their columns."
+        "evidence": "Stage headings name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels."
+        "evidence": "'Fuel poverty' appears in the title and in Impact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light text on dark; navy on light blue headers; grey 'Planned work' still readable."
+        "evidence": "Dark navy headings on periwinkle (about 7:1); white headings on dark navy."
       }
     },
     "neutral": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Left to right from Inputs to Impact."
+        "evidence": "Inputs, Activities, Outputs, Outcomes, Impact left to right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Grey planned columns versus blue results columns with group labels."
+        "evidence": "'Planned work' over pale boxes and 'Intended results' over blue-headed boxes."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Outputs are plans and insulated homes; outcomes are changes for households."
+        "evidence": "Direct products in Outputs, changes in Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows between columns."
+        "evidence": "Arrows join each stage to the next."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Own box beneath the columns."
+        "evidence": "Separate full-width 'Assumptions' box below the columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "At most two entries per column."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the aim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "At most two short entries per stage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on white; white on blue headers."
+        "evidence": "Black title on white; blue 'Intended results' and grey 'Planned work' above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage match in form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Stage headings introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headings on their columns."
+        "evidence": "Stage headings name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels."
+        "evidence": "'Fuel poverty' appears in the title and in Impact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on blue headers and dark body text on white."
+        "evidence": "White headings on blue about 6:1; dark headings on light grey."
       }
     },
     "technical": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Five columns in order Inputs to Impact."
+        "evidence": "Inputs, Activities, Outputs, Outcomes, Impact left to right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Planned work and Intended results labels, navy result headers."
+        "evidence": "'Planned work' over pale boxes and 'Intended results' over navy-headed boxes."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Outputs list products; Outcomes list changes."
+        "evidence": "Direct products in Outputs, changes in Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Arrows between each pair."
+        "evidence": "Arrows join each stage to the next."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Assumptions box separate below."
+        "evidence": "Separate full-width 'Assumptions' box below the columns."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "One or two short entries each."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the aim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
+        "evidence": "At most two short entries per stage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on off-white; white on deep blue headers."
+        "evidence": "Dark navy title on near-white; blue 'Intended results' and slate 'Planned work' above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each stage match in form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Entries within a stage are unranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Stage headings introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headings sit on their columns."
+        "evidence": "Stage headings name each column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels."
+        "evidence": "'Fuel poverty' appears in the title and in Impact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on deep blue, dark on off-white; strong contrast."
+        "evidence": "White headings on deep blue about 8:1; dark headings on pale grey."
       }
     }
   }

@@ -1,0 +1,576 @@
+{
+  "block": "value-chain",
+  "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+  "checklist": "sha256:797ff992fd20776811d560aaa6f7a7eb5328a049b1c2495c2d0002dc92ebe757",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "The chain starts at Growing, proceeds through Exporting and Roasting, and ends at Retailing to cafés and households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four labeled chevrons form the chain."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "The chevrons are the same height in a single row with each tip facing the next stage."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Every price share and bullet pair begins beneath its own stage and fits within its bounds."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "One pale band above all four chevrons contains fair-trade certification and bean tracing."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "The four stages respectively show 10%, 6%, 24% and 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting and Retailing use parallel gerunds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stage labels sit in their chevrons and each price share is directly below the stage it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Growing and Roasting match grow and roast in the supporting bullets, and the remaining stages use direct trade terms."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The stage text labels a value-chain diagram without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit has short stage names without chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chevrons show order and are not horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The coffee chain is not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stage labels are spelled out in a value-chain diagram without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text sits on light blue chevrons, white on dark blue Retailing, and dark percentages on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All stage bullets use actor plus present-tense action, as in Traders sell and Co-ops sell."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The arrows order the stages but the two examples under each stage are unranked alternatives."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each pair of examples uses ordinary dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The stage name and its bold price share precede each pair of examples."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The lists are stage details within a value chain without a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends on a word such as farms, brokers or households without a trailing separator."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain dots mark the bullets and no icons lead them."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark list text is on a near-white slide."
+      }
+    },
+    "consulting": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting and Retailing track beans from farms to cups and bags sold to customers."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "The row contains four named stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "The four equally high chevrons run left to right with tips aligned toward the next notch."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "The price share and examples below each chevron stay in their own column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Fair-trade certification and bean tracing share a gray band over the complete row."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "All four stages carry a price-share label, including the highlighted Retailing stage at 60%."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "The four stage names are single-word gerunds for successive coffee activities."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each centered name labels one chevron, and the price percentage below it aligns to the same stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Growing is described with grow, Roasting with roast, and retail sales are described as shops selling bags and cafés serving cups."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels belong to a diagram of stages without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The chain presents four stage names with no chart category text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chevron widths do not depict data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a coffee value chain without a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business diagram uses full stage labels such as Exporting."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark stage labels contrast with pale periwinkle, white Retailing contrasts with vivid blue, and percent labels are dark on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets each name who does the work and what they do, such as Smallholders grow and Estates grow."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The chevrons, rather than the examples beneath them, express the sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each unranked example is introduced by a round dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting and Retailing each introduce their own bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style list is indicated in the coffee chain."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The descriptions have no trailing commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "All markers are plain bullets and there are no item icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The stage bullets are dark text on white."
+      }
+    },
+    "editorial": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "The row follows coffee from farms through exporters and roasters to shops and cafés serving customers."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four labeled stages appear between the left edge and the rust Retailing chevron."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "The four peach and rust chevrons line up at the same height with right-pointing tips."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Shares and examples stay under their matching chevrons, including the wrapped roasting bullet."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "A full-width cream band carries the two cross-stage activities above the chain."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "The share labels under Growing, Exporting, Roasting and Retailing are 10%, 6%, 24% and 60%."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Growing through Retailing are all single gerunds naming coffee stages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is centered in its own chevron and the bold percent directly beneath names that stage's share."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The supporting copy describes the same activities as the labels, including growing, roasting and selling the coffee."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels are for value-chain stages without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories in the stage sequence."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The arrow shapes do not represent horizontal bar values."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This coffee diagram has no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stage labels are full words in a value-chain diagram without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark type contrasts with peach arrows and cream, and white Retailing contrasts with its dark rust arrow."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The two entries beneath each stage share the actor-and-action form, as in Specialists roast and Commercial roasters blend."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bullets give parallel examples within stages with no rank or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both examples under each arrow use dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The named stages and associated price shares identify each list of examples."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The examples are bullets within a coffee value chain without GOV.UK list styling."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Even when an item wraps, it ends without a trailing conjunction, comma or semicolon."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The entries use standard dots with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The list text is near-black on the warm off-white background."
+      }
+    },
+    "midnight": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing at left leads through Exporting and Roasting to Retailing, which names cups served and bags sold to households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "There are four distinct labeled chevrons."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "All four chevrons align at the same height and point to the right along the chain."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "The wrapped Growing and Roasting examples stay below and within their own stage widths, as do the other details."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "One dark band above the entire row identifies fair-trade certification and bean tracing as applying to every stage."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage has a bold price share directly below, from 10% for Growing to 60% for Retailing."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "The labels Growing, Exporting, Roasting and Retailing all use gerunds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The stage labels are centered inside their arrows and all shares sit in the corresponding detail column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The descriptions use the same plain activities as the labels, including growing on farms and roasting single origins."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The text labels stages of a value chain without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category names appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chevrons indicate sequence without any horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The coffee value chain is not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The value-chain stage names are full words and the exhibit is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white labels appear on dark blue chevrons and on navy, with dark Retailing on light blue."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The examples name an actor and a present-tense action in every case, including Cafés brew and Shops sell."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Stage arrows show the sequence while the examples within each stage have no order or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White dots mark every example, including those wrapping to a second line."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The arrow title and share line introduce the bullets in each column."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The examples are bullets in a value-chain diagram without a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The examples end on full words without trailing separators or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list markers are ordinary dots and no item icons appear."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white examples contrast with the deep navy background."
+      }
+    },
+    "neutral": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Coffee proceeds from Growing through Exporting and Roasting to Retailing, with the last bullets showing service and sale to end users."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "The row has four named stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Four aligned chevrons form a horizontal row with the arrowheads facing the subsequent stages."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each price label and two bullets align below their own stage and even the wrapped Roasting line fits within its width."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "The gray Across every stage band spans all four arrows and contains certification and tracing."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage has its own share of the price printed below, in order 10%, 6%, 24% and 60%."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four names are single-word gerunds representing successive stages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stage name is centered in one chevron and the share is the first line in that stage's detail column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The examples explain each label with plain terms, such as growing on farms and roasting or blending beans."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The value-chain arrows have diagram labels without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit has short stage names and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The arrows have constant size and there are no horizontal chart bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government data chart appears."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The diagram uses complete stage names in a business value chain."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale periwinkle and white Retailing on cobalt give clear contrast. Percentages are dark on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each example is a present-tense statement beginning with the actor, such as Traders sell and Co-ops sell."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The examples are unranked and unordered within the chevron stages."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All eight examples begin with dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A stage label and bold share line introduce the examples beneath each chevron."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullets are attached to stages, with no GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullet text ends without a trailing conjunction or separator."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The eight bullets have dot markers and no item icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The examples use very dark text against white."
+      }
+    },
+    "technical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "The coffee goes in order from Growing to Exporting, Roasting and Retailing, ending in cafés and sales to households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages occupy the chevron row."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height arrows sit in one row and point right at the next stage."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each price share and pair of bullets falls under its matching arrow and text wraps within the Growing and Roasting widths."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "The separate band for certification and bean tracing spans all four stages at the top."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "The four price labels allocate 10% to Growing, 6% to Exporting, 24% to Roasting and 60% to Retailing."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Each stage is named with a gerund, from Growing to Retailing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The chevrons carry their own centered names, and each share label starts below its corresponding chevron."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The detail text matches the stage meanings with grow, sell via brokers, roast or blend, and sell to households."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "These are stage labels in a value-chain diagram without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The equal-size chevrons show sequence rather than horizontal bar values."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a coffee value chain without a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The diagram's stage names are written in full and it does not depict a technical system."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels are on light blue-gray chevrons, white Retailing is on dark blue, and the shares are dark on pale blue-gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each example gives a named actor and present-tense action, such as Smallholders grow and Estates grow."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The stage order is in the chevrons and the examples underneath have no order or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dots lead every example, including the two wrapped items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each pair of examples follows the named stage and corresponding price share."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style list is presented among the stage details."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All bullet items end on their final words with no trailing separators or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are standard bullet dots and no icons on the examples."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bullet text appears against the very pale blue-gray slide background."
+      }
+    }
+  }
+}

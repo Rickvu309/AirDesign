@@ -1,0 +1,217 @@
+{
+  "block": "process-flow",
+  "variant": "chevron",
+  "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
+  "checklist": "sha256:0218efa81efa295a8849d3444135f7ad61ae3e0b67bf69589a32c8a87b4392b0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons: Collect samples to Release report"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Samples must be collected, logged, tested, verified, then released in that order"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons point and read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Verb-plus-noun imperatives (Collect samples, Log samples, Run tests…) each on one line"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the solid dark blue chevron, earlier steps a mid blue tint, later steps pale but dark text still legible"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Steps are linked only by abutting chevrons, one style"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons share one row at the same height, each touching the next"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Each detail line sits directly under its own chevron, within its width"
+      }
+    },
+    "consulting": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Collect, log, test, verify, release must follow in order"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons point and read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "All headings are imperative verb plus noun and fit on one line"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the vivid blue chevron; completed steps in pale periwinkle; pending steps light grey with dark legible text"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One link style only"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons on one row at equal height, abutting"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevrons within width"
+      }
+    },
+    "editorial": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Steps follow a fixed order from collecting to releasing"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Imperative verb plus noun headings on one line each"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the rust chevron with white text; completed steps salmon; pending steps pale beige with dark legible text"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One link style only"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons on one row at equal height"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevrons; Draw water at each outlet ends at about x=431, inside its step"
+      }
+    },
+    "midnight": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Steps follow a fixed order"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Imperative verb plus noun headings, one line each"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the bright blue chevron; completed steps mid navy-blue; pending steps dark navy yet with white legible text"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One link style only"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons on one row at equal height, abutting"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevrons within width"
+      }
+    },
+    "neutral": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Steps follow a fixed order"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Imperative verb plus noun headings, one line each"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the strong blue chevron; earlier steps lavender; later steps very pale grey with dark legible text"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One link style only"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons on one row at equal height"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevrons within width"
+      }
+    },
+    "technical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons"
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Steps follow a fixed order"
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All chevrons read left to right"
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Imperative verb plus noun headings, one line each"
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Run tests is the deep blue chevron; earlier steps steel blue; later steps pale with dark legible text"
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "One link style only"
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "Five chevrons on one row at equal height"
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevrons; wrapped lines stay inside each step's width"
+      }
+    }
+  }
+}

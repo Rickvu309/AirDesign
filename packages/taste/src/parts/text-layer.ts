@@ -2,7 +2,7 @@ import { type Para, type Span, type Text, type TextStyleName, textFromMarkdown }
 
 import type { Emphasis } from "../block-props.js"
 import { joinLastWords } from "../last-words.js"
-import type { TemplateNode } from "../block-tree.js"
+import type { TemplateNode, TemplateProps } from "../block-tree.js"
 import type { beside } from "./beside.js"
 
 export const aligns = ["left", "center", "right"] as const
@@ -23,7 +23,7 @@ export type TextLook = {
   readonly para?: {
     readonly list: NonNullable<Para["list"]>
     readonly startAt?: number
-    readonly spaceAfter: `{${string}}`
+    readonly spaceAfter: `{${string}}` | 0
   }
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
@@ -40,6 +40,32 @@ type Beside = ReturnType<typeof beside> & { readonly hug: boolean }
 export const textLayer = (words: Words, look: TextLook): TemplateNode => written(words, look)
 
 export const textBeside = (words: Words, look: TextLook, placed: Beside): TemplateNode => written(words, look, placed)
+
+type Written = Exclude<NonNullable<TemplateProps["text"]>, string>
+
+export function textAfter(first: Written, next: Written): Written {
+  if (first.chars === "") return next
+  const offset = first.chars.length + 1
+  const chars = `${first.chars}\n${next.chars}`
+  return {
+    ...first,
+    chars,
+    paras: [...first.paras, ...next.paras],
+    spans:
+      first.spans.length + next.spans.length === 0
+        ? []
+        : [
+            ...(first.spans.length === 0 ? [{ end: first.chars.length }] : first.spans),
+            { end: offset },
+            ...(next.spans.length === 0
+              ? [{ end: chars.length }]
+              : next.spans.map((span) => ({
+                  ...span,
+                  end: typeof span.end === "number" ? offset + span.end : chars.length,
+                }))),
+          ],
+  }
+}
 
 function written({ name, text, emphasis, align = "left" }: Words, look: TextLook, placed?: Beside): TemplateNode {
   const parsed = textFromMarkdown(text, look.style)

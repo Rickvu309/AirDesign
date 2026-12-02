@@ -104,10 +104,11 @@ function step(
               kit.part("header", { name: `Name: ${key}`, text: name, size: "smaller" }),
             ],
           },
-          kit.part("label", {
+          kit.part("caption", {
             name: `Description: ${key}`,
             text: description.trim() === "" ? toBeDefined : description,
-            size: "caption",
+            size: "compact",
+            ink: "inherit",
           }),
           ...standingOf(kit, key, at, marked),
         ],

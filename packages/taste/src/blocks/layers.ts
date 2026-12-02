@@ -115,7 +115,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
             cell: { row: 0, col: 0 },
             layout: { mode: "column", gap: 0, padding: { ...none, r: "{gap.group}" }, align: "center-left" },
           },
-          children: [kit.part("header", { name: `Band name: ${key}`, text: name, size: "small" })],
+          children: [kit.part("label", { name: `Band name: ${key}`, text: name, size: "heading-compact" })],
         },
         middle(`Held: ${key}`, held, { row: 0, col: 1 }),
         ...(gives.trim() === ""

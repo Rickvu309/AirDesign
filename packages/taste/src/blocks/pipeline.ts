@@ -100,7 +100,7 @@ export const pipeline = defineBlock({
       return at < join ? at : at + Math.max(0, count - main.length)
     }
     const line = (from: string, to: string, label = "") =>
-      kit.part("arrow", { name: `${from} → ${to}`, from, to, label })
+      kit.part("flow-arrow", { name: `${from} → ${to}`, from, to, label })
     const mainKeys = keys.slice(0, main.length)
     const otherKeys = branch ? [keys[start]!, ...keys.slice(main.length), keys[join]!] : []
     return {
@@ -155,6 +155,7 @@ export const pipeline = defineBlock({
                 {
                   name: keys[at]!,
                   text: name || "Not yet known",
+                  textPart: "label",
                   context,
                   does: note?.trim() ?? "",
                   size: "detail",

@@ -112,7 +112,9 @@ export const conceptMap = defineBlock({
       if (Math.abs(step) > 1) refuse("links", `keep "${from}" to "${to}" in the same or neighbouring ranks`)
       const direction =
         step === 0 ? (rows[rank]!.indexOf(one) < rows[rank]!.indexOf(two) ? "right" : "left") : step > 0 ? "down" : "up"
-      return kit.part("arrow", {
+      return kit.part("connector", {
+        route: "elbow",
+        head: "triangle",
         name,
         from: start,
         to: end,

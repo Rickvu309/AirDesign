@@ -1,4 +1,14 @@
-import { BlockPropertyError, filled, gridMost, keysOf, picture, records, text, counts } from "../block-props.js"
+import {
+  itemOrder,
+  BlockPropertyError,
+  filled,
+  gridMost,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { ratingLevels } from "../parts/rating.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
@@ -59,9 +69,10 @@ export const vendorShortlist = defineBlock({
       ],
       { min: 1, max: gridMost.rows },
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ title, subtitle, vendors }, kit) => {
+  build: ({ title, subtitle, vendors, marker }, kit) => {
     if (vendors.length < 2 || vendors.length > rules.most)
       throw new BlockPropertyError(
         "vendors",
@@ -91,7 +102,7 @@ export const vendorShortlist = defineBlock({
           kit.part("header", { name: "Heading", text: name, size: "smaller" }),
         ],
       },
-      kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption" }),
+      kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption", marker }),
     ]
     const cards = cardColumns(kit, {
       name: "Finalists",

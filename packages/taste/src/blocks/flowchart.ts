@@ -115,7 +115,7 @@ export const flowchart = defineBlock({
     const nodeOf = (name: string, kind: Kind, row: number, col: number) =>
       kit.part(
         "node",
-        { name: keyOf(name), text: name, kind, size: "detail", align: "center" },
+        { name: keyOf(name), text: name, textPart: "label", kind, size: "detail", align: "center" },
         {
           sizing: { w: "fill", h: "fill", ...(kind === "decision" ? { minH: "{sizing.decision}" } : {}) },
           cell: { row, col },

@@ -1,5 +1,30 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import type { ColorVar } from "@airdesign/doom"
+import { choice, emphasis, emphases, text, type Emphasis } from "../block-props.js"
+import type { Child, TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+
+export function cardLayer(
+  { name, emphasis }: { name: string; emphasis: Emphasis },
+  {
+    fill,
+    outline,
+    weight,
+    radius,
+  }: { fill: ColorVar; outline: ColorVar; weight: `{${string}}`; radius?: `{${string}}` },
+  content: readonly Child[],
+): TemplateNode {
+  return {
+    type: "frame",
+    name,
+    props: {
+      ...(radius === undefined ? {} : { radius }),
+      fills: [{ kind: "solid", color: { var: fill } }],
+      strokes: emphasis === "emphasised" ? [{ kind: "solid", color: { var: outline } }] : [],
+      stroke: { weight, align: "inside", dash: "solid" },
+    },
+    children: content,
+  }
+}
 
 export const card = definePart({
   name: "card",
@@ -8,15 +33,6 @@ export const card = definePart({
   props: { name: text("Card"), emphasis, corners: choice(["square", "round"], "square") },
   variants: emphases,
   settings: { fill: "background2", outline: "accent1", weight: "{part.card.weight}", radius: "{part.card.radius}" },
-  build: ({ name, emphasis, corners }, { fill, outline, weight, radius }, content) => ({
-    type: "frame",
-    name,
-    props: {
-      ...(corners === "round" ? { radius } : {}),
-      fills: [{ kind: "solid", color: { var: fill } }],
-      strokes: emphasis === "emphasised" ? [{ kind: "solid", color: { var: outline } }] : [],
-      stroke: { weight, align: "inside", dash: "solid" },
-    },
-    children: content,
-  }),
+  build: ({ corners, ...props }, { radius, ...look }, content) =>
+    cardLayer(props, corners === "round" ? { ...look, radius } : look, content),
 })

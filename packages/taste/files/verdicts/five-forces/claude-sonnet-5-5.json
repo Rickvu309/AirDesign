@@ -1,107 +1,171 @@
 {
   "block": "five-forces",
-  "definition": "sha256:f99f818c5dfb232845453cd4ef7add1d5733e8a082a8278f9fb6aa97f02155a8",
-  "checklist": "sha256:e17118c3602c476bb5d7f9636ce93c8e063a28e06fb4f58d7a5eacd4559278f0",
+  "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+  "checklist": "sha256:cd2a6b0794d6ba7b9917b1ccb596d160a7c6ac6d381a9c6b5ad68555bcc31551",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "Rivalry, new entrants, substitutes, supplier power and buyer power each appear as one box."
+        "evidence": "Rivalry, New entrants, Substitutes, Supplier power and Buyer power each appear as one box."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "Subtitle reads 'Scheduled passenger airlines · UK domestic routes', naming industry and geography."
+        "evidence": "Subtitle 'Scheduled passenger airlines · UK domestic routes' gives industry and geography."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Four boxes sit around Industry rivalry with arrows pointing into the centre box."
+        "evidence": "Arrows from top, left, right and bottom boxes all point into the central 'Industry rivalry' box."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Substitutes box names direct rail routes, which meet the same travel need differently from flights."
+        "evidence": "Substitutes box cites 'Few direct rail routes', rail meeting the same travel need differently from airlines."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Each box says Strong or Weak with a driver; Buyer power is outlined and labelled 'Strong (highest)'."
+        "evidence": "Every force reads 'Strong:' or 'Weak:' plus a driver; Buyer power is outlined and marked 'Strong (highest)'."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Each force carries a single short evidence point; none is left unassessed."
+        "evidence": "Each force carries one short evidence point; none lacks assessment."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Buyers have the upper hand on short UK flights' sits top left."
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states buyers dominate, matching the highlighted Buyer power box."
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the key finding, 'Buyers have the upper hand'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives sector and UK coverage; the diagram has no numeric measure or period to state."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; subtitle names an industry, not a measure."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and mid-grey subtitle on white read clearly above 4.5:1."
+        "evidence": "Dark navy title and slate-blue subtitle on white, both above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet follows 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Bullets are not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Entries use plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet sits under a bold force heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on pale grey boxes, above 4.5:1."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Box text is dark on pale grey, above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold label names its own force and sits inside that box."
+        "evidence": "Box headings name the force each box shows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use the same plain terms as the title and notes, for example 'Buyer power' and 'Buyers'."
+        "evidence": "Labels 'Buyer power' and 'Industry rivalry' match the title's 'Buyers' and the subtitle's industry wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All headings and labels run horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long; the longest, 'Threat of new entrants', fits on one line."
+        "answer": "n/a",
+        "evidence": "No long category names; longest is 'Threat of new entrants'."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this block."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used in the labels."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no invented abbreviations anyway."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey-blue boxes has strong contrast."
+        "evidence": "Dark labels on pale grey boxes, above 4.5:1."
       }
     },
     "consulting": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "All five forces appear once: centre rivalry plus entrants, substitutes, suppliers and buyers."
+        "evidence": "All five forces appear once as separate boxes."
       },
       "five-forces-scope": {
         "answer": "yes",
@@ -109,179 +173,461 @@
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Arrows from the four outer boxes point into the central Industry rivalry box."
+        "evidence": "Four arrows from surrounding boxes converge on the central 'Industry rivalry' box."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "'Few direct rail routes' names rail, which serves the same travel need differently."
+        "evidence": "'Few direct rail routes' names rail, which meets the same travel need differently."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Every rating is Strong or Weak with a driver; Buyer power is outlined in blue and marked highest."
+        "evidence": "Each force is rated Strong or Weak with a driver; Buyer power has a blue outline and '(highest)'."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "One short evidence point per force, no gaps."
+        "evidence": "One evidence point per force."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Clear bold title at top left."
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says buyers have the upper hand, which the highlighted box shows."
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding comes first in the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names sector and UK coverage; no numeric measure to state."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so it does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white are above AA."
+        "evidence": "Near-black title and mid-grey subtitle on white; subtitle is about 5.7:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet follows 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Bullets are not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold force headings introduce each bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey boxes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey boxes, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label names its box's force."
+        "evidence": "Each heading names its force."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms match between title, labels and notes."
+        "evidence": "Labels use the same plain wording as the title ('Buyers' / 'Buyer power')."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; all fit on one line."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on light grey boxes is high contrast."
+        "evidence": "Black labels on light grey boxes."
       }
     },
     "editorial": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "Five boxes, one for each force, with rivalry in the centre."
+        "evidence": "Five forces boxes each appear once on the cream slide."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "Subtitle gives scheduled passenger airlines and UK domestic routes."
+        "evidence": "Subtitle 'Scheduled passenger airlines · UK domestic routes' bounds the industry and geography."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Four arrows converge on the central rivalry box."
+        "evidence": "Arrows from the four outer boxes point into 'Industry rivalry'."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Rail routes are named as the substitute for the same journey need."
+        "evidence": "'Few direct rail routes' names rail as a different way to meet the travel need."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Strong/Weak plus a driver in each box; Buyer power has a rust outline and 'Strong (highest)'."
+        "evidence": "Every force has Strong/Weak plus driver; Buyer power is rust-outlined and marked '(highest)'."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Each force has one short evidence point."
+        "evidence": "One short evidence point per force."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title on cream background."
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states buyers dominate, consistent with the outlined Buyer power box."
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Buyers have the upper hand'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives sector and UK scope; no measure or period applies."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and mid-brown-grey subtitle on cream are above 4.5:1."
+        "evidence": "Dark title and grey-brown subtitle on cream, subtitle about 5:1 or better."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold force headings lead each bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige boxes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige boxes, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold label names the force in its box."
+        "evidence": "Box headings name each force."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms are consistent with the title and notes."
+        "evidence": "Labels match the title's plain wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short enough to sit on one line."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations used."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on beige boxes reads clearly."
+        "evidence": "Dark labels on beige."
       }
     },
     "midnight": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "All five forces appear exactly once on the dark slide."
+        "evidence": "All five forces appear once as rounded boxes."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Scheduled passenger airlines · UK domestic routes' gives industry and geography."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four light arrows from outer boxes point into the central 'Industry rivalry' box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "'Few direct rail routes' names rail as an alternative way to travel."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Strong/Weak and a driver on every force; Buyer power is blue-outlined and '(highest)'."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "One short evidence point per force."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on near-black navy, both above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold headings introduce each bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white text on dark navy boxes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy boxes, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each force."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels match the title's plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on dark boxes."
+      }
+    },
+    "neutral": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "All five forces appear once."
       },
       "five-forces-scope": {
         "answer": "yes",
@@ -289,263 +635,301 @@
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Arrows from the four outer boxes point into the centre rivalry box."
+        "evidence": "Arrows from four outer boxes converge on 'Industry rivalry' in the centre."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Direct rail routes are named as the alternative for the same travel need."
+        "evidence": "'Few direct rail routes' names rail as a different way to meet the travel need."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Each box gives Strong or Weak and a driver; Buyer power has a blue outline and 'highest'."
+        "evidence": "Each force has Strong/Weak and a driver; Buyer power is blue-outlined and '(highest)'."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "One short point per force."
+        "evidence": "One evidence point per force."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on navy background."
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline matches the highlighted Buyer power finding."
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives sector and UK scope; nothing numeric to state."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy exceed 4.5:1."
+        "evidence": "Black title and mid-grey subtitle on white; subtitle is about 5.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold headings introduce each bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on very light grey boxes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on near-white boxes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label clearly names its force."
+        "evidence": "Headings name each force."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms are consistent across title and boxes."
+        "evidence": "Labels match the title's plain wording."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy boxes is high contrast."
-      }
-    },
-    "neutral": {
-      "five-forces-five": {
-        "answer": "yes",
-        "evidence": "Centre rivalry plus four surrounding forces, each shown once."
-      },
-      "five-forces-scope": {
-        "answer": "yes",
-        "evidence": "Subtitle states scheduled passenger airlines and UK domestic routes."
-      },
-      "five-forces-pressure": {
-        "answer": "yes",
-        "evidence": "Four arrows lead into the central Industry rivalry box."
-      },
-      "five-forces-substitutes": {
-        "answer": "yes",
-        "evidence": "Rail is the named substitute and meets the same journey need."
-      },
-      "five-forces-drivers": {
-        "answer": "yes",
-        "evidence": "Strong/Weak with drivers throughout; Buyer power outlined blue and marked highest."
-      },
-      "five-forces-evidence-limit": {
-        "answer": "yes",
-        "evidence": "Each force has a single short evidence point."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says buyers hold the upper hand, visible in the highlighted box."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the key claim about buyers."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives sector and UK coverage; no numeric measure shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white meet AA."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit inside the box they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same plain terms in title and boxes."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All labels short and on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey boxes is high contrast."
+        "evidence": "Dark labels on light boxes."
       }
     },
     "technical": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "All five forces present once, rivalry in the centre."
+        "evidence": "All five forces appear once."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "Subtitle gives scheduled passenger airlines and UK domestic routes."
+        "evidence": "Subtitle 'Scheduled passenger airlines · UK domestic routes' sets scope."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Arrows from the four surrounding boxes point at the central rivalry box."
+        "evidence": "Four dark arrows point from outer boxes into central 'Industry rivalry'."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Direct rail routes named as the substitute for the same travel need."
+        "evidence": "'Few direct rail routes' names rail as a different way to travel."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Each box rates Strong or Weak with a driver; Buyer power is outlined and labelled highest."
+        "evidence": "Strong/Weak with driver on each force; Buyer power outlined and '(highest)'."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "One short evidence point per force."
+        "evidence": "One evidence point per force."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the diagram."
+        "answer": "n/a",
+        "evidence": "A five forces diagram, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline gives the finding that matches the highlighted Buyer power box."
+        "answer": "n/a",
+        "evidence": "Not a general-audience statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point opens the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names sector and UK scope; no measure or period applies."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on near-white pass AA."
+        "evidence": "Dark navy title and slate subtitle on near-white, both above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use 'Strong/Weak: noun phrase'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold headings introduce each bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey boxes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey boxes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label names its box's force."
+        "evidence": "Headings name each force."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms are consistent and plain."
+        "evidence": "Labels match the title's plain wording."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale blue-grey boxes is high contrast."
+        "evidence": "Dark navy labels on pale boxes."
       }
     }
   }

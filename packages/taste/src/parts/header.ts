@@ -10,7 +10,7 @@ export const header = definePart({
     name: text("Header"),
     text: text(""),
     emphasis,
-    size: choice(["minor", "smaller", "small", "regular", "large"], "regular"),
+    size: choice(["eyebrow", "minor", "smaller", "small", "regular", "large"], "regular"),
     lastWords: choice(["apart", "together"], "apart"),
     lines: level(0, 16),
     align: choice(aligns, "left"),
@@ -18,6 +18,7 @@ export const header = definePart({
   variants: emphases,
   settings: {
     sizes: {
+      eyebrow: { style: "label", color: { var: "accent1" } },
       minor: { style: "body2", bold: true, size: "{part.header.minor}" },
       smaller: { style: "body2", bold: true },
       small: { style: "body", bold: true },

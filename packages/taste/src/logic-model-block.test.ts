@@ -34,7 +34,7 @@ it("leaves missing results visible and refuses more than four entries per stage"
   )
 })
 
-it("draws four entries per stage, including a long entry and a separate assumption", () => {
+it.each(styles)("draws four entries per stage, a long entry and an assumption in $id", ({ theme }) => {
   const entries = ["Project funds", "Energy advisers", "Home insulation supplies", "Shared infrastructure"]
   expect(() =>
     block(
@@ -46,7 +46,7 @@ it("draws four entries per stage, including a long entry and a separate assumpti
         outcomes: ["Less heat loss", "Lower bills", "Fewer cold rooms", "Higher tenant satisfaction"],
         impact: ["Less fuel poverty", "Warmer homes", "Better health", "Lower emissions"],
       },
-      { ...deck, room: { w: 1210, h: 560 } },
+      { ...deck, theme, room: { w: 1210, h: 560 } },
     ),
   ).not.toThrow()
 })
