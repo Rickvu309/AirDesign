@@ -6,6 +6,7 @@ An open deck shows the Agent panel on the right. The person types to Aira, watch
 
 - `empty` before the first ask the panel shows the Aira mark, `Aira` and one line, `Tell Aira what to change in this deck.`, with no starters and no caution (`apps/web/src/aira/aira-welcome.tsx`). The head reads `New chat`; its `button "New chat"` (use `exact: true`, the history trigger's name also holds the words) is disabled until there is an ask.
 - `ask` the composer reads `Ask Aira`. Enter sends; Shift+Enter starts a new line. The ask shows as the person's message and becomes the chat title.
+- `attachments` select Attach files, drop files onto the panel, or paste a file while the composer is ready. The browser reads up to five files, including selectable PDF text, and sends them as sources with the ask. A reopened chat shows the filenames and sizes.
 - `stream` Aira's words show as they arrive, and the thread follows them while the person is at the latest message. Scrolling up stops the following; the round arrow button, `Show latest message`, brings it back.
 - `steps` tool calls show in plain words, never the tool's id: a running step reads like `Working on slides`, a finished one `Worked on slides`, a refused one `Couldn't change slides`, a stopped one `Stopped working on slides` (`airaStepWords` in `apps/web/src/copy/aira-copy.ts`). A running or finished execute call that carries a `summary` reads as that summary instead, such as `Add the results grid`; a refused or stopped one keeps its plain words. Each step carries `[data-step-mark]`: `progress` (spinning), `check`, or `x`. Steps taken one after another sum up in one line, such as `Read the deck and edited slides`, that opens to each step.
 - `working` while a run works the composer reads `Add to your request` and shows `Stop`. Text sent then goes with the next model call, or starts the next run when this one ends first.
@@ -34,6 +35,7 @@ Preconditions:
 - The model is the scripted stand-in (`../bin/scripted-aira.mjs`). `kit.aira([...])` picks the recorded streams in `apps/api/src/testing/aira-streams/`, one per model call.
 
 - **Run it.** `$V journey <run> aira-panel`. Prints `"passed":true` and the evidence dir.
+- **Attachments.** `$V journey <run> aira-attachments` checks the picker, drop, paste, removal, inline refusal, and the exact sources at the model transport on two turns. It reads the saved slide and reopens the chat to check the chips.
 - **Panel.** Open a new Doom deck at `/s`; the panel shows the `Ask Aira` composer. Evidence `NN-doom-agent-panel`.
 - **Working.** Send the ask with `add-results-grid.sse` then `added-results-grid.sse`. The journey holds `/mcp` in the browser so the working state can be captured: the streamed words, the running row named by the call's summary, `Add the results grid`, and `Stop`. Evidence `NN-working`.
 - **Done.** Release `/mcp`. The slide shows `$4.2M` without a reload, the reply ends and `Undo` shows. Evidence `NN-done`.

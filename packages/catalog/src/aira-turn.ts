@@ -7,6 +7,9 @@ import { deckPattern, readDeckId, type DeckId } from "./wire.js"
 
 export const airaBodyCap = 262_144
 export const airaTextCap = 8000
+export const airaFileCap = 5
+export const airaSourceBytes = 100_000
+export const airaFilenameCap = 160
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10
 export const airaScreenshotBytes = 730_000
@@ -37,6 +40,25 @@ export type ImageBlock = {
 
 export type ResultBlock = TextBlock | ImageBlock
 
+const sourcePictureTypes = ["image/png", "image/jpeg", "image/webp"] as const
+
+export type SourceBlock =
+  | {
+      readonly type: "document"
+      readonly title: string
+      readonly source: { readonly type: "text"; readonly media_type: "text/plain"; readonly data: string }
+    }
+  | {
+      readonly type: "image"
+      readonly source: {
+        readonly type: "base64"
+        readonly media_type: (typeof sourcePictureTypes)[number]
+        readonly data: string
+      }
+    }
+
+type UserBlock = ToolAnswer | TextBlock | SourceBlock
+
 export type ToolAnswer = {
   readonly type: "tool_result"
   readonly tool_use_id: string
@@ -45,7 +67,7 @@ export type ToolAnswer = {
 }
 
 export type ModelMessage =
-  | { readonly role: "user"; readonly content: string | readonly (ToolAnswer | TextBlock)[] }
+  | { readonly role: "user"; readonly content: string | readonly UserBlock[] }
   | { readonly role: "assistant"; readonly content: readonly ReplyBlock[] }
 
 export type ModelTool = {
@@ -172,6 +194,23 @@ export function airaWordBytes(messages: readonly ModelMessage[]): number {
   )
 }
 
+export function airaInputBytes(messages: readonly ModelMessage[]): number {
+  return (
+    airaWordBytes(messages) +
+    messages.reduce((total, message) => {
+      if (message.role !== "user" || typeof message.content === "string") return total
+      return message.content.reduce(
+        (bytes, block) => bytes + (block.type === "image" ? 5_000 - block.source.data.length : 0),
+        total,
+      )
+    }, 0)
+  )
+}
+
+export function sourceBytes(sources: readonly SourceBlock[]): number {
+  return bytesOf(JSON.stringify(sources))
+}
+
 export function sentWithoutScreenshots(message: ModelMessage): ModelMessage {
   if (message.role !== "user" || typeof message.content === "string") return message
   return {
@@ -194,20 +233,49 @@ function added(raw: unknown): TextBlock | undefined {
   return { type: "text", text: block.text }
 }
 
+function sourceBlock(raw: unknown): SourceBlock | undefined {
+  const block = fieldsOf(raw)
+  const source = fieldsOf(block?.source)
+  if (block === undefined || source === undefined || !named(source, ["type", "media_type", "data"])) return undefined
+  const { data } = source
+  if (typeof data !== "string" || data.length > airaSourceBytes) return undefined
+  if (block.type === "document" && named(block, ["type", "title", "source"])) {
+    const { title } = block
+    if (typeof title !== "string" || title.trim() === "" || title.length > airaFilenameCap) return undefined
+    if (source.type !== "text" || source.media_type !== "text/plain" || data.trim() === "") return undefined
+    return { type: "document", title, source: { type: "text", media_type: "text/plain", data } }
+  }
+  if (block.type !== "image" || !named(block, ["type", "source"]) || source.type !== "base64") return undefined
+  const mediaType = sourcePictureTypes.find((type) => type === source.media_type)
+  if (mediaType === undefined || data.length % 4 !== 0 || !base64.test(data)) return undefined
+  return { type: "image", source: { type: "base64", media_type: mediaType, data } }
+}
+
 function asked(raw: unknown, calls: readonly string[], screenshots: boolean): ModelMessage | undefined {
   const message = fieldsOf(raw)
   if (message?.role !== "user" || !named(message, ["role", "content"])) return undefined
   const content = message.content
-  if (calls.length === 0) return personText(content) ? { role: "user", content } : undefined
-  if (!Array.isArray(content) || content.length < calls.length || content.length > calls.length + 1) return undefined
+  if (calls.length === 0 && personText(content)) return { role: "user", content }
+  if (
+    !Array.isArray(content) ||
+    content.length < Math.max(1, calls.length) ||
+    content.length > calls.length + airaFileCap + 1
+  ) {
+    return undefined
+  }
   const answers = calls.map((id, index) => toolAnswer(content[index], id, screenshots))
-  const more = content.length > calls.length ? added(content[calls.length]) : null
-  if (more === undefined || answers.some((answer) => answer === undefined)) return undefined
+  if (answers.some((answer) => answer === undefined)) return undefined
   const blocks = answers.filter((answer) => answer !== undefined)
   const shown = blocks.flatMap(screenshotsOf)
   const bytes = shown.reduce((total, { source }) => total + source.data.length, 0)
   if (shown.length > airaScreenshotCap || bytes > airaScreenshotBytes) return undefined
-  return { role: "user", content: more === null ? blocks : [...blocks, more] }
+  const rest = content.slice(calls.length)
+  const more = added(rest.at(-1))
+  const sources = (more === undefined ? rest : rest.slice(0, -1)).map(sourceBlock)
+  if (calls.length === 0 && sources.length === 0) return undefined
+  if (sources.length > airaFileCap || !sources.every((source) => source !== undefined)) return undefined
+  if (sourceBytes(sources) > airaSourceBytes) return undefined
+  return { role: "user", content: more === undefined ? [...blocks, ...sources] : [...blocks, ...sources, more] }
 }
 
 function replied(raw: unknown): (ModelMessage & { readonly role: "assistant" }) | undefined {

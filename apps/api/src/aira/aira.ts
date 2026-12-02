@@ -1,5 +1,6 @@
 import {
   airaBodyCap,
+  airaInputBytes,
   airaWordBytes,
   airaScreenshotBytes,
   airaScreenshotCap,
@@ -147,7 +148,7 @@ const noUsage = { search: 0, searchOn: false, usOnly: false } as const
 
 function inputCeiling(system: string, messages: readonly ModelMessage[]): number {
   const screenshots = screenshotsIn(messages).length * screenshotTokenCeiling
-  return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaWordBytes(messages) + screenshots + framing
+  return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaInputBytes(messages) + screenshots + framing
 }
 
 function refuse(status: number, refusal: string, extra: Record<string, unknown> = {}): AiraAnswer {

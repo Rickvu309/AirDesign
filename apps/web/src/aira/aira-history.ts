@@ -2,7 +2,10 @@ import { readFontIssue, stringList } from "@/aira/aira-answers"
 import { bytesOf } from "@airdesign/doom"
 import {
   airaBodyCap,
+  airaFileCap,
+  airaFilenameCap,
   airaMessageCap,
+  airaTextCap,
   readAiraRun,
   readTurn,
   sentWithoutScreenshots,
@@ -13,6 +16,7 @@ import {
 import { turnContext } from "@/aira/aira-context"
 import { fieldsOf } from "@/lib/fields-of"
 import { stepSummary } from "@/aira/aira-called-steps"
+import type { AttachmentDetails } from "@/aira/aira-attachments"
 import {
   airaChat,
   airaStep,
@@ -128,7 +132,8 @@ export function savedChat(
   chat: AiraChat,
   at: { readonly id: string; readonly started: number; readonly updated: number },
 ): SavedChat {
-  const asked = chat.exchanges[0]?.asked ?? ""
+  const first = chat.exchanges[0]
+  const asked = first?.asked || first?.files?.[0]?.name || ""
   return fitted({
     id: at.id,
     deck: chat.deck,
@@ -136,11 +141,22 @@ export function savedChat(
     asked,
     started: at.started,
     updated: at.updated,
-    history: chat.history.map(sentWithoutScreenshots),
+    history: chat.history.map((message) => withoutFiles(sentWithoutScreenshots(message))),
     ...(chat.requestAt === undefined ? {} : { requestAt: chat.requestAt }),
     answers: [...chat.answers, ...openCalls(chat)].map(withoutScreenshots),
     exchanges: chat.exchanges,
   })
+}
+
+function withoutFiles(message: ModelMessage): ModelMessage {
+  if (message.role !== "user" || typeof message.content === "string") return message
+  if (!message.content.some((block) => block.type === "image" || block.type === "document")) return message
+  const note =
+    "The source files from this message are unavailable after reopening the chat. Ask for them again if needed."
+  const original = message.content.find((block) => block.type === "text")
+  const text = original === undefined ? note : `${note}\n\n${original.text}`.slice(0, airaTextCap)
+  const answers = toolAnswers(message)
+  return { role: "user", content: answers.length === 0 ? text : [...answers, { type: "text", text }] }
 }
 
 function openCalls(chat: AiraChat): readonly ToolAnswer[] {
@@ -239,9 +255,11 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const left = names(exchange.left)
   const waiting = names(exchange.waiting)
   const run = readAiraRun(exchange.run)
+  const files = readFiles(exchange.files)
   const read: AiraExchange = { asked: exchange.asked, steps: steps as AiraStep[], end: exchange.end as AiraEnd, runs }
   return {
     ...read,
+    ...(files.length === 0 ? {} : { files }),
     ...(run === undefined ? {} : { run }),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
@@ -250,6 +268,18 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(left.length === 0 ? {} : { left }),
     ...(waiting.length === 0 ? {} : { waiting }),
   }
+}
+
+function readFiles(raw: unknown): readonly AttachmentDetails[] {
+  if (!Array.isArray(raw)) return []
+  return raw.slice(0, airaFileCap).flatMap((value): AttachmentDetails[] => {
+    const file = fieldsOf(value)
+    if (file === undefined || (file.kind !== "image" && file.kind !== "document")) return []
+    const { name, bytes, kind } = file
+    if (typeof name !== "string" || name.trim() === "" || name.length > airaFilenameCap) return []
+    if (typeof bytes !== "number" || !Number.isSafeInteger(bytes) || bytes < 0) return []
+    return [{ name, bytes, kind }]
+  })
 }
 
 function readModel(

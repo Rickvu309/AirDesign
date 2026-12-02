@@ -70,6 +70,30 @@ describe("a chat's title", () => {
 })
 
 describe("a saved chat", () => {
+  it("reopens source chips and fits a chat without retaining the files' contents", () => {
+    const chat = doneChat()
+    const files = [{ name: "Board brief.txt", bytes: 90_000, kind: "document" as const }]
+    const data = "Private board figures. ".repeat(4_000)
+    const source: ModelMessage = {
+      role: "user",
+      content: [
+        {
+          type: "document",
+          title: "Board brief.txt",
+          source: { type: "text", media_type: "text/plain", data },
+        },
+        { type: "text", text: asked },
+      ],
+    }
+    const first = chat.exchanges[0]!
+    const snapshot = saved({ ...chat, exchanges: [{ ...first, files }], history: [source, ...chat.history.slice(1)] })
+    expect(sizeOf(snapshot)).toBeLessThan(chatBytes)
+    expect(JSON.stringify(snapshot)).not.toContain("Private board figures.")
+    const read = readSavedChat(JSON.parse(JSON.stringify(snapshot)), deck)
+    expect(read?.exchanges[0]?.files).toEqual(files)
+    expect(read?.history[0]?.content).toEqual(expect.stringContaining(asked))
+  })
+
   it("restores a Run with its checked and unfinished rows after an interrupted request", () => {
     const chat = doneChat()
     const run = {

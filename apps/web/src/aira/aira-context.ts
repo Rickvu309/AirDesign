@@ -4,6 +4,7 @@ import {
   airaPlanTool,
   airaWordBytes,
   type ModelMessage,
+  type SourceBlock,
   type ToolAnswer,
 } from "@airdesign/catalog"
 import { cappedScreenshots } from "@/aira/aira-answers"
@@ -14,10 +15,18 @@ const resultTooLarge = "This tool result was too large to send. Read the deck in
 export const continueRequest =
   "Continue the request from where you left off. Keep completed edits and resend any unfinished tool call with its full input."
 
-export function userMessage(given: readonly ToolAnswer[], text: string | undefined): ModelMessage {
+export function userMessage(
+  given: readonly ToolAnswer[],
+  text: string | undefined,
+  sources: readonly SourceBlock[] = [],
+): ModelMessage {
   const answers = cappedScreenshots(given)
-  if (answers.length === 0) return { role: "user", content: text ?? "" }
-  return { role: "user", content: text === undefined ? answers : [...answers, { type: "text", text }] }
+  if (answers.length === 0 && sources.length === 0) return { role: "user", content: text ?? "" }
+  return {
+    role: "user",
+    content:
+      text === undefined || text === "" ? [...answers, ...sources] : [...answers, ...sources, { type: "text", text }],
+  }
 }
 
 function hasInstructions(message: ModelMessage): boolean {
@@ -25,7 +34,9 @@ function hasInstructions(message: ModelMessage): boolean {
     message.role === "user" &&
     (typeof message.content === "string"
       ? message.content !== continueRequest
-      : message.content.some((block) => block.type === "text" && block.text !== continueRequest))
+      : message.content.some(
+          (block) => block.type !== "tool_result" && (block.type !== "text" || block.text !== continueRequest),
+        ))
   )
 }
 

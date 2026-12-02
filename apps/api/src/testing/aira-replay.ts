@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs"
+import { isDeepStrictEqual } from "node:util"
 
 import type { ModelCall, ModelOpen, Transport } from "../aira/aira.js"
 
@@ -8,6 +9,7 @@ export type Script = {
   readonly holdAfter?: number
   readonly lingers?: boolean
   readonly fill?: Readonly<Record<string, string>>
+  readonly firstMessage?: ModelCall["messages"][number]
 }
 
 export type Recorded = { readonly call: ModelCall; readonly key: string; readonly signal: AbortSignal }
@@ -83,6 +85,9 @@ export class Replay {
     this.calls.push({ call, key, signal })
     const [script = { name: "turn.sse" }, ...rest] = this.scripts
     if (rest.length > 0) this.scripts = rest
+    if (script.firstMessage !== undefined && !isDeepStrictEqual(call.messages[0], script.firstMessage)) {
+      throw new Error("The first message at the model transport differed from the scripted expectation.")
+    }
     if (script.name.endsWith(".json")) {
       const failure = failureOf(script.name, this.folder)
       const open: ModelOpen = {

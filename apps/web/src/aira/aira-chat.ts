@@ -1,0 +1,62 @@
+import type { Run, ModelMessage, SourceBlock, ToolAnswer } from "@airdesign/catalog"
+import type { AttachmentDetails } from "@/aira/aira-attachments"
+import type { FontIssue } from "@/aira/aira-answers"
+import type { WeekUsage } from "@/aira/aira-wire"
+
+export type ToolState = "working" | "done" | "refused" | "stopped"
+
+export type AiraStep =
+  | { readonly kind: "text"; readonly text: string }
+  | { readonly kind: "added"; readonly text: string }
+  | {
+      readonly kind: "tool"
+      readonly id: string
+      readonly name: string
+      readonly state: ToolState
+      readonly summary?: string
+      readonly refusal?: string
+      readonly bakedLayouts?: readonly string[] | undefined
+      readonly fontIssue?: FontIssue
+    }
+  | { readonly kind: "retry" }
+
+export type AiraEnd =
+  | "working"
+  | "done"
+  | "stopped"
+  | "failed"
+  | "overloaded"
+  | "connection-lost"
+  | "turn-open"
+  | "cut-off"
+  | "out-of-usage"
+  | "signed-out"
+  | "country"
+  | "off"
+  | "malformed"
+  | "undone"
+
+export type AiraExchange = {
+  readonly asked: string
+  readonly files?: readonly AttachmentDetails[]
+  readonly steps: readonly AiraStep[]
+  readonly run?: Run
+  readonly end: AiraEnd
+  readonly runs: readonly string[]
+  readonly undoRefused?: true
+  readonly undoFailed?: true | "size"
+  readonly kept?: readonly string[]
+  readonly later?: readonly string[]
+  readonly left?: readonly string[]
+  readonly waiting?: readonly string[]
+}
+
+export type AiraChat = {
+  readonly deck: string
+  readonly history: readonly ModelMessage[]
+  readonly requestAt?: number
+  readonly openingSources?: readonly SourceBlock[]
+  readonly answers: readonly ToolAnswer[]
+  readonly exchanges: readonly AiraExchange[]
+  readonly usage: WeekUsage | null
+}
