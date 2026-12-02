@@ -540,12 +540,14 @@ async function handle(context: Context): Promise<void> {
 }
 
 export function createApi(given: ApiOptions): Server {
+  const track = given.track ?? (() => undefined)
   const options: ServedOptions = {
     ...given,
     reports: new FeedbackReports({
       db: given.session,
       commit: given.commit ?? "unknown",
       now: given.now ?? Date.now,
+      track,
       ...(given.forwardFeedback && { send: given.forwardFeedback }),
     }),
     clients: new ClientDocuments(given.clientNet),
@@ -553,7 +555,7 @@ export function createApi(given: ApiOptions): Server {
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
-    track: given.track ?? (() => undefined),
+    track,
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

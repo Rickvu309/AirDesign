@@ -6,6 +6,7 @@ import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 
 const mails: Mail[] = []
+const feedbackEvents: { email: string; from: "person" | "agent" }[] = []
 let main = ""
 let db: ReturnType<typeof openPool>
 let close = async () => {}
@@ -22,6 +23,9 @@ beforeAll(async () => {
     deck,
     listen,
     now: () => now,
+    track: (email, signal) => {
+      if (signal.event === "feedback_sent") feedbackEvents.push({ email, ...signal.properties })
+    },
     commit: "abc123",
     publicOrigin: "https://app.example",
     siteOrigin: "https://site.example",
@@ -61,6 +65,7 @@ it("saves trimmed feedback with server attribution and refuses invalid reports",
   expect(result.rows).toEqual([
     { text: "Lost the image", deck: "d1", page: "editor", app_commit: "abc123", sender: "person", linear_issue: null },
   ])
+  expect(feedbackEvents.filter((event) => event.email === email)).toEqual([{ email, from: "person" }])
 })
 
 it("shares twenty slots across MCP and the person, even when reports arrive together", async () => {
@@ -92,6 +97,10 @@ it("shares twenty slots across MCP and the person, even when reports arrive toge
     refusal: "limit",
     note: expect.stringContaining("2026-12-03"),
   })
+  expect(feedbackEvents.filter((event) => event.email === email)).toEqual([
+    { email, from: "agent" },
+    ...Array.from({ length: 19 }, () => ({ email, from: "person" })),
+  ])
   now += 86_400_000
   expect((await post({ text: "Another report" }, cookie)).status).toBe(200)
 })

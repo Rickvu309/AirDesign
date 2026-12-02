@@ -3,12 +3,13 @@ import { withAddress } from "./account.js"
 import { sessionBody, type AccountHttp, type AccountVisit } from "./account-route.js"
 import { forwardFeedback, type FeedbackSender } from "./linear-feedback.js"
 import type { Sql } from "../platform/pool.js"
+import type { Track } from "../signals/signals.js"
 
 export class FeedbackReports {
   private running = false
   private requested = false
 
-  private readonly options: { db: Sql; commit: string; now: () => number; send?: FeedbackSender }
+  private readonly options: { db: Sql; commit: string; now: () => number; track: Track; send?: FeedbackSender }
 
   constructor(options: FeedbackReports["options"]) {
     this.options = options
@@ -21,7 +22,7 @@ export class FeedbackReports {
           email,
           once,
         ])
-        if (saved.rowCount) return { ok: true } as const
+        if (saved.rowCount) return "replayed"
       }
       const at = new Date(this.options.now())
       const {
@@ -44,10 +45,12 @@ export class FeedbackReports {
         `insert into session.feedback (email,text,sender,deck,page,app_commit,at,agent_once) values ($1,$2,$3,$4,$5,$6,$7,$8)`,
         [email, body.text, from, body.deck, body.page, this.options.commit, at, once],
       )
-      return { ok: true } as const
+      return "saved"
     })
-    if (result.ok) this.retry()
-    return result
+    if (typeof result !== "string") return result
+    if (result === "saved") this.options.track(email, { event: "feedback_sent", properties: { from } })
+    this.retry()
+    return { ok: true }
   }
 
   retry(): void {

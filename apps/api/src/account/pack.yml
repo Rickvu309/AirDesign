@@ -3,6 +3,7 @@ dependencies:
   - apps/api/src/doom
   - apps/api/src/oauth
   - apps/api/src/platform
+  - apps/api/src/signals
 public:
   runtime: [feedback.ts, linear-feedback.ts, account-route.ts, account.ts, admit.ts, caller-log.ts, session-cookie.ts]
   testing: [testing/read-sign-in-mail.ts]
