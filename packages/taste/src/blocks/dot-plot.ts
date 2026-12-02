@@ -167,12 +167,12 @@ export const dotPlot = defineBlock({
                   emphasis: linked,
                   ends: "clear",
                 })
-              : kit.part("leader-line", {
+              : kit.part("range-bar", {
                   name: `Gap: ${key}`,
+                  mark: "line",
                   from: first.layer,
                   to: second.layer,
-                  fromSite: rising ? "r" : "l",
-                  toSite: rising ? "l" : "r",
+                  direction: rising ? "right" : "left",
                   emphasis: linked,
                 }),
           ]

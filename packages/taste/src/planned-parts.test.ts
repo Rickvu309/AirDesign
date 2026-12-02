@@ -53,6 +53,7 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
   ],
   bubble: [{ named: ["Training"] }],
   "competitor-grid": [{ logos: [{ company: "Ours", picture: logo }] }],
+  "dot-plot": [{ join: "gap" }],
   "customer-quote": [{ logo }],
   "head-to-head": [{ focus: "On-time deliveries (%, higher)", leftLogo: logo }],
   "positioning-map": [nearbyOfferings],
@@ -148,7 +149,7 @@ describe("the block parts plan", () => {
   it("places planned parts in a sample, variant or form unless listed as debt or a deviation", () => {
     const missing = missingParts()
     const deferred = Object.entries(movesInFamilyPr).flatMap(([part, blocks]) =>
-      blocks.map((entry) => `${part}: ${typeof entry === "string" ? entry : entry.block}`),
+      blocks.map((block) => `${part}: ${block}`),
     )
     const deviations = new Set(
       Object.entries(planDeviations).flatMap(([part, blocks]) =>

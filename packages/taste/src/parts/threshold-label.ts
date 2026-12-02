@@ -12,7 +12,7 @@ export const thresholdLabel = definePart({
     text: text(""),
     emphasis,
     side: choice(["none", ...sides], "above"),
-    treatment: choice(["note", "key"], "note"),
+    treatment: choice(["note", "key", "direct"], "note"),
     align: choice(aligns, "left"),
     tone: choice(["muted", "plain"], "muted"),
   },
@@ -20,6 +20,10 @@ export const thresholdLabel = definePart({
   settings: { style: "caption", gap: "{part.threshold-label.gap}", wrapGap: "{part.threshold-label.wrapGap}" },
   build: ({ name, text, emphasis, side, tone, treatment, align }, { style, gap, wrapGap }) => {
     if (treatment === "key") return textLayer({ name, text, emphasis, align }, { style, hug: true })
+    if (treatment === "direct")
+      return side === "none"
+        ? textLayer({ name, text, emphasis, align }, { style, hug: true })
+        : textBeside({ name, text, emphasis }, { style }, { ...beside(side, wrapGap), hug: true })
     const words = { name, text, emphasis: emphasis === "default" && tone === "muted" ? "muted" : emphasis } as const
     return side === "none"
       ? textLayer(words, { style })
