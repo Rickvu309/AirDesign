@@ -1,0 +1,119 @@
+{
+  "name": "confusion-matrix",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show which classes a classifier gets right and which it confuses by tabulating predicted against actual classes.",
+  "references": [
+    {
+      "title": "Ranking Online Consumer Reviews, Figure 4",
+      "url": "https://arxiv.org/pdf/1901.06274",
+      "what was measured": "Amazon test data, raw binary confusion matrix. Width and height of the four-cell grid, excluding tick labels. Measured 250 / 249 on the source figure or page (100.4%).",
+      "page": 24
+    },
+    {
+      "title": "COVID-19 Identification in Chest X-Ray Images on Flat and Hierarchical Classification Scenarios, Figure 8",
+      "url": "https://arxiv.org/pdf/2004.05835",
+      "what was measured": "Multi-class experiment, seven by seven grid. Width and height of the numeric grid only. Measured 220 / 220 on the source figure or page (100.0%).",
+      "page": 20
+    },
+    {
+      "title": "Unsupervised Lens Finding, Figure 9",
+      "url": "https://arxiv.org/pdf/1911.04320",
+      "what was measured": "Binary matrix. The figure prints raw counts alongside normalized figures. Width and height of the numeric grid only. Measured 193 / 194 on the source figure or page (99.5%).",
+      "page": 9
+    }
+  ],
+  "rules": [
+    {
+      "id": "confusion-matrix-axes",
+      "rule": "Are the actual (true) classes and the predicted classes each named on their own axis, so the reader can tell which way the matrix runs?",
+      "source": {
+        "id": "W4R-A-KOHAVI-GLOSSARY",
+        "section": "Confusion matrix (“A matrix showing the predicted and actual classifications”). Kohavi and scikit-learn put actual classes down the rows; Google’s crash course and STARD’s example put them across the columns, so the default is rows (see disagreements)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "confusion-matrix-matched-order",
+      "rule": "Does the same sequence of class labels appear on both axes so correct classifications form the main diagonal?",
+      "source": {
+        "id": "W4-QUAN-SK",
+        "section": "Parameters, labels (“List of labels to index the matrix”): one list orders both axes"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "confusion-matrix-counts",
+      "rule": "Does every cell show its count of cases, including any real zero, with any percentage given beside the count rather than in its place?",
+      "source": {
+        "id": "W4R-A-STARD-2015-EE",
+        "section": "Item 23, cross tabulation (“Preferably, such tables should include actual numbers, not just percentages”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "confusion-matrix-scope",
+      "rule": "Does the caption or heading identify the dataset or evaluation split represented by all cells?",
+      "source": {
+        "id": "W4-QUAN-CM4",
+        "section": "Slide 43 (“We have a test set of 1000 patients …” before its matrices); stating the split on the slide is AirDesign convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "confusion-matrix-single-scale",
+      "rule": "When fill shades the cells, is the whole matrix coloured on one scale, so one value has the same shade in every row and column?",
+      "source": {
+        "id": "DW-HEATMAP-TABLES",
+        "section": "Introducing heatmaps for Datawrapper tables (the gradient spans the table's minimum to maximum unless a custom minimum, centre and maximum is set). Same source and reading as the heat map card on main (heat-one-scale) and the wave 3 cohort table card. Printed counts are confusion-matrix-counts."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 850 × 480 px for up to three classes. A 375 px grid gives cells of 125 px while allowing 260 px for row names and 215 px for axis context and insets. “Predicted class” is 173 px and “1,234,567” is 106 px in Geist at 24 px. Use 105 px above the grid for heading and wrapped column labels. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Draw a complete 2 × 2 grid with both axes named and all four counts visible."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to five classes with five 116 px rows and a 100 px heading and column-header region in 680 px. Use up to six only when counts are at most four digits, column names fit a single line and the available grid is at most 570 px high, giving about 95 px per row. Keep the grid near square."
+    },
+    {
+      "case": "Long names",
+      "expected": "Use short distinct class labels on both axes and define them alongside. At three classes, a two-line column label may use up to 57 px of the header area. Refuse truncation that conflates classes."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Print a defined “NA” when a cell is unreported. Keep it outside the colour scale and distinct from a real zero. If a class is unreported, preserve the named row or column only when its missing counts are explicit."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse incomplete labels, negative counts or a grid too large for readable values. Use a table of the most common errors or show a smaller matrix with the subset and its scope explicit."
+    }
+  ],
+  "measures": [
+    {
+      "id": "confusion-matrix-grid-aspect",
+      "what": "Numeric grid width relative to its height",
+      "how": "Measure the first-to-last cell boundaries, excluding the axis labels and any colour scale. Divide total cell-grid width by total cell-grid height.",
+      "min": 99,
+      "max": 101,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. The published examples use square cells, with small differences caused by raster boundary measurement."
+    },
+    {
+      "id": "confusion-matrix-printed-counts",
+      "what": "Share of reported intersections with a printed raw count",
+      "how": "Divide the reported cells that print the raw count by the number of reported cells. A printed zero counts. Exclude explicitly unreported cells from the denominator.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "Measured, no published source. Ranking Online Consumer Reviews, Figure 4, and Unsupervised Lens Finding, Figure 9, print raw counts at all four intersections (4 / 4 in each)."
+    }
+  ]
+}

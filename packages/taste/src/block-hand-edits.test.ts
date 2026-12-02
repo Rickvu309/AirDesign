@@ -217,9 +217,53 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "video",
 ])
 
+const coordinatedGrids: Readonly<Record<string, () => void>> = {
+  "confusion-matrix": () => {
+    const before = placed("confusion-matrix", {})
+    const reversed = {
+      classes: ["Shipping", "Returns", "Billing"],
+      counts: [
+        [650, 141, 9],
+        [68, 720, 12],
+        [0, 20, 780],
+      ],
+    }
+    const { w, h } = doom.propOf(rootOf(before), "box")!
+    const fresh = typedOver(placed("confusion-matrix", reversed, { w, h }), "141", "140")
+    const after = rebuilt(typedOver(before, "141", "140"), reversed)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
+  "sensitivity-table": () => {
+    const before = placed("sensitivity-table", {
+      rowValues: [7, 8],
+      columnValues: [1, 2],
+      outcomes: [
+        [10, 20],
+        [30, 40],
+      ],
+    })
+    const inserted = {
+      columnValues: [1, 1.5, 2],
+      outcomes: [
+        [10, 15, 20],
+        [30, 35, 40],
+      ],
+    }
+    const { w, h } = doom.propOf(rootOf(before), "box")!
+    const fresh = typedOver(placed("sensitivity-table", { rowValues: [7, 8], ...inserted }, { w, h }), "40.00", "41.00")
+    const after = rebuilt(typedOver(before, "40.00", "41.00"), inserted)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  },
+}
+
 describe("every block's rebuild keeps a hand edit with the item it was made on", () => {
   for (const { name, props } of blocks())
     it(`${name} when its items are inserted, deleted or reordered`, () => {
+      const checkGrid = coordinatedGrids[name]
+      if (checkGrid !== undefined) {
+        checkGrid()
+        return
+      }
       let checked = 0
       for (const [key, { type, default: value }] of Object.entries(props)) {
         if (!Array.isArray(value) || places.has(`${name} ${key}`)) continue

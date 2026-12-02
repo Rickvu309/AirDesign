@@ -10,6 +10,7 @@ import { cohortTable } from "../cohort-table.js"
 import { column } from "../column.js"
 import { columnWithLine } from "../column-with-line.js"
 import { compositionBar } from "../composition-bar.js"
+import { confusionMatrix } from "../confusion-matrix.js"
 import { controlChart } from "../control-chart.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
@@ -34,6 +35,7 @@ import { rangeChart } from "../range-chart.js"
 import { rankedList } from "../ranked-list.js"
 import { sankey } from "../sankey.js"
 import { scatter } from "../scatter.js"
+import { sensitivityTable } from "../sensitivity-table.js"
 import { shareBox } from "../share-box.js"
 import { slope } from "../slope.js"
 import { smallMultiples } from "../small-multiples.js"
@@ -62,6 +64,7 @@ export const prove = {
   column,
   "column-with-line": columnWithLine,
   "composition-bar": compositionBar,
+  "confusion-matrix": confusionMatrix,
   "control-chart": controlChart,
   "diverging-bar": divergingBar,
   "dot-plot": dotPlot,
@@ -86,6 +89,7 @@ export const prove = {
   "ranked-list": rankedList,
   sankey,
   scatter,
+  "sensitivity-table": sensitivityTable,
   "share-box": shareBox,
   slope,
   "small-multiples": smallMultiples,

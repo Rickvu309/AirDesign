@@ -1,0 +1,116 @@
+{
+  "name": "sensitivity-table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Compare one computed financial result across combinations of two assumptions.",
+  "references": [
+    {
+      "title": "Citi, Ulysses DCF, public SEC exhibit, slide 15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1739566/000119312526362085/g75151dsp102.jpg",
+      "what was measured": "Upper-left firm-value sensitivity matrix. WACC stub and whole grid. Measured 95 / 495 on the source figure or page (19.2%). Rechecked by rule edges (stub x=48–124 of grid x=48–536): 76 / 488 (15.6%), inside the same range."
+    },
+    {
+      "title": "Citi, Breakeven Analysis, public SEC exhibit, slide 3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1753706/000114036124025205/ny20024121x7_excxiislide4.jpg",
+      "what was measured": "Interest-rate sensitivity. Measure the row-value stub inside the grid border and exclude the axis title and colour key. Measured 107 / 1364 on the source figure or page (7.8%)."
+    },
+    {
+      "title": "Citi, Preliminary Discounted Cash Flows Analysis, public SEC exhibit, slide 15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1753706/000114036124025205/ny20024121x7_excxiislide16.jpg",
+      "what was measured": "Upper-left implied firm value matrix. WACC stub and whole grid. Measured 187 / 896 on the source figure or page (20.9%)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sensitivity-table-assumptions",
+      "rule": "Are two distinct assumption series labelled, with one listed down the rows and one across the columns?",
+      "source": {
+        "id": "W4-QUAN-MS",
+        "section": "Create a two-variable data table (“Type one list of input values in the same column, below the formula … Enter the second list in the same row”). Product documentation (tier 4) for the wording; observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "sensitivity-table-outcome",
+      "rule": "Can the reader trace both assumption values at every scenario intersection to a result or an explicit unavailable marker?",
+      "source": {
+        "id": "W4-QUAN-MS",
+        "section": "Example of a two-variable data table (“different combinations of interest rates and loan terms”). Product documentation for the wording; observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "sensitivity-table-order",
+      "rule": "Do the numeric assumptions progress in a clear numerical order along each dimension?",
+      "source": {
+        "id": "AF-T",
+        "section": "Ordering categories, natural or harmonised principles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sensitivity-table-units",
+      "rule": "Can the reader tell the units of both assumptions and the result from the headings or the table title?",
+      "source": {
+        "id": "AF-T",
+        "section": "Column headers, row labels and merged cells"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sensitivity-table-highlight",
+      "rule": "If the table emphasises a base case or a threshold, is the emphasis identified and are the exact results still readable without colour?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "WCAG 2.2, 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sensitivity-table-focus",
+      "rule": "Does the grid compare pairs of assumptions for a single result, so changes across the grid have one interpretation?",
+      "source": {
+        "id": "W4-QUAN-MS",
+        "section": "Data table basics (“A data table cannot accommodate more than two variables”) and the two-variable test. Product documentation for the wording; every one of the 3 references holds one result per grid"
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1000 × 350 px for a 3 × 3 grid. Reserve about 160 px for the assumption stub, 3 × 210 px for outcomes and 210 px for edge room and space beside the row assumption title; the stub share is then 160 / 790 = 20%. “Perpetuity growth rate” needs 297 px as a 28 px heading spanning the data columns. “$1,234.56” is 108 px at 24 px before inset. Reserve 150 px for three rows and 200 px for headings, units and context. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show the full 2 × 2 grid with four outcomes and both named input series."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to seven rows and seven columns. Allow at least 142 px per outcome with 24 px labels and 18 px insets, a 164 px stub and 56 px edge room (1214 px for seven columns). Seven 56 px rows plus a 170 px header and footer fit inside 680 px."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap each assumption name above or beside its axis. Keep units clear and spend an extra line on the axis title before shortening the figures."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Show “NA” or a defined marker at an unavailable or infeasible combination and leave it outside the magnitude shading. Keep a computed zero visible."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse a third varying assumption, duplicate scenario values or incompatible outcome units. Hold the third variable fixed per grid, split the result, or use a one-variable table for one changing assumption."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sensitivity-table-stub-share",
+      "what": "Row-value stub as a share of the scenario grid width",
+      "how": "From the grid’s left edge to the right edge of the last result column, divide the width of the row-input stub (up to where the column-header rule or the first result column begins) by the grid’s total width. Exclude external axis titles, headings and colour keys.",
+      "min": 7,
+      "max": 21,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the three displayed Citi observations (7.8%, 15.6% on recheck, 20.9%). Ratios are invariant under proportional fitting inside 1920 × 1080. The narrowest stub accompanies five data columns."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "lesson-plan",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show how a single lesson or workshop will unfold, with its activities in order and a duration for each.",
+  "references": [
+    {
+      "title": "Harvard GHELI, Designing a Lesson Plan, Workshop Snapshot",
+      "url": "https://media.repository.gheli.harvard.edu/filer_public/84/06/8406dc23-3696-47da-9d13-c4b764523312/2023_gheli_dsngnlesspln_gd.pdf",
+      "what was measured": "Table 1, baseline pitch of the first two activities relative to activity text size. PDF points. Measured 25.9 / 11 on the source figure or page (235.5%).",
+      "page": 2
+    },
+    {
+      "title": "University of Michigan GLISA, Scenario Planning Workbook",
+      "url": "https://glisa.umich.edu/wp-content/uploads/2022/02/Scenario_Planning_Workbook.pdf",
+      "what was measured": "Sample Workshop Agenda, baseline pitch of Introductions and Overview relative to activity text size. PDF points. Measured 27.3 / 10 on the source figure or page (273.0%).",
+      "page": 9
+    },
+    {
+      "title": "UW–Madison Division of Extension, Vision Workshop Facilitator’s Guide",
+      "url": "https://blogs.extension.wisc.edu/community/files/2025/06/Vision-Workshop-Facilitators-Guide-4-24.pdf",
+      "what was measured": "Vision Workshop Agenda, baseline pitch of the first two numbered activities relative to activity text size. PDF points. Measured 22.6 / 11 on the source figure or page (205.5%).",
+      "page": 4
+    }
+  ],
+  "rules": [
+    {
+      "id": "lesson-plan-sequence",
+      "rule": "Do the activities read in delivery order, from an introduction through the main activities to a conclusion?",
+      "source": {
+        "id": "W4R-B-CRLT-LESSON",
+        "section": "Steps for Preparing a Lesson Plan, (2) Develop the introduction, (3) Plan the specific learning activities, (5) Develop a conclusion and a preview"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "lesson-plan-duration",
+      "rule": "Does each activity show how much time it is expected to take?",
+      "source": {
+        "id": "W4R-B-CRLT-LESSON",
+        "section": "(6) Create a realistic timeline: “next to each activity indicate how much time you expect it will take”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "lesson-plan-activities",
+      "rule": "Does each row name what the learners or the instructor will do, such as a discussion, a quiz or a worked problem, rather than only a topic?",
+      "source": {
+        "id": "W4-QUAN-WATERLOO",
+        "section": "Teaching and learning activities: “Activities can include lecturing, discussions, question and answer sessions, brainstorming, quizzes”; Sample template, separate “Topics/key concepts” and “Teaching and learning activities” columns"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "lesson-plan-checks",
+      "rule": "Does the plan include a check for understanding that names what learners will do to show they are following?",
+      "source": {
+        "id": "W4R-B-CRLT-LESSON",
+        "section": "(4) Plan to check for understanding: “What will I have students do to demonstrate that they are following?”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "lesson-plan-time-scales",
+      "rule": "If clock or elapsed time appears alongside activity lengths, are the two time readings clearly labelled?",
+      "source": {
+        "id": "W4-QUAN-HAR",
+        "section": "Workshop Snapshot, Table 1, separate “Clock time (e.g., 4 pm)” and “Activity length” columns"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "lesson-plan-session",
+      "rule": "If a session length or end time is shown, do the activity times fit inside it?",
+      "source": {
+        "id": "W4R-B-CRLT-LESSON",
+        "section": "(6) Create a realistic timeline: “Estimate how much time each of the activities will take, then plan some extra time for each”; convention for the arithmetic check"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 920 × 370 px for four activities. Allow 625 px for activity text, 160 px for duration and 135 px for edges and gutters. “Independent practice and feedback” is 464 px at 28 px in Geist and “15–20 min” is 117 px at 24 px. At 58 px per one-line row (207% of 28 px, inside the measured 205-273%), four rows leave 138 px for heading, one wrapped line and spacing. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two activities in delivery order, attaching a duration to each. Preserve opening or closure labels when they describe those activities."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to eight single-line activities at 58 px pitch plus a 110 px header and context, which fits the 680 px body. Count each extra line at 34 px and reduce the number of rows when needed. Split at a natural lesson transition when the plan is longer."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap an activity description under its first line and raise the affected row height. Keep the time against the first line and reserve a second visible column only for time or essential facilitation cues."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Use “Time TBD” for an untimed activity. Do not imply that a session total or later start time is confirmed if the missing time affects it."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse overlapping clock ranges in a single-track lesson or an imposed total shorter than the activity budget. Revise timings, identify parallel work or use one block per session. For session topics with no activity times, use the agenda block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "lesson-plan-opening-pitch",
+      "what": "First-to-second activity baseline pitch relative to body text size",
+      "how": "Measure the vertical distance between the first text baselines of the first two top-level activities. Divide by the size of the activity-name font. Skip column labels and any session heading.",
+      "min": 205,
+      "max": 273,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. The references are two planned workshop tables and one ordered agenda, all facilitator documents. CRLT, “Presenting the Lesson Plan”, says to share the plan with students as “a brief agenda on the board”, but no projected lesson-plan slide with per-activity times was found."
+    }
+  ]
+}

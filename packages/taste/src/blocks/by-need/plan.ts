@@ -8,6 +8,7 @@ import { decisionsNeeded } from "../decisions-needed.js"
 import { gantt } from "../gantt.js"
 import { goalsAndMeasures } from "../goals-and-measures.js"
 import { kanban } from "../kanban.js"
+import { lessonPlan } from "../lesson-plan.js"
 import { milestones } from "../milestones.js"
 import { nextSteps } from "../next-steps.js"
 import { nowNextLater } from "../now-next-later.js"
@@ -34,6 +35,7 @@ export const plan = [
   gantt,
   goalsAndMeasures,
   kanban,
+  lessonPlan,
   milestones,
   nextSteps,
   nowNextLater,

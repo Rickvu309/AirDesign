@@ -1,0 +1,528 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:299a36d7af4f436fa2a38dea8fd6d32d5cc20ebe05bb57dda340594e178a848c",
+  "checklist": "sha256:4cd54efcdb1c3d48c37420a244cde48f7985ce87667100ae417d88227acf4694",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce, model, practice in pairs, exit ticket, recap, in delivery order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Every row has a minutes value, 5 or 25 min."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows are verb phrases such as 'Practice a feedback conversation in pairs'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "Only durations shown, no clock times to confuse."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "5+5+25+5+5 equals the 45 min total shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline 'More than half the workshop is paired practice'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 minutes is pairs practice, visible in the table."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the key claim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives workshop, Toronto, 2026; durations labelled in the Duration column."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline, slate subtitle on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Duration values share a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Activity text left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All durations whole minutes."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding only."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white, slate column heads pass."
+      }
+    },
+    "consulting": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduction through recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each row has minutes."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Verb phrases name learner actions."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row names the check."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Rows sum to 45 min total."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 min paired practice shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives workshop, place, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and grey on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Durations right-aligned together."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Activities left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole minutes only."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "None missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white."
+      }
+    },
+    "editorial": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce to recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Minutes on every row."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows are actions, not topics."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row is the check."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Sum of rows is 45 min total."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 min in pairs visible."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names workshop, Toronto, 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and grey on cream pass."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Durations share a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned activities."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole minutes."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "None missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on cream, brown-grey heads pass."
+      }
+    },
+    "midnight": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce to recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Minutes on every row."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Action phrases."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row names learner action."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Rows total 45 min."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 min paired practice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives workshop, place, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and grey-blue on near-black."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Durations right-aligned."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Activities left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole minutes."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "None missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy, headings light grey-blue."
+      }
+    },
+    "neutral": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce to recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Minutes on each row."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows are actions."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row is the check."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Rows sum to 45 min."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 min in pairs."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names workshop, Toronto, 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black and grey on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Durations share right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Activities left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole minutes."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "None missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white, grey heads pass."
+      }
+    },
+    "technical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce to recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Minutes on each row."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows are actions."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row names learner action."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "yes",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Rows total 45 min."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "25 of 45 min in pairs."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives workshop, place, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate on near-white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Durations right-aligned."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Activities left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole minutes."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "None missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on near-white."
+      }
+    }
+  }
+}

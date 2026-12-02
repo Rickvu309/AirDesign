@@ -98,6 +98,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     order: "given",
     scale: "ordered",
   },
+  "confusion-matrix": { subtitle: "Support ticket counts · US holdout set · 2025" },
   "control-chart": {
     samples: [
       ["W1", 10],
@@ -279,6 +280,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     note: "Bodø: size not yet measured",
     title: "",
   },
+  "sensitivity-table": { baseRow: 7.5, baseColumn: 1.5 },
   "share-box": { share: 0.6, label: "Online: **60%**, $1.2B", whole: "Total sales: $2B" },
   slope: {
     rows: [

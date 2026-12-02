@@ -1,0 +1,528 @@
+{
+  "block": "confusion-matrix",
+  "definition": "sha256:06c56b68d13334d00e22ded1b083a377c6bf23f259ea587f4e3c4ded9669fb94",
+  "checklist": "sha256:97c05a6db4b83738b280b0be05b04cc7abccddaa4501e51eed051dc7ca14613d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Actual class labels the rows and Predicted class spans the columns."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping appear in that order on both axes, with 780, 720 and 650 on the diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Each of the nine squares shows an integer count, including 0 for actual Billing predicted as Shipping."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle names the US support test set of 2,400 held-out tickets from 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "The Count legend applies one set of bins, with each value below 200 pale blue and each value from 600 to 780 deep blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The class names line up with the square rows or columns they describe, and Count heads the swatches."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shipping and Returns are the same names in the headline and the matrix."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The axis names, class names and legend all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rectangles at right are legend swatches for a matrix, with no horizontal bar chart."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The class names use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The class names and the Count legend are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are dark navy on white, while the square counts use dark text on light blue or white text on deep blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold statement about shipping misread as returns is the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title identifies the Shipping-to-Returns error, whose 141 is the largest off-diagonal count."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Shipping misread as returns opens the headline and names the error immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the US coverage, 2,400 held-out tickets and the year 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a classifier matrix and no C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit counts support ticket classifications and has no financial reporting subject."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark slate subtitle both sit on white."
+      }
+    },
+    "consulting": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Actual class heads the stub and Predicted class is centered above the cell columns."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "The row and column labels both run Billing, Returns, Shipping, giving three same-class diagonal cells."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine cells contain case counts, with an explicit 0 in the top-right cell."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The line under the title specifies a 2025 US support test set and 2,400 held-out tickets."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One Count legend explains the lavender fills for 0 through 199 and the vivid blue for the three counts in the top bin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each predicted label is centered over a column and each actual label sits alongside its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shipping and returns in the headline correspond directly to the Shipping and Returns classes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No axis, class or legend text is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three class names are short and fully visible on both axes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The Count key uses swatches and there are no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both class axes and the legend use full terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The labels outside the matrix are nearly black on white, and the numbers switch from black on lavender to white on vivid blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Shipping headline is visibly separated from the context line underneath."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Shipping row and Returns column intersect at 141, the highest error count in the grid."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The primary headline is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The main error, shipping misread as returns, comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the US dataset, the 2025 date and what the 2,400 observations represent."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide depicts classification outcomes, with no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and matrix concern support ticket classification rather than a financial reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title and dark gray context line have a white backing."
+      }
+    },
+    "editorial": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "The left axis is headed Actual class and the top axis is headed Predicted class."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Billing precedes Returns and Shipping on both the left and top of the matrix."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All cells show quantities, including an explicit zero where actual Billing meets predicted Shipping."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The cream slide's subtitle identifies the US support test set, its 2,400 held-out tickets and 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "The one Count scale assigns all six off-diagonal counts to pale pink and all three counts above 600 to rust."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The class names align with the cells on their axis and each Count interval appears beside its own swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline names shipping and returns, matching the class names beside and above the cells."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The matrix headings, class names and interval labels all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The widest class name, Shipping, fits intact both above and beside the grid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Small blocks beside the count ranges form a key, and the plot itself is a grid of squares."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The class names on the cream backing are in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis and legend wording spells out Actual class, Predicted class and Count."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Class labels are nearly black on cream, with white figures on rust and near-black figures on pale pink."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold sentence above the dataset subtitle provides a clear title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Shipping classified as Returns is 141, above the other error counts and consistent with the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title makes its point in eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the specific shipping-versus-returns mistake."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the ticket count, geographic coverage and year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual is a confusion matrix, with no architecture diagram to title."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The context is a held-out support-ticket test set, so a financial title does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The primary line is black and the secondary line dark brown on cream."
+      }
+    },
+    "midnight": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Actual class appears at left and Predicted class over the grid."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Both directions start with Billing, then Returns, then Shipping, so the bright same-class cells form the main diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine squares contain counts, including the 0 in the Billing row and Shipping column."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The context line names the held-out US support test set and states 2,400 tickets from 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "The one Count key maps the six 0–199 cells to dark blue and the three 600–780 cells to bright blue throughout the grid."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each class appears directly beside its row or above its column, and every range is next to its swatch."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The shipping and returns mentioned in the title match the labels Shipping and Returns."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white category text and the count ranges run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Billing, Returns and Shipping are fully spelled out and fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only narrow rectangles are legend swatches, so alignment beside horizontal bars does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The three classes appear in sans-serif lettering on both axes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every class, axis and legend label is written as a complete word or number range."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels contrast with navy, and cell counts are dark on bright blue and white on dark blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold white sentence above the matrix is the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The matrix shows 141 for actual Shipping predicted as Returns, the largest of the errors."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible finding headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the specific mix-up before calling it the top error."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light-blue subtitle names US support, the 2,400 held-out tickets and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The graphic is a grid of predicted and actual classes, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The data describe support tickets and contain no financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is white and the subtitle light slate against dark navy."
+      }
+    },
+    "neutral": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "The words Actual class are at the left of the class headings and Predicted class is above the columns."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Both axes show Billing, Returns and Shipping in sequence, placing the three correct-prediction totals on the diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Each square has a printed integer, including 0 for Billing predicted as Shipping."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the US support test set of 2,400 held-out tickets in 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "The full grid uses the same Count bins, with pale off-diagonal cells and deep blue cells for counts above 600."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shipping is placed directly over the rightmost column and beside the bottom row, with analogous placement for Billing and Returns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline uses the same two class names as the row and column at the 141 cell."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The category and scale labels all run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None of the three short class names is cut off or shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal data bars on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Shipping, Returns and Billing are set in sans serif at the top and left."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Class names, axis names and Count are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The class and legend labels are black on white, with dark-on-pale and white-on-deep-blue count text."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The largest bold text, above the US support test set line, is the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 141 in the Shipping row and Returns column is the largest off-diagonal value and supports the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The specific error, shipping misread as returns, opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the 2025 US test set and gives its size as 2,400 held-out support tickets."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The only graphic is a labeled classification matrix, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The measure is a count of classifications for support tickets, with no financial scope."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A near-black title and dark gray subtitle sit on white."
+      }
+    },
+    "technical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Actual class is printed above the row names and Predicted class above the column names."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "The same Billing, Returns, Shipping order is visible left to right and top to bottom."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "The squares display integer counts, with the zero visible in the upper right."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the cells as the US support test set, covering 2,400 held-out tickets in 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "The one count legend holds across the plot, with 0 and 141 matching the 0–199 swatch and 650, 720 and 780 matching the 600–780 swatch."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The actual and predicted headings distinguish the two sets of class names, and Count identifies the swatch ranges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Shipping and returns in the title point to the identically named classes in the matrix."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every class name and count range uses horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All three category names are short and appear intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are swatches in the key but no bar-chart categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The class names use a sans-serif face for both axes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The matrix labels use full class and axis names and do not introduce any abbreviated class."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels stand on pale blue-gray, and the counts use white on deep blue and dark text on dusty light blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark, bold opening line states the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The stated leading error is visible at 141 where actual Shipping meets predicted Returns."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title states the chart's finding in eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words name the two classes involved and the direction of the mix-up."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states what was counted, the US coverage and the year 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image contains a classification grid and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide reports support-ticket classification counts, so there is no financial entity, amount or period to specify."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and dark slate subtitle stand against a pale blue-gray slide."
+      }
+    }
+  }
+}

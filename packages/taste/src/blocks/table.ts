@@ -102,16 +102,19 @@ export function ruledRows(
 export type RuledRow = {
   readonly key: string
   readonly kind: "head" | "heading" | "body"
+  readonly ruleFrom?: number
   readonly cells: (row: number) => readonly Child[]
 }
 
 export function ruledGrid(kit: Kit, name: string, columns: readonly Column[], rows: readonly RuledRow[]): LayoutFrame {
   const last = rows.findLastIndex(({ kind }) => kind === "body")
-  const across = (row: number) =>
-    ({ cell: { row, col: 0, colSpan: columns.length }, sizing: { w: "fill", h: "fill" } }) as const
-  const ruleOf = (key: string, kind: RuledRow["kind"], row: number): readonly Child[] => {
-    if (kind !== "body") return [kit.part("header-row", { name: `Rule: ${key}` }, across(row))]
-    return row === last ? [] : [kit.part("row", { name: `Rule: ${key}` }, across(row))]
+  const ruleOf = ({ key, kind, ruleFrom = 0 }: RuledRow, row: number): readonly Child[] => {
+    const across = {
+      cell: { row, col: ruleFrom, colSpan: columns.length - ruleFrom },
+      sizing: { w: "fill", h: "fill" },
+    } as const
+    if (kind !== "body") return [kit.part("header-row", { name: `Rule: ${key}` }, across)]
+    return row === last ? [] : [kit.part("row", { name: `Rule: ${key}` }, across)]
   }
   return {
     type: "frame",
@@ -120,7 +123,7 @@ export function ruledGrid(kit: Kit, name: string, columns: readonly Column[], ro
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "grid", columns, rows: rows.map(() => "hug" as const), gap: 0, padding: none },
     },
-    children: rows.flatMap(({ key, kind, cells }, row) => [...ruleOf(key, kind, row), ...cells(row)]),
+    children: rows.flatMap((entry, row) => [...ruleOf(entry, row), ...entry.cells(row)]),
   }
 }
 
