@@ -1,4 +1,4 @@
-import { airaRoutes, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
+import { airaRoutes, type AiraRunContext, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -46,7 +46,7 @@ export async function takeTurn(
   send: typeof fetch,
   ask: string,
   deck: string,
-  messages: readonly ModelMessage[],
+  context: { readonly messages: readonly ModelMessage[]; readonly runContext?: AiraRunContext },
   signal: AbortSignal,
   update: (event: AiraEvent) => void,
 ): Promise<Turned> {
@@ -55,7 +55,7 @@ export async function takeTurn(
     const response = await send(airaRoutes.turn.path, {
       method: airaRoutes.turn.method,
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ deck, messages, ask }),
+      body: JSON.stringify({ deck, ...context, ask }),
       signal,
     })
     if (response.status !== 200 || response.body === null) return await refusedTurn(response)

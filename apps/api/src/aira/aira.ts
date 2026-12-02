@@ -10,9 +10,11 @@ import {
   screenshotTokenCeiling,
   screenshotsIn,
   readTurn,
+  type AiraRunContext,
   type ModelMessage,
   type ModelTool,
   type ReplyBlock,
+  type TurnRead,
 } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { instructions } from "@airdesign/agent"
@@ -77,6 +79,7 @@ export type ModelCall = {
   readonly system: string
   readonly tools: readonly ModelTool[]
   readonly messages: readonly ModelMessage[]
+  readonly runContext?: AiraRunContext
   readonly metadata: { readonly user_id: string }
   readonly output_config: { readonly effort: AiraEffort }
 }
@@ -150,9 +153,12 @@ type Reserved =
 
 const noUsage = { search: 0, searchOn: false, usOnly: false } as const
 
-function inputCeiling(system: string, messages: readonly ModelMessage[]): number {
-  const screenshots = screenshotsIn(messages).length * screenshotTokenCeiling
-  return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaInputBytes(messages) + screenshots + framing
+function inputCeiling(system: string, messages: readonly ModelMessage[], runContext?: AiraRunContext): number {
+  const screenshots =
+    (screenshotsIn(messages).length + Number(runContext?.screenshot !== undefined)) * screenshotTokenCeiling
+  return (
+    bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaInputBytes(messages, runContext) + screenshots + framing
+  )
 }
 
 function refuse(status: number, refusal: string, extra: Record<string, unknown> = {}): AiraAnswer {
@@ -377,7 +383,7 @@ export async function airaTurn(
   if (!airaOffered(country)) return refuse(403, "country")
   const parsed = readTurn(raw)
   if (!parsed.ok) return refuse(400, "body")
-  if (airaWordBytes(parsed.messages) > airaBodyCap) return refuse(413, "size")
+  if (airaWordBytes(parsed.messages, parsed.runContext) > airaBodyCap) return refuse(413, "size")
   const followed = await host.closing.follow(account, parsed.ask, left)
   let answer: AiraAnswer | AiraStream | undefined
   try {
@@ -398,13 +404,13 @@ async function admitted(
   host: AiraHost,
   settings: AiraSettings & { readonly key: string; readonly secret: string },
   account: string,
-  parsed: { readonly deck: string; readonly messages: readonly ModelMessage[] },
+  parsed: Extract<TurnRead, { ok: true }>,
   followed: Followed,
 ): Promise<AiraAnswer | AiraStream> {
   let started = host.now()
   const id = host.mint()
   const system = airaSystem(parsed.deck)
-  const input = inputCeiling(system, parsed.messages)
+  const input = inputCeiling(system, parsed.messages, parsed.runContext)
   const model = settings.model ?? airaModel
   let reserved = await reserveTurn(host, account, id, input, started, model)
   if (!reserved.ok && reserved.refusal === "open") {
@@ -428,6 +434,7 @@ async function admitted(
     system,
     tools: airaTools,
     messages: parsed.messages,
+    ...(parsed.runContext === undefined ? {} : { runContext: parsed.runContext }),
     metadata: { user_id: user },
     output_config: { effort: settings.effort ?? airaEffort },
   }
