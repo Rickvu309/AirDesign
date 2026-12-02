@@ -247,16 +247,19 @@ export const webDesignChecks: Check[] = [
     },
   ],
   [
-    "13-toast-centre",
+    "13-waitlist-centre",
     "credits-purchases",
     async (page) => {
-      const offset = await page.locator("[data-sonner-toaster]").evaluate((toast) => {
-        const main = document.querySelector("[data-decks-main]")?.getBoundingClientRect()
-        if (main === undefined) throw new Error("Main area is missing")
-        const box = toast.getBoundingClientRect()
-        return box.left + box.width / 2 - (main.left + main.width / 2)
+      const dialog = page.getByRole("dialog", { name: creditsCopy.waitlistTitle })
+      const offset = await dialog.evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        return [box.left + box.width / 2 - innerWidth / 2, box.top + box.height / 2 - innerHeight / 2]
       })
-      expect(Math.abs(offset)).toBeLessThan(1)
+      for (const distance of offset) expect(Math.abs(distance)).toBeLessThan(1)
+      await expect(dialog.getByRole("button", { name: creditsCopy.waitlistJoin })).toHaveCSS(
+        "color",
+        "rgb(255, 255, 255)",
+      )
     },
   ],
 ]
