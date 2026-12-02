@@ -100,6 +100,7 @@ export type AiraEvent =
 export type AskOptions = {
   readonly signal: AbortSignal
   readonly show: (chat: AiraChat, event?: AiraEvent) => void
+  readonly onToolStart?: (tool: Pick<ToolCall, "id" | "name">) => void
   readonly added?: () => string | undefined
   readonly fetch?: typeof fetch
   readonly mint?: () => string
@@ -462,6 +463,7 @@ async function converse(
         update({ type: "answered", answer: stoppedAnswer(call), state: "stopped", run: undefined })
         continue
       }
+      options.onToolStart?.(call)
       const called = await callTool(send, rpc, call, signal, `${ask}-${String(rpc)}`, options.pendingFonts)
       rpc += 1
       const runId = call.input.runId

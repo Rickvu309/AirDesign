@@ -3,12 +3,19 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 
-export type StepStatus = "running" | "error" | "stopped"
+export type StepStatus = "queued" | "running" | "error" | "stopped"
 
 const lineClass =
   "flex min-h-6 max-w-full min-w-0 items-center gap-1.5 text-[length:var(--type-dense)] text-muted-foreground"
 
 function StepMark({ status }: { status: StepStatus | undefined }) {
+  if (status === "queued") {
+    return (
+      <span data-step-mark="queued" className="grid size-3 shrink-0 place-items-center" aria-hidden="true">
+        <span className="size-1 rounded-full bg-current" />
+      </span>
+    )
+  }
   const running = status === "running"
   const settled = status === "error" || status === "stopped" ? "x" : "check"
   const fade = "col-start-1 row-start-1 motion-safe:[transition:opacity_var(--ease-micro)]"
