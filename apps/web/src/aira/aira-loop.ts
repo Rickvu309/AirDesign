@@ -25,7 +25,7 @@ export { airaStep } from "@/aira/aira-step"
 
 import { callPlan, omittedCheckScreenshots, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
-import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraExchange, ToolState } from "@/aira/aira-chat"
 
 export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 

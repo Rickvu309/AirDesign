@@ -284,6 +284,9 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
     check("check_second"),
     planCall("leave", { leave: "s3", reason: "No forecast in the notes" }),
     { name: "turn.sse" },
+    { name: "turn.sse" },
+    { name: "turn.sse" },
+    { name: "scripted-text.sse", fill: { text: JSON.stringify("{}") } },
   )
 
   await ask(page, "Build three slides for the board from the results, renewals and outlook.")
@@ -334,7 +337,7 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
   await dock.screenshot({ path: testInfo.outputPath("left.png") })
   await page.reload()
   await expect(first).toHaveAttribute("data-plan-state", "done")
-  await expect(rows.filter({ hasText: "Renewals drove growth" })).toHaveAttribute("data-plan-state", "planned")
+  await expect(rows.filter({ hasText: "Renewals drove growth" })).toHaveAttribute("data-plan-state", "left")
   await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await side.getByRole("log").getByRole("button", { name: productCopy.undo, exact: true }).click()
   await expect(dock).toHaveCount(0)

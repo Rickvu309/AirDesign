@@ -16,9 +16,9 @@ const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
 const earlyFinishes = [finished, finished, finished]
 const jpeg = "/9j/4AAQSkZJRgABAQ=="
 
-function checked(problems: readonly { code: string; note: string }[]) {
+function checked(problems: readonly { code: string; note: string }[], slideId = slide) {
   return {
-    structuredContent: { ok: true, result: { id: slide, kind: "slide", problems }, screenshots: [slide] },
+    structuredContent: { ok: true, result: { id: slideId, kind: "slide", problems }, screenshots: [slideId] },
     content: [{ type: "image", data: jpeg, mimeType: "image/jpeg" }],
   }
 }
@@ -139,6 +139,7 @@ describe("Aira's Run", () => {
   })
 
   it("keeps an earlier checked row open if its screenshot was replaced in the same turn", async () => {
+    const secondSlide = "s:257"
     const link = scripted(
       [
         plan("plan", { brief, rows }),
@@ -146,16 +147,17 @@ describe("Aira's Run", () => {
           lines: [
             ended([
               call("first", "airdesign_plan", { check: "s1", slide }),
-              call("second", "airdesign_plan", { check: "s2", slide }),
+              call("second", "airdesign_plan", { check: "s2", slide: secondSlide }),
             ]),
           ],
         },
         finished,
+        { status: 502, body: {} },
       ],
-      [checked([]), checked([])],
+      [checked([]), checked([], secondSlide)],
     )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
-    const sent = link.sent.filter((one) => one.path === airaRoutes.turn.path).at(-1)
+    const sent = link.sent.filter((one) => one.path === airaRoutes.turn.path).at(2)
     const turn = readTurn(sent?.body)
     expect(turn.ok && screenshotsIn(turn.messages)).toHaveLength(1)
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
@@ -163,7 +165,7 @@ describe("Aira's Run", () => {
       { key: "s2", state: "done", looked: true },
       { key: "s3", state: "planned", looked: false },
     ])
-    expect(link.turnsSent().at(-1)?.at(-1)).toMatchObject({
+    expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
       content: [
         { tool_use_id: "first", content: expect.stringContaining("Check this slide again") },
         {

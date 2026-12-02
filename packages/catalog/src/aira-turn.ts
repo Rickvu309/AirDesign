@@ -90,7 +90,7 @@ export type AiraRunContext = {
   readonly screenshot?: Extract<ResultBlock, { type: "image" }>
 }
 
-export type TurnRead =
+type TurnRead =
   | {
       readonly ok: true
       readonly deck: DeckId
