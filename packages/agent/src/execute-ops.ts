@@ -308,7 +308,21 @@ function known(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<strin
 }
 
 function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string): doom.Node {
-  const node = typeof id === "string" ? plan.view.nodes.get(id as doom.NodeId) : undefined
+  const role = field === "target" ? doom.resolveRoleTarget(plan.view, id) : undefined
+  if (role !== undefined && "missingRole" in role)
+    stop(
+      plan,
+      op,
+      verb,
+      refused("field", {
+        field,
+        node: role.slide,
+        note: `Slide ${role.slide} has no ${role.missingRole} layer. Use get({ target: "${role.slide}" }) to list its layers.`,
+      }),
+    )
+  if (doom.isRefusal(role)) stopDoom(plan, op, verb, role)
+  const key = doom.readNodeId(id)
+  const node = role ?? (key === undefined ? undefined : plan.view.nodes.get(key))
   if (node === undefined || !doom.onDeck(plan.view.nodes, node.id) || node.type === "deck")
     stop(
       plan,

@@ -1,5 +1,5 @@
 import type { Intent } from "./intent-read.js"
-import { type Draft, type Values, fitKind, living, put, stop } from "./intent-draft.js"
+import { type Draft, type Values, Stop, fitKind, living, put, stop } from "./intent-draft.js"
 import { kindOf } from "./layer-kind.js"
 import type { NodeKind } from "./kind-fields.js"
 import { insertLinkedRun } from "./intent-insert.js"
@@ -12,25 +12,44 @@ import { bakeLayout } from "./bake-layout.js"
 import { measureWith } from "./measure.js"
 import { type NodeId, readNodeId } from "./ids.js"
 import type { Geometry } from "./geometry.js"
-import type { Node } from "./doom.js"
-import { boxOf, descendantsOf, propOf, slideOf, slidesOf } from "./doom-walk.js"
+import type { Doom, Node } from "./doom.js"
+import { boxOf, descendantsOf, isLive, propOf, slideOf, slidesOf } from "./doom-walk.js"
+import type { Refusal } from "./refusal.js"
 
 type SetIntent = Extract<Intent, { op: "update" }>
 
 const estimate = measureWith({})
 
-const roleTarget = /^([a-z0-9]{1,16}:[0-9]{1,12})\.(title|subtitle|body)$/
+const roleTarget = /^(\*|[a-z0-9]{1,16}:[0-9]{1,12})\.(title|subtitle|body)$/
+
+export function resolveRoleTarget(
+  doom: Doom,
+  target: unknown,
+): Node | Refusal | { readonly slide: NodeId; readonly missingRole: string } | undefined {
+  const match = typeof target === "string" ? roleTarget.exec(target) : null
+  if (match === null) return undefined
+  const slideId = readNodeId(match[1])
+  if (slideId === undefined) return { refused: "shape", field: "target", fault: "form", expect: { code: "slide-role" } }
+  const slide = doom.nodes.get(slideId)
+  if (!isLive(slide)) return { refused: "missing", field: "target", node: slideId }
+  if (slide.type !== "slide")
+    return { refused: "shape", field: "target", node: slideId, fault: "form", expect: { code: "slide-role" } }
+  const role = match[2]!
+  return (
+    descendantsOf(doom, slideId).find((node) => node.type === "shape" && propOf(node, "role") === role) ?? {
+      slide: slideId,
+      missingRole: role,
+    }
+  )
+}
 
 export function targetNode(draft: Draft, target: string): Node {
-  const role = roleTarget.exec(target)
-  if (role === null)
+  const resolved = resolveRoleTarget(draft.doom, target)
+  if (resolved === undefined)
     return living(draft, readNodeId(target) ?? stop("shape", undefined, "target", "form", { code: "target" }), "target")
-  const slide = living(draft, role[1] as NodeId, "target")
-  if (slide.type !== "slide") stop("shape", slide.id, "target", "form", { code: "slide-role" })
-  const found = descendantsOf(draft.doom, slide.id).find(
-    (node) => node.type === "shape" && propOf(node, "role") === role[2],
-  )
-  return found ?? stop("missing", slide.id, "target")
+  if ("missingRole" in resolved) stop("missing", resolved.slide, "target")
+  if ("refused" in resolved) throw new Stop(resolved)
+  return resolved
 }
 
 function setEverySlide(draft: Draft, intent: SetIntent, role: string): void {
