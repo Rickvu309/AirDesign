@@ -1,6 +1,15 @@
 import type { Resolved } from "@airdesign/doom"
 
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
@@ -38,7 +47,7 @@ function partiesOf(steps: readonly Step[]) {
   return parties
 }
 
-function stepFrame(step: Step, key: string, at: number, kit: Kit): LayoutFrame {
+function stepFrame(step: Step, key: string, at: number, kit: Kit, marker: ListMarker): LayoutFrame {
   const [action, ...points] = linesOf(step.step)
   if (action === undefined)
     throw new BlockPropertyError(
@@ -64,7 +73,13 @@ function stepFrame(step: Step, key: string, at: number, kit: Kit): LayoutFrame {
         children: [
           kit.part("label", { name: "Action", text: action }),
           ...keysOf(points).map((point, index) =>
-            kit.part("list-item", { name: `Point: ${point}`, text: points[index]!, emphasis: "muted" }),
+            kit.part("list-item", {
+              name: `Point: ${point}`,
+              text: points[index]!,
+              emphasis: "muted",
+              marker,
+              startAt: index + 1,
+            }),
           ),
         ],
       },
@@ -133,9 +148,10 @@ export const nextSteps = defineBlock({
       ],
       { min: 1, max: 12 },
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ heading, steps }, kit) => {
+  build: ({ heading, steps, marker }, kit) => {
     if (steps.length > stepRules.most)
       throw new BlockPropertyError(
         "steps",
@@ -156,7 +172,7 @@ export const nextSteps = defineBlock({
       children,
     })
     const framed = (party: (typeof parties)[number]) =>
-      party.steps.map((step) => stepFrame(step, stepKeys.get(step)!, (at += 1), kit))
+      party.steps.map((step) => stepFrame(step, stepKeys.get(step)!, (at += 1), kit, marker))
     const listed: readonly Child[] =
       parties.length === 1 && parties[0]!.name === ""
         ? [stacked("Steps", framed(parties[0]!))]

@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
@@ -26,7 +26,7 @@ function inOrder(prices: readonly (number | undefined)[]): boolean {
   return rising || falling
 }
 
-function featuresOf(kit: Kit, features: string, below: string | undefined): readonly Child[] {
+function featuresOf(kit: Kit, features: string, below: string | undefined, marker: ListMarker): readonly Child[] {
   const lines = linesOf(features)
   const keys = keysOf(lines)
   return [
@@ -35,7 +35,11 @@ function featuresOf(kit: Kit, features: string, below: string | undefined): read
       text: below === undefined ? "Includes" : `Everything in ${below}, plus`,
       size: "small",
     }),
-    ...lines.map((line, at) => kit.part("list-item", { name: `Feature: ${keys[at]!}`, text: line, size: "caption" })),
+    ...(marker === "number"
+      ? [kit.part("list-item", { name: "Features", text: lines.join("\n"), size: "caption", marker })]
+      : lines.map((line, at) =>
+          kit.part("list-item", { name: `Feature: ${keys[at]!}`, text: line, size: "caption", marker }),
+        )),
   ]
 }
 
@@ -74,9 +78,10 @@ export const tiers = defineBlock({
       { min: rules.fewest, max: rules.most },
     ),
     pick: text("Team", 'the recommended level\'s name, or "" for none'),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ unit, tiers: levels, pick }, kit) => {
+  build: ({ unit, tiers: levels, pick, marker }, kit) => {
     const wanted = pick.trim()
     if (wanted !== "" && !levels.some(({ name }) => name.trim() === wanted))
       throw new BlockPropertyError(
@@ -138,7 +143,9 @@ export const tiers = defineBlock({
       },
       {
         name: "Features",
-        cells: levels.map(({ features }, at) => featuresOf(kit, features, at === 0 ? undefined : levels[at - 1]!.name)),
+        cells: levels.map(({ features }, at) =>
+          featuresOf(kit, features, at === 0 ? undefined : levels[at - 1]!.name, marker),
+        ),
       },
     ]
     return cardColumns(kit, {

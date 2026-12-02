@@ -1,4 +1,13 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  filled,
+  type Item,
+  items,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -49,11 +58,11 @@ function checked(pairs: readonly Pair[]): readonly Pair[] {
   return pairs
 }
 
-function meaningOf(kit: Kit, key: string, implication: string): Child {
+function meaningOf(kit: Kit, key: string, implication: string, marker: ListMarker): Child {
   const lines = linesOf(implication)
   return lines.length === 1
     ? kit.part("note", { name: `Implication: ${key}`, text: lines[0]! })
-    : kit.part("list-item", { name: `Implication: ${key}`, text: lines.join("\n"), size: "small" })
+    : kit.part("list-item", { name: `Implication: ${key}`, text: lines.join("\n"), size: "small", marker })
 }
 
 export const findingsAndImplications = defineBlock({
@@ -85,9 +94,10 @@ export const findingsAndImplications = defineBlock({
       ],
       { min: 1, max: 12 },
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ found, means, pairs }, kit) => {
+  build: ({ found, means, pairs, marker }, kit) => {
     const keys = keysOf(
       checked(pairs).map(({ finding }) => finding),
       (at) => `Pair ${String(at + 1)}`,
@@ -127,7 +137,7 @@ export const findingsAndImplications = defineBlock({
               cell: { row: 0, col: 2 },
               sizing: { w: "fill", h: "fill" },
               layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-              children: [meaningOf(kit, key, implication)],
+              children: [meaningOf(kit, key, implication, marker)],
             },
           ),
           kit.part("arrow", { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}`, ends: "clear" }),

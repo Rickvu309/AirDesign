@@ -1,547 +1,235 @@
 {
   "block": "causal-loop",
   "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
-  "checklist": "sha256:e999346fd950b49499e21b9669a5250459bb7729964ec3b8d2bb439279961861",
+  "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Five bold plain names (Status calls, Hours on calls, Requests waiting, Staffing pressure, Staffed hours) with arrows and +/- signs; nothing is shown as uncertain."
+        "evidence": "Five changeable quantities (Status calls, Hours on calls, Requests waiting, Staffing pressure, Staffed hours) joined by arrows each marked + or -; no uncertain link needs qualifying."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "All six arrows carry a + or - sign beside them, including the minus on Staffed hours to Requests waiting."
+        "evidence": "All six arrows carry a polarity sign: five + and one - on Staffed hours to Requests waiting."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing sit inside their loops, with a key explaining R and B; arrows let me trace each loop from Requests waiting."
+        "evidence": "R1 'Call spiral' and B1 'Staffing' are named inside their loops and the key explains R and B; both loops trace back to Requests waiting."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "'+ delay' is written on the Staffing pressure to Staffed hours link and B1 shows 'Target: <40'."
+        "evidence": "'+ delay' sits on the Staffing pressure to Staffed hours link and B1 shows 'Target: <40'."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "Two loops, six arrows, no crossings; the bowtie around Requests waiting is easy to follow."
+        "evidence": "Two clean lobes meeting at Requests waiting; no crossing lines."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Variable names are bare bold text with no boxes; each loop is drawn as curved arcs."
+        "evidence": "Variables are plain bold words with no boxes or circles; each loop is drawn with curved arcs."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five variables and two labelled loops, one backlog story."
+        "evidence": "Five variables and two labelled loops tell one backlog story, within nine and three."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Title 'Why a service backlog can feed itself' sits at the top."
+        "evidence": "Centred title 'Why a service backlog can feed itself'."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title is a claim that the loops in the exhibit support."
+        "answer": "n/a",
+        "evidence": "Conceptual loop diagram, not a finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title is 7 words anyway."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title opens with the topic, the service backlog."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistics, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No subtitle and no statistical measure."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate title and labels on white, well above 4.5:1; slate-grey legend is still above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name sits next to its arrow ends, and +/- signs sit on their own arrows."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms, and 'Requests waiting' is used the same way throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal, including +/- and loop labels."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest name is 'Requests waiting', two short lines, so nothing needed shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this diagram."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R and B, which the legend defines; no invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; the grey legend and the + signs stay clearly legible."
-      }
-    },
-    "consulting": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Five bold navy plain names that can rise or fall, joined by signed arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Every one of the six grey arrows has a + or a minus next to it."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are marked inside the loops and the key explains R and B."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "'+ delay' marks the pressure-to-hours link and 'Target: <40' sits in B1."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "Two clean loops with no crossing lines."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "Names are unboxed text and the loop arrows are curved."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variables, two loops, one story."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title 'Why a service backlog can feed itself' is clear."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title states the claim the loops show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; title is 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title leads with the subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistics here."
-      },
-      "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy on white for the title; the grey legend (about #707070) is still around 4.9:1 on white."
+        "evidence": "Dark slate title on white, far above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags; R1 and B1 are loop labels inside the diagram, not tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK status tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is beside its arrow ends and each sign sits on its arrow."
+        "evidence": "Each + or - sits on its own arrow and variable names sit at arrow ends; loop names sit inside their loops."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain terms throughout."
+        "evidence": "Plain terms such as 'Staffed hours' and 'Requests waiting' used once each."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; the longest breaks onto two lines."
+        "answer": "n/a",
+        "evidence": "No long names; longest is 'Hours on calls'."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the variable labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R and B, defined in the legend."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on white; grey legend is still above 4.5:1."
-      }
-    },
-    "editorial": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Five bold plain names on the cream slide, joined by signed arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "All six brown arrows are marked + or minus."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing sit inside their loops; the key defines R and B."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "'+ delay' on the hours link and 'Target: <40' under B1."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "Two readable loops, no crossings."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "Names are not boxed or circled; the arrows curve."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variables, two labelled loops."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif headline 'Why a service backlog can feed itself'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the headline matches the loops shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; subject comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream; the brown-grey legend (about #6e625a on #faf7f2) is roughly 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name sits by its arrow ends and each sign by its arrow."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms are consistent and plain."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names to shorten."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif anyway)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only R and B, defined in the key."
+        "evidence": "R and B are explained in the key line under the diagram; nothing else abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream; legend brown-grey is roughly 5:1."
+        "evidence": "Key text in slate blue on white is about 6:1; other labels darker."
       }
     },
-    "midnight": {
+    "consulting": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Five bold white plain names on navy with signed arrows."
+        "evidence": "Five named variables with signed arrows; nothing uncertain left unqualified."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Every arrow has a + or minus beside it."
+        "evidence": "Every one of the six arrows has + or - beside it."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are marked inside the loops, with a key."
+        "evidence": "R1 'Call spiral' and B1 'Staffing' named in the lobes, keyed below, traceable from Requests waiting."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "'+ delay' and 'Target: <40' are both visible."
+        "evidence": "'+ delay' on the Staffing pressure to Staffed hours link; 'Target: <40' under B1."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "Two simple loops, no crossings."
+        "evidence": "No crossings; two readable lobes."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Names are unboxed; the paths are curved."
+        "evidence": "Plain bold names, no shapes around them; curved arc paths."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five variables and two loops."
+        "evidence": "Five variables, two loops, one feedback story."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White title 'Why a service backlog can feed itself' at top."
+        "evidence": "Serif title 'Why a service backlog can feed itself' centred above the diagram."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title states the point of the loops."
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 7 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No subtitle or statistical measure."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White on near-black navy is very high; the pale grey-blue legend is still well above 4.5:1."
+        "evidence": "Dark navy title on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names and signs sit next to the arrows they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R and B, defined in the legend."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on navy; muted legend text is still clearly readable."
-      }
-    },
-    "neutral": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Five bold plain names with signed arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "All six links have a + or minus."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are inside the loops and the key defines R and B."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "'+ delay' and 'Target: <40' are shown."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "Two uncrossed loops."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "Unboxed names and curved arrows."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variables, two loops."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title fits what the loops show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on white; the mid-grey legend is around 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and signs sit by their arrows."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif; not a UK government chart anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R and B, defined in the key."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white; grey legend still above 4.5:1."
-      }
-    },
-    "technical": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Five bold plain names on the pale slide with signed arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Every arrow carries + or minus."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are inside their loops; key defines them."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "'+ delay' on the hours link and 'Target: <40' in B1."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "Two loops, no crossings."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "No boxes around names; arrows curve."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variables and two loops."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Dark bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the title matches the exhibit."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on near-white; the slate legend is above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and signs sit next to their arrows."
+        "evidence": "Signs sit on their arrows; names at arrow ends."
       },
       "label-plain-terms": {
         "answer": "yes",
@@ -549,27 +237,531 @@
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only R and B, defined in the legend."
+        "evidence": "R and B explained in the key; no others."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on near-white; legend slate still above 4.5:1."
+        "evidence": "The key line is mid grey on white, light but about 5:1; diagram labels are dark navy."
+      }
+    },
+    "editorial": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five variable names with signed arrows; no uncertain links."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "All six arrows carry + or -."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "R1 'Call spiral' and B1 'Staffing' named and keyed; loops trace back to Requests waiting."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' on one link and 'Target: <40' under B1."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "No crossing lines."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Names unboxed, loops drawn as curved arcs."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "Five variables, two loops."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title 'Why a service backlog can feed itself' on cream."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Signs on arrows, names at ends, loop names in lobes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R and B explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey key text on cream is about 5:1; diagram labels near black."
+      }
+    },
+    "midnight": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five named variables with signed arrows."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "Each of the six arrows has + or -."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "R1 'Call spiral' and B1 'Staffing' named and keyed."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' and 'Target: <40' both shown."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "No crossing lines; two lobes."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Unboxed bold names; curved loop arcs."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "Five variables, two loops."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White title 'Why a service backlog can feed itself' on dark navy."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy, above 15:1."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Signs on arrows, names at ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R and B explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey key text on dark navy is about 7:1; labels white."
+      }
+    },
+    "neutral": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five named variables with signed arrows."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "All six arrows carry + or -."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "R1 'Call spiral' and B1 'Staffing' named and keyed."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' on one link, 'Target: <40' in B1."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "No crossing lines."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Plain bold names without boxes; curved arcs."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "Five variables, two loops."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Why a service backlog can feed itself'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Signs on arrows, names at ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R and B explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey key text on white is about 5:1; labels near black."
+      }
+    },
+    "technical": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five named variables with signed arrows."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "All six arrows carry + or -."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "R1 'Call spiral' and B1 'Staffing' named and keyed."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' and 'Target: <40' shown."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "No crossing lines."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Unboxed bold names; curved arcs."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "Five variables, two loops."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Why a service backlog can feed itself'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Signs on arrows, names at ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R and B explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue key text on near-white is about 7:1."
       }
     }
   }

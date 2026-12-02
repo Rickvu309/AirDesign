@@ -55,12 +55,14 @@ function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: numbe
       },
     },
     children: [
-      kit.part("note", {
-        name: key,
-        text: branch.text,
-        emphasis: tones[status],
-        size: small ? "small" : "regular",
-      }),
+      status === "proven"
+        ? kit.part("highlight", { name: key, text: branch.text, look: "finding", size: small ? "small" : "regular" })
+        : kit.part("note", {
+            name: key,
+            text: branch.text,
+            emphasis: tones[status],
+            size: small ? "small" : "regular",
+          }),
       kit.part(
         "label",
         { name: `${key} status`, text: statusWords[status], size: "small", emphasis: tones[status] },

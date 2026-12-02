@@ -1,4 +1,13 @@
-import { BlockPropertyError, choice, type Item, items, keysOf, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  choice,
+  type Item,
+  items,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -39,11 +48,11 @@ function checked(principles: readonly Principle[]): readonly Principle[] {
   return principles
 }
 
-function meaningOf(kit: Kit, key: string, explanation: string): Child {
+function meaningOf(kit: Kit, key: string, explanation: string, marker: ListMarker): Child {
   const lines = linesOf(explanation)
   return lines.length === 1
     ? kit.part("note", { name: `Explanation: ${key}`, text: lines[0]! })
-    : kit.part("list-item", { name: `Explanation: ${key}`, text: lines.join("\n"), size: "small" })
+    : kit.part("list-item", { name: `Explanation: ${key}`, text: lines.join("\n"), size: "small", marker })
 }
 
 const markerOf = (kit: Kit, key: string, at: number, marker: string): readonly Child[] =>
@@ -118,15 +127,16 @@ export const principles = defineBlock({
       { min: 1, max: 20 },
     ),
     marker: choice(["number", "plain"], "number"),
+    itemMarker: itemOrder(),
   },
   variants: ["plain"],
-  build: ({ principles: given, marker }, kit) => {
+  build: ({ principles: given, marker: numbering, itemMarker: marker }, kit) => {
     const keys = keysOf(checked(given).map(({ name }) => name))
     const rows = given.flatMap(({ name, explanation }, at): Child[] => {
       const key = keys[at]!
       return [
-        row(`Principle: ${key}`, [...markerOf(kit, key, at, marker), nameOf(kit, key, name)], { row: at, col: 0 }),
-        column(`Meaning: ${key}`, [meaningOf(kit, key, explanation)], { row: at, col: 1 }),
+        row(`Principle: ${key}`, [...markerOf(kit, key, at, numbering), nameOf(kit, key, name)], { row: at, col: 0 }),
+        column(`Meaning: ${key}`, [meaningOf(kit, key, explanation, marker)], { row: at, col: 1 }),
       ]
     })
     return {

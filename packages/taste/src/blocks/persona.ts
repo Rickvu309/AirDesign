@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, keysOf, list, picture, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  choice,
+  filled,
+  keysOf,
+  list,
+  picture,
+  counts,
+} from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -6,7 +16,7 @@ import { none } from "./table.js"
 
 const limit = counts({ most: 3, listed: 16 })
 const split = "Move more needs to a findings-and-implications block."
-const points = (caption: string, words: readonly string[], kit: Kit): LayoutFrame => {
+const points = (caption: string, words: readonly string[], kit: Kit, marker: ListMarker): LayoutFrame => {
   const keys = keysOf(words)
   return {
     type: "frame",
@@ -18,7 +28,14 @@ const points = (caption: string, words: readonly string[], kit: Kit): LayoutFram
     children: [
       kit.part("header", { name: `${caption} heading`, text: caption, size: "smaller" }),
       ...words.map((text, at) =>
-        kit.part("list-item", { name: `Need: ${keys[at]!}`, text, size: "small", lastWords: "together" }),
+        kit.part("list-item", {
+          name: `Need: ${keys[at]!}`,
+          text,
+          size: "small",
+          lastWords: "together",
+          marker,
+          startAt: at + 1,
+        }),
       ),
     ],
   }
@@ -50,9 +67,10 @@ export const persona = defineBlock({
       limit.listed,
       `one to three short frustrations. ${split}`,
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ person, role, context, picture, status, goals, frustrations }, kit) => {
+  build: ({ person, role, context, picture, status, goals, frustrations, marker }, kit) => {
     for (const [field, items] of Object.entries({ goals, frustrations })) {
       if (items.length === 0 || items.length > limit.most)
         throw new BlockPropertyError(field, `persona: give one to three ${field}. ${split}`)
@@ -122,8 +140,8 @@ export const persona = defineBlock({
                   kit.part("label", { name: "Context", text: context, size: "minor" }),
                 ],
               },
-              points("Goals", goals, kit),
-              points("Frustrations", frustrations, kit),
+              points("Goals", goals, kit, marker),
+              points("Frustrations", frustrations, kit, marker),
             ],
           },
         ],

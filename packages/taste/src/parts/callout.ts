@@ -1,5 +1,6 @@
 import { emphasis, emphases, filled, fraction, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { equationTerms } from "./equation.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
@@ -10,10 +11,26 @@ export const callout = definePart({
   name: "callout",
   group: "annotation",
   tier: "compound",
-  props: { name: text("Callout"), text: filled("Paints at once"), x: fraction(middle), y: fraction(middle), emphasis },
+  props: {
+    name: text("Callout"),
+    text: filled("Paints at once"),
+    x: fraction(middle),
+    y: fraction(middle),
+    emphasis,
+    title: text(""),
+    terms: equationTerms,
+  },
   variants: emphases,
   settings: { reach: "{part.callout.reach}" },
-  build: ({ name, text: words, x, y, emphasis }, { reach }, kit) => {
+  build: ({ name, text: words, x, y, emphasis, title, terms }, { reach }, kit) => {
+    if (title.trim() !== "")
+      return kit.part(
+        "panel",
+        { name, title, density: "compact", emphasis },
+        {
+          children: [kit.part("equation", { name: "Error step", terms, size: "body" })],
+        },
+      )
     const rightward = x <= middle
     const up = 1 - y
     const band = Math.min(y, up)

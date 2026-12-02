@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, text, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -12,7 +12,7 @@ export const pointsOf = (words: string) =>
     .map((line) => line.trim())
     .filter((line) => line !== "")
 
-function side(kit: Kit, name: string, heading: string, points: readonly string[]) {
+function side(kit: Kit, name: string, heading: string, points: readonly string[], marker: ListMarker) {
   return kit.part(
     "titled-box",
     { name, title: heading },
@@ -21,6 +21,7 @@ function side(kit: Kit, name: string, heading: string, points: readonly string[]
       children: [
         kit.part("list-item", {
           name: `${name} points`,
+          marker,
           text: points.length === 0 ? nothingFound : points.join("\n"),
           emphasis: points.length === 0 ? "muted" : "default",
           size: "small",
@@ -52,9 +53,10 @@ export const prosAndCons = defineBlock({
       "Nine months of migration and two release freezes\nNo rival bid to hold prices down\nTwo legacy systems to rework first",
       "the points against it, one per line",
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ subject, headings, pros, cons }, kit) => {
+  build: ({ subject, headings, pros, cons, marker }, kit) => {
     const sides = { pros: pointsOf(pros), cons: pointsOf(cons) }
     if (sides.pros.length === 0 && sides.cons.length === 0)
       throw new BlockPropertyError("pros", "pros-and-cons: give at least one point, for or against.")
@@ -89,7 +91,10 @@ export const prosAndCons = defineBlock({
               padding: none,
             },
           },
-          children: [side(kit, "For", forHeading, sides.pros), side(kit, "Against", againstHeading, sides.cons)],
+          children: [
+            side(kit, "For", forHeading, sides.pros, marker),
+            side(kit, "Against", againstHeading, sides.cons, marker),
+          ],
         },
       ],
     }

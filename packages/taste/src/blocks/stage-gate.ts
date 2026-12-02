@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, focusIn, type Item, items, keysOf, text, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  focusIn,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -8,10 +18,6 @@ const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 
 
 type Stage = Item<"name" | "activities">
 type Gate = Item<"name" | "criteria">
-type Marker = (typeof markers)[number]
-
-const markers = ["bullet", "number"] as const
-
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const toBeDefined = "To be defined"
 const toBeAgreed = "Criteria to be agreed"
@@ -69,10 +75,11 @@ function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, 
         emphasis: "muted",
       }),
       kit.part("header", { name: `Gate: ${key}`, text: name, size: "smaller", align: "center" }),
-      kit.part("label", {
+      kit.part("caption", {
         name: `Criteria: ${key}`,
         text: criteria.trim() === "" ? toBeAgreed : criteria,
-        size: "caption",
+        size: "compact",
+        ink: "inherit",
         align: "center",
       }),
     ],
@@ -104,7 +111,7 @@ function stageDetail(
   { activities }: Stage,
   key: string,
   at: number,
-  { state, marker }: { readonly state: string; readonly marker: Marker },
+  { state, marker }: { readonly state: string; readonly marker: ListMarker },
 ): LayoutFrame {
   return {
     type: "frame",
@@ -174,7 +181,7 @@ export const stageGate = defineBlock({
       { min: 1, max: 10 },
     ),
     current: text("Design", 'text matching the stage the project is in now, or "" to show no standing'),
-    marker: choice(markers, "number"),
+    marker: itemOrder("number"),
   },
   variants: [],
   build: ({ stages, gates, current, marker }, kit) => {

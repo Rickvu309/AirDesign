@@ -1,767 +1,911 @@
 {
   "block": "org-chart",
   "definition": "sha256:083f62ee6640e983cb5c36d190f77642404fd35bea59cda060c5f1b5194b06fd",
-  "checklist": "sha256:d54b5110886c16a1c09e6c0a438dfbce061188768fc134f5e1aeae0f237ddb8d",
+  "checklist": "sha256:fa88f2a6588c81850f3d2e1c9be71b7776fc76e9dbb8e26873546873e2d10a8e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "Finance (Elena Marsh) is the only box at the top; Treasury, Tax, Planning and their children all hang from it by lines."
+        "evidence": "Finance (Elena Marsh) is the single top box and every other box hangs below it"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Treasury, Tax and Planning share one row; Cash, Risk, Budget and Forecast share the bottom row; Finance office sits level with Finance."
+        "evidence": "Treasury, Tax, Planning share one row; Cash, Risk, Budget, Forecast share the bottom row; no box sits between ranks"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Each box has one solid slate line up to its parent, and Finance office joins Finance by one short solid line."
+        "evidence": "Each box traces up to Finance by one chain of solid connectors; Finance office joins by one solid horizontal link"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast has a dashed outline and the word Vacant, unlike the filled boxes beside it."
+        "evidence": "Forecast box has a dashed outline and says Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Every box has a bold unit name over a person name; Forecast shows Vacant in the name slot."
+        "evidence": "All boxes show bold unit name over a person name; the vacant box shows Vacant in the name slot"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) sits to the right of Finance on the same row, joined by a short horizontal line, not under the horizontal bar of children."
+        "evidence": "Finance office (Daniel Osei) sits beside Finance on the head's rank, linked by a short side line, not as a child"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title names Halden Foods finance function from 1 January 2027; footer says Finance structure approved by the Halden Foods board, 12 November 2026."
+        "evidence": "Title gives Halden Foods finance function from 1 January 2027; source line cites board approval on 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nine boxes carry a visible bold name such as Finance, Treasury, Cash."
+        "evidence": "Every box carries a visible bold name (Finance, Treasury, Tax, Planning, Cash, Risk, Budget, Forecast, Finance office)"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "This is an org chart, not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not a C4 diagram"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not a C4 diagram"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components here; rule does not apply."
+        "answer": "n/a",
+        "evidence": "No containers or components; not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the only styling difference is the dashed Forecast box, which Vacant explains."
+        "answer": "n/a",
+        "evidence": "Not C4; the dashed border only marks the vacant post"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways in this slide."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; all boxes use the same pale grey-blue fill."
+        "answer": "n/a",
+        "evidence": "Not C4; all boxes use one pale grey-blue fill"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on pale grey-blue boxes is high contrast, well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title Halden Foods finance function, from 1 January 2027 sits above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding-led chart; the title is a clear descriptive heading."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is nine words, under 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the organisation and function, the key information, then the date."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart and no subtitle; rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title on white is high contrast."
+        "evidence": "Dark slate text on pale grey-blue boxes, well above 4.5:1"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits inside its own box, so it is clear which unit and person it names."
+        "evidence": "Each label sits inside the box it names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Unit names like Treasury and Planning are plain words, and the title uses finance function consistently."
+        "evidence": "Plain unit names such as Treasury and Tax match the title's finance function"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All box text and the source line run horizontally."
+        "evidence": "All text is horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest label, Finance office, fits on one line; nothing is truncated."
+        "answer": "n/a",
+        "evidence": "No long category names; longest is Finance office"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this slide; rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is set in a sans serif face."
+        "evidence": "Labels are set in a sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear; every label is a full word."
+        "answer": "n/a",
+        "evidence": "No abbreviations appear"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale boxes and slate grey source text on white both read clearly above 4.5:1."
+        "evidence": "Dark text on light boxes and white page"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Halden Foods finance function, from 1 January 2027' above the chart"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not a finding-led statistical chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the organisation and function, then the date"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle used"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line sits under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the finance structure approved by the Halden Foods board, 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board as the provider"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line directly beneath the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin, aligned with the title"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey text on white, above 4.5:1"
       }
     },
     "consulting": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "Single Finance box (Elena Marsh) at the top; all other posts trace up to it through the horizontal bar and the Treasury and Planning boxes."
+        "evidence": "Finance (Elena Marsh) is the only box at the top; all others sit below it"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Three level-two boxes align on one row, four level-three boxes on one lower row, and Finance office matches Finance's row."
+        "evidence": "Three boxes share the middle row and four share the bottom row with no box between ranks"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Every box has one solid grey line to its parent; no box has two parents or a dotted link."
+        "evidence": "Every box reaches Finance through one chain of solid grey lines"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast is drawn with a dashed grey outline and labelled Vacant."
+        "evidence": "Forecast has a dashed outline and the word Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Each box shows a bold unit name above a name line; the vacant post says Vacant on the same line."
+        "evidence": "Each box has bold unit name above person name; vacant post shows Vacant in the same slot"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) is placed beside Finance with a short horizontal connector, apart from the three direct reports."
+        "evidence": "Finance office is drawn beside Finance on the same row, joined by a short horizontal line"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title gives Halden Foods and 1 January 2027; the grey footer cites board approval on 12 November 2026."
+        "evidence": "Title carries the organisation and 1 January 2027; source line gives board approval 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box has a bold visible name, from Finance down to Forecast."
+        "evidence": "All nine boxes show a bold name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; this is an organisation chart."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components shown."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the dashed border on Forecast is explained by the label Vacant."
+        "answer": "n/a",
+        "evidence": "Not C4; dashed border only marks the vacant post"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways here."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; all boxes use one light grey fill."
+        "answer": "n/a",
+        "evidence": "Not C4; one light grey fill throughout"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light grey boxes has strong contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title Halden Foods finance function, from 1 January 2027 above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding chart; the title is a plain descriptive heading."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The organisation and function come first, the date after."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy title on white."
+        "evidence": "Dark navy text on light grey boxes"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are inside their boxes, so each names exactly its own unit and person."
+        "evidence": "Labels are inside the boxes they name"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms such as Finance office and Planning are plain and match the finance function title."
+        "evidence": "Unit names are plain finance terms consistent with the title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the source note, is horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long or cut; Finance office fits on one line."
+        "answer": "n/a",
+        "evidence": "No long names; Finance office is the longest"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text is in a sans serif face."
+        "evidence": "Box labels are sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations anywhere in the labels."
+        "answer": "n/a",
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on light grey boxes and mid-grey source text on white are legible, above 4.5:1."
+        "evidence": "Dark text on light fills"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the chart names Halden Foods finance function"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Organisation and function come first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line present under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Identifies the finance structure approved 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned with the title at the left margin"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey text on white, about 5.5:1 or better"
       }
     },
     "editorial": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "Finance (Elena Marsh) is the sole top box; every other box connects down from it."
+        "evidence": "Finance (Elena Marsh) alone at the top; all other boxes report down from it"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Treasury, Tax, Planning are level; Cash, Risk, Budget, Forecast are level; Finance office lines up with Finance."
+        "evidence": "Treasury/Tax/Planning on one rank, Cash/Risk/Budget/Forecast on one rank"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Each box joins its parent by one solid brown-grey line; no box has a second route to the head."
+        "evidence": "One solid connector chain from each box to Finance, no duplicates"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast has a dashed outline and reads Vacant."
+        "evidence": "Forecast is dashed-outlined and labelled Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Every beige box has a bold unit name above a name; Forecast has Vacant in the name position."
+        "evidence": "Every box has bold unit name over person name; Forecast shows Vacant where a name goes"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) sits to the side of Finance, joined by a short horizontal line, not among the children."
+        "evidence": "Finance office sits to the right of Finance on the same rank, not among its children"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title gives Halden Foods and 1 January 2027; the footer names board approval, 12 November 2026."
+        "evidence": "Title states Halden Foods and 1 January 2027; source cites board approval 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each of the nine beige boxes has a visible bold name."
+        "evidence": "Each beige box shows a bold name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; org chart."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components here."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the dashed Forecast box is explained by Vacant."
+        "answer": "n/a",
+        "evidence": "Not C4; dashed border only marks vacancy"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways in this chart."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; every box uses the same beige fill on a cream slide."
+        "answer": "n/a",
+        "evidence": "Not C4; one beige fill throughout"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on beige boxes is high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title Halden Foods finance function, from 1 January 2027 is at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding chart; the title is a plain descriptive heading."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the organisation and function, then the date."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream background."
+        "evidence": "Near-black text on pale beige boxes"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label lives inside its own box, so its target is plain."
+        "evidence": "Labels sit within the boxes they name"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words such as Treasury, Tax and Budget match the finance function title."
+        "evidence": "Plain unit names consistent with the title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All box labels and the source line are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long label; Finance office fits on one line untruncated."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text is in a sans serif face despite the warm editorial palette."
+        "evidence": "Labels set in a sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used."
+        "answer": "n/a",
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black on beige and mid brown-grey source text on cream both clear 4.5:1."
+        "evidence": "Dark text on cream and beige"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the chart"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8-word title"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Organisation and function lead the title"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the finance structure approved 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at the left margin"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, roughly 5:1 or better"
       }
     },
     "midnight": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "One Finance (Elena Marsh) box at top on the dark slide; all other boxes descend from it."
+        "evidence": "Finance (Elena Marsh) is the only top box; the rest report below it"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Level-two boxes share one row, level-three boxes share the bottom row, and Finance office is level with Finance."
+        "evidence": "Three level-two boxes on one row, four level-three boxes on one row"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Each box has one solid light-grey line up to its parent; no box has a second parent."
+        "evidence": "Light solid connectors give each box one chain up to Finance"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast is outlined with a dashed light line and says Vacant."
+        "evidence": "Forecast has a dashed light outline and says Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Every dark navy box has a bold unit name over a name; Forecast shows Vacant where a name would be."
+        "evidence": "Every box shows bold unit name above a person name, with Vacant in the vacant box's name slot"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) is to the right of Finance on a short horizontal line, not hung from the children bar."
+        "evidence": "Finance office sits beside Finance on its rank, linked by a short side line"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title gives Halden Foods and 1 January 2027; the muted footer cites the board and 12 November 2026."
+        "evidence": "Title names Halden Foods and 1 January 2027; source line cites board approval 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nine boxes show a visible white bold name."
+        "evidence": "All boxes carry bold white names"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; org chart."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components here."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the dashed Forecast outline is explained by Vacant."
+        "answer": "n/a",
+        "evidence": "Not C4; dashed border only marks the vacancy"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways here."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; all boxes share the same dark navy fill."
+        "answer": "n/a",
+        "evidence": "Not C4; one navy fill throughout"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White and near-white text on dark navy boxes is high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title Halden Foods finance function, from 1 January 2027 is clear on the dark background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding chart; descriptive title only."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Organisation and function come first in the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on very dark navy gives very high contrast."
+        "evidence": "White text on dark navy boxes, high contrast"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels sit inside their boxes, so each clearly names its own post."
+        "evidence": "Each label is inside its own box"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like Treasury and Planning, consistent with the title wording."
+        "evidence": "Plain unit names consistent with the title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text runs horizontally."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; Finance office fits whole in its box."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text is set in a sans serif face."
+        "evidence": "Labels in a sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear."
+        "answer": "n/a",
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White box text on navy and light blue-grey source text on near-black both read well above 4.5:1."
+        "evidence": "White text on near-black navy"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title above the chart"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8-word title"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Organisation and function come first"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Identifies the finance structure approved 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned at the margin"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey on dark navy, about 6:1"
       }
     },
     "neutral": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "Finance (Elena Marsh) is alone at the top and every other box hangs from it through the bar."
+        "evidence": "Finance (Elena Marsh) is the single head box at the top"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Treasury, Tax and Planning are on one rank; the four lowest boxes are on one rank; Finance office matches Finance."
+        "evidence": "Level-two boxes share one row and level-three boxes share one row"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Each box has exactly one solid grey line up to its parent."
+        "evidence": "Each box connects to Finance by exactly one solid chain"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast has a dashed outline and the word Vacant, not a filled post."
+        "evidence": "Forecast is dashed and labelled Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Every light grey box has a bold unit name above a name line; the vacant box uses Vacant on that line."
+        "evidence": "Every box has bold unit name over person name; Vacant fills the name slot in the vacant box"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) is drawn beside Finance with a short horizontal link, not as one of its three children."
+        "evidence": "Finance office sits beside Finance on the same row, not below it"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title says Halden Foods finance function from 1 January 2027; footer names board approval on 12 November 2026."
+        "evidence": "Title gives Halden Foods and 1 January 2027; source line cites the board approval on 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each box shows a bold visible name."
+        "evidence": "Every box shows a bold name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; org chart."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; dashed Forecast is explained by Vacant."
+        "answer": "n/a",
+        "evidence": "Not C4; dashed border marks only the vacancy"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways in this slide."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; one light grey fill is used on all boxes."
+        "answer": "n/a",
+        "evidence": "Not C4; one pale grey fill throughout"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on very light grey boxes."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title Halden Foods finance function, from 1 January 2027 above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding chart; plain descriptive title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine-word title."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Organisation and function first, then date."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title on white."
+        "evidence": "Near-black text on pale grey boxes"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are inside their own boxes, so the target is obvious."
+        "evidence": "Labels sit inside the boxes they name"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms such as Risk, Cash and Budget agree with the title wording."
+        "evidence": "Plain unit names consistent with the title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text lies horizontally."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long label; nothing truncated."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text uses a sans serif face."
+        "evidence": "Labels in a sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations present."
+        "answer": "n/a",
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on light grey boxes and grey source text on white clear 4.5:1."
+        "evidence": "Dark text on light boxes and white page"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the chart"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8-word title"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Organisation and function lead the title"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the finance structure approved 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned at the margin"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text on white, about 5.5:1"
       }
     },
     "technical": {
       "org-one-head": {
         "answer": "yes",
-        "evidence": "Finance (Elena Marsh) is the one top box; all other boxes trace up to it."
+        "evidence": "Finance (Elena Marsh) is the one box at the top; all others sit below"
       },
       "org-rank-by-level": {
         "answer": "yes",
-        "evidence": "Level-two boxes share a row, level-three boxes share the bottom row, and Finance office aligns with Finance on the top row."
+        "evidence": "Treasury/Tax/Planning share a row; Cash/Risk/Budget/Forecast share a row"
       },
       "org-single-reporting-line": {
         "answer": "yes",
-        "evidence": "Each box has one solid navy line to its parent; no duplicate or dotted routes."
+        "evidence": "Dark blue-grey solid connectors give each box one path up to Finance"
       },
       "org-vacant-marked": {
         "answer": "yes",
-        "evidence": "Forecast has a dashed navy outline and is labelled Vacant."
+        "evidence": "Forecast has a dashed outline and reads Vacant"
       },
       "org-consistent-box-content": {
         "answer": "yes",
-        "evidence": "Each pale blue-grey box has a bold unit name over a name; Forecast says Vacant in that spot."
+        "evidence": "Every box shows bold unit over person name; vacant box shows Vacant in the name slot"
       },
       "org-staff-to-the-side": {
         "answer": "yes",
-        "evidence": "Finance office (Daniel Osei) stands to the right of Finance on a short horizontal connector, apart from the children bar."
+        "evidence": "Finance office is beside Finance on the same rank via a short side link"
       },
       "org-dated-and-sourced": {
         "answer": "yes",
-        "evidence": "Title carries Halden Foods and 1 January 2027; footer says approved by the Halden Foods board, 12 November 2026."
+        "evidence": "Title names Halden Foods and 1 January 2027; source cites board approval 12 November 2026"
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows a visible bold name."
+        "evidence": "Each box has a bold visible name"
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; org chart."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Org chart, not C4"
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components here."
+        "answer": "n/a",
+        "evidence": "Not C4"
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the dashed Forecast border is explained by Vacant."
+        "answer": "n/a",
+        "evidence": "Not C4; dashed border only marks the vacancy"
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways."
+        "answer": "n/a",
+        "evidence": "No BPMN gateways"
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; all boxes use the same pale blue-grey fill."
+        "answer": "n/a",
+        "evidence": "Not C4; one pale blue-grey fill"
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey boxes is strongly contrasted."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title Halden Foods finance function, from 1 January 2027 at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a statistical finding chart; descriptive title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Organisation and function lead the title, date follows."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on near-white background."
+        "evidence": "Near-black navy text on pale blue-grey boxes"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is inside the box it names, so no ambiguity."
+        "evidence": "Each label is inside the box it names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words like Treasury and Tax; consistent with the finance function title."
+        "evidence": "Plain unit names consistent with the title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and the source text are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; Finance office fits on one line."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text is set in a sans serif face."
+        "evidence": "Labels in a sans serif"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations anywhere."
+        "answer": "n/a",
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy on pale blue-grey and slate source text on near-white are well above 4.5:1."
+        "evidence": "Dark text on light boxes"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the chart"
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Structure chart, not finding-led"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8-word title"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Organisation and function lead the title"
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on off-white"
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the finance structure approved 12 November 2026"
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Names the Halden Foods board"
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned at the margin"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text on off-white, above 4.5:1"
       }
     }
   }

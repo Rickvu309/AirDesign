@@ -1,4 +1,5 @@
-import { BlockPropertyError, focusIn, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../block-props.js"
+import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const row = (gap: `{${string}}`) =>
@@ -11,7 +12,7 @@ export const processFlow = defineBlock({
   need: "explain",
   purpose: "Connect process steps.",
   guidance:
-    "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done.",
+    "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done. Choose chevron for a continuous row of steps.",
   layout: "sequence",
   minimum: { w: "{sizing.processFlow.minimum.w}" },
   props: {
@@ -26,16 +27,18 @@ export const processFlow = defineBlock({
       { min: 3, max: 6 },
     ),
     focus: text("Pick and pack"),
+    variant: choice(["arrows", "chevron"], "arrows"),
   },
-  variants: [],
-  build: ({ steps, focus }, kit) => {
+  variants: ["chevron"],
+  build: ({ steps, focus, variant }, kit) => {
     const names = steps.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
       throw new BlockPropertyError("steps", `process-flow: two steps are named "${twice}"; give each step its own name`)
     const current = names.indexOf(focusIn("process-flow", focus, names))
     const roomy = steps.length <= rules.roomySteps
-    const between = row(roomy ? "{space.1400}" : "{space.900}")
+    const chevrons = variant === "chevron"
+    const between = row(chevrons ? "{space.050}" : roomy ? "{space.1400}" : "{space.900}")
     const keys = keysOf(names)
     return {
       type: "frame",
@@ -51,29 +54,52 @@ export const processFlow = defineBlock({
           name: "Steps",
           props: { sizing: { w: "fill", h: "hug" }, layout: between },
           children: [
-            ...steps.map(({ name }, at) =>
-              kit.part(
+            ...steps.map(({ name }, at) => {
+              const step = {
+                name: keys[at]!,
+                text: name,
+                tone: at <= current ? "light" : "quiet",
+                emphasis: at === current ? "emphasised" : "default",
+              }
+              if (chevrons) return kit.part("chevron", { ...step, tail: at === 0 ? "flat" : "notched" })
+              return kit.part(
                 "node",
-                {
-                  name: keys[at]!,
-                  text: name,
-                  tone: at <= current ? "light" : "quiet",
-                  emphasis: at === current ? "emphasised" : "default",
-                  size: roomy ? "regular" : "small",
-                },
+                { ...step, textPart: "label", size: roomy ? "regular" : "small" },
                 { sizing: { w: "fill", h: "fill", minH: roomy ? "{sizing.step}" : "{sizing.step.small}" } },
-              ),
-            ),
-            ...keys
-              .slice(1)
-              .map((key, at) => kit.part("arrow", { name: `${keys[at]!} to ${key}`, from: keys[at]!, to: key })),
+              )
+            }),
+            ...(chevrons
+              ? []
+              : keys
+                  .slice(1)
+                  .map((key, at) =>
+                    kit.part("flow-arrow", { name: `${keys[at]!} to ${key}`, from: keys[at]!, to: key }),
+                  )),
           ],
         },
         {
           type: "frame",
           name: "Hows",
           props: { sizing: { w: "fill", h: "hug" }, layout: between },
-          children: steps.map(({ how }, at) => kit.part("caption", { name: `${keys[at]!} how`, text: how })),
+          children: steps.map(({ how }, at): Child => {
+            const caption = kit.part("caption", { name: `${keys[at]!} how`, text: how })
+            return chevrons
+              ? {
+                  type: "frame",
+                  name: `${keys[at]!} detail`,
+                  props: {
+                    sizing: { w: "fill", h: "hug" },
+                    layout: {
+                      mode: "column",
+                      gap: 0,
+                      padding: { t: 0, r: "{space.200}", b: 0, l: 0 },
+                      align: "top-left",
+                    },
+                  },
+                  children: [caption],
+                }
+              : caption
+          }),
         },
       ],
     }

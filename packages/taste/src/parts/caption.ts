@@ -12,16 +12,18 @@ export const caption = definePart({
     emphasis,
     align: choice(aligns, "left"),
     ink: choice(["quiet", "inherit"], "quiet"),
+    weight: choice(["regular", "bold"], "regular"),
     size: choice(["regular", "compact", "label"], "regular"),
   },
   variants: emphases,
   settings: { styles: { regular: "body2", compact: "caption" }, color: { var: "text2" } },
-  build: ({ size, ink, ...words }, { styles, color }, _content, kit) =>
+  build: ({ size, ink, weight, ...words }, { styles, color }, _content, kit) =>
     size === "label"
       ? kit.part("label", {
           ...words,
           size: "small",
+          weight,
           emphasis: ink === "quiet" && words.emphasis === "default" ? "muted" : words.emphasis,
         })
-      : textLayer(words, { style: styles[size], ...(ink === "quiet" ? { color } : {}) }),
+      : textLayer(words, { style: styles[size], bold: weight === "bold", ...(ink === "quiet" ? { color } : {}) }),
 })

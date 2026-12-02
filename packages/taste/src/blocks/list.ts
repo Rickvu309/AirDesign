@@ -1,11 +1,18 @@
-import { BlockPropertyError, choice, list as listOf, text, counts as itemCounts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  list as listOf,
+  text,
+  counts as itemCounts,
+} from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const counts = itemCounts({ fewest: 2, most: 7 })
 
 const subPoint = /^\s*[-*•]\s+/u
 
-function itemLines(items: readonly string[], marker: "bullet" | "number"): string {
+function itemLines(items: readonly string[], marker: ListMarker): string {
   return items
     .map((item, at) => {
       const [head = "", ...under] = item.split("\n").filter((line) => line.trim() !== "")
@@ -43,7 +50,7 @@ export const list = defineBlock({
       ],
       20,
     ),
-    marker: choice(["bullet", "number"], "bullet"),
+    marker: itemOrder(),
   },
   variants: ["number"],
   build: ({ heading, items, marker }, kit) => {

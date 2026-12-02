@@ -87,7 +87,7 @@ export const swimlaneFlow = defineBlock({
           ? [
               kit.part(
                 "node",
-                { name: "Start", text: "Start", kind: "start", size: "detail", align: "center" },
+                { name: "Start", text: "Start", textPart: "label", kind: "start", size: "detail", align: "center" },
                 { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: 0 } },
               ),
             ]
@@ -97,7 +97,7 @@ export const swimlaneFlow = defineBlock({
             ? [
                 kit.part(
                   "node",
-                  { name: keys[order]!, text: step, size: "detail" },
+                  { name: keys[order]!, text: step, textPart: "label", size: "detail" },
                   { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: order + 1 } },
                 ),
               ]
@@ -107,7 +107,7 @@ export const swimlaneFlow = defineBlock({
           ? [
               kit.part(
                 "node",
-                { name: "End", text: "End", kind: "end", size: "detail", align: "center" },
+                { name: "End", text: "End", textPart: "label", kind: "end", size: "detail", align: "center" },
                 { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: columns - 1 } },
               ),
             ]
@@ -129,7 +129,7 @@ export const swimlaneFlow = defineBlock({
         ),
         ...order
           .slice(1)
-          .map((key, at) => kit.part("arrow", { name: `${order[at]!} to ${key}`, from: order[at]!, to: key })),
+          .map((key, at) => kit.part("flow-arrow", { name: `${order[at]!} to ${key}`, from: order[at]!, to: key })),
       ],
     }
   },

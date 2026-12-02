@@ -1,407 +1,599 @@
 {
   "block": "driver-equation",
   "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
-  "checklist": "sha256:7f2a7cb015c33adc40ab89c5b6a8482d74dc40b8b106faf66c681d032b687300",
+  "checklist": "sha256:a663f3057dc8fb807d0797f5d9a9f6b742b9bd85454dd468fce4390d8e339a98",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "The sole equals sign connects Spend to the Revenue result."
+        "evidence": "One equals sign precedes Revenue."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both gaps between the input cards contain a multiplication sign."
+        "evidence": "Both input joins are multiplication signs."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both crosses and the equals sign sit between the top and bottom of the cards."
+        "evidence": "Both × signs and = sit midway through the boxes' height."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and $96M sit immediately right of the equals sign."
+        "evidence": "Revenue is to the right of = on the input row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each input has the same size bold name above a smaller value line."
+        "evidence": "Each input card has a bold name above a value and change note in matching sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores identifies 120, Visits identifies 40K per store annually, and Spend identifies $20 per visit."
+        "evidence": "Stores names 120, Visits names 40K per store and Spend names $20 per visit."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The displayed factors reproduce $96M exactly."
+        "answer": "n/a",
+        "evidence": "The printed factors multiply exactly to $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 gives the displayed $96M."
+        "evidence": "120 × 40,000 × $20 yields $96 million."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The pale cards form a driver equation without a statistical plot."
+        "evidence": "Each heading sits immediately above its number, including Revenue above $96M."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The rightmost Revenue text is the output of the equation, with no finding-led chart on the slide."
+        "evidence": "Stores and Visits use the same words as their per-store and per-visit details."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "The row starts with the input label Stores and has no ONS chart headline."
+        "evidence": "All four names and value lines read horizontally."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The visible words above the quantities are factor names in a calculation."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Stores, Visits, Spend and Revenue are all short."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The text beneath Visits describes the factor and there is no statistical chart subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Input cards carry values without horizontal bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The row links retail revenue factors with arithmetic and contains no C4 diagram."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail revenue equation."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Revenue is an equation result label and there is no IBCS exhibit title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business equation uses standard numeric suffixes K and M."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-gray detail text stands out on the pale gray cards and white result area."
+        "evidence": "Dark headings and slate values sit on white or pale blue-gray."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Boxes contain retail drivers."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The boxes are equation terms."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Stores, Visits and Spend are measures."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The diagram contains monetary and count inputs."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The rectangles organize a calculation."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The only joins are × and =."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blue outline emphasizes the Visits factor."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The names and values inside the three pale cards are dark."
       }
     },
     "consulting": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign precedes a single Revenue figure."
+        "evidence": "A single equals sign leads to the Revenue group."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A gray × appears between Stores and Visits and another between Visits and Spend."
+        "evidence": "There is a multiplication cross in each of the two input gaps."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The signs run through the central height of the three gray panels."
+        "evidence": "The two crosses and equals are centered in the height of the terms."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The Revenue heading and figure follow the equals sign horizontally."
+        "evidence": "Revenue aligns with the terms on the far side of =."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend have matching serif headings with matching smaller text underneath."
+        "evidence": "Stores, Visits and Spend repeat a serif heading over a same-size value line."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "The names printed over 120, 40K and $20 identify the store count, visit rate and spend."
+        "evidence": "The three factor names accompany 120, 40K per store per year and $20 per visit."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "There is no discrepancy between the visible factors and the revenue figure."
+        "answer": "n/a",
+        "evidence": "The face values give precisely the printed $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores at 40K visits each gives 4.8M visits, and $20 each gives $96M."
+        "evidence": "120 multiplied by 40K and then by $20 is $96M."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of factor cards and a result, with no statistical chart."
+        "evidence": "The serif names each sit alongside one value group."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The $96M line is the calculated output of the arithmetic row."
+        "evidence": "Visits is paired with a visits-per-store value and Spend with dollars a visit."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is no ONS headline above the three serif input labels."
+        "evidence": "Every term name and numeric line is horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The serif labels are internal to the equation, so the ONS title condition does not apply."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Every term is named with one short word."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The 40K annual visit text is inside a factor card and there is no chart subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The equation has three gray cards and zero bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The blue-outlined Visits card sits between two multiplication signs in a retail equation."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The graphic shows a retail calculation."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The figure caption Revenue belongs to the right-hand result and no IBCS title is shown."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The commercial calculation uses ordinary K and M unit suffixes."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif labels and gray values are distinct against light gray and white."
+        "evidence": "Dark serif names and gray value text stand against the white and pale gray backgrounds."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The rectangles present numerical factors."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The boxes are factors in a revenue equation."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The cards state quantities and rates."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No software container appears among the financial factors."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Matching rectangles enclose numerical terms."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The diagram has arithmetic operators only."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blue border highlights Visits in the calculation."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The type inside each light-gray factor card is dark."
       }
     },
     "editorial": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "There is one equals sign between the Spend panel and the sole Revenue result."
+        "evidence": "There is one = between Spend and Revenue."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "The two brown crosses are multiplication signs in the input gaps."
+        "evidence": "Stores to Visits and Visits to Spend are joined by ×."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The crosses and equals sign run across the middle of the beige equation band."
+        "evidence": "All three symbols sit within the shared card band."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The far-right Revenue text follows the equals sign on that row."
+        "evidence": "The result occupies the same row immediately right of =."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three beige panels put a matching serif title over a line of smaller figures and detail."
+        "evidence": "The three beige input cards share serif names, smaller values and the same part order."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "The Stores, Visits and Spend headings are adjacent to the quantities they identify."
+        "evidence": "Stores, Visits and Spend are placed above their corresponding inputs."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The product of the shown factors is exactly the $96M displayed."
+        "answer": "n/a",
+        "evidence": "The displayed factors match the displayed total exactly."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "Multiplying 120 by 40K and then by $20 gives $96M."
+        "evidence": "120 × 40K × $20 gives the $96M listed under Revenue."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The three beige inputs and the result compose an equation without a statistical plot."
+        "evidence": "Names and values are grouped tightly, with Spend over $20 a visit."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The only revenue finding is printed as the right-hand output of the equation."
+        "evidence": "The stores and visits named in the headings are also the units named in the details."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is open space above the equation and no ONS chart headline."
+        "evidence": "All labels stay level across the beige row."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Stores through Revenue are calculation labels, with no ONS title to order."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The factor and result names are single short words."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The smaller lines supply quantity and change details inside the equation, with no chart subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are cards and symbols rather than bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The rust-outlined card is a numeric driver and the slide contains no C4 diagram."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a revenue equation."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Revenue labels the $96M result in the equation and is outside the scope of the IBCS title rule."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The only shorthand in the revenue calculation is standard number notation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and dark brown-gray values stand out on the cream and beige surfaces."
+        "evidence": "Near-black names and dark brown figures stand out on beige and cream."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The named boxes are retail metrics."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The boxes express factors, units and values."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Each rectangle is a measure in an equation."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "There are no software containers or components."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The shapes frame the equation terms."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No split or gateway occurs in the product calculation."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Rust outlines one input for emphasis."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and brown detail text are distinct on each pale beige term card."
       }
     },
     "midnight": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "The only equals sign leads to the Revenue label and its $96M figure."
+        "evidence": "The only equals sign introduces Revenue."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Two light gray × signs join the three dark input cards."
+        "evidence": "Two slate multiplication signs join the three factors."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "All three signs align at the central height of the dark panels."
+        "evidence": "The crosses and equals align near the vertical center of the navy card strip."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue is read immediately to the right of the pale equals sign."
+        "evidence": "Revenue follows = at the right end of the horizontal equation."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each dark card shows a large white driver name with smaller gray figures beneath."
+        "evidence": "Each input has a large white name over a smaller gray value and note."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "120 is under Stores, 40K is under Visits and $20 is under Spend."
+        "evidence": "The Stores, Visits and Spend headings directly identify their numbers."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The visible multiplications give $96M without a rounding difference."
+        "answer": "n/a",
+        "evidence": "The rendered inputs produce exactly $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40K × $20 equals the displayed $96M."
+        "evidence": "120 stores times 40K visits per store times $20 a visit equals $96M."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The dark slide depicts three inputs multiplied into a result without a statistical chart."
+        "evidence": "Each white heading sits directly above one gray value line."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Revenue and its change appear as the result of the formula and there is no chart headline."
+        "evidence": "Visits and Spend correspond to the ordinary store and visit units beneath them."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "The navy space above the equation has no ONS headline."
+        "evidence": "All white headings and gray value labels are level."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The white headings name the factors and result, with no ONS title to assess."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four headings use short single words."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The smaller gray text gives factor values and the equation has no statistical subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The row contains term cards without quantity bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Stores, Visits and Spend are operands in the dark row with no C4 architecture."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The graphic calculates retail revenue."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The far-right $96M is the equation output and the slide has no IBCS exhibit title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The retail figures use standard K and M scaling."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "White names and light gray figures stand out on the dark navy surfaces."
+        "evidence": "White headings and light slate values are distinct on navy."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The dark boxes hold equation inputs."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Only financial factors are represented."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "No box represents an architectural element."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The card contents are retail quantities."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The rectangles group inputs into readable terms."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Two multiplication signs join the factors without branching."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Bright blue is a highlight around the Visits input."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light blue-gray values stand on dark navy cards."
       }
     },
     "neutral": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "The row contains one equals sign and one Revenue output."
+        "evidence": "The single equals sign separates Spend from Revenue."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A dark × is centered in each of the two input gaps."
+        "evidence": "A × separates each adjacent pair of input cards."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The crosses and equals sign share a height inside the gray input band."
+        "evidence": "Both crosses and equals are bracketed vertically by the card edges."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The unboxed Revenue result immediately follows the equals sign on the right."
+        "evidence": "Revenue sits to the right of the equals and shares the row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "The inputs share a bold sans serif heading and a smaller regular value line."
+        "evidence": "All three inputs show a bold label above equal-sized supporting text."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "The headings link 120 with Stores, 40K with Visits and $20 with Spend."
+        "evidence": "Each factor is labeled Stores, Visits or Spend immediately above its value."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The displayed inputs and the $96M output agree exactly."
+        "answer": "n/a",
+        "evidence": "There is no gap between the computed and printed dollar total."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "4.8M visits from 120 × 40K at $20 each produce $96M."
+        "evidence": "120 × 40,000 × 20 = 96,000,000 dollars."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The light gray cards form a multiplication exhibit without a statistical plot."
+        "evidence": "Spend clearly names $20 a visit and the other headings sit above their values."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The calculation concludes with Revenue and there is no general-audience finding-led chart."
+        "evidence": "The Visits label and the visit units in Spend use the same plain wording."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "The slide has no ONS headline above the calculation."
+        "evidence": "Each heading and supporting line runs left to right."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The visible headings name terms individually and there is no chart title for this rule."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No term exceeds the length of Revenue."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The lines beneath the input heads give their values and there is no statistical subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are arithmetic term cards and zero horizontal bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Multiplication signs link retail figures, with no software architecture diagram."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is a business equation."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Revenue names the unboxed result and no IBCS exhibit title appears."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "K and M are conventional magnitude suffixes in this calculation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headings and dark gray values are clear on the gray cards and white canvas."
+        "evidence": "Black headings and dark gray figures are against white or pale gray."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The diagram is made of numerical drivers."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The boxes name equation factors."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The three boxes state quantities and rates."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no container or component."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The gray rectangles frame a multiplication."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The formula contains no branching decision."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "A blue stroke emphasizes Visits as a factor."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark terms and supporting figures are clear inside the light gray boxes."
       }
     },
     "technical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "A single equals sign separates the input panels from Revenue."
+        "evidence": "Exactly one = leads to the Revenue value."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Visible × symbols join Stores to Visits and Visits to Spend."
+        "evidence": "The two slate input joins both show ×."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The symbols run along the middle of the shorter blue-gray panels."
+        "evidence": "The three symbols are level and inside the vertical span of the input boxes."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The $96M Revenue result occupies the right side of the equals sign."
+        "evidence": "The rightmost group is the result, positioned after =."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each input shows a navy driver name of matching size with its smaller value below."
+        "evidence": "Each blue-gray card repeats the same term-name and smaller value layout."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "All three values have distinct driver names directly above them."
+        "evidence": "120, 40K and $20 are each placed beneath their driver names."
       },
       "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The $96M shown needs no rounding reconciliation with the displayed factors."
+        "answer": "n/a",
+        "evidence": "The precise product of the visible values matches the stated total."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "The printed factors multiply as 120 × 40,000 × $20 = $96,000,000."
+        "evidence": "The two multiplications give 96 million dollars, as shown."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The slide has an equation on a pale blue canvas and no statistical plot."
+        "evidence": "Every heading sits directly above its related number."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The revenue change sits inside the equation's result line and there is no finding-led chart."
+        "evidence": "Stores, Visits and Spend agree with the count and rate language under them."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is no ONS headline above the pale blue panels."
+        "evidence": "All term names and amounts are horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The input and output labels are terms in the row and no ONS title is present."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All headings are short and fully visible."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Annual visits and spend per visit appear as operand units, with no statistical subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has values in cards with no bar marks."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The blue-gray panels hold quantities in a retail calculation and there are no C4 elements."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The equation describes retail drivers."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Revenue and dollars identify the equation output and the slide shows no IBCS title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figures use the conventional 40K and $96M magnitude notation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy headings and slate-blue figures contrast with the very light blue-gray backgrounds."
+        "evidence": "Navy names and dark slate detail contrast with the pale surfaces."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The visible boxes are multiplication terms."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The row describes three retail inputs."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Each block gives a financial driver and its value."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "There are no software components among the terms."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The rectangular shapes group value text and headings."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The two input joins are arithmetic symbols."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "A navy outline emphasizes the middle factor."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue headings and slate numbers stand on the pale blue cards."
       }
     }
   }

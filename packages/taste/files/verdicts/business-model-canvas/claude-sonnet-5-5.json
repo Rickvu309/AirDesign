@@ -1,551 +1,551 @@
 {
   "block": "business-model-canvas",
-  "definition": "sha256:eeba55c40124096ffb2b308b7c0392d9ad815004b2e62cb385857f35a37d9cd1",
-  "checklist": "sha256:4129dcf552376ddb0887479e0056e835bb42c874f65ccaa79433a3f980ff5a35",
+  "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
+  "checklist": "sha256:43362fda949989b223a2f97b7772a27ff1d46a931930cf880e3459a160b7197b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine named areas once each: Value Propositions centre, Relationships/Channels/Segments right, Partners/Activities/Resources left, Cost and Revenue across the bottom."
+        "evidence": "Nine named cells appear once each; Value Propositions is the boxed centre cell, Customer Segments/Relationships/Channels sit right, Key Partners/Activities/Resources left, Cost Structure and Revenue Streams span the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "'Repairs at work, Less downtime' sit beside segments 'Office employers, Campus operators'."
+        "evidence": "Value Propositions 'Repairs at work' and 'Less downtime' sit beside named segments 'Office employers' and 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Channels (Direct sales, HR referrals) are separate from Relationships (Account manager, Service reminders)."
+        "evidence": "Channels lists 'Direct sales, HR referrals' while Customer Relationships lists 'Account manager, Service reminders' in separate cells."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources (Mechanics, Vans), Activities (Repairs, Inspections) and Partners (Parts dealers, Bike shops) are separate cells."
+        "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections) and Key Partners (Parts dealers, Bike shops) are three separate labelled cells."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are separate bottom cells with different entries."
+        "evidence": "Cost Structure (Wages, Van leases, Spare parts) and Revenue Streams (Annual contracts, Parts sales) are separate bottom cells side by side."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One bike-servicing model, each entry two or three words, no empty areas."
+        "evidence": "One bike-servicing model; every entry is one to three words; no cell is empty so nothing needs an unvalidated marker."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Employers pay for on-site bike servicing'."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states who pays for what, matching the canvas."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Employers pay', the key point."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on white."
+        "evidence": "Title 'Employers pay for on-site bike servicing' is near-black navy on white, well above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each cell heading names its cell."
+        "evidence": "Within each cell the items are parallel noun phrases, e.g. 'Repairs at work' / 'Less downtime', 'Wages' / 'Van leases' / 'Spare parts'."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Canvas terms are plain and the headline's 'Employers' matches 'Office employers'."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items in each cell are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All text horizontal."
+        "evidence": "Order is immaterial and every cell uses round bullets."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Longest, 'Customer Relationships', fits unshortened."
+        "evidence": "Each bullet list sits under a bold cell heading such as 'Key Partners' or 'Channels'."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list; entries are short fragments."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif type."
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR', a common abbreviation."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Lists use plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey-blue cells."
+        "evidence": "Dark slate bullet text on pale grey-blue cells, comfortably above 4.5:1."
       }
     },
     "consulting": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine areas once each in the standard canvas arrangement with Value Propositions in the centre."
+        "evidence": "All nine cells named once; boxed Value Propositions in the centre, segments/relationships/channels right, partners/activities/resources left, Cost Structure and Revenue Streams across the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "Value entries tie to Office employers and Campus operators."
+        "evidence": "'Repairs at work' and 'Less downtime' sit next to segments 'Office employers' and 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Channels and Customer Relationships are separate cells with distinct entries."
+        "evidence": "Channels ('Direct sales', 'HR referrals') is a separate cell from Customer Relationships ('Account manager', 'Service reminders')."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources, Activities and Partners are distinct cells."
+        "evidence": "Key Resources, Key Activities and Key Partners are distinct labelled cells with Mechanics/Vans, Repairs/Inspections, Parts dealers/Bike shops."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are side by side and distinct."
+        "evidence": "Cost Structure and Revenue Streams are separate bottom cells with their own entries."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One model, short entries, no area left empty."
+        "evidence": "One bike-servicing model, one to three words per entry, no empty cells."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the canvas."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the revenue logic shown."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white."
+        "evidence": "Dark navy title on white, far above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Cell headings name their cells."
+        "evidence": "Items are parallel noun phrases in every cell, e.g. 'Direct sales' / 'HR referrals'."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms consistent with title."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "Bullets are used in every cell."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No label shortened or overflowing."
+        "evidence": "Each list is introduced by a bold cell heading."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No trailing semicolons, commas or conjunctions on any bullet."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR'."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on light grey cells."
+        "evidence": "Near-black text on light grey (#f0f0f0-like) cells, well above 4.5:1."
       }
     },
     "editorial": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine areas present once; Value Propositions central with rust outline; costs and revenue at bottom."
+        "evidence": "Nine named cells once each on a cream slide; rust-outlined Value Propositions centre, customer cells right, infrastructure cells left, Cost Structure and Revenue Streams across the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "Value entries relate to the Office employers and Campus operators segments."
+        "evidence": "'Repairs at work' and 'Less downtime' pair with segments 'Office employers' and 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Channels and Relationships kept apart with different entries."
+        "evidence": "Channels (Direct sales, HR referrals) and Customer Relationships (Account manager, Service reminders) are separate cells."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources, Activities and Partners are three distinct cells."
+        "evidence": "Key Resources, Key Activities and Key Partners are three distinct headed cells."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams are distinct bottom cells."
+        "evidence": "Cost Structure and Revenue Streams are distinct bottom cells with their own bullets."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One model, entries of two to three words, nothing empty."
+        "evidence": "One bike-servicing model with one to three word entries; no cell is empty."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title on cream background."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "States who pays for what."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Employers pay'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black title on cream."
+        "evidence": "Near-black title on cream background, well above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Headings name each cell."
+        "evidence": "Noun-phrase items in every cell, e.g. 'Wages' / 'Van leases' / 'Spare parts'."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms consistent with title."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "Bullets in every cell."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Nothing shortened."
+        "evidence": "Bold cell headings introduce each list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No bullet has trailing punctuation or conjunction."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR'."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on beige cells."
+        "evidence": "Dark brown-black text on beige cells, well above 4.5:1."
       }
     },
     "midnight": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine canvas areas once each in standard positions."
+        "evidence": "Nine rounded cells named once each; blue-outlined Value Propositions centre, customer cells right, partners/activities/resources left, Cost Structure and Revenue Streams along the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "Value entries match the named customer segments."
+        "evidence": "'Repairs at work' and 'Less downtime' alongside 'Office employers' and 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Relationships and Channels are separate and distinct."
+        "evidence": "Channels and Customer Relationships are separate cells with different entries (Direct sales/HR referrals vs Account manager/Service reminders)."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources, Activities and Partners are separate cells."
+        "evidence": "Key Resources, Key Activities and Key Partners are three headed cells."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure vs Revenue Streams clearly separate."
+        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One model with short entries, none empty."
+        "evidence": "One model, short one to three word entries, no empty cells."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "White bold headline on dark."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the paying customer and service."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White on near-black navy."
+        "evidence": "White title on near-black navy, far above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Cell headings are clear."
+        "evidence": "Parallel noun phrases in each cell."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms match title."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "Bullets in every cell."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Nothing shortened."
+        "evidence": "Each list sits under a bold cell heading."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No trailing semicolons, commas or conjunctions."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR'."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy cells."
+        "evidence": "Off-white text on dark navy cells (#1b2538-like), well above 4.5:1."
       }
     },
     "neutral": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine areas once each, centre value cell outlined, costs and revenue across the bottom."
+        "evidence": "All nine cells present once; blue-outlined Value Propositions centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams spanning the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "Value entries tie to Office employers and Campus operators."
+        "evidence": "'Repairs at work' / 'Less downtime' with segments 'Office employers' / 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Channels and Relationships separate."
+        "evidence": "Channels and Customer Relationships are separate headed cells with distinct entries."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources, Activities and Partners separate."
+        "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams separate."
+        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One model, short entries, no blank areas."
+        "evidence": "One bike-servicing model; short fragments; no empty cells."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the canvas."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "States who pays for what."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Employers pay'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on white."
+        "evidence": "Near-black title on white, far above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Headings name cells."
+        "evidence": "Noun-phrase items in every cell."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "Bullets in every cell."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Nothing shortened."
+        "evidence": "Bold cell headings introduce each list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No bullet has trailing punctuation or conjunction."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR'."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey cells."
+        "evidence": "Near-black text on very light grey cells, well above 4.5:1."
       }
     },
     "technical": {
       "business-model-canvas-structure": {
         "answer": "yes",
-        "evidence": "Nine areas once each in canvas layout."
+        "evidence": "Nine named cells once each; outlined Value Propositions in the centre, customer cells right, infrastructure left, Cost Structure and Revenue Streams across the bottom."
       },
       "business-model-canvas-value-customer": {
         "answer": "yes",
-        "evidence": "Value entries relate to the listed segments."
+        "evidence": "'Repairs at work' and 'Less downtime' next to 'Office employers' and 'Campus operators'."
       },
       "business-model-canvas-customer-side": {
         "answer": "yes",
-        "evidence": "Channels and Relationships are separate cells."
+        "evidence": "Channels and Customer Relationships are separate headed cells."
       },
       "business-model-canvas-operating-side": {
         "answer": "yes",
-        "evidence": "Resources, Activities and Partners separate."
+        "evidence": "Key Resources, Key Activities, Key Partners are separate headed cells."
       },
       "business-model-canvas-financials": {
         "answer": "yes",
-        "evidence": "Cost Structure and Revenue Streams separate."
+        "evidence": "Cost Structure and Revenue Streams are separate bottom cells."
       },
       "business-model-canvas-scope": {
         "answer": "yes",
-        "evidence": "One model, short entries, nothing empty."
+        "evidence": "One model, one to three word entries, no empty cells."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the canvas."
+        "answer": "n/a",
+        "evidence": "A business model canvas, not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "States who pays for what."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart and no subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on near-white."
+        "evidence": "Dark navy title on near-white, far above 4.5:1."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Headings name cells."
+        "evidence": "Noun-phrase items in every cell."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
-      "label-horizontal": {
+      "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "Bullets in every cell."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Nothing shortened."
+        "evidence": "Bold cell headings introduce each list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No trailing punctuation or conjunctions."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'HR'."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale blue-grey cells."
+        "evidence": "Dark navy text on pale blue-grey cells, above 4.5:1."
       }
     }
   }

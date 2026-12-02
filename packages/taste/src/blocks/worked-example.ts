@@ -127,13 +127,11 @@ export const workedExample = defineBlock({
         ...(errorStep === ""
           ? []
           : [
-              kit.part(
-                "panel",
-                { name: "Discussion", title: "Why does this step change the answer?", density: "compact" },
-                {
-                  children: [equation("Error step", errorStep)],
-                },
-              ),
+              kit.part("callout", {
+                name: "Discussion",
+                title: "Why does this step change the answer?",
+                terms: terms(errorStep),
+              }),
             ]),
       ],
     }

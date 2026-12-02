@@ -142,7 +142,7 @@ export const participantFlow = defineBlock({
         { cell: { row, col }, sizing: { w: "fill", h: height } },
       )
     const link = (from: string, to: string, direction: "right" | "down", routes = "elbow") =>
-      kit.part("arrow", { name: `${from} to ${to}`, from, to, direction, route: routes, ends: "touch" })
+      kit.part("flow-arrow", { name: `${from} to ${to}`, from, to, direction, route: routes, ends: "touch" })
     const rows = counts({ eligibility: 0, split: 1, allocation: 2, followUp: 3, analysis: 4 })
     const finalCol = (arms.length - 1) * 2 + 1
     const entrySpan = arms.length > limits.standard ? 2 : 1
@@ -313,7 +313,7 @@ export const participantFlow = defineBlock({
                 cell: { row: rows.eligibility, col: finalCol },
                 sizing: { w: "fill", h: "fill" },
                 children: excluded.map(({ key, name, n }) =>
-                  kit.part("label", { name: `Screening reason: ${key}`, text: counted(name, n), size: "caption" }),
+                  kit.part("value-label", { name: `Screening reason: ${key}`, text: counted(name, n), side: "none" }),
                 ),
               },
             ),

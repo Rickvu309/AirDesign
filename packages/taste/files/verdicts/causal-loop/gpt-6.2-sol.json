@@ -1,21 +1,21 @@
 {
   "block": "causal-loop",
   "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
-  "checklist": "sha256:e999346fd950b49499e21b9669a5250459bb7729964ec3b8d2bb439279961861",
+  "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Requests waiting, status calls and staffed hours can all vary, and signed arrows show the claimed effects."
+        "evidence": "Requests waiting, calls and the other factors can vary. Signed arrows depict causal influence."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Five arrows carry plus signs and the arrow from Staffed hours to Requests waiting carries a minus."
+        "evidence": "Five links carry a plus and Staffed hours to Requests waiting carries a minus."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
@@ -23,553 +23,745 @@
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The Staffing pressure to Staffed hours arrow says delay, and B1 displays Target: <40."
+        "evidence": "B1 shows Target: <40 and the right-hand link to Staffed hours says delay."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The call spiral occupies the left and staffing the right, with neither loop crossing the other."
+        "evidence": "The two loops use separate left and right paths around Requests waiting."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Plain names sit on the canvas and the arcs form two rounded paths."
+        "evidence": "Five unboxed names sit beside curved arrows forming two rounded loops."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five variables and two labelled loops show how one backlog grows or is checked."
+        "evidence": "Five variables and two named loops address the service backlog."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Why a service backlog can feed itself sits above the diagram as its title."
+        "answer": "n/a",
+        "evidence": "The backlog title heads a causal model without statistical results."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's claim that a backlog can feed itself is shown by the left-hand call spiral."
+        "evidence": "The heading says a backlog can feed itself, as the Call spiral loop shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title spans seven words."
+        "answer": "n/a",
+        "evidence": "The signed feedback exhibit has no ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening phrase immediately names the service backlog and its self-reinforcement."
+        "answer": "n/a",
+        "evidence": "The headline introduces causal loops outside an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title is followed directly by the causal model with no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "There is no statistical subtitle beneath the heading."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a causal feedback diagram with R and B loops."
+        "answer": "n/a",
+        "evidence": "The arcs show feedback instead of a C4 system view."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title introduces a service backlog feedback model."
+        "answer": "n/a",
+        "evidence": "The diagram is about request volumes and staffing without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large charcoal headline stands out against white."
+        "evidence": "The dark slate heading appears on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "R1 and B1 are unboxed loop identifiers."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The diagram has loop captions without tags."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The staffing and call captions give loop names only."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag is drawn."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The loop codes are legend symbols rather than tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tags appear between the loops."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status badge appears."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The plain R1 and B1 text has no tag surface."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The left-side arrowheads align with Status calls and Hours on calls, and R1 sits inside their loop."
+        "evidence": "Each loop caption is inside its own loop and delay sits on the staffing arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Requests waiting expresses the service backlog named in the title in everyday words."
+        "evidence": "Requests waiting describes the backlog in the title in ordinary words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both lines of Requests waiting and the signs and notes all read horizontally."
+        "evidence": "Even the delay label on the descending right arc is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Variable names are compact phrases such as Hours on calls."
+        "answer": "n/a",
+        "evidence": "Variable names are short, up to three words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels sit beside causal arrows on a slide without bars."
+        "answer": "n/a",
+        "evidence": "The exhibit is built from curves and has no data bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Status calls and the other variable labels use sans-serif letters."
+        "answer": "n/a",
+        "evidence": "The loop diagram has no UK government chart designation."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The bottom key spells out reinforcing loop and balancing loop for the R and B identifiers."
+        "evidence": "The visible key expands R to reinforcing and B to balancing."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark variable names, signs and blue-grey key text are distinct on white."
+        "evidence": "The dark variable names and blue-grey key have a white immediate background."
       }
     },
     "consulting": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Signed arrows link quantities such as hours on calls and requests waiting, and the heading frames the effect as possible."
+        "evidence": "Status calls and Hours on calls name changing quantities linked by signed influences."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Each of the six arrows has a sign, including the + beside delay and the − on the right return path."
+        "evidence": "Every arrow has a sign, including the plus beside delay and the minus into the center."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "The Call spiral and Staffing loops carry R1 and B1, decoded below, and each leads back to the central variable."
+        "evidence": "Call spiral and Staffing have the R1 and B1 labels keyed below, and both paths close."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The downward staffing link is marked delay and the B1 annotation gives a target below 40."
+        "evidence": "The Staffing loop prints Target: <40 and marks the Staffing pressure to Staffed hours lag."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The two paths spread to opposite sides before returning to the same centre without crossing."
+        "evidence": "The grey paths circle separately and meet at one shared variable."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "The labels float without enclosures, and three curved links make up each loop."
+        "evidence": "The variable names are bare type and the arrows bend into two rounded lobes."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "The diagram uses five factors and two named loops to explain the service backlog."
+        "evidence": "The diagram has one backlog story, five variables and two loop labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A large centred serif title names the service backlog story."
+        "answer": "n/a",
+        "evidence": "The serif title introduces a feedback model without statistical observations."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title says a backlog can feed itself, and the positive call chain visibly leads back to Requests waiting."
+        "evidence": "The headline describes the self-reinforcement depicted by the positive call loop."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words."
+        "answer": "n/a",
+        "evidence": "The exhibit is a causal diagram outside the ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Service backlog appears in the first half and the rest states what it can do."
+        "answer": "n/a",
+        "evidence": "The serif headline is for feedback loops and no ONS chart appears."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Below the headline are causal links and variables, with no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "A diagram and key follow the title without a statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The diagram labels its loops R1 and B1 and concerns service backlog behaviour."
+        "answer": "n/a",
+        "evidence": "The title describes service feedback and the exhibit contains no C4 system."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading concerns waiting requests and the diagram contains no financial figures."
+        "answer": "n/a",
+        "evidence": "The Staffing goal is a queue target without an IBCS measure."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy serif headline has clear contrast on the white field."
+        "evidence": "The deep navy serif title contrasts with the white slide."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The R1 and B1 identifiers have no tag treatment."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The loop notes are ordinary text and no tags appear."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Call spiral and Staffing name loops without status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK-style tag component."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The loop codes are keyed notation without tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tag group is present."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status appears as a repeated filled tag."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "All central captions are plain text on white without tag backgrounds."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The plus and minus signs sit within their arrows, and the loop names sit within their respective paths."
+        "evidence": "R1 sits inside the left circuit and B1 inside the right circuit."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The diagram uses everyday terms such as Status calls and Requests waiting for the backlog mechanism."
+        "evidence": "The Call spiral caption matches Status calls and Hours on calls."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The right-side Staffing pressure and delay labels both have level baselines."
+        "evidence": "Variable names, polarity key and delay text all read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the longest variable labels are short two- or three-word phrases."
+        "answer": "n/a",
+        "evidence": "Names such as Staffing pressure and Staffed hours are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "All plotted marks are arrows or text, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "Arcs show relations and no horizontal bars appear."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The variable and loop labels are sans serif."
+        "answer": "n/a",
+        "evidence": "The service feedback diagram is outside UK statistical chart styling."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The legend expands R and B directly beneath the figure."
+        "evidence": "The key defines R and B used in the two loop labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy labels and grey legend remain distinct against white."
+        "evidence": "Dark navy captions and medium-dark grey explanatory text sit on white."
       }
     },
     "editorial": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The factors name changing amounts or pressures, and signed arrowheads show the claimed influences."
+        "evidence": "Variable quantities such as Requests waiting and Staffed hours are connected by signed causal arrows."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Both outgoing arcs from Requests waiting are positive, and all four remaining links also display a sign."
+        "evidence": "All six brown paths carry signs, with the sole minus returning from Staffed hours."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral closes on the left, B1 Staffing closes on the right, and the legend identifies each polarity."
+        "evidence": "The named R1 and B1 circuits return to the center and the bottom key defines both letters."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The right-side downstroke explicitly says delay and the Staffing loop displays Target: <40."
+        "evidence": "The right loop includes Target: <40 and identifies a delay on its descending arrow."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The left and right loops stay visually separate, sharing the centre without any crossing lines."
+        "evidence": "The Call spiral and Staffing paths are spatially distinct around their shared center."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Unboxed variable names are arranged around two rounded sets of arcs."
+        "evidence": "The names have no enclosure and the brown connectors curve around both loop captions."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "One headline frames a single backlog story with five variable labels and two loop names."
+        "evidence": "Five variable labels and two named loops explain the same backlog."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The serif headline is clearly identifiable above the arcs."
+        "answer": "n/a",
+        "evidence": "The serif heading titles causal feedback and no statistical chart appears."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The call spiral shows how the service backlog can feed itself, as stated by the title."
+        "evidence": "The idea that a service backlog can feed itself is visible in the three positive Call spiral links."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Why a service backlog can feed itself is seven words."
+        "answer": "n/a",
+        "evidence": "The feedback exhibit uses no ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title introduces the service backlog before explaining its behaviour."
+        "answer": "n/a",
+        "evidence": "The title belongs to a qualitative loop diagram outside ONS charting."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title introduces a causal diagram without a statistical subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical measure, period or geography is introduced by a subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The content is organised around reinforcing and balancing feedback."
+        "answer": "n/a",
+        "evidence": "The arrows show a backlog mechanism outside C4 notation."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit shows operational feedback around waiting requests."
+        "answer": "n/a",
+        "evidence": "The only target shown belongs to the service queue."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large dark serif type contrasts with the cream slide."
+        "evidence": "The near-black serif heading contrasts with the cream field."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "R1 and B1 are bare text identifying loops."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "There are no standalone tags in the loop captions."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The captions give the loop names and a target without status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag appears."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There are no tags with fill or content to distinguish a category."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The diagram shows no group of Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Neither of the unboxed loop labels is a repeated status tag."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There is no tag fill behind the loop labels."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The signs interrupt their own curves and the target is printed with the B1 Staffing annotation."
+        "evidence": "Staffing is centered inside the right loop and delay lies on that loop’s downward link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The waiting requests and call labels use ordinary terms for the backlog and what drives it."
+        "evidence": "Staffing, Staffing pressure and Staffed hours use consistent language in the right circuit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Even the text next to sloping arrows, such as delay, is horizontal."
+        "evidence": "The two lines of Requests waiting are both horizontal, as are the arc captions."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each variable uses a brief name, with Staffing pressure wrapped over two lines."
+        "answer": "n/a",
+        "evidence": "All five variables have brief names written in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The diagram uses curves instead of horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the feedback diagram."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Variable labels such as Staffed hours have sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "The cream feedback slide shows no UK government chart styling."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The bottom key spells out both loop initials used in R1 and B1."
+        "evidence": "The key explains the R and B used beside Call spiral and Staffing."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and the muted brown key remain distinct on the light cream field."
+        "evidence": "Dark brown variable labels and the brown-grey key are clear on cream."
       }
     },
     "midnight": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The links connect changing factors such as staffing pressure and staffed hours, with arrowheads and signs indicating causal influence."
+        "evidence": "The arrows are signed influences between changing factors such as requests and staffed time."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "Every curve shows a visible white sign, with the minus on the Staffed hours return."
+        "evidence": "Each pale arrow has a readable plus or minus, including the delay link."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "Call spiral and Staffing are marked R1 and B1, defined by the key, and the return arrows both point to Requests waiting."
+        "evidence": "R1 Call spiral and B1 Staffing are named and keyed and each returns to Requests waiting."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The upper-to-lower staffing arrow is annotated delay, and B1 gives a target of less than 40."
+        "evidence": "Target: <40 is under Staffing and delay is written above Staffed hours."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "The pale curves are separated into two paths whose lines do not cross."
+        "evidence": "No path crosses another as the left and right loops circle the shared request variable."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "White variable names are unboxed and both paths are formed by rounded curves."
+        "evidence": "Bare variable names are joined by curved arrows in two rounded paths."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five named variables and two labelled loops explain a single service backlog."
+        "evidence": "The single service backlog story uses five variables and two loops."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bright, centred heading above the diagram is unmistakable."
+        "answer": "n/a",
+        "evidence": "The white heading titles a feedback diagram without plotted statistics."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's self-feeding backlog appears in the chain from Requests waiting around the Call spiral and back."
+        "evidence": "The heading’s self-feeding backlog claim is represented by R1."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The single-line heading uses seven words."
+        "answer": "n/a",
+        "evidence": "The midnight feedback diagram has no ONS chart context."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads directly into the service backlog topic and its behaviour."
+        "answer": "n/a",
+        "evidence": "The visible title describes the feedback model outside an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle between the title and the feedback arcs."
+        "answer": "n/a",
+        "evidence": "The model begins below the title without a statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows operational feedback loops on waiting requests."
+        "answer": "n/a",
+        "evidence": "The paths represent causal influence without C4 architecture."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title names a service backlog and the diagram uses operational quantities."
+        "answer": "n/a",
+        "evidence": "The hours and requests shown are operational rather than reported financial values."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white headline is clearly visible against the dark navy background."
+        "evidence": "The near-white headline has a deep navy background."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "R1 and B1 are bare loop codes without tag shapes."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The captions are unboxed text with no tag component."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status badge accompanies the target or named loops."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The loop diagram contains no GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The letters identifying the loops are part of the diagram notation."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tags are placed beside the variables."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status is repeated in separately filled tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The identifiers sit on the slide background without tag surfaces."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "R1 and B1 sit inside separate loops, and + delay lies on the arrow down to Staffed hours."
+        "evidence": "The plus and minus labels sit on their arrows and Call spiral sits within the left route."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Short names such as Requests waiting and Hours on calls describe the backlog in familiar terms."
+        "evidence": "Requests waiting is a plain expression of the service backlog named above."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All variable labels and the bottom key read horizontally."
+        "evidence": "All labels, including the key and the sign by the delayed arrow, read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The five variables are named with short phrases."
+        "answer": "n/a",
+        "evidence": "The labels are all short, including Hours on calls."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The feedback model uses arrows and no bars."
+        "answer": "n/a",
+        "evidence": "No horizontal data bars are drawn."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold white variable labels use sans-serif type."
+        "answer": "n/a",
+        "evidence": "No UK government chart context is indicated."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The key immediately below the loops defines both R and B."
+        "evidence": "The bottom key spells out the R and B notation used in the loops."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels and signs and the lighter grey key are distinct on navy."
+        "evidence": "Near-white variable names and the light grey key stand out on dark navy."
       }
     },
     "neutral": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Requests waiting, hours on calls, and the other labels name changing factors connected by signed causal arrows."
+        "evidence": "Status calls, waiting requests and staffing quantities are treated as changing variables by the signed arrows."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "There are three pluses around R1, and two pluses and one minus around B1."
+        "evidence": "Each of the six arrows shows a plus or minus explained by the legend."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "The key identifies R1 Call spiral as reinforcing and B1 Staffing as balancing, with both closing on Requests waiting."
+        "evidence": "R1 Call spiral and B1 Staffing are keyed and both close through Requests waiting."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The Staffing path marks a delay before Staffed hours and includes Target: <40 inside B1."
+        "evidence": "The right path shows both Target: <40 and a delay before Staffed hours."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "Each loop has its own clear side of the common Requests waiting label, with no intersecting curves."
+        "evidence": "Two non-crossing routes extend left and right from the center."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Plain text labels sit along rounded feedback paths with no enclosing shapes."
+        "evidence": "The unboxed names are surrounded by curved loop arrows."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "The five factors and two loop labels all concern the same backlog."
+        "evidence": "Two labeled loops use only five variables to explain the backlog."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A bold heading appears above the complete diagram."
+        "answer": "n/a",
+        "evidence": "The bold headline is over a feedback model without a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The left loop's three positive links show the backlog feeding itself as the headline says."
+        "evidence": "The title states self-feeding backlog, and R1 shows how waiting leads back to more waiting."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The heading contains seven words."
+        "answer": "n/a",
+        "evidence": "The diagram is a feedback model rather than an ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Service backlog is named early and the same line explains its key behaviour."
+        "answer": "n/a",
+        "evidence": "The slide’s title accompanies causal arrows outside ONS statistical styling."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The backlog diagram has a title and no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical subtitle is present."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The visible R1 and B1 loops show service backlog feedback."
+        "answer": "n/a",
+        "evidence": "The exhibit contains no C4 diagram type."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Requests and staffing are the operational subjects shown."
+        "answer": "n/a",
+        "evidence": "The slide models staffing and calls without a financial reporting exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline is distinct on the white field."
+        "evidence": "The charcoal headline is on white."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The design uses unboxed loop codes rather than tag elements."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "R1 and B1 are labels inside arcs without a tag."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The two loop captions name mechanisms rather than presenting status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK status tag is drawn."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There is no fill-coded tag in either loop."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The loops include no Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There are no repeated status badges."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The feedback model uses plain text without tag backgrounds."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The plus and minus annotations line up with the arrow paths, and each loop name is inside its own path."
+        "evidence": "B1 and Target: <40 sit inside the right-hand Staffing circuit."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Requests waiting is the plain name used for the backlog at the centre."
+        "evidence": "The call labels repeat the ordinary word calls used to name the Call spiral."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The centre and both sides use level text, including the wrapped labels."
+        "evidence": "The variable lines and words beside steep arcs stay horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Hours on calls is a compact phrase and fits on a single line."
+        "answer": "n/a",
+        "evidence": "All five named variables are two or three words long."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No labels accompany horizontal bars in the diagram."
+        "answer": "n/a",
+        "evidence": "The slide has no horizontally encoded bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels including Staffing pressure are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The causal model is outside a UK government chart context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The legend defines both letter codes used in the loop identifiers."
+        "evidence": "The legend defines R and B beneath the diagram."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark variable labels and grey legend contrast clearly with the white background."
+        "evidence": "Charcoal names and dark grey legend text sit on white."
       }
     },
     "technical": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "The signed arrows connect changeable factors including waiting requests, call hours and staffing pressure."
+        "evidence": "Requests waiting, Staffing pressure and the other variable quantities are connected by arrows of claimed influence."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "The signs appear on all six links, including the delayed positive staffing link."
+        "evidence": "Five plus marks and one minus mark account for all six arrows."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are keyed below and each can be followed around to Requests waiting."
+        "evidence": "R1 Call spiral and B1 Staffing are distinct named paths that return to the center, with R and B explained below."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "A delay is visible between Staffing pressure and Staffed hours, and B1 shows a target below 40."
+        "evidence": "The B1 path names Target: <40 and places delay before the Staffed hours arrowhead."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "A reader can trace either side from the centre without crossing another arrow."
+        "evidence": "There are separate outer arcs and distinct return arrows into Requests waiting."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "The two loops use bowed curves and the variable names are plain text without surrounds."
+        "evidence": "The loop paths curve around plain, unboxed variable names."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "Five variables and two named loops fit within the one backlog story."
+        "evidence": "Five labels and two loops tell one service backlog story."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The backlog headline is centred in large type above the arrows."
+        "answer": "n/a",
+        "evidence": "The title sits above feedback paths rather than a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The left-hand chain visibly returns the effect of call hours to Requests waiting, supporting the headline."
+        "evidence": "The positive Call spiral makes visible the self-feeding backlog stated in the title."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The entire title fits in seven words."
+        "answer": "n/a",
+        "evidence": "The feedback model is outside an ONS chart format."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title names the service backlog up front and immediately states its self-feeding behaviour."
+        "answer": "n/a",
+        "evidence": "The heading is for a causal diagram with no ONS plot."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide presents causal feedback and has no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The heading is followed directly by the diagram without a statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is keyed as a feedback diagram about a service backlog."
+        "answer": "n/a",
+        "evidence": "The visual uses feedback notation and has no C4 scope."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The diagram describes requests and staffed hours."
+        "answer": "n/a",
+        "evidence": "Waiting requests and staffing time are the diagram’s variables, without an IBCS report."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large dark blue title contrasts strongly with pale blue-grey."
+        "evidence": "The navy heading is set on nearly white blue-grey."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The identifiers are bare loop notation."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag appears on the pale diagram surface."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The names Call spiral and Staffing are loop captions with no status badge."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The loop letters have a legend and no tag treatment."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tag group is present."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status is shown in repeating tag fills."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The plain-text captions have no tag background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The label Staffed hours sits below its incoming arrow and beside its return path, with delay on the incoming link only."
+        "evidence": "The minus is on the Staffed hours return link and delay is on the descending staffing link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Call spiral and Requests waiting convey the title's backlog story in ordinary language."
+        "evidence": "The Staffing caption and its pressure and hours variables use related plain terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The arrow notes, variables and legend all use horizontal type."
+        "evidence": "Every variable label and arrow annotation reads horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest labels are concise phrases such as Hours on calls."
+        "answer": "n/a",
+        "evidence": "The longest variable label is only three words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visual contains curved links without bars."
+        "answer": "n/a",
+        "evidence": "No bars encode quantities along the labelled loops."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Status calls and the other variable names use sans-serif forms."
+        "answer": "n/a",
+        "evidence": "No UK government statistical chart is shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "R and B are spelled out in the two-line key."
+        "evidence": "The legend spells out the R and B prefixes next to the two loop names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy labels and slate legend are distinct against pale blue-grey."
+        "evidence": "Deep navy labels and slate legend text stand out on the pale blue-grey field."
       }
     }
   }

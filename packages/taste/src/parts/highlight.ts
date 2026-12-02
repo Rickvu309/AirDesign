@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { markPart } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { textLayer } from "./text-layer.js"
 
 export const highlight = definePart({
   name: "highlight",
@@ -8,11 +9,13 @@ export const highlight = definePart({
   tier: "compound",
   props: {
     name: text("Highlight"),
-    look: choice(["fill", "ring", "signal", "critical-task"], "fill"),
+    look: choice(["fill", "ring", "signal", "critical-task", "finding"], "fill"),
     round: choice(["all", "top", "bottom", "none"], "all"),
     task: text(""),
     taskId: text(""),
     duration: text(""),
+    text: text(""),
+    size: choice(["regular", "small"], "regular"),
     emphasis,
   },
   variants: emphases,
@@ -22,12 +25,13 @@ export const highlight = definePart({
     ring: "accent1",
     weight: "{part.highlight.weight}",
     radius: "{part.highlight.radius}",
+    finding: { regular: "body2", small: "caption" },
     nodeTint: "{part.highlight.nodeTint}",
     nodeWeight: "{part.highlight.nodeWeight}",
   },
   build: (
-    { name, look, round, task, taskId, duration },
-    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight },
+    { name, look, round, task, taskId, duration, text, size },
+    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding },
     kit,
   ) => {
     if (look === "signal")
@@ -56,6 +60,10 @@ export const highlight = definePart({
         },
       }
     }
+    if (look === "finding")
+      return markPart(
+        textLayer({ name, text, emphasis: "default" }, { style: finding[size], bold: true, lastWordsTogether: true }),
+      )
     const top = round === "all" || round === "top" ? radius : 0
     const bottom = round === "all" || round === "bottom" ? radius : 0
     return markPart({

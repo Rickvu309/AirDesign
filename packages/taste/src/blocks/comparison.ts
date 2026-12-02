@@ -1,4 +1,4 @@
-import { focusIn, items, text, keysOf } from "../block-props.js"
+import { itemOrder, focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const comparison = defineBlock({
@@ -24,9 +24,10 @@ export const comparison = defineBlock({
       { min: 2, max: 3 },
     ),
     focus: text("Build"),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ options, focus }, kit) => {
+  build: ({ options, focus, marker }, kit) => {
     const lit = focusIn(
       "comparison",
       focus,
@@ -55,7 +56,7 @@ export const comparison = defineBlock({
             },
             children: [
               kit.part("header", { name: "Heading", text: heading }),
-              kit.part("list-item", { name: "Points", text: points }),
+              kit.part("list-item", { name: "Points", text: points, marker }),
             ],
           },
         ),

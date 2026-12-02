@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, text, counts } from "../block-props.js"
+import { itemOrder, BlockPropertyError, filled, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -33,9 +33,10 @@ export const calloutBox = defineBlock({
       default: "",
       accepts: (value: unknown): value is string => typeof value === "string" && (value === "" || iconName.test(value)),
     },
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ label, note, icon: symbol }, kit) => {
+  build: ({ label, note, icon: symbol, marker }, kit) => {
     const lines = linesOf(note)
     if (lines.length === 0)
       throw new BlockPropertyError(
@@ -50,7 +51,7 @@ export const calloutBox = defineBlock({
     const said: Child =
       lines.length === 1
         ? kit.part("note", { name: "Note", text: lines[0]! })
-        : kit.part("list-item", { name: "Note", text: lines.join("\n"), size: "small" })
+        : kit.part("list-item", { name: "Note", text: lines.join("\n"), size: "small", marker })
     const words: Child = {
       type: "frame",
       name: "Words",

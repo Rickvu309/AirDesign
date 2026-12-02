@@ -99,10 +99,10 @@ export const concentricCircles = defineBlock({
         ring(kit, rings, keys, 0, lit, valued),
         ...(valued
           ? [
-              kit.part("label", {
+              kit.part("caption", {
                 name: "Scale",
                 text: notToScale,
-                size: "caption",
+                size: "compact",
                 align: "center",
                 emphasis: "muted",
               }),

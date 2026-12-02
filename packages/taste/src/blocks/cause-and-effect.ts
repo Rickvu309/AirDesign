@@ -43,6 +43,8 @@ const causeOf = (kit: Kit, cause: Cause, key: string) => {
       name: key,
       text: guess ? askedOf(name) : name,
       does: guess ? "Assumed: not yet shown" : cause.evidence.trim(),
+      textPart: "label",
+      detailPart: guess ? "tag" : "text",
       size: "detail",
       emphasis: cause.role === "main" ? "default" : "muted",
       outline: guess ? "dashed" : "solid",
@@ -136,7 +138,7 @@ export const causeAndEffect = defineBlock({
         },
         kit.part(
           "node",
-          { name: "Effect", text: result, tone: "light", emphasis: "emphasised", align: "center" },
+          { name: "Effect", textPart: "label", text: result, tone: "light", emphasis: "emphasised", align: "center" },
           { sizing: { w: "fill", h: "hug", minH: "{sizing.step}" } },
         ),
         ...links,

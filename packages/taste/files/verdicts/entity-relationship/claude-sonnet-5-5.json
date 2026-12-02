@@ -1,0 +1,576 @@
+{
+  "block": "entity-relationship",
+  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "checklist": "sha256:4bde0b9ce0586bab7508fd0ef4fa0273e428c8f5adb3f7c322dc2a5c6c84c289",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line are each one box with a name header and their fields listed inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry paired marks (bar-bar, circle-fork, bar-bar, bar-fork) read with the key's inner (fewest) and outer (most) rule."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "'places' is dashed (non-identifying, plain FK) and 'contains' is solid (identifying, order_id is in Order line's PK), as the key states."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Lines say 'places' and 'contains', reading 'Customer places Order' and 'Order contains Order line'."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "Keys marked PK, FK or UK; order_id in Order line carries both 'PK, FK'."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "All fields are listed and both associations still appear as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Each line runs straight between two neighbouring boxes without passing another entity."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Customers place orders made up of order lines' above the boxes."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "A data model, not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle or statistical measure."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on its own line between the two entities it relates."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names Customer, Order, Order line match the title's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK and UK are defined in the key under the diagram."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white or pale header, above 4.5:1."
+      }
+    },
+    "consulting": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three boxes, each with a name header and fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "'places' is dashed and 'contains' is solid, matching the keys."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked; 'PK, FK' on order_id of Order line."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Foreign keys listed and both associations drawn."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join neighbouring boxes directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Customers place orders made up of order lines'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on the line it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and pale grey."
+      }
+    },
+    "editorial": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three boxes with beige name headers and fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed 'places', solid 'contains', as the key says."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked; double 'PK, FK' on Order line's order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Foreign keys listed and associations drawn."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join neighbouring boxes directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Customers place orders made up of order lines'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on the line it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream and beige."
+      }
+    },
+    "midnight": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three rounded boxes with name headers and fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed 'places', solid 'contains', as the key says."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Foreign keys listed and associations drawn."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join neighbouring boxes directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Customers place orders made up of order lines'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on the line it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy."
+      }
+    },
+    "neutral": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three rounded boxes with name headers and fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed 'places', solid 'contains', as the key says."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Foreign keys listed and associations drawn."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join neighbouring boxes directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Customers place orders made up of order lines'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on the line it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and pale grey."
+      }
+    },
+    "technical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three boxes with name headers and fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines carry inner and outer marks, explained in the key."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed 'places', solid 'contains', as the key says."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked; 'PK, FK' on Order line's order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Foreign keys listed and associations drawn."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join neighbouring boxes directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Customers place orders made up of order lines'."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each verb sits on the line it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Entity names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white and pale grey."
+      }
+    }
+  }
+}

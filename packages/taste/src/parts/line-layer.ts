@@ -46,6 +46,7 @@ const sites = {
 export const landings = ["middle", "first-third", "last-third"] as const
 
 export const lineEnds = ["touch", "clear"] as const
+export const anchorSites = ["direction", "t", "r", "b", "l", "c"] as const
 
 type Joins = {
   readonly name: string
@@ -59,6 +60,8 @@ type Joins = {
   readonly landing?: (typeof landings)[number]
   readonly heads?: "one" | "both"
   readonly ends?: (typeof lineEnds)[number]
+  readonly fromSite?: (typeof anchorSites)[number]
+  readonly toSite?: (typeof anchorSites)[number]
 }
 
 type LineMark = Extract<Geometry, { kind: "line" }>["arrows"][number]
@@ -91,6 +94,8 @@ export function lineLayer(
     landing = "middle",
     heads = "one",
     ends = "touch",
+    fromSite = "direction",
+    toSite = "direction",
   }: Joins,
   { colors, weights, head, tail, dash = "solid", route = "elbow", gap, nearHead, landing: ports }: LineLook,
 ): TemplateNode {
@@ -107,12 +112,12 @@ export function lineLayer(
         kind: "line",
         start: {
           node: layerNamed(from),
-          site: out,
+          site: fromSite === "direction" ? out : fromSite,
           ...(departure === "middle" || ports === undefined ? {} : { along: ports[departure] }),
         },
         end: {
           node: layerNamed(to),
-          site: into,
+          site: toSite === "direction" ? into : toSite,
           ...(landing === "middle" || ports === undefined ? {} : { along: ports[landing] }),
         },
         route,

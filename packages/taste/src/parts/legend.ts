@@ -84,17 +84,17 @@ const entry: Property<Entry> = {
   },
 }
 
-function sampleOf(entry: Exclude<Entry, { part: "text" }>, name: string, place: Place, kit: Kit) {
+function sampleOf(entry: Exclude<Entry, { part: "text" }>, name: string, place: Place, kit: Kit, messages = false) {
   if (entry.part !== "arrow") return [kit.part(entry.part, { ...entry.props, name }, place)]
   return [
     kit.part("swatch", { name, mark: "anchor" }, place),
     kit.part("arrow", {
       route: "straight",
       ...entry.props,
-      name: `${name} line`,
+      name: `${name} ${messages ? "arrow" : "line"}`,
       from: name,
       to: name,
-      direction: "left-right",
+      direction: messages ? "left" : "left-right",
     }),
   ]
 }
@@ -157,7 +157,7 @@ function allocationKey(
         props: rowLayout,
         children: [
           ...(numbered ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
-          kit.part("list-item", { name: "Purpose", text: label, marker: "none", size: "caption" }, purposePlace),
+          kit.part("list-item", { name: "Purpose", text: label, presentation: "plain", size: "caption" }, purposePlace),
           figures(amount),
         ],
       })),
@@ -225,7 +225,7 @@ export const legend = definePart({
     allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.row }),
     marker: choice(["none", "numbered"], "none"),
     total: text(""),
-    sampleSize: choice(["square", "diagram", "cell", "native", "proportional"], "square"),
+    sampleSize: choice(["square", "diagram", "message", "cell", "native", "proportional"], "square"),
     heading: text(""),
     spacing: choice(["standard", "chart"], "standard"),
     emphasis,
@@ -238,6 +238,11 @@ export const legend = definePart({
     gap: "{part.legend.gap}",
     columnGap: "{part.legend.columnGap}",
     near: "{part.legend.near}",
+    message: {
+      width: "{part.legend.message.width}",
+      gap: "{part.legend.message.gap}",
+      near: "{part.legend.message.near}",
+    },
     siteSample: "{part.legend.siteSample}",
     rangeSampleHeight: "{part.legend.rangeSampleHeight}",
     rangeGap: "{part.legend.rangeGap}",
@@ -271,6 +276,7 @@ export const legend = definePart({
       near,
       swatch,
       sample,
+      message,
       siteSample,
       rangeSampleHeight,
       rangeGap,
@@ -292,13 +298,14 @@ export const legend = definePart({
       )
     if (flow === "row" && entries.length > limits.row)
       throw new BlockPropertyError("entries", `legend: use at most ${String(limits.row)} entries in a row.`)
+    const messages = sampleSize === "message"
     const box = (w: number | `{${string}}`, h: number | `{${string}}`) =>
       ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false }) as const
     const fixed = { w: "fixed", h: "fixed" } as const
     const marksOf = (entry: Exclude<Entry, { part: "text" }>, name: string) => {
-      const diagram = sampleSize === "diagram"
+      const diagram = sampleSize === "diagram" || messages
       const place: Place = {
-        box: box(diagram ? swatch : sample, diagram ? 0 : sample),
+        box: box(messages ? message.width : diagram ? swatch : sample, diagram ? 0 : sample),
         sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
       }
       if (sampleSize === "native") return sampleOf(entry, name, {}, kit)
@@ -317,7 +324,7 @@ export const legend = definePart({
           },
         ]
       }
-      return sampleOf(entry, name, place, kit)
+      return sampleOf(entry, name, place, kit, messages)
     }
     return {
       type: "frame",
@@ -327,24 +334,19 @@ export const legend = definePart({
           flow === "row"
             ? {
                 mode: "row",
-                gap: spacing === "chart" ? chartGap : gap,
+                gap: messages ? message.gap : spacing === "chart" ? chartGap : gap,
                 padding: flat,
                 align: "center-left",
-                wrap: true,
+                ...(messages ? {} : { wrap: true }),
               }
-            : {
-                mode: "column",
-                gap: columnGap,
-                padding: flat,
-                align: "top-left",
-              },
+            : { mode: "column", gap: columnGap, padding: flat, align: "top-left" },
       },
       children: [
         ...(heading === "" ? [] : [kit.part("header", { name: "Measure", text: heading, size: "smaller" })]),
         ...entries.map((entry) => {
           const { words: text } = entry
           if (entry.part === "text") return kit.part("label", { name: `${name}: ${entry.key}`, text, size: "caption" })
-          const labelName = entry.label ?? `${name}: ${text}`
+          const labelName = entry.label ?? (messages ? `Key label: ${text}` : `${name}: ${text}`)
           const diameter = sampleSize === "proportional" ? entry.diameter : undefined
           const sized = diameter !== undefined
           const label = kit.part("label", {
@@ -356,7 +358,7 @@ export const legend = definePart({
           })
           return {
             type: "frame",
-            name: entry.key ?? (sized ? `Size: ${text}` : `${name}: ${text} entry`),
+            name: entry.key ?? (sized ? `Size: ${text}` : messages ? `Key: ${text}` : `${name}: ${text} entry`),
             props: {
               ...(sized
                 ? {
@@ -366,12 +368,15 @@ export const legend = definePart({
                 : { sizing: { w: "hug", h: "hug" } }),
               layout: {
                 mode: "row",
-                gap: sized ? proportionalGap : near,
+                gap: sized ? proportionalGap : messages ? message.near : near,
                 padding: flat,
                 align: "center-left",
               },
             },
-            children: [...marksOf(entry, entry.sample ?? `${name}: ${text} swatch`), label],
+            children: [
+              ...marksOf(entry, entry.sample ?? (messages ? `Swatch: ${text}` : `${name}: ${text} swatch`)),
+              label,
+            ],
           } satisfies LayoutFrame
         }),
       ],

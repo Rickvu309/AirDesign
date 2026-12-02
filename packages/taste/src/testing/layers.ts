@@ -36,11 +36,11 @@ const estimate = doom.measureWith({})
 
 export const isText = (layer: Layer): layer is TextLayer => layer.fontSize !== undefined
 
-export function layersOf(name: string, theme: doom.Theme, format: Format): readonly Layer[] {
+export function layersOf(name: string, theme: doom.Theme, format: Format, variant?: string): readonly Layer[] {
   const grown = doom.doomFromTree({
     theme,
     size: format.size,
-    slides: [{ children: [block(name, sampleOf(name), { theme, size: format.size })] }],
+    slides: [{ children: [block(name, sampleOf(name, variant), { theme, size: format.size })] }],
   })
   const flat = (nodes: readonly doom.Resolved[], at: { x: number; y: number }, parent?: string): Layer[] =>
     nodes.flatMap((node) => {

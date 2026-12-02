@@ -1,407 +1,407 @@
 {
   "block": "how-it-works",
   "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
-  "checklist": "sha256:22239678049e8ef8a780398f6afb9ad06d85e926e97760aa432ede9e5521c5b9",
+  "checklist": "sha256:d155e4e836f3d4af59cdf60b167ccd81afeb7e546fe8ccd9871e4b41c8873940",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "Four numbered circles mark four cashback steps."
+        "evidence": "Four numbered steps appear."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "The sequence ends at 4, Get paid monthly."
+        "evidence": "The sequence ends at step 4."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "Numbers 1 through 4 progress from card payment to earnings, app visibility and payout."
+        "evidence": "1 through 4 run from card payment to monthly payout."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "Pay, Earn, Watch and Get begin four one-line imperative labels."
+        "evidence": "Pay, Earn, Watch and Get start four one-line imperatives."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "The four columns start at regular intervals and their bold labels share a top edge."
+        "evidence": "Four equal column intervals share an aligned heading row."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Each column covers one action and gives a single short explanation directly below it."
+        "evidence": "Paying, earning, viewing and receiving each get one short detail."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "There are no pictorial icons and each numbered circle is aligned directly above its own label."
+        "answer": "n/a",
+        "evidence": "The circles contain numerals and there are no pictorial icons."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "The circles and thin connecting line establish step order and the remaining marks are explanatory text."
+        "evidence": "The circles identify step numbers and the connecting line joins the sequence."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white slide shows a cashback walkthrough rather than a statistical chart."
+        "evidence": "The heading Get paid monthly is directly above its bank-transfer detail."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 2% figure explains the Earn cashback step and there is no finding-led exhibit."
+        "evidence": "The monthly payout heading uses plain language consistent with the note about the first of the month."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No ONS headline appears above the numbered circles."
+        "evidence": "All headings and details are horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first bold line is the first instruction and there is no ONS title."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four step names fit in full."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Each small text line belongs to a step and no statistical subtitle is shown."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The connecting line is not a horizontal bar."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The labels describe customer actions with a card and an app, outside C4 scope."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This cashback explanation is outside government chart conventions."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The row explains cashback to a customer and has no IBCS exhibit title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The terms are consumer-facing and there is no technical notation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and blue-gray detail read clearly on white, and the numerals are white on dark circles."
+        "evidence": "Dark headings and slate notes contrast with white, and the badges reverse to white on dark."
       }
     },
     "consulting": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "The markers and captions show steps 1, 2, 3 and 4."
+        "evidence": "The row shows four numbered steps."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "The last navy circle is numbered 4."
+        "evidence": "Four circles appear, ending at monthly payout."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "The four consecutive markers move from payment at left to bank payout at right."
+        "evidence": "The marker order is 1, 2, 3, 4 from purchase to rewards payout."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "All four labels use action verbs and fit on one line, including Get paid monthly."
+        "evidence": "All step labels are single-line commands beginning with action verbs."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "Evenly spaced navy markers sit over evenly spaced labels at the same height."
+        "evidence": "The four column starts are evenly spaced and the headings share a top edge."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Card payment, earning, viewing and getting paid each receive their own label and detail."
+        "evidence": "Each of the four moves gets one caption of similar length."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "The navy shapes contain step numbers and are attached by alignment to the labels directly below."
+        "answer": "n/a",
+        "evidence": "The dark circles carry only ordinal numbers."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "On the plain white canvas, the line links the markers and each text pair explains its step."
+        "evidence": "The line ties the four numbers together, and each number anchors its own step."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The four columns are steps in a card service, with no statistical chart."
+        "evidence": "Earn cashback is placed over the 2% purchase detail."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The step headings tell the reader what happens in sequence, with no chart finding to headline."
+        "evidence": "Earn cashback and 2% back use compatible plain rewards language."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "The region above step 1 through step 4 contains no ONS headline."
+        "evidence": "The row uses level type throughout."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline rule is outside scope for the four printed instructions."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The names fit on single lines."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The phrase Anywhere that takes Visa is step detail and the slide has no chart subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The line connects customer steps, and no systems or C4 diagram types appear."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The numbered retail explanation is outside UK government chart style."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The small cashback percentage describes the service and no IBCS title is present."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This consumer walkthrough has no technical labels."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy labels and dark gray detail contrast with the white canvas, and navy circles carry white numerals."
+        "evidence": "Near-black headings and dark gray captions stand out on white."
       }
     },
     "editorial": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "There are four distinct steps across the warm background."
+        "evidence": "Four dark numbered circles mark four steps."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "The connected sequence shows four numbered positions in total."
+        "evidence": "There are four steps in the row."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "The number row increases 1 to 4 as the customer goes from paying to receiving cashback."
+        "evidence": "1–4 proceed left to right from the Visa payment to the monthly deposit."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "The labels are consistent one-line commands beginning Pay, Earn, Watch and Get."
+        "evidence": "All four warm-black headings are one-line imperatives."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "The label row runs straight across four regularly spaced columns."
+        "evidence": "Evenly spaced columns have headings at the same height."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Paying, earning, checking the app and receiving the deposit have one short supporting line apiece."
+        "evidence": "The captions give one detail each about eligibility, earning, viewing and payout."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "Each dark number disk is immediately above its own heading and there are no additional icons."
+        "answer": "n/a",
+        "evidence": "No icons accompany the numbered circles."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "The fine rule joins the numbered steps on an unadorned cream background."
+        "evidence": "The brown connector signals progression and the only shapes carry the numbers."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The exhibit presents instructions for earning cashback without a statistical chart."
+        "evidence": "The app timing note sits directly beneath Watch it add up."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Watch it add up describes one step and there is no finding-led headline."
+        "evidence": "Watch it add up and See it in the app both refer to viewing the accrued reward."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "No ONS chart headline is visible on the cream slide."
+        "evidence": "All step text is horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The black bold text is distributed across step labels, outside the ONS title condition."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No lengthy step category appears."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The brown-gray copy is tied to the four individual steps and there is no statistical subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The row has a connector and no horizontal bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The diagram tracks card and cashback actions without presenting a C4 view."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a cashback explanation outside UK government charts."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit explains a customer's cashback sequence and shows no IBCS reporting title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The terms are ordinary rewards copy without technical notation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black labels and brown-gray descriptions remain distinct against cream, with white on dark numeral markers."
+        "evidence": "Dark heading and warm brown caption text contrast with the off-white canvas."
       }
     },
     "midnight": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "Four white numbered discs are visible across the navy canvas."
+        "evidence": "The four white circles mark four steps."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "There are no further steps after the white 4 marker."
+        "evidence": "The rightmost marker ends the row at 4."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "The left-to-right 1–4 order corresponds to purchase, accrual, app visibility and monthly transfer."
+        "evidence": "Four consecutive numbers run from paying by card to receiving a deposit."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "Each white label starts with an imperative verb and stays on one line."
+        "evidence": "Pay, Earn, Watch and Get are consistent imperatives on single lines."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "The starts of all four columns are evenly spaced and the white headings align vertically."
+        "evidence": "The four columns are evenly spaced and their white headings align."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Each heading introduces a separate move with one gray line of detail."
+        "evidence": "Each step explains just one event or action with one line beneath it."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "Only the number discs serve as markers, with each one aligned above its own heading."
+        "answer": "n/a",
+        "evidence": "Only numerals appear in the white circles."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "The white discs number the steps and the line joins them on a plain navy background."
+        "evidence": "The pale connector shows progression and each white disc carries a step number."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The navy slide displays a numbered series of customer actions without a statistical chart."
+        "evidence": "Sent to your bank on the 1st sits immediately below the payout heading."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The slide explains what the cardholder does, with no finding-led exhibit."
+        "evidence": "The payout label and timing detail both describe the same bank payment in plain language."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is no ONS headline above the row of white discs."
+        "evidence": "The white and slate text is horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first white label names step 1 and there is no ONS chart title."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All labels fit without shortening."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The gray next-day and payout text describes steps and there is no statistical subtitle."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear in the sequence."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "There are customer actions instead of software elements on the numbered line, so C4 scope does not apply."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The cashback sequence is outside UK government chart style."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The 2% text specifies a cashback benefit and there is no IBCS title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The consumer copy has no technical notation."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "White headings and cool light gray details contrast with the navy background, and the numbered markers put dark ink on white."
+        "evidence": "White headings and slate details stand out on navy, with dark numerals on white badges."
       }
     },
     "neutral": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "The row shows four numbered step headings."
+        "evidence": "Four steps span the row."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "The markers stop at the fourth column for monthly payment."
+        "evidence": "There is no step after the fourth marker."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "1, 2, 3 and 4 appear without gaps in the order from paying by card to getting paid."
+        "evidence": "The uninterrupted 1–4 sequence follows payment, accrual, viewing and deposit."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "The verb-first labels all fit on one line at their column widths."
+        "evidence": "The four one-line names all start with imperative verbs."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "Identical spacing separates the column starts and the four bold labels begin at the same vertical position."
+        "evidence": "Equal column intervals and aligned headings establish one row."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Every step gets one distinct verb phrase and one proportionate line of explanation."
+        "evidence": "Four independent captions describe one move apiece."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "There are no pictorial icons, and each round number marker shares the left edge of its step label."
+        "answer": "n/a",
+        "evidence": "The only markers are numbered circles."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "Each dark circle carries a step number and the only rule connects those circles."
+        "evidence": "The line connects the marks that show sequence and there are no illustrative additions."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "A four-step cashback explanation occupies the slide, with no statistical plot."
+        "evidence": "The purchase percentage appears directly under the cashback heading."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The bold text names actions and the cashback rate is supporting detail, with no finding-led chart."
+        "evidence": "Cashback and 2% back use the same plainly described reward concept."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is no ONS headline on the neutral white canvas."
+        "evidence": "Every label reads horizontally."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The slide begins with a numbered step and has no ONS title to order."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The step names are short and fully visible."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Sent to your bank on the 1st sits under the payout step and no statistical subtitle is present."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a numbered sequence without bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The straight line describes a consumer workflow and no C4 diagram is visible."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is outside UK government chart conventions."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The customer-facing cashback instructions have no IBCS exhibit title."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The card explanation has consumer labels rather than technical figure labels."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark headings and gray details show strong contrast on white, and the white step numbers stand out on black."
+        "evidence": "Black headings and gray captions read clearly against white."
       }
     },
     "technical": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "The blue-gray slide has one column for each of four numbers."
+        "evidence": "Markers 1, 2, 3 and 4 show four steps."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "The blue connector ends at step number 4."
+        "evidence": "The row stays within five steps with four visible."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "The markers count up consecutively from Pay by card to Get paid monthly."
+        "evidence": "The consecutive badges match the sequence from paying by card to monthly payout."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "Pay by card, Earn cashback, Watch it add up and Get paid monthly are single-line imperatives."
+        "evidence": "All four one-line headings are short imperative phrases."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "The four equal intervals set out the columns, and the labels share their top alignment."
+        "evidence": "The column starts and heading tops are evenly aligned."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "The descriptions each clarify a single action, with the next-day app note confined to the watching step."
+        "evidence": "Every step has one action or event and one supporting detail."
       },
       "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "The navy numerals' discs sit above the matching label starts and no unrelated icons appear."
+        "answer": "n/a",
+        "evidence": "There are numbered badges and no pictorial icons."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "The single fine connector gives the order of the numbered instructions on a plain backdrop."
+        "evidence": "Each badge specifies order and the thin line connects consecutive steps."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The row sequences what happens with cashback and there is no statistical chart."
+        "evidence": "The Visa acceptance note is directly beneath Pay by card."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The text describes a card service in steps without a general-audience chart finding."
+        "evidence": "The ordinary card wording is explained by the Visa acceptance note."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "The four-step row has no accompanying ONS headline."
+        "evidence": "All headings, badges and details are horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Numbered instructions make up the entire exhibit, so there is no ONS title condition to test."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long or truncated step name appears."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue-gray supporting copy is directly under the step labels and no statistical subtitle appears."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The thin line is a connector and there are no data bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The line and numbered actions do not depict a C4 architecture diagram."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The cashback walkthrough is outside UK government chart style."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Earning and payout are explained as steps, with no IBCS reporting title in view."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The consumer diagram uses no specialized abbreviations."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy labels and slate descriptions are clearly defined on pale blue, with white digits inside dark markers."
+        "evidence": "Navy headings and slate notes contrast with the pale blue ground."
       }
     }
   }

@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, focusIn, type Item, items, keysOf, text, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  focusIn,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -7,10 +17,6 @@ const rules = counts({ fewest: 3, most: 10 })
 const heights = { "one line": "short", "two lines": "regular" } as const
 
 type Stage = Item<"name" | "detail" | "value">
-type Marker = (typeof markers)[number]
-
-const markers = ["bullet", "number"] as const
-
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const gutter = { t: 0, r: "{gap.group}", b: 0, l: 0 } as const
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
@@ -46,7 +52,7 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
   children,
 })
 
-function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: boolean, marker: Marker): Child {
+function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: boolean, marker: ListMarker): Child {
   return {
     type: "frame",
     name: `Detail: ${key}`,
@@ -57,10 +63,11 @@ function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: b
     children: [
       ...(valued
         ? [
-            kit.part("header", {
+            kit.part("caption", {
               name: `Value: ${key}`,
               text: value.trim() === "" ? notMeasured : value,
-              size: "smaller",
+              ink: "inherit",
+              weight: "bold",
               emphasis: value.trim() === "" ? "muted" : "default",
             }),
           ]
@@ -77,7 +84,7 @@ export const valueChain = defineBlock({
   need: "explain",
   purpose: "Show the stages a product passes through, from first input to the end user.",
   guidance:
-    "List three to ten stages in the order value is added, first input first, each named in the same form, with what happens there as detail, one item per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. When the point is where value is added or lost, give every stage its value, cost or share; a stage left without one reads Not measured. Put anything that spans every stage, such as a support activity or a cross-cutting issue, in support: it is drawn as one band across the chain, not as a stage. Set focus to the stage the title is about. Use a process flow for one team's steps, phases for a programme in time, and a stage gate when decisions sit between the stages.",
+    "List three to ten stages in the order value is added, first input first, each named in the same form, with what happens there as detail, one item per line. Independent activities use bullets. Choose the number marker for steps in order. When the point is where value is added or lost, give every stage its value, cost or share; a stage left without one reads Not measured. Put anything that spans every stage, such as a support activity or a cross-cutting issue, in support: it is drawn as one band across the chain, not as a stage. Set focus to the stage the title is about. Use a process flow for one team's steps, phases for a programme in time, and a stage gate when decisions sit between the stages.",
   layout: "sequence",
   minimum: { w: "{sizing.valueChain.minimum.w}" },
   props: {
@@ -86,17 +93,17 @@ export const valueChain = defineBlock({
       [
         {
           name: "Growing",
-          detail: "Smallholders pick the ripe cherries\nCo-ops dry and sort the beans",
+          detail: "Smallholders grow on family farms\nEstates grow on larger farms",
           value: "10% of the price",
         },
         {
           name: "Exporting",
-          detail: "Mills hull and grade the beans\nTraders ship green coffee in bulk",
+          detail: "Traders sell via brokers\nCo-ops sell direct to roasters",
           value: "6% of the price",
         },
         {
           name: "Roasting",
-          detail: "Roasters blend and roast the beans\nPackers seal the bags for shops",
+          detail: "Specialists roast single origins\nCommercial roasters blend at scale",
           value: "24% of the price",
         },
         {
@@ -112,7 +119,7 @@ export const valueChain = defineBlock({
       'text for one band across every stage, or "" for none',
     ),
     focus: text("Retailing", 'text matching the stage the title is about, or "" to light every stage'),
-    marker: choice(markers, "number"),
+    marker: itemOrder(),
   },
   variants: [],
   forms: ["one line", "two lines"],

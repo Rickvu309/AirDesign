@@ -31,7 +31,12 @@ function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
           layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
         },
         children: [
-          kit.part("list-item", { name: "Check", text: check, marker: "none", emphasis: open ? "default" : "muted" }),
+          kit.part("list-item", {
+            name: "Check",
+            text: check,
+            presentation: "plain",
+            emphasis: open ? "default" : "muted",
+          }),
           ...(state === "not applicable"
             ? [kit.part("label", { name: "Answer", text: "Not applicable", size: "small", emphasis: "muted" })]
             : []),

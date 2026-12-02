@@ -1,0 +1,576 @@
+{
+  "block": "decision-tree",
+  "definition": "sha256:aba2285fd865d8f908f9f73a6e32913d723b5837c4fc9ad1098f9a88a4758745",
+  "checklist": "sha256:50c000f2a68807afaa91aa3f9b3fdc1fb5afe9e898f9a1d84061d5a4001b5cce",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Only the customer-data question has no parent."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "The lines fork without merging or looping."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "All eight forks have Yes and No labels."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Each split poses a binary test, such as the €50k threshold."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All paths end in nine named outcomes."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "All outcomes have identical blue rectangles."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Question ranks share columns and advance right."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The boxes depict procurement decisions outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The tree uses questions and outcomes outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The tests are outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 containers or components appear."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Question and outcome rectangles are outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The tree is outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The outcome fill is outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text stands out on blue and pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Yes and No sit in the appropriate forks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain Yes and No answer every binary question."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All questions and outcomes fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The tree is outside UK government chart format."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "ISO 27001 and EU are standard identifiers in a procurement policy tree."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark branch and node text contrast with all light backgrounds."
+      }
+    },
+    "consulting": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "The lone root asks about customer data."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Gray lines fork independently with no merges or loops."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each question has a labelled Yes and No exit."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "The boxes ask yes/no questions about matters such as the approved list."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Each branch tip ends in a named lilac box."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "Every outcome shares one fill and shape."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "The branches advance right and tests of each rank align."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The diagram shows purchasing decisions rather than architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The decision tree is outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The node content is procurement policy outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 container or component is drawn."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The rectangles are decision-tree notation outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The branching tests are outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The lilac outcome fill is outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text is clear on gray and lilac."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Self-install branch visibly carries Yes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Every binary test uses the same plain Yes and No answers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Connector and box labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The labels fit even where long questions wrap."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No outcome box is a bar mark."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The procurement tree is outside UK government chart style."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "EU and ISO 27001 are conventional identifiers in this procurement tree."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels contrast with the white and tinted backgrounds."
+      }
+    },
+    "editorial": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "The customer-data test sits at the single left-hand root."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Brown connectors split without rejoining."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "All branches have a visible Yes or No."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All forks ask binary questions, including the 90-day certification test."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Nine named clay leaves terminate all routes."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "The clay boxes all share the same shape and fill."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Four successive question columns lead to one right-hand outcome column."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The procurement policy is outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The decision boxes are outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The decisions are outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 components or containers appear."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The cream and clay rectangles belong to a decision tree."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The split lines are outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The colors distinguish questions and outcomes outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels stand out on cream and muted clay."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two answers beside the €50k test lead visibly to their own branches."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All forks use Yes and No, matching the question form."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The category and question names are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The diagram contains no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The visual is outside UK government chart conventions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The procurement tree uses the conventional ISO 27001 and EU identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark questions, outcomes and branch labels are clear against light fills and warm white."
+      }
+    },
+    "midnight": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Every path traces to the sole customer-data question at far left."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Pale lines fork with no joins or backward routes."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Yes and No appear beside each pair of exits."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All eight inner boxes pose binary procurement checks."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All paths terminate in named blue leaves."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "The nine outcomes share a blue fill and rectangular shape."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Questions align by depth and the tree grows rightward."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The nodes are policy checks and outcomes."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The tree is outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The checks are outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "There are no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The silhouettes belong to decision-tree notation."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "There are no BPMN gateways in this decision tree."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The navy and blue fills are outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White node names are clear on dark navy and blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No sits beside the long branch from the €10k test to Manager approval."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "All question boxes are answered by plain Yes and No."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The question, outcome and branch labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even wrapped questions are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The blue boxes are outcomes and there is no bar axis."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The tree is outside UK government chart styles."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The procurement questions use standard EU and ISO 27001 identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale text stands out on the dark canvas and both dark fills."
+      }
+    },
+    "neutral": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Will it hold customer data? is the sole root."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "All lines diverge and none merge or turn back."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each outgoing branch carries the corresponding Yes or No."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All intermediate nodes are binary tests, including whether the tool is on the approved list."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Nine named periwinkle boxes close all routes."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "The outcomes share one rectangular form and fill."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Successive depth columns align and the branches run left to right."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The tree concerns buying decisions outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "No C4 types are shown."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The tests are outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 component or container appears."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The shapes belong to decision-tree notation."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The policy checks are outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The periwinkle leaf fill belongs to a decision tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels contrast with gray and periwinkle."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 90-day question has visible branch-specific Yes and No labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch copy uses plain Yes and No consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No unusually long category is abbreviated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no horizontal bar plot."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The tree is outside UK government chart conventions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The procurement tree uses established EU and ISO 27001 identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark labels read clearly on white and on both light node fills."
+      }
+    },
+    "technical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "The first customer-data question is the only root."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Slate lines split without merges or loops."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Both exits from each test have their own labels."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "The tests define Yes and No outcomes, including the €10k and €50k checks."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Nine blue-gray named outcomes terminate the branches."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "The outcomes all use the same rectangular style."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "The questions occupy successive depth columns and routes advance right."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The contents are procurement choices rather than architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The question and outcome boxes are outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The procurement conditions are outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 container or component appears."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The boxes are part of a decision tree."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The policy tree is outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blue-gray fill is outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy lettering contrasts with both light node fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Yes and No near Approved tool fits? sit on their respective leaf branches."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The binary questions use the same Yes and No wording throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Even the wrapped tests use horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All node names are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The outcome boxes are not horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is outside UK government chart conventions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "ISO 27001 and EU are established designations used in a procurement policy tree."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels contrast with the pale canvas and node fills."
+      }
+    }
+  }
+}

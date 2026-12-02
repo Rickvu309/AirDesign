@@ -81,7 +81,7 @@ function placesOf(form: Form, count: number): Places {
 }
 
 function titleOf(kit: Kit, n: string, label: string, icon: string): Child {
-  const named = kit.part("header", { name: `Label: ${n}`, text: label, size: "smaller" })
+  const named = kit.part("label", { name: `Label: ${n}`, text: label, size: "subheading" })
   if (icon === "") return named
   return {
     type: "frame",
@@ -145,7 +145,8 @@ export const howItWorks = defineBlock({
       return [step, note]
     })
     const joins = keys.slice(1).map((key, at) =>
-      kit.part("branch", {
+      kit.part("arrow", {
+        heads: "none",
         name: `Join: ${keys[at]!} to ${key}`,
         from: `Marker: ${keys[at]!}`,
         to: `Marker: ${key}`,

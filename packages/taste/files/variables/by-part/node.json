@@ -3,10 +3,18 @@
   "part.node.border.decision": "{stroke.thin}",
   "part.node.border.end": "{stroke.heavy}",
   "part.node.border.start": "{stroke.thin}",
+  "part.node.card.weight": "{part.card.weight}",
   "part.node.done": "{opacity.400}",
   "part.node.inset": "{inset.text}",
   "part.node.inset.compact": "{space.100}",
   "part.node.inset.detail": "{space.150}",
+  "part.node.panel.gap": "{part.panel.gap.compact}",
+  "part.node.panel.inset": "{part.panel.inset.compact}",
+  "part.node.panel.radius": "{part.panel.radius}",
+  "part.node.panel.weight": "{part.panel.weight}",
+  "part.node.participant.height": "{part.lifeline.alignedHead}",
+  "part.node.participant.inset": "{part.lifeline.alignedInset}",
+  "part.node.participant.radius": "{part.lifeline.radius}",
   "part.node.soft": "{opacity.200}",
   "part.node.weight": "{stroke.regular}"
 }

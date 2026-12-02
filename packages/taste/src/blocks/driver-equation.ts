@@ -117,8 +117,8 @@ export const driverEquation = defineBlock({
         ? []
         : [kit.part("operator", { name: `${joins[sign]}: ${keys[at - 1]!} to ${keys[at]!}`, sign }, places.join(at))]),
       kit.part(
-        "card",
-        { name: `Driver: ${keys[at]!}`, emphasis: name === lit ? "emphasised" : "default" },
+        "node",
+        { name: `Driver: ${keys[at]!}`, treatment: "card", emphasis: name === lit ? "emphasised" : "default" },
         {
           sizing: { w: "fill", h: "fill" },
           ...places.term(at),
@@ -129,7 +129,7 @@ export const driverEquation = defineBlock({
             align: "top-left",
           },
           children: [
-            kit.part("header", { name: "Name", text: name }),
+            kit.part("label", { name: "Name", text: name, size: "heading" }),
             kit.part("caption", { name: "Note", text: note }),
           ],
         },
@@ -151,8 +151,10 @@ export const driverEquation = defineBlock({
           name: "Result",
           props: { sizing: { w: "hug", h: "fill" }, ...places.result },
           children: [
-            kit.part("header", { name: "Name", text: result }, { sizing: hug }),
-            kit.part("caption", { name: "Note", text: resultNote }, { sizing: hug }),
+            kit.part("big-number", { name: "Name", text: result, size: "small", figures: "default" }, { sizing: hug }),
+            resultNote.trim() === ""
+              ? kit.part("caption", { name: "Note", text: resultNote }, { sizing: hug })
+              : kit.part("delta", { name: "Note", comparison: resultNote }, { sizing: hug }),
           ],
         },
       ],

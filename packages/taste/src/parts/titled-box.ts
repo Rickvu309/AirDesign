@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { panelLayer } from "./panel.js"
 import { textLayer } from "./text-layer.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -13,7 +14,8 @@ export const titledBox = definePart({
     title: filled("Financial impact"),
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
-    spacing: choice(["regular", "compact", "fields"], "regular"),
+    spacing: choice(["regular", "compact", "fields", "list"], "regular"),
+    treatment: choice(["strip", "panel"], "strip"),
   },
   variants: emphases,
   settings: {
@@ -32,6 +34,11 @@ export const titledBox = definePart({
         strip: "{part.titled-box.compact.strip}",
         gap: "{part.titled-box.compact.gap}",
       },
+      list: {
+        inset: "{part.titled-box.list.inset}",
+        strip: "{part.titled-box.compact.strip}",
+        gap: 0,
+      },
     },
     outlines: {
       default: "{part.titled-box.outline}",
@@ -41,13 +48,26 @@ export const titledBox = definePart({
     fieldOutline: { var: "text2" },
     strips: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
+    panel: {
+      inset: "{part.titled-box.panel.inset}",
+      gap: "{part.titled-box.panel.gap}",
+      radius: "{part.titled-box.panel.radius}",
+      weight: "{part.titled-box.panel.weight}",
+    },
   },
   build: (
-    { name, title, emphasis, size, spacing },
-    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks },
+    { name, title, emphasis, size, spacing, treatment },
+    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks, panel },
     content,
   ) => {
     const { inset, strip, gap } = spaces[spacing]
+    if (treatment === "panel")
+      return panelLayer(
+        { name, title, emphasis, density: "compact" },
+        spacing === "list" ? { ...panel, inset, gap } : panel,
+        content,
+      )
+    const titleInset = spacing === "list" ? spaces.compact.inset : inset
     const heading = textLayer(
       { name: `${name} title`, text: title, emphasis: "default" },
       { style: styles[size], bold: true, color: { var: inks[emphasis] }, alignV: "center" },
@@ -73,7 +93,7 @@ export const titledBox = definePart({
             ...heading.props,
             radius: [radius, radius, 0, 0],
             fills: [{ kind: "solid", color: { var: strips[emphasis] } }],
-            text: { ...written, padding: { t: strip, r: inset, b: strip, l: inset } },
+            text: { ...written, padding: { t: strip, r: titleInset, b: strip, l: titleInset } },
           },
         },
         {

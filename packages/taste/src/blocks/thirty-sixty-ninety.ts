@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
+import { itemOrder, type ListMarker, BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -16,7 +16,7 @@ const linesOf = (said: string) =>
     .map((line) => line.trim())
     .filter((line) => line !== "")
 
-function windowFrame(window: Window, at: number, kit: Kit): Child {
+function windowFrame(window: Window, at: number, kit: Kit, marker: ListMarker): Child {
   const span = spans[at]!
   const focus = window.focus.trim()
   if (focus === "")
@@ -46,7 +46,13 @@ function windowFrame(window: Window, at: number, kit: Kit): Child {
             layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
           },
           children: actions.map((action, index) =>
-            kit.part("list-item", { name: `Action: ${keys[index]!}`, text: action, size: "small" }),
+            kit.part("list-item", {
+              name: `Action: ${keys[index]!}`,
+              text: action,
+              size: "small",
+              marker,
+              startAt: index + 1,
+            }),
           ),
         },
         kit.part(
@@ -99,9 +105,10 @@ export const thirtySixtyNinety = defineBlock({
       ],
       { min: 1, max: 6 },
     ),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ windows }, kit) => {
+  build: ({ windows, marker }, kit) => {
     if (windows.length !== windowRules.windows)
       throw new BlockPropertyError(
         "windows",
@@ -121,7 +128,7 @@ export const thirtySixtyNinety = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
-      children: windows.map((window, at) => windowFrame(window, at, kit)),
+      children: windows.map((window, at) => windowFrame(window, at, kit, marker)),
     }
   },
   advice: "Keep the actions that close each window and move the detail to a plan table.",

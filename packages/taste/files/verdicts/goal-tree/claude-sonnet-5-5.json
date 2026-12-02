@@ -1,383 +1,743 @@
 {
   "block": "goal-tree",
-  "definition": "sha256:677999dcf4b22857be1002f8506502a7c74ab565ae6d44226da8905d82b14ef1",
-  "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
+  "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
+  "checklist": "sha256:b60ee816354f35b4404fb3bb7be7ae66743c11c2526bcdc82595c1075a1fceb5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Root box reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M', so it gives the amount (€12M) and the date (2027)."
+        "evidence": "Root box reads 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M': how much (€48M) and by when (2027)."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "All 5 sub-goal boxes, from 'Reduce energy costs' to 'Reduce empty return miles', carry a 'Target €X, now €Y' second line."
+        "evidence": "All 9 sub-goal boxes carry 'target X, now Y' (e.g. 'Target 35 GWh/yr, now 40 GWh/yr', 'Annual overhead cost: target €25M, now €28M')."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Every title opens with Cut, Reduce, Lower or Increase applied to a measure such as energy costs, truck fill or empty return miles; none is an activity."
+        "evidence": "Every goal opens with Cut, Reduce or Lower plus a measure (Reduce energy costs, Lower the energy unit price); none is an activity."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "€5M+€4M+€3M = €12M under the root, €3M+€2M = €5M under energy, €2.5M+€1.5M = €4M under logistics, and a '+' mark sits on each join."
+        "evidence": "Level 1 joins with '+': 7+16+25=48 target, 12+20+28=60 now. Energy joins with '×': 35 GWh × €0.20/kWh = €7M, 40 × 0.30 = €12M. Logistics '+': 11+5=16, 13+7=20."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Tree flows left to right from the root box; the three mid boxes share one left edge near x=549 and the four leaf boxes share another near x=1203."
+        "evidence": "Tree runs left to right from the root; level-1 boxes all start at x≈549 and level-2 boxes at x≈1203."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Line under the tree reads 'Balancing measure: Keep shelf availability at 97% or above', the counter-measure to cutting costs."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' sits under the tree, countering cost cutting at the expense of availability."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Progress is written as 'Target €5M, now €2.1M' in every box; the boxes are one flat pale grey-blue with no status colouring."
+        "evidence": "Progress is written as 'target €7M, now €12M' in every node; no node relies on colour to show status."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, so it does not apply; every box in any case carries a bold visible name."
+        "answer": "n/a",
+        "evidence": "This is a goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; plain goal boxes only, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes here, only goal and measure boxes, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram; no containers or components."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 key is needed; the only shape difference is the blue outline on the root box, and this is not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram; boxes are all plain rectangles with no shape meaning."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways or diamonds exist in this image, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram; no gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour coding; all sub-goal boxes use the same pale fill, so there is no inconsistency."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram; colour carries no C4 meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal text on pale grey-blue boxes is high contrast, and the slate 'Balancing measure' line on white is well above 4.5:1."
+        "evidence": "Measured pixels: dark text (33,43,50) on pale grey (240,244,245) is about 13:1; slate balancing line on white is about 6.4:1; both above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label names its measure and subject plainly: 'Reduce cost of empty return trips', 'Reduce store power use'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and measure lines use the same words: 'Reduce logistics costs' / 'Annual logistics cost', 'loaded trips' / 'Loaded trips: target'."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart on the slide; it is a goal tree (all its text happens to be horizontal)."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart with category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only standard units (M, GWh, kWh) appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are dark (33,43,50) on (240,244,245), about 13:1; the balancing label about 6.4:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negative values shown."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart (values like €48M, 35 GWh/yr are short anyway)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value text such as 'target €7M, now €12M' is dark on pale grey at about 13:1."
       }
     },
     "consulting": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Root 'Cut operating costs by 2027' is paired with 'Target €12M, now €4.6M', stating how much and by when."
+        "evidence": "Root box 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M' gives amount and date."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Each of the 5 child boxes shows its own 'Target … now …' pair, for example 'Target €3M, now €1.6M' on store power use."
+        "evidence": "All 9 sub-goal boxes show 'target … now …' lines, e.g. 'Annual logistics cost: target €16M, now €20M'."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Goal names begin with Reduce, Lower or Increase plus a measure (costs, unit price, truck fill, miles), so each reads as a change in a measure."
+        "evidence": "Goals start with Cut, Reduce or Lower plus a measure; none reads as an activity."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Child targets add up: 5+4+3 = 12, 3+2 = 5 and 2.5+1.5 = 4 (€M), and a '+' glyph marks the join to each child."
+        "evidence": "'+' joins: 7+16+25=48 and 12+20+28=60; '×' joins energy: 35 GWh × €0.20/kWh = €7M, 40 × 0.30 = €12M; logistics 11+5=16, 13+7=20."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Single left-to-right flow from the blue-outlined root; mid-level boxes align in one column and leaf boxes in one column further right."
+        "evidence": "Single left-to-right flow; level-1 boxes share a left edge at x≈549, level-2 boxes at x≈1203."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Grey caption 'Balancing measure: Keep shelf availability at 97% or above' sits directly under the tree."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' printed below the tree."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Status is spelled out as 'Target' and 'now' figures in each box; all boxes are the same neutral grey, so colour carries nothing."
+        "evidence": "Status is written as target and current values in each box; no colour-only coding exists."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, so it does not apply; all boxes still show a bold name."
+        "answer": "n/a",
+        "evidence": "Goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this goal tree, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this goal tree, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The image is not a C4 diagram and shape carries no C4 meaning; boxes are plain rectangles, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram; all boxes are the same rectangle."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No diamonds or BPMN gateways are drawn, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning; every goal box shares one light grey fill, so colours are consistent."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy text on light grey boxes is very high contrast, and the medium grey balancing caption on white still reads comfortably above 4.5:1."
+        "evidence": "Measured: navy-black (5,28,44) on grey (240,240,240) about 15:1; grey balancing line (101,101,101) on white about 5.8:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Reduce overhead costs' and 'Lower the energy unit price' state clearly what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and measure share terms: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' repeated in its measure line."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart present; goal tree only."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; units M, GWh, kWh are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Label text about 15:1 on box fill; balancing label about 5.8:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values such as '€0.20/kWh, now €0.30/kWh' are near-black on grey, about 15:1."
       }
     },
     "editorial": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Rust-outlined root reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M', giving size and deadline."
+        "evidence": "Root box 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M' states how much and by when."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "All five sub-goal boxes on the beige fill include a 'Target €…M, now €…M' line under the title."
+        "evidence": "Every one of the 9 sub-goals has a 'target … now …' line, e.g. 'Target 35 GWh/yr, now 40 GWh/yr'."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Titles use Reduce, Lower, Increase and Cut with a measurable object such as energy unit price or truck fill; no activity verbs like 'review' or 'launch'."
+        "evidence": "Cut, Reduce and Lower lead each goal, each applied to a measure (costs, power use, unit price)."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Sums hold at every level (€5M+€4M+€3M = €12M; €3M+€2M = €5M; €2.5M+€1.5M = €4M) and each branch carries a '+' mark."
+        "evidence": "'+' on the three level-1 joins (7+16+25=48; 12+20+28=60), '×' on energy (35 GWh × €0.20 = €7M), '+' on logistics (11+5=16; 13+7=20)."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Layout reads left to right from the root; the three level-1 boxes share one x position and the four level-2 boxes another."
+        "evidence": "Tree runs left to right; level-1 boxes aligned at x≈551, level-2 at x≈1205."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Brown-grey line below the tree: 'Balancing measure: Keep shelf availability at 97% or above'."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' sits below the tree."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Progress appears as written 'Target' and 'now' amounts; all boxes use the same beige, with the rust outline only on the root."
+        "evidence": "Only the root has a rust border (identity, not status); progress is written as target and now in every node."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "This is a goal tree, not an architecture diagram, so the rule does not apply; each node has a bold title anyway."
+        "answer": "n/a",
+        "evidence": "Goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components are present, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape or border meaning is used; the rust outline marks only the root goal and the image is not C4."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "There are no BPMN diamonds in this image, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour semantics; all sub-goal boxes use a single beige tone, so colour use is consistent."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on beige boxes is high contrast; the muted brown balancing caption on cream is lighter but still readable and above about 4.5:1."
+        "evidence": "Measured: (35,31,28) on beige (239,232,221) about 13.4:1; balancing line (107,93,82) on cream about 6.0:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold title names its subject, e.g. 'Reduce cost of loaded trips'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles match their measure lines: 'Reduce overhead costs' / 'Annual overhead cost', 'loaded trips' / 'Loaded trips: target'."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart; a goal tree."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only standard units."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Label text about 13.4:1 on beige; balancing label about 6.0:1 on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value text like 'target €7M, now €12M' is dark brown-black on beige, about 13.4:1."
       }
     },
     "midnight": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Blue-outlined root box states 'Cut operating costs by 2027' and 'Target €12M, now €4.6M': amount and date both present."
+        "evidence": "Root 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M' gives the amount and the year."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Each of the five navy sub-goal boxes shows 'Target … now …', e.g. 'Target €3M, now €0.8M' on overhead costs."
+        "evidence": "All sub-goals have target and current values, e.g. 'Empty return trips: target €5M, now €7M (2.1M vs 3.4M empty miles)'."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Goals are phrased 'Reduce store power use', 'Lower the energy unit price', 'Increase truck fill': each is a change in a measure."
+        "evidence": "Each goal begins Cut, Reduce or Lower and names a measure."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Child targets sum to the parent at each level (12 = 5+4+3, 5 = 3+2, 4 = 2.5+1.5) and light '+' marks sit on every join."
+        "evidence": "Joins marked '+' (7+16+25=48, 12+20+28=60; 11+5=16, 13+7=20) and '×' (35 GWh × €0.20/kWh = €7M; 40 × €0.30 = €12M)."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Tree grows rightward from the root; level-1 boxes line up at one left edge and level-2 boxes at another."
+        "evidence": "Left-to-right tree; level-1 boxes share x≈551, level-2 boxes share x≈1205."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Pale blue-grey text under the tree reads 'Balancing measure: Keep shelf availability at 97% or above'."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' sits under the tree."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Status is conveyed by written target and current figures in white text; the sub-goal boxes are all the same dark navy."
+        "evidence": "Status is in words (target and now) in every node; the blue root border does not carry status."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, so it does not apply; every box has a visible bold name regardless."
+        "answer": "n/a",
+        "evidence": "Goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component nodes appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The image is not C4 and shape or border carries no C4 meaning (only the root has a blue outline), so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways or diamonds are drawn, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning here; all sub-goal boxes share the same navy fill."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy (#0f1626-like background with slightly lighter boxes) is very high contrast, and the light grey-blue balancing line is also clearly above 4.5:1."
+        "evidence": "Measured: near-white (244,246,250) on navy (26,36,56) about 14.3:1; balancing line (154,166,186) on (14,22,38) about 7.4:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles such as 'Reduce store power use' name what each box is about."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and measure lines share terms: 'Reduce logistics costs' / 'Annual logistics cost'; 'empty return trips' / 'Empty return trips'."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart present."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only standard units."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy about 14.3:1; muted balancing line about 7.4:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value lines like 'target €7M, now €12M' are near-white on navy, about 14.3:1."
       }
     },
     "neutral": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Root 'Cut operating costs by 2027' with 'Target €12M, now €4.6M' gives both how much and by when."
+        "evidence": "Root box 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M' has both the amount and the date."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "All sub-goals, from 'Reduce energy costs' to 'Reduce empty return miles', show a 'Target €X, now €Y' line."
+        "evidence": "Every sub-goal carries 'target … now …', e.g. 'Annual energy cost: target €7M, now €12M'."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Each title starts with Reduce, Lower, Increase or Cut and names a measure such as logistics costs or truck fill, so none reads as an activity."
+        "evidence": "All goals are Cut/Reduce/Lower plus a measure, not activities."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Child targets total the parent (€5M+€4M+€3M = €12M; €3M+€2M = €5M; €2.5M+€1.5M = €4M) with '+' shown on each connector."
+        "evidence": "'+' on level 1 (7+16+25=48; 12+20+28=60), '×' on energy (35 GWh × €0.20/kWh = €7M), '+' on logistics (11+5=16; 13+7=20)."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Single rightward flow from the root; mid-level boxes share one column and leaf boxes share a second column."
+        "evidence": "One left-to-right tree; level-1 boxes aligned at x≈551, level-2 boxes at x≈1205."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Grey caption beneath reads 'Balancing measure: Keep shelf availability at 97% or above'."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' printed under the tree."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Written 'Target' and 'now' figures give status in every node; boxes are one uniform very light grey with no status colour."
+        "evidence": "Status is given as written target and now values; no colour-only status marks."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Not an architecture diagram, so it does not apply; every node shows a bold name in any case."
+        "answer": "n/a",
+        "evidence": "Goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this image, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this image, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components in this image, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning is used; plain rectangles with a blue outline only on the root, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN diamonds or gateways are present, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning; all sub-goal boxes use the same pale grey fill, so colour use is consistent."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on very light grey boxes is high contrast, and the mid-grey 'Balancing measure' line on white sits at about 4.8:1 or better."
+        "evidence": "Measured: (22,25,29) on (242,244,247) about 16:1; grey balancing line (95,100,107) on white about 6.0:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold titles like 'Lower the energy unit price' name their target clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and measure use the same words: 'Reduce overhead costs' / 'Annual overhead cost'."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart; goal tree."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only standard units."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels about 16:1 on box fill; balancing label about 6.0:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value text such as 'target €25M, now €28M' is near-black on light grey, about 16:1."
       }
     },
     "technical": {
       "goal-root-measurable": {
         "answer": "yes",
-        "evidence": "Deep-blue-outlined root reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M': a size and a deadline."
+        "evidence": "Root 'Cut operating costs by 2027 / Operating costs: target €48M, now €60M' states amount and year."
       },
       "goal-every-node-measured": {
         "answer": "yes",
-        "evidence": "Every one of the five sub-goal boxes on the pale blue-grey fill carries its own 'Target … now …' line."
+        "evidence": "All nine sub-goals show target and current values, e.g. 'Loaded trips: target €11M, now €13M (truck fill 80% vs 62%)'."
       },
       "goal-change-words": {
         "answer": "yes",
-        "evidence": "Names such as 'Reduce logistics costs', 'Increase truck fill' and 'Reduce empty return miles' are each a change in a measure."
+        "evidence": "Every goal reads Cut, Reduce or Lower plus a measure."
       },
       "goal-children-account": {
         "answer": "yes",
-        "evidence": "Targets add up at each join (5+4+3 = 12, 3+2 = 5, 2.5+1.5 = 4, in €M) and '+' marks are shown on all connectors."
+        "evidence": "'+' joins: 7+16+25=48, 12+20+28=60, 11+5=16, 13+7=20; '×' join: 35 GWh × €0.20/kWh = €7M, 40 × €0.30 = €12M."
       },
       "goal-one-direction": {
         "answer": "yes",
-        "evidence": "Tree runs left to right from the root; level-1 boxes share one x edge and level-2 boxes share one x edge."
+        "evidence": "Tree flows left to right; level-1 boxes share x≈550, level-2 boxes x≈1204."
       },
       "goal-balancing-shown": {
         "answer": "yes",
-        "evidence": "Slate text under the tree states 'Balancing measure: Keep shelf availability at 97% or above'."
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' sits below the tree."
       },
       "goal-status-not-colour": {
         "answer": "yes",
-        "evidence": "Progress is written out as target and now amounts in each node; all node fills are the same light blue-grey."
+        "evidence": "Status is written as target and now in each node; colour carries no status."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "This is a goal tree, not an architecture diagram, so the rule does not apply; all nodes still have bold visible names."
+        "answer": "n/a",
+        "evidence": "Goal tree, not an architecture diagram."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components are shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape or border meaning is in play; only the root has a darker outline, and the image is not C4."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways or diamonds appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning is used; all sub-goal boxes share one light blue-grey fill."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light blue-grey boxes is high contrast, and the slate 'Balancing measure' line on the near-white background clears 4.5:1."
+        "evidence": "Measured: (21,30,50) on (238,242,248) about 14.8:1; balancing line (70,85,110) on (248,250,255) about 7.2:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Reduce cost of loaded trips' name their subject unambiguously."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and measure lines match: 'Reduce energy costs' / 'Annual energy cost', 'empty return trips' / 'Empty return trips'."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart present; goal tree."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only standard units (M, GWh, kWh)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels about 14.8:1 on box fill; balancing label about 7.2:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value lines such as 'target €16M, now €20M' are dark navy on pale fill, about 14.8:1."
       }
     }
   }

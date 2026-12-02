@@ -1,285 +1,119 @@
 {
   "block": "cycle",
   "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
-  "checklist": "sha256:5ce5d0dc0a14e70bf545942ad51d153758620179950097b004873f948816bf33",
+  "checklist": "sha256:f5308b054c0dde5019476fec6aaf70840d07883549582a3e89c868aba04e84dd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "Four arcs run More sellers join, Choice widens, More buyers come, Sales per seller rise and back to More sellers join, with no free end."
+        "evidence": "Four arcs link More sellers join, Choice widens, More buyers come, Sales per seller rise and back to More sellers join; no free end."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "A growth flywheel where more sellers keep bringing more buyers, so it runs again."
+        "evidence": "A growth flywheel, named in the hub, restarts after sales per seller rise."
       },
       "cycle-step-count": {
         "answer": "yes",
-        "evidence": "Four steps, within 3 to 10."
+        "evidence": "Four steps around the hub, within 3 to 10."
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "All four are short subject-plus-verb clauses: More sellers join, Choice widens, More buyers come, Sales per seller rise."
+        "evidence": "Each step is a short subject-plus-verb clause: 'More sellers join', 'Choice widens', 'More buyers come', 'Sales per seller rise'."
       },
       "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the centre hub is blue and it is labelled 'Growth flywheel'; the four steps share one colour, so no key is needed."
+        "answer": "n/a",
+        "evidence": "The four steps share one grey fill and arcs one colour; only the labelled hub is tinted, so no key is needed."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "All four arrowheads point clockwise; none point against the flow."
+        "evidence": "All four arrowheads run clockwise (top, right, bottom, left)."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four step boxes are the same size, fill and bold weight."
+        "evidence": "The four step boxes are the same size, fill and type weight."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The hub reads 'Growth flywheel', naming the loop rather than holding a step."
+        "evidence": "Centre box reads 'Growth flywheel', naming the loop, not a step."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box has visible text."
+        "evidence": "Every box carries a bold visible name."
       },
       "node-type": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning; steps are consistent anyway."
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey steps and on the light blue hub is well above 4.5:1."
+        "evidence": "Dark text on pale grey steps and on the light blue hub, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms; no conflicting names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale fills."
       }
     },
     "consulting": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Arcs join the four steps in a ring and the last arc returns to More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "A flywheel that feeds itself, so it repeats."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps shown."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four steps are subject-plus-verb phrases."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the labelled hub 'Growth flywheel' differs in colour; steps all match, so no key is needed."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads follow the clockwise direction."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal grey boxes with the same bold text."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "The hub text 'Growth flywheel' names the loop."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light grey and on the periwinkle hub is high contrast."
-      }
-    },
-    "editorial": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "The four arcs form a closed ring ending back at More sellers join."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "Growth flywheel: each turn feeds the next, so it repeats."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "Each is a short clause: More sellers join, Choice widens, More buyers come, Sales per seller rise."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the labelled terracotta hub differs; the steps are identical beige, so no key is needed."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads point clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "The four step boxes match in size, fill and weight."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub reads 'Growth flywheel', the loop's subject."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All boxes are named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and on terracotta is well above 4.5:1."
-      }
-    },
-    "midnight": {
       "cycle-closed-loop": {
         "answer": "yes",
         "evidence": "Four arcs close the ring from Sales per seller rise back to More sellers join."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "A flywheel that loops back on itself."
-      },
-      "cycle-step-count": {
-        "answer": "yes",
-        "evidence": "Four steps."
-      },
-      "cycle-parallel-names": {
-        "answer": "yes",
-        "evidence": "All four are short subject-verb clauses."
-      },
-      "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the labelled hub is a brighter blue; steps are alike, so no key is needed."
-      },
-      "cycle-one-direction": {
-        "answer": "yes",
-        "evidence": "All arrowheads go the same way round, clockwise."
-      },
-      "cycle-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four equal dark navy boxes with the same white bold text."
-      },
-      "cycle-hub-names-the-loop": {
-        "answer": "yes",
-        "evidence": "Hub 'Growth flywheel' names the loop."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "No C4 colour meaning."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and on the mid-blue hub is far above 4.5:1."
-      }
-    },
-    "neutral": {
-      "cycle-closed-loop": {
-        "answer": "yes",
-        "evidence": "Arcs link the four steps in a ring that returns to the first step."
-      },
-      "cycle-really-repeats": {
-        "answer": "yes",
-        "evidence": "The flywheel keeps turning, each result feeding the first step."
+        "evidence": "Hub says 'Growth flywheel', a loop that keeps turning."
       },
       "cycle-step-count": {
         "answer": "yes",
@@ -290,62 +124,94 @@
         "evidence": "All four are subject-plus-verb clauses."
       },
       "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the labelled hub is coloured differently; steps are uniform, so no key is needed."
+        "answer": "n/a",
+        "evidence": "Steps share one fill; only the labelled hub is tinted."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "Every arrowhead follows the clockwise flow."
+        "evidence": "All arrowheads run clockwise."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four steps share size, grey fill and bold weight."
+        "evidence": "Four equal grey boxes."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "The hub 'Growth flywheel' names the loop."
+        "evidence": "Hub 'Growth flywheel' names the loop."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nodes carry a visible name."
+        "evidence": "Bold name in every box."
       },
       "node-type": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on very light grey and on the periwinkle hub is well above 4.5:1."
+        "evidence": "Dark navy text on light grey and periwinkle fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light fills."
       }
     },
-    "technical": {
+    "editorial": {
       "cycle-closed-loop": {
         "answer": "yes",
-        "evidence": "The four arcs join the steps in a ring and return to More sellers join."
+        "evidence": "Four brown arcs close the ring back to More sellers join."
       },
       "cycle-really-repeats": {
         "answer": "yes",
-        "evidence": "A flywheel whose last step feeds the first, so it repeats."
+        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
       },
       "cycle-step-count": {
         "answer": "yes",
@@ -353,55 +219,381 @@
       },
       "cycle-parallel-names": {
         "answer": "yes",
-        "evidence": "All four are short clauses of the same form; 'Sales per seller rise' wraps to two lines but keeps the form."
+        "evidence": "All four are subject-plus-verb clauses."
       },
       "cycle-colour-key": {
-        "answer": "yes",
-        "evidence": "Only the labelled hub is coloured differently; the steps match, so no key is needed."
+        "answer": "n/a",
+        "evidence": "Steps share one beige fill; only the labelled hub is tinted terracotta."
       },
       "cycle-one-direction": {
         "answer": "yes",
-        "evidence": "All arrowheads point clockwise."
+        "evidence": "All arrowheads run clockwise."
       },
       "cycle-equal-steps": {
         "answer": "yes",
-        "evidence": "The four step boxes are the same size and fill with the same bold type."
+        "evidence": "Four equal beige boxes."
       },
       "cycle-hub-names-the-loop": {
         "answer": "yes",
-        "evidence": "Hub text 'Growth flywheel' names the loop."
+        "evidence": "Hub 'Growth flywheel' names the loop."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node has a visible name."
+        "evidence": "Bold name in every box."
       },
       "node-type": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "No C4 shape meaning."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "node-gateway": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not BPMN."
       },
       "node-colour": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale steps and on the blue-grey hub is well above 4.5:1."
+        "evidence": "Near-black text on beige and terracotta fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light fills."
+      }
+    },
+    "midnight": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "Four light arcs close the ring back to More sellers join."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four are subject-plus-verb clauses."
+      },
+      "cycle-colour-key": {
+        "answer": "n/a",
+        "evidence": "Steps share one dark fill; only the labelled hub is brighter."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "All arrowheads run clockwise."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "Four equal dark panels."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' names the loop."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white name in every box."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and on mid-blue hub, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark fills."
+      }
+    },
+    "neutral": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "Four grey arcs close the ring back to More sellers join."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four are subject-plus-verb clauses."
+      },
+      "cycle-colour-key": {
+        "answer": "n/a",
+        "evidence": "Steps share one fill; only the labelled hub is tinted."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "All arrowheads run clockwise."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "Four equal pale boxes."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' names the loop."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold name in every box."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey and periwinkle fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light fills."
+      }
+    },
+    "technical": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "Four navy arcs close the ring back to More sellers join."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' signals a repeating loop."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four are subject-plus-verb clauses; 'Sales per seller rise' wraps to two lines but keeps the same form."
+      },
+      "cycle-colour-key": {
+        "answer": "n/a",
+        "evidence": "Steps share one fill; only the labelled hub is tinted."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "All arrowheads run clockwise."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "Four equal pale boxes of the same weight."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "Hub 'Growth flywheel' names the loop."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold name in every box."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "No C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale and mid-blue fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the box it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (text is sans serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light fills."
       }
     }
   }

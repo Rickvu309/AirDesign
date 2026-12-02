@@ -1,4 +1,4 @@
-import { filled, keysOf, list, text, counts } from "../block-props.js"
+import { itemOrder, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ entries: 4, assumptionsRow: 3 })
@@ -28,14 +28,16 @@ export const logicModel = defineBlock({
   props: {
     heading: filled("Retrofit grants aim to cut fuel poverty"),
     inputs: entries(["Energy advisers", "Retrofit grants"]),
-    activities: entries(["Assess homes", "Fund insulation"]),
+    activities: entries(["Advise owners", "Fund insulation"]),
     outputs: entries(["Home energy plans", "Insulated homes"]),
     outcomes: entries(["Less heat loss", "Lower heating bills"]),
     impact: entries(["Less fuel poverty"]),
     assumptions: text("Landlords agree to the work and grant funding covers the upfront costs."),
+    marker: itemOrder(),
   },
   variants: [],
   build: (props, kit) => {
+    const { marker } = props
     const active = roles.filter(([key]) => key !== "impact" || props.impact.length > 0)
     const assumptions = props.assumptions.trim()
     const planned = 2
@@ -57,7 +59,7 @@ export const logicModel = defineBlock({
           mode: "grid",
           columns: active.map(() => ({ fr: 1 })),
           rows: assumptions === "" ? ["hug", "hug", "hug"] : ["hug", "hug", "hug", "hug"],
-          gap: "{space.350}",
+          gap: "{space.250}",
           padding: flat,
         },
       },
@@ -78,7 +80,7 @@ export const logicModel = defineBlock({
           { cell: { row: 1, col: planned, colSpan: active.length - planned } },
         ),
         ...active.map(([key, title, missing], col) => {
-          const lines = props[key].length === 0 ? [missing] : props[key]
+          const lines = props[key]
           const keys = keysOf(lines)
           return kit.part(
             "titled-box",
@@ -86,25 +88,37 @@ export const logicModel = defineBlock({
               name: `Stage: ${title}`,
               title,
               size: "small",
-              spacing: "compact",
+              spacing: "list",
               emphasis: col < planned ? "default" : "emphasised",
             },
             {
               cell: { row: 2, col },
               sizing: { w: "fill", h: "fill", minH: "{sizing.logicModel.column}" },
-              children: lines.map((line, at) =>
-                kit.part("label", {
-                  name: `${title}: ${keys[at]!}`,
-                  text: line,
-                  size: "caption",
-                  emphasis: line === missing ? "muted" : "default",
-                }),
-              ),
+              children:
+                lines.length === 0
+                  ? [
+                      kit.part("label", {
+                        name: `${title}: ${missing}`,
+                        text: missing,
+                        size: "caption",
+                        emphasis: "muted",
+                      }),
+                    ]
+                  : lines.map((line, at) =>
+                      kit.part("list-item", {
+                        name: `${title}: ${keys[at]!}`,
+                        marker,
+                        text: line,
+                        size: "caption",
+                        spacing: "compact",
+                        startAt: at + 1,
+                      }),
+                    ),
             },
           )
         }),
         ...active.slice(1).map(([, title], at) =>
-          kit.part("arrow", {
+          kit.part("flow-arrow", {
             name: `${active[at]![1]} → ${title}`,
             from: `Stage: ${active[at]![1]}`,
             to: `Stage: ${title}`,

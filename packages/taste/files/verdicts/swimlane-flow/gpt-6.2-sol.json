@@ -1,407 +1,599 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
-  "checklist": "sha256:e3445d1a17180e9aafd3c9417df0b0e5f5776eb40ca0767f260a269f8deb10e4",
+  "checklist": "sha256:58cbd3413eb4ca6f36f97a4ae6b6d6e2122d491a726badf2415fb8b1354e1624",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The three left labels name Customer, Store team and Finance once each."
+        "evidence": "Customer, Store team and Finance are each named once at the left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "All three lanes align at the left edge of the pale blue-gray band and the far-right ends of the dividers."
+        "evidence": "All three rows span the same width from the owner band to the far right."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Returns and Sees sit above the first divider, Checks and Logs sit between dividers, and Refunds sits in the bottom lane."
+        "evidence": "Every card stays between its row dividers, including Refunds the card."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "A shaded column holds all three owner names immediately to the left of the steps."
+        "evidence": "The role names appear in a single tinted left band."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The arrows advance to the right, crossing into Store team, Finance and then back into Customer."
+        "evidence": "All arrows progress rightward, and bent hand-off arrows cross the relevant lane lines."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The upper lane shows one Start oval feeding a single chain that reaches the End oval."
+        "evidence": "One Start and one End oval bound the single connected path."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "Checks the item connects directly to Logs the return as part of a single unbranched path."
+        "answer": "n/a",
+        "evidence": "Checks the item has one next action without a decision branch."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The action rectangles share one fill and the endpoint ovals identify themselves as Start and End."
+        "answer": "n/a",
+        "evidence": "The action cards are uniform and the endpoint ovals say Start and End."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The diagram shows a return process, and every action rectangle and endpoint oval contains a label."
+        "answer": "n/a",
+        "evidence": "The nodes are return actions rather than architecture."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The graphic shows roles handing off a return, with process steps as its nodes."
+        "answer": "n/a",
+        "evidence": "The refund process has no C4 node types."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The rectangles describe actions in a return workflow, such as checking the item."
+        "answer": "n/a",
+        "evidence": "The cards are workflow tasks outside C4."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes show return actions owned by Customer, Store team or Finance."
+        "answer": "n/a",
+        "evidence": "There are no software components or containers."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The visible shapes are action rectangles and Start and End ovals in a process diagram."
+        "answer": "n/a",
+        "evidence": "The start and end ovals appear in a workflow outside C4."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The refund workflow is a straight chain of actions with no split or merge gateway."
+        "answer": "n/a",
+        "evidence": "The swimlane shows no BPMN gateways."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The nodes belong to a return process and share a pale blue-gray fill."
+        "answer": "n/a",
+        "evidence": "The grey cards have no C4 fill meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate lettering on the pale blue-gray lane headers, steps and endpoints measures 13.02:1."
+        "evidence": "Dark navy text contrasts with pale grey step and endpoint fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each action appears in its own card and the role labels start their respective lanes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Refunds the card and Sees the refund use the same term for the hand-off."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Role names and wrapped action lines all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The role and task names are short and written out."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The lanes have no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The swimlane is outside UK government chart styling."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The workflow uses plain terms with no shortened technical names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels are distinct against the pale rows and cards."
       }
     },
     "consulting": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance each have a single label at the left of their own row."
+        "evidence": "The three rows separately name Customer, Store team and Finance."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The lane dividers run from the common left edge through the full width to the right of End."
+        "evidence": "The row rules start together at the band and end together beyond End."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Checks and Logs fit entirely in Store team, Refunds fits in Finance and both customer actions fit in Customer."
+        "evidence": "Start, End and all five action cards stay wholly within a row."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "A dedicated gray column contains the three names, with Start and the action boxes to its right."
+        "evidence": "All owner labels align inside the grey strip at the left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Each destination is farther right, with elbow arrows crossing lane boundaries at the three changes of owner."
+        "evidence": "The right-pointing path crosses into Store team, then Finance, then Customer."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The Start and End ovals bracket the single arrow chain in the top lane."
+        "evidence": "The visible Start oval leads through all actions to the visible End oval."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "Every action has one outgoing arrow and none of the steps splits into alternatives."
+        "answer": "n/a",
+        "evidence": "The flow is linear with no decision exits."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "Every action uses the same gray rectangle, and the two ovals carry explicit endpoint labels."
+        "answer": "n/a",
+        "evidence": "Grey action cards have no special marks, and ovals spell out their endpoint roles."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The workflow labels each action, including Logs the return, and labels both endpoints."
+        "answer": "n/a",
+        "evidence": "The cards are refund workflow steps outside architecture."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The boxes are verbs in a customer return process across three owners."
+        "answer": "n/a",
+        "evidence": "There are no C4 elements."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The visible nodes are return actions such as Refunds the card."
+        "answer": "n/a",
+        "evidence": "The flow depicts actions without C4 responsibilities."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The rectangles describe work in lane rows such as Store team and Finance."
+        "answer": "n/a",
+        "evidence": "No software container or component is present."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The rectangles denote activities and the two ovals are labelled as process endpoints."
+        "answer": "n/a",
+        "evidence": "Oval endpoints are used here in a process diagram outside C4."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The path from Returns the item to Sees the refund contains no split or merge."
+        "answer": "n/a",
+        "evidence": "No BPMN gateway appears."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The action rectangles use the same gray fill within the owner lanes of the refund process."
+        "answer": "n/a",
+        "evidence": "The light grey card fills have no C4 role."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on the light gray lane headers and node fills measure 15.24:1."
+        "evidence": "Navy task and endpoint names appear on light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Logs the return is enclosed in its own step in the Store team row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The returning, checking and logging action labels use ordinary terms for the same item and return."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal, including at the stepped connectors."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The brief names are displayed in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The layout contains no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The refund process is outside a UK government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical abbreviations appear in the action names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy text contrasts with the light grey labels and steps."
       }
     },
     "editorial": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The left edge identifies the three lanes individually as Customer, Store team and Finance."
+        "evidence": "Customer, Store team and Finance each appear once beside a row."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The three horizontal lanes share the left edge of the cream label strip and the right edge beyond End."
+        "evidence": "The horizontal separators all span from the left band to the same far-right position."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Even the taller wrapped rectangles sit entirely between their lane boundaries."
+        "evidence": "Both Store team cards and all other steps sit fully inside their rows."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "All owner names are grouped in the tan band, left of the Start oval and the action area."
+        "evidence": "The three names share the tan strip left of the Start oval."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The brown arrows progress rightward through the lanes, including the upward crossing from Refunds to Sees."
+        "evidence": "All arrowheads point right and the vertical hand-off segments cross the receiving lanes."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "One top-left Start oval leads through the refund steps to the top-right End oval."
+        "evidence": "The single arrow route runs from a labelled Start oval to a labelled End oval."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "The process follows a single route and the Checks box has only the arrow to Logs."
+        "answer": "n/a",
+        "evidence": "Each step has one successor and no decision split appears."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The five tan action rectangles are styled alike and the distinct endpoint shapes say Start and End."
+        "answer": "n/a",
+        "evidence": "No action card is singled out. The two ovals explicitly name the endpoints."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each oval and rectangle is labelled, including the wrapped label Sees the refund."
+        "answer": "n/a",
+        "evidence": "The blocks represent actions in a return workflow."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes comprise a labelled return process from Start through End."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The nodes describe actions such as returning the item and logging the return."
+        "answer": "n/a",
+        "evidence": "The refund workflow contains no C4 responsibilities."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The labelled shapes depict actions by the three lane owners."
+        "answer": "n/a",
+        "evidence": "No C4 software container or component is drawn."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The diagram pairs tan process rectangles with labelled Start and End ovals."
+        "answer": "n/a",
+        "evidence": "The endpoint ovals belong to a flow outside C4."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No route branches or rejoins between the two endpoint ovals."
+        "answer": "n/a",
+        "evidence": "The workflow contains no BPMN gateway."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "All activity boxes in the return process have the same tan fill."
+        "answer": "n/a",
+        "evidence": "Tan is used for workflow cards outside C4."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The near-black lettering on tan lane headers, steps and endpoints measures 13.44:1."
+        "evidence": "Near-black action and endpoint text stands out on pale tan."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sees the refund sits in its own Customer step and End appears within the final oval."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Returns the item and Checks the item use the same plain name for the object."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both lines of each wrapped action remain horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The short action names fit in full across one or two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The tan rectangles contain actions rather than data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The process flow has no UK government statistical format."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There are no abbreviations in the retail workflow wording."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black role and step labels are clear on tan."
       }
     },
     "midnight": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The dark left column labels one Customer lane, one Store team lane and one Finance lane."
+        "evidence": "The three dark rows each display one owner at the left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The row dividers begin at the same left boundary and extend to the same right boundary past End."
+        "evidence": "The separators share a left edge and extend uniformly past End."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "The dark boxes for Returns, Checks, Logs, Refunds and Sees each stay inside their own lane."
+        "evidence": "All cards and ovals stay within their lane. Only connectors cross the separators."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "A lighter navy strip at the start holds the three owner labels apart from the flow nodes."
+        "evidence": "The owner names align in one dark-blue band on the left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Pale arrows always enter a node farther right and cross into the destination lane at each handoff."
+        "evidence": "The pale arrows move rightward through three cross-lane hand-offs."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "There is one Start oval at the upper left and its only path ends in the upper-right End oval."
+        "evidence": "Start and End are clearly labelled ovals joined by one unbroken route."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "Each step has a single continuation, with no alternative exit at Checks or elsewhere."
+        "answer": "n/a",
+        "evidence": "The refund path has no decision node or branch."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The action cards all use the same navy treatment and the distinct end shapes are labelled."
+        "answer": "n/a",
+        "evidence": "Only the explicitly named endpoints have special shapes."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Each shape in the return path has white text identifying the action or endpoint."
+        "answer": "n/a",
+        "evidence": "The labelled boxes are workflow steps rather than architecture."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The graphic shows action nodes in a three-owner swimlane process."
+        "answer": "n/a",
+        "evidence": "No C4 element appears."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each activity node gives a process action such as Refunds the card."
+        "answer": "n/a",
+        "evidence": "The steps show actions outside C4."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The node labels name return activities, such as checking the item, within owner lanes."
+        "answer": "n/a",
+        "evidence": "There are no C4 components or containers."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The navy diagram uses rectangles for the process actions and labelled ovals for the endpoints."
+        "answer": "n/a",
+        "evidence": "Ovals distinguish endpoints outside C4."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The connectors make one continuous path with no fork or join gateway."
+        "answer": "n/a",
+        "evidence": "There is no BPMN gateway in the linear flow."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The return process uses the same navy fill on all five action nodes."
+        "answer": "n/a",
+        "evidence": "The dark blue cards have no C4 role."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The off-white lane, action and endpoint labels measure 14.34:1 against their navy fill."
+        "evidence": "White action and endpoint labels sit on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The action names are enclosed and each white role name is aligned to one lane."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Refunds the card and Sees the refund identify the same event in plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels are horizontal even on wrapped steps."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Every short task name is given in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontally encoded data bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The dark workflow shows no UK government chart format."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The action labels use full words without technical acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white lettering contrasts with the dark blue elements."
       }
     },
     "neutral": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The labels Customer, Store team and Finance appear once apiece at the start of three separate lanes."
+        "evidence": "Customer, Store team and Finance label the three separate lanes once each."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The lanes share aligned left starts and continue to the same right edge, including the empty area under End."
+        "evidence": "The lane dividers use the same width alongside all three owners."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "All five pale gray action boxes clear the horizontal lane boundaries."
+        "evidence": "Every step is contained by the dividers of just one row."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "A single pale gray band stacks the owner labels to the left of the flow."
+        "evidence": "The three lane names make one separate pale left column."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The gray arrowheads point to the right, with the elbow connectors completing all three lane changes."
+        "evidence": "The arrows progress right, crossing the lane boundaries at hand-offs."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The sole route begins at Start and reaches End after Sees the refund."
+        "evidence": "The only path begins at Start and reaches End after Sees the refund."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "Checks, Logs and each other activity have just one outgoing connection."
+        "answer": "n/a",
+        "evidence": "No step splits into decision exits."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "There is no highlighted action among the matching gray rectangles, and the ovals carry endpoint labels."
+        "answer": "n/a",
+        "evidence": "Actions share a style. Start and End display their meaning directly."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "The workflow prints a visible name in every rectangle and oval."
+        "answer": "n/a",
+        "evidence": "The diagram describes a retail workflow without architecture nodes."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The shapes are stages of a return flow across three named owners."
+        "answer": "n/a",
+        "evidence": "There are no C4 elements."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The rectangles state the return steps, including Logs the return and Refunds the card."
+        "answer": "n/a",
+        "evidence": "The cards name actions rather than C4 roles."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The workflow assigns activities to owner lanes such as Store team."
+        "answer": "n/a",
+        "evidence": "No C4 containers or components appear."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The shapes are process rectangles plus clearly named Start and End ovals."
+        "answer": "n/a",
+        "evidence": "Start and End have oval shapes in a non-C4 flow."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "The arrows connect one action to the next without a gateway or branching path."
+        "answer": "n/a",
+        "evidence": "There is no BPMN gateway among the steps."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "Every step in the return process has the same pale gray box fill."
+        "answer": "n/a",
+        "evidence": "The grey workflow nodes are outside C4 notation."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The dark lane, action and endpoint labels on their pale gray fills measure 16.00:1."
+        "evidence": "Charcoal step and endpoint labels contrast with light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Refunds the card is inside the sole Finance action box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Returns the item and Logs the return refer consistently to the same return."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All task and lane labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short owner and step names appear unabbreviated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart is drawn."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There are no technical abbreviations in the flow labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black role, action and endpoint lettering sits on light fills."
       }
     },
     "technical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Each of the three rows begins with one owner name, Customer, Store team or Finance."
+        "evidence": "A single name identifies each of the Customer, Store team and Finance lanes."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The lane rules span the same width from the left label band to the far right."
+        "evidence": "All three horizontal lanes span the same region from left band through the End column."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Checks and Logs clear both middle-row dividers, and the other activities fit entirely in their respective rows."
+        "evidence": "Each pale step card is fully between its own row boundaries."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The three names occupy one blue-gray column at the left, before any process shape."
+        "evidence": "The owner names occupy a separate tinted band on the far left."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Dark blue elbow arrows enter each receiving lane while the path progresses from left to right."
+        "evidence": "Each crossing points into the receiving lane and all arrowheads face right."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The Start oval has a single outgoing route that terminates at the End oval."
+        "evidence": "A labelled Start and a labelled End are linked by the complete action sequence."
       },
       "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "Every connected action continues along one route with no decision exits."
+        "answer": "n/a",
+        "evidence": "The single sequence never branches at a decision."
       },
       "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The actions use uniform blue-gray rectangles while the ovals explicitly identify the two endpoints."
+        "answer": "n/a",
+        "evidence": "The action boxes share one style and the ovals are named Start and End."
       },
       "node-name": {
-        "answer": "yes",
-        "evidence": "Every shape contains a name, from Start through Refunds the card to End."
+        "answer": "n/a",
+        "evidence": "The boxes describe returns and refunds rather than an architecture."
       },
       "node-type": {
-        "answer": "yes",
-        "evidence": "The process nodes show return actions across Customer, Store team and Finance."
+        "answer": "n/a",
+        "evidence": "The diagram contains no C4 node types."
       },
       "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The activity labels state what happens at each return step, such as Checks the item."
+        "answer": "n/a",
+        "evidence": "No C4 responsibilities appear in the workflow."
       },
       "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes identify workflow activities in owner lanes."
+        "answer": "n/a",
+        "evidence": "The lanes do not include C4 software components."
       },
       "node-shape": {
-        "answer": "yes",
-        "evidence": "The shapes mark actions and named start and end events in a return diagram."
+        "answer": "n/a",
+        "evidence": "The oval and rectangular shapes are used in a flow outside C4."
       },
       "node-gateway": {
-        "answer": "yes",
-        "evidence": "No connector forks or merges between Returns the item and Sees the refund."
+        "answer": "n/a",
+        "evidence": "No BPMN gateway is drawn in the linear workflow."
       },
       "node-colour": {
-        "answer": "yes",
-        "evidence": "The refund workflow uses a uniform blue-gray fill across its action boxes."
+        "answer": "n/a",
+        "evidence": "Node fills are uniform outside any C4 colour coding."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on the pale blue-gray lane headers, steps and endpoint fills measures 14.79:1."
+        "evidence": "Navy task and endpoint lettering stands out on pale blue-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each full owner name aligns with a row and each action is enclosed in its own step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The repeated words item, return and refund keep the workflow terms consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All lines of the lane and step labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The step wording fits in full, including Logs the return."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The step rectangles contain words without data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The refund swimlane is outside UK government chart styling."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The action and owner labels use no technical abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy role and action labels contrast with their pale fills."
       }
     }
   }

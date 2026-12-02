@@ -1,4 +1,4 @@
-import { emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -8,7 +8,7 @@ export const boundary = definePart({
   name: "boundary",
   group: "container",
   tier: "simple",
-  props: { name: text("Group"), emphasis },
+  props: { name: text("Group"), emphasis, outline: choice(["dashed", "contents"], "dashed") },
   variants: emphases,
   settings: {
     weight: "{part.boundary.weight}",
@@ -16,7 +16,8 @@ export const boundary = definePart({
     gap: "{part.boundary.gap}",
     title: "{part.boundary.title}",
   },
-  build: ({ name, emphasis }, { weight, inset, gap, title }, content) => {
+  build: ({ name, emphasis, outline }, { weight, inset, gap, title }, content) => {
+    if (outline === "contents") return { type: "frame", name, children: content }
     const named = textLayer(
       { name: `${name} name`, text: name, emphasis: "muted" },
       { style: "label", alignV: "center" },

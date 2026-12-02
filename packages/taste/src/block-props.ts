@@ -149,6 +149,16 @@ export function choice<const T extends string>(options: readonly T[], fallback: 
   }
 }
 
+const listMarkers = ["bullet", "number"] as const
+export type ListMarker = (typeof listMarkers)[number]
+
+export function itemOrder(fallback: ListMarker = "bullet"): Property<ListMarker> {
+  return {
+    ...choice(listMarkers, fallback),
+    type: '"bullet" for independent items or "number" for ordered items such as sequences, ranks and steps',
+  }
+}
+
 export type Row = readonly [name: string, value: number | null]
 
 export function rows(fallback: readonly Row[]): Property<readonly Row[]> {

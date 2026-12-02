@@ -128,7 +128,8 @@ export const hubAndSpoke = defineBlock({
             ),
             ...given.flatMap((item, at) => (sides[at] === 2 ? [spoke(kit, item, keys[at]!, 2)] : [])),
             ...given.map((_, at) =>
-              kit.part("leader-line", {
+              kit.part("connector", {
+                weight: "thin",
                 name: `Spoke: ${keys[at]!}`,
                 from: sides[at] === 0 ? "Hub left" : "Hub right",
                 to: `Item: ${keys[at]!}`,

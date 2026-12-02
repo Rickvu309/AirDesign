@@ -169,6 +169,36 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
       { company: "JSON Schema", picture: samplePictures["logo-json-schema.png"], ratio: "3.529" },
     ],
   },
+  "goal-tree": {
+    goal: "Cut operating costs by 2027",
+    measure: "Operating costs: target €48M, now €60M",
+    subgoals: [
+      {
+        goal: "Reduce energy costs",
+        measure: "Annual energy cost: target €7M, now €12M",
+        join: "times",
+        subgoals: [
+          { goal: "Reduce store power use", measure: "Target 35 GWh/yr, now 40 GWh/yr" },
+          { goal: "Lower the energy unit price", measure: "Target €0.20/kWh, now €0.30/kWh" },
+        ],
+      },
+      {
+        goal: "Reduce logistics costs",
+        measure: "Annual logistics cost: target €16M, now €20M",
+        subgoals: [
+          {
+            goal: "Reduce cost of loaded trips",
+            measure: "Loaded trips: target €11M, now €13M (truck fill 80% vs 62%)",
+          },
+          {
+            goal: "Reduce cost of empty return trips",
+            measure: "Empty return trips: target €5M, now €7M (2.1M vs 3.4M empty miles)",
+          },
+        ],
+      },
+      { goal: "Reduce overhead costs", measure: "Annual overhead cost: target €25M, now €28M" },
+    ],
+  },
   "hero-picture": { picture: samplePictures["hamburg-terminal-at-night.jpg"] },
   "icon-grid": {
     items: [
@@ -248,6 +278,16 @@ const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>
       { value: "$18M", label: "Nordics quarterly revenue", reference: "+$2M vs plan" },
       { value: "92%", label: "Nordics renewal rate", reference: "−3 pts vs plan" },
     ],
+  },
+  "process-flow/chevron": {
+    steps: [
+      { name: "Collect samples", how: "Draw water at each outlet" },
+      { name: "Log samples", how: "Match bottle IDs to sites" },
+      { name: "Run tests", how: "Measure lead and copper" },
+      { name: "Verify results", how: "Check readings against controls" },
+      { name: "Release report", how: "Send signed results to site leads" },
+    ],
+    focus: "Run tests",
   },
   "list/number": {
     heading: "Top complaints by share of customer interviews",

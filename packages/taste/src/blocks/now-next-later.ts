@@ -1,4 +1,13 @@
-import { BlockPropertyError, type Item, items, names, keysOf, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  type Item,
+  items,
+  names,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -11,7 +20,13 @@ const datePattern =
   /\b(19|20)\d{2}\b|\b[qh][1-4]\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bweek\b|\bmonth\b/i
 const quoted = (said: string) => JSON.stringify(said)
 
-function itemFrame({ outcome, team, date }: Priority, key: string, number: number, kit: Kit): LayoutFrame {
+function itemFrame(
+  { outcome, team, date }: Priority,
+  key: string,
+  number: number,
+  kit: Kit,
+  marker: ListMarker,
+): LayoutFrame {
   return {
     type: "frame",
     name: `Item: ${key}`,
@@ -23,7 +38,7 @@ function itemFrame({ outcome, team, date }: Priority, key: string, number: numbe
       kit.part("list-item", {
         name: "Outcome",
         text: outcome,
-        marker: "number",
+        marker,
         startAt: number,
         size: "small",
         lastWords: "together",
@@ -107,9 +122,10 @@ export const nowNextLater = defineBlock({
       ],
       { min: 1, max: 15 },
     ),
+    marker: itemOrder("number"),
   },
   variants: [],
-  build: ({ horizons, items: given }, kit) => {
+  build: ({ horizons, items: given, marker }, kit) => {
     const horizonKeys = keysOf(horizons)
     const outcomeKeys = keysOf(given.map(({ outcome }) => outcome))
     const keyOf = new Map(given.map((item, at) => [item, outcomeKeys[at]!]))
@@ -118,7 +134,7 @@ export const nowNextLater = defineBlock({
       const inside: readonly Child[] =
         priorities.length === 0
           ? [kit.part("note", { name: "Empty", text: "Nothing planned yet", emphasis: "muted" })]
-          : priorities.map((priority) => itemFrame(priority, keyOf.get(priority)!, (number += 1), kit))
+          : priorities.map((priority) => itemFrame(priority, keyOf.get(priority)!, (number += 1), kit, marker))
       return kit.part(
         "titled-box",
         { name: `Horizon: ${horizonKeys[at]!}`, title: horizon },

@@ -87,13 +87,9 @@ describe("the value chain", () => {
     expect(none.box("Value: Mine")).toBeUndefined()
   })
 
-  it("numbers each stage's items as steps in order, and bullets them when their order does not matter", () => {
-    expect(drawn({}).lists("Activities: Growing")).toEqual(
-      drawn({})
-        .lists("Activities: Growing")
-        .map(() => "number"),
-    )
-    expect(new Set(drawn({ marker: "bullet" }).lists("Activities: Growing"))).toEqual(new Set(["bullet"]))
+  it("bullets independent activities and lets an author number ordered steps", () => {
+    expect(drawn({}).lists("Activities: Retailing")).toEqual(["bullet", "bullet"])
+    expect(drawn({ marker: "number" }).lists("Activities: Growing")).toEqual(["number", "number"])
   })
 
   it("draws what spans every stage as one band across the chain, not as a stage", () => {

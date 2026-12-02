@@ -1,4 +1,13 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  filled,
+  type Item,
+  items,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -20,18 +29,19 @@ function box(
   element: Element,
   key: string,
   cell: { readonly row: number; readonly col: number; readonly colSpan?: number },
+  marker: ListMarker,
 ): Child {
   const points = pointsOf(element)
   return kit.part(
-    "titled-box",
-    { name: `Element: ${key}`, title: element.name.trim(), size: "small" },
+    "tile",
+    { name: `Element: ${key}`, title: element.name.trim() },
     {
       sizing: { w: "fill", h: "fill" },
       cell,
       children: [
         points.length === 0
           ? kit.part("caption", { name: `Findings: ${key}`, text: notAssessed, emphasis: "muted" })
-          : kit.part("list-item", { name: `Findings: ${key}`, text: points.join("\n"), size: "caption" }),
+          : kit.part("list-item", { name: `Findings: ${key}`, text: points.join("\n"), size: "caption", marker }),
       ],
     },
   )
@@ -70,9 +80,10 @@ export const framework = defineBlock({
       "With two elements, compare them side by side; past nine, split the model across two slides by its own grouping or use a table with one row per element",
     ),
     enabler: items<"name" | "findings">(["name", "findings"], [], { min: 0, max: 1 }),
+    marker: itemOrder(),
   },
   variants: [],
-  build: ({ model, elements, enabler }, kit) => {
+  build: ({ model, elements, enabler, marker }, kit) => {
     const given = elements as readonly Element[]
     const named = given.map(({ name }) => name.trim())
     named.forEach((name, at) => {
@@ -99,7 +110,7 @@ export const framework = defineBlock({
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
-        kit.part("kicker", { name: "Model", text: model }),
+        kit.part("header", { size: "eyebrow", name: "Model", text: model }),
         {
           type: "frame",
           name: "Elements",
@@ -115,11 +126,11 @@ export const framework = defineBlock({
           },
           children: [
             ...given.map((element, at) =>
-              box(kit, element, keys[at]!, { row: Math.floor(at / columns), col: at % columns }),
+              box(kit, element, keys[at]!, { row: Math.floor(at / columns), col: at % columns }, marker),
             ),
             ...(spanning === undefined
               ? []
-              : [box(kit, spanning, `${spanning.name.trim()} band`, { row: rows, col: 0, colSpan: columns })]),
+              : [box(kit, spanning, `${spanning.name.trim()} band`, { row: rows, col: 0, colSpan: columns }, marker)]),
           ],
         },
       ],

@@ -92,7 +92,7 @@ export const cycle = defineBlock({
         ...named.map((name, at) =>
           kit.part(
             "node",
-            { name: keys[at]!, text: name, size: "small", align: "center" },
+            { name: keys[at]!, text: name, textPart: "label", size: "small", align: "center" },
             { sizing: sized, cell: { row: slots[at]![0], col: slots[at]![1] } },
           ),
         ),

@@ -114,11 +114,6 @@ const debt = [
     reason: "The answer key names the rating symbols in use.",
   },
   {
-    file: "sequence-diagram.ts",
-    blocks: ["sequence-diagram"],
-    reason: "The message key explains the different arrow treatments.",
-  },
-  {
     file: "survival-curve.ts",
     blocks: ["survival-curve"],
     reason: "The risk rows key line treatments by arm, and the source area keys the censor tick.",

@@ -139,6 +139,7 @@ export const decisionTree = defineBlock({
         {
           name: keys[at]!,
           text: each.said,
+          textPart: "label",
           size: "detail",
           tone: each.kind === "question" ? "quiet" : "light",
         },

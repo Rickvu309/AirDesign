@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { type Finding, type Property, findings, text } from "./block-props.js"
+import { type Finding, type Property, choice, findings, text } from "./block-props.js"
 
 export type Branch = {
   readonly text: string
@@ -63,30 +63,35 @@ export function answers(fallback: readonly Answer[], deepest: number): Property<
   }
 }
 
+export const goalJoins = ["plus", "times", "none"] as const
+const goalJoin = choice(goalJoins, "plus")
+
 export type SubGoal = {
   readonly goal: string
   readonly measure?: string
+  readonly join?: (typeof goalJoins)[number]
   readonly subgoals?: readonly SubGoal[]
 }
 
 export function subgoals(fallback: readonly SubGoal[], deepest: number): Property<readonly SubGoal[]> {
   const words = text("")
-  const keys: ReadonlySet<string> = new Set(["goal", "measure", "subgoals"])
+  const keys: ReadonlySet<string> = new Set(["goal", "measure", "join", "subgoals"])
   const isGoal = (value: unknown, depth: number): value is SubGoal => {
     if (typeof value !== "object" || value === null || Array.isArray(value)) return false
-    const { goal, measure, subgoals: next } = value as Record<string, unknown>
+    const { goal, measure, join, subgoals: next } = value as Record<string, unknown>
     return (
       Object.keys(value).every((key) => keys.has(key)) &&
       words.accepts(goal) &&
       (goal as string).trim() !== "" &&
       (measure === undefined || words.accepts(measure)) &&
+      (join === undefined || goalJoin.accepts(join)) &&
       (next === undefined || isList(next, depth + 1))
     )
   }
   const isList = (value: unknown, depth: number): value is readonly SubGoal[] =>
     Array.isArray(value) && depth <= deepest && value.every((each) => isGoal(each, depth))
   return {
-    type: `a list of { goal, measure?, subgoals? }: goal names a change in a measure, measure gives its target, current value or status; at most ${String(deepest)} levels below the goal`,
+    type: `a list of { goal, measure?, join?, subgoals? }: goal names a change in a measure, measure gives its target, current value or status, join (${goalJoins.join(", ")}) sets how its sub-goals combine; at most ${String(deepest)} levels below the goal`,
     default: fallback,
     accepts: (value): value is readonly SubGoal[] =>
       isList(value, 1) && bytesOf(JSON.stringify(value)) <= limits.valueBytes,

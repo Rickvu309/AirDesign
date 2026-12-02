@@ -87,10 +87,11 @@ export const entityRelationship = defineBlock({
           refuse("entities", `write one identifier per line in "${name}" and use PK, FK or UK for its key roles`)
         if (fieldNames.has(identifier)) refuse("entities", `list "${identifier}" once in "${name}"`)
         fieldNames.add(identifier)
-        return kit.part("label", {
+        return kit.part("key-value", {
           name: `Field: ${identifier}`,
-          text: keys ? `${identifier}  **${roles.join(", ")}**` : identifier,
-          size: "caption",
+          key: identifier,
+          value: keys ? roles.join(", ") : "",
+          treatment: "identifier",
         })
       })
       return kit.part(

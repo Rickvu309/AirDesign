@@ -82,6 +82,7 @@ function box(kit: Kit, post: Post, key: string, place: { readonly rank?: number;
     {
       name: key,
       text: roleOf(post),
+      textPart: "label",
       does: shownPerson(post),
       size: "detail",
       align: "center",
@@ -211,13 +212,8 @@ export const orgChart = defineBlock({
           children: [...slots, ...lines],
         },
         kit.part(
-          "label",
-          {
-            name: "Source",
-            text: `Source: ${source.trim().replace(/^source:\s*/i, "")}`,
-            size: "caption",
-            emphasis: "muted",
-          },
+          "source-line",
+          { text: source.trim().replace(/^source:\s*/i, "") },
           { sizing: { w: "fill", h: "hug" } },
         ),
       ],

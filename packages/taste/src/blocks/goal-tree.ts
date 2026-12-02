@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
-import { type SubGoal, subgoals } from "../tree-props.js"
+import { type SubGoal, goalJoins, subgoals } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -40,7 +40,7 @@ export const goalTree = defineBlock({
   need: "explain",
   purpose: "Show how a goal splits into the sub-goals that deliver it.",
   guidance:
-    "Name each goal as a change in a measure (reduce, increase, improve) and give it its measure: a target, the value now, or its status in words. Give each goal two to four sub-goals that together account for it, and set joins to plus or times when they add up or multiply. Keep to three levels below the goal and twelve leaves. Name in balancing the measure that must not get worse.",
+    "Name each goal as a change in a measure (reduce, increase, improve) and give it its measure: a target, the value now, or its status in words. Give each goal two to four sub-goals that together account for it. Set joins to plus or times when they add up or multiply, or root-plus when only the first rank adds up. Set a sub-goal's join when its children combine differently. Keep to three levels below the goal and twelve leaves. Name in balancing the measure that must not get worse.",
   layout: "graph",
   minimum: { w: "{sizing.goalTree.minimum.w}" },
   props: {
@@ -68,14 +68,17 @@ export const goalTree = defineBlock({
       ],
       rules.levels,
     ),
-    joins: choice(["plus", "times", "none"], "plus"),
+    joins: choice([...goalJoins, "root-plus"], "plus"),
     balancing: text("Keep shelf availability at 97% or above"),
   },
   variants: [],
-  build: ({ goal, measure, subgoals: tree, joins, balancing }, kit) => {
+  forms: ["default", "compact"],
+  build: ({ goal, measure, subgoals: tree, joins, balancing }, kit, form) => {
     if (goal.trim() === "") throw new BlockPropertyError("goal", "goal-tree: name the goal the tree delivers")
     if (tree.length === 0) refuse(`give the goal 2 to ${String(rules.split)} sub-goals`)
-    const all = placed({ goal, measure, subgoals: tree })
+    const defaultJoin = joins === "root-plus" ? "none" : joins
+    const rootJoin = joins === "root-plus" ? "plus" : joins
+    const all = placed({ goal, measure, join: rootJoin, subgoals: tree })
     const leaves = all.filter(({ goal: each }) => (each.subgoals ?? []).length === 0)
     if (leaves.length > rules.leaves)
       refuse(
@@ -83,14 +86,18 @@ export const goalTree = defineBlock({
       )
     const levels = Math.max(...all.map(({ depth }) => depth))
     const keys = keysOf(all.map(({ goal: each }) => each.goal))
+    const compact = form === "compact"
     const nodes = all.map(({ goal: each, depth }, at): Child =>
       kit.part(
         "node",
         {
           name: keys[at]!,
           text: each.goal,
+          textPart: "label",
+          detailPart: "value-label",
           does: (each.measure ?? "").trim() === "" ? unmeasured : each.measure,
           size: "detail",
+          inset: compact ? "compact" : "default",
           emphasis: depth === 0 ? "emphasised" : "default",
         },
         { sizing: { w: "fill", h: "hug" }, graph: { rank: depth } },
@@ -104,7 +111,7 @@ export const goalTree = defineBlock({
               name: `${keys[parent]!} to ${keys[at]!}`,
               from: keys[parent]!,
               to: keys[at]!,
-              label: operators[joins],
+              label: operators[all[parent]!.goal.join ?? defaultJoin],
             }),
           ],
     )
@@ -124,8 +131,8 @@ export const goalTree = defineBlock({
           direction: "right",
           arrange: "tree",
           ranks: tracks,
-          rankGap: "{space.300}",
-          gap: "{space.100}",
+          rankGap: compact ? "{space.200}" : "{space.300}",
+          gap: compact ? "{space.050}" : "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },
         },
       },
