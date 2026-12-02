@@ -67,7 +67,8 @@ export function AiraComposer({
         {plan}
         <AiraFileChips files={files} className="px-2 pt-2" onRemove={onRemove} disabled={reading} />
         <div
-          role="alert"
+          aria-live="assertive"
+          aria-atomic="true"
           className={cn(fileError === undefined ? "sr-only" : "px-3 pt-2 text-xs leading-snug text-foreground")}
         >
           {fileError}
