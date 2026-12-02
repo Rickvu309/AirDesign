@@ -74,10 +74,12 @@ import tag from "../files/variables/by-part/tag.json" with { type: "json" }
 import takeaway from "../files/variables/by-part/takeaway.json" with { type: "json" }
 import targetMark from "../files/variables/by-part/target-mark.json" with { type: "json" }
 import thresholdLabel from "../files/variables/by-part/threshold-label.json" with { type: "json" }
+import tick from "../files/variables/by-part/tick.json" with { type: "json" }
 import tickBox from "../files/variables/by-part/tick-box.json" with { type: "json" }
 import timeAxis from "../files/variables/by-part/time-axis.json" with { type: "json" }
 import titledBox from "../files/variables/by-part/titled-box.json" with { type: "json" }
 import track from "../files/variables/by-part/track.json" with { type: "json" }
+import valueAxis from "../files/variables/by-part/value-axis.json" with { type: "json" }
 import valueLabel from "../files/variables/by-part/value-label.json" with { type: "json" }
 import videoPlaceholder from "../files/variables/by-part/video-placeholder.json" with { type: "json" }
 import whisker from "../files/variables/by-part/whisker.json" with { type: "json" }
@@ -157,10 +159,12 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   takeaway,
   "target-mark": targetMark,
   "threshold-label": thresholdLabel,
+  tick,
   "tick-box": tickBox,
   "time-axis": timeAxis,
   "titled-box": titledBox,
   track,
+  "value-axis": valueAxis,
   "value-label": valueLabel,
   "video-placeholder": videoPlaceholder,
   whisker,

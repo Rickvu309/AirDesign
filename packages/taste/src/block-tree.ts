@@ -14,9 +14,11 @@ export type TemplateNode = {
   readonly name: string
   readonly props?: TemplateProps
   readonly children?: readonly TemplateNode[]
+  readonly [plotPartNode]?: true
 }
 
 const partNode = Symbol("part")
+const plotPartNode = Symbol("plot part")
 
 export type PartNode = TemplateNode & { readonly [partNode]: true }
 
@@ -48,4 +50,22 @@ export function checkLayout(node: LayoutFrame | PartNode): void {
   const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
   if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)
   node.children.forEach(checkLayout)
+}
+
+export function plotPart(name: string, children: readonly PartNode[]): LayoutFrame {
+  const frame: LayoutFrame & Pick<TemplateNode, typeof plotPartNode> = {
+    type: "frame",
+    name,
+    children,
+    [plotPartNode]: true,
+  }
+  return frame
+}
+
+export function childrenOf(node: TemplateNode): readonly TemplateNode[] {
+  const children = node.children ?? []
+  if (!children.some((child) => child[plotPartNode])) return children
+  const { layout } = node.props ?? {}
+  if (typeof layout !== "object" || layout.mode !== "plot") throw new Error(`${node.name}: place value axes in a plot`)
+  return children.flatMap((child) => (child[plotPartNode] ? (child.children ?? []) : [child]))
 }

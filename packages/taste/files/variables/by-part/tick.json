@@ -1,0 +1,6 @@
+{
+  "part.tick.gap": "{space.250}",
+  "part.tick.close": "{space.100}",
+  "part.tick.length": "{space.075}",
+  "part.tick.weight": "{sizing.rule}"
+}
