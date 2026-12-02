@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 
-import { countryHeader, mcpRoutes } from "@airdesign/catalog"
+import { airaTodoTool, countryHeader, mcpRoutes } from "@airdesign/catalog"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -56,7 +56,7 @@ function modelSees(tool: Listed): boolean {
   return visibility === undefined || visibility.includes("model")
 }
 
-it("gives Aira the tools a host's model sees on MCP, and the server instructions", async () => {
+it("gives Aira the model's MCP tools and instructions plus a private Todo tool", async () => {
   const cookie = await signInByCode(main, mails, `aira${randomBytes(6).toString("hex")}@example.com`)
   const client = new McpClient({ name: "parity", version: "0" })
   await client.connect(
@@ -71,11 +71,13 @@ it("gives Aira the tools a host's model sees on MCP, and the server instructions
     expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)
     const call = replay.calls.at(-1)?.call
     expect(tools.filter(modelSees).length).toBeLessThan(tools.length)
-    expect(call?.tools).toEqual(
-      tools
+    expect(call?.tools).toEqual([
+      ...tools
         .filter(modelSees)
         .map(({ name, description, inputSchema }) => ({ name, description, input_schema: inputSchema })),
-    )
+      airaTodoTool,
+    ])
+    expect(tools.some((tool) => tool.name === airaTodoTool.name)).toBe(false)
     expect(call?.system).toContain(`${deck}.\n\n${instructions}`)
     expect(call?.system).not.toContain("Read the open deck before editing.")
   } finally {

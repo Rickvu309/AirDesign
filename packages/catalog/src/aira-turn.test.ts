@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { airaMessageCap, airaTextCap, airaTools, readStop, readTurn } from "./aira-turn.js"
+import { airaTodoTool, readAiraTodo } from "./aira-todo.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 
@@ -41,14 +42,15 @@ function refused(messages: unknown): void {
 }
 
 describe("Aira's tools", () => {
-  it("are the catalog's agent tools with the description an outside agent gets, and its input schema with each reference put back in place", () => {
-    expect(airaTools).toEqual(
-      projectTools(catalog).map((tool) => ({
+  it("include the catalog's tools with inlined schemas and the Aira-only Todo tool", () => {
+    expect(airaTools).toEqual([
+      ...projectTools(catalog).map((tool) => ({
         name: tool.name,
         description: tool.description,
         input_schema: inlinedSchema(toolInputSchema(tool.op)),
       })),
-    )
+      airaTodoTool,
+    ])
     expect(JSON.stringify(airaTools)).not.toMatch(/"\$ref"|"\$defs"/)
     expect(airaTools.map((tool) => tool.name)).toEqual([
       "airdesign_execute",
@@ -57,7 +59,17 @@ describe("Aira's tools", () => {
       "airdesign_read_skill",
       "airdesign_stop_run",
       "airdesign_undo_run",
+      "airdesign_todo",
     ])
+  })
+
+  it("accepts a bounded ordered Todo and refuses invalid progress or titles", () => {
+    const tasks = ["Review opening", "Check figures"]
+    expect(readAiraTodo({ tasks, completed: 1 })).toEqual({ tasks, completed: 1 })
+    expect(readAiraTodo({ tasks, completed: 3 })).toBeUndefined()
+    expect(readAiraTodo({ tasks, completed: 0.5 })).toBeUndefined()
+    expect(readAiraTodo({ tasks: ["Review opening", " "], completed: 0 })).toBeUndefined()
+    expect(readAiraTodo({ tasks: Array(33).fill("Review opening"), completed: 0 })).toBeUndefined()
   })
 })
 

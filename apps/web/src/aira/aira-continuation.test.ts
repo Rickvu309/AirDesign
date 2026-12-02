@@ -9,8 +9,13 @@ describe("long Aira requests", () => {
     { count: 30, result: "🟢".repeat(2_500) },
   ])("keeps the request and recent tool calls after $count calls", async ({ count, result }) => {
     const calls = Array.from({ length: count }, (_, index) => call(`call_${String(index)}`, read, { deck }))
+    const todo = call("plan", "airdesign_todo", { tasks: ["Review slides", "Check fixes"], completed: 0 })
     const link = scripted(
-      [...calls.map((each) => ({ lines: [ended([each])] })), { lines: [ended([{ type: "text", text: "Done" }])] }],
+      [
+        { lines: [ended([todo])] },
+        ...calls.map((each) => ({ lines: [ended([each])] })),
+        { lines: [ended([{ type: "text", text: "Done" }])] },
+      ],
       calls.map(() => ({ text: result })),
     )
     const request = "Review every slide and fix inconsistent units"
@@ -23,6 +28,11 @@ describe("long Aira requests", () => {
     }
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
+    expect(last).toContainEqual({ role: "assistant", content: [todo] })
+    expect(last).toContainEqual({
+      role: "user",
+      content: [{ type: "tool_result", tool_use_id: "plan", content: "Todo updated." }],
+    })
     expect(last?.at(-1)).toMatchObject({ content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }] })
   })
 

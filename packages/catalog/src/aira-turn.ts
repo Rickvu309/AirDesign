@@ -1,4 +1,5 @@
 import { bytesOf } from "@airdesign/doom"
+import { airaTodoTool } from "./aira-todo.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
@@ -66,11 +67,14 @@ export type StopCall = { readonly deck: DeckId; readonly once: string }
 
 export type StopRead = { readonly ok: true; readonly ask: string; readonly call?: StopCall } | { readonly ok: false }
 
-export const airaTools: readonly ModelTool[] = projectTools(catalog).map((tool) => ({
-  name: tool.name,
-  description: tool.description,
-  input_schema: inlinedSchema(toolInputSchema(tool.op)),
-}))
+export const airaTools: readonly ModelTool[] = [
+  ...projectTools(catalog).map((tool) => ({
+    name: tool.name,
+    description: tool.description,
+    input_schema: inlinedSchema(toolInputSchema(tool.op)),
+  })),
+  airaTodoTool,
+]
 
 const toolNames: ReadonlySet<string> = new Set(airaTools.map((tool) => tool.name))
 const toolId = /^[A-Za-z0-9_-]{1,128}$/

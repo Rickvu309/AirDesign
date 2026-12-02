@@ -77,7 +77,7 @@ export function AiraPanel({
   const returnToComposer = useRef(false)
   const sentOnce = useRef(false)
   const last = chat.exchanges.at(-1)
-  const todo = last === undefined ? undefined : settledByRuns(last, undoneRun)
+  const latestExchange = last === undefined ? undefined : settledByRuns(last, undoneRun)
   const working = last?.end === "working"
   const busy = working || settling || undoing
   useEffect(() => {
@@ -363,12 +363,11 @@ export function AiraPanel({
       </div>
       <AiraComposer
         todo={
-          todo === undefined || todo.end === "undone" ? null : (
+          latestExchange?.todo === undefined || latestExchange.end === "undone" ? null : (
             <AiraTasks
               key={`${history.openId}-${String(chat.exchanges.length)}`}
-              steps={todo.steps}
-              history={chat.history}
-              activeTool={activity?.tool}
+              plan={latestExchange.todo}
+              working={working}
             />
           )
         }
