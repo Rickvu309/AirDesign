@@ -1,0 +1,553 @@
+{
+  "block": "business-model-canvas",
+  "format": "standard",
+  "definition": "sha256:e9e89d28f2dbfea771ad7d23b5401ccc0482e6121c85428a375e1c042d27e820",
+  "checklist": "sha256:7856b917aba7444830bce81f3f4f70e09efc5d81f7ddd2c474c304d60df421bb",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine unique headings place Value Propositions in the blue-outlined middle, operating cells to the left, customer cells to the right, and costs and revenues along the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and less downtime are benefits for the office employers and campus operators named on the right."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Direct sales and HR referrals sit in Channels, while an account manager and service reminders sit in Customer Relationships."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Dealers and bike shops are partners, repairs and inspections are activities, and mechanics and vans are resources."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "The bottom-left cell lists wages, van leases and spare parts, while the bottom-right cell lists annual contracts and parts sales."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "All nine cells contain short entries for the same on-site bike service, with no visibly empty area or indicated open question."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold line above the grid reads ‘Employers pay for on-site bike servicing.’"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the payer and service shown by Office employers, Repairs at work and Annual contracts."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline has six words, counting on-site as one."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with ‘Employers pay,’ putting the payer and payment first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title leads directly into the canvas, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of business-model cells such as Key Partners and Revenue Streams, so C4 title scope does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title names the bike-service model above a canvas with cost and revenue categories, without a financial reporting period or measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-black headline stands out on the nearly white slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold heading sits inside its own pale cell directly above the entries it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain labels like Key Partners and Revenue Streams match their dealers, shops, contracts and sales entries."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and items read horizontally, including both lines of Customer Relationships."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Customer Relationships fits in full across two lines, with neither word cut or shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide has labeled cells containing lists and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible category headings, including Key Activities, are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cell headings are spelled out, and HR appears as a familiar workplace abbreviation in the referral entry."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and entries stand out on the pale gray cell fills."
+      }
+    },
+    "consulting": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "The nine distinct cells group partners, activities and resources left of Value Propositions, customer cells to its right, and two financial cells below."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "The central promise of repairs at work and reduced downtime serves the named office employers and campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "The channel cell names direct sales and HR referrals, and the relationship cell names account management and reminders."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Parts dealers and bike shops appear under partners, inspections and repairs under activities, and vans and mechanics under resources."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure lists three operating expenses, and Revenue Streams separately lists annual contracts and parts sales."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "Each area is populated by brief items tied to the single employer-paid service named above the grid."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The larger bold line above Key Partners identifies the exhibit as employer-paid on-site bike servicing."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title summarizes the relationship between the employer segment, at-work repairs and contract revenue."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "‘Employers pay for on-site bike servicing’ is a six-word heading."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "‘Employers pay’ opens the headline before it specifies the service."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is one line of title text above the grid and no subtitle with statistical claims."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The grid describes the business model through customer, operations and finance cells, with no C4 diagram present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The financial cells show sources of income and expense for a business model, with no IBCS reporting exhibit present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold heading is clear against the white area above the grid."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The cell boundaries tie Key Resources to mechanics and vans and Channels to direct sales and HR referrals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use ordinary terms such as Channels for ways to reach employers and Cost Structure for operating expenses."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs left to right, with Customer Relationships wrapping horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both words of Customer Relationships are visible, and Customer Segments fits fully on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rectangular regions contain named business categories without any plotted bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bold category text in each gray cell uses sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The category names are complete, and the ordinary abbreviation HR is used only in a sales channel entry."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark label text contrasts clearly with the uniform light gray boxes."
+      }
+    },
+    "editorial": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "The rust outline frames the single central Value Propositions cell, with three operating cells left, three customer cells right and the two financial cells below."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "The outlined cell offers repairs at work and less downtime, with office employers and campus operators named in the far-right cell."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "The two stacked customer cells separate an account manager and service reminders from direct sales and HR referrals."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "The left side uses distinct cells for supplier partners, bike repair and inspection work, and the mechanics and vans that enable it."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "The bottom headings separate costs such as van leases from income such as annual contracts."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "All nine beige cells hold short, discrete entries connected to one employer-paid bike service, with no empty cells visible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent heading above the beige grid reads ‘Employers pay for on-site bike servicing.’"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies employers as the buyers of the workplace bike repairs described in the cells."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline is six words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first two words, ‘Employers pay,’ give the headline’s main claim immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grid starts directly under the headline, with no subtitle about a measure, place or time."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible headings describe a business model, with no C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bottom row lists cost and revenue sources in words, with no IBCS reporting figure or measured totals."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline is prominent against the warm off-white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is contained inside a beige rectangle with the entries that belong to it, including Annual contracts and Parts sales beneath Revenue Streams."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The exhibit pairs clear labels with the same everyday concepts, such as Key Activities with repairs and inspections."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The cell headings, their wrapped lines and the entries all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest headings are visible in full, including Customer Relationships on two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The beige shapes are content cells, with no horizontal bars plotted beside category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels use a sans serif face, visible in Cost Structure and Customer Segments."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No category heading is abbreviated, and HR referrals uses the usual workplace abbreviation in body text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark label strokes stand out on the light beige cells, including inside the rust-outlined center."
+      }
+    },
+    "midnight": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine different headings are visible in rounded navy cells, with Value Propositions centered between operating and customer areas and the two financial cells underneath."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "The blue-edged cell promises workplace repairs and less downtime, and the adjacent customer side names office employers and campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels contains direct sales and HR referrals, and the separate relationship cell contains service reminders and an account manager."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "The navy cells on the left separate parts dealers and bike shops from repairs and inspections and from mechanics and vans."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "The two lower cards distinguish the wages, leases and parts paid for from the contracts and sales that bring in money."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "The entire dark canvas describes one bike-service business, and every card has short, individual items."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large white heading above the cards reads ‘Employers pay for on-site bike servicing.’"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states who pays and what they buy, matching the employer, repair and revenue entries below."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline contains only six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the payer and action, ‘Employers pay.’"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears between the white headline and the canvas cards."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The nine cards show business-model areas and include no C4 architecture elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The finance row contains qualitative lists of costs and revenues, without an IBCS exhibit or numerical measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white title stands out clearly against the dark navy slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold white label begins its own card and sits directly over the entries it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The main labels use familiar terms that describe their contents, such as Customer Segments for the two buyer groups."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every line is horizontal, including each line in the stacked Customer Relationships heading."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Customer Relationships wraps cleanly and remains spelled out inside its card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dark rounded shapes are list containers and there are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white category headings use sans serif letterforms throughout the cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All headings use full words, and the only shortened term visible is the common HR in HR referrals."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white labels and entry text stand out on the dark interior of each card."
+      }
+    },
+    "neutral": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "The rounded cells show all nine headings once, with the blue-bordered proposition between operations and customers and costs and revenue below."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and less downtime appear in the central cell, with office employers and campus operators identified in Customer Segments."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "A dedicated Channels cell lists direct sales and referrals, and a separate Customer Relationships cell lists a manager and reminders."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "The operating cells independently name the parts dealers and bike shops, the repairs and inspections, and the mechanics and vans."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Wages, van leases and spare parts appear under costs, and contracts and parts sales appear under revenues."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "The filled cells all describe workplace bike servicing, using short items such as Vans and Parts sales."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the grid identifies on-site bike servicing paid for by employers."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading reflects the employer customer segment and the workplace repairs supported by annual contracts."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There are six words in the single-line headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading begins with ‘Employers pay’ before naming on-site bike servicing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle below the headline or any statistical measure in the canvas."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The canvas shows operations, customers, costs and revenue, without a C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cost and revenue cells enumerate types of activity and contain no period-based financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title has a clear edge against the white slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gray card boundaries and bold headings make it clear which entries belong to each category."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use familiar names that fit the entries, including Key Resources for mechanics and vans."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category names and entries run horizontally across the canvas."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The wrapped Customer Relationships heading is fully visible, as are the other category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or labels placed beside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bold gray-card headings are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category headings use full words, with the familiar HR abbreviation appearing only in the referral example."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text is clearly legible on the light cool-gray card fills."
+      }
+    },
+    "technical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "There are nine unique headings, with blue-framed Value Propositions central, partners, activities and resources to its left, customer areas to its right and financial cells below."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "The central cell gives office employers and campus operators two benefits, repairs at work and less downtime."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Direct sales and HR referrals fill Channels, and account management and reminders fill Customer Relationships."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "The left portion lists suppliers as partners, repair and inspection work as activities, and staff and vehicles as resources."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "The cost cell names expenses such as wages and van leases, while the revenue cell names annual contracts and parts sales."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "Every cell contains concise entries for the one on-site bike service, with no empty area or visible unresolved entry."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title above the blue-gray cells reads ‘Employers pay for on-site bike servicing.’"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the employer-funded service model supported by the Customer Segments, Value Propositions and Revenue Streams cells."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has six words and fits on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "‘Employers pay’ puts the customer and payment up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title is followed immediately by the cells, with no subtitle or data series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The cells are labeled as business-model areas, with no C4 architecture hierarchy in the exhibit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are categorical lists, with no IBCS report of measured amounts or scenarios."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark navy title stands out on the very pale blue-gray slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold headings appear directly above their respective entries inside each distinct blue-gray cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Channels plainly describes the routes listed beneath it, direct sales and HR referrals."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The cell text is horizontal throughout, including the two-line relationship header."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both Customer Relationships and Value Propositions appear in full without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide shows business-model cells and no horizontal bars to align labels against."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category headings use a sans serif typeface in the blue-gray cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The business-model category names are unabbreviated, and HR referrals uses familiar workplace shorthand within an entry."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy text stands out clearly from the light blue-gray cell fills."
+      }
+    }
+  }
+}

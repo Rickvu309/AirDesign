@@ -43,7 +43,7 @@ export const pie = defineBlock({
   guidance:
     'Give two to five parts as shares in percent that add up to 100, with one part clearly larger than the rest. Combine the smallest parts as Other and name an unknown share "Not stated". Parts of similar size, rates and answers that can fall in more than one part go to a bar block. The donut centre names the whole.',
   layout: "plot",
-  minimum: blockRules({ w: 720, h: 560 }),
+  minimum: blockRules({ w: 728, h: 560 }),
   props: {
     title: text("Cloud is now over half of revenue", titleMeaning),
     subtitle: text("Share of group revenue by product line, 2026, %", subtitleMeaning),

@@ -6,6 +6,7 @@ import { loadMeasure } from "../bake-measure.js"
 import { FontSource } from "../font-source.js"
 
 const local = new FontSource(undefined)
+const estimate = doom.measureWith({})
 const offlineFonts: Pick<FontSource, "family" | "file"> = {
   family: (name) =>
     resolveFont(name)?.folder === "local"
@@ -14,7 +15,7 @@ const offlineFonts: Pick<FontSource, "family" | "file"> = {
   file: (name, file) => local.file(name, file),
 }
 
-type PaintedText = {
+type ResolvedText = {
   readonly id: doom.NodeId
   readonly chars: string
   readonly lines: readonly doom.ResolvedLine[]
@@ -34,8 +35,8 @@ function propsOf(tree: doom.TreeNode) {
   return tree.props
 }
 
-function paintedTexts(nodes: readonly doom.Resolved[], fold: doom.Doom): readonly PaintedText[] {
-  const found: PaintedText[] = []
+function resolvedTexts(nodes: readonly doom.Resolved[], fold: doom.Doom): readonly ResolvedText[] {
+  const found: ResolvedText[] = []
   const visit = (node: doom.Resolved) => {
     const id = doom.readNodeId(node.id)
     if (id === undefined) throw new Error(`Invalid node id ${node.id}`)
@@ -82,18 +83,37 @@ async function findingsAt(
     () => false,
   )
   if (measure === "fonts") throw fail("failed to load offline fonts")
+  const planned = new Map(
+    resolvedTexts(doom.resolveSlide(grown.doom, slide, estimate), grown.doom).map(({ id, lines }) => [
+      id,
+      lines.length,
+    ]),
+  )
   const painted = doom.resolveSlide(grown.doom, slide, measure)
   if (painted[0]?.box.w !== actualWidth) throw fail("the block resolved at " + String(painted[0]?.box.w) + " px")
-  const texts = paintedTexts(painted, grown.doom)
+  const texts = resolvedTexts(painted, grown.doom)
   const pending = texts.find(({ lines }) => lines.some((line) => line.pending))
   if (pending !== undefined) throw fail("font still pending for " + pending.chars)
+  const lineCounts = texts.flatMap(({ id, chars, lines }) => {
+    const count = planned.get(id)
+    if (count === undefined) throw fail(`no planned lines for ${JSON.stringify(chars)}`)
+    return count >= lines.length
+      ? []
+      : [
+          {
+            ...finding,
+            text: `${JSON.stringify(chars)}: planned ${String(count)}, painted ${String(lines.length)} (${shown(lines, chars)})`,
+          },
+        ]
+  })
   const byId = new Map(texts.map((text) => [text.id, text]))
-  return doom.layoutProblems(grown.doom, grown.slides, measure, problemRules).flatMap((problem) => {
+  const wordProblems = doom.layoutProblems(grown.doom, grown.slides, measure, problemRules).flatMap((problem) => {
     const text = byId.get(problem.node)
     if (text === undefined || (problem.code !== "broken-word" && problem.code !== "lone-word")) return []
     const words = problem.code === "broken-word" ? `breaks ${problem.word}` : `leaves ${shown(text.lines, text.chars)}`
     return [{ ...finding, text: words }]
   })
+  return [...lineCounts, ...wordProblems]
 }
 
 type Block = ReturnType<typeof blocks>[number]

@@ -7,6 +7,7 @@
     "layout.region.formulaBreakdown.w": 1200,
     "layout.region.sequenceDiagram.h": 468,
     "layout.region.sequenceDiagram.w": 1240,
+    "sizing.business-model-canvas.customer-share": 1,
     "sizing.business-model-canvas.financial.h": "{space.2000}",
     "sizing.causalLoop.ring": 448,
     "sizing.causalLoop.variable": 224,
@@ -47,6 +48,7 @@
     "layout.region.cycle.w": 960
   },
   "standard": {
-    "layout.region.cycle.w": 960
+    "layout.region.cycle.w": 960,
+    "sizing.business-model-canvas.customer-share": 1.11
   }
 }

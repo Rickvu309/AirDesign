@@ -50,7 +50,7 @@ export const decisionTree = defineBlock({
   guidance:
     "Start from one question. Give each question two to four answers; each answer asks the next question or ends in an outcome. Keep to five questions deep and sixteen outcomes. Write questions with a set of answers (Yes or No, Over or under a figure) and outcomes as what happens.",
   layout: "graph",
-  minimum: blockRules({ w: 1184 }),
+  minimum: blockRules({ w: 1192 }),
   props: {
     question: text("Will it hold customer data?"),
     answers: answers(
