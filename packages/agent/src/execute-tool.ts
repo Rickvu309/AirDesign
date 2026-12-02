@@ -102,6 +102,7 @@ async function screenshots(plan: Plan, host: DeckHost) {
     return {
       images,
       shown,
+      status: "no-painter",
       notes: [
         "No screenshots: screenshots come from an AirDesign tab with this deck open, and none is open. Use get for measured boxes and problems, or ask the person to open the deck.",
       ],
@@ -123,7 +124,7 @@ async function screenshots(plan: Plan, host: DeckHost) {
     notes.push(
       `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
     )
-  return { images, shown, notes }
+  return { images, shown, notes, rev: now.rev }
 }
 
 function resultOf(end: Extract<ScriptEnd, { ok: true }>): { readonly result?: unknown; readonly cut?: string } {
@@ -282,6 +283,8 @@ export async function executeTool(
       ...(kept.result === undefined ? {} : { result: kept.result }),
       ...(end.logs.length === 0 ? {} : { logs: end.logs }),
       ...(shots.shown.length === 0 ? {} : { screenshots: shots.shown }),
+      ...(shots.status === undefined ? {} : { screenshotStatus: shots.status }),
+      ...(shots.rev === undefined || shots.rev === rev || shots.shown.length === 0 ? {} : { screenshotRev: shots.rev }),
       ...(slide === undefined ? {} : { slide }),
     }),
     opened.fold,

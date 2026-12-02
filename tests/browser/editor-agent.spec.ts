@@ -9,9 +9,20 @@ test.use({ viewport: { width: 1600, height: 1000 }, locale: "en-US", timezoneId:
 
 const asked = "Add a results grid to this slide"
 
-function todoReply(completed: number) {
-  return { name: "todo.sse", fill: { completed: String(completed) } }
+const planRows = [
+  { key: "s1", job: "results", title: "Revenue is on plan" },
+  { key: "s2", job: "drivers", title: "Renewals drove growth" },
+  { key: "s3", job: "outlook", title: "Margins will recover" },
+]
+
+function planCall(id: string, input: Record<string, unknown>, tool = "plan") {
+  return { name: "plan-call.sse", fill: { id, tool, input: JSON.stringify(JSON.stringify(input)).slice(1, -1) } }
 }
+
+const planReply = planCall("plan", {
+  brief: { audience: "Board", answer: "Revenue is on plan", style: "Quiet" },
+  rows: planRows,
+})
 
 function pauseCall() {
   let reached = () => {}
@@ -85,7 +96,7 @@ test("Aira adds a results grid through the MCP address, the canvas paints them a
   await expect(side.getByText("I will add a results grid to the slide.", { exact: true })).toBeVisible()
   await expect(side.getByText("The slide now shows revenue, customers and churn.", { exact: true })).toBeVisible()
   await expect(side.locator('[data-tool-state="done"]')).toHaveText("Add the results grid")
-  await expect(side.locator("[data-aira-tasks]")).toHaveCount(0)
+  await expect(side.locator("[data-aira-plan]")).toHaveCount(0)
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect
     .poll(async () => [...(await saved(stack, opened)).runs.values()].map((run) => run.phase))
@@ -131,7 +142,7 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
   await expect(side.locator("[data-aira-activity]")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toBeVisible()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
-  await expect(side.locator("[data-aira-tasks]")).toHaveCount(0)
+  await expect(side.locator("[data-aira-plan]")).toHaveCount(0)
   await page.clock.fastForward(30_000)
   await expect(side.getByText("The slide now shows revenue, customers and churn.")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
@@ -142,82 +153,117 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
     .toEqual(["stopped"])
 })
 
-test("Aira shows the model's plan before the first edit and advances after each task", async ({
+test("Aira checks a slide before marking its plan row done and restores the Run after reload", async ({
   page,
   context,
   stack,
-}) => {
+}, testInfo) => {
   const { airaRoutes } = await import("../../packages/catalog/src/index.ts")
   const opened = await openEditor(page, context, stack)
   const initial = (await saved(stack, opened)).rev
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
-  const todo = side.locator("[data-aira-tasks]")
-  const current = todo.locator('[aria-current="step"]')
-  const list = todo.getByRole("list")
-  const disclosure = todo.locator("summary")
-  const fill = { deck: opened.deck, slide: opened.slide }
-  stack.aira(
-    todoReply(0),
-    { name: "add-results-grid.sse", fill },
-    todoReply(1),
-    { name: "add-revenue-takeaway.sse", fill },
-    todoReply(2),
-    { name: "added-results-grid.sse" },
-  )
-  const grid = "Add the results grid"
-  const takeaway = "Write the revenue takeaway"
-  const beforeGrid = pauseCall()
-  const beforeTakeaway = pauseCall()
-  let turns = 0
+  const dock = side.locator("[data-aira-plan]")
+  const rows = dock.getByRole("listitem")
+  const first = rows.filter({ hasText: "Revenue is on plan" })
+  const beforeEdit = pauseCall()
+  const afterFailure = pauseCall()
+  const afterPass = pauseCall()
+  const checked = new Map<number, unknown>()
+  let turn = 0
   await page.route(
     (url) => url.pathname === airaRoutes.turn.path,
     async (route) => {
-      turns += 1
-      if (turns === 2) await beforeGrid.hold()
+      turn += 1
+      const gates = new Map([
+        [2, beforeEdit],
+        [4, afterFailure],
+        [6, afterPass],
+      ])
+      const gate = gates.get(turn)
+      if (turn === 4 || turn === 6) {
+        const body: { messages: unknown[] } = route.request().postDataJSON()
+        checked.set(turn, body.messages.at(-1))
+      }
+      await gate?.hold()
       await route.fallback()
     },
   )
-  const edits: string[] = []
-  await page.route("**/mcp", async (route) => {
-    const call: { params?: { arguments?: { summary?: string } } } | null = route.request().postDataJSON()
-    const title = call?.params?.arguments?.summary
-    if (title !== undefined) edits.push(title)
-    if (title === takeaway) await beforeTakeaway.hold()
-    await route.fallback()
-  })
-  await ask(page, "Build a results slide with a metrics grid and a takeaway about revenue.")
-  await beforeGrid.received
-  await expect(list.getByRole("listitem")).toHaveCount(2)
-  await expect(disclosure).toContainText("(0/2)")
-  await expect(current).toContainText(grid)
-  await expect(list.getByText(takeaway, { exact: true })).toBeVisible()
+
+  const { deck, slide } = opened
+  const edit = (id: string, script: string, summary: string) => planCall(id, { deck, script, summary }, "execute")
+  const check = (id: string) => planCall(id, { check: "s1", slide })
+  stack.aira(
+    planReply,
+    edit(
+      "build",
+      `insert({ parent: "${slide}", kind: "text", name: "Takeaway", textStyle: "title", text: "Revenue is on plan", box: { x: 1850, y: 120, w: 600, h: 100 } })`,
+      "Add the results title",
+    ),
+    check("check_first"),
+    edit(
+      "repair",
+      `const id = get({ target: "${slide}" }).nodes.find((node) => node.text === "Revenue is on plan").id; update({ target: id, box: { x: 120, w: 1200 } })`,
+      "Move the results title into view",
+    ),
+    check("check_second"),
+    planCall("leave", { leave: "s3", reason: "No forecast in the notes" }),
+    { name: "turn.sse" },
+  )
+
+  await ask(page, "Build three slides for the board from the results, renewals and outlook.")
+  await beforeEdit.received
+  await expect(rows).toHaveCount(3)
+  await expect(dock.locator("summary")).toContainText("(0/3)")
+  await expect(rows.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   expect((await saved(stack, opened)).rev).toBe(initial)
-  expect(edits).toEqual([])
   await expect(side.getByRole("log").locator("[data-tool-state]")).toHaveCount(0)
-  await disclosure.press("Enter")
-  await expect(list).toBeHidden()
-  beforeGrid.release()
+  await dock.screenshot({ path: testInfo.outputPath("planned.png") })
+  await dock.locator("summary").press("Enter")
+  await expect(dock.getByRole("list")).toBeHidden()
+  beforeEdit.release()
 
-  await beforeTakeaway.received
-  await expect(disclosure).toContainText("(1/2)")
-  await expect(list).toBeHidden()
-  await disclosure.press("Enter")
-  await expect(current).toContainText(takeaway)
-  await expect(canvas.getByText("$4.2M", { exact: true })).toBeVisible()
-  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toHaveCount(0)
-  expect(edits).toEqual([grid, takeaway])
-  beforeTakeaway.release()
+  await afterFailure.received
+  await expect(dock.getByRole("list")).toBeHidden()
+  await dock.locator("summary").press("Enter")
+  await expect(first).toHaveAttribute("data-plan-state", "checking")
+  await expect(dock.locator("summary")).toContainText("(0/3)")
+  expect(checked.get(4)).toMatchObject({
+    content: [
+      {
+        tool_use_id: "toolu_check_first",
+        content: [{ type: "text", text: expect.stringContaining("slide's edge") }, { type: "image" }],
+      },
+    ],
+  })
+  await dock.screenshot({ path: testInfo.outputPath("checking.png") })
+  afterFailure.release()
 
-  await expect(disclosure).toContainText("(2/2)")
-  await expect(current).toHaveCount(0)
-  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toBeVisible()
+  await afterPass.received
+  expect(checked.get(6)).toMatchObject({
+    content: [
+      {
+        tool_use_id: "toolu_check_second",
+        content: [{ type: "text", text: expect.stringContaining('"problems":[]') }, { type: "image" }],
+      },
+    ],
+  })
+  await expect(first).toHaveAttribute("data-plan-state", "done")
+  await expect(dock.locator("summary")).toContainText("(1/3)")
+  await expect(canvas.getByText("Revenue is on plan", { exact: true })).toBeVisible()
+  await dock.screenshot({ path: testInfo.outputPath("done.png") })
+  afterPass.release()
+
+  await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await dock.screenshot({ path: testInfo.outputPath("left.png") })
   await page.reload()
-  await expect(disclosure).toContainText("(2/2)")
+  await expect(first).toHaveAttribute("data-plan-state", "done")
+  await expect(rows.filter({ hasText: "Renewals drove growth" })).toHaveAttribute("data-plan-state", "planned")
+  await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await side.getByRole("log").getByRole("button", { name: productCopy.undo, exact: true }).click()
-  await expect(todo).toHaveCount(0)
-  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toHaveCount(0)
+  await expect(dock).toHaveCount(0)
+  await expect(canvas.getByText("Revenue is on plan", { exact: true })).toHaveCount(0)
 })
 
 test("Stop ends Aira's turn before its edit lands and the deck stays as it was", async ({ page, context, stack }) => {
@@ -274,7 +320,7 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const base = (await saved(stack, opened)).rev
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
-  stack.aira(todoReply(0), {
+  stack.aira(planReply, {
     name: "add-results-grid.sse",
     fill: { deck: opened.deck, base: String(base), slide: opened.slide },
   })
@@ -289,20 +335,13 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const stopped = page.waitForResponse((response) => new URL(response.url()).pathname === "/aira/stop")
   await ask(page, asked)
   await inFlight
-  const todo = side.locator("[data-aira-tasks]")
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  const task = todo.locator('[aria-current="step"]')
-  await expect(task.getByText(airaCopy.taskState.working)).toHaveClass("sr-only")
-  await expect(task.locator(".motion-safe\\:animate-spin")).toHaveCSS("animation-name", "spin")
-  await expect(side.getByRole("log").locator('[data-step-mark="progress"] > span').first()).toHaveCSS(
-    "animation-name",
-    "none",
-  )
+  const dock = side.locator("[data-aira-plan]")
+  await expect(dock.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   await side.getByRole("button", { name: "Stop" }).click()
   expect(JSON.parse((await stopped).request().postData() ?? "{}")).toMatchObject({ call: { deck: opened.deck } })
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
-  await expect(todo.locator("summary")).toContainText("(0/2)")
-  await expect(task).toHaveCount(0)
+  await expect(dock.locator("summary")).toContainText("(0/3)")
+  await expect(dock.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   const spent = (await saved(stack, opened)).rev
   expect(spent).toBe(base + 1)
 

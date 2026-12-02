@@ -1,12 +1,11 @@
 import {
-  airaTodoTool,
+  airaPlanTool,
   airaRoutes,
   catalog,
   projectTools,
-  readAiraTodo,
   sentWithoutScreenshots,
   type AgentOp,
-  type AiraTodo,
+  type Run,
   type ModelMessage,
   type ReplyBlock,
   type ToolAnswer,
@@ -19,6 +18,7 @@ import { fieldsOf } from "@/lib/fields-of"
 import { takeTurn } from "@/aira/aira-turn"
 import { turnContext } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
+import { callPlan, type PlanEvent } from "@/aira/aira-run"
 
 export type ToolState = "working" | "done" | "refused" | "stopped"
 
@@ -52,7 +52,7 @@ export type AiraEnd =
 export type AiraExchange = {
   readonly asked: string
   readonly steps: readonly AiraStep[]
-  readonly todo?: AiraTodo
+  readonly run?: Run
   readonly end: AiraEnd
   readonly runs: readonly string[]
   readonly undoRefused?: true
@@ -78,7 +78,7 @@ export type AiraEvent =
   | { readonly type: "add"; readonly text: string }
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
-  | { readonly type: "todo"; readonly answer: ToolAnswer; readonly todo: AiraTodo | undefined }
+  | PlanEvent
   | {
       readonly type: "replied"
       readonly messages: readonly ModelMessage[]
@@ -203,7 +203,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
     case "text":
       return changeLast(chat, (last) => ({ ...last, steps: said(last.steps, event.text) }))
     case "tool":
-      if (event.name === airaTodoTool.name) return chat
+      if (event.name === airaPlanTool.name) return chat
       return changeLast(chat, (last) => ({
         ...last,
         steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
@@ -227,10 +227,12 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
         runs: withRun(last.runs, run),
       }))
     }
-    case "todo": {
+    case "plan-checking":
+      return changeLast(chat, (last) => ({ ...last, run: event.run }))
+    case "plan-result": {
       const next = { ...chat, answers: [...chat.answers, event.answer] }
-      const todo = event.todo
-      return todo === undefined ? next : changeLast(next, (last) => ({ ...last, todo }))
+      const run = event.run
+      return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
     }
     case "landed":
       return changeLast(chat, (last) => ({
@@ -352,27 +354,6 @@ function stoppedAnswer(call: ToolCall): ToolAnswer {
   return toolAnswer(call.id, "The person stopped the run before this call. Nothing landed.", false)
 }
 
-function todoUpdate(call: ToolCall, previous: AiraTodo | undefined): AiraEvent {
-  const proposed = readAiraTodo(call.input)
-  const completed = previous?.completed ?? 0
-  const accepted =
-    proposed !== undefined &&
-    proposed.completed >= completed &&
-    proposed.completed <= (previous === undefined ? 0 : completed + 1) &&
-    proposed.tasks.slice(0, proposed.completed).every((task, index) => task === previous?.tasks[index])
-  return accepted
-    ? { type: "todo", todo: proposed, answer: toolAnswer(call.id, "Todo updated.", true) }
-    : {
-        type: "todo",
-        todo: undefined,
-        answer: toolAnswer(
-          call.id,
-          "Send the full Todo with 1 to 32 short task titles. Start at zero completed. To advance, keep the titles of finished tasks and increase completed by one.",
-          false,
-        ),
-      }
-}
-
 async function stopAsk(send: typeof fetch, ask: string, call?: { deck: string; once: string }) {
   try {
     const response = await send(airaRoutes.stop.path, {
@@ -482,8 +463,18 @@ async function converse(
         update({ type: "answered", answer: stoppedAnswer(call), state: "stopped", run: undefined })
         continue
       }
-      if (call.name === airaTodoTool.name) {
-        update(todoUpdate(call, chat.exchanges.at(-1)?.todo))
+      if (call.name === airaPlanTool.name) {
+        await callPlan({
+          call,
+          deck: chat.deck,
+          previous: chat.exchanges.at(-1)?.run,
+          answers: chat.answers,
+          send,
+          rpc,
+          signal,
+          update,
+        })
+        rpc += 1
         continue
       }
       options.onToolStart?.(call)

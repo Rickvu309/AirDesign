@@ -8,9 +8,16 @@ async function drive(kit) {
   await openAgent(kit)
   const plan = {
     type: "tool_use",
-    id: "todo-before",
-    name: "airdesign_todo",
-    input: { tasks: ["Review the deck outline", "Write the summary", "Check the final slides"], completed: 0 },
+    id: "plan-before",
+    name: "airdesign_plan",
+    input: {
+      brief: { audience: "Board", answer: "Renewals drove growth", style: "Quiet" },
+      rows: [
+        { key: "s1", job: "results", title: "Revenue is on plan" },
+        { key: "s2", job: "drivers", title: "Renewals drove growth" },
+        { key: "s3", job: "outlook", title: "Margins will recover" },
+      ],
+    },
   }
   const read = { type: "tool_use", id: "read-before", name: "airdesign_get_app_state", input: {} }
   await scriptTurns(kit, [
@@ -23,7 +30,7 @@ async function drive(kit) {
   await composer.fill("Draft a deck review")
   await composer.press("Enter")
   await tool.received
-  await expect(panel.locator("[data-aira-tasks]").getByRole("listitem")).toHaveCount(3)
+  await expect(panel.locator("[data-aira-plan]").getByRole("listitem")).toHaveCount(3)
 }
 
-export default { name: "doom-agent-todo", design: null, drive }
+export default { name: "doom-agent-plan", design: "/screens/s42-01-editor-agent-working", drive }

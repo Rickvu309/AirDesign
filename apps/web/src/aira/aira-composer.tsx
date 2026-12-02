@@ -9,7 +9,7 @@ import { composing } from "@/lib/composing"
 const buttonRing = "outline-hidden"
 
 export function AiraComposer({
-  todo,
+  plan,
   draft,
   working,
   blocked,
@@ -19,7 +19,7 @@ export function AiraComposer({
   onStop,
   onFocusChange,
 }: {
-  todo: ReactNode
+  plan: ReactNode
   draft: string
   working: boolean
   blocked: string | undefined
@@ -45,7 +45,7 @@ export function AiraComposer({
       }}
     >
       <PromptInput data-waiting={waiting} className="flex-col">
-        {todo}
+        {plan}
         <div
           className={cn("flex min-h-12 cursor-text items-end gap-2 py-2 pr-2 pl-3", waiting && "cursor-not-allowed")}
           onClick={() => field.current?.focus()}

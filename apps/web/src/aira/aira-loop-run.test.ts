@@ -1,0 +1,134 @@
+import { describe, expect, it } from "vitest"
+import { airaChat } from "./aira-loop"
+import { asking, call, deck, edit, ended, scripted } from "./testing/aira-loop-script"
+
+const brief = { audience: "Board", answer: "Growth is on plan", style: "Quiet" }
+const rows = [
+  { key: "s1", job: "results", title: "Revenue is on plan" },
+  { key: "s2", job: "drivers", title: "Renewals drove growth" },
+  { key: "s3", job: "outlook", title: "Margins will recover" },
+]
+const slide = "s:256"
+const plan = (id: string, input: Record<string, unknown>) => ({ lines: [ended([call(id, "airdesign_plan", input)])] })
+const check = (id: string, key = "s1") => plan(id, { check: key, slide })
+const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
+const jpeg = "/9j/4AAQSkZJRgABAQ=="
+
+function checked(problems: readonly { code: string; note: string }[]) {
+  return {
+    structuredContent: { ok: true, result: { id: slide, kind: "slide", problems }, screenshots: [slide] },
+    content: [{ type: "image", data: jpeg, mimeType: "image/jpeg" }],
+  }
+}
+
+describe("Aira's Run", () => {
+  it("plans, checks, repairs and leaves rows using the shared tools", async () => {
+    const problem = { code: "off-slide", note: "Move the title onto the slide." }
+    const link = scripted(
+      [
+        plan("plan", { brief, rows }),
+        check("first"),
+        check("second"),
+        plan("leave", { leave: "s3", reason: "No forecast" }),
+        finished,
+      ],
+      [checked([problem]), checked([])],
+    )
+    const { done, shown } = await asking(airaChat(deck), "Build the board update", link)
+    const states = shown.map((chat) => chat.exchanges[0]?.run?.rows.map((row) => row.state))
+    expect(states).toContainEqual(["planned", "planned", "planned"])
+    expect(states).toContainEqual(["checking", "planned", "planned"])
+    expect(done.exchanges[0]?.run?.rows).toMatchObject([
+      { key: "s1", slide, state: "done", attempts: 1, looked: true, problems: [] },
+      { key: "s2", state: "planned", attempts: 0, looked: false },
+      { key: "s3", state: "left", reason: "No forecast", looked: false },
+    ])
+    expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.problems?.includes(problem.note))).toBe(true)
+    expect(link.toolsSent()).toEqual([edit, edit])
+    expect(link.sent.find((sent) => sent.path === "/mcp")?.body).toMatchObject({
+      params: {
+        arguments: {
+          deck,
+          script: expect.stringContaining('get({ target: "s:256" })'),
+        },
+      },
+    })
+    expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
+      content: [
+        {
+          tool_use_id: "first",
+          content: [
+            { type: "text", text: expect.stringContaining(problem.note) },
+            { type: "image", source: { data: jpeg } },
+          ],
+        },
+      ],
+    })
+  })
+
+  it("keeps progress by row key and refuses to move a done row", async () => {
+    const revised = [rows[0], { ...rows[2], title: "The forecast is missing" }, rows[1]]
+    const link = scripted(
+      [
+        plan("plan", { brief, rows }),
+        check("check"),
+        plan("leave", { leave: "s3", reason: "No forecast" }),
+        plan("revise", { brief, rows: revised }),
+        plan("move", { brief, rows: [...revised].reverse() }),
+        plan("undo-check", { leave: "s1", reason: "Changed my mind" }),
+        finished,
+      ],
+      [checked([])],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(done.exchanges[0]?.run?.rows).toMatchObject([
+      { key: "s1", slide, state: "done", looked: true },
+      { key: "s3", title: "The forecast is missing", state: "left", reason: "No forecast" },
+      { key: "s2", state: "planned" },
+    ])
+    for (const [index, id] of [
+      [5, "move"],
+      [6, "undo-check"],
+    ] as const) {
+      expect(link.turnsSent()[index]?.at(-1)).toMatchObject({ content: [{ tool_use_id: id, is_error: true }] })
+    }
+  })
+
+  it.each([
+    { fields: { screenshotStatus: "no-painter" }, state: "done", attempts: 0 },
+    { fields: {}, state: "checking", attempts: 1 },
+    {
+      fields: { screenshotStatus: "no-painter", result: { id: slide, kind: "slide", measured: false, problems: [] } },
+      state: "checking",
+      attempts: 1,
+    },
+  ])("handles missing screenshots and measurements with $fields", async ({ fields, state, attempts }) => {
+    const link = scripted(
+      [plan("plan", { brief, rows }), check("check"), finished],
+      [{ structuredContent: { ok: true, result: { id: slide, kind: "slide", problems: [] }, ...fields } }],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state, attempts, looked: false })
+  })
+
+  it("keeps a row checking if the screenshot does not fit in the model turn", async () => {
+    const answer = checked([])
+    const link = scripted(
+      [plan("plan", { brief, rows }), check("check"), finished],
+      [{ ...answer, content: [{ type: "image", data: "a".repeat(730_004), mimeType: "image/jpeg" }] }],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "checking", attempts: 1, looked: false })
+    expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
+      content: [{ content: expect.stringContaining("did not fit") }],
+    })
+  })
+
+  it("waits for the complete model turn before creating the Run", async () => {
+    const link = scripted([{ lines: [{ type: "tool", id: "plan", name: "airdesign_plan" }] }], [])
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(done.exchanges[0]).toMatchObject({ end: "failed", steps: [] })
+    expect(done.exchanges[0]).not.toHaveProperty("run")
+    expect(link.toolsSent()).toEqual([])
+  })
+})
