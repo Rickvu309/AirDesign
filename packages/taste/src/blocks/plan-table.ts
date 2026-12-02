@@ -1,4 +1,3 @@
-import { blockRules } from "../block-props.js"
 import { tableBlock } from "./table.js"
 
 export const planTable = tableBlock({
@@ -6,7 +5,7 @@ export const planTable = tableBlock({
   root: "Plan",
   need: "plan",
   purpose: "Assign actions and owners.",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.planTable.minimum.w}" },
   guidance:
     "One action per row, verb first, with its owner and date, in date order. A work plan of open questions takes the columns Question, Hypothesis, Analysis, Source and Owner. Write every cell.",
   rows: [

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, names, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, names, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -92,7 +92,7 @@ export const nowNextLater = defineBlock({
   guidance:
     "Name the columns for horizons, nearest first (Now, Next, Later), never for dates. Write each item as an outcome or a problem to solve, not a task, with the team that owns it, most important first. Keep Now the most specific and Later the broadest, at most five items a column, and split an item that runs past three lines. Give a date only where it is committed; it prints as a tag.",
   layout: "grid",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { w: "{sizing.nowNextLater.minimum.w}" },
   props: {
     horizons: names(["Now", "Next", "Later"], { min: 2, max: 3 }, "different horizon names, the nearest first"),
     items: items(

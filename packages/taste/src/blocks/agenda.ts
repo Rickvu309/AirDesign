@@ -1,4 +1,4 @@
-import { blockRules, focusIn, type Item, items, text, keysOf } from "../block-props.js"
+import { focusIn, type Item, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const slots = ["time", "lead", "purpose"] as const
@@ -21,7 +21,7 @@ export const agenda = defineBlock({
   guidance:
     "Name each item as the section or discussion it introduces, in the order it comes, two to seven items. For a meeting, give each item its time, who leads it and what it is for, such as Decision or Information; for a deck, leave those empty. Set focus to the topic the next section covers and repeat the agenda before each section.",
   layout: "sequence",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.agenda.minimum.w}" },
   props: {
     items: items(
       ["topic"],

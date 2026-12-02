@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   choice,
   filled,
   keysOf,
@@ -14,14 +13,9 @@ import {
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, none, ruledHeading, ruledRows, shared } from "./table.js"
+import { gridOf, none, ruledHeading, ruledRows } from "./table.js"
 
-const rules = blockRules({
-  ...counts({ periods: 6, categories: 8 }),
-  nameShare: 2,
-  periodShare: 1,
-  ...counts({ compactAfter: 5 }),
-})
+const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })
 const advice = "Split the plan along dates, or roll up categories with the same unit."
 const missing = "—"
 const over = "↑"
@@ -35,7 +29,7 @@ export const resourcePlan = defineBlock({
   guidance:
     "Name up to six consecutive periods with unambiguous dates. Give two to eight resource rows, each with one nonnegative allocation per period in the named unit (null for unknown). Use one table per unit so the allocations can be totalled. Give capacity in the same unit and period order, null where unknown, or omit the capacity row with an empty list. Set bars to show for a proportional view of known totals.",
   layout: "grid",
-  minimum: blockRules({ w: 760, h: 628 }),
+  minimum: { w: "{sizing.resourcePlan.minimum.w}", h: "{sizing.resourcePlan.minimum.h}" },
   props: {
     title: text("June needs 24 more staff hours"),
     unit: filled("staff hours"),
@@ -105,11 +99,18 @@ export const resourcePlan = defineBlock({
     const rowsKeys = keysOf(rows.map(([name]) => name))
     const dates = keysOf(periods)
     const role = rows.length > rules.compactAfter ? "compact" : "body"
-    const grid = gridOf(shared([rules.nameShare, ...periods.map(() => rules.periodShare)]), "{space.200}", (kind) => ({
-      ...none,
-      t: kind === "head" ? 0 : "{space.050}",
-      b: "{space.050}",
-    }))
+    const grid = gridOf(
+      [
+        { fr: "{layout.region.resourcePlan.nameShare}" },
+        ...periods.map(() => ({ fr: "{layout.region.resourcePlan.periodShare}" }) as const),
+      ],
+      "{space.200}",
+      (kind) => ({
+        ...none,
+        t: kind === "head" ? 0 : "{space.050}",
+        b: "{space.050}",
+      }),
+    )
     const valuesOf = (values: readonly (number | null)[], total = false) =>
       values.map((value, col) =>
         kit.part("cell", {

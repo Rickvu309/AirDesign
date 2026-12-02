@@ -1,15 +1,8 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, reference, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  minWidth: 1088,
-  fiveRanksWidth: 1248,
-  sixRanksWidth: 1544,
-  minHeight: 600,
-  ...counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 }),
-  dayPrecision: fixedFacts.criticalPathDaySignificantDigits,
-})
+const rules = counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =
   "Show the driving path to one finish and put the detailed schedule on another slide. Use a Gantt to compare planned dates."
@@ -94,7 +87,7 @@ function schedule(given: readonly Task[]) {
   return { ordered, ranks, lanes, tail, total }
 }
 
-const shownDays = new Intl.NumberFormat("en", { maximumSignificantDigits: rules.dayPrecision })
+const shownDays = new Intl.NumberFormat("en", { maximumSignificantDigits: fixedFacts.criticalPathDaySignificantDigits })
 const daysOf = (days: number) => `${shownDays.format(days)} ${days === 1 ? "day" : "days"}`
 
 export const criticalPath = defineBlock({
@@ -108,11 +101,11 @@ export const criticalPath = defineBlock({
     const { ranks } = schedule(tasks)
     const w =
       ranks === rules.ranks
-        ? rules.sixRanksWidth
+        ? "{sizing.criticalPath.minimum.sixRanks}"
         : ranks === rules.standardRanks
-          ? rules.fiveRanksWidth
-          : rules.minWidth
-    return { w, h: rules.minHeight }
+          ? "{sizing.criticalPath.minimum.fiveRanks}"
+          : "{sizing.criticalPath.minimum.w}"
+    return { w, h: "{sizing.criticalPath.minimum.h}" }
   },
   advice,
   bodyWidthAdvice: { field: "tasks", note: `Six ranks need a wide slide. ${advice}` },

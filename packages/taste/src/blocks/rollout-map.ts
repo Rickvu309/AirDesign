@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, items, rows, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, rows, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { plotted, type Plotted } from "../plotted-property.js"
@@ -8,18 +8,90 @@ import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "
 
 const rules = counts({ least: 3, areas: 12, sites: 1 })
 const regionCodes = {
-  TLC: { name: "North East", rail: "right", ...blockRules({ x: -1.72, y: 55.18, at: 55.5 }) },
-  TLD: { name: "North West", rail: "left", ...blockRules({ x: -3.05, y: 54.18, at: 53.75 }) },
-  TLE: { name: "Yorkshire & Humber", rail: "right", ...blockRules({ x: -0.87, y: 53.99, at: 54.48 }) },
-  TLF: { name: "East Midlands", rail: "right", ...blockRules({ x: -0.63, y: 53.19, at: 53.46 }) },
-  TLG: { name: "West Midlands", rail: "left", ...blockRules({ x: -2.22, y: 52.58, at: 52.77 }) },
-  TLH: { name: "East of England", rail: "right", ...blockRules({ x: 0.73, y: 52.31, at: 52.44 }) },
-  TLI: { name: "London", rail: "right", ...blockRules({ x: -0.12, y: 51.5, at: 51.42 }) },
-  TLJ: { name: "South East", rail: "right", ...blockRules({ x: 0.15, y: 51.05, at: 50.4 }) },
-  TLK: { name: "South West", rail: "left", ...blockRules({ x: -3.65, y: 50.7, at: 50.55 }) },
-  TLL: { name: "Wales", rail: "left", ...blockRules({ x: -3.76, y: 52.35, at: 51.8 }) },
-  TLM: { name: "Scotland", rail: "left", ...blockRules({ x: -4.55, y: 57.32, at: 57.32 }) },
-  TLN: { name: "Northern Ireland", rail: "left", ...blockRules({ x: -6.62, y: 54.68, at: 54.8 }) },
+  TLC: {
+    name: "North East",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLC.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLC.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLC.labelLatitude}",
+  },
+  TLD: {
+    name: "North West",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLD.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLD.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLD.labelLatitude}",
+  },
+  TLE: {
+    name: "Yorkshire & Humber",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLE.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLE.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLE.labelLatitude}",
+  },
+  TLF: {
+    name: "East Midlands",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLF.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLF.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLF.labelLatitude}",
+  },
+  TLG: {
+    name: "West Midlands",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLG.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLG.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLG.labelLatitude}",
+  },
+  TLH: {
+    name: "East of England",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLH.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLH.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLH.labelLatitude}",
+  },
+  TLI: {
+    name: "London",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLI.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLI.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLI.labelLatitude}",
+  },
+  TLJ: {
+    name: "South East",
+    rail: "right",
+    anchorLongitude: "{layout.region.rolloutMap.TLJ.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLJ.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLJ.labelLatitude}",
+  },
+  TLK: {
+    name: "South West",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLK.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLK.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLK.labelLatitude}",
+  },
+  TLL: {
+    name: "Wales",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLL.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLL.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLL.labelLatitude}",
+  },
+  TLM: {
+    name: "Scotland",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLM.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLM.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLM.labelLatitude}",
+  },
+  TLN: {
+    name: "Northern Ireland",
+    rail: "left",
+    anchorLongitude: "{layout.region.rolloutMap.TLN.anchorLongitude}",
+    anchorLatitude: "{layout.region.rolloutMap.TLN.anchorLatitude}",
+    labelLatitude: "{layout.region.rolloutMap.TLN.labelLatitude}",
+  },
 } as const
 type RegionCode = keyof typeof regionCodes
 const atOrigin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
@@ -28,7 +100,10 @@ const unset = "–"
 const advice = "Split the rollout by geography with a shared phase key, or use a launch table."
 
 function regionLabel(code: RegionCode, phase: number | null, extent: ReturnType<typeof mapExtent>, kit: Kit) {
-  const { name, x, y, rail, at } = regionCodes[code]
+  const { name, rail, anchorLongitude, anchorLatitude, labelLatitude } = regionCodes[code]
+  const x = kit.number(anchorLongitude)
+  const y = kit.number(anchorLatitude)
+  const at = kit.number(labelLatitude)
   const target = `Region anchor: ${code}`
   const label = `Region label: ${code}`
   const gap = kit.number("{sizing.rolloutMap.leaderGap}") / extent.scale
@@ -95,7 +170,7 @@ export const rolloutMap = defineBlock({
   guidance:
     "Map at least three and up to twelve UK ITL1 regions. The order of phases sets their numbers and colours. Leave a phase date empty when the date is unconfirmed. Give a region null or omit it when its phase is unconfirmed. Use a launch table when geography is only a label.",
   layout: "plot",
-  minimum: blockRules({ w: 1245, h: 671 }),
+  minimum: { w: "{sizing.rolloutMap.minimum.w}", h: "{sizing.rolloutMap.minimum.h}" },
   props: {
     heading: filled("London and the South East launch first", "one line stating the rollout’s geographic finding"),
     subtitle: text(

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, items, keysOf, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
@@ -9,12 +9,7 @@ import { gridOf, none, ruledHeading, shared, stacked } from "./table.js"
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })
 const shortMonth = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" })
-const rules = blockRules({
-  weekdays: fixedFacts.daysPerWeek,
-  ...counts({ entries: 2, dates: 31, events: 84, abbreviation: 3, mostWeeks: 6 }),
-  noteShare: 3,
-  titleShare: 2,
-})
+const rules = counts({ entries: 2, dates: 31, events: 84, abbreviation: 3, mostWeeks: 6 })
 const advice =
   "Use a week view for a busy stretch, a dated list for longer names, or milestones for dates across months."
 const keyOf = (day: Date) => day.toISOString().split("T")[0]!
@@ -34,7 +29,7 @@ export const calendar = defineBlock({
   need: "plan",
   purpose: "Show scheduled events in the dates of one month or week.",
   layout: "grid",
-  minimum: blockRules({ w: 1196, h: 676 }),
+  minimum: { w: "{sizing.calendar.minimum.w}", h: "{sizing.calendar.minimum.h}" },
   guidance:
     'Give month as YYYY-MM. Leave weekOf empty for the month or give a day in the week to show as YYYY-MM-DD. Set weekStarts to the first weekday. Each event needs a name and can have a date, inclusive end, time, or short display name. Use short to keep a long event name in the notes and show its short name on the day. Set focus to the name of the event the title calls out. Omit date for an event awaiting confirmation. If a time matters and is unknown, give time as "Time TBD".',
   advice,
@@ -66,13 +61,13 @@ export const calendar = defineBlock({
     const week = weekOf.trim()
     const anchor = week === "" ? first : calendarDay("weekOf", week, "weekOf")
     const offset = weekdays.indexOf(weekStarts)
-    const back = (anchor.getUTCDay() - offset + rules.weekdays) % rules.weekdays
+    const back = (anchor.getUTCDay() - offset + fixedFacts.daysPerWeek) % fixedFacts.daysPerWeek
     const start = daysFrom(anchor, -back)
     const nextMonth = daysFrom(first, rules.dates)
     nextMonth.setUTCDate(1)
     const scopeStart = week === "" ? first : start
-    const scopeEnd = week === "" ? daysFrom(nextMonth, -1) : daysFrom(start, rules.weekdays - 1)
-    const count = week === "" ? Math.ceil((scopeEnd.getUTCDate() + back) / rules.weekdays) : 1
+    const scopeEnd = week === "" ? daysFrom(nextMonth, -1) : daysFrom(start, fixedFacts.daysPerWeek - 1)
+    const count = week === "" ? Math.ceil((scopeEnd.getUTCDate() + back) / fixedFacts.daysPerWeek) : 1
     const refuse = (problem: string): never => {
       throw new BlockPropertyError("events", `calendar: ${problem} ${advice}`)
     }
@@ -118,7 +113,7 @@ export const calendar = defineBlock({
     const gap = "{space.025}"
     const dayInset = "{space.050}"
     const heads = weekdays.map((_, col): Child => {
-      const day = weekdays[(col + offset) % rules.weekdays]!.slice(0, rules.abbreviation)
+      const day = weekdays[(col + offset) % fixedFacts.daysPerWeek]!.slice(0, rules.abbreviation)
       return {
         type: "frame",
         name: `Weekday column: ${day}`,
@@ -129,7 +124,7 @@ export const calendar = defineBlock({
         children: [kit.part("label", { name: `Weekday: ${day}`, text: day, size: "caption", emphasis: "muted" })],
       }
     })
-    const slots = Array.from({ length: count * rules.weekdays }, (_, at) => {
+    const slots = Array.from({ length: count * fixedFacts.daysPerWeek }, (_, at) => {
       const day = daysFrom(start, at)
       const here = dated.filter(({ from, to }) => day >= from && day <= to)
       const lines = here.reduce((total, { when }) => total + (when === "" ? 1 : 2), 0)
@@ -137,7 +132,7 @@ export const calendar = defineBlock({
       return { day, here, lines }
     })
     const denseWeeks = new Set(
-      slots.flatMap(({ lines }, at) => (lines >= rules.entries ? [Math.floor(at / rules.weekdays)] : [])),
+      slots.flatMap(({ lines }, at) => (lines >= rules.entries ? [Math.floor(at / fixedFacts.daysPerWeek)] : [])),
     )
     const finding = title.trim()
     const heading = kit.part("label", {
@@ -186,7 +181,11 @@ export const calendar = defineBlock({
           ? {
               type: "frame",
               name: "Title and event notes",
-              props: gridOf(shared([rules.titleShare, rules.noteShare]), "{space.200}", () => none)("head"),
+              props: gridOf(
+                [{ fr: "{layout.region.calendar.titleShare}" }, { fr: "{layout.region.calendar.noteShare}" }],
+                "{space.200}",
+                () => none,
+              )("head"),
               children: [titleBlock, ...legend],
             }
           : titleBlock,
@@ -207,7 +206,7 @@ export const calendar = defineBlock({
           children: slots.map(({ day, here }, at): Child => {
             const key = keyOf(day)
             const open = day >= scopeStart && day <= scopeEnd
-            const cell = { row: Math.floor(at / rules.weekdays), col: at % rules.weekdays }
+            const cell = { row: Math.floor(at / fixedFacts.daysPerWeek), col: at % fixedFacts.daysPerWeek }
             const pitch =
               week !== ""
                 ? "{sizing.calendar.weekDay}"

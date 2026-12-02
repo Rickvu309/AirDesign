@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -67,7 +67,7 @@ export const kanban = defineBlock({
   guidance:
     'One column per state of the workflow, in the order work moves, from where it starts (To do) to where it is finished (Done): three to five states. Give a state a limit to print it in the heading, such as "In progress: 2 of 3". Each card is one work item of the same kind, named as a verb and a noun, in the state it is in now, with at most an owner and one tag; five cards a column is the most. An empty state reads None. For outcomes by time horizon use now next later, for dates the roadmap, and for done and not done the checklist.',
   layout: "grid",
-  minimum: blockRules({ w: 1048 }),
+  minimum: { w: "{sizing.kanban.minimum.w}" },
   props: {
     states: items(
       ["name"],

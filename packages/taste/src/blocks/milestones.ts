@@ -1,19 +1,9 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Emphasis,
-  focusIn,
-  type Item,
-  items,
-  text,
-  keysOf,
-} from "../block-props.js"
+import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
 import { defineBlock } from "./define-block.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "./time-rooms.js"
 
-const rules = blockRules({ sideReach: 4 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const unknownDate = "Date to be confirmed"
 
@@ -104,7 +94,7 @@ export const milestones = defineBlock({
   guidance:
     "Name up to twelve dates the audience must know, in date order; the rest belong on a roadmap or a backup slide. Date each one by month as YYYY-MM or by quarter as YYYY-QN, and leave the date empty while it is still open. Mark the milestones already met as done, so the planned ones stand apart. Set focus to the milestone the title is about.",
   layout: "sequence",
-  minimum: blockRules({ w: 1168 }),
+  minimum: { w: "{sizing.milestones.minimum.w}" },
   props: {
     milestones: items(
       ["date", "label", "state"],
@@ -130,7 +120,7 @@ export const milestones = defineBlock({
     const marks = marksOf(given)
     const span = marks.at(-1)!.point
     const narrowest = Math.min(...marks.slice(1).map((mark, at) => mark.point - marks[at]!.point))
-    const twoSided = narrowest * rules.sideReach < span
+    const twoSided = narrowest * kit.number("{layout.region.milestones.sideReachFactor}") < span
     const mixed = reached.every((state) => marks.some((mark) => mark.state === state))
     const below = (index: number) => twoSided && index % 2 === 1
 

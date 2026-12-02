@@ -1,15 +1,27 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock } from "./define-block.js"
-import { type Grid, ruledRows, shared, stacked, underRule } from "./table.js"
+import { type Grid, ruledRows, stacked, underRule } from "./table.js"
 
 type Measure = Item<"goal" | "measure" | "baseline" | "target" | "progress" | "status">
 
 const goalRules = { ...counts({ fewest: 2, most: 5, measuresEach: 3, rows: 8 }), whole: fixedFacts.percentPerWhole }
-const reporting = blockRules({ goal: 0.17, measure: 0.27, baseline: 0.11, target: 0.11, progress: 0.19, status: 0.15 })
-const setting = blockRules({ goal: 0.26, measure: 0.4, baseline: 0.17, target: 0.17 })
+const reporting = {
+  goal: "{layout.region.goalsAndMeasures.reporting.goalShare}",
+  measure: "{layout.region.goalsAndMeasures.reporting.measureShare}",
+  baseline: "{layout.region.goalsAndMeasures.reporting.baselineShare}",
+  target: "{layout.region.goalsAndMeasures.reporting.targetShare}",
+  progress: "{layout.region.goalsAndMeasures.reporting.progressShare}",
+  status: "{layout.region.goalsAndMeasures.reporting.statusShare}",
+} as const
+const setting = {
+  goal: "{layout.region.goalsAndMeasures.setting.goalShare}",
+  measure: "{layout.region.goalsAndMeasures.setting.measureShare}",
+  baseline: "{layout.region.goalsAndMeasures.setting.baselineShare}",
+  target: "{layout.region.goalsAndMeasures.setting.targetShare}",
+} as const
 const statuses: Readonly<Record<string, (typeof states)[number]>> = {
   "On track": "positive",
   "At risk": "caution",
@@ -106,7 +118,7 @@ export const goalsAndMeasures = defineBlock({
   guidance:
     "One row per measure: its goal, the measure as a quantity with its unit, its baseline, its target by the year in by, and, when reporting, its progress as the share of the way from baseline to target (0 to 100) and its status On track, At risk or Behind. Measures of one goal sit together and the goal is named once. Name each goal as an outcome. Leave progress and status empty on every measure to set goals; an empty baseline reads No baseline yet. Two to five goals, at most three measures each and eight in all. For headline figures alone use kpi, to rate items on shared criteria use the scorecard, and for progress without baselines use progress bars.",
   layout: "grid",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.goalsAndMeasures.minimum.w}" },
   props: {
     by: filled("2027", "the year or date every target is due by, such as 2027 or Q4 2026"),
     measures: items(
@@ -160,7 +172,7 @@ export const goalsAndMeasures = defineBlock({
   build: ({ by, measures }, kit) => {
     const goals = goalsOf(measures)
     const reported = measures.some(({ progress, status }) => progress.trim() !== "" || status.trim() !== "")
-    const shares: Readonly<Partial<Record<Column, number>>> = reported ? reporting : setting
+    const shares: Readonly<Partial<Record<Column, `{${string}}`>>> = reported ? reporting : setting
     const columns = (Object.keys(shares) as Column[]).filter((column) => shares[column] !== undefined)
     const heads: Readonly<Record<Column, string>> = {
       goal: "Goal",
@@ -246,7 +258,7 @@ export const goalsAndMeasures = defineBlock({
           sizing: { w: "fill", h: "hug" },
           layout: {
             mode: "grid",
-            columns: shared(innerShares),
+            columns: innerShares.map((fr) => ({ fr })),
             rows: goal.measures.map(() => "hug" as const),
             gap: 0,
             padding: { t: 0, r: 0, b: 0, l: 0 },
@@ -272,8 +284,8 @@ export const goalsAndMeasures = defineBlock({
         mode: "grid",
         columns:
           kind === "head"
-            ? shared(columns.map((column) => shares[column]!))
-            : shared([shares.goal!, innerShares.reduce((sum, share) => sum + share, 0)]),
+            ? columns.map((column) => ({ fr: shares[column]! }))
+            : [{ fr: shares.goal! }, { fr: innerShares.reduce((sum, share) => sum + kit.number(share), 0) }],
         rows: ["hug"],
         gap: 0,
         padding: underRule(kind),

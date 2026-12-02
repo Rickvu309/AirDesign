@@ -1,19 +1,9 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  keysOf,
-  list,
-  reference,
-  text,
-  type Property,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, reference, text, type Property, counts } from "../block-props.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, none, ruledRows, shared, stacked } from "./table.js"
+import { gridOf, none, ruledRows, stacked } from "./table.js"
 
-const rules = blockRules({ minW: 920, minH: 490, ...counts({ fewest: 2, most: 8 }), timeShare: 0.2 })
+const rules = counts({ fewest: 2, most: 8 })
 const advice =
   "Split a longer lesson at a natural transition. For meeting topics without activity times, use the agenda block."
 const positiveMinutes = (value: number) => Number.isSafeInteger(value) && value > 0
@@ -45,7 +35,7 @@ export const lessonPlan = defineBlock({
   guidance:
     "Write activities in teaching order, from the introduction through practice to the close. Start each activity with a verb, and include a check that states what learners will do to show understanding. Give each activity its minutes, or null if the time is undecided.",
   layout: "grid",
-  minimum: blockRules({ w: rules.minW, h: rules.minH }),
+  minimum: { w: "{sizing.lessonPlan.minimum.w}", h: "{sizing.lessonPlan.minimum.h}" },
   props: {
     title: text("More than half the workshop is paired practice", titleMeaning),
     subtitle: text("Feedback workshop · Toronto · 2026", subtitleMeaning),
@@ -75,7 +65,10 @@ export const lessonPlan = defineBlock({
         "sessionMinutes",
         "Give a whole-minute session budget that covers the activity minutes, or revise the timings.",
       )
-    const columns = shared([1 - rules.timeShare, rules.timeShare])
+    const columns = [
+      { fr: 1 - kit.number("{layout.region.lessonPlan.timeShare}") },
+      { fr: "{layout.region.lessonPlan.timeShare}" },
+    ] as const
     const grid = gridOf(columns, "{space.200}", (kind) => ({
       ...none,
       t: kind === "head" ? 0 : "{space.150}",

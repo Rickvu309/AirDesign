@@ -1,4 +1,4 @@
-import { blockRules, focusIn, items, text, keysOf } from "../block-props.js"
+import { focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const timeline = defineBlock({
@@ -7,7 +7,7 @@ export const timeline = defineBlock({
   purpose: "Order dated steps.",
   guidance: "Set focus to the label of the step the title is about.",
   layout: "sequence",
-  minimum: blockRules({ w: 1240 }),
+  minimum: { w: "{sizing.timeline.minimum.w}" },
   props: {
     steps: items(
       ["date", "label", "note"],

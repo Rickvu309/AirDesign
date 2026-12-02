@@ -1,20 +1,10 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  type Emphasis,
-  focusIn,
-  items,
-  keysOf,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, type Emphasis, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "./month-periods.js"
 import type { Places, Span } from "./time-columns.js"
 
-const rules = blockRules({ ...counts({ fewestTeams: 2, mostTeams: 6 }), markReach: 4, noteReach: 2 })
+const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["regular", "compact"] as const
 const looks = {
@@ -59,7 +49,10 @@ export const workstreams = defineBlock({
   guidance:
     'One lane per team, unit, role or system that does the work, two to six lanes, in the order the work first names them. Give each piece of work its team, a name worded as an action, and a start and end month as YYYY-MM, the end month included; work a team does at the same time gets a second row in its lane. Draw work shared by two teams in the lane of the team that owns it. When one team waits for another\'s work, add a hand-off named for the event, such as "Order app ready", in the lane of the team that waits, due by the end of its month. Choose the period so the plan spans 4 to 12 periods. For one task per row with its own dates use a Gantt; for the themes and what is delivered each period use a roadmap; for the stages of one programme use phases. Set focus to the team, piece of work or hand-off the title is about.',
   layout: "grid",
-  minimum: { regular: blockRules({ w: 1136 }), compact: blockRules({ w: 912 }) },
+  minimum: {
+    regular: { w: "{sizing.workstreams.minimum.w}" },
+    compact: { w: "{sizing.workstreams.minimum.compactW}" },
+  },
   forms,
   props: {
     work: items(
@@ -134,7 +127,8 @@ export const workstreams = defineBlock({
     const earliest = Math.min(...dated.map(({ start }) => start), ...due.map(({ at }) => at))
     const latest = Math.max(...dated.map(({ end }) => end), ...due.map(({ at }) => at))
     const { months, first, count, total } = periodsOf("workstreams", period, earliest, latest)
-    const reach = months / rules.markReach
+    const noteReach = kit.number("{layout.region.workstreams.noteReachPeriods}")
+    const reach = months / kit.number("{layout.region.workstreams.markReachDivisor}")
 
     const workKeys = keysOf(dated.map((each) => each.work))
     const bars = dated.map((each, at): Bar => {
@@ -158,8 +152,8 @@ export const workstreams = defineBlock({
       const edge = day - reach < 0 ? "center-left" : day + reach > total ? "center-right" : "center-center"
       const after = day + months <= total || (day - months < 0 && day < total)
       const note = after
-        ? { from: day, to: Math.min(total, day + months * rules.noteReach) }
-        : { from: Math.max(0, day - months * rules.noteReach), to: day }
+        ? { from: day, to: Math.min(total, day + months * noteReach) }
+        : { from: Math.max(0, day - months * noteReach), to: day }
       return {
         kind: "handoff",
         key: handoffKeys[at]!,

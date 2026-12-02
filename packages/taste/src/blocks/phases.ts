@@ -1,5 +1,5 @@
-import type { Resolved } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, choice, focusIn, items, text, keysOf, counts } from "../block-props.js"
+import { numberVariable, type Resolved } from "@airdesign/doom"
+import { BlockPropertyError, choice, focusIn, items, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
@@ -8,7 +8,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const band = { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" } as const
 const under = { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" } as const
 
-const rules = blockRules({ ...counts({ nameLines: 2 }), widthOverHeight: 2 })
+const rules = counts({ nameLines: 2 })
 
 const toBeDefined = "To be defined"
 const toBeConfirmed = "To be confirmed"
@@ -18,10 +18,11 @@ const grouping =
 const wordsIn = (node: Resolved): string =>
   (node.text?.lines ?? []).map((line) => line.runs.map((run) => run.text).join("")).join(" ")
 
-function fitPhases({ drawn }: Laid) {
+function fitPhases({ drawn, variables }: Laid) {
   const chevrons = drawn.children[0]?.children ?? []
   const first = chevrons[0]
-  if (first !== undefined && first.box.w < first.box.h * rules.widthOverHeight)
+  const minAspect = numberVariable(variables, "layout.region.phases.minChevronAspect")
+  if (first !== undefined && first.box.w < first.box.h * minAspect)
     throw new BlockPropertyError(
       "phases",
       `phases: ${String(chevrons.length)} phases leave each chevron ${String(Math.round(first.box.w))} px wide and ${String(Math.round(first.box.h))} px tall, and a chevron reads as an arrow only while it is at least twice as wide as it is tall. ${grouping}`,
@@ -80,7 +81,7 @@ export const phases = defineBlock({
   guidance:
     "Name each phase with a verb and its object, three to five phases in time order. Set focus to the phase the programme is in now: it is marked Now, the phases before it Done and the rest Later. Write each phase's activities as imperative verb phrases in the same form, one per line, and give each phase its dates. Activities are numbered as steps in order; set marker to bullet when their order does not matter.",
   layout: "sequence",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { w: "{sizing.phases.minimum.w}" },
   props: {
     phases: items(
       ["name", "dates", "activities"],
