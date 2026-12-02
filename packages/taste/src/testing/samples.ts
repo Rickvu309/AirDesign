@@ -1,5 +1,6 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
+import { thirtySixtyNinety } from "../blocks/thirty-sixty-ninety.js"
 import { samplePictures } from "./sample-pictures.js"
 
 export const nearbyOfferings = {
@@ -15,6 +16,18 @@ export const nearbyOfferings = {
 }
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "30-60-90": {
+    title: "Three stores will offer two-day delivery by day 90",
+    windows: thirtySixtyNinety.props.windows.default.map((window) =>
+      window.focus === "Deliver"
+        ? {
+            ...window,
+            actions: "Train the store crews\nLaunch two-day delivery\nTrack times weekly\nReport results to the board",
+            marker: "number",
+          }
+        : window,
+    ),
+  },
   line: {
     title: "Pilot stores ended week 8 ahead of control by 1.2 percentage points",
     subtitle: "Weekly conversion rate in pilot and control stores, weeks 1–8 (%)",

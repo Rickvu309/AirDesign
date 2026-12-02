@@ -20,7 +20,7 @@ export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
   caption: ["principles", "statement"],
   definition: ["glossary"],
   gridline: ["radar"],
-  header: ["30-60-90", "summary-box"],
+  header: ["summary-box"],
   "icon-badge": ["callout-box", "message-with-support"],
   kicker: ["question"],
   label: [
