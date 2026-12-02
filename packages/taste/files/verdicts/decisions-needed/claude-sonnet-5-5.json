@@ -1,0 +1,744 @@
+{
+  "block": "decisions-needed",
+  "definition": "sha256:36003b9a5f96e3a5801870e7879f3f5a2f8007202b98d16a9d48828eada2cdae",
+  "checklist": "sha256:cb5643b7c99bb03bf334a1969d1581e9f64ee51d66253e101bb62719e7e43bda",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision is an explicit ask ('Fund the Benelux launch') with a marked recommended option the group can approve."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options per decision are listed, with a 'Recommended' tag on one (e.g. '$14M for 40 stores')."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Every row is a decision with options; no status updates or notes."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "'Decides' column names Board, Board, and Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "'Needed by' column gives 26 Feb 2027, 26 Feb 2027, 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision title is self-contained, e.g. 'Set the margin that opens Germany'."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions, under seven."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table (text is left-aligned anyway)."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table; no comparable numeric column."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding separate rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; blue recommended options about 6:1 on white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings Decision, Options, Decides, Needed by say what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms used consistently (Board, Recommended, Needed by)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'M' for million and the job title COO; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate column headings on white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag is one word, 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag is on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not identified as a GOV.UK-style tag (the label is capitalised as a sentence would be)."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Recommended' carries the meaning, not just the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags; they sit level with their option line."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three 'Recommended' tags use the same blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on strong blue, about 6:1."
+      }
+    },
+    "consulting": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row asks for a clear choice with recommended option, e.g. 'Choose the Benelux delivery model'."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options per decision, one tagged 'Recommended'."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decisions are listed."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board, Jonas, COO under 'Decides'."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Dates in 'Needed by' for every row."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision readable alone."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rows, no spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white; bright blue recommended options about 5.5:1; grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'M' and COO, both standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning in the word."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags share one bright blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue, about 5.6:1."
+      }
+    },
+    "editorial": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision names what is chosen and marks the recommended answer."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options each, one tagged 'Recommended' in rust."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decisions appear."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board, Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "26 Feb 2027 and 12 Mar 2027 in 'Needed by'."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Titles such as 'Fund the Benelux launch' stand alone."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; rust options about 5:1; brown-grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'M' and COO."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey headings on cream above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Word carries meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags rust."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust, about 5.9:1."
+      }
+    },
+    "midnight": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row is an explicit decision with a recommended option."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options each, 'Recommended' pill on one."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decisions."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board, Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Needed-by dates on all rows."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision readable alone."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy; light blue options and grey-blue headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'M' and COO."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue headings on dark navy above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' descriptive."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Word carries meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills same light blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light blue pill, about 7:1."
+      }
+    },
+    "neutral": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision is explicit with a recommended answer."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options each, one 'Recommended'."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decisions."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board, Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Dates in 'Needed by'."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Titles stand alone."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white; blue options about 5.8:1; grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'M' and COO."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' descriptive."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Word carries meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills same blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on mid-blue, about 5.8:1."
+      }
+    },
+    "technical": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row is a clear ask with a recommended option, e.g. 'Set the margin that opens Germany'."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options, one marked 'Recommended'."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decisions."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board, Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Dates for all rows."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision stands alone."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on near-white; navy-blue options about 7:1; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'M' and COO."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on near-white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' descriptive."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Word carries meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags same navy."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy blue, about 8:1."
+      }
+    }
+  }
+}

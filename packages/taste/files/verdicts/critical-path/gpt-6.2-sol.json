@@ -1,0 +1,1080 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:3721b815ff4fb79fab12b53b79357646b897e33598a0bde16d2ac9887bea4345",
+  "checklist": "sha256:0bf491517867f19b6541aeb1f71fe74011cbadd34e545477dc78a57a9af9a0f4",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Blue arrows run from Survey site through both switchgear tasks and Commission plant to Plant ready for service."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "A1 through F1 identify the tasks, and the footer specifies Working days (Mon–Fri)."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Blue A1–B1–D1–F1 totals 4+8+7+5=24 days, four longer than the training route."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "The footer gives one Mon–Fri calendar and no link shows a lag."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Blue fill, outlines and arrows distinguish the upper route, with a Critical path swatch below."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks feed the single Plant ready for service milestone."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a task dependency network."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows project dependencies and durations."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a project schedule diagram."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The title sits over a schedule network rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Working days is a schedule basis note for the network."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The boxes name plant commissioning tasks."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit reports a project finish in working days."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title stands against the white page."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The rectangles represent project tasks."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "A1 through F1 are activity nodes in a schedule."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Survey site and Commission plant are scheduled activities."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The diagram has task boxes and a finish milestone."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The outlined boxes encode the critical route of a schedule."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The branches show task prerequisites, with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blue fill denotes schedule criticality."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Task names and codes use dark text on light blue or pale gray boxes."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The rectangles are network nodes rather than IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The marks are dependency arrows with no IBCS variances."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The diagram has paths between task boxes rather than a line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The values are working-day durations in a task network."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The figure is a schedule network rather than an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark duration labels such as 8 days stand out inside the light boxes."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The single key translates a route-wide outline treatment that task names alone do not express."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The exhibit encodes a project route rather than an IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There are two branches and no stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The swatch and Critical path text sit directly on the slide background."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Critical path labels a schedule key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The legend swatch has a visible outline that the alternate branch's boxes lack."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Critical path is written in dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Survey site and its time sit inside A1, and the finish text sits in its own terminal box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Order switchgear and Fit switchgear use the same term as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The dependency chart reads horizontally, including the wrapped finish name."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no long chart category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a plant commissioning schedule."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The task codes sit with their spelled-out names, and Mon–Fri is standard weekday shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark node labels, footer and key visibly stand apart from their light backgrounds."
+      }
+    },
+    "consulting": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Arrows link A1, B1, D1 and F1 to the Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Each code identifies one task, with all durations covered by the Mon–Fri working-day note."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The outlined switchgear branch makes the whole path 24 days, versus 20 via C1 and E1."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No arrow indicates a lag and the footer lists one work calendar."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The vivid blue border and connectors pick out tasks that match the Critical path key."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Two routes through six task boxes converge before Plant ready for service."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This is a dependency diagram for reaching a project milestone."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline describes a planned finish in a dependency network."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a commissioning schedule rather than an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit presents task links in a project schedule."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The note underneath gives the basis for task durations."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The scope is a plant commissioning schedule, with activity boxes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title names a scheduling driver and a finish duration."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy serif headline is clear on white."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Nodes are activities with working-day durations."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The diagram represents schedule activities rather than software elements."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The task names describe work in a dependency sequence."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 components or containers appear."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Box borders identify project criticality outside a C4 model."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The branches are linked task boxes without BPMN diamond gateways."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Blue and gray encode critical and alternate schedule routes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy task text is strong against periwinkle and light gray nodes."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal boxes have equal widths and encode tasks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance symbols appear in the network."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The linked boxes do not form an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The values label time in a work schedule."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The diagram is a critical-path network rather than an IBCS plot."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy 4 days and 24 days each sit on light fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key identifies the blue outlined treatment across multiple linked tasks."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS series is plotted."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked data marks are shown."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The legend is a single swatch and text on white without a surrounding box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The key relates to a work schedule."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The marked route has outlined nodes matching the outlined swatch, while lower nodes have flat fills."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark key text is clear on the white page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each task ID and name are grouped inside one rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and the top two activity names all use switchgear."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The diagram's labels all use level baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The network's short task names are not long chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars have exterior category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government data chart is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Codes such as D1 sit with full task names and Mon–Fri is familiar shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels stand against white, periwinkle and pale gray."
+      }
+    },
+    "editorial": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Rust arrows join Survey site, Order switchgear, Fit switchgear and Commission plant to Finish."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "The cards carry distinct IDs and day counts, tied to the working-day note."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The rust path totals 24 days and the gray route totals 20 days."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "A common Mon–Fri basis is given with no lag or alternate calendar indicated."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Rust frames and arrows are keyed Critical path and separate the upper route from the beige lower cards."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The six named activities reach one finish, Plant ready for service."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This is a project activity network."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The claim above the network describes a schedule calculation."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The serif title belongs to a dependency diagram rather than an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a commissioning dependency diagram."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The footer describes the work calendar for tasks."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The boxes show activities needed to commission a plant."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is finish time in a schedule diagram."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy brown-black headline stands out against ivory."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Each node represents a schedule task or finish."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "This is a network of work activities, outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The words describe scheduled work such as Run safety drills."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No software component or container is represented."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The border swatch belongs to a schedule key."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The branch connectors indicate prerequisites with no BPMN notation."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Warm and neutral fills distinguish project task criticality."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark type stands out on both the salmon and cream task fills."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal rectangles are task nodes."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The network contains no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No financial variance treatment is shown."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The lines are arrows between nodes rather than an IBCS series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The node values are working-day counts."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This is a schedule diagram rather than an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 8 days and 7 days labels are dark on salmon."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The swatch explains the outline repeated along the schedule route."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The diagram does not show an IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The boxes form a network rather than stacked marks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Critical path and its swatch sit unframed on ivory."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The legend decodes a project path rather than an ONS chart."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The border on the swatch matches the outlined nodes on the critical branch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark key label reads clearly against ivory."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold activity title inside each box identifies that task."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's switchgear term recurs in the two rust upper boxes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Task labels and finish text stay horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The schedule has no long category name needing shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars with external category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The figure is a project dependency diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The identifiers are placed next to full activity names and the weekday range uses standard shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The footer, key and labels all use dark ink on light immediate fills."
+      }
+    },
+    "midnight": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Light blue arrows lead from A1 across B1 and D1 to F1 and the Plant ready for service milestone."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Unique letter-number codes and day values sit in each box, with Mon–Fri specified below."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The bright route sums to 24 days, while the route with Train operators and Run safety drills sums to 20."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "The slide specifies one workweek and shows no waits on the links."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Bright blue edges and arrows match the Critical path key and separate the driving nodes from darker boxes."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The network contains six tasks and one finish after their shared Commission plant step."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The figure is a critical-path schedule."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline summarizes a project scheduling result."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style statistical chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The white heading belongs to a schedule network."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Working days is a note for this dependency diagram."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The boxes depict work tasks rather than C4 elements."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title reports working-day finish time in a project network."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title stands out against the near-black navy page."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The diagram nodes are commissioning activities."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "A1 to F1 are project tasks, outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The boxes show project work rather than software responsibilities."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 container or component appears."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The outlined box demonstrates schedule criticality outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "No BPMN gateways appear in the task network."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blues indicate critical work, outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The white code and task text stand out against the blue and navy nodes."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The values sit inside schedule activity boxes rather than IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Arrows show dependencies without IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The arrows make a task network rather than an IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The display contains schedule durations rather than IBCS values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The figure is a project critical path."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White day counts stand out on the dark blue and navy boxes."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key explains the blue edged nodes across a shared route and its upper branch."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS series appears."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The lower and upper rows are alternative routes rather than a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key has no frame surrounding its swatch and text."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The lower-left key belongs to the dependency network."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The bright outline on the swatch also marks the four critical boxes, unlike the unoutlined dark boxes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key label is white against dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each task name is enclosed with the matching code and working-day value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Switchgear in the headline matches what is ordered and fitted in B1 and D1."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The network labels run left to right, including both finish lines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The labels are concise task names with no long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar label boxes appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide depicts a project schedule."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Activity codes are bound to full names and the Mon–Fri shorthand is conventional."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels are distinct against both levels of blue fill and the background."
+      }
+    },
+    "neutral": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "The blue chain connects Survey site through B1, D1 and F1 to the named Finish."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All tasks have separate IDs and durations on the common Mon–Fri working-day basis."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The upper branch's 8+7 exceeds the lower branch's 7+4, and the complete marked chain totals 24 days."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "The only work calendar shown is Mon–Fri and the connectors carry no lag labels."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "A blue outline and blue arrows stand apart from the gray secondary tasks and are named in the key."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six scheduled tasks lead to the Plant ready for service box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The figure shows project dependencies."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The diagram shows a critical route for a project rather than a statistical finding."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The title names the result of a project dependency network."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The footer specifies the work calendar in the network."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The content is commissioning work, outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title reports a project milestone time."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black heading text stands out strongly against white."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The diagram shows named schedule activity nodes."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The boxes represent schedule tasks outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The text describes what each schedule task does."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 containers or components are part of the diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The border treatment applies to a critical-path schedule."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The network has project predecessor arrows rather than BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Blue indicates task criticality rather than a C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black task and finish labels sit on light blue and pale gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS bars are present."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The diagram consists of boxes and arrows, with no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The arrows are dependency links and carry no IBCS variance labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The graph is a dependency network rather than an IBCS line plot."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The labels are working-day counts in a project schedule."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The diagram shows a schedule rather than an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark day counts are easy to distinguish on the pale node fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key gives a meaning to the repeated outline across the chain."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The diagram does not present an IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Task boxes do not form a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key's text and single swatch sit freely below the drawing."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The legend is a schedule legend rather than an ONS-style key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The outlined swatch corresponds to outlined critical nodes, while the secondary cards lack outlines."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The black key text stands out on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each duration, code and activity name sits inside the corresponding node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline calls out switchgear, the term in both driving branch labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label in the network is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The figure does not contain long category labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a schedule path for a plant project."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Full activity names accompany A1 through F1, and Mon–Fri is standard shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels are distinct on the light node fills and white page."
+      }
+    },
+    "technical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "The dark blue arrow chain joins A1 through B1, D1 and F1 to the named milestone."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "The six different task IDs each have a duration and the slide states Working days (Mon–Fri)."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The highlighted route totals 4+8+7+5=24 working days, longer than the 20-day route through C1 and E1."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "The note specifies a common Mon–Fri workweek, with no visible lag or calendar exception."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Dark blue borders and links set the critical tasks apart, and the lower-left key names the treatment."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Both branches feed one Commission plant task and one finish, with six tasks in total."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a network of commissioning tasks."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline interprets the planned project finish in the task diagram."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The graphic is a schedule network rather than an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The heading is a project schedule title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The footer names the schedule's timing basis."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The network depicts project tasks rather than C4 system structure."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title concerns the duration of a project plan."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline stands out on the cool near-white background."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The boxes are activities with duration labels."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The nodes are commissioning tasks, with no C4 types involved."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The node names describe work in a project schedule."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 components or containers are shown."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The key explains a task path border outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The linked work activities contain no BPMN gates."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The fill indicates schedule route membership outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names and codes are distinct on the pale steel-blue and gray task cards."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars are shown."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No IBCS column marks appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The links show precedence without variance annotations."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The links connect task boxes rather than plotting an IBCS trend."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The labels show project duration values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The numbers appear in a work schedule rather than an IBCS plot."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals and units stand out within the light nodes, including the 24-day finish."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The swatch names the treatment used on the shared nodes and driving branch."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS series is shown."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The route positions are branches, without stacked data."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Only the swatch itself has a border, with no frame around the key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The key belongs to a commissioning schedule."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The swatch and marked nodes share a distinct stroke, while the other nodes have none."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark legend text sits on the cool near-white slide field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The unique ID, activity name and days are grouped in each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The words switchgear and finish recur in the headline and corresponding task or milestone labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Code, activity and timing labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category label is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The drawing is a project schedule network."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Scheduled tasks carry a full name next to the ID, and Mon–Fri uses standard weekday abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text is distinct against the gray-blue cards and near-white background."
+      }
+    }
+  }
+}

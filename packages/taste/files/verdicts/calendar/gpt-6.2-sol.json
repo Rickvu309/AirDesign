@@ -1,0 +1,528 @@
+{
+  "block": "calendar",
+  "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+  "checklist": "sha256:f248a6effe391e21dea1876b447ad497b66214c76574597f298da60e0a395333",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The visible schedule starts Mon and advances in order through Sun."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "The title area explicitly names September 2027."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "September 1 is under Wed and September 30 under Thu, with a continuous date sequence and no adjacent-month dates."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events are written inside their dated cells, such as Donor tour under Wednesday the 15th."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive has an arrow flag on the 11th, 12th and the next row's 13th, with one range below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "The month uses five week rows and the longest event entry fits inside its day cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Weekday headers align with their columns and event labels sit by their own date numbers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive is the exact name used both in the cells and the range note."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a monthly calendar grid."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no long chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars carry category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a library calendar rather than a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The calendar uses ordinary weekday and month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headings and blue or near-black event labels are distinct on white or pale gray."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Dates are part of a library calendar rather than a government numeric table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The event cells do not belong to an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The grid uses whole calendar dates rather than government demonstration values."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no fractional decimals in the calendar."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters form a seven-column, five-row grid with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Blank positions fall outside September, and the grid is a calendar rather than a data table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Day numerals and event text contrast against the light gray grid cells."
+      }
+    },
+    "consulting": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The weekday header begins Mon and shows each successive day through Sun."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 is written immediately under the main headline and above the grid."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "The dates run from Wed 1 through Thu 30 without changing weekday alignment, and out-of-month slots are blank."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Each event follows the number inside its date cell, including Opening day on the 22nd."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "The arrows flag Book drive on Sat 11, Sun 12 and Mon 13, with 11–13 Sep printed once beneath."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "There are five week rows and the donor tour's two lines fit in one cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each day is headed by its weekday and date, with its event placed inside the same box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The three flagged cells and the footer all use Book drive."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels belong to a calendar rather than chart marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The calendar flags the book drive with text arrows rather than bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide shows a library schedule."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Only familiar date and time abbreviations appear in this calendar."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue event labels and dark weekday labels are distinct against their light backgrounds."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Date numbers are positioned inside calendar cells outside a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The event text belongs to a monthly grid rather than IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no comparable UK government numeric values."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The grid contains integer dates and no decimal numbers."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin cell gutters separate actual dates and no extra week or weekday is inserted for spacing."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The empty corners indicate out-of-month positions rather than missing data values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy dates and blue or dark event text stand out on light gray."
+      }
+    },
+    "editorial": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The displayed week begins with Monday and continues through Sunday without gaps."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "The heading block above the grid contains the month and year September 2027."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Wed 1 through Thu 30 are shown in a continuous sequence, with blank space outside the month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "All events sit inside the cell of their own day, including Shelf setup on Sun 19."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "The 11th, 12th and 13th each have a Book drive flag, and the range appears once in the footer."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "The grid has five week rows, with room for the donor tour and its 10 am time."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event text is contained in the named day cells under the corresponding weekday headers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive is used in both the warm accent labels and the date note below."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains a calendar grid rather than a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories with long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The book drive is marked in date cells rather than with horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is a library event calendar rather than a government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The calendar uses standard weekday and month short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown weekday headings and dark rust event labels are distinct against the cream and beige backgrounds."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The numbers are month dates, outside the government demonstration table scope."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The event labels are calendar entries outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows calendar dates rather than government numeric series."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The calendar contains no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Five consecutive week rows use fine dividers without a blank spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Positions outside the month are intentionally blank in the calendar."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark dates and dark rust or black event type contrast with the light beige cells."
+      }
+    },
+    "midnight": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The header sequence is Mon, Tue, Wed, Thu, Fri, Sat and Sun."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 appears in the title block under the library opening headline."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "The month starts under Wed and increments correctly through Thu 30, with unfilled margins outside September."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events appear with their dates in individual cells, such as Story hour under 29."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "A labeled arrow marks the 11th and 12th and reappears on Monday the 13th, with one dated range at bottom."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five weeks accommodate every date and all event labels fit within their cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The weekday letters identify columns and each label is placed next to the appropriate numeral in its cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The footer and all three blue cells use exactly Book drive."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The layout is a calendar with weekday headers."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The figure has no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The arrow glyph precedes the event name and is not a horizontal bar."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a library calendar."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Standard abbreviations such as Mon and Sep are in a calendar rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate headers and bright blue or white event labels stand out on navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The date numbers are calendar positions outside a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The grid is a calendar rather than an IBCS text table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The whole numbers are day labels rather than comparative numeric data."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal measurements appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Grid lines and padding divide the dates without inserting an empty week row or weekday column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The empty corners reflect where September begins and ends."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White dates and the light blue events are distinct against the dark cell backgrounds."
+      }
+    },
+    "neutral": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The weekday headings specify a Monday-first layout and follow in order through Sunday."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "The title area states September 2027 before the weekday headers."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "The dates occupy the correct weekday columns from 1 on Wednesday to 30 on Thursday, with other-month dates omitted."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Each event's wording sits in its own numbered day cell."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Each of 11, 12 and 13 is flagged, including after the week wraps, and the footer states 11–13 Sep once."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "The five week rows leave room for each event and the donor tour time."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The month, weekday and date labels identify their respective grid levels, and event names are contained in matching cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive matches in the cells and the dated note below the grid."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The text labels a calendar rather than a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category labels appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The calendar has no bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is a library events calendar."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a calendar with standard date abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray weekday labels and dark or blue event names stand out on light fills."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The numbers are dates in a calendar rather than a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Event names appear in a calendar grid outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The numeric labels designate days of the month."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No dates or times use decimal notation."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The calendar uses thin cell boundaries and has no added spacer row or weekday column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The blank slots belong to adjacent months and are not missing reported values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals and the blue Opening day label stand out on pale gray cells."
+      }
+    },
+    "technical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "The calendar header runs Mon through Sun in a regular Monday-first sequence."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "The title block specifies September 2027."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Dates 1–30 progress from Wednesday to Thursday with no weekday shift, and no adjacent-month dates are shown."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "For example Donor tour and 10 am both sit inside the cell numbered 15."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive is flagged on 11, 12 and 13, with the full range printed once below the weeks."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "The month spans five rows and no cell's event text spills out."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each weekday header is above its column and the book-drive flags are inside the relevant date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The date note and all flagged cells spell Book drive the same way."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The layout is a calendar rather than a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no long names of chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The book drive uses arrow flags, not bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts a library schedule."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The abbreviated days, month and time are conventional calendar notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep blue weekday and event labels stand out against the pale blue-white fields."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The numeric labels are day numbers in a calendar."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS table is shown."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The grid entries are calendar days rather than comparison data."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There is no fractional decimal notation."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Grid lines and internal padding separate calendar cells, with no extra row or column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The grid has no missing data values and excludes the days outside September."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy numerals and deep blue highlights contrast with the light cell fill."
+      }
+    }
+  }
+}

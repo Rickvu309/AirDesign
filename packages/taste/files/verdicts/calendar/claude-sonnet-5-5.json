@@ -1,0 +1,528 @@
+{
+  "block": "calendar",
+  "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+  "checklist": "sha256:f248a6effe391e21dea1876b447ad497b66214c76574597f298da60e0a395333",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Headers run Mon, Tue, Wed, Thu, Fri, Sat, Sun, an explicit Monday-first week in calendar order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'September 2027' under the title 'Library opens on 22 September'."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September sits under Wed and 22 under Wed, which is correct for 2027; blank cells before the 1st and after the 30th, no out-of-period dates."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events sit inside their day cells, e.g. 'Donor tour 10 am' in 15, 'Opening day' in 22."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "'Book drive' is flagged with a double-arrow on 11, 12 and 13 (across the week wrap), with '11-13 Sep - Book drive' written once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows, and no crowded cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each event label sits in its date cell and names the event."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' is worded identically in the cells and the footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard weekday and month abbreviations (Mon, Sep)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue 'Book drive' (about 6:1) and dark text on pale grey cells; footnote slate on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numeric values."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cells are separated by thin white gutters, with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold dates on light grey cells; high contrast."
+      }
+    },
+    "consulting": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun in order, Monday first."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "'September 2027' subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September under Wed, 22 under Wed, correct for 2027; empty cells outside the month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events are inside their date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive marked with a double arrow on 11, 12 and 13, range '11-13 Sep' written once at the bottom."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names sit in date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' matches in cells and footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard weekday and month abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue event text on light grey about 5:1; dark text elsewhere."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black dates on light grey cells."
+      }
+    },
+    "editorial": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon through Sun in order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "'September 2027' subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September under Wed, correct for 2027; blank outside the month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events inside date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Rust double-arrow 'Book drive' on 11, 12 and 13, with '11-13 Sep - Book drive' once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names in their date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' same in cells and footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Rust text on beige cells about 5:1; dark text elsewhere."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark dates on beige cells."
+      }
+    },
+    "midnight": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun in order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "'September 2027' subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September under Wed; blank cells outside the month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events inside date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Light-blue double-arrow 'Book drive' on 11, 12, 13; range '11-13 Sep' once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names in date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue and white text on dark navy cells; footnote grey-blue about 5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White dates on dark navy cells."
+      }
+    },
+    "neutral": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun in order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "'September 2027' subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September under Wed; blank outside month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events inside date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Blue double-arrow 'Book drive' on 11, 12, 13 with '11-13 Sep' once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names in date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue event text on pale grey about 5.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black dates on pale grey cells."
+      }
+    },
+    "technical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun in order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "'September 2027' subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September under Wed; blank outside month."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events inside date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Navy double-arrow 'Book drive' on 11, 12, 13 with '11-13 Sep' written once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names in date cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Book drive' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-blue event text on pale blue-grey about 7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gutters only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark dates on pale blue-grey cells."
+      }
+    }
+  }
+}

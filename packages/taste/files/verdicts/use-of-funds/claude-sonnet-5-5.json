@@ -1,0 +1,1080 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+  "checklist": "sha256:336be56e0af3423a34ed16a16fa90f286adef0a0eed81d35e80fd48ff3f1b185",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "Donut centre reads USD 1,200,000 Seed raise, amount with currency."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Four rows say Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation, cap or other terms anywhere on the slide."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "One raise amount only; no minimum and maximum ask."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "600k+300k+180k+120k = USD 1,200,000 and a Total row shows 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Each donut slice carries a numeral that matches a numbered row with amount and share, so hue is not needed."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title Pilot plants and water testing take 75% of the raise sits above the donut."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states that two uses take 75%, which matches the 50% + 25% slices."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the headline is anyway 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the key subject Pilot plants and water testing leads the title anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate title on white background, well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars, and not an IBCS exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values and not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; amounts shown in full as USD 600,000."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Amounts and percentages are dark text on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; slices carry numerals matched to the data rows that double as the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Donut with a numbered list, not a stack with a separate key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The numbered list has no enclosing box or border, only a rule above Total."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; each entry sits on one line anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals 1-4 on the slices match numbered discs in the list, a cue beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "List text is dark on white and the white numerals on the dark discs are high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four items start with an imperative verb: Install, Run, Train, Buy."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are ranked by amount and numbered 1-4 in descending order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Items are ranked and numbered, so order matters."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The title and the Seed raise centre label introduce the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list; items are short phrases anyway."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All markers are identical dark discs; only the numeral changes and it carries rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark item text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each use label is paired with its numeral and amount."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms used for each use; Seed raise and raise match across title and centre."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text and slice numerals are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; longest is Buy spare pumps and filters on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only USD is used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Revised from my by-eye estimate of 4.3:1: the builder's computed ratio for the white 4 on the teal slice is 4.52:1, which clears 4.5:1; I did not measure it myself and it is the weakest numeral pair. All other text is dark on white."
+      }
+    },
+    "consulting": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "Donut centre reads USD 1,200,000 Seed raise."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Rows name Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation or fundraising terms shown."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "Single raise, no min/max ask."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "Four uses sum to USD 1,200,000 and the Total row shows 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Slice numerals match numbered rows that carry amount and percent."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title above the donut."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says Pilot plants and water testing take 75% of the raise, matching slices 1 and 2."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 10 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the key subject leads anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy serif title on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars and not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Amounts and percentages are near-black on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; the numbered data rows act as the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "List has no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; entries are single lines anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals on slices match numbered discs in the list."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "List text near-black on white; white numerals on navy discs."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Install, Run, Train, Buy: all verb-first."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked by amount, numbered 1-4."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Items ranked and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title and Seed raise centre label introduce the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical navy discs; only the numeral differs and it carries rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each use is named and tied to its slice by numeral."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Raise and Seed raise terms are consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; list labels are sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Revised from my by-eye estimate of 4.3:1: the builder's computed ratio for the white 4 on the teal slice is 4.52:1, which clears 4.5:1; I did not measure it myself and it is the weakest numeral pair. All other text is dark on white."
+      }
+    },
+    "editorial": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "Centre of donut: USD 1,200,000 Seed raise."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Four distinct uses are named in plain verbs."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation or cap terms."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "One raise only."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "Uses add to 1,200,000 and Total shows 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Numerals on slices tie to numbered rows with amounts and percentages."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title on cream background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States 75% for pilot plants and water testing, which equals 50% + 25% shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 10 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; subject leads anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives; not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark amounts on cream."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; numbered rows serve as key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box around the list."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; entries are single lines anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Slice numerals match numbered discs."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; white numerals on black discs."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items verb-first."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1-4 by descending amount."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title and centre label lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical black discs; numeral carries rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names tied to slices via numerals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; labels sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on rust, plum, blue-teal and slate slices all clear 4.5:1."
+      }
+    },
+    "midnight": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "White text in centre: USD 1,200,000 Seed raise."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Four uses described in plain verbs."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation or cap."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "Single raise."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "Amounts sum to USD 1,200,000, Total 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Slice numerals match numbered rows with amount and percent."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title on navy."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "75% for pilot plants and water testing matches the 50% and 25% slices."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 10 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; subject leads anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy, very high contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives; not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White amounts on navy."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; numbered rows are the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box around list."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; single lines anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals on slices match numbered white discs."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White text on navy; navy numerals on white discs."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Install, Run, Train, Buy verb-first."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1-4 by amount."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title and centre label lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical white discs."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Use names tied to slices via numerals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on light blue, lilac, coral and cyan slices all well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "Centre text USD 1,200,000 Seed raise."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Four uses named plainly."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation or cap."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "Single raise."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "Sum equals USD 1,200,000, Total 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Slice numerals link to numbered rows with figures."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "75% finding matches the slices."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 10 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; subject leads anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives; not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark amounts on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; numbered rows are the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box around list."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; single lines anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals on slices match numbered discs."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white, white numerals on black discs."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1-4 by amount."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title and centre label."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical black discs."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names tied to slices via numerals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on blue, purple, red and magenta slices all above 4.5:1."
+      }
+    },
+    "technical": {
+      "use-of-funds-amount": {
+        "answer": "yes",
+        "evidence": "Centre text USD 1,200,000 Seed raise."
+      },
+      "use-of-funds-purpose": {
+        "answer": "yes",
+        "evidence": "Four uses named plainly."
+      },
+      "use-of-funds-ask-only": {
+        "answer": "yes",
+        "evidence": "No valuation or cap."
+      },
+      "use-of-funds-scope": {
+        "answer": "n/a",
+        "evidence": "Single raise."
+      },
+      "use-of-funds-whole": {
+        "answer": "yes",
+        "evidence": "Sum equals USD 1,200,000, Total 100%."
+      },
+      "use-of-funds-readable": {
+        "answer": "yes",
+        "evidence": "Slice numerals link to numbered rows with figures."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "75% finding matches slices."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 10 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; subject leads anyway."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on pale background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives; not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark amounts on pale background."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No swatch legend; numbered rows are the key."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box around list."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style key; single lines anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals on slices match numbered discs."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale, white numerals on navy discs."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1-4 by amount."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked and numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title and centre label."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical navy discs."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names tied to slices via numerals."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only USD used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on blue, brown, plum and green slices all above 4.5:1."
+      }
+    }
+  }
+}

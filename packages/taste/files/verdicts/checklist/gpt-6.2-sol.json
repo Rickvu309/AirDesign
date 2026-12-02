@@ -1,0 +1,768 @@
+{
+  "block": "checklist",
+  "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+  "checklist": "sha256:f0c344fa551f890f20199c1ee16694b53963a7effd6e8b96365b24d56721bcac",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Each of seven items has an aligned square at left."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening and During opening week group the tasks."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The two sections contain four and three tasks."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Sign, Agree, Train, Fit out, Staff, Check and Book start the items."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty box and dash distinguish the three needed states."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Unchecked tasks use deeper ink than checked tasks."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The TV spots row has a dash and the words Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The tasks are parallel imperative phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Timing is grouped and no within-group priority is indicated."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Checkbox symbols act as list bullets within each group."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Both groups have bold timing headings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The checklist uses status boxes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The checkbox list items end without trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Tick, empty square and dash encode distinct statuses."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal and slate task text contrast on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Not applicable sits directly below Book the regional TV spots."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No separate description repeats the status in other words."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart appears."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is an opening checklist."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The checklist gives ordinary store tasks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate status wording contrasts with white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The two headings organize tasks by timing."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart appears."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The slide is a checklist outside ONS."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both headings are bold charcoal on white."
+      }
+    },
+    "consulting": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Aligned square markers precede each task in both groups."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Short headings distinguish preopening from opening week work."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "There are four tasks above and three below."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Each row begins with an action, from Sign to Book."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Checked, unchecked and explicitly inapplicable are shown by distinct shapes."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Dark open tasks such as Train the store managers stand out against gray completed tasks."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "TV booking has a dash in its square and its own Not applicable label."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All seven rows use verb-first action phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequence within either timing group is specified."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every unranked row begins with a square list marker."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Before opening and During opening week introduce their items."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The rows have task-state boxes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each item stops after its last substantive word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The icon variations identify checked, open and inapplicable work."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and dark gray text remain distinct on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The status wording is attached under the TV task."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The status is given once beside its task."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The slide has no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category is plotted."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives a store checklist."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The list is operational rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Not applicable is dark gray on white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart is present."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headings name groups of tasks."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "An ONS-style chart is absent."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headings introduce a checklist."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No architecture appears."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The content is outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both headings are bold ink-dark sans serif on white."
+      }
+    },
+    "editorial": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "A square sits before each line, all on the same left axis."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "The four early tasks and three opening-week tasks have short headings."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The groups hold four and three items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Each action begins with a verb such as Train or Staff."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "There is a tick for done, a blank for open and a dash for inapplicable."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Pending rows use near-black, while finished rows are softer brown-gray."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The last line explicitly shows Not applicable under the task."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Book, Check and the other commands share the same grammatical form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The tasks are grouped by timing without a specified internal order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked task items use boxes as markers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold timing labels lead both lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "This is a checkbox list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The checkbox lines end in words such as stores and morning."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The check, blank and dash express different states."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and muted brown-gray type both contrast on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The status label is immediately beneath its TV booking task."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The TV status wording has no separate text counterpart."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The block has no chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide presents operational tasks."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The task list is outside technical figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray Not applicable label contrasts with cream."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a checklist."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit is outside ONS charts."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headings label work periods."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 system."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS report is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black-brown headers stand out on cream."
+      }
+    },
+    "midnight": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Each task starts with a square in one aligned column."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "The bold timing headings split the seven items into two groups."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The groups contain four and three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every row is a direct action such as Check stock every morning."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty outline and labeled dash separate the necessary states."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "To-do text is white, while finished text is subdued light slate."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Not applicable is spelled out below Book the regional TV spots."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All seven items are imperative verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordering cue within a timing group."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each unranked item has a checkbox list marker."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Before opening and During opening week are directly above their rows."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The design is a checklist with square status marks."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No entry ends in a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The dash and check mark identify different task states."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White and light slate text contrast with navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The inapplicable label sits below its associated last item."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The status appears in words only once."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no plotted labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars are present."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The graphic is a retail checklist."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The list is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The status text is light slate on navy."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart appears."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The titles mark checklist groups."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart is present."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The heading belongs to a checklist."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The slide has no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No financial report appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both headings are high-contrast white on navy."
+      }
+    },
+    "neutral": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "All seven status squares align in one left column."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening and During opening week name the two stages."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "There are four preopening and three opening-week actions."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every item begins with a verb, including Fit out and Book."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Empty, ticked and dash-marked shapes distinguish the needed states."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Black text highlights open items and checked items are dark gray."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The last item has a dash and a written Not applicable status."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All task phrases use the same imperative structure."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Timing headings do not specify sequencing among their items."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Squares are used as the leading list markers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold heading directly leads each group."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The task list uses status checkboxes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The task phrases have no trailing separator or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The three checkbox appearances identify the three states."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark primary and gray secondary text both contrast with white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Not applicable lines up beneath the TV booking words."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No alternate written status describes that row."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The slide is a checklist without plotted labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no plotted categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No government chart is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Retail opening tasks are written in ordinary language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray status text sits on white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There is no statistical exhibit."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no chart finding."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading introduces checklist items outside ONS."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS finding title appears."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headers are bold nearly black on white."
+      }
+    },
+    "technical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Each of the seven action rows begins with an aligned status square."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Short before-opening and opening-week headings group the tasks."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The larger group has four, and the second three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Sign, Agree, Train, Fit out, Staff, Check and Book are all verbs."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, blank and labeled dash cover completion, to-do and inapplicable work."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Navy open tasks stand out from slate finished tasks."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The dash-marked TV task says Not applicable beneath its name."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All tasks read as parallel commands."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No sequence is indicated among tasks within a section."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The groups use square checkbox list markers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Both action sets have bold scheduling headings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The checklist does not use GOV.UK-style bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No action line ends with a conjunction or separator."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Each mark change indicates a different state."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate text contrast on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The inapplicable words attach to the TV spots task."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The inapplicable wording has no second written counterpart."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is no chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The image shows shop opening tasks."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The group is an operational checklist."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The inapplicable label uses dark slate on light gray."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart is shown."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "These headings introduce task groups."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The titles are schedule labels for task groups."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The checklist has no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No architecture figure appears."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The checklist is outside IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headings contrast strongly on pale gray."
+      }
+    }
+  }
+}

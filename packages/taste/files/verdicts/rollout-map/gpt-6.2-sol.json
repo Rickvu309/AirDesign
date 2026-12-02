@@ -1,0 +1,864 @@
+{
+  "block": "rollout-map",
+  "definition": "sha256:5d18f89165609c88245d3ec4322490cba6eef4be55b38e6399b9cc8e1e9fbbe9",
+  "checklist": "sha256:8e060907c741901d18a2de5256ca6facd87b7849b332eb02295beb58c2f33635",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle names digital outpatient letters, UK regions and 2027."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "London and South East both show 1, and the key says Phase 1."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Blue regional shapes dominate while borders and external leaders remain visible."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "The UK extent includes Great Britain and Northern Ireland and cites the rollout schedule."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Phases 1 to 4 darken in blue and the unscheduled area has a neutral dashed outline."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "Four dated phases appear in ascending order from March through December."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each callout ends in a dot in its region, including South East and London."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "London and South East match the names used in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Region and key text read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The names fit in one line without a very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source identifies this as an AirDesign demo."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The region names and phase numbers label a public rollout map."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region names and phase numbers are charcoal on white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit maps a planned rollout schedule."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both regions named as first are labeled 1 on the map."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "London and the South East launch first is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words name the two regions launching earliest."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states what rolls out, by UK region, in 2027."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No architecture diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The map has no financial reporting subject."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle contrast against white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key supplies month and year for the phase numbers beside compact region labels."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The map has no stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Launch schedule and its rows sit in open space."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "All phase, unknown-date and site entries stay on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numerals, a dash and a pin shape repeat on the map and in the key."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key wording is dark against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses an ONS-style UK map treatment."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the UK outpatient letters rollout schedule and the AirDesign demo year."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The rollout schedule is attributed to AirDesign demo."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The three credit lines sit below the exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The footer starts at the same left edge as the heading and key."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer uses dark slate on white."
+      }
+    },
+    "consulting": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "UK region and 2027 are explicit in the digital outpatient letters subtitle."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "Scotland is marked 4 and the key names Phase 4, independently of blue."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Blue areas are the focus and leaders and border outlines can be followed."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "The UK map includes Northern Ireland and identifies the AirDesign rollout schedule."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Four blue shades deepen by phase while Northern Ireland has a dashed neutral fill."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "The four phases run from Mar 2027 to Dec 2027."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dot-ended leaders connect named labels with individual regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "London and South East are named the same way in the title and map."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The map's label lettering is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Yorkshire & Humber fits in one line, and none of the labels are very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The credit identifies a demo, with published boundary attribution."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The map uses normal geographic names and phase digits."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark callouts are on the white page."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The picture depicts scheduled rollout phases."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "London and South East each bear Phase 1, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding on the title line contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with London and the South East."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the service, UK regions and 2027."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 scope."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No financial measure is being reported."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy and dark gray headline text contrast on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The phase key resolves numbered labels into dates and also explains the pin and dashed area."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The map has no IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There are colored regions and no stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The schedule sits free of a surrounding box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each schedule entry is a single line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Phase numbers and map callout numbers match, and the key repeats the pin and dash."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key uses very dark text on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure presents a UK map in a finding-led ONS-style layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the UK outpatient letters rollout schedule and attributes it to AirDesign demo, 2027."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The map labels its rollout data as an AirDesign demo."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is immediately beneath the map and key area."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "All three lines align to the left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray credits remain readily readable on white."
+      }
+    },
+    "editorial": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle gives UK region, 2027 and the service rolling out."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "Each region name includes its phase numeral or a date-to-confirm dash."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Rust fills carry the rollout while boundaries and callouts remain legible on cream."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "Named UK regions and the attributed rollout schedule give extent and provenance."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Peach deepens to rust across four phases and Northern Ireland uses neutral dashed styling."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "The key lists four dated phases from March to December."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The London pin and leaders distinguish London from South East."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same two region names appear in the title and callouts."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Callouts and key entries read left to right on level lines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category names require truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide explicitly credits AirDesign demo for the rollout data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This public-facing map uses geographic names and phase numbers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region labels use dark ink on cream."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit maps release phases by area."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two Phase 1 callouts support the headline finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The cream map has a seven-word finding title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The regions launching first come first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names digital outpatient letters, UK regions and 2027."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a geographical rollout map."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title concerns a service rollout outside financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black and the subtitle dark brown-gray on cream."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key translates numeric callouts into dates and explains the pin and dash."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS convention or series appears."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The mapped parts do not form a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key has no containing box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "All six legend entries stay on individual lines."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbers, the dash and the pin survive without the phase hues."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels are dark on the cream field."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The map uses a UK finding-and-subtitle layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the 2027 UK outpatient letters rollout schedule from AirDesign demo."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The schedule source is a demo rather than government publication."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Credits sit just below the mapped regions."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "All three attribution lines begin on the left content edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Attribution text is dark brown-gray on pale cream."
+      }
+    },
+    "midnight": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle names digital outpatient letters by UK region in 2027."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "The Phase 1 numerals of London and South East are visible beside their leaders."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Blue region fills stand out and pale borders and external labels remain readable."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "Great Britain and Northern Ireland are visible and the rollout schedule is credited below."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Four blue shades lighten successively and the undated area is navy with a neutral dashed outline."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "Four phases are listed in chronological order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Named labels point to regions with lines ending in dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The South East callout repeats the title's region name."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Key entries and geographic labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No geographic label requires shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "AirDesign demo is named as the rollout data source."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels are place names and launch phases on a public map."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White callout text is clear against deep navy."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The map reports a launch plan by region."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both named regions have the earliest scheduled label 1."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline above the subtitle is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the first two regions."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives what launches, where and when."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This title describes the launch of a service."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-gray subtitle contrast against navy."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The legend names dates for compact phase-number callouts and distinguishes the undated outline and pin."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack is plotted."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is unenclosed on the navy page."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "The full labels stay on separate single lines."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key repeats the map's phase digits, dash and teardrop pin."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key wording is white on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure has a UK map layout with a finding title and subtitle."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer explicitly names the UK outpatient letters rollout schedule, AirDesign demo, 2027."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are a demo schedule."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The three source lines sit below the map and its labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The footer begins on the left content edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate text contrasts with the deep navy field."
+      }
+    },
+    "neutral": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "Digital outpatient letters by UK region, 2027 establishes the scope."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "Each callout gives a region and phase numeral or dash."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "The blue rollout fills stand out within readable boundaries and callouts."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "UK extent includes the outlying islands and Northern Ireland and the schedule source is cited."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "The blue scale darkens by phase and the unresolved area stays neutral and dashed."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "Four phases run chronologically from March through December."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leaders tie the horizontal names to their regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "London is named consistently in title, key and map."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All geographic labels appear on horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All region names fit without very long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The marks are regional areas."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The rollout data are labeled as an AirDesign demo."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses plain region names and phase numbers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region labels use near-black text on white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The data show planned release phases on a map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title matches the London and South East labels numbered 1."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding about London and the South East has seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The earliest two regions are the opening words of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the service, the UK regional scope and the year."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is geographic."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title is for a service rollout."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is nearly black and the subtitle dark slate on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The phase key adds launch months and explains the pin and unknown timing."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "No IBCS series is present."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The colored areas do not form a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is free of a surrounding box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each phase and symbol label stays on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Phase numerals, the date-to-confirm dash and the launch pin repeat on the map."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key uses dark text on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This is an ONS-style regional map."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source credits the named UK outpatient letters rollout schedule to AirDesign demo in 2027."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The rollout schedule is credited to a demo provider."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source follows the map immediately below."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source lines are flush left under the content."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is dark gray on white."
+      }
+    },
+    "technical": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle names the UK regions, digital outpatient letters and 2027."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "The numbers and dash appear after the names and match the phase key."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Filled UK regions, fine outlines and external leaders are visually distinct."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "The map includes Northern Ireland and is sourced to a named UK rollout schedule."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Pale blue-gray through navy steps encode phases, while the TBD area has neutral dashed borders."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "The key lists Phases 1 to 4, March, June, September and December."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each leader lands at the corresponding named region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both first-phase names repeat the title's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All key and region words are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The name lengths fit their one-line callouts."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bar axes or labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit credits an AirDesign rollout demo."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a public rollout map with geographic names and phase numbers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy callout text sits on pale gray."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The map depicts scheduled phases, with no statistical measure plotted."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "London and South East carry the earliest phase numbers."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding from London through first is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The region names precede the launch timing in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the service, coverage and time period."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a region map outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS reporting measure appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is deep navy and the subtitle dark slate on pale gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The numbered regions rely on a shared key for dates, the undated symbol and the launch pin."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The map has no IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The areas are not stacked."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The schedule key sits directly on the pale canvas."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each date or symbol has one continuous line of text."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbers, the dash and the pin supplement hue both in the key and in the callouts."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy legend labels contrast against pale gray."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The map follows a UK finding-and-source presentation."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit gives the UK outpatient letters rollout schedule from AirDesign demo, 2027."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The map credits the AirDesign demo schedule."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The footer starts under the mapped regions."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "All source lines are left-aligned."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray credits contrast with the light background."
+      }
+    }
+  }
+}

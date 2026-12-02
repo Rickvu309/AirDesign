@@ -1,0 +1,768 @@
+{
+  "block": "checklist",
+  "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+  "checklist": "sha256:f0c344fa551f890f20199c1ee16694b53963a7effd6e8b96365b24d56721bcac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "All seven items start with a box at x=130, ticked, empty or minus, aligned in one column."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Two bold group headings: Before opening and During opening week."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "Groups hold 4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every item starts with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Three states, done, to do and Not applicable, shown by tick, empty box and minus box with words, not colour alone."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Ticked items are muted slate while open items are dark and heavier."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Book the regional TV spots has a minus box and the words Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are imperative verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ranked or strictly sequential and carry no numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Order is immaterial and no numbers are used; tick boxes mark each item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each group has a heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list; items are short phrases anyway."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Box changes to tick or minus only when the status changes."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Muted slate done text and dark open text both clear 4.5:1 on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each item says what to do and headings name the stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms; Not applicable repeats the status wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; TV is common."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; muted status text still above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; the group headings act as titles."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black group headings on white."
+      }
+    },
+    "consulting": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Every item has a box at the same left edge: tick, empty or minus."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Headings Before opening and During opening week."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Done, to do, Not applicable by tick, empty box, minus plus words."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Done items are grey; open items near-black."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "TV spots item labelled Not applicable with a minus box."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "No numbering; check boxes mark items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Group headings introduce each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icon changes only with status."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Grey done text about 5.3:1 on white; open text near-black."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Items and headings are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and mid-grey text on white above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold headings on white."
+      }
+    },
+    "editorial": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Boxes aligned at one left edge for all seven items."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Two headings."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty box, minus plus Not applicable words."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Done items brown-grey, open items near-black."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Book the regional TV spots is marked Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "No numbering; boxes mark items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icon changes only with status."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey done text on cream about 5.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear item names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and brown-grey on cream above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on cream."
+      }
+    },
+    "midnight": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Boxes in one aligned column for all seven items."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Two white headings."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty box, minus plus Not applicable words."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Open items are white; done items dimmed blue-grey."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "TV spots item marked Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "No numbering; boxes mark items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icon changes only with status."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dimmed blue-grey on navy about 6:1; white open text higher."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear item names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and blue-grey text on navy above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings on navy."
+      }
+    },
+    "neutral": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Boxes in one aligned column."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Two headings."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty box, minus plus Not applicable words."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Open items near-black, done items grey."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "TV spots item marked Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "No numbering; boxes mark items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icon changes only with status."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Grey done text about 5.3:1 on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear item names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and grey text on white above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on white."
+      }
+    },
+    "technical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Boxes aligned at one left edge."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Two headings."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "4 and 3 items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All verb-first."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Tick, empty box, minus plus Not applicable words."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Open items dark navy, done items muted slate."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "TV spots item marked Not applicable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "No numbering; boxes mark items."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings lead in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icon changes only with status."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate done text about 7:1 on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear item names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and slate text on near-white above 4.5:1."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings on near-white."
+      }
+    }
+  }
+}

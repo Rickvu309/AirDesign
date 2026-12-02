@@ -1,0 +1,720 @@
+{
+  "block": "goals-and-measures",
+  "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+  "checklist": "sha256:1faf204185ba28046bd453e32c53da79ae0a5a110221e1b9a414a375ee80d2ad",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Every goal has one or two measures, each with a Baseline (38%, 4.2, 12%, 6.1, 58%) and a Target 2027."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The target column header reads 'Target 2027'."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Status shows words On track, At risk, Behind next to distinct icons (plus, exclamation, minus)."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Each progress bar has its value printed as text to the right of the track (55%, 41%, 22%, 64%, 35%)."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews); measures carry units, e.g. 'Cost to serve, % of sales', 'Average delivery time, days'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals with two, one and two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The table ties each goal to measures, baseline, target and progress, not headline figures or a scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table (numbers are right-aligned anyway)."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table; no decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline dividers between goal groups, no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; no values missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings and unit-bearing measure names make clear what each value is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms (Baseline, Target 2027, On track)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category is very long; the longest measure fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The in-table progress bars have no category labels beside them; the measure names sit in a separate left column."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the '%' sign; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS bars; progress values are right of tracks anyway."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; values are small."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Progress percentages dark on white."
+      }
+    },
+    "consulting": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Each goal has measures with Baseline and Target 2027 values."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "Header 'Target 2027'."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "On track, At risk, Behind written beside differently shaped icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Percentages printed right of every bar."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Outcome goals and unit-bearing measures, e.g. 'Crew rating, out of 10'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, at most two measures each."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Goal to measure to target structure, not a KPI row or scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white; grey headers about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings and measure names are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside the in-table bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '%'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white about 5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages on white."
+      }
+    },
+    "editorial": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "All goals have measures with Baseline and Target 2027."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "'Target 2027' header."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Words On track, At risk, Behind with plus, exclamation, minus icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Percent values printed outside the rust bars."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Outcome goals; measures with units."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, two/one/two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Goal-to-measure mapping with targets."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; brown-grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear headings and measure names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '%'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey headings on cream above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages on cream."
+      }
+    },
+    "midnight": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Each goal has measures with Baseline and Target 2027."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "'Target 2027' header."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Words On track/At risk/Behind next to teal, amber and red shaped icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Percentages printed right of tracks."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Outcome goals; measures with units."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, at most two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Goal to measure to target table."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy; grey-blue headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear headings and measure names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '%'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue headings on dark navy above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on dark navy."
+      }
+    },
+    "neutral": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Every goal has measures with baseline and target."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "'Target 2027' header."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Status words with icons of different shapes."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Percent values printed right of each bar."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Outcome goals; unit-bearing measures."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, at most two measures each."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Goal-measure-target structure."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white; grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear headings and measure names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '%'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages on white."
+      }
+    },
+    "technical": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Each goal has measures with Baseline and Target 2027."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "'Target 2027' header."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "On track, At risk, Behind in words with plus, exclamation and minus icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Percentages outside tracks."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Outcome goals; unit-bearing measures."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, two/one/two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Goal-measure-target table."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on near-white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear headings and measure names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '%'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on near-white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages on near-white."
+      }
+    }
+  }
+}

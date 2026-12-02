@@ -1,0 +1,768 @@
+{
+  "block": "risk-register",
+  "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
+  "checklist": "sha256:2696c7c01f439dcfb87ef49c232ee6cf8b0f33e66f3825269da88f715e356278",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk is event plus cause and consequence, e.g. 'Supplier misses dates, so two stores open late'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Rating column holds the words High, Medium, Medium, Low in tags."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each row names one team: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses are concrete actions, e.g. 'Order shelving from a second supplier', 'Pay a bonus to crews who finish training'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns run Risk, Rating, Owner, Response left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Rows go High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks, under the limit of eight."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "It is a table of owner and response per risk, no likelihood-impact grid."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table and no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table (text is left-aligned anyway)."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows divided by hairlines and padding; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings Risk, Rating, Owner, Response name what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms High/Medium/Low and team names used throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header labels slate on white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one word: High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag renders on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are adjectives describing the rating."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not identified as a GOV.UK-style tag; the one-word labels are capitalised normally anyway."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Rating is spelled out in the tag text, not only its fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags (they do align with the first line of each row)."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags share the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue for High; slate bold text on pale grey for Medium and Low, large bold text above 3:1."
+      }
+    },
+    "consulting": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Event, cause and consequence in each, e.g. 'The app fails at launch, so orders are lost'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low in words."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per row: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Concrete actions such as 'Test the app in two stores for a month first'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner, Response left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High first, then Medium twice, then Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Table of owners and responses, no matrix."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table; no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules and padding only; no empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute; nothing missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white; grey headers about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white about 5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line tags."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium, Low are adjectives."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words carry the rating."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags are the same grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue for High; dark bold text on light grey; grey Low text is bold and large, above 3:1."
+      }
+    },
+    "editorial": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk has cause and consequence, e.g. 'Sales miss target, so the board delays Benelux'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Words High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per risk."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Concrete responses such as 'Report sales weekly and agree a fallback in March'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Owner and response table, not a matrix."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rows only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; brown-grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings name contents."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey headers on cream above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line tags."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Adjective ratings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Rating is in the words."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags share the same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust for High; dark text on beige for Medium; muted Low text is bold and large, above 3:1."
+      }
+    },
+    "midnight": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Event, cause, consequence in each risk, e.g. 'Crews quit mid-training, so stores run short'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low as words in pills."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per row."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Concrete actions such as 'Pay a bonus to crews who finish training'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner, Response left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Table of who acts and how."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on dark navy; grey-blue headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue headers on dark navy above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line pills."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Adjective ratings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Rating written in each pill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills share the same dark slate fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on bright blue for High; white on slate for Medium; grey on dark for Low is bold, above 3:1."
+      }
+    },
+    "neutral": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk states cause and consequence, e.g. 'The app fails at launch, so orders are lost'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Words High, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per risk."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Concrete responses like 'Test the app in two stores for a month first'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Owner and response table."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line pills."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Adjective ratings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Rating spelled in text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills same pale grey."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue for High; dark bold on pale grey; Low grey bold above 3:1."
+      }
+    },
+    "technical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk has event, cause and consequence, e.g. 'Supplier misses dates, so two stores open late'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low in words."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per risk."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Concrete actions such as 'Order shelving from a second supplier'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Table of who acts and how."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on near-white above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line tags."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Adjective ratings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Rating in the words."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags share the same fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy for High; dark bold on pale grey for Medium; Low grey bold above 3:1."
+      }
+    }
+  }
+}
