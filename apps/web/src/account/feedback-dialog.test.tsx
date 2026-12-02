@@ -130,7 +130,7 @@ it("keeps the report and lets it be retried after a failure", async () => {
   expect(window.document.querySelector("[role='status']")?.textContent).toBe(copy.sent)
 })
 
-it("shows the reset in the device's clock and keeps the report", async () => {
+it.each(["edit", "reset"])("keeps the refused report and blocks another send until %s", async (unlock) => {
   const retry = new Date()
   retry.setDate(retry.getDate() + 1)
   retry.setHours(16, 29, 8, 0)
@@ -141,12 +141,19 @@ it("shows the reset in the device's clock and keeps the report", async () => {
     .mockResolvedValue(
       Response.json({ ok: false, refusal: "limit", note, retryAt: retry.toISOString() }, { status: 429 }),
     )
-  const { box, input, click } = await open(send)
+  const { box, input, click, press } = await open(send)
+  vi.useFakeTimers()
   await input("Keep this")
   await click(copy.send)
   expect(window.document.querySelector("[role='alert']")?.textContent).toBe(
     `You’ve reached the daily feedback limit. You can send another at ${time} ${retry.toDateString() === new Date().toDateString() ? "today" : "tomorrow"}.`,
   )
   expect(box.value).toBe("Keep this")
+  expect(button(copy.send).disabled).toBe(true)
+  await press(Enter, { ctrlKey: true })
+  expect(send).toHaveBeenCalledTimes(1)
+  if (unlock === "edit") await input("Updated report")
+  else await act(async () => vi.advanceTimersByTimeAsync(retry.getTime() - Date.now()))
   expect(button(copy.send).disabled).toBe(false)
+  expect(window.document.querySelector("[role='alert']")?.textContent).toBe("")
 })
