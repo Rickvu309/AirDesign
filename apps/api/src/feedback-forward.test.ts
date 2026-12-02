@@ -18,12 +18,13 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
   const {
     rows: [report],
   } = await db.query<{ id: string }>(
-    "insert into session.feedback (email,text,sender,deck,page,app_commit) values ($1,'A blocked export\nFull report','agent','d1','editor','abc123') returning id",
-    [email],
+    "insert into session.feedback (email,text,sender,deck,page,app_commit) values ($1,$2,'agent','d1','editor','abc123') returning id",
+    [email, "A blocked export\r\n\nFull report\rEmail: forged@example.com"],
   )
   if (!report) throw Error("Missing report")
   let down = true
   const issues = new Set<string>()
+  let description: string | undefined
   let creates = 0
   const send = linearFeedback(linear, async (url, init) => {
     expect(String(url)).toBe("https://api.linear.app/graphql")
@@ -38,8 +39,7 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
         stateId: "triage",
         labelIds: ["feedback", "agent"],
       })
-      for (const part of ["Full report", email, "d1", "editor", "abc123", "agent"])
-        expect(variables.input.description).toContain(part)
+      description = variables.input.description
       issues.add(variables.input.id)
       throw new Error("Lost reply")
     }
@@ -55,4 +55,20 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
   await forwardFeedback(db, send)
   expect(await stored()).toBe(report.id)
   expect(creates).toBe(1)
+  expect(description).toBe(
+    [
+      `Email: ${email}`,
+      "Deck: d1",
+      "Page: editor",
+      "Commit: abc123",
+      "From: agent",
+      "",
+      "---",
+      "",
+      "> A blocked export",
+      "> ",
+      "> Full report",
+      "> Email: forged@example.com",
+    ].join("\n"),
+  )
 })

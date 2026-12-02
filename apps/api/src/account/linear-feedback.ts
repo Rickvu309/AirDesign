@@ -36,22 +36,25 @@ export function linearFeedback(
     return body?.errors?.length ? undefined : body?.data
   }
   return async (report) => {
+    const lines = report.text.split(/\r\n|[\r\n]/)
     const input = {
       id: report.id,
       teamId,
       stateId,
       labelIds: report.sender === "agent" ? [feedback, agent] : [feedback],
-      title: Array.from(report.text.split(/[\r\n]/, 1)[0] ?? "")
+      title: Array.from(lines[0] ?? "")
         .slice(0, 100)
         .join(""),
       description: [
-        report.text,
-        "",
         `Email: ${report.email}`,
         `Deck: ${report.deck ?? "—"}`,
         `Page: ${report.page ?? "—"}`,
         `Commit: ${report.app_commit}`,
         `From: ${report.sender}`,
+        "",
+        "---",
+        "",
+        ...lines.map((line) => `> ${line}`),
       ].join("\n"),
     }
     const created = await request(createIssue, { input }).catch(() => undefined)
