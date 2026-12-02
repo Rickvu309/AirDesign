@@ -15,6 +15,7 @@ import { CLIENT_CAPABILITIES_META_KEY, PROTOCOL_VERSION_META_KEY } from "@modelc
 import { Client } from "pg"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { staleTurn } from "./aira/aira.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { createSignals } from "./signals/signals.js"
 import { Replay } from "./testing/aira-replay.js"
@@ -30,6 +31,7 @@ const mails: Mail[] = []
 const fetch = vi.fn<typeof globalThis.fetch>()
 let base = ""
 let clock = wednesday
+let model = "test-sonnet"
 let admin = new Client()
 let close = async () => {}
 
@@ -55,7 +57,9 @@ beforeAll(async () => {
       on: true,
       key: "test-key-not-real",
       secret,
-      model: "test-sonnet",
+      get model() {
+        return model
+      },
       transport: async (...args) => {
         clock += 137
         return replay.transport(...args)
@@ -75,6 +79,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   clock = wednesday
+  model = "test-sonnet"
   fetch.mockReset().mockImplementation(async () => new Response())
   vi.stubGlobal("fetch", fetch)
 })
@@ -165,7 +170,6 @@ it("counts the first waitlist join across concurrent requests", async () => {
 })
 
 function turn(cookie: string) {
-  replay.play({ name: "turn.sse" })
   return post(
     airaRoutes.turn,
     cookie,
@@ -178,6 +182,7 @@ function turn(cookie: string) {
 
 it("captures the committed Aira charge, elapsed time, outcome and model", async () => {
   const email = "turn@example.com"
+  replay.play({ name: "turn.sse" })
   const reply = await turn(await sign(email))
   expect(reply.status).toBe(200)
   expect(reply.text).toContain('"type":"end","ok":true')
@@ -185,6 +190,41 @@ it("captures the committed Aira charge, elapsed time, outcome and model", async 
     { outcome: "settled", cost_cents: 0.1904, latency_ms: 137, model: "test-sonnet" },
   ])
   expect(JSON.stringify(fetch.mock.calls)).not.toContain("Private prompt")
+})
+
+it("reports a stale turn once with its original model even when its stream later settles", async () => {
+  const email = "stale-turn@example.com"
+  const cookie = await sign(email)
+  replay.play({ name: "turn.sse", holdAfter: 2 }, { name: "turn.sse" })
+  const reached = replay.hold()
+  const first = turn(cookie)
+  try {
+    await reached
+    events("aira_turn_completed", email, [])
+    clock = wednesday + staleTurn
+    model = "replacement-sonnet"
+    expect((await turn(cookie)).text).toContain('"type":"end","ok":true')
+  } finally {
+    replay.release()
+    await first
+  }
+  const { rows } = await admin.query<{ outcome: string; charged: string; ceiling: string }>(
+    "select outcome, charged, ceiling from session.aira_turn where email = $1 order by started",
+    [email],
+  )
+  const [dropped, settled] = rows
+  expect(rows).toHaveLength(2)
+  expect(dropped).toMatchObject({ outcome: "dropped", charged: dropped?.ceiling })
+  expect(settled).toMatchObject({ outcome: "settled", charged: "1904000" })
+  events("aira_turn_completed", email, [
+    {
+      outcome: "dropped",
+      cost_cents: Number(dropped?.charged) / 10_000_000,
+      latency_ms: staleTurn,
+      model: "test-sonnet",
+    },
+    { outcome: "settled", cost_cents: 0.1904, latency_ms: 137, model: "replacement-sonnet" },
+  ])
 })
 
 it("counts a refused allowance without counting a turn", async () => {

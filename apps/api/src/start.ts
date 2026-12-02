@@ -46,6 +46,7 @@ session.on("error", () => undefined)
 deck.on("error", () => undefined)
 const listen = new DeckListen(listenUrl)
 const originals = r2 === undefined ? undefined : new R2OriginalStore(r2)
+const track = createSignals({ ...signals, secret: aira.secret })
 const server = createApi({
   ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
   session,
@@ -62,7 +63,7 @@ const server = createApi({
   ...(smokeToken === undefined ? {} : { smokeToken }),
   ...(forwardSecret === undefined ? {} : { forwardSecret }),
   aira: { ...aira, transport: anthropicTransport() },
-  track: createSignals({ ...signals, secret: aira.secret }),
+  track,
   ...(compareFontLayout
     ? {
         recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),
@@ -101,10 +102,13 @@ function stop(): void {
   const force = setTimeout(() => {
     process.exit(0)
   }, 5000)
-  server.close()
-  for (const socket of sockets) socket.destroy()
-  void listen
-    .close()
+  void track
+    .drain()
+    .then(() => {
+      server.close()
+      for (const socket of sockets) socket.destroy()
+      return listen.close()
+    })
     .then(() => session.end())
     .then(() => deck.end())
     .then(() => {

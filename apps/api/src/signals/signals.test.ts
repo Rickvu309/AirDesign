@@ -23,6 +23,7 @@ const events = [
 ] satisfies readonly Signal[]
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -76,4 +77,37 @@ it("does nothing without a project key", () => {
   vi.stubGlobal("fetch", fetch)
   createSignals({ secret })(email, { event: "signed_up", properties: {} })
   expect(fetch).not.toHaveBeenCalled()
+})
+
+it("waits during shutdown for in-flight sends and finishes as soon as they do", async () => {
+  vi.useFakeTimers()
+  let reply = () => {}
+  const sending = new Promise<Response>((resolve) => {
+    reply = () => resolve(new Response())
+  })
+  vi.stubGlobal("fetch", vi.fn<typeof globalThis.fetch>().mockReturnValue(sending))
+  const signals = createSignals({ key, secret })
+  expect(signals(email, { event: "signed_up", properties: {} })).toBeUndefined()
+  const finished = vi.fn()
+  const drained = signals.drain().then(finished)
+  await vi.advanceTimersByTimeAsync(1_999)
+  expect(finished).not.toHaveBeenCalled()
+  reply()
+  await drained
+  expect(finished).toHaveBeenCalledOnce()
+  expect(vi.getTimerCount()).toBe(0)
+})
+
+it("finishes waiting at two seconds when a send never settles", async () => {
+  vi.useFakeTimers()
+  vi.stubGlobal("fetch", vi.fn<typeof globalThis.fetch>().mockReturnValue(new Promise<Response>(() => {})))
+  const signals = createSignals({ key, secret })
+  signals(email, { event: "signed_up", properties: {} })
+  const finished = vi.fn()
+  const drained = signals.drain().then(finished)
+  await vi.advanceTimersByTimeAsync(1_999)
+  expect(finished).not.toHaveBeenCalled()
+  await vi.advanceTimersByTimeAsync(1)
+  expect(finished).toHaveBeenCalledOnce()
+  await drained
 })
