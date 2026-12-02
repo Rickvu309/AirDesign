@@ -125,11 +125,11 @@ export default async function drive(kit) {
   await page.goto(`${siteOrigin}/sign-in`)
   await page.getByLabel("Email").fill("a@b")
   await page.getByRole("button", { name: "Continue with email" }).click()
-  await expect(page.getByRole("alert")).toHaveText("Enter an email address, like name@example.com.")
+  await expect(page.getByRole("alert")).toHaveText("Use an email like me@example.com.")
   await askForEmail(page, siteOrigin, address)
   const code = await codeEntry(page)
   await code.pressSequentially("000000")
-  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText(/^That code didn't work/)
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText("Code didn't work. Try the latest.")
   await expect(code).toHaveValue("")
   note(
     "an address the API would refuse is refused on the page with how to fix it, not a connection fault; a refused code leaves the field empty to retype",
