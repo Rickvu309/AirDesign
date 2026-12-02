@@ -26,14 +26,23 @@ export const packagesFor = (changed) =>
 export const testsFor = ({ map, related, inventory, changed, seconds = {}, distance = () => 0, blockScope }) => {
   const reach = unitTestsIn(map.unitTests, inventory)
   const reached = new Set(reach.filter((file) => qualityCardTestIn(file, blockScope)))
-  const weight = (file) => secondsPerFile + (seconds[file] ?? 0) / 2
-  const mustRun = [...new Set([...changed, ...map.readers])].filter((file) => reached.has(file))
-  const near = map.unitTests === "all" ? [] : related.filter((file) => reached.has(file) && !mustRun.includes(file))
-  const files = [...mustRun]
+  const weight = (file) => secondsPerFile + (seconds[file] ?? Number.POSITIVE_INFINITY) / 2
+  const mandatory = new Set(changed.filter((file) => reached.has(file)))
+  const readers = new Set(map.readers)
+  const candidates = [...new Set([...readers, ...(map.unitTests === "all" ? [] : related)])].filter(
+    (file) => reached.has(file) && !mandatory.has(file) && weight(file) <= unitSecondsBudget,
+  )
+  const files = [...mandatory]
   let spent = files.reduce((sum, file) => sum + weight(file), 0)
-  const ranked = near.toSorted((a, b) => distance(a) - distance(b) || weight(a) - weight(b) || a.localeCompare(b))
+  const ranked = candidates.sort(
+    (a, b) =>
+      Number(readers.has(b)) - Number(readers.has(a)) ||
+      distance(a) - distance(b) ||
+      weight(a) - weight(b) ||
+      a.localeCompare(b),
+  )
   for (const file of ranked) {
-    if (spent + weight(file) > unitSecondsBudget) break
+    if (spent + weight(file) > unitSecondsBudget) continue
     files.push(file)
     spent += weight(file)
   }
@@ -256,7 +265,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           inventory,
           changed: plan.changed,
           blockScope,
-          seconds: related.length === 0 ? {} : estimatedSeconds(root),
+          seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(root) : {},
           distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
         })
         left = ciAlsoRuns(map, tests.length, reach)
