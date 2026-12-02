@@ -4,6 +4,7 @@ import { plotted } from "../plotted-property.js"
 import { rampFill, rampSteps } from "../ramps.js"
 import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { none as flat, tableGrid } from "./table.js"
 
 const rules = blockRules({
   ...counts({ most: 12, perCell: 3 }),
@@ -16,7 +17,6 @@ const rules = blockRules({
 })
 const impacts = ["Catastrophic", "Significant", "Moderate", "Limited", "Minor"]
 const bands = [...rampSteps].reverse()
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const [lightest, , middle, , strongest] = rampSteps
 const zoneSteps = { Monitor: lightest, Review: middle, Act: strongest }
 const zones = ["Monitor", "Review", "Act"] as const
@@ -87,21 +87,29 @@ export const riskMatrix = defineBlock({
         )
       cells.set(at, there)
     }
-    const grid: LayoutFrame = {
-      type: "frame",
+    const grid = tableGrid({
       name: "Risk grid",
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "grid",
-          columns: ["hug", ...rampSteps.map(() => ({ fr: 1 }))],
-          rows: [...rampSteps.map(() => ({ fr: 1 })), "hug"],
-          gap: "{space.050}",
-          padding: flat,
-        },
-      },
-      children: [
-        ...bands.flatMap((impact, row) => [
+      sizing: { w: "fill", h: "fill" },
+      columns: ["hug", ...rampSteps.map(() => ({ fr: 1 }))],
+      rows: [...rampSteps.map(() => ({ fr: 1 })), "hug"],
+      gap: "{space.050}",
+      cells: (row) => {
+        const impact = bands[row]
+        if (impact === undefined)
+          return rampSteps.map((likelihood) =>
+            kit.part(
+              "label",
+              {
+                name: `Likelihood: ${String(likelihood)}`,
+                text: String(likelihood),
+                align: "center",
+                size: "caption",
+                emphasis: "muted",
+              },
+              { cell: { row, col: likelihood }, sizing: { w: "fill", h: "hug" } },
+            ),
+          )
+        return [
           {
             type: "frame",
             name: `Impact band: ${String(impact)}`,
@@ -146,22 +154,9 @@ export const riskMatrix = defineBlock({
               { cell: { row, col: likelihood } },
             )
           }),
-        ]),
-        ...rampSteps.map((likelihood) =>
-          kit.part(
-            "label",
-            {
-              name: `Likelihood: ${String(likelihood)}`,
-              text: String(likelihood),
-              align: "center",
-              size: "caption",
-              emphasis: "muted",
-            },
-            { cell: { row: bands.length, col: likelihood }, sizing: { w: "fill", h: "hug" } },
-          ),
-        ),
-      ],
-    }
+        ]
+      },
+    })
     return chartFrame(
       "Risk matrix",
       "{layout.region.riskMatrix.w}",

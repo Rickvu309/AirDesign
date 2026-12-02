@@ -1,5 +1,6 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { tableGrid } from "./table.js"
 
 export type CardRow = {
   readonly name: string
@@ -7,7 +8,6 @@ export type CardRow = {
   readonly close?: boolean
 }
 
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const edge = "{inset.card}"
 
 export function cardColumns(
@@ -37,28 +37,37 @@ export function cardColumns(
       { cell: { row: 0, col: colOf(at), rowSpan: rows.length }, sizing: { w: "fill", h: "fill" } },
     ),
   )
-  const slots = rows.flatMap(({ name: row, cells, close = false }, at) =>
-    keys.map((key, column): Child => ({
-      type: "frame",
-      name: `${row} in ${key}`,
-      props: {
-        cell: { row: at, col: colOf(column) },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "column",
-          gap: "{gap.related}",
-          padding: {
-            t: at === 0 ? edge : close ? "{gap.related}" : "{gap.group}",
-            r: edge,
-            b: at === rows.length - 1 ? edge : 0,
-            l: edge,
+  const grid = tableGrid({
+    name,
+    columns,
+    rows: rows.map(() => "hug"),
+    sizing: { w: "fixed", h: "hug" },
+    cells: (at) => {
+      const entry = rows[at]
+      if (entry === undefined) return []
+      const { name: row, cells, close = false } = entry
+      return keys.map((key, column): Child => ({
+        type: "frame",
+        name: `${row} in ${key}`,
+        props: {
+          cell: { row: at, col: colOf(column) },
+          sizing: { w: "fill", h: "fill" },
+          layout: {
+            mode: "column",
+            gap: "{gap.related}",
+            padding: {
+              t: at === 0 ? edge : close ? "{gap.related}" : "{gap.group}",
+              r: edge,
+              b: at === rows.length - 1 ? edge : 0,
+              l: edge,
+            },
+            align: "top-left",
           },
-          align: "top-left",
         },
-      },
-      children: cells[column] ?? [],
-    })),
-  )
+        children: cells[column] ?? [],
+      }))
+    },
+  })
   const arrows = joined
     ? keys
         .slice(1)
@@ -71,19 +80,11 @@ export function cardColumns(
         )
     : []
   return {
-    type: "frame",
-    name,
+    ...grid,
     props: {
       box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns,
-        rows: rows.map(() => "hug" as const),
-        gap: 0,
-        padding: none,
-      },
+      ...grid.props,
     },
-    children: [...cards, ...slots, ...arrows],
+    children: [...cards, ...grid.children, ...arrows],
   }
 }
