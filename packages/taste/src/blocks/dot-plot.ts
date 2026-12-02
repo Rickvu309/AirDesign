@@ -10,8 +10,19 @@ import {
   counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
+import { fixedFacts } from "../fixed-facts.js"
+import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { chartHeader, digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
+import {
+  axisTicks,
+  chartHeader,
+  digitsOf,
+  focusMeaning,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 
@@ -107,6 +118,8 @@ export const dotPlot = defineBlock({
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
     const low = Math.min(...values)
     const high = Math.max(...values)
+    const ticks = niceTicks(values, false)
+    const axisAt = shownRows.length - fixedFacts.half
     const joinFrom = kit.number("{layout.region.dotPlot.joinFromShare}")
     const span = high > low ? high - low : 1
     const digits = digitsOf(values)
@@ -253,7 +266,18 @@ export const dotPlot = defineBlock({
                 sizing: { w: "fixed", h: "hug" },
                 layout: { mode: "column", gap: 0, padding: none, align: "top-right" },
               },
-              children: shownRows.map(([name], at) => nameOf(name, keys[at]!, density, kit)),
+              children: [
+                ...shownRows.map(([name], at) => nameOf(name, keys[at]!, density, kit)),
+                {
+                  type: "frame",
+                  name: "Axis tick space",
+                  props: {
+                    box: { x: 0, y: 0, w: 0, h: pitches[density], rotation: 0, flipH: false, flipV: false },
+                    sizing: { w: "fill", h: "fixed" },
+                  },
+                  children: [],
+                },
+              ],
             },
             {
               type: "frame",
@@ -262,12 +286,25 @@ export const dotPlot = defineBlock({
                 sizing: { w: "fill", h: "fill" },
                 layout: {
                   mode: "plot",
-                  x: { kind: "linear", min: low, max: high > low ? high : low + 1 },
-                  y: { kind: "band", count: shownRows.length, share: 1 },
+                  x: { kind: "linear", min: ticks.low, max: ticks.high },
+                  y: { kind: "band", count: shownRows.length + 1, share: 1 },
                   padding: none,
                 },
               },
-              children: [...marks, ...names],
+              children: [
+                ...marks,
+                ...names,
+                kit.part("value-axis", {
+                  side: "bottom",
+                  at: axisAt,
+                  spacing: "close",
+                  emphasis: "muted",
+                  ticks: axisTicks({ ...ticks, printed: ticks.printed.map((tick) => tick + suffix) }),
+                  baseline: "muted",
+                  baselineName: "Value axis",
+                  baselineAlign: "before",
+                }),
+              ],
             },
           ],
         },
