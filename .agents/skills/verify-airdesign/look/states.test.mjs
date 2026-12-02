@@ -42,22 +42,30 @@ describe("states", () => {
 
   it("selects states with a star", () => {
     expect(matching("agent-*").map((state) => state.name)).toEqual([
+      "agent-connection-lost",
+      "agent-cut-off",
       "agent-malformed",
       "agent-not-offered",
       "agent-off",
       "agent-out-of-usage",
+      "agent-overloaded",
       "agent-retried",
+      "agent-turn-open",
     ])
   })
 
   it("walks each journey once for all of its states", () => {
     const grouped = units(matching("agent-*"))
     expect(grouped.map((unit) => unit.states.map((state) => state.name))).toEqual([
+      ["agent-connection-lost"],
+      ["agent-cut-off"],
       ["agent-malformed"],
       ["agent-not-offered"],
       ["agent-off"],
       ["agent-out-of-usage"],
+      ["agent-overloaded"],
       ["agent-retried"],
+      ["agent-turn-open"],
     ])
   })
 

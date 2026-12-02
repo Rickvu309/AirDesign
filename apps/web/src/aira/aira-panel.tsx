@@ -338,11 +338,7 @@ export function AiraPanel({
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
                   onRetry={
-                    index === chat.exchanges.length - 1 &&
-                    retryable(exchange) &&
-                    !working &&
-                    !undoing &&
-                    blocked === undefined
+                    index === chat.exchanges.length - 1 && retryable(exchange) && !busy && blocked === undefined
                       ? retry
                       : undefined
                   }

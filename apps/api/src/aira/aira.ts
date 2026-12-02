@@ -30,7 +30,7 @@ import { withAddress } from "../account/account.js"
 import type { Closing, Followed } from "./aira-closing.js"
 import { admit } from "../account/admit.js"
 import { lockedLog, writeLog } from "../account/caller-log.js"
-import { play, type AiraEvent, type Counts, type Played, type Reported } from "./aira-stream.js"
+import { overloaded, play, type AiraEvent, type Counts, type Played, type Reported } from "./aira-stream.js"
 import type { Sql } from "../platform/pool.js"
 import { accountId, type Track } from "../signals/signals.js"
 
@@ -118,7 +118,12 @@ export type AiraLine =
       readonly content: readonly ReplyBlock[]
       readonly usage: WeekUsage
     }
-  | { readonly type: "end"; readonly ok: false; readonly refusal: "dropped" | "unavailable"; readonly usage: WeekUsage }
+  | {
+      readonly type: "end"
+      readonly ok: false
+      readonly refusal: "dropped" | "unavailable" | "overloaded"
+      readonly usage: WeekUsage
+    }
 
 export type AiraStream = { readonly status: 200; readonly lines: AsyncIterable<AiraLine> }
 
@@ -296,7 +301,7 @@ async function* answered(
       ? yield* play(opened.events)
       : stopped
         ? { kind: "dropped", started: null }
-        : { kind: "released" }
+        : { kind: "released", refusal: overloaded(opened.status, opened.type) ? "overloaded" : "unavailable" }
     const ended = host.now()
     let closed: ClosedTurn
     if (played.kind === "settled") closed = await settleTurn(host.db, account, id, "settled", played.counts, ended)
@@ -321,7 +326,7 @@ async function* answered(
       yield { type: "end", ok: true, stop: played.stop, content: played.content, usage }
       return
     }
-    yield { type: "end", ok: false, refusal: played.kind === "dropped" ? "dropped" : "unavailable", usage }
+    yield { type: "end", ok: false, refusal: played.refusal ?? "dropped", usage }
   } finally {
     await followed.done()
   }

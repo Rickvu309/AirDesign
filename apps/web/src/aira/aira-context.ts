@@ -6,15 +6,26 @@ import {
   type ModelMessage,
   type ToolAnswer,
 } from "@airdesign/catalog"
+import { cappedScreenshots } from "@/aira/aira-answers"
 
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 
 const resultTooLarge = "This tool result was too large to send. Read the deck in smaller pieces."
+export const continueRequest =
+  "Continue the request from where you left off. Keep completed edits and resend any unfinished tool call with its full input."
+
+export function userMessage(given: readonly ToolAnswer[], text: string | undefined): ModelMessage {
+  const answers = cappedScreenshots(given)
+  if (answers.length === 0) return { role: "user", content: text ?? "" }
+  return { role: "user", content: text === undefined ? answers : [...answers, { type: "text", text }] }
+}
 
 function hasInstructions(message: ModelMessage): boolean {
   return (
     message.role === "user" &&
-    (typeof message.content === "string" || message.content.some((block) => block.type === "text"))
+    (typeof message.content === "string"
+      ? message.content !== continueRequest
+      : message.content.some((block) => block.type === "text" && block.text !== continueRequest))
   )
 }
 

@@ -4,7 +4,7 @@ import { cn } from "@/lib/class-names"
 import { servedFontAlias } from "@airdesign/fonts"
 import { fontsFor } from "@airdesign/render"
 import { useEffect, type ReactNode } from "react"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { PopoverContent } from "@/components/ui/popover"
 import {
   ChainOfThought,
@@ -20,7 +20,7 @@ import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import { replyPieces, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -35,6 +35,7 @@ const cardClass =
   "flex flex-col gap-3 rounded-xl bg-white p-3.5 shadow-[0px_0px_0px_1px_var(--line),0px_1px_2px_var(--black-5)]"
 const cardTitle = "text-[length:var(--type-dense)] leading-ui-tight font-semibold text-foreground"
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
+const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
 
 function segments(exchange: AiraExchange): Segment[] {
   const found: Segment[] = [{ from: "user", text: exchange.asked }]
@@ -299,14 +300,25 @@ function CountryCard() {
   )
 }
 
-function LimitCard({ resets }: { resets: string | undefined }) {
+function LimitCard({ resets, edits }: { resets: string | undefined; edits: string }) {
   return (
     <div className={cardClass}>
       <span className="flex items-center gap-2">
         <LimitMark />
         <span className={cardTitle}>{productCopy.usageLimitTitle}</span>
       </span>
-      {resets === undefined ? null : <p className={cardBody}>{airaLimitBodyOn(resetsWhen(resets))}</p>}
+      <p className={cardBody}>{resets === undefined ? edits : `${edits} ${airaLimitBodyOn(resetsWhen(resets))}`}</p>
+      <span className="flex items-center">
+        <a
+          href={settingsPaths.usage}
+          className={buttonVariants({
+            variant: "ghost",
+            className: `${cardButton} focus-visible:ring-2 focus-visible:ring-ring`,
+          })}
+        >
+          {airaCopy.viewUsage}
+        </a>
+      </span>
     </div>
   )
 }
@@ -321,7 +333,21 @@ function cardOf(
   onNewChat: (() => void) | undefined,
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
-  if (exchange.end === "out-of-usage") return <LimitCard resets={resets} />
+  const interruption = interrupted[exchange.end]
+  if (interruption !== undefined || exchange.end === "out-of-usage") {
+    const uncertain = exchange.steps.some((step) => step.kind === "tool" && step.refusal === "unreached")
+    const edits = uncertain ? airaCopy.editsUnconfirmed : undoable ? airaCopy.editsKept : airaCopy.noEdits
+    if (interruption === undefined) return <LimitCard resets={resets} edits={edits} />
+    return (
+      <FailedCard
+        title={interruption.title}
+        body={interruption.hint === "" ? edits : `${edits} ${interruption.hint}`}
+        action={exchange.end === "cut-off" ? airaCopy.continueReply : airaCopy.retry}
+        onUndo={undefined}
+        onRetry={onRetry}
+      />
+    )
+  }
   if (exchange.end === "country") return <CountryCard />
   if (exchange.end === "off") {
     return <StuckCard title={airaCopy.offTitle} body={airaCopy.offBody} changed={undoable} onUndo={onUndo} />
@@ -389,12 +415,12 @@ function endingOf(
   const note = undoNoteOf(exchange)
   const card = cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
   if (card !== null) {
-    return note === null ? (
-      card
-    ) : (
+    const undoBelow = undoable && (interrupted[exchange.end] !== undefined || exchange.end === "out-of-usage")
+    return (
       <>
         {card}
         {note}
+        {undoBelow ? <UndoLink onUndo={undoOffer} /> : null}
       </>
     )
   }
@@ -444,7 +470,11 @@ export function refusedLast(steps: readonly AiraStep[]): boolean {
 }
 
 export function retryable(exchange: AiraExchange): boolean {
-  return exchange.end === "failed" || (exchange.end === "done" && refusedLast(exchange.steps))
+  return (
+    exchange.end === "failed" ||
+    interrupted[exchange.end] !== undefined ||
+    (exchange.end === "done" && refusedLast(exchange.steps))
+  )
 }
 
 export function ExchangeView({

@@ -64,6 +64,8 @@ Bounds: one edit call, one Stop, one next ask or one Try again after a failed ne
 
 The model omits waiting on a turn-rate refusal. A refusal has no model call in flight and leaves the deck alone. The browser loop tests stop during the wait and confirm that Aira closes the run that already landed.
 
+The model also omits turns capped by `max_tokens`. The browser loop tests cover two consecutive continuations, the cutoff after a third capped turn, and restarting the count after a complete tool turn. The stream parser tests check that an incomplete tool input is discarded.
+
 Known gaps in the replay:
 
 - `closeRuns` in `apps/web/src/aira/aira-loop.ts` can swallow a failed `stop_run` and let the ask resolve while the run is still live. `Close` models an acknowledged stop. This path dates to 786ef5ba0.

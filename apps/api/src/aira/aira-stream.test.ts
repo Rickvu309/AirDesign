@@ -105,6 +105,28 @@ describe("play relays one model turn", () => {
     })
   })
 
+  it("keeps whole calls and omits partial calls from a reply cut off at max_tokens", async () => {
+    const noStop = toolBlock(2, "airdesign_execute", ['{"deck":"airadeck","script":"get()"}']).slice(0, -1)
+    const { seen, played: result } = await played([
+      start,
+      ...toolBlock(0, "airdesign_execute", ['{"deck":"airadeck","script":"get()"}']),
+      ...toolBlock(1, "airdesign_execute", ['{"deck":"airadeck","script":"update(']),
+      ...noStop,
+      ...toolBlock(3, "airdesign_execute", []),
+      { ...stopped, delta: { stop_reason: "max_tokens" } },
+    ])
+    expect(seen).toEqual([
+      { type: "tool", id: "toolu_0", name: "airdesign_execute", input: { deck: "airadeck", script: "get()" } },
+    ])
+    expect(result).toMatchObject({
+      kind: "settled",
+      stop: "max_tokens",
+      content: [
+        { type: "tool_use", id: "toolu_0", name: "airdesign_execute", input: { deck: "airadeck", script: "get()" } },
+      ],
+    })
+  })
+
   it("drops a call to a tool outside the catalog and blocks it does not know, so they are never run or sent back", async () => {
     const { seen, played: result } = await played([
       start,
@@ -132,10 +154,11 @@ describe("play relays one model turn", () => {
       kind: "dropped",
       started: reported,
     })
-    expect((await played(streamEvents("overloaded.sse"))).played).toEqual({ kind: "released" })
+    expect((await played(streamEvents("overloaded.sse"))).played).toEqual({ kind: "released", refusal: "overloaded" })
     const late = { type: "error", error: { type: "overloaded_error", message: "Overloaded" } }
     expect((await played([...streamEvents("tool.sse").slice(0, 4), late])).played).toEqual({
       kind: "dropped",
+      refusal: "overloaded",
       started: { input: 2950, write5m: 0, read: 0 },
     })
   })

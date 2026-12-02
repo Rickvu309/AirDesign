@@ -16,4 +16,9 @@ export const editorRoutes = {
   setAside: "/screens/s49-03-editor-errors-edits-set-aside",
   unreached: "/screens/s49-04-editor-errors-unreached",
   setAsideTooLarge: "/screens/s49-05-editor-errors-edit-set-aside-too-large",
+  agentOverloaded: "/screens/s49-06-editor-errors-agent-overloaded",
+  agentConnectionLost: "/screens/s49-07-editor-errors-agent-connection-lost",
+  agentTurnOpen: "/screens/s49-08-editor-errors-agent-turn-open",
+  agentCutOff: "/screens/s49-09-editor-errors-agent-cut-off",
+  agentOutOfUsage: "/screens/s49-10-editor-errors-agent-out-of-usage",
 } as const
