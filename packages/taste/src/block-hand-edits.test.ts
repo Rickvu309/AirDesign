@@ -83,3 +83,23 @@ describe("a rebuild that moves a typed label to the other side of its mark", () 
     expect(doom.propOf(named(after), "bound")).toEqual(doom.propOf(named(fresh), "bound"))
   })
 })
+
+it("keeps a hand-edited radar name when its profile moves between the key and the plot", () => {
+  const profiles = [
+    ["North", [0, 0, 0, 90, 0, 0]],
+    ["South", [0, 0, 0, 90, 0, 0]],
+  ]
+  const hasKey = (fold: doom.Doom) => layersOf(fold).some((node) => doom.propOf(node, "name") === "Key")
+  const keyed = placed("radar", { profiles })
+  expect(hasKey(keyed)).toBe(true)
+  const giveSpace = [
+    ["North", [72, 82, 78, 88, 78, 73]],
+    ["South", [80, 72, 79, 58, 48, 64]],
+  ]
+  const direct = rebuilt(typedOver(keyed, "South", "South clinic"), { profiles: giveSpace })
+  expect(hasKey(direct)).toBe(false)
+  expect(textsOf(direct)).toContain("South clinic")
+  const keyedAgain = rebuilt(direct, { profiles })
+  expect(hasKey(keyedAgain)).toBe(true)
+  expect(textsOf(keyedAgain)).toContain("South clinic")
+})

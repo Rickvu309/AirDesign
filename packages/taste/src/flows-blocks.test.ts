@@ -79,8 +79,8 @@ describe("radar", () => {
       ],
     })
     expect(chart.has("Key")).toBe(true)
-    expect(chart.text("Key: North").chars).toBe("North")
-    expect(chart.text("Key: South").chars).toBe("South")
+    expect(chart.text("Series: North").chars).toBe("North")
+    expect(chart.text("Series: South").chars).toBe("South")
     for (const [name, dash] of [
       ["North", "solid"],
       ["South", "dash"],
@@ -91,8 +91,6 @@ describe("radar", () => {
     }
     const [dash, gap] = strokeDash(propOf(chart.node("Swatch: South"), "stroke")!)
     expect(chart.at("Swatch: South").w).toBeGreaterThanOrEqual(2 * dash! + gap!)
-    expect(chart.has("Series: North")).toBe(false)
-    expect(chart.has("Series: South")).toBe(false)
     expect(chart.has("Leader: North")).toBe(false)
     expect(chart.has("Leader: South")).toBe(false)
   })
@@ -169,8 +167,6 @@ describe("radar", () => {
       ],
     })
     expect(chart.has("Key")).toBe(true)
-    expect(chart.has("Series: North")).toBe(false)
-    expect(chart.has("Series: South")).toBe(false)
   })
 
   it("refuses out-of-scale scores and excess spokes or profiles", () => {
