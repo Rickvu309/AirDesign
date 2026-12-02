@@ -33,7 +33,6 @@ const defaults = resolveVariables([baseVariables]).variables
 
 function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
   const pixels = (value: Minimum["w"]) => {
-    if (typeof value === "number") return value
     const named = variables[value.slice(1, -1)]
     if (typeof named !== "number") throw new Error(`Minimum box ${value} needs a number`)
     return named

@@ -1,15 +1,5 @@
 import { nodeId, propOf } from "@airdesign/doom"
-import {
-  BlockPropertyError,
-  blockRules,
-  gridMost,
-  list,
-  share,
-  text,
-  type Values,
-  keysOf,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, gridMost, list, share, text, type Values, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
@@ -240,7 +230,7 @@ export const gridOf =
     layout: { mode: "grid", columns, rows: ["hug"], gap, padding: padding(kind) },
   })
 
-export const shared = (shares: readonly number[]): readonly Column[] => shares.map((fr) => ({ fr }))
+export const shared = (shares: readonly (number | `{${string}}`)[]): readonly Column[] => shares.map((fr) => ({ fr }))
 
 export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
   t: 0,
@@ -249,11 +239,7 @@ export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
   l: 0,
 })
 
-const optionRules = blockRules({
-  ...counts({ fewest: 2, most: 5 }),
-  criteriaShare: 0.22,
-  ...counts({ criteriaShareFrom: 3 }),
-})
+const optionRules = counts({ fewest: 2, most: 5, criteriaShareFrom: 3 })
 const marks: Readonly<Record<string, (typeof states)[number]>> = {
   "+": "positive",
   "-": "negative",
@@ -299,7 +285,13 @@ function itemsOf(words: string, kit: Kit): readonly Child[] {
   })
 }
 
-function optionsFrame(block: string, root: string, { rows, widths, focus }: TableProps, kit: Kit): LayoutFrame {
+function optionsFrame(
+  block: string,
+  root: string,
+  { rows, widths, focus }: TableProps,
+  criteriaShare: number,
+  kit: Kit,
+): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, widths, ["Highlight"])
   const options = header.length - 1
   if (options < optionRules.fewest)
@@ -320,7 +312,7 @@ function optionsFrame(block: string, root: string, { rows, widths, focus }: Tabl
       `${block}: focus names no option. Give the recommended option's name from the header row, or "" while no option is recommended.`,
     )
   const counted = Math.max(options, optionRules.criteriaShareFrom)
-  const criteria = (counted * optionRules.criteriaShare) / (1 - optionRules.criteriaShare)
+  const criteria = (counted * criteriaShare) / (1 - criteriaShare)
   const shares = widths.length > 0 ? widths : [criteria, ...header.slice(1).map(() => 1)]
   const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
     type: "frame",
@@ -439,6 +431,7 @@ export function tableBlock(definition: {
 }
 
 export function optionsBlock(definition: {
+  readonly criteriaShare: `{${string}}`
   readonly name: string
   readonly root: string
   readonly need: Need
@@ -461,7 +454,8 @@ export function optionsBlock(definition: {
       "a share for each column; left empty, the criteria take a fifth and the options share the rest equally",
     ),
     variants: [],
-    build: (props, kit) => optionsFrame(definition.name, definition.root, props, kit),
+    build: (props, kit) =>
+      optionsFrame(definition.name, definition.root, props, kit.number(definition.criteriaShare), kit),
     advice:
       "Keep the criteria that decide on this slide, and move the rest to a second table with the options in the same order.",
   })
@@ -472,7 +466,7 @@ export const table = tableBlock({
   root: "Table",
   need: "prove",
   purpose: "Look up exact values.",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.table.minimum.w}" },
   guidance:
     "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide.",
   rows: [

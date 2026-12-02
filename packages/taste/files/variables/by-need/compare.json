@@ -24,6 +24,7 @@
     "layout.region.maturity.h": 360,
     "layout.region.maturity.w": 1216,
     "layout.region.maturityAssessment.nameShare": 2,
+    "layout.region.optionsTable.criteriaShare": 0.22,
     "layout.region.peerLabel.fifth.w": 162,
     "layout.region.peerLabel.quarter.w": 200,
     "layout.region.peerLabel.third.w": 264,

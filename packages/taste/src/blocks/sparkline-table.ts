@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, keysOf, names, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, names, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -128,7 +128,7 @@ export const sparklineTable = defineBlock({
   guidance:
     "Three to eighteen measures, each with its latest value, its change on the period before and a word-sized trend line over the same periods. Give a measure its target to print it and mark the measures that miss it; set better to down when a lower value is better. Group neighbouring measures under a heading, or give them in order of importance. Each line is drawn on its own scale, which the note under the table says. One to four headline figures go to kpi-with-trend; tiles with a larger chart go to kpi-dashboard.",
   layout: "grid",
-  minimum: blockRules({ w: 1152 }),
+  minimum: { w: "{sizing.sparklineTable.minimum.w}" },
   props: {
     periods: names(
       [
@@ -212,7 +212,10 @@ export const sparklineTable = defineBlock({
         "measures",
         "sparkline-table: show at most eighteen measures; keep those that need attention and move the rest to a backup slide with the same columns",
       )
-    const histories = readHistories("sparkline-table", periods, given, { drawTarget: false })
+    const histories = readHistories("sparkline-table", periods, given, {
+      drawTarget: false,
+      headroom: kit.number("{layout.region.measureHistory.headroomShare}"),
+    })
     const groups = readGroups(histories)
     const columns = columnsOf(histories, periods, kit)
     const holder =

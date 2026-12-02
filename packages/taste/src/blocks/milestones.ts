@@ -130,7 +130,7 @@ export const milestones = defineBlock({
       if (own.length === 0) return []
       const rooms = roomsOf(own, span)
       return [
-        roomGrid(under ? "Below" : "Above", rooms, span, (cell) =>
+        roomGrid(under ? "Below" : "Above", rooms, span, kit, (cell) =>
           rooms.map((room, index): LayoutFrame => {
             const mark = own[index]!
             const light = lightOf(focus, mark.label)
@@ -170,7 +170,7 @@ export const milestones = defineBlock({
     }
 
     const places = roomsOf(marks, span)
-    const markers = roomGrid("Markers", places, span, (cell) => [
+    const markers = roomGrid("Markers", places, span, kit, (cell) => [
       {
         type: "frame",
         name: "Rail",

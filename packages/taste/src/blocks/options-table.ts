@@ -3,6 +3,7 @@ import { optionsBlock } from "./table.js"
 export const optionsTable = optionsBlock({
   name: "options-table",
   root: "Options",
+  criteriaShare: "{layout.region.optionsTable.criteriaShare}",
   need: "compare",
   purpose: "Recommend one option.",
   minimum: { w: "{sizing.optionsTable.minimum.w}" },

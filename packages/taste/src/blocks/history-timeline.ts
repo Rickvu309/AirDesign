@@ -137,7 +137,7 @@ export const historyTimeline = defineBlock({
       if (own.length === 0) return []
       const rooms = roomsOf(own, span)
       return [
-        roomGrid(under ? "Below" : "Above", rooms, span, (cell) =>
+        roomGrid(under ? "Below" : "Above", rooms, span, kit, (cell) =>
           rooms.map((room, index): LayoutFrame => ({
             type: "frame",
             name: `Words: ${own[index]!.key}`,
@@ -158,7 +158,7 @@ export const historyTimeline = defineBlock({
     }
 
     const places = roomsOf(happened, span)
-    const markers = roomGrid("Markers", places, span, (cell) => [
+    const markers = roomGrid("Markers", places, span, kit, (cell) => [
       {
         type: "frame",
         name: "Rail",

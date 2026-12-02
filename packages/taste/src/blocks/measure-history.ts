@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, keysOf, type Point, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, type Point, counts } from "../block-props.js"
 import type { Measure } from "../measure-property.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { directions } from "../parts/delta.js"
 import type { Kit } from "../parts/define-part.js"
 import { digitsOf, shown } from "./chart.js"
 
-const rules = blockRules({ ...counts({ trendPoints: 3 }), headroom: 1 / 6 })
+const rules = counts({ trendPoints: 3 })
 const percent = "%"
 
 export type Change = { readonly size: string; readonly direction: (typeof directions)[number] }
@@ -35,12 +35,13 @@ function changeOf(from: number, to: number, digits: number, unit: string): Chang
 function trendOf(
   values: readonly (number | null)[],
   target: number | null,
+  headroom: number,
 ): { readonly trend: readonly (Point | null)[] | undefined; readonly reference: number | null } {
   const known = values.flatMap((value) => (value === null ? [] : [value]))
   if (known.length < rules.trendPoints) return { trend: undefined, reference: null }
   const levels = target === null ? known : [...known, target]
   const reach = Math.max(...levels) - Math.min(...levels)
-  const room = (reach > 0 ? reach : Math.abs(levels[0]!) || 1) * rules.headroom
+  const room = (reach > 0 ? reach : Math.abs(levels[0]!) || 1) * headroom
   const high = Math.max(...levels) + room
   const low = Math.min(...levels) - room
   const down = (value: number) => (high - value) / (high - low)
@@ -55,7 +56,7 @@ export function readHistories(
   block: string,
   periods: readonly string[],
   measures: readonly Measure[],
-  { drawTarget }: { readonly drawTarget: boolean },
+  { drawTarget, headroom }: { readonly drawTarget: boolean; readonly headroom: number },
 ): readonly History[] {
   const short = measures.find(({ values }) => values.length !== periods.length)
   if (short !== undefined)
@@ -79,7 +80,7 @@ export function readHistories(
       sincePrevious: latest === null || previous === null ? undefined : changeOf(previous, latest, digits, unit),
       againstTarget: latest === null || target === null ? undefined : changeOf(target, latest, digits, unit),
       misses,
-      ...trendOf(values, drawTarget ? target : null),
+      ...trendOf(values, drawTarget ? target : null, headroom),
     }
   })
 }

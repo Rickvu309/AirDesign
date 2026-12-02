@@ -1,26 +1,10 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  keysOf,
-  reference,
-  series,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ denominator: 100, columns: 10 }),
-  oneWidth: 960,
-  twoWidth: 1160,
-  height: 600,
-  pairedHeight: 680,
-})
+const rules = counts({ denominator: 100, columns: 10 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."
 
@@ -61,8 +45,8 @@ export const pictogram = defineBlock({
     "Use one count per population. Give both groups the same denominator when comparing two populations. Use null for an unavailable count. Each mark represents one unit and the unfilled marks show the remainder.",
   layout: "grid",
   minimum: ({ groups }) => ({
-    w: groups.length === 2 ? rules.twoWidth : rules.oneWidth,
-    h: groups.length === 2 ? rules.pairedHeight : rules.height,
+    w: groups.length === 2 ? "{sizing.pictogram.minimum.paired.w}" : "{sizing.pictogram.minimum.w}",
+    h: groups.length === 2 ? "{sizing.pictogram.minimum.paired.h}" : "{sizing.pictogram.minimum.h}",
   }),
   props: {
     title: text("Riverside patients missed follow-up nearly twice as often", titleMeaning),

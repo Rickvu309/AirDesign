@@ -458,6 +458,4 @@ export function stages(fallback: readonly Stage[], count: Count): Property<reado
   }
 }
 
-export const blockRules = <const T extends Readonly<Record<string, number>>>(rules: T): T => rules
-
 export const counts = <const T extends Readonly<Record<string, number>>>(values: T): T => values

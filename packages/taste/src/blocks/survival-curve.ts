@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  keysOf,
-  list,
-  type Property,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -16,28 +6,28 @@ import { subtitleMeaning, titleMeaning, valueLabels } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart } from "./group-plot.js"
 
-const rules = blockRules({
-  w: 1060,
-  h: 565,
-  groupRoom: 38,
-  wrapRoom: 38,
-  bodyHeight: 680,
-  ...counts({ labelLetters: 17 }),
-  wrapPitch: 10,
-  half: fixedFacts.half,
-  ...counts({ usualGroups: 2, maxGroups: 4, maxTimes: 8, compactTimes: 4 }),
+const rules = counts({
+  labelLetters: 17,
+  usualGroups: 2,
+  maxGroups: 4,
+  maxTimes: 8,
+  compactTimes: 4,
   countField: 3,
   censorField: 4,
-  ...counts({ maxPoints: 40, maxCensors: 24, fields: 5 }),
-  percent: fixedFacts.percentPerWhole,
-  tick: 25,
-  maxTime: 10000,
-  tailShare: 0.1,
-  timeRow: -5.5,
-  unitRow: -16.5,
-  firstRiskRow: -27.5,
-  riskPitch: 11.5,
+  maxPoints: 40,
+  maxCensors: 24,
+  fields: 5,
+  probabilityIntervals: 4,
 })
+const minimumHeights = [
+  "{sizing.survivalCurve.minimum.extra0.h}",
+  "{sizing.survivalCurve.minimum.extra1.h}",
+  "{sizing.survivalCurve.minimum.extra2.h}",
+  "{sizing.survivalCurve.minimum.extra3.h}",
+  "{sizing.survivalCurve.minimum.extra4.h}",
+  "{sizing.survivalCurve.minimum.extra5.h}",
+  "{sizing.survivalCurve.minimum.extra6.h}",
+] as const
 const advice = "Use a companion slide for more groups or follow-up detail, or report a labelled time-to-event summary."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const treatments = ["solid", "dashed", "dotted", "marked"] as const
@@ -55,9 +45,9 @@ type Arm = readonly [
 const nameOf = filled("")
 const treatmentOf = choice(treatments, "solid")
 const probability = (value: unknown): value is number =>
-  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= rules.percent
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= fixedFacts.percentPerWhole
 const time = (value: unknown): value is number =>
-  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= rules.maxTime
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= fixedFacts.survivalTimeLimit
 const count = (value: unknown): value is number | null =>
   value === null || (typeof value === "number" && Number.isSafeInteger(value) && value >= 0)
 const estimate = (value: unknown): value is Estimate =>
@@ -84,29 +74,33 @@ const arm: Property<Arm> = {
 }
 
 const increasing = (values: readonly number[]) => values.every((value, at) => at === 0 || value > values[at - 1]!)
-const startOf = (rising: boolean) => (rising ? 0 : rules.percent)
+const startOf = (rising: boolean) => (rising ? 0 : fixedFacts.percentPerWhole)
 const wraps = (name: string) => name.length > rules.labelLetters
 
-function heightFor(arms: readonly Arm[]) {
-  return (
-    rules.h +
-    Math.max(0, arms.length - rules.usualGroups) * rules.groupRoom +
-    arms.filter(([name]) => wraps(name)).length * rules.wrapRoom
-  )
+function minimumHeight(arms: readonly Arm[]): `{${string}}` {
+  const extraRows = Math.max(0, arms.length - rules.usualGroups) + arms.filter(([name]) => wraps(name)).length
+  return minimumHeights[extraRows]!
 }
 
-function riskPositions(arms: readonly Arm[]) {
-  let y = rules.firstRiskRow
+function riskPositions(arms: readonly Arm[], kit: Kit) {
+  const wrapPitch = kit.number("{layout.region.survivalCurve.wrapPitch}")
+  const riskPitch = kit.number("{layout.region.survivalCurve.riskPitch}")
+  let y = -kit.number("{layout.region.survivalCurve.firstRiskRow}")
   return arms.map(([name]) => {
-    const added = wraps(name) ? rules.wrapPitch : 0
-    const center = y - added * rules.half
-    y -= rules.riskPitch + added
+    const added = wraps(name) ? wrapPitch : 0
+    const center = y - added * fixedFacts.half
+    y -= riskPitch + added
     return center
   })
 }
 const dashOf = (treatment: Treatment) => (treatment === "dotted" ? "dot" : "dash")
 
-function checkArm([name, , estimates, counts, censors]: Arm, riskTimes: readonly number[], rising: boolean) {
+function checkArm(
+  [name, , estimates, counts, censors]: Arm,
+  riskTimes: readonly number[],
+  rising: boolean,
+  tailShare: number,
+) {
   if (
     estimates.length < 2 ||
     estimates[0]?.[0] !== 0 ||
@@ -139,8 +133,13 @@ function checkArm([name, , estimates, counts, censors]: Arm, riskTimes: readonly
       "arms",
       `Give ${name} one count for every risk time, starting with the group size. Counts cannot rise. Use null for an unavailable count.`,
     )
-  if (last != null && (last === 0 || (first != null && last < first * rules.tailShare)))
-    throw new BlockPropertyError("arms", `End follow-up earlier while at least 10% of ${name} is still at risk.`)
+  if (last != null && (last === 0 || (first != null && last < first * tailShare))) {
+    const threshold = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(tailShare)
+    throw new BlockPropertyError(
+      "arms",
+      `End follow-up earlier while at least ${threshold} of ${name} is still at risk.`,
+    )
+  }
   if (!increasing(censors) || censors.some((at) => estimateAt(estimates, at) === null))
     throw new BlockPropertyError("arms", `Give ordered, distinct censor times within known follow-up for ${name}.`)
 }
@@ -229,10 +228,10 @@ function drawnArm([, treatment, estimates, , censorTimes]: Arm, key: string, end
               on: "columns",
               dash: dashOf(treatment),
               points: stepsOf(estimates).map((point) =>
-                point === null ? null : [point[0] / end, 1 - point[1] / rules.percent],
+                point === null ? null : [point[0] / end, 1 - point[1] / fixedFacts.percentPerWhole],
               ),
             },
-            { plot: { x: [0, end], y: [0, rules.percent] } },
+            { plot: { x: [0, end], y: [0, fixedFacts.percentPerWhole] } },
           ),
           ...(treatment !== "marked"
             ? []
@@ -285,8 +284,8 @@ function armSwatch(kit: Kit, key: string, treatment: Treatment): Child {
       on: "columns",
       dash: dashOf(treatment),
       points: [
-        [0, rules.half],
-        [1, rules.half],
+        [0, fixedFacts.half],
+        [1, fixedFacts.half],
       ],
     },
     { box, sizing },
@@ -310,7 +309,7 @@ function armSwatch(kit: Kit, key: string, treatment: Treatment): Child {
       kit.part(
         "point",
         { name: `Risk ring: ${key}`, tone: "ink", fill: "ring" },
-        { plot: { x: rules.half, y: rules.half } },
+        { plot: { x: fixedFacts.half, y: fixedFacts.half } },
       ),
     ],
   }
@@ -337,7 +336,7 @@ export const survivalCurve = defineBlock({
   guidance:
     "Give percentage estimates as steps from time zero to the last display time. Match every displayed risk time to a supplied count or null per group. Choose distinct line treatments and give censor times in the same unit. Use cumulative incidence for a rising estimate that starts at zero. End display while enough participants remain at risk.",
   layout: "plot",
-  minimum: ({ arms }) => ({ w: rules.w, h: heightFor(arms) }),
+  minimum: ({ arms }) => ({ w: "{sizing.survivalCurve.minimum.w}", h: minimumHeight(arms) }),
   props: {
     title: text("At 36 months, 56% stayed relapse-free with treatment and 39% with control", titleMeaning),
     subtitle: text("Relapse-free survival at Northlake trial sites, Canada, 2022–2025", subtitleMeaning),
@@ -417,21 +416,25 @@ export const survivalCurve = defineBlock({
       new Set(arms.map(([, treatment]) => treatment)).size !== arms.length
     )
       throw new BlockPropertyError("arms", "Give each group a different name and a different line treatment.")
-    if (heightFor(arms) > rules.bodyHeight)
+    if (kit.number(minimumHeight(arms)) > kit.number("{sizing.survivalCurve.body.h}"))
       throw new BlockPropertyError("arms", `Shorten the group names or split the curves across slides. ${advice}`)
-    const positions = riskPositions(arms)
-    for (const each of arms) checkArm(each, riskTimes, estimateKind === "cumulative incidence")
+    const positions = riskPositions(arms, kit)
+    const tailShare = kit.number("{layout.region.survivalCurve.tailShare}")
+    for (const each of arms) checkArm(each, riskTimes, estimateKind === "cumulative incidence", tailShare)
     const keys = keysOf(arms.map(([name]) => name))
     const wanted = Math.min(rules.compactTimes, riskTimes.length)
     const keep = new Set(
       Array.from({ length: wanted }, (_, at) => Math.round((at * (riskTimes.length - 1)) / (wanted - 1))),
     )
     const columns = riskTimes.flatMap((time, index) => (form === "regular" || keep.has(index) ? [{ time, index }] : []))
+    const tick = fixedFacts.percentPerWhole / rules.probabilityIntervals
+    const timeRow = -kit.number("{layout.region.survivalCurve.timeRow}")
+    const unitRow = -kit.number("{layout.region.survivalCurve.unitRow}")
     const ticks = {
       low: 0,
-      high: rules.percent,
-      at: Array.from({ length: rules.percent / rules.tick + 1 }, (_, at) => at * rules.tick),
-      printed: Array.from({ length: rules.percent / rules.tick + 1 }, (_, at) => `${String(at * rules.tick)}%`),
+      high: fixedFacts.percentPerWhole,
+      at: Array.from({ length: rules.probabilityIntervals + 1 }, (_, at) => at * tick),
+      printed: Array.from({ length: rules.probabilityIntervals + 1 }, (_, at) => `${String(at * tick)}%`),
     }
     const plot: LayoutFrame = {
       type: "frame",
@@ -441,7 +444,7 @@ export const survivalCurve = defineBlock({
         layout: {
           mode: "plot",
           x: { kind: "linear", min: 0, max: end },
-          y: { kind: "linear", min: positions.at(-1)!, max: rules.percent },
+          y: { kind: "linear", min: positions.at(-1)!, max: fixedFacts.percentPerWhole },
           padding: flat,
         },
       },
@@ -459,17 +462,17 @@ export const survivalCurve = defineBlock({
               size: "caption",
               fit: "hug",
             },
-            { plot: { x: time, y: rules.timeRow } },
+            { plot: { x: time, y: timeRow } },
           ),
         ),
         kit.part(
           "label",
           { name: "Time unit", text: timeUnit, size: "caption", fit: "hug" },
           {
-            plot: { x: end / 2, y: rules.unitRow },
+            plot: { x: end / 2, y: unitRow },
           },
         ),
-        riskGroup(kit, "Risk heading", "**Number at risk**", rules.unitRow),
+        riskGroup(kit, "Risk heading", "**Number at risk**", unitRow),
         ...arms.flatMap(([name, treatment, , counts], at) => {
           const key = keys[at]!
           const y = positions[at]!

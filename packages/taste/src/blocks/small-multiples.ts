@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
@@ -6,14 +6,7 @@ import { chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning }
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 4, most: 12, widest: 4 }),
-  plotShare: 3,
-  gapShare: 1,
-  ...counts({ tiers: 3 }),
-  margin: 0.12,
-  ...counts({ crowded: 3 }),
-})
+const rules = counts({ fewest: 4, most: 12, widest: 4, tiers: 3, crowded: 3 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Panel = { readonly key: string; readonly row: number; readonly col: number; readonly at: number }
@@ -38,22 +31,18 @@ function readSeries(periods: readonly string[], given: readonly Series[]) {
   return given
 }
 
-const marginOf = ({ low, high }: Ticks) => (high - low) * rules.margin
-const bottomOf = (ticks: Ticks) => ticks.low - marginOf(ticks)
-const topOf = (ticks: Ticks) => ticks.high + marginOf(ticks)
+type Axis = { readonly min: number; readonly max: number }
 
-const lineOf = (values: readonly (number | null)[], ticks: Ticks) => {
+const lineOf = (values: readonly (number | null)[], { min, max }: Axis) => {
   const last = values.length - 1
-  return values.map((value, at) =>
-    value === null ? null : ([at / last, (topOf(ticks) - value) / (topOf(ticks) - bottomOf(ticks))] as const),
-  )
+  return values.map((value, at) => (value === null ? null : ([at / last, (max - value) / (max - min)] as const)))
 }
 
 function plotOf(
   name: string,
   cell: { row: number; col: number },
   last: number,
-  ticks: Ticks,
+  axis: Axis,
   children: readonly Child[],
   padding: { readonly t: 0; readonly r: 0 | "{space.150}"; readonly b: 0; readonly l: 0 } = none,
 ): LayoutFrame {
@@ -66,7 +55,7 @@ function plotOf(
       layout: {
         mode: "plot",
         x: { kind: "linear", min: 0, max: last },
-        y: { kind: "linear", min: bottomOf(ticks), max: topOf(ticks) },
+        y: { kind: "linear", ...axis },
         padding,
       },
     },
@@ -80,13 +69,14 @@ function panelOf(
   given: readonly Series[],
   keys: readonly string[],
   ticks: Ticks,
+  axis: Axis,
   last: number,
 ) {
   const [name, values] = given[panel.at]!
   const others = given.flatMap(([, each], at) =>
     at === panel.at || each.every((value) => value === null)
       ? []
-      : [kit.part("line", { name: `Other: ${keys[at]!}`, emphasis: "muted", points: lineOf(each, ticks) })],
+      : [kit.part("line", { name: `Other: ${keys[at]!}`, emphasis: "muted", points: lineOf(each, axis) })],
   )
   const empty = values.every((value) => value === null)
   const gridlines = ticks.at.flatMap((tick, at) =>
@@ -110,7 +100,7 @@ function panelOf(
       },
       children: [kit.part("label", { name: "Name", text: name, size: "small" })],
     } satisfies LayoutFrame,
-    plotOf(`Panel: ${panel.key}`, { row: panel.row * rules.tiers + 1, col: panel.col }, last, ticks, [
+    plotOf(`Panel: ${panel.key}`, { row: panel.row * rules.tiers + 1, col: panel.col }, last, axis, [
       ...gridlines,
       kit.part("reference-line", { name: "Base line", orientation: "horizontal" }, { plot: { y: ticks.low } }),
       ...others,
@@ -122,7 +112,7 @@ function panelOf(
               { plot: { x: last / 2, y: (ticks.low + ticks.high) / 2, align: "center-center" } },
             ),
           ]
-        : [kit.part("line", { name: `Line: ${panel.key}`, points: lineOf(values, ticks) })]),
+        : [kit.part("line", { name: `Line: ${panel.key}`, points: lineOf(values, axis) })]),
     ]),
   ]
 }
@@ -134,7 +124,7 @@ export const smallMultiples = defineBlock({
   guidance:
     "Four to twelve categories, each a small line chart of the same measure over the same periods on one shared scale, in an order the reader can name, such as by value or by region. Each panel shows the other categories in light grey behind its own line. A missing value breaks the line; a category with no data keeps its panel and says No data. One to four series go to the line block; an exact comparison at one date to the line or bar block.",
   layout: "grid",
-  minimum: blockRules({ w: 960 }),
+  minimum: { w: "{sizing.smallMultiples.minimum.w}" },
   props: {
     title: text("Online's share of orders rose in every region; the North still trails", titleMeaning),
     subtitle: text("Orders placed online, % of all orders, by UK region, 2016 to 2025", subtitleMeaning),
@@ -165,6 +155,8 @@ export const smallMultiples = defineBlock({
     const keys = keysOf(categories.map(([name]) => name))
     const values = categories.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
     const ticks = niceTicks(values)
+    const margin = (ticks.high - ticks.low) * kit.number("{layout.region.smallMultiples.axisRoom}")
+    const axis = { min: ticks.low - margin, max: ticks.high + margin }
     const last = periods.length - 1
     const tiers = Math.ceil(categories.length / rules.widest)
     const across = Math.ceil(categories.length / tiers)
@@ -175,19 +167,18 @@ export const smallMultiples = defineBlock({
       at,
     }))
     const lowest = (col: number) => Math.max(...panels.filter((panel) => panel.col === col).map(({ row }) => row))
+    const gap = { fr: "{layout.region.smallMultiples.gapShare}" } as const
+    const panel = { fr: "{layout.region.smallMultiples.plotShare}" } as const
     const columns = [
-      { fr: rules.gapShare },
-      ...Array.from({ length: across }, (_, at) => [
-        { fr: rules.plotShare },
-        ...(at === across - 1 ? [] : [{ fr: rules.gapShare }]),
-      ]).flat(),
+      gap,
+      ...Array.from({ length: across }, (_, at) => (at === across - 1 ? [panel] : [panel, gap])).flat(),
     ]
     const ticksOf = (row: number) =>
       plotOf(
         `Ticks: ${String(row + 1)}`,
         { row: row * rules.tiers + 1, col: 0 },
         1,
-        ticks,
+        axis,
         ticks.at.flatMap((tick, at) =>
           tiers >= rules.crowded && at % 2 === 1
             ? []
@@ -245,7 +236,7 @@ export const smallMultiples = defineBlock({
         children: [
           ...Array.from({ length: tiers }, (_, row) => ticksOf(row)),
           ...panels.flatMap((panel) => [
-            ...panelOf(kit, panel, categories, keys, ticks, last),
+            ...panelOf(kit, panel, categories, keys, ticks, axis, last),
             ...(panel.row === lowest(panel.col) ? [periodsOf(panel)] : []),
           ]),
         ],

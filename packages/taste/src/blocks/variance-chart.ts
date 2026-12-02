@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, keysOf, rows, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, keysOf, rows, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, order, ordered, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -18,7 +18,7 @@ export const varianceChart = defineBlock({
   guidance:
     "Give each item's gap to its reference: actual minus plan, budget or the prior period, in the measure's unit. Name the reference in the subtitle or title, such as against plan. Set better to lower for a cost or a time, so a rise paints as bad. Leave the value null when there is no figure. When the gaps add up to a total, use the waterfall block; to show the actual and the target themselves, use target against actual.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 440 }),
+  minimum: { w: "{sizing.varianceChart.minimum.w}", h: "{sizing.varianceChart.minimum.h}" },
   props: {
     title: text("Four markets beat their revenue plan; the United Kingdom missed it by $9.6M", titleMeaning),
     subtitle: text("Revenue against plan by market, Europe, FY26, $M", subtitleMeaning),

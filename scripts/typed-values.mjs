@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -7,7 +6,6 @@ import { parseSync } from "oxc-parser"
 await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
-const todoFile = "scripts/typed-values.todo.json"
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const guideFiles = (root) => [
@@ -257,62 +255,16 @@ export function typedValues(root) {
   return [...kit, ...guides, ...definitions, ...facts, ...doomValues(root)]
 }
 
-export function findingsByFile(found) {
-  const files = new Map()
-  for (const each of found) {
-    const file = each.where.replace(/:\d+$/, "")
-    if (!files.has(file)) files.set(file, [])
-    files.get(file).push(each)
-  }
-  return files
-}
-
-export function todoProblems(files, todo, mainTodo) {
-  const problems = []
-  for (const file of new Set([...files.keys(), ...Object.keys(todo)])) {
-    const allowed = Object.hasOwn(todo, file) ? todo[file] : 0
-    const actual = files.get(file)?.length ?? 0
-    if (actual > allowed) problems.push({ file, message: `${actual} typed values, ${allowed} allowed`, show: true })
-    if (actual < allowed) problems.push({ file, message: `reduce the todo from ${allowed} to ${actual}` })
-    const prior = mainTodo?.[file] ?? 0
-    if (mainTodo !== undefined && allowed > prior)
-      problems.push({ file, message: `the todo may not grow from ${prior} to ${allowed}` })
-  }
-  return problems
-}
-
-function readTodo(source) {
-  const todo = JSON.parse(source)
-  if (
-    todo === null ||
-    typeof todo !== "object" ||
-    Array.isArray(todo) ||
-    Object.values(todo).some((count) => !Number.isSafeInteger(count) || count < 1)
-  )
-    throw new Error(`${todoFile} must map file paths to positive whole counts`)
-  return todo
-}
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
   const found = typedValues(root)
-  const files = findingsByFile(found)
-  const todo = readTodo(read(root, todoFile))
-  const main = spawnSync("git", ["show", `origin/main:${todoFile}`], { cwd: root, encoding: "utf8" })
-  const problems = todoProblems(files, todo, main.status === 0 ? readTodo(main.stdout) : undefined)
-  for (const { file, message, show } of problems) {
-    console.error(`${file}: ${message}`)
-    if (show)
-      for (const each of files.get(file))
-        console.error(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
-  }
+  for (const each of found) console.error(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
   const count = (source) => found.filter((each) => each.source === source).length
-  const total = Object.values(todo).reduce((sum, count) => sum + count, 0)
   console.log(
-    `typed values: ${found.length} (kit ${count("kit")}, guide ${count("guide")}, definition ${count("definition")}, doom ${count("doom")}), todo ${total}`,
+    `typed values: ${found.length} (kit ${count("kit")}, guide ${count("guide")}, definition ${count("definition")}, doom ${count("doom")})`,
   )
-  if (problems.length > 0) {
-    console.log("Read design values by name and remove resolved values from the todo.")
+  if (found.length > 0) {
+    console.log("Read design values by name.")
     process.exitCode = 1
   }
 }

@@ -1,10 +1,9 @@
-import { BlockPropertyError, blockRules, row, rows, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, row, rows, text, keysOf } from "../block-props.js"
 import { chartFrame, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
-const rules = blockRules({ roomBelowZero: 0.1 })
 
 type Step = {
   readonly name: string
@@ -21,7 +20,7 @@ export const waterfall = defineBlock({
   guidance:
     "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. Keep step names short.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 396 }),
+  minimum: { w: "{sizing.waterfall.minimum.w}", h: "{sizing.waterfall.minimum.h}" },
   props: {
     title: text("Cash fell to $52M by September on outflows in May and July", titleMeaning),
     subtitle: text("Group cash, December 2025 to September 2026, net flow by month, $M", subtitleMeaning),
@@ -62,7 +61,7 @@ export const waterfall = defineBlock({
     const levels = bars.flatMap(({ from, to }) => [from, to])
     const lowest = Math.min(0, ...levels)
     const high = Math.max(0, ...levels)
-    const low = lowest - (lowest < 0 ? (high - lowest) * rules.roomBelowZero : 0)
+    const low = lowest - (lowest < 0 ? (high - lowest) * kit.number("{layout.region.waterfall.roomBelowZero}") : 0)
     const digits = digitsOf([start[1], ...steps.map(([, value]) => value)])
     return chartFrame(
       "Waterfall chart",

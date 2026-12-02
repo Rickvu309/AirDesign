@@ -1,21 +1,11 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  type Emphasis,
-  type Row,
-  rows,
-  text,
-  keysOf,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, type Emphasis, type Row, rows, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ most: 11 }), valueRoom: 0.12 })
+const rules = counts({ most: 11 })
 const orders = ["most first", "least first"] as const
 type Order = (typeof orders)[number]
 
@@ -143,7 +133,7 @@ export const rankedList = defineBlock({
   guidance:
     "Rank at most eleven items. Say in the subtitle what was ranked, by which measure, unit and period, and how many items are shown, such as a top ten. The rows run from the largest down, numbered from the top; set order to least first for a measure where lower is better and say so in the subtitle. A row named Rest or Other sums everything outside the selection and is drawn last after a wider gap, with no rank. A value of null prints n/a and draws no bar. Negative values go to the bar block.",
   layout: "grid",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.rankedList.minimum.w}" },
   props: {
     title: text("London brings in twice the sales of any other city", titleMeaning),
     subtitle: text("Top 10 of 86 European cities by store sales, FY26, $M", subtitleMeaning),
@@ -190,7 +180,7 @@ export const rankedList = defineBlock({
     )
     const keys = keysOf(shown.map(({ name }) => name))
     const { max } = valueScale(given)
-    const ceiling = max / (1 - rules.valueRoom)
+    const ceiling = max / (1 - kit.number("{layout.region.rankedList.valueRoom}"))
     return {
       type: "frame",
       name: "Ranked list",

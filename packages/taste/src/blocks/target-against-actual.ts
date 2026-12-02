@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, type Emphasis, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, type Emphasis, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type TargetRow, targetRows } from "../target-rows-property.js"
@@ -6,7 +6,7 @@ import { chartFrame, digitsOf, focusMeaning, lit, shown, suffixMeaning, titleMea
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 25 }), reach: 0.45 })
+const rules = counts({ fewest: 2, most: 25 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const block = "target against actual"
 const noValue = "n/a"
@@ -92,7 +92,7 @@ export const targetAgainstActual = defineBlock({
   guidance:
     'Give each item its actual and its target in one unit. Leave the actual null when there is no figure yet and the target null when the item has none. When every item shares one target, it draws as one line named in the key. Name the marks in target, such as Plan, Budget or Benchmark. For a measure where lower is better, say "lower is better" in the subtitle. To show only the gaps, use the variance chart.',
   layout: "plot",
-  minimum: blockRules({ w: 640, h: 440 }),
+  minimum: { w: "{sizing.targetAgainstActual.minimum.w}", h: "{sizing.targetAgainstActual.minimum.h}" },
   props: {
     title: text("Three of six regions missed their sales target; the South fell $9M short", titleMeaning),
     subtitle: text("Sales against target by region, FY26, $M", subtitleMeaning),
@@ -113,6 +113,7 @@ export const targetAgainstActual = defineBlock({
   },
   variants: [],
   build: ({ source, title, subtitle, rows: given, actual, target, focus, order, suffix }, kit) => {
+    const reach = kit.number("{layout.region.targetAgainstActual.markReach}")
     refused(given)
     const rows = ordered(given, order)
     const light = lit(
@@ -150,7 +151,7 @@ export const targetAgainstActual = defineBlock({
               kit.part(
                 "target-mark",
                 { name: `Target: ${key}`, orientation: "vertical" },
-                { plot: { x: aim, y: [i - rules.reach, i + rules.reach] } },
+                { plot: { x: aim, y: [i - reach, i + reach] } },
               ),
             ]),
         kit.part(

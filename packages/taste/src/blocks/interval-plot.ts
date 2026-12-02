@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules } from "../block-props.js"
+import { BlockPropertyError } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
@@ -10,7 +11,6 @@ type Row = { readonly key: string; readonly name: string; readonly basis?: strin
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const atSize = (w: Variable | 0, h: Variable | 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const half = 1 / 2
-const rules = blockRules({ axisRoom: 0.03, axisLimit: 1e15 })
 
 export const intervalRow = (index: number) => index * 2 + 1 + half
 
@@ -209,12 +209,12 @@ export function intervalFrame(
   }
 }
 
-export function intervalTicks(values: readonly number[]) {
+export function intervalTicks(values: readonly number[], axisRoom: number) {
   const low = Math.min(...values)
   const high = Math.max(...values)
-  const pad = (high - low || 1) * rules.axisRoom
+  const pad = (high - low || 1) * axisRoom
   const ticks = niceTicks([low - pad, high + pad], false)
-  if (!Number.isFinite(ticks.high) || ticks.high > rules.axisLimit || ticks.low < -rules.axisLimit)
+  if (!Number.isFinite(ticks.high) || ticks.high > fixedFacts.chartAxisLimit || ticks.low < -fixedFacts.chartAxisLimit)
     throw new BlockPropertyError("box", "Use a larger reporting unit so the values fit on the common axis.")
   return ticks
 }

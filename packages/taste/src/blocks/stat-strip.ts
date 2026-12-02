@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts as itemCounts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -20,7 +20,10 @@ export const statStrip = defineBlock({
   guidance:
     "Three to five facts that carry equal weight, each a short figure with its unit and a label of a few words. Keep a figure short, $1.2B rather than $1,234.5M, so it stays on one line. A figure you do not have reads n/a, with the reason in its label. Give every figure an icon or none. Give each figure its own source where the figures come from different places; where one source covers the strip, leave the sources empty and put it on the slide's source line. A narrow box draws the figures smaller.",
   layout: "grid",
-  minimum: { strip: blockRules({ w: 880 }), compact: blockRules({ w: 720 }) },
+  minimum: {
+    strip: { w: "{sizing.statStrip.minimum.strip.w}" },
+    compact: { w: "{sizing.statStrip.minimum.compact.w}" },
+  },
   props: {
     figures: items(
       ["figure", "label"],

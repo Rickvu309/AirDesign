@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, names, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -40,7 +40,7 @@ export const scatter = defineBlock({
   guidance:
     "Give eight items or more, each with two measures. Name in named only the items the message is about. Claim that the measures move together, not that one causes the other. A third measure goes to the bubble block.",
   layout: "plot",
-  minimum: blockRules({ w: 640, h: 520 }),
+  minimum: { w: "{sizing.scatter.minimum.w}", h: "{sizing.scatter.minimum.h}" },
   props: {
     title: text("Smaller stores sell more per square metre, except Bath", titleMeaning),
     subtitle: text("Sales per square metre against store size, 18 UK stores, FY25", subtitleMeaning),
@@ -89,6 +89,7 @@ export const scatter = defineBlock({
     if (note === "" && items.some(([, x, y]) => x === null || y === null))
       throw new BlockPropertyError("note", "scatter: say in note which items are left off for a missing measure")
     const keys = keysOf(items.map(([name]) => name))
+    const near = kit.number("{layout.region.twoMeasures.nearShare}")
     const known: readonly Known[] = items.flatMap(([name, x, y]: Plotted, at) =>
       x === null || y === null ? [] : [{ name, x, y, key: keys[at]! }],
     )
@@ -111,7 +112,12 @@ export const scatter = defineBlock({
           .map((item) =>
             kit.part(
               "value-label",
-              { name: `Name: ${item.key}`, text: item.name, side: quieterSide(item, known, xs, ys), from: "centre" },
+              {
+                name: `Name: ${item.key}`,
+                text: item.name,
+                side: quieterSide(item, known, xs, ys, near),
+                from: "centre",
+              },
               { plot: { x: item.x, y: item.y } },
             ),
           ),

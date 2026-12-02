@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  keysOf,
-  reference,
-  type Series,
-  series,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, reference, type Series, series, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -16,7 +6,6 @@ import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unav
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, endpoints: 2 })
-const minimum = blockRules({ w: 1128, h: 464 })
 const advice = "Keep the methods the decision rests on and move extra methods to a table."
 
 function methodsOf(standalone: readonly Series[], takeover: readonly Series[]) {
@@ -52,7 +41,7 @@ export const rangeChart = defineBlock({
   guidance:
     "Use one outcome and unit for all methods and the reference. Supply standalone and takeover methods separately and give enough detail to distinguish the year, comparable company set, or multiple. Methods stay in the supplied order within their basis. An unavailable endpoint marks the row unavailable.",
   layout: "plot",
-  minimum,
+  minimum: { w: "{sizing.rangeChart.minimum.w}", h: "{sizing.rangeChart.minimum.h}" },
   props: {
     title: text("Takeover methods value the shares above the current share price", titleMeaning),
     subtitle: text(
@@ -87,7 +76,7 @@ export const rangeChart = defineBlock({
       throw new BlockPropertyError("benchmark", "range-chart: supply the named reference before drawing the chart.")
     const rows = methodsOf(standalone, takeover)
     const values = [benchmark, ...rows.flatMap(({ range }) => (range === null ? [] : [range.low, range.high]))]
-    const ticks = intervalTicks(values)
+    const ticks = intervalTicks(values, kit.number("{layout.region.intervalPlot.axisRoom}"))
     const digits = digitsOf(values)
     const marks = rows.flatMap(({ key, range }, at): readonly Child[] => {
       const y = intervalRow(at)

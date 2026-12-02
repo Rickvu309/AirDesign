@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ most: 7 }), nameShare: 46, trackShare: 20, wordsShare: 18 })
+const rules = counts({ most: 7 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noFigure = "No data yet"
 
@@ -58,7 +58,7 @@ export const progressBars = defineBlock({
   guidance:
     'Give every goal a target on the same kind of measure and the period it is due in, such as "by 2030". Leave value null while there is no figure yet. Set focus to the goal the title is about.',
   layout: "plot",
-  minimum: blockRules({ w: 928 }),
+  minimum: { w: "{sizing.progressBars.minimum.w}" },
   props: {
     title: text("Renewable power is close to target; materials are far behind", titleMeaning),
     subtitle: text("Progress against the group's published targets, group-wide, end of FY26", subtitleMeaning),
@@ -105,7 +105,11 @@ export const progressBars = defineBlock({
           sizing: { w: "fill", h: "hug" },
           layout: {
             mode: "grid",
-            columns: [{ fr: rules.nameShare }, { fr: rules.trackShare }, { fr: rules.wordsShare }],
+            columns: [
+              { fr: "{layout.region.progressBars.nameShare}" },
+              { fr: "{layout.region.progressBars.trackShare}" },
+              { fr: "{layout.region.progressBars.wordsShare}" },
+            ],
             rows: ["hug"],
             gap: "{space.350}",
             padding: none,

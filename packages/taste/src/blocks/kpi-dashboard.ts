@@ -160,7 +160,10 @@ export const kpiDashboard = defineBlock({
         "measures",
         "kpi-dashboard: show at most eight tiles, two rows a slide's body holds; keep those that need attention and list every measure as a row in a sparkline table, or split the measures by objective across two slides",
       )
-    const histories = readHistories("kpi-dashboard", periods, given, { drawTarget: true })
+    const histories = readHistories("kpi-dashboard", periods, given, {
+      drawTarget: true,
+      headroom: kit.number("{layout.region.measureHistory.headroomShare}"),
+    })
     const across = acrossFor(given.length)
     const down = Math.ceil(given.length / across)
     return {

@@ -1,4 +1,4 @@
-import { blockRules, items, picture, text, keysOf } from "../block-props.js"
+import { items, picture, text, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -31,7 +31,7 @@ export const numberWithPicture = defineBlock({
   guidance:
     "Give picture the https address of a photo of the real subject the figure counts, never a generic stock image; with no such photo, use kpi. Put the unit in the figure or its label. Credit a photo that is not your own. For three or more figures, use stat-strip.",
   layout: "grid",
-  minimum: blockRules({ w: 640 }),
+  minimum: { w: "{sizing.numberWithPicture.minimum.w}" },
   props: {
     picture: picture(),
     figures: items(

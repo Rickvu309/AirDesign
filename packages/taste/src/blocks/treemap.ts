@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Row, rows, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Row, rows, text, keysOf, counts } from "../block-props.js"
 import {
   chartFrame,
   digitsOf,
@@ -14,10 +14,10 @@ import { defineBlock } from "./define-block.js"
 import { orderedStrips } from "./ordered-strips.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ fewest: 4, most: 15 }), smallest: 0.03, aspect: 2.5, gapShare: 0.004 })
+const rules = counts({ fewest: 4, most: 15 })
 const inset = { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" } as const
 
-function readParts(given: readonly Row[], note: string): readonly (readonly [string, number])[] {
+function readParts(given: readonly Row[], note: string, smallestShare: number): readonly (readonly [string, number])[] {
   const drawn = given.flatMap(([name, value]) => (value === null ? [] : [[name, value] as const]))
   if (drawn.some(([, value]) => value < 0))
     throw new BlockPropertyError(
@@ -40,12 +40,14 @@ function readParts(given: readonly Row[], note: string): readonly (readonly [str
       "treemap: say in the note which part has no value; it is left out of the boxes.",
     )
   const total = drawn.reduce((sum, [, value]) => sum + value, 0)
-  const small = drawn.find(([, value]) => value / total < rules.smallest)
-  if (small !== undefined)
+  const small = drawn.find(([, value]) => value / total < smallestShare)
+  if (small !== undefined) {
+    const threshold = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(smallestShare)
     throw new BlockPropertyError(
       "rows",
-      `treemap: ${JSON.stringify(small[0])} is under 3% of the whole, too small to label inside its box. Merge the smallest parts into one part named Other.`,
+      `treemap: ${JSON.stringify(small[0])} is under ${threshold} of the whole, too small to label inside its box. Merge the smallest parts into one part named Other.`,
     )
+  }
   return drawn.toSorted((a, b) => b[1] - a[1])
 }
 
@@ -56,7 +58,7 @@ export const treemap = defineBlock({
   guidance:
     "Four to fifteen parts of one whole with no natural order, when the largest parts and their rough shares are the point. Each box carries its name and value, largest first from the top left, and the total is printed under the boxes. Merge parts under 3% of the whole into one part named Other. Focus names the part the title is about. Exact comparison of similar parts goes to a sorted bar chart, ordered parts to stacked columns.",
   layout: "plot",
-  minimum: blockRules({ w: 720 }),
+  minimum: { w: "{sizing.treemap.minimum.w}" },
   props: {
     title: text("Clothing alone brings in 31% of online sales", titleMeaning),
     subtitle: text("Online sales by category, FY26, $M", subtitleMeaning),
@@ -77,18 +79,20 @@ export const treemap = defineBlock({
   variants: [],
   advice: "Keep the largest parts and merge the rest into one part named Other.",
   build: ({ source, title, subtitle, rows: given, focus, suffix, note }, kit) => {
-    const parts = readParts(given, note)
+    const parts = readParts(given, note, kit.number("{layout.region.treemap.smallestShare}"))
     const light = lit("treemap", given, focus)
     const digits = digitsOf(parts.map(([, value]) => value))
     const total = parts.reduce((sum, [, value]) => sum + value, 0)
     const keys = keysOf(parts.map(([name]) => name))
+    const aspect = kit.number("{layout.region.treemap.aspect}")
+    const gapShare = kit.number("{layout.region.treemap.gapShare}")
     const areas = orderedStrips(
       parts.map(([, value]) => value),
-      rules.aspect,
+      aspect,
       1,
     )
     const totalLine = `Total ${shown(total, digits, suffix)}`
-    const half = (rules.gapShare * rules.aspect) / 2
+    const half = (gapShare * aspect) / 2
     return chartFrame(
       "Treemap",
       "{layout.region.stack.w}",
@@ -100,7 +104,7 @@ export const treemap = defineBlock({
           sizing: { w: "fill", h: "fill" },
           layout: {
             mode: "plot",
-            x: { kind: "linear", min: 0, max: rules.aspect },
+            x: { kind: "linear", min: 0, max: aspect },
             y: { kind: "linear", min: 0, max: 1 },
             padding: { t: 0, r: 0, b: 0, l: 0 },
           },
