@@ -1,7 +1,7 @@
 {
   "block": "risk-matrix",
   "definition": "sha256:e9c3bf01d0cea6c716dbb0cad0dc37872e917a25c9cc86c8051efaa49fd70df6",
-  "checklist": "sha256:13f6e41d6d62ccd66b0e461effd035cd5bb37e650f4b9cf52357c9be5074a6fe",
+  "checklist": "sha256:9f0617537c3eef64d95f23ef65a26a2ba1e061422f950f58680afc5ba6945aa6",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

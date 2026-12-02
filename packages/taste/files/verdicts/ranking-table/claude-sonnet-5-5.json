@@ -1,7 +1,7 @@
 {
   "block": "ranking-table",
   "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:94b7585512caee01569d85c4d12268f9ce0bd4ae913b4a57fba91e5f97492350",
+  "checklist": "sha256:4b427c6d03c8add92e4f7f4a37b22af8eaa76f67aef109b5aa088d66347efd47",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

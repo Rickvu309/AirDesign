@@ -1,0 +1,912 @@
+{
+  "block": "benchmark-table",
+  "definition": "sha256:03315fd7eaeda7f11beb78cb641cddb8b3a6d94dd88eea3f416836cfe03dd420",
+  "checklist": "sha256:a3cb90b6160851595dfc53fbab1d7d4c3f78557483db3e7ba2bf45dd2c296c67",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "One vertical England average rule crosses each bar column."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "The headers name England average 4.6 and England average 34."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "Both vertical rules continue from the top divider to below London."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Each column has a shared bar origin and proportional lengths, with the Midlands bars ending on the averages."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "The blue bars and 5.4 and 36 share the North East line, and the lower rows use the same alignment."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "The GP visits column descends from 5.4 in North East to 3.9 in London."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Only the title's North East has blue bars and bold row text, while the other bars are gray."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "Both standards are vertical rules with header labels and have no data row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names begin their rows and each measure label sits above its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and measure heading both say GP visits per person."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Region, measure and average labels all read left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North West and the other region names fit in full on single lines."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The English regional figures use sans serif labels such as North East and London."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This public-facing regional visits chart is a benchmark display, with GP used in its headline and heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate measure headers and near-black region names sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold North East has the most GP visits per person titles the regional data."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names North East, whose visits bar is longest and whose value is 5.4."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "North East has the most GP visits per person is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with North East, the region that leads the visits measure."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The heading is followed by distinct column headers and England average keys, with no standalone subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The heading introduces GP visits by region in a bar table."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The finding-led regional visits headline and secondary cost column form a public-statistics comparison."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large headline is near-black on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "5.4 through 3.9 align at one right edge, as do 36 through 38 at a separate edge."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The first column lists English regions in a public-statistics chart table."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Visits all have one decimal and pound amounts are all whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The smallest visits value is 3.9 and all pound values exceed one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine rules separate seven populated region rows and whitespace separates the two populated measures."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "All seven region rows have both measure values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and slate figures occupy white cells across the table."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The regional figures are table values aligned before the bars in a public-statistics exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "All marks are horizontal bars within rows."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The data labels give visits and cost levels and the reference lines give their means."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The vertical gray lines are standards, with no plotted series of points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Visits and costs are positive in every row."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The regional bar table uses short visits and cost figures in public-statistics styling."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The numerals are dark slate or near-black on white to the left of the bars."
+      }
+    },
+    "consulting": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "A vertical rule marks the mean in each measure."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "The two keys read England average 4.6 and England average 34."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "The lines run continuously from above North East through the London row."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Bars share an origin within each measure and the 4.6 and 34 bars reach their respective reference lines."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Each of the seven rows aligns its name with two values and two bars."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "Visits fall in sequence from North East at 5.4 to London at 3.9."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Only the North East pair is bright blue. The remaining bars are uniformly gray."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "The averages are in the measure headings and plotted as rules."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Region, GP visits and Cost per visit labels are above their respective columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "GP visits per person is used in both the headline and measure heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All measure and region names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All seven region names fit comfortably at full length."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The English-region names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This display presents regional health statistics for a general audience."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names and dark gray measure text sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold sentence above the table titles the GP visits finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "North East has the highest visits value and the headline states it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The North East headline has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "North East and its lead appear before the measure in the headline."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The lines beneath the headline belong to individual table columns."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a regional bar table."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline is a general-audience health statistics finding."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline has a white ground."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Visits values line up on the right before their bars and costs do the same in their own column."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The table shows regional public statistics in a finding-led format."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Visits use one decimal throughout and costs use integers throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The lowest displayed value is 3.9."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Every body row has a region and both measures. White space divides the columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Each region has one visit and one cost number."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The body uses dark navy and dark gray on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit in numeric columns of a public statistics display."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses only horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels are absolute values alongside reference rules."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line series with labelled points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All visits and costs are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a regional health comparison in public statistics format."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The values 5.4 and 36 are navy and the other values dark gray, all on white."
+      }
+    },
+    "editorial": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "Each of the two sets of bars has one dark vertical average line."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "England average is named with 4.6 above visits and 34 above costs."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "The average lines extend from the dark header rule to just below London."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Left edges align within each measure and full bar lengths track the printed levels from that origin."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Yorkshire, for example, is level with its 4.9 and 33 figures and both gray bars."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "The visits shown as 5.4, 5.1, 4.9, 4.6, 4.4, 4.2 and 3.9 descend in order."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "North East alone uses the rust fill and the other six rows use gray."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "The England averages have line keys in the header and no item row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two metric headings sit over their bar columns and the names begin their own rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's GP visits per person matches the metric label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Column titles, benchmark labels and item names are upright and horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Region names from North East to London are brief and fully visible."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Even in this warm-toned English health chart the region labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure compares public regional health statistics using identical GP wording in both title and heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray metric headings and black region text contrast with cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold black sentence above the columns titles the visits finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's claim agrees with North East's leading 5.4."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The regional finding is stated in nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The winning region, North East, is the first information in the headline."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The date appears inside the first metric heading. There is no separate subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The visual is a table of regional measures."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title leads with GP use in a public health exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A large near-black headline sits on cream."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "All visits share a right edge before the first bars and costs share another before the second bars."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text column belongs to an England health statistics demonstration table."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every visits figure shows one decimal and every cost figure is whole."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The smallest decimal is London at 3.9."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine separators and column gutters space the data without blank table cells used for spacing."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Both numeric columns are complete for all seven regions."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black and deep brown body text are legible on the light warm ground."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Separate numeric cells precede the bars in the regional statistics table."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "All the bar marks run horizontally."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No mark displays a change from the England average as its value."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Reference rules accompany bars, with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Each value is a positive rate or cost."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This displays England health statistics in a public-facing format."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark cost and visits numerals are on cream outside the fills."
+      }
+    },
+    "midnight": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "Two pale vertical rules mark the averages in the blue and gray bar fields."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "White header keys say England average 4.6 and England average 34."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "The lines start below the white header rule and reach beneath the last pair of bars."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Each measure uses common bar starts and proportional unbroken lengths, with Midlands touching both reference lines."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "London's name, 3.9 and 38 and both bars share the final row."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "The table runs from North East's 5.4 down to London's 3.9 visits."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Light blue fills highlight only North East, with one dark gray fill for all other bars."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "Both standards are drawn vertically and named in the table head."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The gray column captions precede the corresponding values and each row starts with a region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The finding and column label use the same GP visits per person wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The reference keys, measure captions and region names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All displayed region names are short and fit in full."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Region names such as South West use sans serif lettering in the England benchmark chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a public health benchmark with GP already visible in the headline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light blue-gray headings stand out on deep navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white finding headline sits above the two measures."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading identifies the region that has the longest visits bar, North East."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The North East finding is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The leading region is given in the headline's opening two words."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The lines below the headline are column headers and average keys."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit plots England region comparisons in rows."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline presents a public health finding about visit frequency."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text is on dark navy at large size."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The right edges of 5.4 and 3.9 line up, as do 36 and 38 within costs."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The first column is a region stub in a public health chart table."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Visit values have one decimal and cost values have none within their respective columns."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Every visit and cost value exceeds one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin dividers separate populated region rows and gutters separate populated measure columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Both measures are present even in the final London row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell names are near white and secondary values are pale blue-gray on navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The numbers act as table cells in an England public health exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are horizontal bar rows and no vertical columns of marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The marked numbers express absolute costs and visits without a variance series."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The two lines are unlabelled at points and serve as constant benchmarks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative printed values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This is a public-statistics bar table of health visits and costs."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All printed values use white or pale blue-gray against the deep navy ground."
+      }
+    },
+    "neutral": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "One slim vertical benchmark rule divides each measure's bar field."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "The line keys give England average 4.6 and England average 34."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "Both benchmarks run from the header rule through the entire London row."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Within each measure bars begin at the same edge and their lengths are proportional to the labelled values."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Every region shares a horizontal band with its two numerals and their bars."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "The seven visits values decrease from 5.4 to 3.9 without an inversion."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "The only blue bars belong to North East, and all peers are gray."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "The benchmarks are shown by vertical lines and keys above the rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each metric is named over its own stack of bars and each region anchors one row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The wording GP visits per person appears both above and within the table."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All region and column labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The longest region names fit in full."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels on the England chart, including Yorkshire and Midlands, are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The presentation is a general-audience regional benchmark."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark gray labels sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the data names the North East GP visits finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The highlighted 5.4 verifies that North East leads visits."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "North East and has the most occur before the metric wording."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The metric-and-year line is directly over the visits column with no separate exhibit subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts regional healthcare statistics."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This is a health statistics headline about visits by region."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large headline is black on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Both numeric columns have their own shared right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Region is a stub in a public statistics table."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The two columns respectively use one decimal and no decimals throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "All printed data are above one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row rules and open space between the two populated measure columns create separation."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No regional cost or visits entry is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark region labels and dark gray values sit on white cells."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The separate number columns accompany regional bar data in a public statistics display."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The marks are horizontal rows of bars only."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Values show levels for each region, with no labelled variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Only vertical benchmark lines accompany the bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Neither numeric column contains negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This benchmark of English GP use is a public-statistics chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Even the subdued gray values remain dark against their white background."
+      }
+    },
+    "technical": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "A gray vertical line marks the England average in each measure."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "The visits key says England average 4.6 and the cost key says England average 34."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "The two gray lines cover all seven rows from the dark header rule through London."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Each series has a fixed left origin and proportional bar widths. Both Midlands values line up with their averages."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "South East sits level with 4.2, 32 and the matching gray bars."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "GP visits per person ranks the rows from 5.4 at the top to 3.9 at the bottom."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "The North East row alone gets navy bars and bold text."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "The standards are represented by rules and header annotations."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The text above each bar field names its measure and row labels identify the regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The first column measure repeats the headline's GP visits per person phrase."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Metric names, average annotations and region labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Each British region label is compact and fits on one line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region names use sans serif type in the English health display."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure shows public health statistics and repeats GP from the headline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate labels are printed on pale blue-gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent line above the exhibit titles the visits finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The longest left-side bar belongs to the North East singled out in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The regional finding reads in nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "North East and its lead are the headline's opening information."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The year appears in a column heading, with no separate statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The visual is an England benchmark bar table."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The main title states a public health finding on visits."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large near-black navy letters sit on an almost white ground."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Both visits and costs share a right edge within their own columns."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The region stub is part of a UK public statistics table."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Visits consistently use one decimal place and costs use whole pounds."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The table contains no values between zero and one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and gutters separate the populated rows and columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Visits and cost data are present in every row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray and navy cell text sit directly on the pale slide ground."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The figures occupy fixed number columns in a public health chart table."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart has horizontal bars only."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Each printed value gives actual visits or cost and there is no variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The thin rules are fixed averages without data points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All the displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a regional statistics chart about GP use."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The numbers are slate or navy against very light blue-gray."
+      }
+    }
+  }
+}

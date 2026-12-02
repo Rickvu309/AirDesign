@@ -1,7 +1,7 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:fc83fad98f458e97915e91320aeeda1006192a5d149a244036e8097f38d8904e",
+  "checklist": "sha256:9c1220feb96d4ec4763dd5b9da84b19d6588017191bccbccf10c805ff298353a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

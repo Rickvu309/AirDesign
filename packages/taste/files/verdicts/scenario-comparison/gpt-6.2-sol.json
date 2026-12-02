@@ -1,0 +1,984 @@
+{
+  "block": "scenario-comparison",
+  "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+  "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three figures are for 2028 operating profit under different volume, price and steel-cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three equal panels are visible."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "The heads read Downside, Base case and Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each name is followed within its own panel by an Assumes list with three inputs."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each panel shows Operating profit, 2028 as a single figure in millions of dollars."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three pale-gray boxes have the same dimensions, heading weight and figure size."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "The three likelihoods use the same percentage-plus-likely wording."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside $31m, Base case $48m and Upside $62m progress left to right."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a financial forecast in text panels."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Forecast cards present the three outcomes without a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The title belongs to a business forecast card comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The content shows business plan scenarios in panels."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no general-audience chart subtitle. Operating profit, 2028 labels the individual figures."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The panels contain profit forecasts, not software structure."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Equal narrative cards and assumption bullets form a financial forecast comparison without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark headline sits on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The likelihood tags 25% likely and 50% likely are only two terms each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every percentage and its likely descriptor appear together on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The word likely directly describes the probability assigned to each case."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The plain percentage annotations are forecast likelihoods rather than GOV.UK status badges."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "25% likely and 50% likely state their meanings in text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The likelihoods are simple text under the case names, without Carbon-style chips."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both 25% likely tags use the same slate text on the same pale-gray panel fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The likelihood tags use dark slate text against pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Operating profit, 2028 appears directly beneath each large amount."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The figure labels repeat the headline's operating profit wording and year."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The amounts and their captions are freestanding card text without plotted marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The three short scenario names are visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars next to the card labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The cards show an operating profit forecast with dollar amounts."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a business scenario summary, with the same $m convention in its headline and figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Each slate Operating profit, 2028 caption contrasts with pale gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets open with a subject and a present-tense verb, such as Volume falls and Prices stay."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Volume, price and steel costs are concurrent assumptions, with no steps or rankings."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Three dot bullets enumerate the unordered assumptions in every card."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Assumes appears directly over each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "These are corporate forecast assumptions in comparison panels."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All nine items end at the final word without trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists use standard dot bullets throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The assumptions use near-black text on a pale-gray fill."
+      }
+    },
+    "consulting": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Three projections of the same 2028 operating profit vary the same planning inputs."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside make three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each panel has a bold Downside, Base case or Upside heading."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each case includes its own volume, price and steel-cost assumptions below the amount."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Every large serif figure is operating profit in dollars millions for 2028."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "All three gray panels use identical box dimensions, heading style and figure scale."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Each heading has a percentage followed by likely, 25%, 50% and 25% respectively."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Base case occupies the middle of a rising $31m, $48m, $62m sequence."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide compares forecast outcomes in three text panels."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "This is a financial scenario exhibit with descriptive cards."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading titles a business forecast comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The content is a company-style forecast with assumptions and amounts."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle. The repeated date is part of individual measure captions."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This exhibits business assumptions and profit, without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses narrative forecast cards with serif KPIs and assumption lists, without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large title is deep navy on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The short tags contain only a percentage and likely."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each likelihood appears on a single gray-text line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The percentage and likely wording describe each scenario's likelihood."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "These are probability annotations on business panels, without GOV.UK badges."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The three plain-text labels directly give 25%, 50% and 25% likelihoods."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The probability labels are unboxed text below names."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two 25% likely labels both use the same gray text and panel background."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Probability text is dark gray against light gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each scenario's figure caption directly follows its large dollar amount."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Operating profit and 2028 appear both in the title and in the figure captions."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The captions belong to card metrics with no plotted chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Downside, Base case and Upside are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The case comparison uses text and boxes, with no value bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows financial cases in dollar amounts."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business forecast carries the same dollar-million notation in title and figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The operating profit captions are dark gray on pale gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Volume, Prices and Steel costs each take a present-tense verb in all lists."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The entries are concurrent forecast inputs rather than steps or ranks."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All nine inputs have ordinary dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each assumption list begins under the word Assumes."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullets are narrative corporate forecast inputs."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items end on words such as year and flat without trailing commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Simple dots mark every entry with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy assumptions stand out against the gray cards."
+      }
+    },
+    "editorial": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "A single 2028 operating profit forecast branches under three sets of assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cream panels."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "The large black headings name Downside, Base case and Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each panel states its three specific assumptions under the Assumes label."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each case reports the single metric Operating profit, 2028 in $m."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Panel size, cream fill and the serif dollar figure scale match across all cases."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Each name has a matching-format percentage and likely label beneath it."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "The card order moves from $31m Downside to $48m Base case to $62m Upside."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The figures are forecast callouts in cards without a statistical plot."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline introduces a business forecast panel exhibit."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The slide compares planning cases rather than presenting ONS statistics."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The heading is for financial forecast cards."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The operating profit captions label the three amounts. No general statistical subtitle is present."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide depicts profit scenarios without a software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The three narrative panels present projections without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The big dark headline sits against the off-white canvas."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "25% likely and 50% likely contain only a number and a descriptor."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The likelihood annotations all stay on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The word likely follows a percentage to describe the forecast likelihood."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The three probability captions are plain business-panel text without GOV.UK badge styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Each label spells out its probability independently of the cream fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The percentages appear as a line of text in each box, without Carbon-style tag containers."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two instances of 25% likely have matching brown text on the same cream."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown likelihood text sits on a warm light fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Operating profit, 2028 is grouped with the large figure immediately above it in every panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and figure captions share the same operating profit terminology."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels are metric captions in cards without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All scenario names fit easily at full length."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The large serif dollar figures have no bars beside them."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a business forecast in dollars."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The forecast summary consistently uses the same $m notation as its headline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Operating profit captions use dark brown-gray on cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each assumption is a present-tense clause beginning with Volume, Prices or Steel costs."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The three assumptions jointly describe each case without a ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each panel uses three dot bullets for its independent inputs."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Assumes directly precedes the bulleted entries in all panels."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The lists sit inside financial scenario cards without GOV.UK styling."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullets end in bare words such as flat and year."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only ordinary bullet dots mark the entries."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark assumption lines are visible on the cream panels."
+      }
+    },
+    "midnight": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All cases forecast 2028 operating profit using different values for the same three assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three navy cards are visible."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "The cards are titled Downside, Base case and Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each heading has its own Assumes section below it with volume, prices and steel costs."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "All cards measure 2028 operating profit in millions of dollars."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "All three panels use the same navy fill, dimensions and white figure treatment."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card shows a percentage followed by likely in matching blue-gray type."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "The $48m Base case is centered between the $31m Downside and $62m Upside."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a narrative card comparison of financial projections."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The three scenario values appear in text panels without a statistical plot."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading describes operating profit projections for a business."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "This is a set of business forecast cards rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The date and measure are repeated under each amount, with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains dollar forecasts with assumption lists."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This forecast is shown as narrative cards without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-white heading sits directly on very dark navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The 25% likely and 50% likely descriptions are each two short terms."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "No probability label wraps under the white scenario name."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Each likelihood is described using the word likely and an explicit percentage."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "These percentage captions are unboxed business forecast annotations."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Each percentage and its meaning are directly readable as text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The likelihoods are plain lines beneath headings, without Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both 25% likely labels use the same pale blue-gray on identical navy fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray likelihood text is light against the dark navy panels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Operating profit, 2028 sits flush beneath each case's large dollar figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The caption uses operating profit, the measure named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The captions are attached to card figures and there are no chart marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Every scenario name is short and displayed in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No card contains a horizontal bar."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit shows dollar-denominated financial cases rather than UK government statistics."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This financial forecast uses the same $m unit convention in title and values."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray figure captions are visible against the navy panels."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The entries consistently use a subject and present-tense verb, including Prices stay and Prices rise."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The assumptions are simultaneous inputs and have no ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All assumptions are marked with white dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Assumes introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The lists are inside a corporate scenario comparison."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends cleanly after year or flat."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The bullet markers are plain circles without icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The assumptions are white on navy in each case."
+      }
+    },
+    "neutral": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "The cases vary three shared inputs to one 2028 operating profit projection."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three gray panels sit side by side."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside title the panels."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "The three inputs for each case are spelled out below Assumes in its panel."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "All figures give the same 2028 operating profit measure in $m."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Panel widths, heights, fills and typographic weights match."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "The same percentage-plus-likely format appears under every name."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside run left to right with rising profit and volume."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This set of scenario cards displays financial callouts without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a business forecast shown as three text cards."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The title belongs to a business scenario comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "These are financial forecast panels, without ONS chart conventions."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Only the individual figures have measure captions under them."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The panels compare forecast figures and assumptions."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The display is a narrative financial forecast without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large black headline appears on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each likelihood uses just a percentage and likely."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every probability label fits on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Likely describes the assigned percentage's meaning."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The percentages are annotations in business cards, without GOV.UK status badges."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text directly tells readers the probability of each case."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The likelihoods use plain text and have no Carbon-style tag shape."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The repeated 25% likely annotations share gray lettering and light gray ground."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Likelihoods use deep gray against a light fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A caption directly under each figure names it Operating profit, 2028."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Caption and headline use the same operating profit wording."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "Each label describes a text callout inside a card."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Each case name is short and there is no long plotted category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars sit next to the labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares dollar forecasts for a business."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The callouts repeat the business forecast headline's $m convention."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Gray metric captions sit on very light gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use simple present-tense statements about their inputs."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no sequence or rank among the three assumptions."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every assumption begins with a dot bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list opens immediately beneath Assumes."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullets are financial forecast assumptions in business cards."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the displayed items ends with a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The entries are led by plain dots only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullets and text stand on pale gray."
+      }
+    },
+    "technical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "The 2028 projection changes with volume, prices and steel costs across the cases."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three side-by-side cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside are bold at the top of their cases."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Three bullets under Assumes in each case identify how its inputs change."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each case has one 2028 operating profit in millions of dollars."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "All cards have the same pale-blue fill, dimensions and type hierarchy."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "All three probabilities are written as a percentage followed by likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "The volume assumption rises left to right from a 3% fall to growth of 2% and 5%."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The three values are text callouts in forecast panels."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a corporate scenario comparison without plotted statistics."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading belongs to a financial forecast comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The slide consists of 2028 business scenario cards."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The operating profit lines caption individual amounts. There is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The visual describes forecasts and assumptions rather than software structure."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "These narrative forecast cards use no IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title contrasts against very light blue-gray."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Even the longest likelihood text consists of two terms."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "No percent-likely text wraps."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The labels describe likelihood explicitly with a percentage and likely."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The percentage text is a business annotation without GOV.UK status badge styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "25% likely and 50% likely convey the cases' odds in text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The probabilities have no Carbon-style chip treatment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The repeated 25% likely entries have matching slate text and pale-blue panel fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate probability text sits on pale blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The caption below each amount identifies it as Operating profit, 2028."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same phrase operating profit is used throughout the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The descriptions caption text callouts without chart marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The full scenario names fit in short lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The metric appears as text with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This exhibit shows business forecasts in dollars."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The financial summary uses the dollar-million shorthand already present in the heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate captions use the pale blue-gray background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is a subject followed by its own verb and modifier."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The entries are peer assumptions, with no sequence or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each card uses dot bullets for all three assumptions."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Assumes sits above the volume, price and cost lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The financial forecast lists do not use GOV.UK styling."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All entries end in plain words without commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists use plain dots and no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy assumption text stands against a pale panel fill."
+      }
+    }
+  }
+}

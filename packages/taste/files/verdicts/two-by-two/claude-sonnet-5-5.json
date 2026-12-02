@@ -1,743 +1,911 @@
 {
   "block": "two-by-two",
-  "definition": "sha256:462e46a76e2db86e797048774088f4925099b44daeefc50cc04f8f75cdd1d2f6",
-  "checklist": "sha256:926bd5c60c6dcf887c6f7e9e43435b20c0e10705d508301c6216c0ddd91dcfef",
+  "definition": "sha256:a83b044d87c484cb1f4841d27f51c689fc3c5d35b02e1124e7051f3b6701d138",
+  "checklist": "sha256:d45595d4b5c693b596695efe3840ecc96a4d72911e799096b29b723fe959b644",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Items sorted only by Market growth (vertical) and Our share today (horizontal)."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, bubble size or colour coding; only one highlighted quadrant, so no extra criterion is added."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Top-right quadrant is Invest (Nordics, Benelux), outlined in blue as the first action."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "Only one matrix on this slide."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Both axes are named (Market growth, Our share today) and carry arrowheads pointing up and right to show higher."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "All four grey cells are the same size (about 356 x 247 px) with equal gutters."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "All four quadrants hold an item (Poland, Nordics/Benelux, Baltics, Germany)."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis labels sit beside their own axis arrows and each cell title names its quadrant."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain words throughout, and Nordics and Benelux in the Invest cell match the title wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "Market growth, Our share today and all cell text are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names; longest label is Our share today."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are sans-serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure and no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.4:1 and quadrant items about 5.8:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 6.4:1 against the background, above 4.5:1."
+        "evidence": "Slate-blue labels and dark cell text on white or pale grey-blue are well above 4.5:1."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "A conceptual 2x2 with no data, not a statistical chart (it does have the title Invest in the Nordics and Benelux)."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart; a strategy matrix."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.4:1 and quadrant text at least 5.8:1, above 4.5:1."
+        "evidence": "Near-black title on white, far above 3:1 for large text."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bar, column or area chart."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Single matrix, no comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale or ticks."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style research figure and axes have no measurement unit."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Axis names in slate blue on white, about 6:1 or better."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table and no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table; quadrants are separated by gutters, not spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table and no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell titles are near-black and item names slate on pale grey-blue (#eff3f4), above 4.5:1."
       }
     },
     "consulting": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Axes are Market growth (vertical) and Our share today (horizontal) and nothing else sorts the items."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, size or colour encoding; the blue outline only marks the action quadrant."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Invest (Nordics, Benelux) sits top right and is outlined in bright blue."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "Only one matrix in view."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Each axis is named and ends in an arrowhead pointing up or right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "Four light-grey cells of identical width and height with equal gaps."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "Every quadrant holds an item."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis labels sit next to their axes; quadrant headings name each cell."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain terms; Nordics and Benelux repeat the title's wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "All labels, including the vertical axis name, read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (the cell titles are serif, but the rule does not apply)."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 5.8:1 and quadrant items about 5.1:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 5.8:1 against the background, above 4.5:1."
+        "evidence": "Mid-grey (#666) labels on white and on #efefef are about 5:1 or higher."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; it is a strategy 2x2 (title Invest in the Nordics and Benelux is present)."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 5.8:1 and quadrant text at least 5.1:1, above 4.5:1."
+        "evidence": "Dark navy serif title on white, very high contrast."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bars or areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style figure; no measurement units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Grey axis names on white are about 5.7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table or numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings and #666 item names on #efefef cells are above 4.5:1."
       }
     },
     "editorial": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Only Market growth (vertical) and Our share today (horizontal) place the items."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, size or colour dimension; the rust outline is only emphasis."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Top-right Invest cell (Nordics, Benelux) is outlined in rust as the action quadrant."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "One matrix only."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Both axes are named and have brown arrowheads pointing up and right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "Four beige cells, same width and height, equal gutters."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "All four quadrants hold items."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis names sit at the end of their arrows; cell headings name the quadrants."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain wording, and Nordics and Benelux match the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "All text is horizontal, including the vertical axis name."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 and quadrant items about 5.2:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 against the background, above 4.5:1."
+        "evidence": "Brown-grey labels on cream (#faf7f2) and item names on beige (#efe8dd) are about 5:1 or higher."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 and quadrant text at least 5.2:1, above 4.5:1."
+        "evidence": "Near-black serif title on cream, very high contrast."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bars or areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style figure; no units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Brown axis names on cream are well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table or numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and brown-grey item names on beige cells reach about 5:1 or more."
       }
     },
     "midnight": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Items placed only by Market growth (vertical) and Our share today (horizontal)."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, size or colour dimension; the blue outline only emphasises one quadrant."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Invest (Nordics, Benelux) is top right with a bright blue outline."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "Only one matrix."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Both axes are named and have light arrowheads pointing up and right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "Four navy cells of equal width and height with equal gutters."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "All four quadrants hold items."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis names sit beside their arrows; cell headings name each quadrant."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain terms, and Nordics and Benelux repeat the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "All text, including the vertical axis name, is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are sans-serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 7.4:1 and quadrant items about 6.3:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 7.4:1 against the background, above 4.5:1."
+        "evidence": "Light grey-blue labels on near-black navy (#0f1626) and on #1b253b cells are about 6:1 or higher."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 7.4:1 and quadrant text at least 6.3:1, above 4.5:1."
+        "evidence": "White title on near-black navy, very high contrast."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bars or areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style figure; no units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate axis names on dark navy are well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table or numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White headings and light grey item names on #1b253b cells are well above 4.5:1."
       }
     },
     "neutral": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Only Market growth (vertical) and Our share today (horizontal) sort the items."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, size or colour encoding; the blue outline is emphasis only."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Top-right cell is Invest (Nordics, Benelux), outlined in blue."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "Only one matrix."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Both axes are named and end in arrowheads pointing up and right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "Four pale grey cells of the same width and height with equal gaps."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "All four quadrants hold items."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis names sit next to their axes and cell headings name each quadrant."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain terms; Nordics and Benelux match the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are sans-serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 and quadrant items about 5.4:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 against the background, above 4.5:1."
+        "evidence": "Dark grey labels on white and on #f2f3f7 cells are about 5.5:1 or higher."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 6.0:1 and quadrant text at least 5.4:1, above 4.5:1."
+        "evidence": "Near-black title on white, very high contrast."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bars or areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style figure; no units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey axis names on white are well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table or numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black headings and grey item names on #f2f3f7 cells are above 4.5:1."
       }
     },
     "technical": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Items are sorted on exactly two criteria: Market growth (vertical) and Our share today (horizontal)."
+        "evidence": "Items sorted only by Market growth (vertical) and Our share today (horizontal)."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "yes",
-        "evidence": "No size, colour or third axis encodes an extra criterion."
+        "evidence": "No third axis, bubble size or colour dimension; the blue outline is emphasis only."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant \"Invest\" (Nordics, Benelux) is outlined with the accent and holds the high-growth, high-share items."
+        "evidence": "Invest (Nordics, Benelux) is top right with a navy-blue outline."
       },
       "two-by-two-same-orientation": {
-        "answer": "yes",
-        "evidence": "Only one matrix is shown, so there is no orientation to conflict with."
+        "answer": "n/a",
+        "evidence": "Only one matrix."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis carries its criterion name and an arrow pointing toward the higher end (up and right)."
+        "evidence": "Both axes are named and have arrowheads pointing up and right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four quadrants measure about 356px wide and 270px tall."
+        "evidence": "Four pale cells of equal width and height (about 356 x 251 px) with equal gaps."
       },
       "two-by-two-empty-quadrant": {
-        "answer": "yes",
-        "evidence": "All four quadrants hold an item, and none is dropped."
+        "answer": "n/a",
+        "evidence": "All four quadrants hold items."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis names \"Market growth\" and \"Our share today\" sit beside their arrows; quadrant names sit above their items."
+        "evidence": "Axis names sit next to their axes and cell headings name each quadrant."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like \"Market growth\", \"Our share today\" and the region names are used consistently."
+        "evidence": "Plain terms; Nordics and Benelux match the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis and quadrant labels, including the vertical axis name, are all horizontal text."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Axis labels are sans-serif and this is not a UK government chart (quadrant names are sans-serif)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "No abbreviations appear, so none is invented to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 7.2:1 and quadrant items about 6.7:1, above 4.5:1."
-      },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The matrix has no bars, columns or areas, so the rule does not apply."
-      },
-      "axis-same-scale": {
-        "answer": "yes",
-        "evidence": "There is only one matrix and no comparable panels, so the rule does not apply."
-      },
-      "axis-round-ticks": {
-        "answer": "yes",
-        "evidence": "The axes have no numeric tick scale, so the rule does not apply."
-      },
-      "axis-time-direction": {
-        "answer": "yes",
-        "evidence": "The axes are not a time axis, so the rule does not apply."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no tick labels; the axis names are horizontal."
-      },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure and the axes carry no measured unit, so the rule does not apply."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis labels measure about 7.2:1 against the background, above 4.5:1."
+        "evidence": "Slate-navy labels on near-white (#f8faff) and on #eef1f8 cells are about 7:1 or higher."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a statistical chart, so a chart title is not required; none is shown."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; strategy matrix with title Invest in the Nordics and Benelux."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a finding-led statistical chart, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a headline, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an ONS-style chart with a title, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix shows no chart subtitle, so there is nothing to check."
+        "answer": "n/a",
+        "evidence": "No subtitle and not a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not a C4 diagram, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two-by-two matrix is not an IBCS exhibit, so this rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels measure about 7.2:1 and quadrant text at least 6.7:1, above 4.5:1."
+        "evidence": "Dark navy title on near-white, very high contrast."
+      },
+      "axis-bar-zero": {
+        "answer": "n/a",
+        "evidence": "No bars or areas."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels."
+      },
+      "axis-units": {
+        "answer": "n/a",
+        "evidence": "Not a Nature-style figure; no units."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-navy axis names on near-white are well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No table or numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "n/a",
+        "evidence": "No table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute table; no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and slate item names on #eef1f8 cells are above 4.5:1."
       }
     }
   }
