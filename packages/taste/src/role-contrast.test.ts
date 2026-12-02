@@ -90,6 +90,8 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.rating.ink", "color.surface.raised", 3],
   ["part.leader-line.photo.ink", "part.leader-line.photo.halo", 3],
   ["part.leader-line.photo.halo", "part.leader-line.photo.ink", 3],
+  ["part.scale-bar.ink", "part.scale-bar.halo", 4.5],
+  ["part.scale-bar.halo", "part.scale-bar.ink", 4.5],
   ["part.titled-box.outline", "color.surface.default", 1.2],
   ["part.device-frame.outline", "color.surface.default", 1.2],
   ["part.delta.good", "color.surface.default", 4.5],
@@ -158,6 +160,13 @@ describe("role colours", () => {
       return ratio >= least ? [] : [`${ink} on ${ground}: ${ratio.toFixed(2)} under ${String(least)}`]
     })
     expect(short).toEqual([])
+  })
+
+  it.each(looks)("keeps the scale bar ink or halo visible on any image in $label", ({ theme, size }) => {
+    const variables = variablesOf(theme, size)
+    const ink = painted(variables["part.scale-bar.ink"], theme)
+    const halo = painted(variables["part.scale-bar.halo"], theme)
+    expect(Math.sqrt(contrast(ink, halo))).toBeGreaterThanOrEqual(4.5)
   })
 })
 
