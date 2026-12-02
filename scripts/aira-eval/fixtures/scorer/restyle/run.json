@@ -12,7 +12,7 @@
     {
       "id": "s:1",
       "blank": false,
-      "problems": [],
+      "problems": null,
       "looked": false,
       "changed": true,
       "created": false,
