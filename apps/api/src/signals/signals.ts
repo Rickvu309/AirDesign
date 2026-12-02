@@ -79,6 +79,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
             ...signal.properties,
             internal: internal.has(email.toLowerCase()),
             $process_person_profile: false,
+            $geoip_disable: true,
           },
         }),
       })

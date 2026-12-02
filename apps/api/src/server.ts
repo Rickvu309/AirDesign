@@ -10,6 +10,7 @@ import {
   signInRoutes,
   oauthRoutes,
   mcpRoutes,
+  viewTools,
   readBearer,
   readCode,
   readEmail,
@@ -392,8 +393,10 @@ async function mcpRoute(visit: Visit): Promise<void> {
       hosts: options.hosts ?? localHosts,
       origins: originsOf(options),
       bodyCap: limits.body,
-      toolCalled: (tool, ok) =>
-        options.track(called.email, { event: "mcp_tool_called", properties: { tool, ok, client: called.client } }),
+      toolCalled: (tool, ok) => {
+        if (Object.values(viewTools).some((name) => name === tool)) return
+        options.track(called.email, { event: "mcp_tool_called", properties: { tool, ok, client: called.client } })
+      },
       fail: (error) => answerThrow(visit, name, error),
     },
     req,

@@ -26,6 +26,7 @@ it.each(["production", "development", "preview", "test"])(
       })
       const scripts = globSync("_astro/*.js", { cwd: output }).map((file) => readFileSync(join(output, file), "utf8"))
       expect(scripts.some((script) => script.includes(postHogHost))).toBe(mode === "production")
+      expect(scripts.some((script) => /\$geoip_disable:\s*(?:true|!0)/.test(script))).toBe(mode === "production")
     } finally {
       rmSync(output, { recursive: true, force: true })
     }

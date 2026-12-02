@@ -48,7 +48,7 @@ it("sends exactly the nine personless event payloads", () => {
       api_key: key,
       event: signal.event,
       distinct_id,
-      properties: { ...signal.properties, internal: true, $process_person_profile: false },
+      properties: { ...signal.properties, internal: true, $process_person_profile: false, $geoip_disable: true },
     })
   }
   expect(JSON.stringify(fetch.mock.calls)).not.toContain(email)

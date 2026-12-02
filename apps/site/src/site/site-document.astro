@@ -64,6 +64,7 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
         void import("posthog-js").then(({ default: posthog }) => {
           posthog.init(key, {
             persistence: "memory",
+            loaded: (client) => client.register({ $geoip_disable: true }),
             autocapture: false,
             capture_pageview: true,
             capture_pageleave: false,
