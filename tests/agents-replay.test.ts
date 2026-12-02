@@ -72,6 +72,7 @@ function hosted(world: World) {
   const personRev = world.person ? fold.revs.get(start.x)?.get("text") : undefined
   const host: DeckHost = {
     account: "replay-account",
+    sendFeedback: async () => ({ ok: true }),
     admit: async () => ({ ok: true }),
     agentReads: {
       last: async (_deck, agent) => reads.get(agent),
