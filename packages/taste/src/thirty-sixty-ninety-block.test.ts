@@ -65,10 +65,10 @@ describe("the 30-60-90 plan", () => {
     ])
   })
 
-  it("titles the sample with the outcome and numbers its delivery steps", () => {
+  it("titles the sample with the new lead's day-90 outcome and numbers its delivery steps", () => {
     const [heading, ...windows] = drawn(sampleOf("30-60-90"))
     expect(heading?.map(({ chars }) => chars.replaceAll("\u00a0", " "))).toEqual([
-      "Three stores will offer two-day delivery by day 90",
+      "The new operations lead brings two-day delivery to three stores by day 90",
     ])
     const bullets = ["bullet", "bullet", "bullet", "bullet"]
     expect(windows.map(markersOf)).toEqual([bullets, bullets, [1, 2, 3, 4]])
