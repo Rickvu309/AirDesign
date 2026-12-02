@@ -1,6 +1,9 @@
+import { measureWith, textFromMarkdown } from "@airdesign/doom"
+
 import { BlockPropertyError, keysOf, names, type Point, reference, series, text, counts } from "../block-props.js"
 import type { LayoutFrame, PartNode } from "../block-tree.js"
 import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
+import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
@@ -8,6 +11,8 @@ const rules = counts({ fewest: 3, most: 8, rings: 4, spokeLabelClearance: 2, seg
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
+const measureLabel = measureWith({})
+const labelThemes = styles.flatMap(({ theme, variants }) => [theme, ...variants.map(({ theme }) => theme)])
 const keyLine = [
   [0, middle],
   [1, middle],
@@ -16,6 +21,12 @@ type Side = "left" | "right" | "above" | "below"
 type LabelBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type ProfileAnchor = LegendAnchor & { readonly box: LabelBox }
 type Segment = readonly [Point, Point]
+
+function labelSize(words: string) {
+  const text = textFromMarkdown(words, "caption")
+  const sizes = labelThemes.map((theme) => measureLabel(text, theme, null))
+  return { w: Math.max(...sizes.map(({ w }) => w)), h: Math.max(...sizes.map(({ h }) => h)) }
+}
 
 function labelBox(x: number, y: number, w: number, h: number, side: Side, gap: number): LabelBox {
   return {
@@ -148,7 +159,7 @@ export const radar = defineBlock({
       const labelX = across ? (x < middle ? left : right) : x
       const labelY = across ? y : y < middle ? top : bottom
       const text = criteria[at]!
-      const { w, h } = kit.labelSize(text)
+      const { w, h } = labelSize(text)
       return {
         name: `Criterion: ${keys[at]!}`,
         text,
@@ -163,6 +174,7 @@ export const radar = defineBlock({
     const entries = profiles.map(([words], at) => ({
       part: "line" as const,
       words,
+      label: `Series: ${profileKeys[at]!}`,
       props: { points: keyLine, on: at === 0 ? "page" : "comparison", dash: at === 0 ? "solid" : "dash" },
     }))
     const tracks = profiles.map(([, scores]) =>
@@ -181,7 +193,7 @@ export const radar = defineBlock({
     )
     const profileNames = profiles.map(([words]) => {
       const text = `**${words}**`
-      return { text, ...kit.labelSize(text) }
+      return { text, ...labelSize(text) }
     })
     const anchor = (at: number, point: Point, [dx, dy]: Point): ProfileAnchor | undefined => {
       const { text, w, h } = profileNames[at]!
@@ -189,11 +201,11 @@ export const radar = defineBlock({
       const x = point[0] + dx * offset
       const y = point[1] + dy * offset
       const box = { x: x - w / 2, y: y - h / 2, w, h }
+      const roomWidth = 2 * Math.min(x, dialWidth - x)
+      const roomHeight = 2 * Math.min(y, dialHeight - y)
       if (
-        box.x < 0 ||
-        box.x + w > dialWidth ||
-        box.y < 0 ||
-        box.y + h > dialHeight ||
+        w + 2 * labelGap > roomWidth ||
+        h + labelGap > roomHeight ||
         spokes.some((item) => distanceBetween(box, item.box) < rules.spokeLabelClearance * Math.max(h, item.box.h)) ||
         profilePoints.some((points) => points.some((point) => distanceToBox(box, point) < pointRadius)) ||
         edges.some((line, i) =>
@@ -206,8 +218,8 @@ export const radar = defineBlock({
         place: { plot: { x: x / dialWidth, y: 1 - y / dialHeight } },
         text,
         ...(at === 0 ? { emphasis: "emphasised" } : {}),
-        w: 2 * Math.min(x, dialWidth - x),
-        h: 2 * Math.min(y, dialHeight - y),
+        w: roomWidth,
+        h: roomHeight,
       }
     }
     const groups = (): LegendGroups => {
@@ -224,12 +236,21 @@ export const radar = defineBlock({
           [0, -1],
           [0, 1],
         ]
-        return points.flatMap((point) =>
+        const pointLabels = points.flatMap((point) =>
           directions.flatMap((direction) => {
             const label = anchor(0, point, direction)
             return label === undefined ? [] : [[label]]
           }),
         )
+        if (pointLabels.length > 0) return pointLabels
+        return first.flatMap((edge) => {
+          if (edge === undefined) return []
+          const point = between(edge, middle)
+          const outward = awayFrom(edge, point, centre)
+          if (outward === undefined) return []
+          const label = anchor(0, point, outward) ?? anchor(0, point, [-outward[0], -outward[1]])
+          return label === undefined ? [] : [[label]]
+        })
       }
       const pairs = first.flatMap((a, at) => {
         const b = second[at]
