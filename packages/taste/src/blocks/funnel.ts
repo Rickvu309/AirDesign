@@ -1,17 +1,9 @@
-import { BlockPropertyError, blockRules, type Stage, stages, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Stage, stages, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 3, most: 6 }),
-  neck: 0.4,
-  names: 1,
-  funnel: 2,
-  notes: 1.5,
-  cone: 1,
-  words: 1.4,
-})
+const rules = counts({ fewest: 3, most: 6 })
 
 const forms = ["beside", "compact"] as const
 type Form = (typeof forms)[number]
@@ -53,7 +45,7 @@ function checked(given: readonly Stage[]): readonly Stage[] {
 }
 
 function lane(kit: Kit, key: string, at: number, count: number, words: string, form: Form): LayoutFrame {
-  const step = (1 - rules.neck) / (count - 1)
+  const step = (1 - kit.number("{layout.region.funnel.neckShare}")) / (count - 1)
   const top = 1 - at * step
   const neck = at === count - 1
   const bottom = neck ? top : top - step
@@ -155,7 +147,7 @@ export const funnel = defineBlock({
   guidance:
     "Each stage holds what is left after the stage before it, widest first. Give every stage its count, or none of them for a screen by criteria, and say at each stage why it lost what it lost. The tiers narrow at a steady rate; the counts, not the widths, carry the size.",
   layout: "sequence",
-  minimum: { beside: blockRules({ w: 960 }), compact: blockRules({ w: 624 }) },
+  minimum: { beside: { w: "{sizing.funnel.minimum.beside.w}" }, compact: { w: "{sizing.funnel.minimum.compact.w}" } },
   props: {
     stages: stages(
       [
@@ -191,8 +183,15 @@ export const funnel = defineBlock({
           mode: "grid",
           columns:
             form === "beside"
-              ? [{ fr: rules.names }, { fr: rules.funnel }, { fr: rules.notes }]
-              : [{ fr: rules.cone }, { fr: rules.words }],
+              ? [
+                  { fr: "{layout.region.funnel.besideNameShare}" },
+                  { fr: "{layout.region.funnel.besideFunnelShare}" },
+                  { fr: "{layout.region.funnel.besideNoteShare}" },
+                ]
+              : [
+                  { fr: "{layout.region.funnel.compactFunnelShare}" },
+                  { fr: "{layout.region.funnel.compactNameShare}" },
+                ],
           rows: given.flatMap(() => [{ fr: 1 }, { fr: 1 }]),
           gap: "{space.100}",
           padding: none,

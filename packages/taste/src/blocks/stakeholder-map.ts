@@ -1,15 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  type Item,
-  items,
-  keysOf,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, type Item, items, keysOf, records, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -31,7 +20,7 @@ export const stakeholderMap = defineBlock({
   guidance:
     "Name the topic or decision. Give each stakeholder a group, a stance (for, against, neutral or unknown) and, where it matters, an influence. Groups stand side by side in the order first named; a link joins stakeholders in neighbouring groups and says what passes along it. To rank stakeholders by power and interest use a two-by-two; for reporting lines use an org chart.",
   layout: "graph",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.stakeholderMap.minimum.w}" },
   props: {
     topic: text("Opening a distribution hub in Leeds"),
     stakeholders: records(

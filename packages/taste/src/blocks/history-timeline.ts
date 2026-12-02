@@ -1,16 +1,11 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { calendar, type Dated, insetOf, monthOrQuarter, type Room, roomGrid, roomsOf } from "./time-rooms.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 3, most: 12 }),
-  sideReach: 4,
-  midYear: fixedFacts.monthsPerHalfYear,
-  midDecade: fixedFacts.monthsPerHalfDecade,
-})
+const rules = counts({ fewest: 3, most: 12 })
 const yearPattern = /^(\d{4})$/
 const decadePattern = /^(\d{3}0)s$/
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -33,9 +28,9 @@ const refuse = (field: string, note: string): never => {
 
 function periodOf(given: string): Dated | undefined {
   const year = yearPattern.exec(given)
-  if (year !== null) return { at: Number(year[1]) * calendar.year + rules.midYear, words: year[1]! }
+  if (year !== null) return { at: Number(year[1]) * calendar.year + fixedFacts.monthsPerHalfYear, words: year[1]! }
   const decade = decadePattern.exec(given)
-  if (decade !== null) return { at: Number(decade[1]) * calendar.year + rules.midDecade, words: given }
+  if (decade !== null) return { at: Number(decade[1]) * calendar.year + fixedFacts.monthsPerHalfDecade, words: given }
   return monthOrQuarter(given)
 }
 
@@ -112,7 +107,7 @@ export const historyTimeline = defineBlock({
   guidance:
     "List three to twelve past events in date order, earliest first, each named in the same form, with what changed or was gained there. Date each one by year (2018), quarter (2018-Q2), month (2018-03) or decade (1990s); when the exact date is not known, give the period it falls in. Set today to the present year, quarter or month: the line runs to it, the events sit in proportion to elapsed time, and every event must come before it. Use a timeline for a mix of past and planned events, milestones for planned key dates, and a roadmap for work that overlaps in time.",
   layout: "sequence",
-  minimum: blockRules({ w: 1120 }),
+  minimum: { w: "{sizing.historyTimeline.minimum.w}" },
   props: {
     events: items(
       ["date", "event", "change"],
@@ -133,7 +128,7 @@ export const historyTimeline = defineBlock({
     const happened = marks.slice(0, -1)
     const span = marks.at(-1)!.point
     const narrowest = Math.min(...marks.slice(1).map((mark, at) => mark.point - marks[at]!.point))
-    const twoSided = narrowest * rules.sideReach < span
+    const twoSided = narrowest * kit.number("{layout.region.historyTimeline.sideReach}") < span
     const below = (index: number) => twoSided && index % 2 === 1
 
     const wordsRow = (side: "above" | "below"): readonly LayoutFrame[] => {

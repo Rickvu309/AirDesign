@@ -1,4 +1,4 @@
-import { blockRules, filled, items, text, counts } from "../block-props.js"
+import { filled, items, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { equationTerms } from "../parts/equation.js"
 import { defineBlock } from "./define-block.js"
@@ -36,7 +36,7 @@ export const formulaBreakdown = defineBlock({
     'Write the formula in order as terms with text and kind "variable" or "upright". Start with one result symbol, then = and the full expression. Mark each quantity as a variable and put operators, numerals, functions and units in upright runs. Use × for multiplication. List definitions by symbol with its meaning and unit, and state any restrictions in conditions. If the numerical relation requires specific units, put those next to the expression in equationUnits. Set equationUnits to empty if no specific units are required. Use up to five input symbols.',
   advice,
   layout: "sequence",
-  minimum: blockRules({ w: 960, h: 444 }),
+  minimum: { w: "{sizing.formulaBreakdown.minimum.w}", h: "{sizing.formulaBreakdown.minimum.h}" },
   props: {
     heading: filled("Fee revenue is what remains after refunds"),
     subtitle: text("Monthly permit reconciliation"),

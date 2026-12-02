@@ -1,4 +1,4 @@
-import { blockRules, items, text, counts } from "../block-props.js"
+import { items, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -256,7 +256,7 @@ export const causalLoop = defineBlock({
     'Give each loop a short name and a path of variable names joined by →. List every link including the return to the first variable, with sign "+" or "−". Add delay: "delay" where the effect takes time and goal where a loop acts toward a target. Keep to nine variables and three loops. Two three-variable loops can share one variable; other rings sit side by side.',
   advice,
   layout: "graph",
-  minimum: blockRules({ w: 1040, h: 584 }),
+  minimum: { w: "{sizing.causalLoop.minimum.w}", h: "{sizing.causalLoop.minimum.h}" },
   props: {
     topic: text("Why a service backlog can feed itself"),
     loops: items(

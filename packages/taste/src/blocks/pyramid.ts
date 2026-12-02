@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 3, most: 7 }), apex: 0.3, pyramid: 3, notes: 2 })
+const rules = counts({ fewest: 3, most: 7 })
 
 type Tier = Item<"name" | "caption">
 
@@ -38,8 +38,9 @@ function checked(tiers: readonly Tier[], order: string): readonly Tier[] {
 }
 
 function lane(kit: Kit, name: string, key: string, at: number, count: number): LayoutFrame {
-  const step = (1 - rules.apex) / count
-  const top = rules.apex + at * step
+  const apex = kit.number("{layout.region.pyramid.apexShare}")
+  const step = (1 - apex) / count
+  const top = apex + at * step
   const slant = step / 2
   const outside = ((count - 1 - at) * step) / 2
   const tracks = [
@@ -117,7 +118,7 @@ export const pyramid = defineBlock({
   guidance:
     "List three to seven tiers from the top down, each a level of one scale, such as priority, rank or reach, named in the same form. Say in order what moving up means; it is drawn as an arrow beside the tiers. The tiers narrow at a steady rate and every tier gets the same depth, so a quantity a tier stands for goes in its caption, not its width. Use a funnel when each stage holds what survived the one before, layers for a technical stack, and a bar chart when the sizes are values to compare.",
   layout: "sequence",
-  minimum: blockRules({ w: 1180, h: 410 }),
+  minimum: { w: "{sizing.pyramid.minimum.w}", h: "{sizing.pyramid.minimum.h}" },
   props: {
     tiers: items(
       ["name", "caption"],
@@ -153,7 +154,7 @@ export const pyramid = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: {
           mode: "grid",
-          columns: ["hug", { fr: rules.pyramid }, { fr: rules.notes }],
+          columns: ["hug", { fr: "{layout.region.pyramid.pyramidShare}" }, { fr: "{layout.region.pyramid.noteShare}" }],
           rows: ["hug", ...tiers.map(() => ({ fr: 1 }))],
           gap: "{space.100}",
           padding: none,

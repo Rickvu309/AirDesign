@@ -1,15 +1,15 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 3, most: 6, causes: 4 }), bone: 1, causeShare: 1.5, head: 1.3 })
+const rules = counts({ fewest: 3, most: 6, causes: 4 })
 
 type Category = Item<"name" | "causes">
 
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noneFound = "None found"
-const rows = blockRules({ boxesAbove: 0, causesAbove: 1, spine: 2, causesBelow: 3, boxesBelow: 4 })
+const rows = counts({ boxesAbove: 0, causesAbove: 1, spine: 2, causesBelow: 3, boxesBelow: 4 })
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("categories", `fishbone: ${note}`)
@@ -98,7 +98,7 @@ export const fishbone = defineBlock({
   guidance:
     "State the effect with its number in the head. Give three to six categories, each with up to four possible causes, one per line; a category with no cause found says so. Say whether the causes are still to be tested in note. To argue which causes produced a result, use cause and effect.",
   layout: "graph",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.fishbone.minimum.w}" },
   props: {
     effect: text("Why did 18% of online orders ship late in Q3?"),
     categories: items(
@@ -145,8 +145,12 @@ export const fishbone = defineBlock({
         layout: {
           mode: "grid",
           columns: [
-            ...Array.from({ length: across }, () => [{ fr: rules.bone }, { fr: rules.causeShare }]).flat(),
-            { fr: rules.head },
+            ...Array.from(
+              { length: across },
+              () =>
+                [{ fr: "{layout.region.fishbone.boneShare}" }, { fr: "{layout.region.fishbone.causeShare}" }] as const,
+            ).flat(),
+            { fr: "{layout.region.fishbone.headShare}" },
           ],
           rows: ["hug", "hug", "hug", "hug", "hug"],
           gap: "{gap.related}",

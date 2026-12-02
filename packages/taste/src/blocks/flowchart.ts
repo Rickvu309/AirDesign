@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ main: 6, decisions: 4 }), eventShare: 0.8, stepShare: 1, decisionShare: 1.6 })
+const rules = counts({ main: 6, decisions: 4 })
 
 type Step = Item<"name" | "kind" | "says">
 type Branch = Item<"from" | "says" | "name" | "to">
@@ -10,11 +10,11 @@ type Kind = "start" | "step" | "decision" | "end"
 type Side = "above" | "below"
 
 const kindsOnLine: readonly string[] = ["start", "step", "decision", "end"]
-const shares: Readonly<Record<Kind, number>> = {
-  start: rules.eventShare,
-  end: rules.eventShare,
-  step: rules.stepShare,
-  decision: rules.decisionShare,
+const shares: Readonly<Record<Kind, `{${string}}`>> = {
+  start: "{layout.region.flowchart.eventShare}",
+  end: "{layout.region.flowchart.eventShare}",
+  step: "{layout.region.flowchart.stepShare}",
+  decision: "{layout.region.flowchart.decisionShare}",
 }
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
@@ -79,7 +79,7 @@ export const flowchart = defineBlock({
   guidance:
     "List the main line in order, from its start to its end; write each decision as a question and give the answer that leads on. Give every decision one branch for its other answer: a branch step returns to an earlier step, rejoins a later one, or ends the flow when it goes nowhere.",
   layout: "grid",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { w: "{sizing.flowchart.minimum.w}" },
   props: {
     steps: items(
       ["name", "kind", "says"],

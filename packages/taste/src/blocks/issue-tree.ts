@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Finding, blockRules, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Finding, keysOf, text, counts } from "../block-props.js"
 import { type Branch, branches } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -6,10 +6,7 @@ import { defineBlock } from "./define-block.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 
-const rules = blockRules({
-  ...counts({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80 }),
-  leafShare: 3,
-})
+const rules = counts({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80 })
 
 const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
 const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const
@@ -80,7 +77,7 @@ export const issueTree = defineBlock({
   guidance:
     "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
   layout: "graph",
-  minimum: blockRules({ w: 1184 }),
+  minimum: { w: "{sizing.issueTree.minimum.w}" },
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
     branches: branches(
@@ -165,7 +162,10 @@ export const issueTree = defineBlock({
           mode: "graph",
           direction: "right",
           arrange: "tree",
-          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: rules.leafShare }],
+          ranks: [
+            ...Array.from({ length: levels }, () => ({ fr: kit.number("{layout.region.issueTree.branchShare}") })),
+            { fr: kit.number("{layout.region.issueTree.leafShare}") },
+          ],
           rankGap: levels === 2 ? "{space.700}" : "{space.600}",
           gap: "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },

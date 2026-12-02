@@ -1,4 +1,4 @@
-import { blockRules, items, text, counts } from "../block-props.js"
+import { items, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules, rankNames } from "./network.js"
@@ -15,7 +15,7 @@ export const conceptMap = defineBlock({
     'Ask one focus question. Give two to twelve short concept names, each with rank "1" through "4" from general to specific, up to three per rank. Label every link so source, phrase and target form a proposition. Use example for a specific instance. For a one-line definition, use definition.',
   advice,
   layout: "graph",
-  minimum: blockRules({ w: 1120, h: 640 }),
+  minimum: { w: "{sizing.conceptMap.minimum.w}", h: "{sizing.conceptMap.minimum.h}" },
   props: {
     question: text("How does a town lower flood risk?"),
     concepts: items(

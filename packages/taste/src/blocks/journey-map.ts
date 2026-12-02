@@ -1,21 +1,18 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text, type Point, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, none, ruledRows, shared, stacked } from "./table.js"
+import { gridOf, none, ruledRows, stacked } from "./table.js"
 
-const rules = blockRules({
-  ...counts({ phases: 5, actions: 3 }),
-  laneShare: 0.78,
-  phaseShare: 1,
-  low: 0.15,
-  mid: 0.5,
-  high: 0.85,
-  feelingRow: 2,
-  worseRow: 4,
-})
+const rules = counts({ phases: 5, actions: 3 })
 const advice =
   "Split by actor or scenario. Use an overview and a second slide for a detailed phase, or a swimlane flow for hand-offs."
-const feeling = { low: rules.low, neutral: rules.mid, high: rules.high }
+const scaleRows = counts({ feeling: 2, worse: 4 })
+const feelingLevels = {
+  low: "{layout.region.journeyMap.lowFeeling}",
+  neutral: "{layout.region.journeyMap.neutralFeeling}",
+  high: "{layout.region.journeyMap.highFeeling}",
+} as const
 const unknown = "Not yet researched"
 
 function feelingOf(value: string | undefined) {
@@ -26,7 +23,7 @@ function feelingOf(value: string | undefined) {
     case "low":
     case "neutral":
     case "high":
-      return feeling[value]
+      return feelingLevels[value]
     default:
       throw new BlockPropertyError(
         "phases",
@@ -42,7 +39,7 @@ export const journeyMap = defineBlock({
   guidance:
     "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling empty where it is unresearched. Tie each opportunity to the problem shown in its phase.",
   layout: "grid",
-  minimum: blockRules({ w: 1104, h: 668 }),
+  minimum: { w: "{sizing.journeyMap.minimum.w}", h: "{sizing.journeyMap.minimum.h}" },
   advice,
   props: {
     title: text("The file list stalls applicants", "where this actor has the most friction"),
@@ -97,7 +94,8 @@ export const journeyMap = defineBlock({
           ?.split("\n")
           .map((action) => action.trim())
           .filter(Boolean) ?? []
-      const level = feelingOf(feeling?.trim())
+      const position = feelingOf(feeling?.trim())
+      const level = position === null ? null : kit.number(position)
       if (phase.trim() === "" || entries.length > rules.actions)
         throw new BlockPropertyError(
           "phases",
@@ -120,7 +118,10 @@ export const journeyMap = defineBlock({
     })
     const low = Math.min(...given.flatMap(({ level }) => (level === null ? [] : [level])))
     const high = Math.max(...given.flatMap(({ level }) => (level === null ? [] : [level])))
-    const columns = shared([rules.laneShare, ...given.map(() => rules.phaseShare)])
+    const columns = [
+      { fr: "{layout.region.journeyMap.laneShare}" },
+      ...given.map(() => ({ fr: "{layout.region.journeyMap.phaseShare}" }) as const),
+    ] as const
     const grid = gridOf(columns, 0, (kind) => ({
       ...none,
       t: kind === "head" ? 0 : "{space.025}",
@@ -148,7 +149,7 @@ export const journeyMap = defineBlock({
       lane(field),
       ...given.map((phase, col) => cell(`${field}: ${phase.key}`, col + 1, render(phase))),
     ]
-    const middle = (col: number) => col + rules.mid
+    const middle = (col: number) => col + fixedFacts.half
     const track = given.map(({ level }, col): Point | null =>
       level === null ? null : [middle(col) / given.length, 1 - level],
     )
@@ -196,12 +197,12 @@ export const journeyMap = defineBlock({
         kit.part(
           "label",
           { name: "Feeling", text: "**Feeling**", size: "caption", emphasis: "muted" },
-          { cell: { row: rules.feelingRow, col: 0 } },
+          { cell: { row: scaleRows.feeling, col: 0 } },
         ),
         kit.part(
           "label",
           { name: "Worse", text: "Worse", size: "caption", emphasis: "muted", align: "right" },
-          { cell: { row: rules.worseRow, col: 0 } },
+          { cell: { row: scaleRows.worse, col: 0 } },
         ),
       ],
     }
@@ -211,13 +212,14 @@ export const journeyMap = defineBlock({
         : entries.map((words, at) => label(`Action: ${key} ${String(at + 1)}`, words)),
     )
     const thoughts = band("Thoughts", ({ key, thought }) => [label(`Thought: ${key}`, thought, thought === unknown)])
+    const lowFeeling = kit.number(feelingLevels.low)
     const evidence = given.map(({ key, level, reason }, col) =>
       cell(`Feeling note: ${key}`, col + 1, [
         label(
           `Evidence: ${key}`,
           level === null
             ? unknown
-            : level === low && (low < high || level === feeling.low)
+            : level === low && (low < high || level === lowFeeling)
               ? `**Low point** · ${reason}`
               : reason,
           level === null,

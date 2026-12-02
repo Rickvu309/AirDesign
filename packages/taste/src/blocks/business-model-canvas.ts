@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import type { LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const limit = counts({ entries: 3 })
-const bays = blockRules({ partners: 0, activities: 1, value: 2, relationships: 3, customers: 4 })
+const bays = counts({ partners: 0, activities: 1, value: 2, relationships: 3, customers: 4 })
 const advice = "Use one model per canvas and a few words per entry. Put alternatives on paired canvases."
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const fill = { w: "fill", h: "fill" } as const
@@ -60,7 +60,7 @@ export const businessModelCanvas = defineBlock({
   layout: "grid",
   purpose: "Show how one business model creates, delivers and earns from its value.",
   guidance: `${advice} Leave an area empty to show To be validated. Use a value proposition or comparison for a narrower message.`,
-  minimum: blockRules({ w: 1232, h: 640 }),
+  minimum: { w: "{sizing.businessModelCanvas.minimum.w}", h: "{sizing.businessModelCanvas.minimum.h}" },
   advice,
   variants: [],
   props: {

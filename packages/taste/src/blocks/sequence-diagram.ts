@@ -1,16 +1,12 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { blockRules, filled, items, keysOf, names, text, counts } from "../block-props.js"
+import { filled, items, keysOf, names, text, counts } from "../block-props.js"
 import type { LayoutFrame, LayoutProps } from "../block-tree.js"
 import { messageKinds } from "../parts/arrow.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
-const limit = blockRules({
-  ...counts({ participants: 5, messages: 10, headLines: 2 }),
-  halfTracksPerGap: 4,
-  ...counts({ roomyMessages: 6 }),
-})
+const limit = counts({ participants: 5, messages: 10, headLines: 2, roomyMessages: 6, tracksPerActor: 2 })
 const advice =
   "Show a smaller scenario or split into a second sequence with the same actor names. For static relations use architecture or dependency-map."
 const { refuse, named } = networkRules("sequence-diagram", advice)
@@ -107,7 +103,7 @@ export const sequenceDiagram = defineBlock({
     'List two to five participant names in left-to-right order. List up to ten messages in top-to-bottom order, each with from, to and a short label. Use kind "call" for a synchronous call (the default), "signal" for an asynchronous message, or "reply" for a return. Use "external" for a lost or found message. Put known durations in the label. Show one path through the interaction and include replies only when supplied.',
   advice,
   layout: "graph",
-  minimum: blockRules({ w: 1164, h: 468 }),
+  minimum: { w: "{sizing.sequenceDiagram.minimum.w}", h: "{sizing.sequenceDiagram.minimum.h}" },
   props: {
     heading: filled("The portal emails the receipt once payment clears"),
     subtitle: text("Online permit payment"),
@@ -134,11 +130,11 @@ export const sequenceDiagram = defineBlock({
   build: ({ heading, subtitle, participants, messages }, kit) => {
     const actors = named(
       "participants",
-      participants.map((name, at) => ({ name, col: at * 2 })),
+      participants.map((name, at) => ({ name, col: at * limit.tracksPerActor })),
     )
     if (actors.has(external))
       refuse("participants", 'use a local role name instead of the reserved endpoint "external"')
-    const columns = participants.length * 2
+    const columns = participants.length * limit.tracksPerActor
     const labels = keysOf(messages.map(({ label }) => label))
     const kinds = new Set<(typeof messageKinds)[number]>()
     const laid = messages.flatMap(({ from, to, label, kind = "call" }, at) => {
@@ -158,7 +154,7 @@ export const sequenceDiagram = defineBlock({
       const endX = end === undefined ? edge : end.col + 1
       const left = Math.min(startX, endX)
       const right = Math.max(startX, endX)
-      const middleGap = left + 2 * Math.floor((right - left - 1) / limit.halfTracksPerGap)
+      const middleGap = left + limit.tracksPerActor * Math.floor((right - left - 1) / (2 * limit.tracksPerActor))
       const edgeGap = (left === 0 || right === columns) && right - left === 1
       const labelCol = edgeGap ? left : Math.max(1, middleGap - Number(middleGap % 2 === 0))
       const row = at * 2 + 2

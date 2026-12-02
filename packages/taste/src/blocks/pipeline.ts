@@ -1,12 +1,7 @@
-import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  minWidth: 1248,
-  wideWidth: 1496,
-  minHeight: 480,
-  ...counts({ fewest: 4, regularStages: 5, stages: 6 }),
-})
+const rules = counts({ fewest: 4, regularStages: 5, stages: 6 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =
   "Show one route at overview level and expand branches on separate slides. Use a flowchart for nested decisions."
@@ -26,12 +21,15 @@ export const pipeline = defineBlock({
     const names = stages.map(({ name }) => name.trim())
     const bypassed = split.length === 0 ? 0 : names.indexOf(to.trim()) - names.indexOf(from.trim()) - 1
     const count = Math.max(stages.length, stages.length - bypassed + split.length)
-    return { w: count > rules.regularStages ? rules.wideWidth : rules.minWidth, h: rules.minHeight }
+    return {
+      w: count > rules.regularStages ? "{sizing.pipeline.minimum.wide.w}" : "{sizing.pipeline.minimum.w}",
+      h: "{sizing.pipeline.minimum.h}",
+    }
   },
   advice,
   bodyWidthAdvice: {
     field: "stages",
-    note: `Six stages need ${String(rules.wideWidth)} px wide. Split the route across slides, or use a wide slide.`,
+    note: "Split the route across slides, or use a wide slide for six stages.",
   },
   props: {
     heading: filled("One ledger records routine and flagged claims"),

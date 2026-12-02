@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -158,7 +158,7 @@ export const keyboardShortcuts = defineBlock({
   guidance:
     "Group the few shortcuts people use most by task, three to seven per group. Name each action with a verb. Write keys as on the keyboard: + joins keys pressed together, a comma separates keys pressed in turn (Alt+H, A, C). Use one platform's keys.",
   layout: "grid",
-  minimum: blockRules({ w: 1168 }),
+  minimum: { w: "{sizing.keyboardShortcuts.minimum.w}" },
   props: {
     shortcuts: items(
       ["group", "action", "keys"],

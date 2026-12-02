@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
 import { type SubGoal, subgoals } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ split: 4, levels: 3, leaves: 12 }), rootShare: 1, branchShare: 1.6 })
+const rules = counts({ split: 4, levels: 3, leaves: 12 })
 
 const unmeasured = "Measure to be set"
 const operators = { plus: "+", times: "×", none: "" } as const
@@ -42,7 +42,7 @@ export const goalTree = defineBlock({
   guidance:
     "Name each goal as a change in a measure (reduce, increase, improve) and give it its measure: a target, the value now, or its status in words. Give each goal two to four sub-goals that together account for it, and set joins to plus or times when they add up or multiply. Keep to three levels below the goal and twelve leaves. Name in balancing the measure that must not get worse.",
   layout: "graph",
-  minimum: blockRules({ w: 1040 }),
+  minimum: { w: "{sizing.goalTree.minimum.w}" },
   props: {
     goal: text("Cut operating costs by 2027"),
     measure: text("Target €12M, now €4.6M"),
@@ -109,7 +109,10 @@ export const goalTree = defineBlock({
           ],
     )
     const tracks = Array.from({ length: levels + 1 }, (_, rank) => ({
-      fr: rank === 0 ? rules.rootShare : rules.branchShare,
+      fr:
+        rank === 0
+          ? kit.number("{layout.region.goalTree.rootShare}")
+          : kit.number("{layout.region.goalTree.branchShare}"),
     }))
     const drawn: Child = {
       type: "frame",

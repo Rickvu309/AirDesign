@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, counts } from "../block-props.js"
 import { type Post, posts } from "../org-posts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -116,7 +116,7 @@ export const orgChart = defineBlock({
   guidance:
     "Give one head post and nest each post's reports under it, up to five ranks and thirty posts. Name a person in every post of a rank or in none. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",
   layout: "graph",
-  minimum: blockRules({ w: 1232 }),
+  minimum: { w: "{sizing.orgChart.minimum.w}" },
   props: {
     organisation: filled("Halden Foods finance function", "the organisation the chart shows, on one line"),
     date: filled("from 1 January 2027", "when the structure applies, on one line, such as from 1 January 2027"),

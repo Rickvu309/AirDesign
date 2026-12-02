@@ -5,7 +5,14 @@ import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, va
 
 vi.mock("../files/variables/formats/standard.json", async (original) => {
   const { default: format } = await original<{ default: typeof import("../files/variables/formats/standard.json") }>()
-  return { default: { ...format, "part.target-mark.radial.reach": 0.12, "part.range-bar.fade.start": 0.8 } }
+  return {
+    default: {
+      ...format,
+      "part.target-mark.radial.reach": 0.12,
+      "part.range-bar.fade.start": 0.8,
+      "layout.region.decisionTree.outcomeShare": 2.4,
+    },
+  }
 })
 
 const targetOf = ({ nodes }: doom.Doom) =>
@@ -13,6 +20,14 @@ const targetOf = ({ nodes }: doom.Doom) =>
     [...nodes.values()].find((node) => doom.propOf(node, "name") === "Target"),
     "geometry",
   )
+
+const lastRankOf = ({ nodes }: doom.Doom) => {
+  const layout = doom.propOf(
+    [...nodes.values()].find((node) => doom.propOf(node, "name") === "Decision tree"),
+    "layout",
+  )
+  return layout?.mode === "graph" ? layout.ranks?.at(-1) : undefined
+}
 
 const place = (name: string, props: unknown, size: doom.Props["size"]) => {
   const theme = newDeckTheme
@@ -70,4 +85,13 @@ it("rebuilds a Gantt range bar with the same fade as a fresh placement in the ne
   expect(fadeOf(before.doom)?.stops[1]?.at).toBe(0.5)
   expect(fadeOf(fresh.doom)?.stops[1]?.at).toBe(0.8)
   expect(fadeOf(rebuildInFormat(before, standard!.size))).toEqual(fadeOf(fresh.doom))
+})
+
+it("follows the format's outcome rank share when rebuilding a decision tree after a switch", () => {
+  const [wide, standard] = formats
+  const before = place("decision-tree", {}, wide!.size)
+  const fresh = place("decision-tree", {}, standard!.size)
+  expect(lastRankOf(before.doom)).toEqual({ fr: 1.6 })
+  expect(lastRankOf(fresh.doom)).toEqual({ fr: 2.4 })
+  expect(lastRankOf(rebuildInFormat(before, standard!.size))).toEqual(lastRankOf(fresh.doom))
 })

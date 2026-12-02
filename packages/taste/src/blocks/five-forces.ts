@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, choice, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const singlePoint = blockRules({ w: 1157, h: 666 })
-const twoPoints = blockRules({ w: 1580, h: 580 })
+const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }
+const twoPoints = { w: "{sizing.fiveForces.minimum.twoPoints.w}", h: "{sizing.fiveForces.minimum.twoPoints.h}" }
 const limits = counts({ evidence: 2 })
 const ratings = ["unassessed", "weak", "strong"] as const
 const pressureRating = (sample: (typeof ratings)[number]) => ({

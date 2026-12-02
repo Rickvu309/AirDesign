@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, text, counts } from "../block-props.js"
 import { type Answer, answers } from "../tree-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ split: 4, ranks: 5, outcomes: 16 }), outcomeShare: 1.6 })
+const rules = counts({ split: 4, ranks: 5, outcomes: 16 })
 
 const undecided = "To be decided"
 
@@ -50,7 +50,7 @@ export const decisionTree = defineBlock({
   guidance:
     "Start from one question. Give each question two to four answers; each answer asks the next question or ends in an outcome. Keep to five questions deep and sixteen outcomes. Write questions with a set of answers (Yes or No, Over or under a figure) and outcomes as what happens.",
   layout: "graph",
-  minimum: blockRules({ w: 1192 }),
+  minimum: { w: "{sizing.decisionTree.minimum.w}" },
   props: {
     question: text("Will it hold customer data?"),
     answers: answers(
@@ -171,7 +171,10 @@ export const decisionTree = defineBlock({
           mode: "graph",
           direction: "right",
           arrange: "tree",
-          ranks: [...Array.from({ length: ranks }, () => ({ fr: 1 })), { fr: rules.outcomeShare }],
+          ranks: [
+            ...Array.from({ length: ranks }, () => ({ fr: kit.number("{layout.region.decisionTree.decisionShare}") })),
+            { fr: kit.number("{layout.region.decisionTree.outcomeShare}") },
+          ],
           rankGap: "{space.300}",
           gap: "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },
