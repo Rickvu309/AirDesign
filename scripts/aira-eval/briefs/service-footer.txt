@@ -1,0 +1,1 @@
+On slides 2, 4 and 6 only, replace the footer “Internal forecast” with “Board forecast”. Keep the footer's location and styling. Leave the rest of those slides and all other slides alone.

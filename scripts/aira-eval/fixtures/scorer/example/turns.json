@@ -1,0 +1,16 @@
+[
+  {
+    "started": "1970-01-01T00:00:01.100Z",
+    "ended": "1970-01-01T00:00:05.000Z",
+    "chargeUsd": 0.02,
+    "outcome": "settled",
+    "stopReason": "tool_use"
+  },
+  {
+    "started": "1970-01-01T00:00:06.000Z",
+    "ended": "1970-01-01T00:00:08.000Z",
+    "chargeUsd": 0.01,
+    "outcome": "settled",
+    "stopReason": "max_tokens"
+  }
+]

@@ -1,0 +1,1 @@
+On the current slide, add a small results grid showing Revenue $4.2M, Customers 1,280, and Churn 2.1%. Keep it easy to scan and leave the existing heading alone.

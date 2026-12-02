@@ -1,0 +1,73 @@
+{
+  "name": "Field service operating review",
+  "slides": [
+    {
+      "title": "Field service operating review",
+      "label": "Operations Council · May 2026",
+      "value": "FY26 Q2"
+    },
+    {
+      "title": "Service demand rose across the network",
+      "label": "Completed visits",
+      "value": "18,420",
+      "footer": "Internal forecast"
+    },
+    {
+      "title": "Most visits closed on the first trip",
+      "label": "First-time fix rate",
+      "value": "82.6%"
+    },
+    {
+      "title": "The North team handled the most calls",
+      "label": "North region completed visits",
+      "value": "6,140",
+      "footer": "Internal forecast"
+    },
+    {
+      "title": "West had the shortest appointment window",
+      "label": "Median appointment window",
+      "value": "3.2 hours"
+    },
+    {
+      "title": "Parts shortages delayed repeat visits",
+      "label": "Repeat visits waiting for parts",
+      "value": "318",
+      "footer": "Internal forecast"
+    },
+    {
+      "title": "Training reached most dispatchers",
+      "label": "Dispatchers trained",
+      "value": "46 of 51"
+    },
+    {
+      "title": "Overtime concentrated in two branches",
+      "label": "Overtime expense",
+      "value": "$184,600"
+    },
+    {
+      "title": "Contractors covered the weekend peak",
+      "label": "Weekend visits handled by contractors",
+      "value": "24%"
+    },
+    {
+      "title": "Customers waited longer on Fridays",
+      "label": "Friday median response time",
+      "value": "6.4 hours"
+    },
+    {
+      "title": "A parts buffer can protect summer capacity",
+      "label": "Proposed inventory buffer",
+      "value": "$72,000"
+    },
+    {
+      "title": "Decide before the June staffing cycle",
+      "label": "Decision date",
+      "value": "June 12"
+    }
+  ],
+  "restyleColors": {
+    "background": "#F3F4EE",
+    "text": "#182420",
+    "accent1": "#195849"
+  }
+}

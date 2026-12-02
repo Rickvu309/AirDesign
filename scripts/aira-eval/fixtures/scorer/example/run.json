@@ -1,0 +1,26 @@
+{
+  "brief": "example",
+  "sample": 1,
+  "requirement": { "minSlides": 3, "maxSlides": 3, "long": true },
+  "timing": { "sentAt": 1000, "endedAt": 9000, "first": { "kind": "plan", "at": 2000 } },
+  "slides": [
+    {
+      "id": "s:1",
+      "blank": false,
+      "problems": [],
+      "looked": true,
+      "changed": true,
+      "created": false,
+      "text": ["Revenue rose", "$4.2M"]
+    },
+    {
+      "id": "s:2",
+      "blank": true,
+      "problems": [{ "code": "contrast" }],
+      "looked": false,
+      "changed": false,
+      "created": true,
+      "text": []
+    }
+  ]
+}

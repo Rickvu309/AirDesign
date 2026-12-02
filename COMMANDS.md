@@ -14,6 +14,7 @@ When to run each command. Each prints its own usage and says why it stopped. `pn
 - `pnpm new:package <name>` creates a workspace package.
 - `pnpm dev` inside `apps/web` or `apps/site` starts that app.
 - `pnpm timings` records spec seconds for the browser shards.
+- `pnpm aira-eval` runs or scores the [Aira eval](scripts/aira-eval/README.md).
 
 ## When a check fails
 
