@@ -233,3 +233,29 @@ test("the Profile card trims bottom dead space without jumping when the name err
   expect(after.alertGap).toBeGreaterThanOrEqual(4)
   expect(after.alertBottomClearance).toBeGreaterThanOrEqual(8)
 })
+
+for (const width of [390, 1440]) {
+  test(`Account controls stay in place while the profile loads at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await mockApp(page)
+    let release = () => {}
+    const profileReply = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route("**/account/profile", async (route) => {
+      await profileReply
+      await route.fulfill({
+        json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } },
+      })
+    })
+    await page.goto("/settings/account")
+    await page.evaluate(() => document.fonts.ready)
+    const cards = page.locator("[data-settings-content]")
+    const remove = cards.getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
+    const before = await remove.boundingBox()
+    expect(before).not.toBeNull()
+    release()
+    await expect(cards.getByText("person@example.com", { exact: true })).toBeVisible()
+    expect(await remove.boundingBox()).toEqual(before)
+  })
+}

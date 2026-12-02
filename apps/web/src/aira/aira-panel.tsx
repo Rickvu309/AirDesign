@@ -402,7 +402,9 @@ export function AiraPanel({
           />
         </span>
         <span className="flex shrink-0 items-center gap-0.5">
-          {usage === null ? null : (
+          {usage === null ? (
+            <span aria-hidden="true" className="size-6" />
+          ) : (
             <Popover
               onOpenChange={(open) => {
                 if (open) refreshUsage()

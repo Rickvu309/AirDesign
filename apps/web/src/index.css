@@ -6,8 +6,30 @@
 @import "@airdesign/theme/tokens.css";
 @import "./design/panel-chrome.css";
 
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 100 500;
+  font-display: swap;
+  size-adjust: 106.92%;
+  ascent-override: 90.61%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  font-display: swap;
+  size-adjust: 101.37%;
+  ascent-override: 95.56%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
   --leading-ui-tight: 17px;
   --leading-ui: 18px;
   --tracking-dialog-title: -0.3px;

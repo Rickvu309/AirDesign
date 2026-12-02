@@ -13,7 +13,7 @@ export function PreferenceRow<Value extends string>({
 }: {
   title: string
   status?: string
-  value: Value
+  value: Value | undefined
   choices: readonly PreferenceChoice<Value>[]
   onPick: (value: Value) => void
 }) {
@@ -39,6 +39,7 @@ export function PreferenceRow<Value extends string>({
                 variant="panel-segment"
                 size="segment"
                 aria-pressed={chosen}
+                disabled={value === undefined}
                 onClick={() => {
                   if (!chosen) onPick(choice.value)
                 }}

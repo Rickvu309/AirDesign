@@ -1,6 +1,6 @@
 import { accountRoutes, oauthRoutes, signOutRoutes } from "@airdesign/catalog"
 import { useEffect, useRef, useState } from "react"
-import { AgentPair, type ConsentAgent } from "@/connect/agent-pair"
+import type { ConsentAgent } from "@/connect/agent-pair"
 import { ConnectError } from "@/connect/connect-error"
 import { ApproveAgent } from "@/connect/approve-agent"
 import { ClaudeConnected } from "@/connect/screens/claude-connected"
@@ -33,7 +33,7 @@ type Consent = {
 }
 
 type View =
-  | { kind: "loading"; agent?: Agent; title?: string }
+  | { kind: "loading"; client?: ReturnType<typeof presentation> }
   | { kind: "refused" }
   | { kind: "unavailable" }
   | { kind: "consent"; consent: Consent }
@@ -226,15 +226,13 @@ export function OAuthAuthorize() {
   useEffect(() => {
     if (started.current) return
     started.current = true
-    void consentRequest((content) => setView({ kind: "loading", agent: content.agent, title: content.title })).then(
-      (answer) => {
-        if (answer.kind === "redirect") {
-          leave(answer.address, setView)
-          return
-        }
-        setView(answer)
-      },
-    )
+    void consentRequest((client) => setView({ kind: "loading", client })).then((answer) => {
+      if (answer.kind === "redirect") {
+        leave(answer.address, setView)
+        return
+      }
+      setView(answer)
+    })
   }, [])
 
   function deny(consent: Consent) {
@@ -289,17 +287,15 @@ export function OAuthAuthorize() {
 
   if (view.kind === "loading") {
     return (
-      <main className="screen-frame reflow-frame grid place-items-center px-4 py-6">
-        <section className="flex w-full max-w-90 flex-col items-center gap-6 text-center">
-          <AgentPair agent={view.agent ?? null} />
-          <h1 className="text-balance [overflow-wrap:anywhere] text-[length:var(--type-title)] font-semibold text-foreground">
-            {view.title ?? "Connect an agent"}
-          </h1>
-          <p role="status" className="text-[length:var(--type-dense)] text-quiet">
-            Loading connection request…
-          </p>
-        </section>
-      </main>
+      <ApproveAgent
+        agent={view.client?.agent}
+        title={view.client?.title ?? "Connect an agent"}
+        subtitle={view.client?.subtitle ?? claudeConnect.subtitle}
+        ability=""
+        footer={view.client?.footer ?? ""}
+        screenTitle={view.client?.screenTitle ?? "Connect an agent"}
+        account={null}
+      />
     )
   }
   if (view.kind === "refused" || view.kind === "unavailable") {

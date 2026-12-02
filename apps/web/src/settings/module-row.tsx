@@ -9,7 +9,7 @@ export function ModuleRow({
 }: {
   title: string
   titleId?: string
-  status?: string
+  status?: ReactNode
   mark?: ReactNode
   action?: ReactNode
 }) {

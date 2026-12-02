@@ -9,7 +9,7 @@ export const accountCopy = {
   nameContinue: "Continue",
   nameSaved: "Name saved",
   nameInvalid: "Enter a name.",
-  nameFailed: "Unable to save your name. Check your connection and try again.",
+  nameFailed: "Unable to save your name. Try again.",
 
   deleteRowBody: "Deletes your decks, Trash and connected agents for good.",
   deleteTitle: "Delete your account?",

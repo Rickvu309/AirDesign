@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { AgentPair, type ConsentAgent } from "@/connect/agent-pair"
 import { connectPermissions, signedInAccount } from "@/copy/connect-copy"
 
@@ -16,13 +17,13 @@ export function ApproveAgent({
   onSwitch,
   approving = false,
 }: {
-  agent: ConsentAgent | null
+  agent: ConsentAgent | null | undefined
   title: string
   subtitle: string
   ability: string
   footer: string
   screenTitle: string
-  account?: { initials: string; name?: string; email: string }
+  account?: { initials: string; name?: string; email: string } | null
   onDeny?: () => void
   onAllow?: () => void
   onSwitch?: () => void
@@ -44,30 +45,40 @@ export function ApproveAgent({
             {subtitle}
           </p>
         </header>
-        <div className="flex min-h-14.25 w-full items-center gap-3 rounded-xl px-3">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy text-[length:var(--type-caption)] font-semibold text-white [text-box:trim-both_cap_alphabetic]">
-            {account.initials}
-          </span>
-          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-            <span className="block text-[length:var(--type-dense)] leading-ui-tight font-medium text-foreground">
-              {account.name || account.email}
+        {account === null ? (
+          <div className="flex min-h-14.25 w-full items-center gap-3 px-3" aria-hidden="true">
+            <Skeleton className="size-8" />
+            <Skeleton className="h-4 w-32" />
+          </div>
+        ) : (
+          <div className="flex min-h-14.25 w-full items-center gap-3 rounded-xl px-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy text-[length:var(--type-caption)] font-semibold text-white [text-box:trim-both_cap_alphabetic]">
+              {account.initials}
             </span>
-            {account.name && account.name !== account.email && (
-              <span className="block text-[length:var(--type-caption)] leading-4 text-quiet">{account.email}</span>
-            )}
-          </span>
-          <button
-            type="button"
-            onClick={onSwitch}
-            disabled={approving}
-            className="relative shrink-0 disabled:pointer-events-none disabled:opacity-50 text-[length:var(--type-dense)] leading-ui-tight font-medium text-[color:var(--primary-strong)] motion-safe:enabled:active:scale-[0.97] motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-strong-hover after:absolute after:inset-[min(0px,calc((100%-44px)/2))] after:content-[''] [text-box:trim-both_cap_alphabetic]"
-          >
-            Switch
-          </button>
-        </div>
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              <span className="block text-[length:var(--type-dense)] leading-ui-tight font-medium text-foreground">
+                {account.name || account.email}
+              </span>
+              {account.name && account.name !== account.email && (
+                <span className="block text-[length:var(--type-caption)] leading-4 text-quiet">{account.email}</span>
+              )}
+            </span>
+            <button
+              type="button"
+              onClick={onSwitch}
+              disabled={approving}
+              className="relative shrink-0 disabled:pointer-events-none disabled:opacity-50 text-[length:var(--type-dense)] leading-ui-tight font-medium text-[color:var(--primary-strong)] motion-safe:enabled:active:scale-[0.97] motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-strong-hover after:absolute after:inset-[min(0px,calc((100%-44px)/2))] after:content-[''] [text-box:trim-both_cap_alphabetic]"
+            >
+              Switch
+            </button>
+          </div>
+        )}
         <div className="flex w-full flex-col gap-2.5">
-          <p className="ps-1 [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-4 font-medium text-muted-foreground">
-            {ability}
+          <p
+            role={account === null ? "status" : undefined}
+            className="ps-1 [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-4 font-medium text-muted-foreground"
+          >
+            {account === null ? "Loading connection request…" : ability}
           </p>
           <ul className="flex flex-col gap-2.5">
             {connectPermissions.map((permission) => (
@@ -89,30 +100,37 @@ export function ApproveAgent({
             ))}
           </ul>
         </div>
-        <div className="flex w-full gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="consent"
-            className="flex-1"
-            disabled={approving}
-            onClick={onDeny}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="default"
-            size="consent"
-            className="flex-1"
-            disabled={approving}
-            aria-busy={approving}
-            onClick={onAllow}
-          >
-            {approving ? "Allowing…" : "Allow"}
-          </Button>
-        </div>
-        <p className="w-full text-center text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet">
+        {account === null ? (
+          <div className="flex w-full gap-2" aria-hidden="true">
+            <Skeleton className="h-10 flex-1" />
+            <Skeleton className="h-10 flex-1" />
+          </div>
+        ) : (
+          <div className="flex w-full gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="consent"
+              className="flex-1"
+              disabled={approving}
+              onClick={onDeny}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="default"
+              size="consent"
+              className="flex-1"
+              disabled={approving}
+              aria-busy={approving}
+              onClick={onAllow}
+            >
+              {approving ? "Allowing…" : "Allow"}
+            </Button>
+          </div>
+        )}
+        <p className="min-h-[1lh] w-full text-center text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet">
           {footer}
         </p>
       </section>
