@@ -24,7 +24,9 @@ type Properties<Event extends Name> = keyof Allowed<Event> extends never
   ? Record<string, never>
   : { readonly [Key in keyof Allowed<Event>]: Checked<Allowed<Event>[Key]> }
 
-export type Signal = { [Event in Name]: { readonly event: Event; readonly properties: Properties<Event> } }[Name]
+export type Signal = {
+  [Event in Name]: { readonly event: Event; readonly properties: Properties<Event>; readonly timestamp?: number }
+}[Name]
 
 type Exact<Given extends Signal> = Given extends Signal
   ? Given & {
@@ -80,6 +82,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
           api_key: key,
           event: signal.event,
           distinct_id: accountId(secret, email),
+          ...(signal.timestamp === undefined ? {} : { timestamp: new Date(signal.timestamp).toISOString() }),
           properties: {
             ...signal.properties,
             internal: internal.has(email.toLowerCase()),

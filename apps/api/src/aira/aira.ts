@@ -188,10 +188,11 @@ function refuse(status: number, refusal: string, extra: Record<string, unknown> 
 type ClosedTurn = { readonly ledger: Stored; readonly charged?: number }
 type TurnCompleted = Extract<Signal, { event: "aira_turn_completed" }>
 
-function turnCompleted(outcome: string, charged: number, elapsed: number, model: string): TurnCompleted {
+function turnCompleted(outcome: string, charged: number, started: number, ended: number, model: string): TurnCompleted {
   return {
     event: "aira_turn_completed",
-    properties: { outcome, cost_cents: charged / nanosPerCent, latency_ms: Math.max(0, elapsed), model },
+    timestamp: ended,
+    properties: { outcome, cost_cents: charged / nanosPerCent, latency_ms: Math.max(0, ended - started), model },
   }
 }
 
@@ -219,22 +220,36 @@ async function closeTurn(
 async function dropStale(
   db: Sql,
   account: string,
-  ledger: Stored,
+  id: string,
   now: number,
-): Promise<{ readonly ledger: Stored; readonly completed?: TurnCompleted }> {
-  if (ledger.open === null) return { ledger }
-  const id = ledger.open.turn
+  stored?: Stored,
+): Promise<{ readonly ledger: Stored; readonly completed: TurnCompleted } | undefined> {
   const found = await db.query<{ input: number; started: Date; model: string | null }>(
-    "select input, started, model from session.aira_turn where id = $1 and outcome = 'open'",
-    [id],
+    "select input, started, model from session.aira_turn where id = $1 and outcome = 'open' and started <= $2",
+    [id, new Date(now - staleTurn)],
   )
   const row = found.rows[0]
-  if (row === undefined) return { ledger }
-  const elapsed = now - row.started.getTime()
-  if (elapsed < staleTurn) return { ledger }
-  const closed = await closeTurn(db, account, ledger, id, "dropped", unseenCounts(row.input, null), now)
-  if (closed.charged === undefined) return { ledger: closed.ledger }
-  return { ledger: closed.ledger, completed: turnCompleted("dropped", closed.charged, elapsed, row.model ?? "unknown") }
+  if (row === undefined) return
+  const started = row.started.getTime()
+  const ended = started + staleTurn
+  const ledger = stored ?? (await readLedger(db, account, now))
+  const closed = await closeTurn(db, account, ledger, id, "dropped", unseenCounts(row.input, null), ended)
+  if (closed.charged === undefined) return
+  return {
+    ledger: closed.ledger,
+    completed: turnCompleted("dropped", closed.charged, started, ended, row.model ?? "unknown"),
+  }
+}
+
+export async function sweepStaleTurns(db: Sql, now: number, track: Track): Promise<void> {
+  const { rows } = await db.query<{ id: string; email: string }>(
+    "select id, email from session.aira_turn where outcome = 'open' and started <= $1",
+    [new Date(now - staleTurn)],
+  )
+  for (const { id, email } of rows) {
+    const dropped = await withAddress(db, email, (client) => dropStale(client, email, id, now))
+    if (dropped !== undefined) track(email, dropped.completed)
+  }
 }
 
 function unseenCounts(input: number, started: Reported | null): Counts {
@@ -267,9 +282,9 @@ async function reserveTurn(
       }
     }
     const stored = await readLedger(client, account, now)
-    const dropped = await dropStale(client, account, stored, now)
-    completed = dropped.completed
-    let ledger = turnOver(dropped.ledger, now)
+    const dropped = stored.open === null ? undefined : await dropStale(client, account, stored.open.turn, now, stored)
+    completed = dropped?.completed
+    let ledger = turnOver(dropped?.ledger ?? stored, now)
     const command = {
       command: "reserve" as const,
       id,
@@ -372,7 +387,7 @@ async function* answered(
     const outcome = played.kind === "dropped" && signal.aborted ? "stopped" : played.kind
     log(`aira turn ${id} account ${asked.user} request ${opened.request ?? "none"} outcome ${outcome}`)
     if (closed.charged !== undefined) {
-      host.track?.(account, turnCompleted(outcome, closed.charged, ended - asked.started, asked.call.model))
+      host.track?.(account, turnCompleted(outcome, closed.charged, asked.started, ended, asked.call.model))
     }
     const usage = weekUsage(closed.ledger)
     if (played.kind === "settled") {
