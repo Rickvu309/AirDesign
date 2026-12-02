@@ -33,6 +33,8 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["color.text.default", "color.surface.raised", 4.5],
   ["color.text.muted", "color.surface.default", 4.5],
   ["color.text.muted", "color.surface.raised", 4.5],
+  ["part.label.backdrop", "color.text.default", 4.5],
+  ["color.text.muted", "part.label.backdrop", 4.5],
   ["color.text.onEmphasis", "color.emphasis", 4.5],
   ["color.status.positive", "color.surface.default", 3],
   ["color.status.negative", "color.surface.default", 3],

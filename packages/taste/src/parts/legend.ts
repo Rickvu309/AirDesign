@@ -455,6 +455,7 @@ export type LegendAnchor = {
   readonly text?: string
   readonly part?: "label" | "value-label"
   readonly on?: "page" | "accent"
+  readonly backdrop?: "page"
   readonly emphasis?: "emphasised"
   readonly side?: "none" | Side
   readonly from?: "centre"
@@ -493,7 +494,7 @@ export function legendNames(
   const keys = keysOf(entries.map((entry) => entry.key ?? entry.words))
   return {
     group,
-    labels: groups[group]!.map(({ place, text, part = "label", on, side, from, emphasis }, i) => {
+    labels: groups[group]!.map(({ place, text, part = "label", on, backdrop, side, from, emphasis }, i) => {
       const entry = entries[i]!
       return kit.part(
         part,
@@ -501,6 +502,7 @@ export function legendNames(
           name: ("label" in entry ? entry.label : undefined) ?? `Series: ${keys[i]!}`,
           text: text ?? entry.words,
           ...(part === "label" ? { size: "caption", fit: "hug" } : { side: "none" }),
+          ...(part === "label" && backdrop !== undefined ? { backdrop } : {}),
           ...(side === undefined ? {} : { side }),
           ...(on === undefined ? {} : { on }),
           ...(from === undefined ? {} : { from }),

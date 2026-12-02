@@ -1,10 +1,12 @@
+import type { NodeType } from "@airdesign/doom"
 import { readdirSync, readFileSync } from "node:fs"
-import { dirname, relative, resolve } from "node:path"
+import { dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { parseSync, Visitor, type Program, type PropertyKey } from "oxc-parser"
 import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
-import type { LayoutFrame } from "./block-tree.js"
+import { checkLayout, type LayoutFrame } from "./block-tree.js"
 import { definePart, type Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { emphasis, text } from "./block-props.js"
@@ -16,26 +18,88 @@ const sourcesIn = (folder: string) => {
     .map((file) => ({ file: `${folder}/${file}`, source: readFileSync(`${dir}/${file}`, "utf8") }))
 }
 
-const importedValues = (source: string) =>
-  [...source.matchAll(/^import (?!type )\{([^}]*)\} from "([^"]+)"/gm)].flatMap(([, names, from]) =>
-    names!
-      .split(",")
-      .map((each) => each.trim())
-      .filter((each) => each !== "" && !each.startsWith("type "))
-      .map((name) => ({ name, from: from! })),
-  )
-
-const valueIn = async (file: string, from: string, name: string) => {
-  const module: Readonly<Record<string, unknown>> = await import(
-    new URL(from.replace(/\.js$/, ".ts"), new URL(file, import.meta.url)).href
-  )
-  return module[name]
-}
-
 const definitions: ReadonlySet<unknown> = new Set(parts)
 const drawingCode = (value: unknown) => typeof value === "function" || definitions.has(value)
 
 type Source = ReturnType<typeof sourcesIn>[number]
+
+function parseSource({ file, source }: Source): Program {
+  const { program, errors } = parseSync(file, source)
+  if (errors.length > 0) throw new Error(`${file}: ${errors.map(({ message }) => message).join("\n")}`)
+  return program
+}
+
+async function importedOffenders(
+  program: Program,
+  file: string,
+  rejects: (target: string, name: string, value: unknown) => boolean,
+) {
+  const reached: string[] = []
+  for (const node of program.body) {
+    if (node.type !== "ImportDeclaration" || node.importKind === "type") continue
+    const from = node.source.value
+    if (!from.startsWith(".")) continue
+    const target = join(dirname(file), from)
+    if (target !== "block-tree.js" && !target.startsWith("parts/")) continue
+    const specifiers = node.specifiers.filter(
+      (specifier) => specifier.type !== "ImportSpecifier" || specifier.importKind !== "type",
+    )
+    if (specifiers.length === 0) continue
+    const exports: Readonly<Record<string, unknown>> = await import(
+      new URL(from.replace(/\.js$/, ".ts"), new URL(file, import.meta.url)).href
+    )
+    const names = new Set(
+      specifiers.flatMap((specifier) => {
+        if (specifier.type === "ImportNamespaceSpecifier") return Object.keys(exports)
+        if (specifier.type === "ImportDefaultSpecifier") return ["default"]
+        const name = specifier.imported
+        return [name.type === "Identifier" ? name.name : name.value]
+      }),
+    )
+    for (const name of names)
+      if (rejects(target, name, exports[name])) reached.push(`${file} imports ${name} from ${from}`)
+  }
+  return reached
+}
+
+const layers: ReadonlySet<string> = new Set(["shape", "slide", "slideRow", "deck"] satisfies Exclude<
+  NodeType,
+  "frame"
+>[])
+
+function literalText(node: PropertyKey): string | undefined {
+  if (node.type === "Literal" && typeof node.value === "string") return node.value
+  if (node.type === "TemplateLiteral" && node.expressions.length === 0) return node.quasis[0]?.value.cooked ?? undefined
+  if (
+    node.type === "TSAsExpression" ||
+    node.type === "TSSatisfiesExpression" ||
+    node.type === "TSTypeAssertion" ||
+    node.type === "TSNonNullExpression"
+  )
+    return literalText(node.expression)
+  return undefined
+}
+
+async function blockDrawingOffenders({ file, source }: Source) {
+  const program = parseSource({ file, source })
+  const reached: string[] = []
+  new Visitor({
+    ObjectExpression({ properties }) {
+      for (const property of properties) {
+        if (property.type !== "Property") continue
+        const { key, value, computed } = property
+        if ((!computed && key.type === "Identifier" ? key.name : literalText(key)) !== "type") continue
+        const layer = literalText(value)
+        if (layer !== undefined && layers.has(layer)) reached.push(`${file} builds a ${layer}`)
+      }
+    },
+  }).visit(program)
+  return reached.concat(
+    await importedOffenders(program, file, (target, name, value) =>
+      target === "block-tree.js" ? name !== "checkLayout" : drawingCode(value),
+    ),
+  )
+}
 
 function settingsOwners(file: ts.SourceFile) {
   const owners = new Set<string>()
@@ -251,16 +315,27 @@ describe("only parts draw layers", () => {
   it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
     "keeps drawing code out of $file",
     async ({ file, source }) => {
-      const reached: string[] = []
-      if (/type: "shape"/.test(source)) reached.push(`${file} builds a shape`)
-      for (const { name, from } of importedValues(source)) {
-        const parted = from.startsWith("../parts/") && drawingCode(await valueIn(file, from, name))
-        const marked = from === "../block-tree.js" && name !== "checkLayout"
-        if (parted || marked) reached.push(`${file} imports ${name} from ${from}`)
-      }
-      expect(reached).toEqual([])
+      expect(await blockDrawingOffenders({ file, source })).toEqual([])
     },
   )
+
+  it.each([
+    ["a single-quoted shape", "const shape = { type: 'shape' }", "builds a shape"],
+    ["a quoted layer key", "const slide = { ['type']: 'slide' }", "builds a slide"],
+    [
+      "an aliased drawing import",
+      'import { textLayer as copy } from "../parts/text-layer.js"',
+      "imports textLayer from ../parts/text-layer.js",
+    ],
+    [
+      "a namespace drawing import",
+      "import * as layer from '../parts/text-layer.js'",
+      "imports textLayer from ../parts/text-layer.js",
+    ],
+  ])("rejects %s in a block", async (_case, source, reason) => {
+    const file = "blocks/sample.ts"
+    expect(await blockDrawingOffenders({ file, source })).toContain(`${file} ${reason}`)
+  })
 
   it("assembles numeric ticks and gridlines through value-axis, up to the listed debt", () => {
     expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual(valueAxisDebt)
@@ -324,10 +399,14 @@ describe("only parts draw layers", () => {
 
   it("never builds one part from another part's definition", async () => {
     const reached: string[] = []
-    for (const { file, source } of sourcesIn("parts").filter(({ file }) => file !== "parts/index.ts"))
-      for (const { name, from } of importedValues(source))
-        if (from.startsWith("./") && definitions.has(await valueIn(file, from, name)))
-          reached.push(`${file} imports ${name} from ${from}`)
+    for (const source of sourcesIn("parts").filter(({ file }) => file !== "parts/index.ts"))
+      reached.push(
+        ...(await importedOffenders(
+          parseSource(source),
+          source.file,
+          (target, _name, value) => target.startsWith("parts/") && definitions.has(value),
+        )),
+      )
     expect(reached).toEqual([])
   })
 
@@ -365,6 +444,21 @@ describe("only parts draw layers", () => {
 
 describe("legend samples", () => {
   const kit = kitFor({ name: "sample" })
+
+  it("rejects radar's block-authored fill on a direct legend label", () => {
+    const {
+      labels: [label],
+    } = kit.legendNames(
+      [{ part: "line", words: "North" }],
+      [[{ place: { plot: { x: 0.5, y: 0.5 } }, w: 320, h: 120 }]],
+      "diagram",
+    )
+    const painted = {
+      ...label!,
+      props: { ...label!.props, fills: [{ kind: "solid", color: { var: "background" } }] },
+    } as const
+    expect(() => checkLayout(painted)).toThrow("Series: North: draw fills with a part")
+  })
 
   it("pairs a flat swatch or a reused mark with each label", () => {
     const entries = [

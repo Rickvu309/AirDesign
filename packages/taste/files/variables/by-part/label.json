@@ -1,4 +1,5 @@
 {
+  "part.label.backdrop": "{color.surface.default}",
   "part.label.gap": "{space.250}",
   "part.label.minor": "{size.28}"
 }
