@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto"
+import { once } from "node:events"
 import { limits } from "@airdesign/doom"
 import {
   airaRoutes,
@@ -16,7 +17,7 @@ import { Client } from "pg"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { staleTurn } from "./aira/aira.js"
-import { DeckListen, openPool, type Mail } from "./index.js"
+import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { createSignals } from "./signals/signals.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, askForm, postgresInfo, serve, signInByCode, verifierPair } from "./testing/harness.js"
@@ -35,14 +36,8 @@ let model = "test-sonnet"
 let admin = new Client()
 let close = async () => {}
 
-beforeAll(async () => {
-  const info = await postgresInfo()
-  const session = openPool(info.session, "signals-session")
-  const deck = openPool(info.deck, "signals-deck")
-  const listen = new DeckListen(info.listen)
-  admin = new Client({ connectionString: info.admin })
-  await admin.connect()
-  const served = await serve({
+function serveWithSignals(session: Sql, deck: Sql, listen: DeckListen, now = () => clock) {
+  return serve({
     session,
     deck,
     listen,
@@ -51,7 +46,7 @@ beforeAll(async () => {
     send: async (mail) => {
       mails.push(mail)
     },
-    now: () => clock,
+    now,
     track: createSignals({ key: "phc_example", secret, internalEmails: owner }),
     aira: {
       on: true,
@@ -67,6 +62,16 @@ beforeAll(async () => {
       log: () => undefined,
     },
   })
+}
+
+beforeAll(async () => {
+  const info = await postgresInfo()
+  const session = openPool(info.session, "signals-session")
+  const deck = openPool(info.deck, "signals-deck")
+  const listen = new DeckListen(info.listen)
+  admin = new Client({ connectionString: info.admin })
+  await admin.connect()
+  const served = await serveWithSignals(session, deck, listen)
   base = served.base
   close = async () => {
     await served.close()
@@ -100,15 +105,20 @@ function post(
   return ask(base, "POST", route.path, body, cookie, headers)
 }
 
-function events(event: string, email: string, properties: object[]) {
+function events(
+  event: string,
+  email: string,
+  properties: (Record<string, unknown> & { readonly timestamp?: string })[],
+) {
   const sent = fetch.mock.calls
     .map(([, options]) => JSON.parse(String(options?.body)))
     .filter((one) => one.event === event)
   expect(sent).toEqual(
-    properties.map((allowed) => ({
+    properties.map(({ timestamp, ...allowed }) => ({
       api_key: "phc_example",
       event,
       distinct_id: createHmac("sha256", secret).update(email).digest("hex"),
+      ...(timestamp === undefined ? {} : { timestamp }),
       properties: { ...allowed, internal: email === owner, $process_person_profile: false, $geoip_disable: true },
     })),
   )
@@ -187,7 +197,13 @@ it("captures the committed Aira charge, elapsed time, outcome and model", async 
   expect(reply.status).toBe(200)
   expect(reply.text).toContain('"type":"end","ok":true')
   events("aira_turn_completed", email, [
-    { outcome: "settled", cost_cents: 0.1904, latency_ms: 137, model: "test-sonnet" },
+    {
+      outcome: "settled",
+      cost_cents: 0.1904,
+      latency_ms: 137,
+      model: "test-sonnet",
+      timestamp: new Date(wednesday + 137).toISOString(),
+    },
   ])
   expect(JSON.stringify(fetch.mock.calls)).not.toContain("Private prompt")
 })
@@ -222,8 +238,89 @@ it("reports a stale turn once with its original model even when its stream later
       cost_cents: Number(dropped?.charged) / 10_000_000,
       latency_ms: staleTurn,
       model: "test-sonnet",
+      timestamp: new Date(wednesday + staleTurn).toISOString(),
     },
-    { outcome: "settled", cost_cents: 0.1904, latency_ms: 137, model: "replacement-sonnet" },
+    {
+      outcome: "settled",
+      cost_cents: 0.1904,
+      latency_ms: 137,
+      model: "replacement-sonnet",
+      timestamp: new Date(wednesday + staleTurn + 137).toISOString(),
+    },
+  ])
+})
+
+it.each([1, 2])("closes and reports an abandoned turn once with %i API sweeper(s)", async (instances) => {
+  const info = await postgresInfo()
+  const deck = openPool(info.deck, "sweep-deck")
+  const listen = new DeckListen(info.listen)
+  const sessions = Array.from({ length: instances }, () => openPool(info.session, "sweep-session"))
+  let sweepClock = wednesday
+  const email = `abandoned-${instances}@example.com`
+  const cookie = await sign(email)
+  replay.play({ name: "turn.sse", holdAfter: 2 })
+  const reached = replay.hold()
+  const first = turn(cookie)
+  const ended = new Date(wednesday + staleTurn)
+  const turnRow = async () =>
+    (
+      await admin.query<{
+        outcome: string
+        charged: string | null
+        ceiling: string
+        ended: Date | null
+        spent: string
+        hold: string
+        turn: string | null
+      }>(
+        `select outcome, charged, ceiling, ended, spent, hold, turn
+         from session.aira_turn join session.aira_ledger using (email) where email = $1`,
+        [email],
+      )
+    ).rows[0]
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] })
+  const startup = sessions.map((session) => once(session, "release"))
+  const apis = await Promise.all(sessions.map((session) => serveWithSignals(session, deck, listen, () => sweepClock)))
+  try {
+    await reached
+    await Promise.all(startup)
+    expect(await turnRow()).toMatchObject({ outcome: "open", ended: null })
+    await admin.query("begin")
+    try {
+      await admin.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [email])
+      sweepClock = Date.UTC(2026, 10, 18, 12)
+      await vi.advanceTimersByTimeAsync(30_000)
+      await expect
+        .poll(async () => {
+          const waiting = await admin.query<{ count: number }>(
+            `select count(*)::int as count from pg_locks where locktype = 'advisory' and not granted
+           and database = (select oid from pg_database where datname = current_database())`,
+          )
+          return waiting.rows[0]?.count
+        })
+        .toBe(instances)
+    } finally {
+      await admin.query("commit")
+    }
+    await expect.poll(turnRow).toMatchObject({ outcome: "dropped", ended })
+  } finally {
+    replay.release()
+    await first
+    await Promise.all(apis.map((api) => api.close()))
+    vi.useRealTimers()
+    await listen.close()
+    await Promise.all([...sessions.map((session) => session.end()), deck.end()])
+  }
+  const closed = await turnRow()
+  expect(closed).toMatchObject({ charged: closed?.ceiling, spent: closed?.ceiling, hold: "0", turn: null })
+  events("aira_turn_completed", email, [
+    {
+      outcome: "dropped",
+      cost_cents: Number(closed?.charged) / 10_000_000,
+      latency_ms: staleTurn,
+      model: "test-sonnet",
+      timestamp: ended.toISOString(),
+    },
   ])
 })
 

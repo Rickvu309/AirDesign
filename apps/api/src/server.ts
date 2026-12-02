@@ -29,7 +29,7 @@ import type { FeedbackSender } from "./account/linear-feedback.js"
 import { accountRouteList } from "./account/account-route.js"
 import { admitCaller } from "./account/caller-log.js"
 import { accountCookie, clearSessionCookie, keptSeconds, signedInCookies } from "./account/session-cookie.js"
-import { type AiraSettings } from "./aira/aira.js"
+import type { AiraSettings } from "./aira/aira.js"
 import { Closing } from "./aira/aira-closing.js"
 import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
@@ -59,6 +59,7 @@ import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import type { Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
+import { startBackgroundJobs } from "./background-jobs.js"
 
 export type ApiOptions = {
   readonly session: Sql
@@ -538,12 +539,12 @@ export function createApi(given: ApiOptions): Server {
   const server = createServer((req, res) => {
     void handle({ options, now, mint, req, res })
   })
-  if (given.forwardFeedback) {
-    server.once("listening", () => {
-      options.reports.retry()
-      const interval = setInterval(() => options.reports.retry(), 30_000).unref()
-      server.once("close", () => clearInterval(interval))
-    })
-  }
+  startBackgroundJobs(server, {
+    session: options.session,
+    now,
+    track,
+    sweepAira: given.aira !== undefined,
+    forwardFeedback: given.forwardFeedback ? () => options.reports.retry() : undefined,
+  })
   return server
 }
