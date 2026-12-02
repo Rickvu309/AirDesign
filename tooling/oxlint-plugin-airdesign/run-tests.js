@@ -1,22 +1,15 @@
 import { spawn } from "node:child_process"
-import fs from "node:fs"
 import path from "node:path"
 
-const root = import.meta.dirname
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
-const testsIn = (directory) =>
-  fs
-    .readdirSync(directory)
-    .filter((name) => name.endsWith(".test.js"))
-    .sort()
-    .map((name) => path.join(directory, name))
-
-const rulesDirectory = path.join(root, "rules")
-const files = [...testsIn(root), ...(fs.existsSync(rulesDirectory) ? testsIn(rulesDirectory) : [])]
+const root = path.resolve(import.meta.dirname, "../..")
+const plugin = "tooling/oxlint-plugin-airdesign"
+const files = worktreeFiles(root, [`:(glob)${plugin}/*.test.js`, `:(glob)${plugin}/rules/*.test.js`])
 
 const run = (file) =>
   new Promise((resolve) => {
-    const child = spawn(process.execPath, [file], { env: process.env })
+    const child = spawn(process.execPath, [file], { cwd: root, env: process.env })
     let output = ""
     child.stdout.on("data", (chunk) => (output += chunk))
     child.stderr.on("data", (chunk) => (output += chunk))

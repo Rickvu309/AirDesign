@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import { worktreeFiles } from "./git-files.mjs"
 
 const taste = "packages/taste/"
 const sources = `${taste}src/`
@@ -16,17 +17,16 @@ const qualityCardTest = /^packages\/taste\/src\/quality-cards\/([\w-]+)\.test\.t
 export const blockScopeFor = (root, changed) => {
   const names = changed.map((file) => blockPaths.map((pattern) => pattern.exec(file)?.[1]).find(Boolean))
   if (names.length === 0 || names.includes(undefined)) return undefined
+  const files = worktreeFiles(root, [`:(glob)${sources}**/*.ts`])
   if (
     changed.some((file) => {
       const name = card.exec(file)?.[1]
-      return name !== undefined && fs.existsSync(path.join(root, sources, "parts", `${name}.ts`))
+      return name !== undefined && files.includes(`${sources}parts/${name}.ts`)
     })
   )
     return undefined
 
-  const code = fs
-    .globSync(`${sources}**/*.ts`, { cwd: root })
-    .map((file) => [file, fs.readFileSync(path.join(root, file), "utf8")])
+  const code = files.map((file) => [file, fs.readFileSync(path.join(root, file), "utf8")])
   const needs = new Set()
   const blocks = new Set(names)
   for (const block of blocks) {

@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 const extensions = new Set([
   ".js",
@@ -62,15 +63,17 @@ export const report = (result) => [
 
 export const ruleGaps = (root) => {
   const plugin = path.join(root, "tooling/oxlint-plugin-airdesign")
-  const rulesDirectory = path.join(plugin, "rules")
-  if (!fs.existsSync(rulesDirectory)) return []
+  const rulesDirectory = "tooling/oxlint-plugin-airdesign/rules"
+  const files = worktreeFiles(root, [`:(glob)${rulesDirectory}/*.js`])
+  if (files.length === 0) return []
   const index = fs.readFileSync(path.join(plugin, "index.js"), "utf8")
   const config = fs.readFileSync(path.join(plugin, "oxlintrc.json"), "utf8")
   const gaps = []
-  for (const name of fs.readdirSync(rulesDirectory)) {
-    if (!name.endsWith(".js") || name.endsWith(".test.js")) continue
-    const rule = name.slice(0, -".js".length)
-    if (!fs.existsSync(path.join(rulesDirectory, `${rule}.test.js`))) gaps.push(`${rule} has no test`)
+  const listed = new Set(files)
+  for (const file of files) {
+    if (file.endsWith(".test.js")) continue
+    const rule = path.basename(file, ".js")
+    if (!listed.has(`${rulesDirectory}/${rule}.test.js`)) gaps.push(`${rule} has no test`)
     if (!index.includes(`./rules/${rule}.js`)) gaps.push(`${rule} is missing from index.js`)
     if (!config.includes(`"airdesign/${rule}"`)) gaps.push(`${rule} is missing from oxlintrc.json`)
   }

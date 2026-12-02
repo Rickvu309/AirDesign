@@ -4,6 +4,7 @@ import { chmod, mkdir, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 const version = "1.7.12"
 const checksums = {
@@ -19,6 +20,8 @@ if (expected === undefined) {
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const workflows = worktreeFiles(root, [":(glob).github/workflows/*.yml", ":(glob).github/workflows/*.yaml"])
+if (workflows.length === 0) process.exit(0)
 const assetArch = process.arch === "x64" ? "amd64" : "arm64"
 const asset = `actionlint_${version}_linux_${assetArch}.tar.gz`
 const binDir = path.join(root, "node_modules/.cache/actionlint", version, platform)
@@ -47,7 +50,7 @@ if (!existsSync(bin)) {
   await chmod(bin, 0o755)
 }
 
-const result = spawnSync(bin, ["-color=false"], { cwd: root, encoding: "utf8" })
+const result = spawnSync(bin, ["-color=false", ...workflows], { cwd: root, encoding: "utf8" })
 if (result.stdout) {
   process.stdout.write(result.stdout)
 }

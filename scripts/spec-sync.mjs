@@ -5,6 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
 import { cacheRoot, specKey, topics } from "./check-specs.mjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 const whole = "*"
 
@@ -61,11 +62,7 @@ export const coverOf = (root, file, names, source = fs.readFileSync(path.join(ro
 const coversFile = (root, spec) => path.join(root, "specs", spec, "covers.json")
 
 export const coveredSpecs = (root) =>
-  fs
-    .readdirSync(path.join(root, "specs"), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(coversFile(root, entry.name)))
-    .map((entry) => entry.name)
-    .sort()
+  worktreeFiles(root, [":(glob)specs/*/covers.json"]).map((file) => file.split("/")[1])
 
 export const readCovers = (root, spec) => JSON.parse(fs.readFileSync(coversFile(root, spec), "utf8"))
 

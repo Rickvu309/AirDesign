@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -10,6 +11,7 @@ const same = (name, actual, expected) => {
 }
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-references-"))
+execFileSync("git", ["init", "-q"], { cwd: root })
 const project = (folder, compilerOptions) => {
   fs.mkdirSync(path.join(root, folder, "src"), { recursive: true })
   fs.writeFileSync(path.join(root, folder, "tsconfig.json"), JSON.stringify({ compilerOptions }))

@@ -172,6 +172,7 @@ packageExtensionsChecksum: sha256-gyhCCEB/XsWNFizchmxy4+po06vX1bEKTS1zsCDMPlU=
 
 patchedDependencies:
   harfbuzzjs@1.6.4: a2c1f7c2b6837155a3e9972ca770ec78c73f95c0558beb8da517820d085b3651
+  ts-packwerk@0.1.5: eb75bc68f76bb4a4f736cc6b8e4a74ccb5f2f430b8bbc41f0e43c82fe4447a5a
 
 importers:
 
@@ -227,7 +228,7 @@ importers:
         version: 3.16.0
       ts-packwerk:
         specifier: 0.1.5
-        version: 0.1.5
+        version: 0.1.5(patch_hash=eb75bc68f76bb4a4f736cc6b8e4a74ccb5f2f430b8bbc41f0e43c82fe4447a5a)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -10245,7 +10246,7 @@ snapshots:
       '@ts-morph/common': 0.27.0
       code-block-writer: 13.0.3
 
-  ts-packwerk@0.1.5:
+  ts-packwerk@0.1.5(patch_hash=eb75bc68f76bb4a4f736cc6b8e4a74ccb5f2f430b8bbc41f0e43c82fe4447a5a):
     dependencies:
       oxc-parser: 0.157.0
       oxc-resolver: 11.24.2

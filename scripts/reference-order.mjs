@@ -1,6 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const comparePaths = (left, right) => (left < right ? -1 : left > right ? 1 : 0)
 
@@ -22,57 +23,52 @@ export const unsortedReferences = (references) => {
 
 export const referenceFolders = ["apps", "packages", "tooling"]
 
-const composite = (project) => {
-  const file = path.join(project, "tsconfig.json")
-  if (!existsSync(file)) return false
-  return JSON.parse(readFileSync(file, "utf8")).compilerOptions?.composite === true
+const composite = (root, project, configs) => {
+  const file = path.posix.join(project, "tsconfig.json")
+  if (!configs.has(file)) return false
+  return JSON.parse(readFileSync(path.join(root, file), "utf8")).compilerOptions?.composite === true
 }
 
 const jsonOf = (file) => JSON.parse(readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""))
 
-const referenced = (project) =>
-  readdirSync(project)
-    .filter((name) => /^tsconfig.*\.json$/.test(name))
-    .flatMap((name) => jsonOf(path.join(project, name)).references ?? [])
-    .map((item) => path.resolve(project, referencePath(item)))
-    .filter((folder) => existsSync(path.join(folder, "tsconfig.json")))
+const referenced = (root, project, configsByProject) =>
+  (configsByProject.get(project) ?? [])
+    .flatMap((file) => jsonOf(path.join(root, file)).references ?? [])
+    .map((item) => path.relative(root, path.resolve(root, project, referencePath(item))) || ".")
+    .filter((folder) => configsByProject.get(folder)?.includes(path.posix.join(folder, "tsconfig.json")))
 
-const reached = (project, seen = new Set()) => {
-  for (const folder of referenced(project)) {
+const reached = (root, project, configsByProject, seen = new Set()) => {
+  for (const folder of referenced(root, project, configsByProject)) {
     if (seen.has(folder)) continue
     seen.add(folder)
-    reached(folder, seen)
+    reached(root, folder, configsByProject, seen)
   }
   return seen
 }
 
-const projects = (root) =>
-  referenceFolders.flatMap((folder) => {
-    const parent = path.join(root, folder)
-    if (!existsSync(parent)) return []
-    return readdirSync(parent, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => `./${folder}/${entry.name}`)
-  })
-
-export const unbuiltDependencies = (root) =>
-  projects(root).flatMap((reference) => {
-    const project = path.join(root, reference)
-    const manifest = path.join(project, "package.json")
-    if (!existsSync(manifest)) return []
+export const unbuiltDependencies = (root) => {
+  const configs = worktreeFiles(root, [":(glob)**/tsconfig*.json"])
+  const configSet = new Set(configs)
+  const configsByProject = Map.groupBy(configs, (file) => path.posix.dirname(file))
+  return worktreeFiles(
+    root,
+    referenceFolders.map((folder) => `:(glob)${folder}/*/package.json`),
+  ).flatMap((file) => {
+    const project = path.posix.dirname(file)
+    const manifest = path.join(root, file)
     const { scripts = {}, dependencies = {}, devDependencies = {} } = jsonOf(manifest)
     if (!/\btsc -b\b/.test(scripts.build ?? "")) return []
-    const built = reached(project)
+    const built = reached(root, project, configsByProject)
     return Object.keys({ ...dependencies, ...devDependencies })
       .filter((name) => name.startsWith("@"))
-      .map((name) => path.join(root, "packages", name.split("/")[1] ?? ""))
-      .filter((folder) => composite(folder) && !built.has(folder))
+      .map((name) => path.posix.join("packages", name.split("/")[1] ?? ""))
+      .filter((folder) => composite(root, folder, configSet) && !built.has(folder))
       .map((folder) => {
-        const target = path.relative(project, folder).split(path.sep).join("/")
-        const named = path.relative(root, folder).split(path.sep).join("/")
-        return `${reference.slice(2)} depends on ${named} but no tsconfig reference builds it. Add { "path": "${target}" }.`
+        const target = path.posix.relative(project, folder)
+        return `${project} depends on ${folder} but no tsconfig reference builds it. Add { "path": "${target}" }.`
       })
   })
+}
 
 export const handKeptMessage =
   "tsconfig.json lists references by hand. Delete them: pnpm typecheck builds the root project and every project under apps/ and packages/."

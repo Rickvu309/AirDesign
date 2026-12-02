@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -100,6 +101,7 @@ it("finds pixels typed in guide prose and passes names", (what) => {
 
 it("reads a repo's kit, guides, definitions and Doom forms together", (what) => {
   const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
     writeFileSync(path.join(root, file), text)
@@ -139,6 +141,7 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
 
 it("finds geometry in definitions and inside a property constructor callback", (what) => {
   const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
   const blocks = path.join(root, "packages/taste/src/blocks")
   mkdirSync(blocks, { recursive: true })
   writeFileSync(
@@ -159,6 +162,7 @@ const list = items([], [], { min: 4, max: 9, width: 125 })
 
 it("allows literal facts only inside the fixed facts module", (what) => {
   const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
   const taste = path.join(root, "packages/taste/src")
   const parts = path.join(taste, "parts")
   mkdirSync(parts, { recursive: true })

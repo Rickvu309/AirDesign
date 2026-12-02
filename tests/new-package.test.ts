@@ -30,6 +30,7 @@ function run(args: string[], cwd: string): { status: number; stdout: string; std
 }
 
 function writeCopy(dir: string): void {
+  execFileSync("git", ["init", "-q"], { cwd: dir })
   for (const fileName of ["pnpm-workspace.yaml", "tsconfig.base.json", ".oxfmtrc.json"]) {
     writeFileSync(path.join(dir, fileName), readFileSync(path.join(repoRoot, fileName)))
   }

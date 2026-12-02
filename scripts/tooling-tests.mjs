@@ -1,19 +1,16 @@
 import { spawn } from "node:child_process"
-import { readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { onCi } from "./check-steps.mjs"
 import { cleanEnvironment } from "./test-environment.mjs"
 import { requirePinnedNode } from "./node-version.cjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 export const toolingTests = (folder) => [
   "tooling/oxlint-plugin-airdesign/run-tests.js",
-  ...readdirSync(path.join(folder, "scripts"))
-    .filter((name) => name.endsWith(".test.mjs"))
-    .sort()
-    .map((name) => `scripts/${name}`),
+  ...worktreeFiles(folder, [":(glob)scripts/*.test.mjs"]),
 ]
 
 export const ciSecondsLimit = 45

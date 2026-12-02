@@ -1,7 +1,8 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process"
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { worktreeFiles } from "../../../../scripts/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load } from "./load.mjs"
 import { proofPlan } from "./prove-plan.mjs"
@@ -16,28 +17,27 @@ const optIn = { bench: "bench suggested: pnpm prove --bench" }
 const git = (repo, args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
 const fromRepo = (repo, file) => import(pathToFileURL(path.join(repo, file)).href)
 
-const importGraph = (repo, folder, pattern) => {
+const importGraph = (repo, files, folder, pattern) => {
   const graph = {}
-  for (const name of readdirSync(path.join(repo, folder)).filter((each) => pattern.test(each))) {
-    const text = readFileSync(path.join(repo, folder, name), "utf8")
+  for (const file of files) {
+    if (path.posix.dirname(file) !== folder || !pattern.test(file)) continue
+    const text = readFileSync(path.join(repo, file), "utf8")
     const specifiers = [...text.matchAll(/(?:from|import\()\s*"(\.[^"]+)"/g)].map((match) => match[1])
-    graph[`${folder}/${name}`] = specifiers.map((specifier) => {
+    graph[file] = specifiers.map((specifier) => {
       const joined = path.posix.join(folder, specifier)
-      return path.extname(joined) === "" && existsSync(path.join(repo, `${joined}.ts`)) ? `${joined}.ts` : joined
+      return path.extname(joined) === "" && files.has(`${joined}.ts`) ? `${joined}.ts` : joined
     })
   }
   return graph
 }
 
-const screenAreas = (repo) => {
-  const web = path.join(repo, "apps/web/src")
+const screenAreas = (repo, files) => {
   const screens = {}
-  for (const area of readdirSync(web, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
-    for (const file of readdirSync(path.join(web, area.name), { recursive: true })) {
-      if (!/\.(ts|tsx)$/.test(file) || /\.test\./.test(file)) continue
-      const text = readFileSync(path.join(web, area.name, file), "utf8")
-      for (const [, screen] of text.matchAll(/"(\/screens\/s[0-9a-z-]+)"/g)) screens[screen] ??= area.name
-    }
+  for (const file of files) {
+    const area = /^apps\/web\/src\/([^/]+)\//.exec(file)?.[1]
+    if (area === undefined || !/\.(ts|tsx)$/.test(file) || /\.test\./.test(file)) continue
+    const text = readFileSync(path.join(repo, file), "utf8")
+    for (const [, screen] of text.matchAll(/"(\/screens\/s[0-9a-z-]+)"/g)) screens[screen] ??= area
   }
   return screens
 }
@@ -54,17 +54,18 @@ export const readFacts = async (repo, against, { reads } = {}) => {
   const { states } = await import("../look/states.mjs")
   const { replays } = await fromRepo(repo, "scripts/spec-replays.mjs")
   const { testReads } = await fromRepo(repo, "scripts/test-reads.mjs")
+  const files = new Set(worktreeFiles(repo))
   return {
     base,
     head: git(repo, ["rev-parse", "HEAD"]),
     changed: changedFiles(repo, against),
     moved: movedSpecs(repo, base),
-    screens: screenAreas(repo),
+    screens: screenAreas(repo, files),
     states: states.map(({ name, design }) => ({ name, design: design ?? null })),
     replays: replays(repo),
-    scripts: importGraph(repo, "scripts", /\.mjs$/),
-    reads: reads ?? testReads(repo, git(repo, ["ls-files"]).split("\n")),
-    browser: importGraph(repo, "tests/browser", /\.(ts|mts)$/),
+    scripts: importGraph(repo, files, "scripts", /\.mjs$/),
+    reads: reads ?? testReads(repo, [...files]),
+    browser: importGraph(repo, files, "tests/browser", /\.(ts|mts)$/),
     rules: suiteRules(repo),
   }
 }

@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { worktreeFiles } from "./git-files.mjs"
 
 const roots = ["apps", "packages", "tests"]
 const skipDirs = new Set(["node_modules", "dist", "fixtures", "boundary-fixtures", "test-results"])
@@ -10,18 +11,6 @@ const testFile = /\.test\.[cm]?[jt]sx?$/
 const hookNames = new Set(["beforeAll", "beforeEach", "afterAll", "afterEach"])
 const barrels = new Set(["@airdesign/doom", "@airdesign/catalog"])
 const extensions = [".ts", ".tsx", ".mts", ".js", ".mjs"]
-
-const collectFiles = (root, folder, found = []) => {
-  const full = path.join(root, folder)
-  if (!fs.existsSync(full)) return found
-  for (const entry of fs.readdirSync(full, { withFileTypes: true })) {
-    if (skipDirs.has(entry.name)) continue
-    const next = path.posix.join(folder, entry.name)
-    if (entry.isDirectory()) collectFiles(root, next, found)
-    else if (codeFile.test(entry.name)) found.push(next)
-  }
-  return found
-}
 
 const resolveTarget = (fromFile, specifier, fileSet) => {
   if (typeof specifier !== "string") return undefined
@@ -142,7 +131,9 @@ const barrelThrough = (file, texts, fileSet, seen) => {
 }
 
 export const hookHeavyFaults = (root) => {
-  const files = roots.flatMap((folder) => collectFiles(root, folder))
+  const files = worktreeFiles(root, roots).filter(
+    (file) => codeFile.test(file) && !file.split("/").some((part) => skipDirs.has(part)),
+  )
   const fileSet = new Set(files)
   const texts = new Map(files.map((file) => [file, fs.readFileSync(path.join(root, file), "utf8")]))
   const faults = []

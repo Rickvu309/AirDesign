@@ -1,9 +1,10 @@
 import { spawnSync } from "node:child_process"
-import { readdirSync, readFileSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
 import { knowsMain } from "./checked.mjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 const skip = new Set(["node_modules", "dist", ".git"])
 
@@ -21,19 +22,10 @@ export const todoEntries = (parsed) => {
   return count
 }
 
-const todoFiles = (directory) => {
-  const found = []
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (skip.has(entry.name)) continue
-    const full = path.join(directory, entry.name)
-    if (entry.isDirectory()) found.push(...todoFiles(full))
-    else if (entry.name === "pack_todo.yml") found.push(full)
-  }
-  return found
-}
-
 export const todoCount = (root) =>
-  todoFiles(root).reduce((sum, file) => sum + todoEntries(YAML.parse(readFileSync(file, "utf8"))), 0)
+  worktreeFiles(root, ["pack_todo.yml", ":(glob)**/pack_todo.yml"])
+    .filter((file) => !file.split("/").some((part) => skip.has(part)))
+    .reduce((sum, file) => sum + todoEntries(YAML.parse(readFileSync(path.join(root, file), "utf8"))), 0)
 
 export const readCeiling = (text) => {
   const raw = YAML.parse(text) ?? {}

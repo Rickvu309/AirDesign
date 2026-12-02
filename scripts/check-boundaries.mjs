@@ -1,16 +1,20 @@
-import { readdir, readFile } from "node:fs/promises"
+import { readFile } from "node:fs/promises"
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const fixturesDir = path.join(root, "tooling/boundary-fixtures")
 const tsc = path.join(root, "node_modules/typescript/bin/tsc")
 
-const names = (await readdir(fixturesDir, { withFileTypes: true }))
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .sort()
+const names = [
+  ...new Set(
+    worktreeFiles(root, ["tooling/boundary-fixtures"]).flatMap(
+      (file) => file.match(/^tooling\/boundary-fixtures\/([^/]+)\//)?.[1] ?? [],
+    ),
+  ),
+]
 
 if (names.length === 0) {
   console.error("no boundary fixtures")

@@ -1,19 +1,14 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { worktreeFiles } from "./git-files.mjs"
 
 await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
-const guideFiles = (root) => [
-  ...markdownUnder(root, "packages/agent/src").filter((file) => file.endsWith("/SKILL.md")),
-  ...markdownUnder(root, "packages/taste/files").filter(
-    (file) => file.endsWith("/SKILL.md") || file.startsWith("packages/taste/files/styles/"),
-  ),
-]
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
 const arithmetic = new Set([0, 1, 2])
@@ -48,15 +43,6 @@ const propertyArguments = new Map([
   ["target-rows-property.js", { targetRows: { data: [0] } }],
 ])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
-
-function filesUnder(root, dir, extension) {
-  const full = path.join(root, dir)
-  if (!existsSync(full)) return []
-  return readdirSync(full, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
-    .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)))
-    .toSorted()
-}
 
 export function kitValues(piece, where) {
   const found = []
@@ -108,8 +94,6 @@ export function kitValues(piece, where) {
   walk(piece, false)
   return found
 }
-
-const markdownUnder = (root, dir) => filesUnder(root, dir, ".md")
 
 const nodesOf = (node, visit) => {
   if (Array.isArray(node)) for (const each of node) nodesOf(each, visit)
@@ -239,17 +223,19 @@ export function doomValues(root) {
 const read = (root, file) => readFileSync(path.join(root, file), "utf8")
 
 export function typedValues(root) {
-  const kit = existsSync(path.join(root, kitDir))
-    ? readdirSync(path.join(root, kitDir))
-        .filter((file) => file.endsWith(".json"))
-        .toSorted()
-        .flatMap((file) => kitValues(JSON.parse(read(root, `${kitDir}/${file}`)), `${kitDir}/${file}`))
-    : []
-  const guides = guideFiles(root)
-    .filter((file) => existsSync(path.join(root, file)))
-    .flatMap((file) => guideValues(read(root, file), file))
+  const files = worktreeFiles(root, [
+    ":(glob)packages/agent/src/**/SKILL.md",
+    ":(glob)packages/taste/files/**/SKILL.md",
+    ":(glob)packages/taste/files/styles/**/*.md",
+    `:(glob)${kitDir}/*.json`,
+    ...definitionDirs.map((dir) => `:(glob)${dir}/**/*.ts`),
+  ])
+  const kit = files
+    .filter((file) => file.startsWith(`${kitDir}/`) && file.endsWith(".json"))
+    .flatMap((file) => kitValues(JSON.parse(read(root, file)), file))
+  const guides = files.filter((file) => file.endsWith(".md")).flatMap((file) => guideValues(read(root, file), file))
   const definitions = definitionDirs.flatMap((dir) =>
-    filesUnder(root, dir, ".ts").flatMap((file) => definitionValues(read(root, file), file)),
+    files.filter((file) => file.startsWith(`${dir}/`)).flatMap((file) => definitionValues(read(root, file), file)),
   )
   const facts = existsSync(path.join(root, factsFile)) ? definitionValues(read(root, factsFile), factsFile) : []
   return [...kit, ...guides, ...definitions, ...facts, ...doomValues(root)]

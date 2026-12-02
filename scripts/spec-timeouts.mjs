@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { worktreeFiles } from "./git-files.mjs"
 
 const roots = ["apps", "packages", "tests", ".agents/skills"]
 const skipDirs = new Set(["node_modules", "dist", "fixtures", "boundary-fixtures", "test-results"])
@@ -19,18 +20,6 @@ const tsWrappers = new Set([
 const extensions = [".ts", ".tsx", ".mts", ".js", ".mjs"]
 const defaultTestMs = 5_000
 const defaultHookMs = 10_000
-
-const collectFiles = (root, folder, found = []) => {
-  const full = path.join(root, folder)
-  if (!fs.existsSync(full)) return found
-  for (const entry of fs.readdirSync(full, { withFileTypes: true })) {
-    if (skipDirs.has(entry.name)) continue
-    const next = path.posix.join(folder, entry.name)
-    if (entry.isDirectory()) collectFiles(root, next, found)
-    else if (codeFile.test(entry.name)) found.push(next)
-  }
-  return found
-}
 
 const resolveTarget = (fromFile, specifier, fileSet) => {
   if (typeof specifier !== "string") return undefined
@@ -396,7 +385,9 @@ const resolveExport = (file, name, analyzed, seen = new Set()) => {
 }
 
 export const specTimeoutFaults = (root) => {
-  const files = roots.flatMap((folder) => collectFiles(root, folder)).sort()
+  const files = worktreeFiles(root, roots).filter(
+    (file) => codeFile.test(file) && !file.split("/").some((part) => skipDirs.has(part)),
+  )
   const fileSet = new Set(files)
   const texts = new Map(files.map((file) => [file, fs.readFileSync(path.join(root, file), "utf8")]))
   const analyzed = new Map(
