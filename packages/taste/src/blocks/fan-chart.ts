@@ -13,8 +13,7 @@ import {
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import { rampFill, rampSteps } from "../ramps.js"
-import type { Kit } from "../parts/define-part.js"
-import { chartFrame, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
+import { chartFrame, periodLabels, plotLabelHeight, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -40,52 +39,6 @@ const band: Property<Band> = {
     isTrack(value[2]),
 }
 
-function keyOf(bands: readonly Band[], kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Prediction key",
-    props: {
-      box: { x: 0, y: 0, w: "{sizing.fanKey}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding, align: "top-left" },
-    },
-    children: bands.map(([coverage], i) => ({
-      type: "frame",
-      name: `Key: ${coverage}%`,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{space.100}", padding, align: "center-left" },
-      },
-      children: [
-        kit.part(
-          "area",
-          {
-            name: `Swatch: ${coverage}%`,
-            ramp: bandRamp(bands.length, i),
-            points: [
-              [0, 0, 1],
-              [1, 0, 1],
-            ],
-          },
-          {
-            box: {
-              x: 0,
-              y: 0,
-              w: "{sizing.marker.small}",
-              h: "{sizing.marker.small}",
-              rotation: 0,
-              flipH: false,
-              flipV: false,
-            },
-            sizing: { w: "fixed", h: "fixed" },
-          },
-        ),
-        kit.part("label", { name: `Key label: ${coverage}%`, text: `${coverage}% prediction\nband`, size: "caption" }),
-      ],
-    })),
-  }
-}
-
 export const fanChart = defineBlock({
   name: "fan-chart",
   need: "prove",
@@ -93,7 +46,10 @@ export const fanChart = defineBlock({
   guidance:
     "Use consecutive, equally spaced periods with at least two forecast horizons. Give 2 to 4 nested prediction bands up to 90%, with a lower and upper value per horizon. Use an error bar for one horizon, additional panels for more than 24, and scenario comparison for discrete scenarios.",
   layout: "plot",
-  minimum: { w: "{sizing.fanChart.minimum.w}", h: "{sizing.fanChart.minimum.h}" },
+  minimum: (_props, form) => ({
+    w: "{sizing.fanChart.minimum.w}",
+    h: form === "legend" ? "{sizing.fanChart.minimum.h}" : "{sizing.fanChart.directMinimum.h}",
+  }),
   props: {
     title: text("The median forecast puts April demand at 51 GWh", titleMeaning),
     subtitle: text(
@@ -130,7 +86,8 @@ export const fanChart = defineBlock({
     source: sourceProperty,
   },
   variants: [],
-  build: ({ source, title, subtitle, periods, horizons, history, projection, bands, central, note }, kit) => {
+  forms: ["default", "legend"],
+  build: ({ source, title, subtitle, periods, horizons, history, projection, bands, central, note }, kit, form) => {
     const [, observed] = history[0]!
     const [statistic, forecast] = projection[0]!
     const origin = observed.at(-1)
@@ -216,6 +173,57 @@ export const fanChart = defineBlock({
         ...area(`Lower band: ${coverage}%`, (lo, _hi, index) => (inner[index] == null ? null : [lo, inner[index].lo])),
       ]
     })
+    const labelRoom = kit.number("{layout.region.fanChart.bandLabelRoom}")
+    const lastForecast = central === "show" ? forecast.at(-1) : null
+    const caps = pairs.map((pair, at) => {
+      const bounds = pair.at(-1)
+      const inner = pairs[at - 1]?.at(-1)
+      if (bounds == null || (at > 0 && inner == null)) return null
+      let lo = inner?.hi ?? bounds.lo
+      let hi = bounds.hi
+      if (at === 0 && lastForecast != null) {
+        if (hi - lastForecast >= lastForecast - lo) lo = lastForecast
+        else hi = lastForecast
+      }
+      return {
+        y: (lo + hi) / 2,
+        thickness: hi - lo,
+      }
+    })
+    const { key, labels } = kit.legendNames(
+      nested.map(([coverage], at) => ({
+        part: "area",
+        words: `${coverage}% band`,
+        props: {
+          ramp: bandRamp(nested.length, at),
+          points: [
+            [0, 0, 1],
+            [1, 0, 1],
+          ],
+        },
+      })),
+      form === "legend"
+        ? []
+        : [
+            caps.flatMap((cap, at) => {
+              if (cap === null || cap.thickness <= 0) return []
+              const before = caps[at - 1]
+              const after = caps[at + 1]
+              const space = Math.min(
+                before == null ? Infinity : cap.y - before.y,
+                after == null ? Infinity : after.y - cap.y,
+              )
+              return [
+                {
+                  place: { plot: { x: last, y: cap.y } },
+                  w: labelRoom,
+                  h: (space / (ticks.high - ticks.low)) * plotLabelHeight(kit),
+                  side: "right",
+                },
+              ]
+            }),
+          ],
+    )
     const plot: LayoutFrame = {
       type: "frame",
       name: "Plot",
@@ -225,11 +233,11 @@ export const fanChart = defineBlock({
           mode: "plot",
           x: { kind: "linear", min: 0, max: last },
           y: { kind: "linear", min: ticks.low, max: ticks.high },
-          padding,
+          padding: key === undefined ? { ...padding, r: labelRoom } : padding,
         },
       },
       children: [
-        ...valueTicks(ticks, kit),
+        kit.part("value-axis", { ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i]! })), gridlines: "all" }),
         ...periodLabels([...periods, ...horizons], ticks.low, kit),
         ...strips,
         kit.part("reference-line", { name: "Forecast boundary", orientation: "vertical" }, { plot: { x: boundary } }),
@@ -261,16 +269,8 @@ export const fanChart = defineBlock({
                 ],
               }),
             ]),
+        ...labels,
       ],
-    }
-    const figure: LayoutFrame = {
-      type: "frame",
-      name: "Forecast with key",
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        layout: { mode: "row", gap: "{gap.group}", padding, align: "center-left" },
-      },
-      children: [plot, keyOf(nested, kit)],
     }
     const centreNote =
       central === "show"
@@ -280,9 +280,10 @@ export const fanChart = defineBlock({
       "Fan chart",
       "{layout.region.body.w}",
       { title, subtitle, source },
-      figure,
+      plot,
       kit,
-      [centreNote, "Outcomes can fall outside the 90% band", note].filter((line) => line !== "").join(" · "),
+      [centreNote, "Outcomes can fall outside the 90% prediction band", note].filter((line) => line !== "").join(" · "),
+      key,
     )
   },
   advice: "Use short time labels and split a longer forecast into panels.",

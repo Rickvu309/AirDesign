@@ -2,9 +2,10 @@ import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, 
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { subtitleMeaning, titleMeaning, valueLabels } from "./chart.js"
+import { plotLabelHeight, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart } from "./group-plot.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = counts({
   labelLetters: 17,
@@ -256,66 +257,7 @@ function drawnArm([, treatment, estimates, , censorTimes]: Arm, key: string, end
   ]
 }
 
-function armSwatch(kit: Kit, key: string, treatment: Treatment): Child {
-  const name = `Risk key: ${key}`
-  const box = {
-    x: 0,
-    y: 0,
-    w: "{sizing.survivalCurve.swatch}",
-    h: "{sizing.survivalCurve.swatch.h}",
-    rotation: 0,
-    flipH: false,
-    flipV: false,
-  } as const
-  const sizing = { w: "fixed", h: "fixed" } as const
-  if (treatment === "solid")
-    return kit.part(
-      "step-line",
-      { name, emphasis: "emphasised" },
-      {
-        box: { ...box, h: curveWeight },
-        sizing,
-      },
-    )
-  const stroke = kit.part(
-    "line",
-    {
-      name,
-      on: "columns",
-      dash: dashOf(treatment),
-      points: [
-        [0, fixedFacts.half],
-        [1, fixedFacts.half],
-      ],
-    },
-    { box, sizing },
-  )
-  if (treatment !== "marked") return stroke
-  return {
-    type: "frame",
-    name: `Marked risk key: ${key}`,
-    props: {
-      box,
-      sizing,
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: 0, max: 1 },
-        y: { kind: "linear", min: 0, max: 1 },
-        padding: flat,
-      },
-    },
-    children: [
-      stroke,
-      kit.part(
-        "point",
-        { name: `Risk ring: ${key}`, tone: "ink", fill: "ring" },
-        { plot: { x: fixedFacts.half, y: fixedFacts.half } },
-      ),
-    ],
-  }
-}
-
-function riskGroup(kit: Kit, name: string, words: string, y: number, swatch?: Child): LayoutFrame {
+function riskGroup(kit: Kit, name: string, words: string, y: number): LayoutFrame {
   return {
     type: "frame",
     name: `Risk label: ${name}`,
@@ -325,7 +267,7 @@ function riskGroup(kit: Kit, name: string, words: string, y: number, swatch?: Ch
       plot: { x: "start", y },
       layout: { mode: "row", gap: "{space.125}", padding: { ...flat, r: "{space.300}" }, align: "center-left" },
     },
-    children: [...(swatch === undefined ? [] : [swatch]), kit.part("label", { name, text: words, size: "caption" })],
+    children: [kit.part("label", { name, text: words, size: "caption" })],
   }
 }
 
@@ -398,12 +340,13 @@ export const survivalCurve = defineBlock({
       rules.maxGroups,
       `up to four groups, each ${arm.type}. ${advice}`,
     ),
-    sourceLine: text("Illustrative results from an invented trial."),
+    source: sourceProperty,
   },
+  renamed: { sourceLine: "source" },
   variants: [],
   forms: ["regular", "compact"],
   advice,
-  build: ({ title, subtitle, timeUnit, estimateKind, riskTimes, arms, sourceLine }, kit, form) => {
+  build: ({ title, subtitle, timeUnit, estimateKind, riskTimes, arms, source }, kit, form) => {
     const end = riskTimes.at(-1)
     if (end === undefined || riskTimes[0] !== 0 || !increasing(riskTimes) || riskTimes.length < 2)
       throw new BlockPropertyError(
@@ -436,6 +379,45 @@ export const survivalCurve = defineBlock({
       at: Array.from({ length: rules.probabilityIntervals + 1 }, (_, at) => at * tick),
       printed: Array.from({ length: rules.probabilityIntervals + 1 }, (_, at) => `${String(at * tick)}%`),
     }
+    const floor = positions.at(-1)!
+    const rightRoom = kit.number("{layout.region.survivalCurve.seriesLabelRoom}")
+    const ends = arms.map(([, , estimates]) => estimates.at(-1)?.[1] ?? null)
+    const { key, labels } = kit.legendNames(
+      arms.map(([words, treatment]) =>
+        treatment === "marked"
+          ? { part: "point", words, props: { tone: "ink", fill: "ring" } }
+          : {
+              part: "line",
+              words,
+              props: {
+                on: treatment === "solid" ? "columns" : "page",
+                dash: treatment === "solid" ? "solid" : dashOf(treatment),
+                points: [
+                  [0, fixedFacts.half],
+                  [1, fixedFacts.half],
+                ],
+              },
+            },
+      ),
+      [
+        ends.flatMap((y, at) => {
+          if (y === null) return []
+          const separation = Math.min(
+            ...ends.flatMap((other, i) => (other === null || i === at ? [] : [Math.abs(y - other)])),
+          )
+          return [
+            {
+              place: { plot: { x: end, y } },
+              side: "right",
+              w: rightRoom,
+              h:
+                (Math.min(separation, fixedFacts.percentPerWhole) / (fixedFacts.percentPerWhole - floor)) *
+                plotLabelHeight(kit),
+            },
+          ]
+        }),
+      ],
+    )
     const plot: LayoutFrame = {
       type: "frame",
       name: "Plot",
@@ -444,15 +426,20 @@ export const survivalCurve = defineBlock({
         layout: {
           mode: "plot",
           x: { kind: "linear", min: 0, max: end },
-          y: { kind: "linear", min: positions.at(-1)!, max: fixedFacts.percentPerWhole },
-          padding: flat,
+          y: { kind: "linear", min: floor, max: fixedFacts.percentPerWhole },
+          padding: labels.length > 0 ? { ...flat, r: rightRoom } : flat,
         },
       },
       children: [
-        ...valueLabels(ticks, kit),
-        ...ticks.at.slice(1).map((y) => kit.part("gridline", { name: `Probability: ${String(y)}` }, { plot: { y } })),
+        kit.part("value-axis", {
+          name: "Probability",
+          ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i]! })),
+          gridlines: "nonzero",
+          emphasis: "muted",
+        }),
         kit.part("reference-line", { name: "Time baseline" }, { plot: { y: 0 } }),
         ...arms.flatMap((arm, at) => drawnArm(arm, keys[at]!, end, kit)),
+        ...labels,
         ...columns.map(({ time }) =>
           kit.part(
             "label",
@@ -473,11 +460,11 @@ export const survivalCurve = defineBlock({
           },
         ),
         riskGroup(kit, "Risk heading", "**Number at risk**", unitRow),
-        ...arms.flatMap(([name, treatment, , counts], at) => {
+        ...arms.flatMap(([name, , , counts], at) => {
           const key = keys[at]!
           const y = positions[at]!
           return [
-            riskGroup(kit, `Group: ${key}`, name, y, armSwatch(kit, key, treatment)),
+            riskGroup(kit, `Group: ${key}`, name, y),
             ...columns.map(({ time, index }) =>
               kit.part(
                 "label",
@@ -495,43 +482,17 @@ export const survivalCurve = defineBlock({
       ],
     }
     const note = [
+      ...(arms.some(([, , , , censors]) => censors.length > 0) ? ["Vertical ticks mark censoring."] : []),
       ...(arms.some(([, , , counts]) => counts.includes(null)) ? ["NA means unavailable."] : []),
-      sourceLine,
-    ]
-      .filter(Boolean)
-      .join(" ")
-    const hasCensors = arms.some(([, , , , censors]) => censors.length > 0)
-    if (!hasCensors) return groupChart("Survival curve", { title, subtitle }, plot, note, kit)
-    const frame = groupChart("Survival curve", { title, subtitle }, plot, "", kit)
+    ].join(" ")
+    const frame = groupChart("Survival curve", { title, subtitle }, plot, note, kit)
     return {
       ...frame,
       children: [
-        ...frame.children,
-        {
-          type: "frame",
-          name: "Censor key and source",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left", wrap: true },
-          },
-          children: [
-            {
-              type: "frame",
-              name: "Censor key",
-              props: {
-                sizing: { w: "hug", h: "hug" },
-                layout: { mode: "row", gap: "{space.100}", padding: flat, align: "center-left" },
-              },
-              children: [
-                censorMark(kit, "Censor key tick"),
-                kit.part("label", { name: "Censor key label", text: "Censored", size: "caption", fit: "hug" }),
-              ],
-            },
-            ...(note === ""
-              ? []
-              : [kit.part("label", { name: "Note", text: note, size: "caption", emphasis: "muted", fit: "hug" })]),
-          ],
-        },
+        frame.children[0]!,
+        ...(key === undefined ? [] : [key]),
+        ...frame.children.slice(1),
+        ...sourceLine(kit, source),
       ],
     }
   },

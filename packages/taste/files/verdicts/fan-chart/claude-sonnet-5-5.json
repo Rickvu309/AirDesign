@@ -1,527 +1,431 @@
 {
   "block": "fan-chart",
-  "definition": "sha256:b7d175755e5305d50e2f97698f6529db9917074a4516674f74cfc2f6e10014a9",
-  "checklist": "sha256:d4258006d8a5602f43f49977a75a0e37994f5fa769fa57979a7fdc902eade127",
+  "definition": "sha256:9eb20d3771aa2b086bda7d4e7235f91d66ca491303faa1aafe1ae15340d39537",
+  "checklist": "sha256:8d807449061d07ed4a834ea6a74d092b421e9ebac312114f8cf74d6120f99855",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Vertical line labelled Forecast from Nov where history ends and bands begin"
+        "evidence": "Solid blue history line ends at a vertical rule labelled 'Forecast from 24 Q1', where the fan opens."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Three nested blue bands, central strongest, outer lighter on each side"
+        "evidence": "Three nested blue bands: darkest 30% in the middle, paler 60% and palest 90% on both sides, mirrored shades."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend gives 30%, 60%, 90% bands; footnote says outcomes can fall outside the 90% band"
+        "evidence": "Bands labelled 30%, 60%, 90%; note says 'Outcomes can fall outside the 90% prediction band'."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Fan edges are drawn independently above and below the median, upper reaching about 74 and lower about 29"
+        "evidence": "Fan extends to about +3 above and about -2 below the centre (0.5) at 24 Q3, so unequal sides are allowed."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote: Centre line shows the median, a dark line at the band centre"
+        "evidence": "Black centre line plus note 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend swatches name each band and the vertical line is labelled"
+        "evidence": "'90% band', '60% band', '30% band' sit beside the matching band edges at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Prediction band and 90% band wording is consistent"
+        "evidence": "Labels use 'band' and 'median' consistently with the note text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "Axis, band and annotation text are all horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels short, legend wraps cleanly"
+        "answer": "n/a",
+        "evidence": "Only short labels like '90% band' and quarter ticks."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh already appears in headline and subtitle"
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels in a fan chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white pass"
+        "evidence": "Dark text on white for band labels and axis ticks."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present"
+        "evidence": "Bold title 'The Bank of England projected 0.5% UK growth in Q3 2024'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Says median puts April at 51 GWh, matching line end near 51"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the median forecast"
+        "evidence": "Title states the 0.5% central projection for Q3 2024, matching the centre line end."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, North district, Jan 2026 to Apr 2027, GWh"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle: UK real GDP growth from a year earlier, Q3 2022 to Q3 2024 (%) gives measure, geography, period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white pass"
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names ONS series IHYR and Bank of England May 2024 Monetary Policy Report fan chart data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey slate text on white, about 6:1."
       }
     },
     "consulting": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Forecast from Nov divider where bands start"
+        "evidence": "Vertical rule with 'Forecast from 24 Q1' where the line turns to a fan."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Nested periwinkle bands with strongest centre and fainter outer pairs"
+        "evidence": "Violet-blue bands nest with the 30% band strongest, 60% and 90% progressively paler, same on both sides."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend lists 30/60/90% bands and note says outcomes can fall outside"
+        "evidence": "30/60/90% band labels and the note that outcomes can fall outside the 90% band."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Upper and lower edges are independent, not mirrored forced"
+        "evidence": "Upper edge near +3, lower near -2 around a 0.5 centre; fan is unequal."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote says centre line shows the median"
+        "evidence": "Black centre line and 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend and divider label identify the elements"
+        "evidence": "Band labels placed beside each band at the right edge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent band wording"
+        "evidence": "'band' and 'median' used consistently."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh established in title"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white pass"
+        "evidence": "Black labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold dark title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Median April 51 GWh matches line end"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding first"
+        "evidence": "States the 0.5% projected growth in Q3 2024 visible at the centre line end."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, North district and period given"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives UK real GDP growth, year-on-year, Q3 2022 to Q3 2024, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle about 5:1 on white"
+        "evidence": "Dark title, grey subtitle on white above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR and Bank of England May 2024 Monetary Policy Report named."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white, about 5.5:1."
       }
     },
     "editorial": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Vertical line labelled Forecast from Nov"
+        "evidence": "Vertical line and label 'Forecast from 24 Q1' mark where rust history line gives way to fan."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Terracotta bands nested, centre darkest, outer pairs fainter"
+        "evidence": "Terracotta bands nested, 30% darkest, 60% and 90% lighter, mirrored."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend gives 30/60/90% and footnote notes outcomes outside the 90% band"
+        "evidence": "Bands labelled 30%, 60%, 90% and note on outcomes outside the 90% band."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Upper and lower edges drawn independently around the median"
+        "evidence": "Fan spans about +3 to -2 around a 0.5 centre."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote identifies centre line as the median"
+        "evidence": "Dark centre line, 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend swatches and divider label are clear"
+        "evidence": "Band labels beside their bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent band terms"
+        "evidence": "Consistent 'band' and 'median' wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "Only short labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh already in title"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream pass"
+        "evidence": "Near-black text on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline gives April median 51 GWh as plotted"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Median forecast leads"
+        "evidence": "Title gives the 0.5% Q3 2024 projection shown by the centre line."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle lists measure, North district, Jan 2026 to Apr 2027, GWh"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle names UK real GDP growth from a year earlier, Q3 2022 to Q3 2024, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey subtitle on cream about 5:1"
+        "evidence": "Dark title and warm grey subtitle on cream, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR and BoE May 2024 Monetary Policy Report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, roughly 5:1."
       }
     },
     "midnight": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Light vertical line labelled Forecast from Nov"
+        "evidence": "Pale vertical rule and 'Forecast from 24 Q1' label at the fan's start."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Central band brightest blue, outer bands progressively darker and fainter against navy"
+        "evidence": "Central 30% band is the brightest blue; 60% and 90% fade progressively toward the navy background, mirrored."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend with 30/60/90% and note about outcomes outside 90% band"
+        "evidence": "30/60/90% band labels and 'Outcomes can fall outside the 90% prediction band'."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Edges above and below the median are independent"
+        "evidence": "Fan reaches about +3 and -2 around 0.5."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote says centre line is the median; white line shown"
+        "evidence": "White centre line and 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend and divider label clear"
+        "evidence": "Band labels sit beside matching bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent band wording"
+        "evidence": "'band' and 'median' consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh in title already"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey text on dark navy pass"
+        "evidence": "White band labels and light grey ticks on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title"
+        "evidence": "White bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Median April demand 51 GWh matches the line"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "evidence": "Title states the 0.5% projection for Q3 2024, matching the line end."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, district, period and unit in subtitle"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives UK real GDP growth, year on year, Q3 2022 to Q3 2024, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue subtitle on navy above 4.5:1"
+        "evidence": "White title and light grey-blue subtitle on navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR and BoE May 2024 Monetary Policy Report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy, about 7:1."
       }
     },
     "neutral": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Grey vertical line labelled Forecast from Nov"
+        "evidence": "Vertical rule labelled 'Forecast from 24 Q1' where blue history ends."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Nested blue bands, centre darkest, outer lighter"
+        "evidence": "Blue bands nested, 30% darkest, outer pair paler and alike."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend 30/60/90% and footnote about outcomes outside 90% band"
+        "evidence": "Labels 30%, 60%, 90% band; note says outcomes can fall outside the 90% band."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Upper and lower edges are independent of each other"
+        "evidence": "Fan extends roughly +3 above and -2 below the 0.5 centre."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote says centre line shows the median"
+        "evidence": "Black centre line, note 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend entries and divider label identify items"
+        "evidence": "Band labels beside each band."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent wording"
+        "evidence": "Consistent 'band'/'median' terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh established in title"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white pass"
+        "evidence": "Black text on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold black title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline matches median 51 at April"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Median forecast first"
+        "evidence": "States 0.5% projected growth for Q3 2024, as the centre line shows."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, district, period and unit given"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK, Q3 2022 to Q3 2024, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle about 5:1 on white"
+        "evidence": "Black title, grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR and BoE May 2024 report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid grey on white, about 5.5:1."
       }
     },
     "technical": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "Vertical line labelled Forecast from Nov"
+        "evidence": "Vertical rule and 'Forecast from 24 Q1' mark the fan's start."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Nested slate-blue bands, central strongest, outer fainter"
+        "evidence": "Muted blue bands nested, 30% strongest, 60% and 90% progressively paler."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "Legend 30/60/90% and note on outcomes outside the 90% band"
+        "evidence": "30/60/90% band labels plus outside-the-90%-band note."
       },
       "fan-chart-asymmetry": {
         "answer": "yes",
-        "evidence": "Fan edges drawn independently above and below median"
+        "evidence": "Fan reaches about +3 above and -2 below the centre."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "Footnote says centre line shows median"
+        "evidence": "Dark centre line and 'Centre line shows the median'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend and divider label identify elements"
+        "evidence": "Band labels aligned beside bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent wording"
+        "evidence": "'band' and 'median' used consistently."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GWh already in title"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white pass"
+        "evidence": "Dark text on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold navy title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Median 51 GWh in April matches the line end"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding first"
+        "evidence": "Title states 0.5% projected Q3 2024 growth."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, district, period, unit in subtitle"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives UK real GDP growth from a year earlier, Q3 2022 to Q3 2024, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Slate subtitle on near-white above 4.5:1"
+        "evidence": "Navy title and slate subtitle on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR and BoE May 2024 Monetary Policy Report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white, about 6:1."
       }
     }
   }

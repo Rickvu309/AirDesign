@@ -13,6 +13,7 @@ import {
   typedOver,
   typedWords,
 } from "./testing/hand-edits.js"
+import { sampleOf } from "./testing/samples.js"
 
 function rowOf(fold: doom.Doom, shown: string): number {
   const middles = new Map<string, number>()
@@ -29,6 +30,18 @@ function rowOf(fold: doom.Doom, shown: string): number {
 }
 
 describe("a rebuild that reorders a block's items", () => {
+  it("keeps a hand-edited survival curve label on its treatment when the arms swap", () => {
+    const sample = sampleOf("survival-curve")
+    const arms = sample.arms
+    if (!Array.isArray(arms)) throw new Error("survival curve sample needs arms")
+    const before = typedOver(placed("survival-curve", sample), "Standard therapy", "Usual therapy")
+    const after = rebuilt(before, { arms: arms.toReversed() })
+    const label = layersOf(after).find((node) => doom.propOf(node, "name") === "Series: Standard therapy")
+    const riskRow = layersOf(after).find((node) => doom.propOf(node, "name") === "Group: Standard therapy")
+    expect(label && textOf(label)).toBe("Usual therapy")
+    expect(riskRow && textOf(riskRow)).toBe("Standard therapy")
+  })
+
   it("keeps a ranked list row's typed name beside that row's value when a new value reorders the rows", () => {
     const typed = typedOver(placed("ranked-list", {}), "Paris", "Paris, head office")
     const rows = [

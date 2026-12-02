@@ -51,8 +51,6 @@ const exhibits = [
   "waterfall",
 ]
 
-const debt = ["survival-curve"]
-
 const citation = "National accounts, 2026"
 const layers = (node: TemplateNode): readonly TemplateNode[] => [node, ...(node.children ?? []).flatMap(layers)]
 const words = (node: TemplateNode) => {
@@ -82,7 +80,7 @@ describe("exhibit sources", () => {
     }
   })
 
-  it("uses the source-line part for attribution, up to the listed debt", () => {
+  it("uses the source-line part for attribution", () => {
     expect(exhibits.filter((name) => !definitions.some((block) => block.name === name))).toEqual([])
     const offenders = definitions.flatMap((block) => {
       const kit = kitFor(block)
@@ -117,6 +115,6 @@ describe("exhibit sources", () => {
           }))
       return legacy || missing ? [block.name] : []
     })
-    expect(offenders.sort()).toEqual(debt)
+    expect(offenders).toEqual([])
   })
 })

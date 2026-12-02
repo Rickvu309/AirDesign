@@ -231,14 +231,8 @@ const valueAxisDebt = [
   "blocks/chart.ts: gridline",
   "blocks/chart.ts: tick",
   "blocks/chart.ts: tick",
-  "blocks/fan-chart.ts: valueTicks",
   "blocks/interval-plot.ts: tick",
-  "blocks/survival-curve.ts: gridline",
-  "blocks/survival-curve.ts: valueLabels",
-  "blocks/tornado.ts: intervalPlot",
 ]
-
-const partSettingsDebt = ["blocks/dot-plot.ts: legend", "blocks/target-against-actual.ts: legend"]
 
 describe("only parts draw layers", () => {
   it("keeps variable data imports out of blocks and parts", () => {
@@ -278,8 +272,8 @@ describe("only parts draw layers", () => {
     expect(axisOffenders({ file, source })).toEqual([`${file}: gridline`, `${file}: tick`])
   })
 
-  it("only reads settings for parts the block places, up to the listed debt", () => {
-    expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual(partSettingsDebt)
+  it("only reads settings for parts the block places", () => {
+    expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual([])
   }, 15_000)
 
   it("reports a legend setting read when the block draws its own legend", () => {

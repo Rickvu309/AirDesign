@@ -13,6 +13,7 @@ import {
   type Schema,
 } from "../block-props.js"
 import type { Child, LayoutFrame, PartNode, Place } from "../block-tree.js"
+import type { Side } from "./beside.js"
 import { scaleKey, scaleKeyProps } from "./color-scale.js"
 import { definePart, type Kit } from "./define-part.js"
 import { aligns } from "./text-layer.js"
@@ -454,7 +455,9 @@ export type LegendAnchor = {
   readonly text?: string
   readonly part?: "label" | "value-label"
   readonly on?: "page" | "accent"
-  readonly side?: "none" | "inside" | "above" | "right"
+  readonly emphasis?: "emphasised"
+  readonly side?: "none" | Side
+  readonly from?: "centre"
 }
 
 export type LegendGroups = readonly (readonly LegendAnchor[])[] | "named"
@@ -464,7 +467,14 @@ export type LegendPlacement = {
   readonly group?: number
 }
 
-export function legendNames(kit: Kit, entries: readonly LegendEntry[], groups: LegendGroups): LegendPlacement {
+export type LegendSampleSize = typeof legend.props.sampleSize.default
+
+export function legendNames(
+  kit: Kit,
+  entries: readonly LegendEntry[],
+  groups: LegendGroups,
+  sampleSize: LegendSampleSize = "square",
+): LegendPlacement {
   if (groups === "named" || entries.length === 0) return { labels: [] }
   const clearance = kit.number("{part.legend.near}")
   const group = groups.findIndex(
@@ -476,11 +486,14 @@ export function legendNames(kit: Kit, entries: readonly LegendEntry[], groups: L
       }),
   )
   if (group < 0)
-    return { labels: [], key: kit.part("legend", { entries, spacing: "series" }, { sizing: { w: "fill", h: "hug" } }) }
+    return {
+      labels: [],
+      key: kit.part("legend", { entries, spacing: "series", sampleSize }, { sizing: { w: "fill", h: "hug" } }),
+    }
   const keys = keysOf(entries.map((entry) => entry.key ?? entry.words))
   return {
     group,
-    labels: groups[group]!.map(({ place, text, part = "label", on, side }, i) => {
+    labels: groups[group]!.map(({ place, text, part = "label", on, side, from, emphasis }, i) => {
       const entry = entries[i]!
       return kit.part(
         part,
@@ -490,6 +503,8 @@ export function legendNames(kit: Kit, entries: readonly LegendEntry[], groups: L
           ...(part === "label" ? { size: "caption", fit: "hug" } : { side: "none" }),
           ...(side === undefined ? {} : { side }),
           ...(on === undefined ? {} : { on }),
+          ...(from === undefined ? {} : { from }),
+          ...(emphasis === undefined ? {} : { emphasis }),
         },
         place,
       )

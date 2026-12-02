@@ -1,8 +1,16 @@
-import { BlockPropertyError, choice, type Emphasis, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
+import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
+import type { Child } from "../block-tree.js"
 import { type TargetRow, targetRows } from "../target-rows-property.js"
-import { chartFrame, digitsOf, focusMeaning, lit, shown, suffixMeaning, titleMeaning } from "./chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  focusMeaning,
+  lit,
+  plotLabelHeight,
+  shown,
+  suffixMeaning,
+  titleMeaning,
+} from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -48,51 +56,17 @@ function refused(rows: readonly TargetRow[]) {
     )
 }
 
-function keyOf(
-  words: { readonly actual: string; readonly target: string },
-  look: Emphasis,
-  swatch: Child,
-  kit: Kit,
-): LayoutFrame {
-  const entry = (said: string, name: string, mark: Child): LayoutFrame => ({
-    type: "frame",
-    name: `Key: ${name} entry`,
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "row", gap: "{gap.related}", padding: none, align: "center-left" },
-    },
-    children: [mark, kit.part("label", { name: `Key: ${name}`, text: said, size: "caption", fit: "hug" })],
-  })
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: none, align: "center-left" },
-    },
-    children: [
-      entry(
-        words.actual,
-        words.actual,
-        kit.part(
-          "bar",
-          { name: `Key: ${words.actual} swatch`, emphasis: look, orientation: "horizontal" },
-          { box: { x: 0, y: 0, w: "{part.legend.swatch}", h: 0, rotation: 0, flipH: false, flipV: false } },
-        ),
-      ),
-      entry(words.target, words.target.split(" (")[0]!, swatch),
-    ],
-  }
-}
-
 export const targetAgainstActual = defineBlock({
   name: "target-against-actual",
   need: "prove",
   purpose: "Show performance against plan, item by item.",
   guidance:
-    'Give each item its actual and its target in one unit. Leave the actual null when there is no figure yet and the target null when the item has none. When every item shares one target, it draws as one line named in the key. Name the marks in target, such as Plan, Budget or Benchmark. For a measure where lower is better, say "lower is better" in the subtitle. To show only the gaps, use the variance chart.',
+    'Give each item its actual and its target in one unit. Leave the actual null when there is no figure yet and the target null when the item has none. When every item shares one target, it draws as one line with the target named. Name the marks in target, such as Plan, Budget or Benchmark. For a measure where lower is better, say "lower is better" in the subtitle. To show only the gaps, use the variance chart.',
   layout: "plot",
-  minimum: { w: "{sizing.targetAgainstActual.minimum.w}", h: "{sizing.targetAgainstActual.minimum.h}" },
+  minimum: (_props, form) => ({
+    w: "{sizing.targetAgainstActual.minimum.w}",
+    h: form === "legend" ? "{sizing.targetAgainstActual.minimum.h}" : "{sizing.targetAgainstActual.directMinimum.h}",
+  }),
   props: {
     title: text("Three of six regions missed their sales target; the South fell $9M short", titleMeaning),
     subtitle: text("Sales against target by region, FY26, $M", subtitleMeaning),
@@ -104,15 +78,16 @@ export const targetAgainstActual = defineBlock({
       ["West", 44, 42],
       ["Coast", 28, 32],
     ]),
-    actual: text("Actual", "the key's word for the bars, such as Actual or FY26"),
-    target: text("Target", "the key's word for the marks, such as Target, Plan, Budget or Benchmark"),
+    actual: text("Actual", "the name for the bars, such as Actual or FY26"),
+    target: text("Target", "the name for the marks, such as Target, Plan, Budget or Benchmark"),
     focus: text("South", focusMeaning),
     order: choice(orders, "gap"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
   },
   variants: [],
-  build: ({ source, title, subtitle, rows: given, actual, target, focus, order, suffix }, kit) => {
+  forms: ["default", "legend"],
+  build: ({ source, title, subtitle, rows: given, actual, target, focus, order, suffix }, kit, form) => {
     const reach = kit.number("{layout.region.targetAgainstActual.markReach}")
     refused(given)
     const rows = ordered(given, order)
@@ -128,6 +103,48 @@ export const targetAgainstActual = defineBlock({
     const first = given[0]![2]
     const shared = given.every(([, , aim]) => aim !== null && aim === first) ? first : null
     const top = Math.max(0, ...given.flatMap(([, value, aim]) => [value ?? 0, aim ?? 0]))
+    const domain = top > 0 ? top : 1
+    const width = kit.number("{layout.region.body.w}")
+    const pitch = plotLabelHeight(kit) / rows.length
+    const barShare = kit.number("{chart.barShare}")
+    const barMax = kit.number("{chart.barMax}")
+    const markMax = (2 * reach * barMax) / barShare
+    const labelReach = Math.min(reach, markMax / (2 * pitch))
+    const targetWords = shared === null ? target : `${target} (${said(shared)})`
+    const { key: legend, labels } = kit.legendNames(
+      [
+        {
+          part: "bar",
+          words: actual,
+          props: { emphasis: focus === "" ? "default" : "muted", orientation: "horizontal" },
+        },
+        { part: "target-mark", words: targetWords, key: target, props: { orientation: "vertical" } },
+      ],
+      form === "legend"
+        ? []
+        : rows.map(([name, value, aim], y) => {
+            if (value === null || value === 0 || aim === null) return []
+            const before = Math.min(value, aim)
+            const after = value - before
+            const center = before >= after ? before / 2 : before + after / 2
+            const clearance = (Math.abs(center - aim) / domain) * width
+            return [
+              {
+                place: { plot: { x: center, y } },
+                side: "inside",
+                on: light.mark(name) === "muted" ? "page" : "accent",
+                w: clearance,
+                h: Math.min(pitch * barShare, barMax),
+              },
+              {
+                place: { plot: { x: aim, y: y - (shared === null ? labelReach : reach) } },
+                side: "above",
+                w: clearance,
+                h: pitch,
+              },
+            ]
+          }),
+    )
     const marks: readonly Child[] = rows.flatMap(([name, value, aim], i) => {
       const key = keyAt(i)
       return [
@@ -151,7 +168,7 @@ export const targetAgainstActual = defineBlock({
               kit.part(
                 "target-mark",
                 { name: `Target: ${key}`, orientation: "vertical" },
-                { plot: { x: aim, y: [i - reach, i + reach] } },
+                { plot: { x: aim, y: [i - reach, i + reach] }, sizing: { w: "fixed", h: "fill", maxH: markMax } },
               ),
             ]),
         kit.part(
@@ -170,7 +187,6 @@ export const targetAgainstActual = defineBlock({
       shared === null
         ? []
         : [kit.part("target-mark", { name: "Target line", orientation: "vertical" }, { plot: { x: shared } })]
-    const swatch = kit.part("target-mark", { name: `Key: ${target} swatch`, orientation: "vertical" })
     return chartFrame(
       "Target against actual",
       "{layout.region.body.w}",
@@ -183,12 +199,7 @@ export const targetAgainstActual = defineBlock({
           layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
         },
         children: [
-          keyOf(
-            { actual, target: shared === null ? target : `${target} (${said(shared)})` },
-            focus === "" ? "default" : "muted",
-            swatch,
-            kit,
-          ),
+          ...(legend === undefined ? [] : [legend]),
           {
             type: "frame",
             name: "Plot",
@@ -196,7 +207,7 @@ export const targetAgainstActual = defineBlock({
               sizing: { w: "fill", h: "fill" },
               layout: {
                 mode: "plot",
-                x: { kind: "linear", min: 0, max: top > 0 ? top : 1 },
+                x: { kind: "linear", min: 0, max: domain },
                 y: { kind: "band", count: rows.length, share: "{chart.barShare}", max: "{chart.barMax}" },
                 padding: none,
               },
@@ -204,6 +215,7 @@ export const targetAgainstActual = defineBlock({
             children: [
               ...marks,
               ...line,
+              ...labels,
               kit.part(
                 "reference-line",
                 { name: "Zero line", orientation: "vertical" },

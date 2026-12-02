@@ -1,527 +1,431 @@
 {
   "block": "fan-chart",
-  "definition": "sha256:b7d175755e5305d50e2f97698f6529db9917074a4516674f74cfc2f6e10014a9",
-  "checklist": "sha256:d4258006d8a5602f43f49977a75a0e37994f5fa769fa57979a7fdc902eade127",
+  "definition": "sha256:9eb20d3771aa2b086bda7d4e7235f91d66ca491303faa1aafe1ae15340d39537",
+  "checklist": "sha256:8d807449061d07ed4a834ea6a74d092b421e9ebac312114f8cf74d6120f99855",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The blue observed trace meets the forecast line and fan at a vertical divider captioned Forecast from Nov."
+        "evidence": "The blue history stops at the vertical 23 Q4 divider where the shading starts, with the first forecast quarter named above."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "The central blue band has the strongest fill on white and the matching pairs of outer strips fade in two steps."
+        "evidence": "The darkest blue lies around the centre line, with matching medium and light blue strips above and below it."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The key names the 30%, 60% and 90% prediction bands, and the note says outcomes can fall outside the 90% band."
+        "evidence": "The ends name 30%, 60% and 90% bands, and the note says outcomes can fall outside the 90% prediction band."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "The upper and lower edges are drawn independently around the median, with the upper central strip visibly wider by April."
+        "answer": "n/a",
+        "evidence": "The upper and lower widths mirror one another, and the exhibit gives no indication of skewed risks."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The note below the axis explicitly says the centre line shows the median."
+        "evidence": "The note describes the centre line as the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Colour swatches tie the three probability labels to fills, and Forecast from Nov sits above the vertical boundary."
+        "evidence": "The band names line up with their respective strips, and the forecast label sits over the origin divider."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key calls the ranges prediction bands and the note uses 90% band for the same outer range."
+        "evidence": "The chart's 90% band uses the same percentage and band terminology as the explanatory note."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Month ticks, demand ticks, legend and origin annotation are horizontal."
+        "evidence": "Quarter ticks, band names and the origin annotation are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The time labels are short month names such as Sep and Nov."
+        "answer": "n/a",
+        "evidence": "The time axis uses compact date ticks, and there are no long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart consists of a line and shaded probability areas."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The month labels and key use sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Prediction band is written out and the date ticks use standard month abbreviations."
+        "answer": "n/a",
+        "evidence": "The exhibit consists of a line and forecast bands."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-grey tick text and near-black legend text stand out against white."
+        "evidence": "Dark slate quarter ticks and dark band annotations are set against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence giving April demand appears at the upper left above the subtitle."
+        "evidence": "The bold Bank of England forecast headline is above the plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline gives the April median of 51 GWh, matching the centre line's final level."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words name the median forecast and immediately give its result for April."
+        "evidence": "The headline states 0.5% growth in Q3 2024, matching the final median point just above zero."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states monthly data centre electricity demand in GWh for North district, Jan 2026 to Apr 2027."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a demand history and forecast fan."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measure is electricity demand in GWh."
+        "evidence": "The subtitle specifies UK year-on-year real GDP growth in percent from Q3 2022 to Q3 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title and blue-grey subtitle both have strong contrast on white."
+        "evidence": "The dark title and slate subtitle contrast strongly with white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names ONS series IHYR and its vintage and the Bank of England's May 2024 Monetary Policy Report fan chart data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is written in dark slate against white."
       }
     },
     "consulting": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The vertical marker labelled Forecast from Nov divides the bright blue history from the shaded forecasts."
+        "evidence": "At the 23 Q4 divider, the bright blue historical line gives way to the dark median and widening forecast fan."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "The inner periwinkle fill is the strongest, with two progressively fainter pairs of strips nested outside it."
+        "evidence": "Three nested periwinkle intensities progress from the strongest strip around the median to matching fainter upper and lower fringes."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The key gives the three coverage levels of 30%, 60% and 90%, and the footer says outcomes can fall outside the 90% band."
+        "evidence": "The right side names the three probability levels and the note explicitly allows outcomes outside the widest band."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "The 30% band extends farther above the navy median than below it at the April endpoint."
+        "answer": "n/a",
+        "evidence": "The visible bands have equal upper and lower distances from the median, with no asymmetric risk indicated."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The chart footnote names the dark centre line as the median."
+        "evidence": "The note beneath the quarter ticks says the centre line shows the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The three labelled legend swatches match the fan shades, and the boundary's caption is centred overhead."
+        "evidence": "Each band label is placed level with its shade at the right of the fan."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The outer range is identified as a 90% band in both the legend and the footer."
+        "evidence": "The note's 90% prediction band matches the label reading 90% band."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Text on the axes, the boundary label and each line of the key reads horizontally."
+        "evidence": "All tick values, quarter names and forecast annotations read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The time axis uses short month labels, including Mar and Apr."
+        "answer": "n/a",
+        "evidence": "Only time ticks and short forecast annotations are shown."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The blue line and filled areas form the exhibit."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The months and prediction-band names are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The legend writes prediction band in full and the time axis uses familiar calendar abbreviations."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are drawn in the fan chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The legend and divider caption use navy on white, and the scales use medium-dark grey on white."
+        "evidence": "The forecast annotation and band names are near-navy and the quarter ticks dark gray, all on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large navy headline above the grey context line identifies the chart."
+        "evidence": "The first line is a large bold sentence about the Bank of England projection."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline reports a median forecast of 51 GWh for April, consistent with the final navy point on the scale."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There are nine words in the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the median forecast and gives April demand in the same short clause."
+        "evidence": "The ending median at about half a point supports the UK growth projection stated in the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies monthly data centre electricity demand, North district, the Jan 2026 to Apr 2027 span and GWh."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visual shows a time-series forecast and prediction bands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit reports electricity consumption demand in energy units."
+        "evidence": "UK, year-on-year real GDP growth, the percent unit and the quarter range are all in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline text and grey subtitle text both stand out against white."
+        "evidence": "The near-black title and dark gray subtitle are readable against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies ONS series IHYR, the Nov 2026 vintage and the Bank of England's May 2024 report fan chart data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer's gray citation text is dark against white."
       }
     },
     "editorial": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The rust history ends where the vertical forecast marker crosses the plot, and the fan opens to its right."
+        "evidence": "A vertical line at 23 Q4 marks the seam where the rust historical trace ends and the fan opens for the forecast."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "The strongest terracotta fill is in the central band, bordered on both sides by matching medium and pale terracotta strips."
+        "evidence": "The central rust strip is strongest on cream, and the two pairs of outer strips fade to lighter matching tones."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The legend explicitly labels 30%, 60% and 90% prediction bands and the note allows outcomes outside the 90% band."
+        "evidence": "The labels give 90%, 60% and 30%, and the note states that outcomes can fall outside the 90% band."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "In April the central band extends farther upward from the median line than downward."
+        "answer": "n/a",
+        "evidence": "The forecast shading is centered symmetrically around the median and no skew is stated."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The footer defines the centre line as the median."
+        "evidence": "The note below the plot identifies the black centre line as the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each terracotta swatch links its label to a shade, and the forecast caption sits on the divider's alignment."
+        "evidence": "The three labels align with the upper portions of their corresponding fan strips, and the origin annotation sits above the divider."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key's 90% prediction band is called the 90% band in the footer."
+        "evidence": "The right-side 90% band is the same 90% prediction band named in the note."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Tick text, the origin label and legend lines all read horizontally."
+        "evidence": "The axes and all forecast annotations use level text."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The time axis shows compact month labels such as Jul and Nov."
+        "answer": "n/a",
+        "evidence": "The horizontal scale contains dates and the shade labels are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The figure uses a line and shaded bands."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The chart labels and the months have sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The band labels are spelled out and the elapsed time is shown using common month abbreviations."
+        "answer": "n/a",
+        "evidence": "No labels sit beside horizontal bars in this line and fan exhibit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black legend text and dark brown-grey tick text are on cream."
+        "evidence": "Near-black annotations and brown-gray ticks sit on a warm cream field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title introducing the April forecast sits at the upper left."
+        "evidence": "The prominent bold sentence about the Bank of England sits above the explanatory subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The heading gives the April median of 51 GWh, the level reached by the centre line at the end of the fan."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is nine words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening names the median forecast and immediately states the April demand figure."
+        "evidence": "The median reaches about 0.5% at 24 Q3, agreeing with the projection named in the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle lists monthly data centre electricity demand in GWh, North district and Jan 2026 to Apr 2027."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "It is a statistical forecast for data centre electricity demand."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The plot measures electricity demand, given in GWh."
+        "evidence": "The subtitle gives UK real GDP growth from a year earlier, in percent, over Q3 2022 to Q3 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and brown-grey subtitle are clear on the cream surface."
+        "evidence": "Black title text and dark warm-gray subtitle text contrast with cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation specifies both ONS series IHYR with its vintage and the Bank of England May 2024 report fan chart data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray source line remains clearly visible against the pale cream slide."
       }
     },
     "midnight": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The blue history switches to the white median at a vertical divider under Forecast from Nov, where shading begins."
+        "evidence": "The divider separates the light-blue history from the white median and blue fan, with the first forecast quarter named above it."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "The inner band is the brightest blue against navy, with progressively dimmer matching strips above and below it."
+        "evidence": "On the dark slide, the lightest blue band has the strongest contrast around the centre, with matching darker strips toward both edges."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The legend gives 30%, 60% and 90% coverages and the footer explicitly says outcomes may fall outside the 90% band."
+        "evidence": "Three percentages mark the right edge, and the note says outcomes can fall outside the 90% prediction band."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "At the right edge the brightest band rises visibly farther above the white median than it extends below."
+        "answer": "n/a",
+        "evidence": "The forecast fan looks equally wide above and below its median at each quarter, with no asymmetric risk called out."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The footnote identifies the white centre line as the median."
+        "evidence": "The note calls the white centre line the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Legend swatches pair with the three shades, and the origin caption aligns to the vertical divider."
+        "evidence": "The band names sit just outside their corresponding shades and Forecast from 24 Q1 is centered over the divider."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The outer probability range is called the 90% band in the footer and the 90% prediction band in the legend."
+        "evidence": "The 90% name at the end of the fan matches the note's phrasing about the 90% prediction band."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The light axis ticks, band labels and forecast caption are all horizontal."
+        "evidence": "Text runs horizontally on the axes and around the shaded plot."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The months are displayed as compact calendar labels such as Jan and Apr."
+        "answer": "n/a",
+        "evidence": "The plot has quarter ticks and compact probability labels with no long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plotted shapes are traces and filled bands."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The label type for months and prediction levels is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key uses prediction band in full and month labels use familiar abbreviations."
+        "answer": "n/a",
+        "evidence": "The slide plots time and probabilities with a line and bands."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Off-white legend labels and pale slate tick text are set against dark navy."
+        "evidence": "White annotations and light slate quarter labels contrast clearly with dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold light sentence above the subtitle serves as the title."
+        "evidence": "The white headline at the top identifies the forecast and institution."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The heading reports 51 GWh for April's median, which is where the white line ends on the y-scale."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title uses nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the median forecast and immediately specifies the result for April."
+        "evidence": "The headline states the 0.5% Q3 2024 projection, which is the final value indicated by the white median."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names monthly data centre electricity demand in GWh for North district over Jan 2026 to Apr 2027."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit plots demand history and uncertainty about future demand."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The statistic is a physical measure of electricity demand in GWh."
+        "evidence": "The subtitle specifies the UK, annual real GDP growth in percent and the quarter range."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-white title and pale slate subtitle contrast strongly with the navy background."
+        "evidence": "Near-white headline and light slate subtitle are visible on the near-black navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "ONS series IHYR with its vintage and the Bank of England May 2024 Monetary Policy Report fan chart data are both named."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate citation contrasts with the navy background."
       }
     },
     "neutral": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The Forecast from Nov caption marks the vertical boundary where the observed blue line meets the fan."
+        "evidence": "The blue observed line stops at 23 Q4, where the divider and forecast shading meet."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "Dark periwinkle surrounds the centre line and each matching outside pair is paler than the pair inside it."
+        "evidence": "The centre is the deepest blue and two pairs of side strips become lighter in matching grades."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The colour key provides 30%, 60% and 90% coverage, and the note addresses outcomes outside the 90% band."
+        "evidence": "The right-side labels specify 30%, 60% and 90%, and the note explains the 90% fan can be exceeded."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "The April median sits closer to the lower edge of the central band than to its upper edge."
+        "answer": "n/a",
+        "evidence": "Equal upper and lower fan widths are visible and the text gives no indication of asymmetrical risks."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The note below the plot states that the centre line shows the median."
+        "evidence": "The caption under the axis says the centre line shows the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The legend uses shade-matched swatches, and the Forecast from Nov text aligns above the start of shading."
+        "evidence": "Each right-hand probability label sits level with the relevant shade, and the forecast annotation points out the origin by placement."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 90% prediction range in the key is also called a 90% band in the note."
+        "evidence": "The plot's 90% band and the 90% prediction band in the note use consistent terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All scales, probability labels and the forecast-start caption read left to right horizontally."
+        "evidence": "All quarter ticks, values and band names read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The date ticks use short, recognizable month names."
+        "answer": "n/a",
+        "evidence": "The time scale and forecast labels do not contain category names needing shortening."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart shows shaded regions and a time-series line."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Month ticks and legend entries are in a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The legend names prediction bands without shortening the term, and axis dates use standard month abbreviations."
+        "answer": "n/a",
+        "evidence": "The plotted marks are lines and fan shading."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey ticks and black probability labels have strong contrast against the near-white slide."
+        "evidence": "The black annotations and dark gray dates stand out on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The title is the bold sentence immediately above the context line."
+        "evidence": "The Bank of England projection appears as the large bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the April median forecast of 51 GWh, consistent with the line ending just above 50."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline fits in nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts by identifying the median forecast and then gives the April result directly."
+        "evidence": "The final median sits around 0.5% in Q3 2024, the projection stated in the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle includes monthly data centre electricity demand in GWh, North district and Jan 2026 to Apr 2027."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure presents a statistical forecast with nested probability bands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measure is electricity demand in the North district."
+        "evidence": "The subtitle gives the measure, percentage units, UK coverage and Q3 2022 to Q3 2024 period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and slate subtitle each contrast well against near-white."
+        "evidence": "The headline is near-black and the subtitle dark gray, both against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source specifies ONS series IHYR and its vintage, plus May 2024 Monetary Policy Report fan chart data from the Bank of England."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray source text appears on white."
       }
     },
     "technical": {
       "fan-chart-origin": {
         "answer": "yes",
-        "evidence": "The navy observed line meets the darker forecast trace at the Forecast from Nov divider, where the fan begins."
+        "evidence": "The forecast label sits above the last historical point and vertical split, with fan shading opening to its right."
       },
       "fan-chart-bands": {
         "answer": "yes",
-        "evidence": "The central slate-blue band is most saturated on the pale slide, with a matching medium pair and paler outer pair."
+        "evidence": "The slate-blue centre strip has the greatest contrast against the slide, and the outer strips progressively fade in matched upper and lower pairs."
       },
       "fan-chart-coverage": {
         "answer": "yes",
-        "evidence": "The key names 30%, 60% and 90% prediction bands and a note says outcomes can fall outside the 90% band."
+        "evidence": "The three named bands cover 30%, 60% and 90%, and the caption says outcomes can fall outside the 90% band."
       },
       "fan-chart-asymmetry": {
-        "answer": "yes",
-        "evidence": "The central band's April endpoint has more vertical space above the median trace than below it."
+        "answer": "n/a",
+        "evidence": "The forecast intervals are visually symmetric about the median and the slide does not state asymmetric risks."
       },
       "fan-chart-central": {
         "answer": "yes",
-        "evidence": "The footer explicitly defines the centre line as the median."
+        "evidence": "The text beneath the axis explicitly identifies the centre as the median."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The swatches match the band colours and the start caption is placed over the divider."
+        "evidence": "The band labels align by height at the fan's outer edge, and the forecast text is centered above the cutoff."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The footer's 90% band refers to the same prediction band named in the key."
+        "evidence": "The labels and note both call the shaded probability ranges bands, including the outer 90% band."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The ticks, legend and forecast boundary text all sit horizontally."
+        "evidence": "Axis values, quarter ticks and forecast labels all run horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The dates use compact calendar labels such as Sep and Jan."
+        "answer": "n/a",
+        "evidence": "The fan uses quarter ticks and percentage labels with no long categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot uses time-series lines and forecast areas."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Both month ticks and full prediction-band names use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Prediction band is given in full and the short dates use customary month abbreviations."
+        "answer": "n/a",
+        "evidence": "The fan chart contains no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy legend text and slate tick text stand out clearly against the pale blue-grey background."
+        "evidence": "Dark navy and slate labels are placed on the pale blue-gray background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The upper-left headline is bold navy above the subtitle."
+        "evidence": "A large bold headline identifies the Bank of England's forecast."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's April median at 51 GWh agrees with the final centre-line level."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is nine words from The through GWh."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase names the median forecast and the clause gives the April demand value."
+        "evidence": "The Q3 2024 median ends at about 0.5%, matching the headline's projected growth."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names monthly data centre electricity demand in GWh, North district and Jan 2026 to Apr 2027."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visual is an electricity-demand forecast with a time axis and probability bands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle describe monthly electricity demand in energy units."
+        "evidence": "The subtitle states UK year-on-year real GDP growth, percent, and Q3 2022 to Q3 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline text and slate subtitle text have strong contrast against pale blue-grey."
+        "evidence": "Deep navy title text and dark slate subtitle text contrast with the pale field."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies ONS series IHYR with Nov 2026 vintage and the Bank of England's May 2024 Monetary Policy Report fan chart data."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate source line is legible on the pale blue-gray slide."
       }
     }
   }
