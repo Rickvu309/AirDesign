@@ -1,5 +1,7 @@
 {
   "base": {
+    "layout.region.useOfFunds.h": 505,
+    "layout.region.useOfFunds.w": 1200,
     "sizing.calendar.compactDay": 80,
     "sizing.calendar.day": 96,
     "sizing.calendar.minimum.h": 676,
@@ -15,7 +17,11 @@
     "sizing.rolloutMap.inset": 16,
     "sizing.rolloutMap.leaderGap": 14,
     "sizing.rolloutMap.rail": 216,
-    "sizing.rolloutMap.w": 940
+    "sizing.rolloutMap.w": 940,
+    "sizing.useOfFunds.allocation": 1080,
+    "sizing.useOfFunds.donut": 340,
+    "sizing.useOfFunds.purpose": 326,
+    "sizing.useOfFunds.uses": 668
   },
   "wide": {
     "layout.region.checklist.w": 1120,

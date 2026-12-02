@@ -1,0 +1,119 @@
+{
+  "name": "learning-objectives",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Tell learners what they will be able to do by the end of the lesson, workshop or course.",
+  "references": [
+    {
+      "title": "Earth Educators Rendezvous, Course Design Workshop, Day 1",
+      "url": "https://cdn.serc.carleton.edu/files/earth_rendezvous/2020/program/morning_workshops/w7/eercoursedesign2020_day1.pdf",
+      "what was measured": "PDF page 1, second slide in the handout. Horizontal distance from the first number to the action text, divided by objective text size. PDF points. Measured 10 / 8 on the source figure or page (125.0%).",
+      "page": 1
+    },
+    {
+      "title": "Ohio State University, Portfolio Prep Workshop",
+      "url": "https://english.osu.edu/sites/default/files/2023-08/portfolio_prep_workshop_-_in_person_sp23.pdf",
+      "what was measured": "Slide 4. Marker-to-action horizontal distance and objective text size. PDF points. Measured 22.9 / 24 on the source figure or page (95.4%).",
+      "page": 4
+    },
+    {
+      "title": "CDC OneLab REACH, Ready? Set? Test! webinar",
+      "url": "https://reach.cdc.gov/sites/default/files/2024-10/10-23-24_RST%202%20Slide%20Deck%20Shell-508.pdf",
+      "what was measured": "Slide 9, first numbered objective. Marker-to-action horizontal distance and objective text size. PDF points. Measured 36 / 21.4 on the source figure or page (168.2%).",
+      "page": 9
+    }
+  ],
+  "rules": [
+    {
+      "id": "learning-objectives-learner",
+      "rule": "Does the heading or the objective wording name who will achieve the outcomes?",
+      "source": {
+        "id": "W4-QUAN-STAN",
+        "section": "How to write learning outcomes / Audience: “Define who will achieve the outcome”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "learning-objectives-endpoint",
+      "rule": "Does the block say by when the learner will be able to do these things, such as by the end of the session?",
+      "source": {
+        "id": "W4-QUAN-CDC",
+        "section": "SMART / Time-bound: “Learning objectives should state a time frame or deadline for achievement”, often “by the end of the training”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "learning-objectives-observable",
+      "rule": "Does each objective start from an action verb that names behavior an observer could see or assess, not “understand”, “appreciate” or “know”?",
+      "source": {
+        "id": "W4-QUAN-STAN",
+        "section": "How to write learning outcomes / Behavior: “Use action verbs to describe observable behavior” and “avoid verbs that are vague or difficult to assess”, naming “understand”, “appreciate” and “know”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "learning-objectives-conditions",
+      "rule": "If the behavior is to be performed under particular conditions, such as with a given tool or data set, does the objective state them?",
+      "source": {
+        "id": "W4-QUAN-STAN",
+        "section": "How to write learning outcomes / Condition: “State the conditions, if any, under which the behavior is to be performed”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "learning-objectives-degree",
+      "rule": "Where acceptable performance has a standard, does the objective state the criterion, such as how many or how accurately?",
+      "source": {
+        "id": "W4-QUAN-STAN",
+        "section": "How to write learning outcomes / Degree: “Degree states the standard or criterion for acceptable performance”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "learning-objectives-distinct",
+      "rule": "Is each objective distinct from the others, rather than the same outcome in other words?",
+      "source": {
+        "id": "W4-QUAN-STAN",
+        "section": "Characteristics of effective learning outcomes / Specific: “clear and distinct from others”"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 850 × 360 px for three objectives of up to two lines. Reserve 44 px from marker to text (157% of 28 px, inside the measured 95-169%), 742 px for text and 64 px for edge room. At 28 px in Geist, “Compare the two allocation scenarios” is 493 px. Reserve 85 px per two-line item (two 34 px lines and a 17 px gap) and 105 px for the header and spacing. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show both objectives under the shared learner and end point. Keep the actions parallel so each completes the shared lead-in."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to six objectives if each is no more than two lines. Six 85 px slots plus a 105 px heading fit the 680 px body. Use a separate slide for the next lesson or phase if more outcomes are needed."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap conditions or degree with the objective under its first action line. Keep the action and object together when space permits."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Ask for the observable outcome if an item is missing or is only a topic name. Leave it out of a learner-facing slide until it is supplied."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse objectives that are only an instructor agenda or too long to fit even after splitting the list. Rewrite each as a learner action or use an agenda block for session topics."
+    }
+  ],
+  "measures": [
+    {
+      "id": "learning-objectives-hanging-indent",
+      "what": "Objective marker-to-text offset relative to objective font size",
+      "how": "Measure horizontally from the leading edge of the first objective marker to the start of its text, then divide by the objective font size. Use consistent values for the rest of the list.",
+      "min": 95,
+      "max": 169,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. The sources cover numbered and bulleted lists. Only ratios were transferred from the smaller handout and lecture materials."
+    }
+  ]
+}

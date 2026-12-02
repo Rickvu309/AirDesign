@@ -2,6 +2,7 @@ import { type Hex, resolveColor, type Theme } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { formats, styles, variablesOf } from "./index.js"
+import { numberedSliceSeries } from "./parts/slice.js"
 import { ramps, rampSteps, strongSteps } from "./ramps.js"
 
 const outward = {
@@ -48,6 +49,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ...rampPairs("part.heat-cell"),
   ...rampPairs("part.segment"),
   ...rampPairs("part.region"),
+  ...numberedSliceSeries.map((series) => [`part.slice.series.${series}`, "color.text.onEmphasis", 4.5] as const),
   ["part.region.land", "color.surface.default", 1.5],
   ["part.region.missing", "part.region.border", 1.2],
   ["part.region.border", "color.surface.default", 1.2],

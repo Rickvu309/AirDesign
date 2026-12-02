@@ -1,0 +1,600 @@
+{
+  "block": "quiz-question",
+  "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
+  "checklist": "sha256:750e41caa562c3090a9fa797c91546decc0fc40d10f0c3f6b0ded1d3d6e4f28c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem 'After a 20% discount, a jacket costs $80. What was its original price?' is answerable alone."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices A to D."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "Each choice is a dollar amount answering 'what was its price'."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "$64, $96, $100, $120 ascend."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "Stem has no negative."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "All choices same weight, colour and length."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Choices stacked one under another."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; question text acts as title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart; stem is 14 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold stem on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to D clearly mark each choice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letter labels, no terminology clash."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Choice letters are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters and dark amounts on white, readable."
+      }
+    },
+    "consulting": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem states the whole discount problem."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "Every choice is a price fitting the stem."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Ascending $64 to $120."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "No negative in stem."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "Choices identical in weight and length."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Listed vertically."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; serif stem acts as title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A to D mark each choice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Letters are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters on white still above 4.5:1."
+      }
+    },
+    "editorial": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Full problem in stem."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "All choices are prices."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Ascending numerical order."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "No negative."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "Choices alike in style and length."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Stacked vertically."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; stem acts as title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters beside each choice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Choice letters sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey letters on cream remain legible above 4.5:1."
+      }
+    },
+    "midnight": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem is self-contained."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "All choices are prices."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Ascending."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "No negative."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "Same weight and length for all."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Vertical list."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; stem is title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters mark choices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey letters on dark navy exceed 4.5:1."
+      }
+    },
+    "neutral": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem states whole problem."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "All prices."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Ascending."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "No negative."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "Choices uniform."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Vertical list."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; stem is title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters mark choices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters on white above 4.5:1."
+      }
+    },
+    "technical": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem is complete."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all/none of the above'."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "All prices."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Ascending."
+      },
+      "quiz-question-negative": {
+        "answer": "yes",
+        "evidence": "No negative."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "Uniform choices."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Vertical, tightly spaced."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart; stem is title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters mark choices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain letters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate letters on near-white above 4.5:1."
+      }
+    }
+  }
+}

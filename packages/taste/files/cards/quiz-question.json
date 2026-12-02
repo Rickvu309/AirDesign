@@ -1,0 +1,149 @@
+{
+  "name": "quiz-question",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Check understanding with one prompt and a compact set of answer choices.",
+  "references": [
+    {
+      "title": "MIT 8.01T, Week 2 Day 1, One Dimensional Kinematics",
+      "url": "https://web.mit.edu/8.01t/www/materials/Presentations/Presentations_f10/Presentation_W02D1.pdf",
+      "what was measured": "Page 9, two-train position graph question. First option marker-to-text offset and font size. PDF points. Measured 36 / 20 on the source figure or page (180.0%).",
+      "page": 9
+    },
+    {
+      "title": "MIT 8.01T, Week 2 Day 1, One Dimensional Kinematics",
+      "url": "https://web.mit.edu/8.01t/www/materials/Presentations/Presentations_f10/Presentation_W02D1.pdf",
+      "what was measured": "Page 11, two balls at the cliff question. First option marker-to-text offset and font size. PDF points. Measured 36 / 24 on the source figure or page (150.0%).",
+      "page": 11
+    },
+    {
+      "title": "MIT 8.01T, Week 8 Day 1, Jumping on Earth concept question",
+      "url": "https://web.mit.edu/8.01t/www/materials/Presentations/SelectPresentation_W08D1.pdf",
+      "what was measured": "Middle slide on handout page 2. First option marker-to-text offset and font size. PDF points. Measured 8.3 / 7.4 on the source figure or page (112.2%).",
+      "page": 2
+    },
+    {
+      "title": "University of Colorado Boulder SEI (PhysPort), Clicker Questions, CT 25.2 charged socks (Steven Pollock), CC BY-NC-SA",
+      "url": "https://www.physport.org/recommendations/files/slides%20-%20clickers%20-%20all%20combined.pdf",
+      "what was measured": "Slide 8, four lettered choices of up to two lines. Leading edge of “A)” to the first letter of its text over the choice font size. PDF points. Measured 46.4 / 30.3 (153.1%).",
+      "page": 8
+    },
+    {
+      "title": "University of Colorado Boulder SEI (PhysPort), Clicker Questions, Learning from listening? (Douglas Duncan and Noah Finkelstein), CC BY-NC-SA",
+      "url": "https://www.physport.org/recommendations/files/slides%20-%20clickers%20-%20all%20combined.pdf",
+      "what was measured": "Slide 13, five lettered one-line choices. Leading edge of “a)” to the first digit of its text over the choice font size. PDF points. Measured 34.9 / 34.3 (101.7%).",
+      "page": 13
+    }
+  ],
+  "rules": [
+    {
+      "id": "quiz-question-one-task",
+      "rule": "Does the stem state the whole problem, so a learner could answer it before reading the choices, with shared wording placed once in the stem?",
+      "source": {
+        "id": "W4-QUAN-QUIZ",
+        "section": "Designing stems / “Express the full problem in the stem” and “Put all relevant material in the stem”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-answer-set",
+      "rule": "For a question with distractors, are there three to five choices?",
+      "source": {
+        "id": "W4-QUAN-QUIZ",
+        "section": "Designing alternatives / “Use between three and five alternatives per question”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-independent",
+      "rule": "Do the choices avoid “all of the above” and “none of the above”?",
+      "source": {
+        "id": "W4-QUAN-QUIZ",
+        "section": "Designing alternatives / Avoid using “all of the above”; Avoid using “none of the above”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-grammar",
+      "rule": "Does each choice follow the stem with matching grammar?",
+      "source": {
+        "id": "W4-QUAN-QUIZ",
+        "section": "Designing alternatives / Make the choices grammatically consistent with the stem"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-choice-order",
+      "rule": "When choices have a natural numerical, chronological or conceptual order, do they follow it?",
+      "source": {
+        "id": "W4-QUAN-QUIZ",
+        "section": "Designing alternatives / Place the choices in some meaningful order: “numerical, chronological or conceptual order”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-negative",
+      "rule": "If the stem uses a negative such as NOT or EXCEPT, is that word capitalized and bold?",
+      "source": {
+        "id": "W4R-B-HALADYNA-2002",
+        "section": "Table 1, Writing the stem, guideline 17: “ensure that the word appears capitalized and boldface”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-prompt-state",
+      "rule": "Before the answer is revealed, are the choices alike in emphasis and about equal in length, so no choice stands out as the key?",
+      "source": {
+        "id": "W4R-B-HALADYNA-2002",
+        "section": "Table 1, Writing the choices, guideline 24 “Keep the length of choices about equal” and guideline 28 “Conspicuous correct choice”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "quiz-question-vertical",
+      "rule": "Are the choices listed one under another rather than run across a line?",
+      "source": {
+        "id": "W4R-B-PSU-MCRULES",
+        "section": "Procedural Rules: “Format the item vertically, not horizontally”"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 920 × 390 px for a stem of up to three lines and three one-line options. Reserve 48 px from marker to text (171% of 28 px, inside the measured 101-180%), 804 px for text and 68 px for edges. “Which estimate best matches the scenario?” measures 571 px in Geist at 28 px and the example choice “Calculate the total cost per supervised session.” measures 616 px. Allow 110 px for the stem, 150 px for choices and 130 px for heading, spacing and prompt context. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two choices are allowed for an explicitly binary prompt such as true/false. For a single-best-answer question with distractors, request a third plausible option."
+    },
+    {
+      "case": "Most items",
+      "expected": "Five options maximum. Five options with two lines each at 78 px plus a 160 px stem and heading fit the 680 px body. If a necessary figure consumes some of that space, keep it with the stem and shorten or split the question instead of shrinking the options."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a long choice under the start of its text. Move wording repeated across choices into the stem, leaving what differs in each choice."
+    },
+    {
+      "case": "Missing value",
+      "expected": "If the prompt or an alternative is missing, refuse the learner-facing question and request the text. An answer key is required before producing a scored or revealed version."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse multiple plausible keys when the prompt asks for a single best answer, or more than five alternatives. Clarify the decision criterion, cut weak choices or split the assessment into separate questions."
+    }
+  ],
+  "measures": [
+    {
+      "id": "quiz-question-choice-indent",
+      "what": "Option marker-to-text offset relative to choice font size",
+      "how": "Measure horizontally from a normal option marker to its first text glyph. Divide by the choice font size. Use the first option when markers are consistent.",
+      "min": 101,
+      "max": 180,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from five concept questions from two publishers: three MIT 8.01T slides (112-180%) and two University of Colorado Boulder clicker slides (102-153%). Ratios are invariant under proportional fitting inside 1920 × 1080. One MIT example is measured inside a handout slide."
+    }
+  ]
+}

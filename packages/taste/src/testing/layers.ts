@@ -9,6 +9,7 @@ export type Layer = {
   readonly name: string
   readonly parent: string | undefined
   readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+  readonly listIndents?: readonly number[]
   readonly fontSize?: number
   readonly sizes?: readonly number[]
   readonly chars?: string
@@ -72,6 +73,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
                   }),
                 ),
               lineTops: node.text.lines.map(({ y }) => y),
+              listIndents: node.text.lines.flatMap(({ x, label }) => (label === undefined ? [] : [x - label.x])),
             }
       const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight, dash: node.stroke.dash }
       const storedGeometry = doom.propOf(stored, "geometry")

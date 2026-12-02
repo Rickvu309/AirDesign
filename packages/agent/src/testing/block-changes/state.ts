@@ -40,6 +40,7 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     hypotheses: [{ hypothesis: "Loyalty members spend more after a price cut", test: "", status: "testing" }],
     basis: "Tests run by the pricing team",
   },
+  "learning-objectives": { heading: "By the end of this workshop, finance apprentices will be able to" },
   list: {
     heading: "Where the savings come from",
     items: ["Procurement\nFewer suppliers", "IT", "Facilities"],
@@ -82,6 +83,7 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
       { question: "Who do I call with a problem?", answer: "Your account manager, as today." },
     ],
   },
+  "quiz-question": { answerKey: "C" },
   recommendation: {
     statement: "Close the Leeds plant by June 2027",
     status: "Decision needed by 14 March",

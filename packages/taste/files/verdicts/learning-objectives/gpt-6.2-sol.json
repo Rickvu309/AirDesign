@@ -1,0 +1,552 @@
+{
+  "block": "learning-objectives",
+  "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
+  "checklist": "sha256:e473cf2d289aa6e27f4a33d4d4e3092a9c551658506cfc8f1ff1e202178dd13e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "The bold lead-in names new analysts as the learners."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The heading starts with ‘By the end of this workshop’."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "Find, Calculate, and Explain are the opening verbs, and each produces an assessable result."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "The first and third bullets name the sales file, and the second names the ledger total as the benchmark."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The calculation must be within 5% of the ledger total, and the explanation must give two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "The bullets ask for duplicate invoices, a net-sales figure, and causes of a revenue variance."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large line heads a set of workshop outcomes. The slide has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading promises workshop outcomes, and the area below contains bullets rather than a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The 12-word lead-in introduces workshop objectives. There is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The lead-in opens with the workshop endpoint and introduces only objectives. There is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The heading is followed directly by the list, with no statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Only a heading and three bullets are visible. There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Net sales and the ledger appear as exercise wording inside the list. There is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold heading stands out strongly against the nearly white background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three items begin with a base-form verb followed by its object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items show three outcomes without any visible sequence or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A round bullet marks each independent objective."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold phrase ending in ‘will be able to’ leads straight into the verbs below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single verb phrase completing the lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullets end in ‘file’, ‘total’, and ‘file’ without trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The three list markers are identical filled dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is dark throughout on the nearly white canvas."
+      }
+    },
+    "consulting": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "The serif heading explicitly assigns the outcomes to new analysts."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The heading sets the deadline at the end of the workshop."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "The learner is asked to find duplicates, calculate a figure, and explain causes."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "Duplicate finding and variance explanation specify the sales file, and the net-sales task refers to the ledger total."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The net-sales bullet gives a 5% tolerance, and the variance bullet requires two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "Duplicate detection, net-sales calculation, and variance explanation are three different outcomes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The serif line titles a workshop list. There is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading introduces what new analysts will do. There is no plotted exhibit to summarize."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide shows a workshop lead-in and bullets, with no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The lead-in belongs to the objectives. The slide has no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is only a lead-in above the objectives, with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains text and list markers, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The financial terms describe workshop tasks. No IBCS reporting exhibit appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The very dark serif heading has strong contrast against the white field."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Find, Calculate, and Explain introduce parallel verb phrases at the same indentation."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Nothing in the three objective lines marks them as steps or ranks."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each of the three outcomes begins with the same round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The line above the bullets introduces who will act and by when."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet contains just one action phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each line ends cleanly after its noun phrase, without a comma, semicolon, or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list uses plain round bullets throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark sans-serif objective text is clearly visible on white."
+      }
+    },
+    "editorial": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "The heading says new analysts will be able to do the listed tasks."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The opening clause gives the end of this workshop as the endpoint."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "All three items call for observable work through the verbs Find, Calculate, and Explain."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "The wording locates duplicate invoices in the sales file, uses that file for the explanation, and references the ledger total for the calculation."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The second objective specifies within 5% of the ledger total and the third specifies two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "Identifying duplicate invoices, computing net sales, and explaining a variance ask for separate deliverables."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent heading introduces objectives. There is no chart on the cream canvas."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit area is occupied by three objective bullets, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The serif heading spans 12 words and belongs to an objectives list. No ONS-style chart is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the workshop timeframe. The slide has no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Only a workshop lead-in appears above the bullets. There is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image has no diagram components or labeled relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The 5% figure is a learning criterion inside a bullet. There is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif heading contrasts strongly with the pale cream background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item completes ‘will be able to’ with the same verb-first construction."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The wording gives no required order among finding, calculating, and explaining."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The three unranked lines each have their own filled round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The large serif line directly above the bullets completes grammatically with each item."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each of the three bullets is a single clause fragment."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The visible endings are ‘sales file’, ‘ledger total’, and ‘sales file’, each without punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Each marker is the same dark circular bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "All three objective lines use near-black text against pale cream."
+      }
+    },
+    "midnight": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "The light heading names new analysts as the people who will achieve the outcomes."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "‘By the end of this workshop’ appears at the start of the heading."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "The three objectives start with Find, Calculate, and Explain, each naming something the learner can demonstrate."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "The first and last items specify the sales file, and the middle item names the ledger total for comparison."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The accuracy threshold is within 5% of the ledger total, and the requested explanation covers two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "The three lines target duplicate invoices, a net-sales calculation, and reasons for a revenue variance."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The heading belongs to the workshop objectives. The dark slide has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The header states the audience and timing for the bullets. No finding-led chart is shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading introduces a list of workshop outcomes. There is no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words give the workshop endpoint, and the slide has no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The bullet list begins under the heading with no subtitle or statistical plot."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows a text list, with no C4 boxes or connections."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide uses financial measures as exercise topics and shows no reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white heading has strong contrast against the deep navy canvas."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The three bullets share the pattern of a base-form action verb followed by its object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The slide presents the actions as separate outcomes with no indicated rank or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each objective is prefixed by a light circular bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading ends with ‘will be able to’ immediately above the three actions."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet consists of one verb phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each item ends after ‘file’ or ‘total’ without a trailing separator or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same light dot repeats at the start of all three lines."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The objective text is near white throughout on the deep navy background."
+      }
+    },
+    "neutral": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "‘New analysts’ is the subject of the heading that governs all three bullets."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The lead-in sets the end of this workshop as the point by which learners will do the tasks."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "The first words are Find, Calculate, and Explain, calling for identifiable results."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "The sales file is specified for finding and explaining, and the ledger total is specified as the calculation benchmark."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The calculation gives a tolerance of 5% and the explanation gives a count of two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "The learner identifies invoices, calculates an amount, and explains causes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold heading introduces the objectives. There is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide displays planned learning outcomes, with no chart or chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The only headline is the workshop lead-in. No ONS-style chart is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the workshop endpoint and sits over an objectives list. There is no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The bullets follow the bold line directly, with no statistical subtitle or chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide has three lines of bullet text and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Net sales and revenue variance appear as subjects of learning tasks. No IBCS exhibit is visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold headline stands out strongly on the nearly white background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three same-level entries start with a capitalized base-form action verb."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The slide indicates no dependency or priority among the objectives."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Three round bullets mark the three unranked objectives."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading above the bullets introduces the actions with ‘will be able to’."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single phrase without a second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All three bullets finish on the final noun, with no punctuation or conjunction appended."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The marker is an identical dot on every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The objective text is near black on the nearly white background."
+      }
+    },
+    "technical": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "The bold lead-in identifies new analysts as the learners."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The first six words set the endpoint at the end of this workshop."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "Finding invoices, calculating net sales, and explaining variance causes can each be assessed."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "The duplicate and variance objectives name the sales file, and the net-sales objective names the ledger total as its reference."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "The middle bullet gives a 5% margin and the last bullet gives a required count of two causes."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "The outcomes cover detection, calculation, and explanation with different objects."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The heading is above a workshop list on a pale field, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The header introduces what learners will do and no charted finding is shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The 12-word header introduces the three bullets. The slide has no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The bold line gives the workshop timeframe first. No ONS-style chart appears."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle between the lead-in and the bullets, and no chart below them."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide consists solely of its workshop lead-in and bullets. There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The ledger comparison is phrased as a task for learners. There is no IBCS report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading contrasts strongly with the pale blue-gray background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Find, Calculate, and Explain occupy the same grammatical position at the start of the bullets."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The list gives no sequence cues or priority for its three outcomes."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A small filled bullet labels each of the three unranked entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold lead-in flows into each of the three verb phrases below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet contains one action phrase and occupies one line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The entries end on ‘file’, ‘total’, and ‘file’, without commas, semicolons, or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All three markers are identical round dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The text on all three lines is dark navy against the pale blue-gray field."
+      }
+    }
+  }
+}

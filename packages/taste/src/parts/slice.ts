@@ -3,6 +3,8 @@ import { definePart } from "./define-part.js"
 import { shades } from "./segment.js"
 
 const rules = blockRules({ precision: 10_000, halfStart: 0.75 })
+export const numberedSliceSeries = ["1", "4", "5", "7", "8", "10"] as const
+
 const half = 1 / 2
 const turn = Math.PI * 2
 
@@ -45,10 +47,19 @@ export const slice = definePart({
     turn: choice(turns, "full"),
     emphasis,
     shade: choice(shades, "darkest"),
+    series: choice(["none", ...numberedSliceSeries], "none"),
   },
   variants: emphases,
   settings: {
     lit: "accent1",
+    seriesColors: {
+      "1": "{part.slice.series.1}",
+      "4": "{part.slice.series.4}",
+      "5": "{part.slice.series.5}",
+      "7": "{part.slice.series.7}",
+      "8": "{part.slice.series.8}",
+      "10": "{part.slice.series.10}",
+    },
     rest: "text",
     shades: {
       darkest: "{part.slice.shade.darkest}",
@@ -58,15 +69,17 @@ export const slice = definePart({
     },
     gap: { weight: "{part.slice.gap}", color: "background" },
   },
-  build: ({ name, from, to, hole, turn, emphasis, shade }, { lit, rest, shades, gap }) => ({
+  build: ({ name, from, to, hole, turn, emphasis, shade, series }, { lit, rest, shades, gap, seriesColors }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "path", d: wedge(from, to, hole, turn) },
       fills: [
-        emphasis === "emphasised"
-          ? { kind: "solid", color: { var: lit } }
-          : { kind: "solid", color: { var: rest }, opacity: shades[shade] },
+        series !== "none"
+          ? { kind: "solid", color: seriesColors[series] }
+          : emphasis === "emphasised"
+            ? { kind: "solid", color: { var: lit } }
+            : { kind: "solid", color: { var: rest }, opacity: shades[shade] },
       ],
       strokes: [{ kind: "solid", color: { var: gap.color } }],
       stroke: { weight: gap.weight, align: "center", dash: "solid" },

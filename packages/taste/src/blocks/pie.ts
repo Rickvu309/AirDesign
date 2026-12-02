@@ -3,6 +3,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { donutCentre } from "./donut-centre.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = blockRules({ most: 5, hole: 0.42, centre: 0.3, dominant: 1.25, spread: 2, spacing: 0.36, edge: 0.18 })
@@ -129,15 +130,7 @@ export const pie = defineBlock({
           },
           children: [],
         })),
-        ...(hole === 0 || centre === ""
-          ? []
-          : [
-              kit.part(
-                "label",
-                { name: "Whole", text: centre, size: "caption", align: "center" },
-                { plot: { x: [-rules.centre, rules.centre], y: 0 } },
-              ),
-            ]),
+        ...(hole === 0 || centre === "" ? [] : [donutCentre(kit, centre, rules.centre)]),
       ],
     }
     return chartFrame(

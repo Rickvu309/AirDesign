@@ -3,5 +3,11 @@
   "part.slice.shade.dark": "{opacity.300}",
   "part.slice.shade.light": "{opacity.200}",
   "part.slice.shade.lightest": "{opacity.100}",
-  "part.slice.gap": "{stroke.thin}"
+  "part.slice.gap": "{stroke.thin}",
+  "part.slice.series.1": "{color.series.1}",
+  "part.slice.series.4": "{color.series.4}",
+  "part.slice.series.5": "{color.series.5}",
+  "part.slice.series.7": "{color.series.7}",
+  "part.slice.series.8": "{color.series.8}",
+  "part.slice.series.10": "{color.series.10}"
 }
