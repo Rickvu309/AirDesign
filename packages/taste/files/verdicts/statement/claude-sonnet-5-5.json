@@ -1,599 +1,407 @@
 {
   "block": "statement",
   "definition": "sha256:ae773e9acbb14f40d110ee8f471df8989bdbfae3d667ec568c7f3e2a895343c1",
-  "checklist": "sha256:2ea3dc34a6c5d4b4bde5d9b297e14dc1099b70ee752ebd7e51e7871e48f04798",
+  "checklist": "sha256:0a6d6411da7f0fbc47f6fc10f120c4a5037c86610bb8deb3c83fb339f04cf8f6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Only a lead, one headline sentence and one support line; no chart, bullets or table."
+        "evidence": "Only the 14M dollar, 40-store ask with a short lead and one support line; no bullets, chart or table."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is one full declarative sentence."
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is one declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Two short bold lines, readable at once."
+        "evidence": "Two huge lines read in a couple of seconds."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Huge bold headline with large empty space around it."
+        "evidence": "Headline is by far the largest, darkest element with wide empty space around it."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Headline is large, bold sans, clearly not thin."
+        "evidence": "Large heavy bold sans, no thin type."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' is a short blue bold name above the statement, set apart by colour."
+        "evidence": "Short blue 'The ask' label sits above the statement, set apart by colour and weight."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Support line sits right under the headline in smaller, lighter grey."
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly beneath, much smaller and lighter grey."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Both headline lines start at the same left edge, x=120."
+        "evidence": "Both statement lines start at the same left edge."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart on this slide; rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle; does not apply."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline, blue lead and grey support on white all clear 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; does not apply."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels; does not apply."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 appears, a standard abbreviation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and blue lead on white pass 4.5:1."
+        "evidence": "Near-black statement on white; blue lead and slate support also above 4.5:1."
       }
     },
     "consulting": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Single headline with a lead and support line; nothing else competes."
+        "evidence": "One ask only, with a lead and a support line; nothing competes."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "One complete declarative sentence about the $14M need."
+        "evidence": "A single declarative sentence about the 14M dollar need."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Two short lines, meaning clear at once."
+        "evidence": "Two large serif lines are taken in at once."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Large dark serif headline surrounded by empty white space."
+        "evidence": "Dominant size and dark navy colour with generous empty space."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Large, sturdy dark serif, not thin or light."
+        "evidence": "Large, sturdy semibold serif, not light."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' in small bright blue bold sits above the headline."
+        "evidence": "Bright blue 'The ask' lead above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Grey support line directly under the headline, smaller and lighter."
+        "evidence": "Smaller grey support line directly beneath."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Headline lines share the left edge at x=120."
+        "evidence": "Lines share a left edge at the margin."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart here; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle; does not apply."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black headline, blue lead and grey support on white pass 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; blue lead about 6:1."
+        "evidence": "Dark navy statement on white; blue lead and grey support above 4.5:1."
       }
     },
     "editorial": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Only lead, headline and support line on a cream slide."
+        "evidence": "Single ask with lead and support; nothing else on the slide."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The headline is one full sentence stating the need."
+        "evidence": "One declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Short two-line headline readable in a moment."
+        "evidence": "Two big serif lines read at a glance."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Large dark serif headline with generous empty space around it."
+        "evidence": "Largest, darkest element on cream with lots of space around."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Large dark serif at regular weight with solid strokes; not thin or light."
+        "evidence": "Large medium-weight serif, sturdy rather than thin."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' in small rust-coloured bold above the headline."
+        "evidence": "Rust-coloured 'The ask' above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Warm grey support line directly under, smaller than the headline."
+        "evidence": "Smaller lighter brown-grey support line directly beneath."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Both headline lines align at x=120."
+        "evidence": "Left edges align at the margin."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle; does not apply."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline, rust lead and warm grey support on cream all pass 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream, rust lead above 4.5:1."
+        "evidence": "Near-black statement on cream; rust lead about 5:1 and brown-grey support above 4.5:1."
       }
     },
     "midnight": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "One headline with lead and support line on navy; nothing competes."
+        "evidence": "One ask with lead and support only."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "Single declarative sentence about the $14M need."
+        "evidence": "One declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Two lines of large white text read instantly."
+        "evidence": "Two large white lines read at a glance."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Large white headline with high contrast and a lot of empty navy around it."
+        "evidence": "Largest, brightest element on dark navy with ample empty space."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Large, solid medium-weight white sans, not thin."
+        "evidence": "Large semibold sans, not thin."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' in small bright blue bold above the headline."
+        "evidence": "Light blue 'The ask' above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Muted blue-grey support line directly beneath, smaller and dimmer."
+        "evidence": "Smaller muted blue-grey line directly beneath."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Headline lines start at the same left edge."
+        "evidence": "Lines left-aligned at the margin."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline, light blue lead and blue-grey support on dark navy all exceed 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on dark navy well above 4.5:1."
+        "evidence": "White statement on navy; light-blue lead and grey-blue support above 4.5:1."
       }
     },
     "neutral": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Lead, one headline and one support line only."
+        "evidence": "One ask, lead and support only."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "One declarative sentence: we need $14M to open 40 stores."
+        "evidence": "One declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Two short lines of large type, quick to read."
+        "evidence": "Two large lines read at a glance."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Big near-black headline on white with generous empty space."
+        "evidence": "Biggest, darkest element with empty space around it."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Large medium-weight sans, solid, not thin."
+        "evidence": "Large semibold sans, not thin."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' in small blue bold above the headline."
+        "evidence": "Blue 'The ask' above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Grey support line directly under the headline, smaller and lighter."
+        "evidence": "Smaller grey support line directly beneath."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Headline lines share the left edge at x=120."
+        "evidence": "Left-aligned on one edge."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline, blue lead and grey support on white pass 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; blue lead above 4.5:1."
+        "evidence": "Near-black statement on white; blue lead and grey support above 4.5:1."
       }
     },
     "technical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Only lead, bold headline and support line on the off-white slide."
+        "evidence": "One ask with lead and support only."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The headline is a single full declarative sentence."
+        "evidence": "One declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "Two bold lines, understood immediately."
+        "evidence": "Two heavy lines read at a glance."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "Very large heavy navy headline with wide empty space around it."
+        "evidence": "Dominant bold navy text on off-white with ample empty space."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "Large bold sans, the heaviest of the set, clearly legible."
+        "evidence": "Very heavy bold sans, clearly not thin."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "'The ask' in small bold blue above the headline."
+        "evidence": "Blue 'The ask' above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "Slate support line directly below, smaller and lighter."
+        "evidence": "Smaller slate support line directly beneath."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Both headline lines start at x=120."
+        "evidence": "Left-aligned on one edge."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; does not apply."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline, blue lead and slate support on off-white pass 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on off-white; lead blue above 4.5:1."
+        "evidence": "Dark navy statement on off-white; blue lead and slate support above 4.5:1."
       }
     }
   }

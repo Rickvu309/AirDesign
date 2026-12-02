@@ -1,8 +1,8 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:8d162d43b94c9aa5785dac60c9876ef5f2fa5e098fdbcc0608a702b3d132ee62",
-  "checklist": "sha256:4345a0d902017cb581c5dbdbedbdfda16e1c0969e2f4e4c33816cbb770e820e9",
+  "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+  "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -12,373 +12,373 @@
     "clinical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "The four leads assert demand for 40 stores, near-Nordic costs, an online opening and payback within the limit."
+        "evidence": "Each lead gives a concrete market payback result, from Antwerp at 20 months to Utrecht at 32 months."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four circles number the four takeaways."
+        "evidence": "There are four points, marked 1 through 4."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "The leads run from eight to eleven words, treating 36-month as one word."
+        "evidence": "Each city lead is six words, as in ‘Antwerp pays back in 20 months.’"
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The numbers put the main expansion case first, then costs and competition, and close with investment payback."
+        "evidence": "The heading says ‘fastest first’ and the rows progress from 20 to 24 to 28 to 32 months."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Bold black leads sit above regular slate evidence, including the footfall comparison under demand."
+        "evidence": "The bold Antwerp lead sits above a regular-weight line about fit-out costs, and the same hierarchy holds in the other three rows."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "Each of the four full-width rows follows the previous one in one column."
+        "evidence": "The four leads share one left edge and occupy separate rows divided by horizontal rules."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The block ends with the payback evidence on the same white field and no extra callout."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This is a takeaway stack without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The four findings are written out, without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart in the takeaway block."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The bold lines are row leads and there is no ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The explanatory text belongs to individual takeaways, with no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide summarizes retail expansion and has no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The last row discusses payback in prose, without an IBCS financial exhibit."
+        "evidence": "The block ends at Utrecht’s supporting line, with blank white space below and no ‘So what’ label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark row leads and slate support contrast on white, and the dark badges carry white digits."
+        "evidence": "The dark gray-blue heading on white measures 14.42:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every lead uses a city name followed by ‘pays back in’ and a duration in months."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Circles numbered 1, 2, 3 and 4 mark the payback ranks from Antwerp to Utrecht."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The heading explicitly ranks the markets fastest first, so sequence matters."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading above rank 1 announces that four Benelux markets beat the payback target."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The four entries are numbered ranks, so there are no bullet items to check."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The circles contain rank numerals and there are no icons introducing the entries."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The leads and reversed rank numerals measure 14.42:1, and the blue-gray support on white measures 6.37:1."
       }
     },
     "consulting": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Each bold line gives an outcome, including the projection of 26-month payback against a 36-month limit."
+        "evidence": "All four leads report how long a named market takes to pay back, including Rotterdam at 24 months and Brussels at 28 months."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "The four rows are visibly marked 1 through 4."
+        "evidence": "Four market entries sit under the heading."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Even the longer costs and payback leads are only eleven words each."
+        "evidence": "Each lead contains six words, including ‘Rotterdam pays back in 24 months.’"
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The first takeaway gives the market case. Costs and competitive position follow before the closing payback check."
+        "evidence": "The fastest market, Antwerp at 20 months, appears first, followed by Rotterdam at 24, Brussels at 28 and Utrecht at 32."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Each heavy lead is followed underneath by smaller regular-weight evidence."
+        "evidence": "The four large bold payback lines each have a smaller regular gray fact beneath, including Rotterdam’s 12% sales result."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "Four horizontal dividers begin four stacked rows with a shared text start."
+        "evidence": "The navy rank circles form one vertical rail alongside four left-aligned text rows."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The fourth support line is the end of the block and there is no added takeaway panel."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide uses a text summary and contains no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "A conclusion heads each row instead of a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart for the length rule."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The lead phrases head prose rows, without an ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle. The regular lines support specific numbered conclusions."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The block gives retail conclusions without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Cost and return observations are part of a summary, without an IBCS chart or exhibit title."
+        "evidence": "The area below the fourth market is plain white and the block contains no ‘So what’ label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy leads, dark gray support and white-on-navy numerals have strong contrast."
+        "evidence": "The navy heading on white measures 17.37:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Antwerp, Rotterdam, Brussels and Utrecht each serve as the subject of a ‘pays back in [number] months’ sentence."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "White numerals 1–4 in navy circles show the top-to-bottom ranking."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list explicitly puts faster paybacks ahead of slower ones."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "‘Four Benelux markets beat the payback target, fastest first’ introduces the rows above the first divider."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Each market is introduced by a rank numeral, and there are no bullet entries."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The only row markers are numbered navy circles."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy leads and white rank digits measure 17.37:1 against their respective grounds, and the gray support measures 5.83:1."
       }
     },
     "editorial": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "The leads are claims about what demand can support, where costs land, who sells online and when stores pay back."
+        "evidence": "The four leads each state a payback outcome, with a specific month count for the named market."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four dark circles mark four takeaways."
+        "evidence": "Antwerp, Rotterdam, Brussels and Utrecht make up four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "All leads fit below twenty words, with the longest at eleven."
+        "evidence": "The leads are six words apiece, including ‘Brussels pays back in 28 months.’"
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The numbered reading order opens with demand for the rollout and closes by testing the return against the limit."
+        "evidence": "The heading establishes ‘fastest first’ and the list follows that order with 20, 24, 28 and 32 months."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Black bold conclusions sit above smaller brown-gray explanatory lines."
+        "evidence": "Each bold market result has a lighter-weight supporting line beneath, such as the freight-cost fact under Brussels."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "The cream layout contains four stacked full-width rows with no side-by-side points."
+        "evidence": "Each market occupies its own horizontal band in a single vertical stack."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "There is no So what label, and the last point is followed by plain cream space."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart to title. The slide holds four text takeaways."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The text summarizes findings in prose without a chart exhibit."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This block is not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart title is present on the cream slide."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The supporting sentences are attached to separate leads, with no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide describes market and financial implications without C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The store payback statement is a prose conclusion rather than an IBCS exhibit."
+        "evidence": "The cream canvas continues below Utrecht’s rent explanation, and no ‘So what’ label appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text, brown-gray support and reversed badge numerals are distinct against their respective grounds."
+        "evidence": "The near-black heading against the cream ground measures 15.44:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every lead follows the same city-subject, ‘pays back in,’ and month-count construction."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The four dark circles carry 1 beside Antwerp, 2 beside Rotterdam, 3 beside Brussels and 4 beside Utrecht."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The month counts define a meaningful fastest-to-slowest rank."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading names the Benelux markets’ shared result and tells the reader to expect the fastest first."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Ranks 1–4 form a numbered list without any bullet items."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The row markers are typographic rank digits in circles, and no row uses a pictorial icon."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The leads and rank digits each measure 15.44:1, and the warm gray facts on cream measure 5.98:1."
       }
     },
     "midnight": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "All four white leads make a claim the reader can retain, including that market leaders sell only offline and leave an online opening."
+        "evidence": "The white row leads state payback times of 20, 24, 28 and 32 months for the four named markets."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "The light badges count four takeaways."
+        "evidence": "Four light number circles mark four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Every white lead is eight to eleven words long."
+        "evidence": "Each payback lead uses six words, including ‘Utrecht pays back in 32 months.’"
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The slide moves from demand through costs and competitors to the final investment test."
+        "evidence": "The ‘fastest first’ list increases in payback time with every row, from Antwerp’s 20 months to Utrecht’s 32."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "White bold leads appear above pale blue-gray regular support lines in every row."
+        "evidence": "Each bold white city result has one regular blue-gray supporting line directly beneath it."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "One continuous vertical stack places each numbered takeaway below the previous one."
+        "evidence": "The numbered rows stack down one column with the leads all starting at the same left edge."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "Navy is the background for the whole slide and no separate So what box appears beneath item 4."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart in the dark text stack."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The numbered findings do not accompany a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "An ONS-style chart is absent from the slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The row leads stand on their own and no ONS chart title appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no chart subtitle above the numbered rows."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide presents expansion takeaways with no C4 drawing."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The payback and cost figures are embedded in prose without an IBCS exhibit."
+        "evidence": "The same navy slide background continues beneath the fourth point without a separate box or a ‘So what’ label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White leads and pale support contrast with navy, and dark digits stand out inside pale circles."
+        "evidence": "The near-white heading against the navy background measures 16.71:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each city is the subject of the same verb phrase, ‘pays back in,’ with its own number of months."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Dark digits 1 through 4 inside light circles label the payback ranks."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The heading specifies fastest first, and each rank corresponds to a different payback time."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading above the numbered rows states that all four markets beat the payback target and previews the ordering."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "All four points use ordinal markers, with no bullet items present."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The light circles hold digits for rank, and no item is led by an icon."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The pale leads on navy and the navy digits on pale circles measure 16.71:1, and the blue-gray support on navy measures 7.35:1."
       }
     },
     "neutral": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Each bold line states a conclusion, with the last expressly comparing payback to the limit."
+        "evidence": "Each lead states a specific payback period for its market, including Utrecht’s 32-month result."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "The list contains four numbered conclusions."
+        "evidence": "The list starts with Antwerp and ends with Utrecht after four entries."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "The short leads contain no more than eleven words."
+        "evidence": "Each bold lead is a six-word sentence built around a city and its payback duration."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Demand leads the case, operating costs and competition follow, and payback closes the case."
+        "evidence": "The order printed under ‘fastest first’ is Antwerp at 20 months, Rotterdam at 24, Brussels at 28 and Utrecht at 32."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Each regular gray line directly beneath its bold lead supplies supporting facts."
+        "evidence": "Every bold market lead is followed below by a regular gray line, such as Utrecht’s note about the 36-month limit."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "The four rows use a shared start and run down a single column."
+        "evidence": "All four points align beneath the heading in successive rows, with one market per row."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "No separate panel follows the last line about annual store profit, and there is no So what heading."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The block has four written conclusions and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The numbered observations are presented as text, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart in the near-white layout."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The visible heads introduce their own points without an ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The image has no statistical subtitle. The lines underneath each lead are evidence for that point."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide presents a business case summary without architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The cost and payback details form part of a prose summary without financial exhibit notation."
+        "evidence": "The fourth fact is the last line and sits above empty white space, with no dark box or ‘So what’ label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark leads and gray evidence contrast against near-white, with white digits on black circles."
+        "evidence": "The nearly black heading against white measures 17.63:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four leads pair a city name with ‘pays back in’ and a month count."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "White digits in dark circles number the rows consecutively from 1 to 4."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is explicitly ranked by speed of payback."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The top line announces the four markets’ performance against the target before the first numbered item."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The four entries belong to a numbered list, so the bullet-item rule has no exhibit here."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Rank numerals appear beside the items and there are no row icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The leads and rank numerals each measure 17.63:1 against their grounds, and the gray supporting lines on white measure 5.96:1."
       }
     },
     "technical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "The leads give four concrete findings, from capacity for 40 stores to payback within the limit."
+        "evidence": "Antwerp, Rotterdam, Brussels and Utrecht each have a lead that gives the market’s payback period in months."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "The block has four points, numbered 1 to 4."
+        "evidence": "The slide presents four points with badges labeled 1–4."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "The longest lead is eleven words with 36-month counted as one."
+        "evidence": "Every lead is six words, with the same short syntax from Antwerp through Utrecht."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The points progress from the reason to expand through operating and competitive conditions to the payback result."
+        "evidence": "The rows follow the heading’s ‘fastest first’ instruction with payback times of 20, 24, 28 and 32 months."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Each dark navy lead is bold and followed by one regular-weight slate supporting line."
+        "evidence": "The market payback lines are bold, and a regular-weight fact sits directly below each, starting with Antwerp’s lease savings."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "The rules span a single column containing one conclusion and its evidence per row."
+        "evidence": "One vertical stack holds all four points, with horizontal dividers separating their rows."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The light ground continues below the fourth row without a So what label or a separate dark box."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide is a text summary with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The findings appear as four statements without a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style statistical chart appears in the block."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The reading order belongs to takeaway rows without an ONS chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The small lines are row-specific evidence and there is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The schematic-looking dividers separate prose, and there is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Payback is stated in prose and the slide contains no IBCS exhibit."
+        "evidence": "The area below the fourth row is continuous pale blue-gray, and there is no ‘So what’ label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy leads and blue-gray support stand out against pale blue-gray, and white digits contrast with navy badges."
+        "evidence": "The navy heading against the pale blue-gray canvas measures 15.91:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The four leads repeat the grammatical pattern ‘[city] pays back in [number] months.’"
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The dark circular markers show 1 for the shortest payback and increase to 4 for the longest."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The month values are presented in a stated rank order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold heading above the first rule introduces the payback target and the ordering of the four markets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The points have numbered markers, with no bullet items on the slide."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "All four markers carry rank numerals, and no row has an icon."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy leads and light rank numerals measure 15.91:1 against their respective grounds, and the slate supporting text measures 7.22:1."
       }
     }
   }

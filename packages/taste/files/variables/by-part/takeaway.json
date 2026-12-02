@@ -1,4 +1,5 @@
 {
   "part.takeaway.gap": "{space.100}",
-  "part.takeaway.beside": "{gap.group}"
+  "part.takeaway.beside": "{gap.group}",
+  "part.takeaway.bullet.inset": "{space.500}"
 }

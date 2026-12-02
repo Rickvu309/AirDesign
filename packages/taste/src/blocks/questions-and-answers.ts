@@ -1,6 +1,7 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
+import { tableRow } from "./table.js"
 
 const rules = counts({ fewest: 2, most: 5, answerWords: 30 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -68,34 +69,51 @@ export const questionsAndAnswers = defineBlock({
   variants: [],
   build: ({ topic, questions }, kit) => {
     const keys = keysOf(checked(questions).map(({ question }) => question))
-    const cell = (row: number, col: number, children: readonly Child[], name: string): Child => ({
+    const cell = (col: number, children: readonly Child[], name: string): Child => ({
       type: "frame",
       name,
       props: {
         sizing: { w: "fill", h: "hug" },
-        cell: { row, col },
+        cell: { row: 0, col },
         layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },
       children,
     })
-    const pairs = questions.flatMap(({ question, answer }, at): Child[] => {
+    const pairs = questions.map(({ question, answer }, at) => {
       const key = keys[at]!
-      return [
-        cell(
-          at,
-          0,
-          [
-            kit.part("header", {
-              name: `Question: ${key}`,
-              text: question.trim(),
-              size: "smaller",
-              lastWords: "together",
-            }),
-          ],
-          `Asked: ${key}`,
-        ),
-        cell(at, 1, [kit.part("note", { name: `Answer: ${key}`, text: answer.trim() })], `Answered: ${key}`),
-      ]
+      return tableRow(
+        kit,
+        `Pair: ${key}`,
+        [
+          cell(
+            0,
+            [
+              kit.part("label", {
+                name: `Question: ${key}`,
+                text: question.trim(),
+                size: "subheading",
+                lastWords: "together",
+              }),
+            ],
+            `Asked: ${key}`,
+          ),
+          cell(1, [kit.part("note", { name: `Answer: ${key}`, text: answer.trim() })], `Answered: ${key}`),
+        ],
+        {
+          sizing: { w: "fill", h: "hug" },
+          layout: {
+            mode: "grid",
+            columns: [
+              { fr: "{layout.region.questionsAndAnswers.questionShare}" },
+              { fr: "{layout.region.questionsAndAnswers.answerShare}" },
+            ],
+            rows: ["hug"],
+            gap: "{gap.section}",
+            padding: flat,
+          },
+        },
+        "space",
+      )
     })
     return {
       type: "frame",
@@ -112,16 +130,7 @@ export const questionsAndAnswers = defineBlock({
           name: "Pairs",
           props: {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [
-                { fr: "{layout.region.questionsAndAnswers.questionShare}" },
-                { fr: "{layout.region.questionsAndAnswers.answerShare}" },
-              ],
-              rows: questions.map(() => "hug" as const),
-              gap: "{gap.section}",
-              padding: flat,
-            },
+            layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
           },
           children: pairs,
         },

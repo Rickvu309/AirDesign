@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "./index.js"
+import { sampleOf } from "./testing/samples.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "takeaways")!.minimum.w
@@ -9,7 +10,7 @@ const least = blocks().find(({ name }) => name === "takeaways")!.minimum.w
 function drawn(props: object, look = "consulting", format = formats[0]!, w?: number) {
   const { theme } = style(look)!
   const variables = variablesOf(theme, format.size)
-  const tree = block("takeaways", props, { theme, size: format.size })
+  const tree = block("takeaways", props, { theme, size: format.size, room: w === undefined ? {} : { w } })
   const box = (tree.props as { box: doom.Box }).box
   const placed = {
     ...tree,
@@ -51,7 +52,7 @@ const point = (lead: string, support = "") => ({ lead, support })
 const leads = [
   "Demand in Benelux can carry 40 stores",
   "Net store costs land within 2 points of the Nordic average",
-  "The market leaders leave online sales to us",
+  "The two market leaders sell only in stores",
   "The stores pay back in 26 months, inside the 36-month limit",
 ]
 const textOf = (node: doom.Node) => doom.propOf(node, "text")!
@@ -96,11 +97,39 @@ describe("the takeaways", () => {
     expect(layer("Point: Churn fell to 3% lead").box.x).toBe(layer("Point: Margins hold at 41% lead").box.x)
   })
 
+  it("adds an optional heading and bullets the default points", () => {
+    expect(drawn({}).layers.has("Title")).toBe(false)
+    const title = "Four findings support opening 40 stores in Benelux"
+    const { layer } = drawn({ title })
+    expect(textOf(layer("Title").node).chars.replaceAll("\u00a0", " ")).toBe(title)
+    const lead = layer(`Point: ${leads[0]!} lead`)
+    expect(textOf(lead.node).paras[0]?.list).toBe("bullet")
+    expect(layer("Title").box.y).toBeLessThan(lead.box.y)
+  })
+
+  it("draws bullets for the shared bullet choice and the saved plain choice", () => {
+    for (const marker of ["bullet", "plain"]) {
+      const { layer } = drawn({ marker })
+      expect(textOf(layer(`Point: ${leads[0]!} lead`).node).paras[0]?.list).toBe("bullet")
+    }
+  })
+
   it("numbers the points from 1 only when asked, with the lead beside its number", () => {
     expect(drawn({}).layers.has(`Point: ${leads[0]!} number`)).toBe(false)
     const { layer } = drawn({ marker: "number" })
     expect(textOf(layer(`Point: ${leads[2]!} number`).node).chars).toBe("3")
     expect(layer(`Point: ${leads[2]!} lead`).box.x).toBeGreaterThan(layer(`Point: ${leads[2]!} number`).box.x)
+  })
+
+  it("states the payback order and ranks the numbered sample from fastest to slowest", () => {
+    const { layer } = drawn(sampleOf("takeaways", "number"))
+    expect(textOf(layer("Title").node).chars.replaceAll("\u00a0", " ")).toContain("fastest first")
+    const markets = ["Antwerp", "Rotterdam", "Brussels", "Utrecht"]
+    const payback = [20, 24, 28, 32]
+    markets.forEach((market, at) => {
+      const point = `Point: ${market} pays back in ${String(payback[at])} months`
+      expect(textOf(layer(`${point} number`).node).chars).toBe(String(at + 1))
+    })
   })
 
   it("takes six to nine points with leads only", () => {

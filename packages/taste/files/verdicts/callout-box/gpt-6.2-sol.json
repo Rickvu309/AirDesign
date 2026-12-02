@@ -1,0 +1,408 @@
+{
+  "block": "callout-box",
+  "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
+  "checklist": "sha256:e38b0373159ff0351de9a4815311ccee1561079fa00ec89e2815c910afa5185f",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One pale strip beneath the chart contains the Caveat heading and both sentences."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "The first word in the box is Caveat."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "A one-word lead is followed by two concise sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The callout starts directly below the quarter labels of the revenue chart."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Caveat and the wording about estimates and exclusion make the note's purpose explicit."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "There is no icon beside Caveat."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The note gives an estimate and a store exclusion without warning of a serious consequence."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black lead and body text stand out on pale blue-gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caveat names the qualifying sentences immediately underneath it."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The callout has a note-kind heading without a separate label and prose term for the same data element."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no chart labels in the callout itself."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The callout does not contain chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the note."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The note contains no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The callout itself is a text note without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Caveat label is dark navy on the pale fill."
+      }
+    },
+    "consulting": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One gray callout stretches across the bottom of the chart."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "Caveat is the leading bold word."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "One short lead and two sentences fit in the box."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The gray note sits right beneath the revenue exhibit it qualifies."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The heading Caveat and the sentences identify the estimate and the omission."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "The heading and note appear without an icon."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The note explains what is estimated and excluded, with no serious consequence stated."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "The bold heading and body are dark navy on light gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Caveat lead clearly captions the box's explanatory sentence pair."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Caveat marks the kind of note, without a separate plain-language label for the same element in the box."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The callout does not contain a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The box has no category labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with labels in the note."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart within the callout."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The box has no technical figure to label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Caveat label contrasts strongly with light gray."
+      }
+    },
+    "editorial": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "A single beige callout is visible beneath the chart."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "The note opens with Caveat."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "The one-word heading introduces just two short sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The beige box sits immediately below the plot's labeled baseline."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The text identifies a caveat and explains the sales estimate and Lyon omission."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon accompanies the text."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The box qualifies data coverage without a warning of serious consequences."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Nearly black text is prominent against the pale beige box."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caveat sits inside the same box above the statement it labels."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The box has a note-kind label without a second term naming the same item."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no chart labels in the beige box."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The callout contains no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars occur within the box."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The callout is not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure is part of the note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black Caveat label stands out on the beige fill."
+      }
+    },
+    "midnight": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "The slide has one dark slate callout strip."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "The first word inside the strip is Caveat."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "A one-word lead precedes two short sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The slate strip runs immediately under the revenue chart and its quarter labels."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The word Caveat and the two qualifiers explain why the note is there."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "Only text appears inside the callout."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The box gives data limitations without warning of serious harm."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "White heading and body text contrast strongly with the dark slate fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caveat labels the two directly following qualifying sentences."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The note-kind heading has no corresponding exhibit label within the block to compare."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The note itself has no chart text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No categories are charted inside the note."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the callout."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart appears in the callout."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The dark note is text without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Caveat label is bright white on dark slate."
+      }
+    },
+    "neutral": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "A single light gray note box sits below the graph."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "The note starts with the bold word Caveat."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "The text has one short lead and two sentences on the next line."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The box is just below the column chart that it qualifies."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The lead and both sentences identify what is estimated and what is left out."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "The note contains no icon."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The box explains an estimate and exclusion without warning of a serious consequence."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Black note text stands out clearly on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caveat appears as the heading of the explanatory box."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The note-kind heading has no alternative label for the same object within the block."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The note has prose rather than chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The callout has no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labeled horizontal bars appear inside the note."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The note itself contains no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure occurs within the callout."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black Caveat heading contrasts with the light gray strip."
+      }
+    },
+    "technical": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One pale blue note is shown under the chart."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "Caveat opens the callout."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "The box has a one-word lead and two compact qualifications."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The note begins just below the quarter labels and shares the chart's horizontal span."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Caveat introduces explicit text about the estimate and the excluded Lyon store."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon is visible in the pale blue strip."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The content describes reporting limitations, with no serious consequence warned of."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text stands out on pale blue-gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The lead names the box as a caveat to the two statements it contains."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The note-kind label has no other label naming that same thing within the block."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart labels occur inside the note."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The note itself does not contain chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The callout has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is present within the note."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The callout contains no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy Caveat heading has a much lighter blue-gray background."
+      }
+    }
+  }
+}

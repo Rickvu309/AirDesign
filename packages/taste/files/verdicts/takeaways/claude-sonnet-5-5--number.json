@@ -1,8 +1,8 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:8d162d43b94c9aa5785dac60c9876ef5f2fa5e098fdbcc0608a702b3d132ee62",
-  "checklist": "sha256:4345a0d902017cb581c5dbdbedbdfda16e1c0969e2f4e4c33816cbb770e820e9",
+  "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+  "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -12,7 +12,255 @@
     "clinical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Leads are full conclusions, e.g. 'Demand in Benelux can carry 40 stores', not topic labels."
+        "evidence": "Leads such as 'Antwerp pays back in 20 months' and 'Utrecht pays back in 32 months' are findings, not topic labels."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four numbered points (Antwerp, Rotterdam, Brussels, Utrecht), within three to five."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead is 'Utrecht pays back in 32 months', 5 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Payback runs 20, 24, 28, 32 months and the heading says 'fastest first', so ordered by rank."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each lead is bold dark text and larger; its support line sits below in lighter regular slate."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four rows stacked in a single column, separated by thin rules, no grid."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' label and no dark box under the list; the slide ends after point 4."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold heading 'Four Benelux markets beat the payback target' on white, well above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All leads follow '<City> pays back in <N> months'; supports are all short subject-verb clauses."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Dark circled numerals 1 to 4 mark the ranked order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The items are ranked (fastest first), so order matters and the bullet rule does not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold heading 'Four Benelux markets beat the payback target, fastest first' sits above the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The list is numbered, not bulleted; in any case no item ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every marker is the same dark circle with a white numeral; only the number changes, which conveys rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey support text on white looks about 7:1 and bold leads are near-black."
+      }
+    },
+    "consulting": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead states a result, e.g. 'Rotterdam pays back in 24 months', not a topic name."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points shown, inside the three to five default."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Every lead is five words, e.g. 'Brussels pays back in 28 months'."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "20, 24, 28, 32 months ascending, matching 'fastest first' in the heading."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Large bold navy-black leads with smaller regular grey support lines beneath."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Single column of four rows divided by horizontal rules."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "Nothing follows point 4; no label or dark takeaway box."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark heading text on white, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Leads share one pattern '<City> pays back in <N> months'; supports are parallel short clauses."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Dark filled circles numbered 1 to 4 show the order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Items are ranked by payback time, so order matters and bullets are not expected."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading above the first rule introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Numbered list, not bullets; no item ends in a semicolon, comma or conjunction anyway."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All four badges are identical dark circles; only the numeral differs, which carries rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey support text on white is roughly 5.5 to 6:1, and leads are near-black."
+      }
+    },
+    "editorial": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads like 'Utrecht pays back in 32 months' state a finding the reader can keep."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points on the cream slide."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Leads are five words each."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Antwerp 20 through Utrecht 32 months, ascending as the heading's 'fastest first' says."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold black leads with lighter, regular warm-grey support lines under each."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One column of four ruled rows."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' text and no dark box below the list."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black heading on off-white cream, well over 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Same '<City> pays back in <N> months' frame in all four leads."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Black circles with white numerals 1 to 4 sit left of each point."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked list, so sequence is material and bullets do not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Four Benelux markets beat the payback target, fastest first' leads in."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Numbered rather than bulleted; no trailing semicolons, commas or conjunctions present."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical black numeral badges throughout; the number is the only change and it means rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey support text on cream is about 5.5:1 or better; leads are near-black."
+      }
+    },
+    "midnight": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead is a claim, e.g. 'Brussels pays back in 28 months'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points on the dark slide."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "All leads are five words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Payback 20, 24, 28, 32 months in order, fastest first."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "White bold leads, with dimmer grey-blue regular support text beneath each."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four rows stacked in one column with thin dividers."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "The slide is dark overall but has no separate takeaway box or 'So what' label under the points."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White heading on deep navy background, above 15:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Leads repeat '<City> pays back in <N> months'; supports are parallel short clauses."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "White circles with dark numerals 1 to 4 mark the ranking."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is ranked, so numbering rather than bullets applies."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White bold heading above the first divider introduces the items."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Numbered list; no item ends in a semicolon, comma or conjunction regardless."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All four badges are the same white circle; only the numeral changes to show rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Support text is light grey-blue on dark navy, about 6:1 or more; leads are white."
+      }
+    },
+    "neutral": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads such as 'Antwerp pays back in 20 months' are conclusions, not topics."
       },
       "takeaways-count": {
         "answer": "yes",
@@ -20,365 +268,117 @@
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Longest lead 'The stores pay back in 26 months, inside the 36-month limit' is 12 words."
+        "evidence": "Each lead is five words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Points run in a logical business-case order: demand, costs, competition, payback."
+        "evidence": "Ascending 20, 24, 28, 32 months, matching 'fastest first'."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Each lead is bold and larger with a smaller regular grey support line beneath."
+        "evidence": "Bold black lead lines with regular mid-grey support lines below."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "Four rows stacked in one column separated by rules."
+        "evidence": "One column, one point per ruled row."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "No 'So what' label and no dark box under the points."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Numbered text takeaways with no statistical chart, so a chart title is not applicable."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline to judge."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title and not IBCS."
+        "evidence": "Nothing under point 4; no label or dark box."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black leads and slate-grey support text on white both above 4.5:1."
-      }
-    },
-    "consulting": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Each lead is a claim such as 'The market leaders leave online sales to us'."
+        "evidence": "Black heading on white."
       },
-      "takeaways-count": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Four points."
+        "evidence": "All four leads use the same '<City> pays back in <N> months' structure."
       },
-      "takeaways-short": {
+      "list-item-numbering": {
         "answer": "yes",
-        "evidence": "All leads are 12 words or fewer."
+        "evidence": "Black numbered circles 1 to 4 show rank."
       },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Sequence of demand, cost, competition, payback reads as a coherent case."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold navy leads over lighter regular grey supporting lines."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "One column of four rows."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So-what label or dark takeaway box."
-      },
-      "header-present": {
+      "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "Four ruled rows of conclusions and support text; no chart is shown."
+        "evidence": "Items are ranked, so the unordered-bullet rule does not apply."
       },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title, not IBCS."
-      },
-      "header-contrast": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Dark leads and mid-grey support text on white pass 4.5:1."
-      }
-    },
-    "editorial": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Leads state conclusions, e.g. 'Net store costs land within 2 points of the Nordic average'."
+        "evidence": "Heading line 'Four Benelux markets beat the payback target, fastest first' precedes the list."
       },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Longest lead is 12 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Demand, cost, competition, payback follow a logical order."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold larger leads with smaller regular brown-grey support."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Single column, one point per row."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So-what label or dark box."
-      },
-      "header-present": {
+      "list-item-terminators": {
         "answer": "n/a",
-        "evidence": "The slide is a list of takeaways on cream with no statistical chart."
+        "evidence": "Items are numbered not bulleted; none ends with a semicolon, comma or conjunction."
       },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title, not IBCS."
-      },
-      "header-contrast": {
+      "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Black leads and grey-brown supporting text on cream clear 4.5:1."
-      }
-    },
-    "midnight": {
-      "takeaways-conclusions": {
+        "evidence": "Markers are identical black circles; only the digit varies and it conveys rank."
+      },
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Each lead is a conclusion such as 'The stores pay back in 26 months'."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Leads are 7 to 12 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Order follows a clear case: demand, costs, competition, payback."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "White bold leads above dimmer regular support lines."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "One column of rows."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So-what label or box; the dark background is the whole slide, not an added box."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Takeaway rows on dark navy only; there is no statistical chart to carry a title."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title, not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White leads and light grey-blue support text on dark navy exceed 4.5:1."
-      }
-    },
-    "neutral": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Leads such as 'Demand in Benelux can carry 40 stores' are conclusions."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "All leads 12 words or fewer."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Logical flow from demand to payback."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold black leads with smaller regular grey support beneath."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Points stacked in one column."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So-what label or dark box."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Numbered takeaway rows without any chart, so the rule's subject is absent."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title, not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black and mid-grey text on white pass 4.5:1."
+        "evidence": "Grey support text on white is about 5.5:1, leads are near-black."
       }
     },
     "technical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Leads like 'The market leaders leave online sales to us' state conclusions."
+        "evidence": "Each lead states an outcome, e.g. 'Rotterdam pays back in 24 months'."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four points."
+        "evidence": "Four points on the pale blue-white slide."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Longest lead is 12 words."
+        "evidence": "Leads are five words each."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Demand, costs, competition, payback in logical order."
+        "evidence": "20, 24, 28, 32 months in ascending order, as 'fastest first' promises."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Bold navy leads, regular slate support lines beneath."
+        "evidence": "Bold navy leads with regular slate-grey support lines underneath."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "One column, one point per row."
+        "evidence": "Single column of four rows split by hairlines."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "No So-what label or dark box."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Only text takeaways with supporting lines; no statistical chart appears."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No exhibit title, not IBCS."
+        "evidence": "No 'So what' label and no dark takeaway box beneath the list."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy leads and slate support text on near-white pass 4.5:1."
+        "evidence": "Dark navy heading on near-white background, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Leads share the frame '<City> pays back in <N> months'; supports are parallel clauses."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Navy circles with white numerals 1 to 4 mark the order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is ranked, so bullets are not the expected form."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold heading above the list introduces the four markets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Numbered list rather than bullets; no trailing semicolon, comma or conjunction is present."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All badges are identical navy circles; only the numeral changes, conveying rank."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate support text on near-white is about 7:1; leads are dark navy."
       }
     }
   }

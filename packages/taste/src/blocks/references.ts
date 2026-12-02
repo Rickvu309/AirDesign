@@ -93,8 +93,8 @@ export const references = defineBlock({
                   },
                   children: [
                     kit.part(
-                      "note",
-                      { name: `Citation number: ${key}`, text: `${String(number)}.`, emphasis: "muted" },
+                      "marker-number",
+                      { name: `Citation number: ${key}`, number, emphasis: "muted", treatment: "citation" },
                       {
                         box: {
                           x: 0,
@@ -108,8 +108,10 @@ export const references = defineBlock({
                         sizing: { w: "fixed", h: "hug" },
                       },
                     ),
-                    kit.part("note", {
+                    kit.part("list-item", {
                       name: `Citation text: ${key}`,
+                      presentation: "plain",
+                      size: "note",
                       text: entry.trim() === "" ? "Citation to confirm" : entry,
                     }),
                   ],

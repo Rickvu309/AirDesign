@@ -9,7 +9,7 @@ export const markerNumber = definePart({
   props: {
     name: text("Marker"),
     number: whole(1, 99),
-    treatment: choice(["badge", "axis", "rank"], "badge"),
+    treatment: choice(["badge", "axis", "rank", "letter", "citation"], "badge"),
     letter: choice(["", ..."ABCDEFabcdRL"], ""),
     size: choice(["regular", "large"], "regular"),
     emphasis,
@@ -18,6 +18,8 @@ export const markerNumber = definePart({
   settings: {
     plain: {
       axis: { style: "caption", hug: true },
+      letter: { style: "body2", size: "{part.marker-number.letter.size}" },
+      citation: { style: "body2", lastWordsTogether: true },
       rank: { style: "body2", bold: true, fill: true, alignV: "top" },
     },
     sizes: { regular: "{part.marker-number.size}", large: "{part.marker-number.size.large}" },
@@ -27,7 +29,11 @@ export const markerNumber = definePart({
     inks: { default: "background", emphasised: "background", muted: "text2" },
   },
   build: ({ name, number, letter, size, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
-    if (treatment !== "badge") return textLayer({ name, text: letter || String(number), emphasis }, plain[treatment])
+    if (treatment !== "badge") {
+      const mark = letter || String(number)
+      const suffix = treatment === "letter" || treatment === "citation" ? "." : ""
+      return textLayer({ name, text: mark + suffix, emphasis }, plain[treatment])
+    }
     const side = sizes[size]
     const layer = textLayer(
       { name, text: letter || String(number), emphasis: "default", align: "center" },

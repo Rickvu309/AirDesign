@@ -10,7 +10,7 @@ export const listItem = definePart({
     name: text("Points"),
     text: text(""),
     emphasis,
-    size: choice(["regular", "small", "caption"], "regular"),
+    size: choice(["regular", "small", "caption", "minor", "note", "lead"], "regular"),
     marker: itemOrder(),
     spacing: choice(["regular", "compact"], "regular"),
     presentation: choice(["list", "plain"], "list"),
@@ -19,22 +19,33 @@ export const listItem = definePart({
   },
   variants: emphases,
   settings: {
-    styles: { regular: "body", small: "body2", caption: "caption" },
+    looks: {
+      regular: { style: "body" },
+      small: { style: "body2" },
+      caption: { style: "caption" },
+      minor: { style: "body2", size: "{part.list-item.choice.size}" },
+      note: { style: "body2", lastWordsTogether: true },
+      lead: { style: "body", bold: true },
+    },
     spaceAfter: { regular: "{part.list-item.spaceAfter}", compact: 0 },
   },
   build: (
     { size, marker, spacing, presentation, startAt, lastWords, ...words },
-    { styles, spaceAfter },
+    { looks, spaceAfter },
     _content,
     kit,
   ) => {
-    if (presentation === "plain" && lastWords === "apart")
+    if (
+      presentation === "plain" &&
+      lastWords === "apart" &&
+      (size === "regular" || size === "small" || size === "caption")
+    )
       return kit.part("label", { ...words, size: size === "small" ? "body2" : size })
     const counted = marker === "number" && startAt > 1 ? { startAt } : {}
     return textLayer(words, {
-      style: styles[size],
+      ...looks[size],
       ...(presentation === "plain" ? {} : { para: { list: marker, ...counted, spaceAfter: spaceAfter[spacing] } }),
-      lastWordsTogether: lastWords === "together",
+      ...(lastWords === "together" ? { lastWordsTogether: true } : {}),
     })
   },
 })

@@ -2,6 +2,7 @@ import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
+import { stateSamples, stateVariantSamples } from "./state-samples.js"
 
 export const nearbyOfferings = {
   focal: "Hazel",
@@ -73,6 +74,7 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     source: "AirDesign, home insurance claim payment times, FY26 (illustrative)",
   },
   ...proveChartSamples,
+  ...stateSamples,
   "benchmark-table": { title: "North East has the most GP visits per person" },
   comparison: { title: "Building saves $2.7M over three years" },
   "scenario-comparison": { title: "2028 operating profit ranges from $31m to $62m" },
@@ -359,6 +361,7 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
 
 const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   ...proveChartVariantSamples,
+  ...stateVariantSamples,
   "kpi/row": {
     figures: [
       { value: "41%", label: "Nordics gross margin", reference: "+6 pts vs plan" },
@@ -443,7 +446,11 @@ export type Companion = {
 }
 
 const companions: Readonly<Record<string, Companion>> = {
-  "callout-box": { block: "column", h: 440, props: {} },
+  "callout-box": {
+    block: "column",
+    h: 440,
+    props: { title: "Quarterly revenue is on track to reach $59M in Q4 2026" },
+  },
 }
 
 export const companionOf = (block: string): Companion | undefined => companions[block]

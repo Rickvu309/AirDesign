@@ -52,21 +52,21 @@ export const themes = defineBlock({
           quote:
             "When the rota lands on Thursday for Monday, half my team has already promised that weekend to something else.",
           by: "Store manager, Lyon",
-          raised: "Raised by 12 of 18 managers",
+          raised: "12 of 18 managers",
         },
         {
           theme: "Staff swap shifts by text, outside the app",
           quote:
             "Nobody uses the app to swap. They agree it on WhatsApp, and I find out when the wrong person turns up.",
           by: "Store manager, Lille",
-          raised: "Raised by 9 of 18 managers",
+          raised: "9 of 18 managers",
         },
         {
           theme: "Managers trust their own forecast over the system's",
           quote:
             "The system told me to cut two people on the Saturday before Christmas. I ignored it, and we still ran out of hands by eleven.",
           by: "Store manager, Nantes",
-          raised: "Raised by 7 of 18 managers",
+          raised: "7 of 18 managers",
         },
       ],
       { min: 1, max: 12 },
@@ -78,7 +78,10 @@ export const themes = defineBlock({
     const keys = keysOf(checked(given).map(({ theme }) => theme))
     const laid = given.flatMap(({ theme, quote, by, raised = "" }, at): Child[] => {
       const key = keys[at]!
-      const count = raised.trim() === "" ? [] : [kit.part("caption", { name: `Raised: ${key}`, text: raised.trim() })]
+      const count =
+        raised.trim() === ""
+          ? []
+          : [kit.part("tag", { name: `Raised: ${key}`, text: raised.trim(), appearance: "caption" })]
       const quoted = quote.trim() !== ""
       const named: Child = {
         type: "frame",

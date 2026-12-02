@@ -44,12 +44,13 @@ export const tag = definePart({
     name: text("Tag"),
     text: text("Tag"),
     emphasis,
-    appearance: choice(["pill", "inline", "label"], "pill"),
+    appearance: choice(["pill", "inline", "label", "caption"], "pill"),
     align: choice(aligns, "left"),
   },
   variants: emphases,
   settings: {
     label: { style: "label" },
+    caption: { style: "body2", color: { var: "text2" } },
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
     across: "{part.tag.inset.x}",
@@ -57,9 +58,8 @@ export const tag = definePart({
     radius: "{part.tag.radius}",
     inline: { style: "caption" },
   },
-  build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, inline, label }) => {
-    if (appearance !== "pill")
-      return textLayer({ name, text: words, emphasis, align }, appearance === "inline" ? inline : label)
+  build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, ...looks }) => {
+    if (appearance !== "pill") return textLayer({ name, text: words, emphasis, align }, looks[appearance])
     return tagBadge({ name, words, emphasis }, { fills, inks, across, down, radius })
   },
 })

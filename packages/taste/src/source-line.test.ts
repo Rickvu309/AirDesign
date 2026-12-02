@@ -51,7 +51,7 @@ const exhibits = [
   "waterfall",
 ]
 
-const debt = ["definition", "survival-curve"]
+const debt = ["survival-curve"]
 
 const citation = "National accounts, 2026"
 const layers = (node: TemplateNode): readonly TemplateNode[] => [node, ...(node.children ?? []).flatMap(layers)]
@@ -86,26 +86,17 @@ describe("exhibit sources", () => {
     expect(exhibits.filter((name) => !definitions.some((block) => block.name === name))).toEqual([])
     const offenders = definitions.flatMap((block) => {
       const kit = kitFor(block)
-      const sources = new Set<TemplateNode>()
-      const place: typeof kit.part = (name, props, at) => {
-        const node = kit.part(name, props, at)
-        if (name === "source-line") sources.add(node)
-        return node
-      }
       const probes = Object.fromEntries(
         ["source", "sourceLine"].filter((key) => Object.hasOwn(block.props, key)).map((key) => [key, citation]),
       )
-      const renders = block.forms.flatMap((form) =>
-        [block.build({}, { ...kit, part: place }, form), block.build(probes, { ...kit, part: place }, form)].map(
-          ({ frame }) => layers(frame),
-        ),
-      )
+      const inputs = Object.keys(probes).length === 0 ? [{}] : [{}, probes]
+      const renders = block.forms.flatMap((form) => inputs.map((input) => layers(block.build(input, kit, form).frame)))
       const legacy = renders.some((nodes) =>
         nodes.some((node) => {
           const text = words(node)
           return (
             typeof text === "string" &&
-            !sources.has(node) &&
+            !partNamesOf(node).includes("source-line") &&
             (text.includes(citation) ||
               /(?:^|\n)Sources?:\s/iu.test(text) ||
               /^(Source(?:$|:)|Attribution$)/u.test(node.name))
@@ -117,7 +108,7 @@ describe("exhibit sources", () => {
         (!("source" in block.props) ||
           block.props.source.default !== "" ||
           renders.some((nodes, at) => {
-            const placed = nodes.filter((node) => sources.has(node))
+            const placed = nodes.filter((node) => partNamesOf(node).includes("source-line"))
             return at % 2 === 0
               ? placed.length > 0
               : placed.length !== 1 ||

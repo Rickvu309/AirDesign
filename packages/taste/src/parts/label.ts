@@ -63,6 +63,7 @@ export const label = definePart({
     fit: choice(["wrap", "hug"], "wrap"),
     on: choice(["page", "accent"], "page"),
     lines: level(0, 16),
+    lastWords: choice(["apart", "together"], "apart"),
     treatment: choice(["plain", "table heading", "table stub"], "plain"),
     table: choice(["none", ...cellRoles], "none"),
     weight: choice(cellWeights, "regular"),
@@ -90,7 +91,7 @@ export const label = definePart({
     onAccent: { var: "background" },
   },
   build: (
-    { size, side, fit, on, lines, treatment, table, weight, figures, detail, ...words },
+    { size, side, fit, on, lines, lastWords, treatment, table, weight, figures, detail, ...words },
     { looks, table: treatments, missing, gap, onAccent },
   ) => {
     if (size === "byline") return byline(words.name, words.text, detail)
@@ -108,7 +109,12 @@ export const label = definePart({
       ...(weight === "bold" ? { bold: true } : {}),
     }
     return side === "none"
-      ? textLayer(words, { ...look, hug: fit === "hug", ...(lines === 0 ? {} : { lines }) })
+      ? textLayer(words, {
+          ...look,
+          hug: fit === "hug",
+          lastWordsTogether: lastWords === "together",
+          ...(lines === 0 ? {} : { lines }),
+        })
       : textBeside(words, look, { ...beside(side, gap), hug: fit === "hug" })
   },
 })

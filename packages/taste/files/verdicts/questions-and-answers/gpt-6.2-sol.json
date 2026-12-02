@@ -1,0 +1,576 @@
+{
+  "block": "questions-and-answers",
+  "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+  "checklist": "sha256:ce33d72cbb2c63487bc96b38a419baf456717e482e0ebfd3a3d9afe509a24acb",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "“Will anyone lose their job?” and “When do we move?” sound like employees asking about the move."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "The replies start with “No,” the March move, relocation coverage, and the expected wait-time decrease."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "All four questions are bold in a separate left column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer is directly across from its own question on the same line."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The title names the Porto support move, and every question addresses its effects."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All four answers fit on one line in the right column."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Specific months, euro amounts and hours communicate the impact in plain sentences."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each question specifies the subject of its answer, including relocation payment and wait times."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The questions and answers form the whole exhibit and there are no separate labels to reconcile with accompanying exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart appears beside the Q&A."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The employee Q&A contains no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There is no technical figure on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold question text stands out from white."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This slide has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The Porto headline is followed by plain Q&A rather than a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title is present."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The relocation figure appears in an answer, with no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title is clearly visible against white."
+      }
+    },
+    "consulting": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The questions ask how the move affects jobs, timing, expenses and service in conversational terms."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "The replies begin with a direct no, a team's move month, who covers the cost, and the wait-time projection."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "The dark bold questions occupy their own left column with clear spacing."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "“When do we move?” aligns with the March and June answer, and the other three match by row."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The move to Porto appears in the headline and all four questions concern that transition."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Even the fully staffed wait-time answer takes just one displayed line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "The answers use straightforward wording such as “Billing moves in March” and concrete details."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The question wording and row alignment identify the exact topic of each response."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no additional exhibit prose accompanying the Q&A's question–answer pairs."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The block contains no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart-category labels are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars appear beside the questions."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart on the white slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide includes no labeled technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The questions use deep navy text on the white canvas."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The Porto slide has questions and answers but no chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The title belongs to a Q&A with no general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The slide shows no ONS-style chart title."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart below the heading."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide does not depict a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS reporting exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline is clearly set off from white."
+      }
+    },
+    "editorial": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Employee wording such as “Who pays to relocate?” asks about a concrete personal concern."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "“No,” “Billing moves in March,” “We cover” and “They should drop” give each answer upfront."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Bolder questions stand together at the left apart from the regular answers."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each question and its answer share the same horizontal level across the cream slide."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Job security, dates, moving costs and wait times are all consequences of the Porto move named above."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each right-hand response fits one line, including the two short sentences on move timing."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "The rent amount, month names and expected hours are given in direct everyday language."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold relocation question clearly names the adjacent coverage answer and the other prompts work the same way."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The paired exchange is the only exhibit, with no additional exhibit labels and prose to compare."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart text appears on the cream slide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The rows are questions, with no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The company Q&A includes no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The questions are near-black on a light cream background."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The Q&A has no statistical chart to title."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no finding-led chart below the Porto headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS headline is present."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The top line introduces a Q&A rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram accompanies the text."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This is employee communication, with no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy near-black heading text separates clearly from the cream field."
+      }
+    },
+    "midnight": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The four questions ask plainly whether jobs are lost, when the move happens, who pays, and what happens to waits."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "The right column immediately states no job loss, the move date, the coverage amount and the drop in wait times."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "The bright bold questions form a separate, consistent left column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "The questions and answers line up one for one, including wait times with the six-to-two-hour estimate."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "“Support moves to Porto” in the heading explains the context of all four questions."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each white answer occupies one line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "The responses use plain claims such as “We cover up to €8,000 per person” with no sales phrasing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold question describes the subject of the reply on the same row."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No accompanying exhibit text repeats or renames the subjects of the questions."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no chart labels on the navy slide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The text contains no categories from a chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars to align with labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide has no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white question text strongly contrasts with the dark navy canvas."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The Q&A has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline summarizes the move, with no finding-led chart shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS exhibit to supply a chart title."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The dark slide contains no ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart or chart subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram is visible."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Relocation allowances are discussed in a Q&A and there is no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large white title stands out from the navy background."
+      }
+    },
+    "neutral": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The first-person “When do we move?” and the job-loss question are natural employee concerns."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Each answer opens with the response, from “No” to the immediate forecast that waits should drop."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions use bold type and have their own left-aligned column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "The four answers form the matching right-hand column in the same order as the questions."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The title sets the Porto move as the shared context for timing, jobs, expenses and service."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each answer is a single displayed line, including the relocation coverage."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "The responses give exact dates by month, allowances and service expectations using everyday wording."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The questions unambiguously mark their corresponding answers, such as “Who pays to relocate?” beside the coverage."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The image has just the paired Q&A and no separate exhibit terminology to match."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is no chart text to orient."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories occur in the question column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There is no technical figure with abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black question text is clear against the white field."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart is present."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The employee headline sits above a Q&A, without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The top line is the title of a Q&A rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide contains no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit appears alongside the relocation Q&A."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy near-black title stands out clearly on white."
+      }
+    },
+    "technical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Questions like “Who pays to relocate?” ask in everyday wording about practical effects of the move."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "The responses lead with “No,” “Billing moves in March,” “We cover” and “They should drop.”"
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Four bold navy questions are split from their regular-weight answers by a generous gutter."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "The aligned two-column rows pair the question on the left with its answer on the right."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The move to Porto named in the title encompasses all four questions."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All answers fit on one visible line, including the full staffing qualification."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Job retention, move dates, rent coverage and service waits are expressed in short ordinary sentences."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold question tells the reader what the reply directly across from it addresses."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no second exhibit or supporting prose with independent labels to match."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart labels are visible."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The two columns hold questions and answers with no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The Q&A does not include a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There is no labeled technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy questions are strongly differentiated from the pale background."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The title addresses the support move and does not accompany a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart title occurs in the block."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The pale slide contains a Q&A rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The block contains no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title separates clearly from the pale blue-gray field."
+      }
+    }
+  }
+}

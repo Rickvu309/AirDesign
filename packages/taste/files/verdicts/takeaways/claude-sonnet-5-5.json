@@ -1,383 +1,575 @@
 {
   "block": "takeaways",
-  "definition": "sha256:1c9b785aa0a0d41a955dba02f0aa0b1d702eaa27a7a549d4360221a75498f433",
-  "checklist": "sha256:4345a0d902017cb581c5dbdbedbdfda16e1c0969e2f4e4c33816cbb770e820e9",
+  "definition": "sha256:a9e450403503774b6d4975cb1df78f260a53ad388cc1354de801f9f7494e3fba",
+  "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "All four leads are claims, e.g. 'Demand in Benelux can carry 40 stores', none is a bare topic."
+        "evidence": "Leads are claims like Demand in Benelux can carry 40 stores, not topics."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four points are shown between grey rules, inside the three-to-five default."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "The longest bold leads, on net store costs and 26-month payback, are 11 words each."
+        "evidence": "Longest lead is 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Points run demand, costs, competitors, then payback, a section-like build to the investment case."
+        "evidence": "Demand, cost, competition, payback build the case in a logical order ending on the payback verdict."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Each lead is bold, larger dark text with a smaller regular slate line of facts beneath."
+        "evidence": "Bold larger leads with smaller regular grey support lines beneath."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "The four points stack in one left-aligned column, one per ruled row."
+        "evidence": "Four rows stacked in one column separated by rules."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The slide ends after the '$6.5M of store profit' line on white; no 'So what' label or dark box."
+        "evidence": "No So what label and no dark box under the points."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide is a text list of four points with no statistical chart to title."
+        "answer": "n/a",
+        "evidence": "Rule is for statistical charts; no chart here."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart or exhibit is drawn, only ruled text rows."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: there is no ONS-style chart or chart headline on this white slide."
+        "answer": "n/a",
+        "evidence": "Not ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no ONS-style chart title appears above the points."
+        "answer": "n/a",
+        "evidence": "Not ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no statistical chart and no chart subtitle is present."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no C4 diagram is on the slide."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no IBCS exhibit or exhibit title is shown."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold leads and medium slate support text both read clearly on pure white, above 4.5:1."
+        "evidence": "Dark slate heading on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four leads are full declarative sentences."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Points are independent findings, bulleted, with no required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets on every point."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading Four findings support opening 40 stores in Benelux introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain dot bullets, no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark leads and mid-slate support on white, above 4.5:1."
       }
     },
     "consulting": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Each navy lead asserts something to keep, such as 'The market leaders leave online sales to us'."
+        "evidence": "Each lead states a finding, e.g. The two market leaders sell only in stores."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "I count four ruled points."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Leads run 7 to 11 words, well under twenty."
+        "evidence": "Leads are 7 to 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The sequence goes from market demand through cost and rivals to the 26-month payback."
+        "evidence": "Logical case order from demand to payback."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Large bold navy leads sit above smaller regular grey support lines."
+        "evidence": "Large bold navy leads over smaller regular grey support."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "All rows share the same left edge in a single column."
+        "evidence": "Single column of four ruled rows."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "No 'So what' text and no dark summary band appears under the fourth point."
+        "evidence": "No So what label or dark box."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: this block holds only text points, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: nothing is charted, so there is no exhibit headline to test."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no ONS-style chart headline exists here."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide carries no chart title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no statistical chart subtitle is used."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: there is no C4 or other architecture diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no IBCS-style financial exhibit is drawn."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy leads are very strong and the mid-grey support lines stay clearly above 4.5:1 on white."
+        "evidence": "Deep navy heading on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Four parallel declarative sentences."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Independent findings, bulleted; no sequence required."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading above the rule introduces the four findings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy leads and dark grey support on white."
       }
     },
     "editorial": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Leads state outcomes, e.g. net store costs landing within 2 points of the Nordic average."
+        "evidence": "Leads are claims, e.g. The stores pay back in 26 months, inside the 36-month limit."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four points are laid out on the cream page."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "No bold lead exceeds about 11 words."
+        "evidence": "Longest lead is about 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Demand comes first and the payback verdict last, following the case in section order."
+        "evidence": "Demand, cost, competition, payback in a coherent order."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Bold dark leads are followed by lighter-weight brown-grey facts in a smaller size."
+        "evidence": "Bold larger leads, smaller regular grey support beneath."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "Points are stacked one under another, separated by horizontal rules."
+        "evidence": "One column, one point per ruled row."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The cream background below the last row is empty, with no callout box or 'So what'."
+        "evidence": "No So what label or dark box."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the cream slide shows prose takeaways, not a statistical chart."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no plotted exhibit needs a finding headline."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no ONS-style graphic is present."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: there is no chart heading to front-load."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: neither a chart nor a statistical subtitle appears."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no boxes-and-arrows C4 view is shown."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no IBCS exhibit title is on the page."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black leads and warm brown-grey support text are both legible on cream, above 4.5:1."
+        "evidence": "Near-black heading on cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All leads are full declarative sentences."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Independent bulleted findings, no required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Four findings support opening 40 stores in Benelux heads the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark leads and warm grey support on cream, readable above 4.5:1."
       }
     },
     "midnight": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "White leads are full claims, such as stores paying back inside the 36-month limit."
+        "evidence": "Each lead is a conclusion, e.g. Net store costs land within 2 points of the Nordic average."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "There are four points between the dim rules."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "Each white lead is a single short line of 11 words or fewer."
+        "evidence": "Leads are 7 to 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "The rows progress demand, cost, competition, return, matching an argument's section order."
+        "evidence": "Case builds from demand to payback."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Bold white leads stand over regular blue-grey supporting lines."
+        "evidence": "Bold white leads, smaller regular grey-blue support beneath."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "One left column holds all four rows on the dark ground."
+        "evidence": "Four stacked rows in one column."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "The dark page background is the style itself; no extra takeaway box or 'So what' sits under the points."
+        "evidence": "No So what label; no added dark box (slide background itself is dark)."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: only text points are on the dark slide, no statistical chart."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: there is no chart finding to put in a headline."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no ONS-style headline or chart is visible."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide has no chart title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart subtitle describing a measure is used."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no C4 diagram is present."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no financial exhibit in IBCS form is shown."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White leads and light blue-grey support text on dark navy clearly exceed 4.5:1."
+        "evidence": "White heading on dark navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Parallel declarative sentences."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Independent bulleted findings, no required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading above the first rule introduces the findings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White leads and light grey-blue support on dark navy, over 4.5:1."
       }
     },
     "neutral": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "Each black lead gives a judgment, e.g. Benelux demand can carry 40 stores."
+        "evidence": "Leads state findings, e.g. Demand in Benelux can carry 40 stores."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "Four points, each closed off by a grey rule."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "The leads stay between 7 and 11 words."
+        "evidence": "Longest lead about 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "Order moves from opportunity to cost to rivals to payback, like the sections of a market-entry case."
+        "evidence": "Logical order demand, cost, competition, payback."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Heavy black leads have regular grey fact lines directly below."
+        "evidence": "Bold larger black leads with smaller grey regular support."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "A single column of four rows, no side-by-side cells."
+        "evidence": "One column of four ruled rows."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "Plain white follows the last support line; no label or dark block is added."
+        "evidence": "No So what label or dark box."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the block is ruled text with no statistical chart."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no exhibit is plotted on this slide."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no ONS-style chart appears."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart title is present to order."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: there is no subtitle on any chart."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: nothing resembling a C4 diagram is drawn."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no IBCS exhibit is included."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black leads and medium grey support text on white remain readable above 4.5:1."
+        "evidence": "Near-black heading on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Four declarative sentences of the same form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Independent bulleted findings, no required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading above the list introduces the four findings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black leads and mid-grey support on white, above 4.5:1."
       }
     },
     "technical": {
       "takeaways-conclusions": {
         "answer": "yes",
-        "evidence": "All four navy leads are assertions with numbers or positions, not headings for topics."
+        "evidence": "Each lead is a conclusion, e.g. The two market leaders sell only in stores."
       },
       "takeaways-count": {
         "answer": "yes",
-        "evidence": "The pale slide holds four points."
+        "evidence": "Four points."
       },
       "takeaways-short": {
         "answer": "yes",
-        "evidence": "'Net store costs land within 2 points of the Nordic average' is 11 words, among the longest."
+        "evidence": "Leads are 7 to 11 words."
       },
       "takeaways-ordered": {
         "answer": "yes",
-        "evidence": "It opens on demand and closes on the payback result, a coherent case order."
+        "evidence": "Demand through payback in a coherent order."
       },
       "takeaways-lead-then-support": {
         "answer": "yes",
-        "evidence": "Bold larger navy leads are paired with regular slate support underneath."
+        "evidence": "Bold navy leads over smaller regular slate support."
       },
       "takeaways-one-column": {
         "answer": "yes",
-        "evidence": "Rows are stacked in one column separated by thin rules."
+        "evidence": "Single column, one point per ruled row."
       },
       "takeaways-no-so-what": {
         "answer": "yes",
-        "evidence": "Nothing sits below the fourth point: no 'So what' and no dark box."
+        "evidence": "No So what label or dark box."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no statistical chart is on this text-only slide."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: with no chart there is no chart headline to judge."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide has no ONS-style chart."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart title leads the rows."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no statistical subtitle appears."
+        "answer": "n/a",
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no C4 diagram type or scope to name."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no IBCS financial graphic is present."
+        "answer": "n/a",
+        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy leads and slate support text on the very pale blue ground exceed 4.5:1."
+        "evidence": "Dark navy heading on near-white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Parallel declarative sentences."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Independent bulleted findings, no required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading above the list introduces the findings."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not GOV.UK-style."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy leads and slate support on near-white, above 4.5:1."
       }
     }
   }

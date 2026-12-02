@@ -75,6 +75,19 @@ export function plottedRow(kit: Kit, name: string, children: readonly Child[]): 
   return kit.part("row", { name, rule: "plot" }, { children })
 }
 
+export function tableRow(
+  kit: Kit,
+  name: string,
+  children: readonly Child[],
+  layout: LayoutProps,
+  separator: "rule" | "space" | "table-divider" = "rule",
+): Child {
+  const place = { ...layout, children }
+  return separator === "table-divider"
+    ? kit.part("rule", { name, treatment: separator }, place)
+    : kit.part("row", { name, rule: separator === "space" ? "none" : "bottom" }, place)
+}
+
 export function ruledRows(
   kit: Kit,
   {
@@ -115,7 +128,7 @@ export function ruledRows(
         ? kit.part("rule", { name, treatment: "table total" }, { ...grid("body"), children })
         : headingOf(name, children, grid("body"), "top")
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
-    return kit.part("row", { name }, { ...grid("body"), children })
+    return tableRow(kit, name, children, grid("body"))
   }
   return [headingOf("Header", header, grid("head")), ...body.map(rowOf)]
 }

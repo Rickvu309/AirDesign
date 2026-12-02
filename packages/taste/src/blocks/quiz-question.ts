@@ -94,8 +94,8 @@ export const quizQuestion = defineBlock({
               },
               children: [
                 kit.part(
-                  "label",
-                  { name: "Letter", text: `${letter}.`, emphasis: "muted", size: "minor" },
+                  "marker-number",
+                  { name: "Letter", letter, emphasis: "muted", treatment: "letter" },
                   {
                     box: {
                       x: 0,
@@ -109,7 +109,7 @@ export const quizQuestion = defineBlock({
                     sizing: { w: "fixed", h: "hug" },
                   },
                 ),
-                kit.part("label", { name: "Option", text: option, size: "minor" }),
+                kit.part("list-item", { name: "Option", text: option, size: "minor", presentation: "plain" }),
                 ...(answerKey === letter
                   ? [
                       {

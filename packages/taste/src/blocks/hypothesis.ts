@@ -4,6 +4,7 @@ import { ratedRows } from "./rated-rows.js"
 
 const rules = counts({ most: 7, words: 20 })
 const statuses = ["Not yet tested", "Testing", "Supported", "Rejected"] as const
+const marks = { "Not yet tested": "neutral", Testing: "caution", Supported: "positive", Rejected: "negative" } as const
 const undefinedTest = "Test to be defined"
 
 type Hypothesis = Item<"hypothesis" | "test" | "status">
@@ -14,7 +15,7 @@ const refuse = (note: string): never => {
   throw new BlockPropertyError("hypotheses", `hypothesis: ${note}`)
 }
 
-function statusOf(status: string, at: number): string {
+function statusOf(status: string, at: number): (typeof statuses)[number] {
   const said = status.trim()
   if (said === "") return "Not yet tested"
   const known = statuses.find((each) => each.toLowerCase() === said.toLowerCase())
@@ -52,17 +53,17 @@ export const hypothesis = defineBlock({
       [
         {
           hypothesis: "Same-day delivery raises the average basket by at least 10% in city stores",
-          test: "Found: pilot baskets rose 14%, against 3% in four matched stores over eight weeks",
+          test: "Basket size rose 14% in the pilot and 3% in four matched stores over eight weeks",
           status: "Supported",
         },
         {
           hypothesis: "Customers pay €4.90 for delivery within two hours",
-          test: "Price test on 3,000 app orders in March; proof is orders falling less than 15%",
+          test: "Test on 3,000 app orders in March. The claim holds if order volume falls by less than 15%.",
           status: "Not yet tested",
         },
         {
-          hypothesis: "Closing the five weakest stores costs under 2% of group sales",
-          test: "Found: sales fell 3.4% when two Lyon stores closed, as shoppers went to rivals",
+          hypothesis: "Closing two Lyon stores cuts group sales by less than 2%",
+          test: "Group sales fell 3.4% after the two stores closed",
           status: "Rejected",
         },
       ],
@@ -74,17 +75,16 @@ export const hypothesis = defineBlock({
   build: ({ hypotheses, basis }, kit) =>
     ratedRows(kit, {
       root: "Hypotheses",
-      heads: ["Hypothesis", "What would prove it", "Status"],
+      heads: ["Hypothesis", "Test or result", "Status"],
       columns: [
         { fr: "{layout.region.hypothesis.claimShare}" },
         { fr: "{layout.region.hypothesis.testShare}" },
         { fr: "{layout.region.hypothesis.statusShare}" },
       ],
-      rows: checked(hypotheses).map(({ hypothesis: claim, test, status }, at) => ({
-        claim,
-        detail: test.trim() === "" ? undefinedTest : test,
-        rating: statusOf(status, at),
-      })),
+      rows: checked(hypotheses).map(({ hypothesis: claim, test, status }, at) => {
+        const rating = statusOf(status, at)
+        return { claim, detail: test.trim() === "" ? undefinedTest : test, rating, mark: marks[rating] }
+      }),
       role: "Hypothesis",
       notes: [{ name: "Basis", text: basis }],
       detailAlign: "start",

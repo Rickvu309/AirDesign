@@ -1,383 +1,575 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:2c45751b2734008d3315e68ac925d84ab00217cb813182cf4a9a4e488561b337",
-  "checklist": "sha256:126e144c5cc9cea23274b7f72df5ab1dd22858b18ad47e04bcd0de54e659b437",
+  "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+  "checklist": "sha256:ce33d72cbb2c63487bc96b38a419baf456717e482e0ebfd3a3d9afe509a24acb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Four first-person worries a support team would voice: 'Will anyone lose their job?', 'When does the move happen?', 'Who pays to relocate?', 'What happens to waiting times?'; none is a retitled section heading."
+        "evidence": "'Will anyone lose their job?' and 'Who pays to relocate?' are in staff's own words, not rewritten headings."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Answers open with the verdict or fact: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,' with the reason only after."
+        "evidence": "Answers open with 'No.', 'Billing moves in March', 'We cover up to 8,000 euros', 'They should drop...'."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions are bold dark text in a left column at x=120, the regular-weight answers sit in a separate column at x=712, so the left column reads alone."
+        "evidence": "Questions are bold in their own left column, answers regular weight in a right column."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer is on the same baseline as its question (e.g. 'Who pays to relocate?' beside 'We do, up to EUR 8,000...'), four rows in matching order."
+        "evidence": "Each answer sits level with its question on the same row, in the same order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "Title 'Moving support to Porto: what the team will ask' and all four questions concern that move (jobs, timing, relocation cost, waiting times)."
+        "evidence": "All four questions concern the move to Porto named in the title."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Every answer fits on one line, the longest being 'They should fall from 6 hours to 2, because every shift is fully staffed.'"
+        "evidence": "Every answer fits on one line."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences with concrete numbers (140 agents, EUR 8,000, 6 hours to 2); no adjectives or promotional wording."
+        "evidence": "Plain sentences, no sales language."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart on the slide."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "There is no statistical chart on this slide, so the rule does not apply; the slide does carry a bold title at the top-left."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown (only a question-and-answer list), so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the slide title is nine words anyway."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the title does start with the subject 'Moving support to Porto'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart and no subtitle appear on the slide, so there is nothing to qualify."
+        "answer": "n/a",
+        "evidence": "No statistical chart or subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram; it is a two-column list, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears; the only figures are inline in answers, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on a plain white background, clearly above 4.5:1 for both the bold questions and the regular answers."
+        "evidence": "Near-black bold title on white."
       }
     },
     "consulting": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The questions ('Will anyone lose their job?', 'Who pays to relocate?', 'What happens to waiting times?') are what staff would ask about a site move, in everyday words."
+        "evidence": "Questions such as 'When do we move?' are what staff would ask."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Each answer begins with the answer: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,' and explains afterward."
+        "evidence": "Each answer opens with the answer: 'No.', 'Billing moves in March', 'We cover up to...'."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions are set in bold near-black type in their own left column, clearly heavier than the right-hand answers."
+        "evidence": "Bold questions in a left column apart from regular answers."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Answers sit on the same row as their question in the right column, four rows in the same order top to bottom."
+        "evidence": "Answers on the same row as their questions, same order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The title names the Porto support move and all four questions are about that move."
+        "evidence": "All questions about the Porto move in the title."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "All four answers are a single line each, none wrapping to a second line."
+        "evidence": "Each answer is one line."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Direct, plain statements such as 'We do, up to EUR 8,000 a person plus three months' rent.' with no sales tone."
+        "evidence": "Plain wording, no sales language."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is on the slide so the rule cannot apply; a bold navy title sits at the top-left anyway."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led chart, only a Q&A list, so this rule is not applicable."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the slide's title is only nine words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the title opens with the subject 'Moving support to Porto' regardless."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart or subtitle is on the slide; nothing needs statistical context."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy text on a pure white background gives very high contrast for questions, answers and title."
+        "evidence": "Near-black bold title on white."
       }
     },
     "editorial": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The four questions read as things a worried employee would say aloud: job loss, timing, who pays, waiting times; they are not section labels in question form."
+        "evidence": "Natural staff questions like 'What happens to wait times?'."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "'No. All 140 agents...' and 'We do, up to...' lead with the direct answer; 'They should fall from 6 hours to 2,' leads with the claim before the because-clause."
+        "evidence": "Answers lead with 'No.', the dates, the amount, the wait-time change."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold dark questions form a left column on the cream background, visibly separate from the lighter-weight answer column."
+        "evidence": "Bold left-column questions versus regular right-column answers."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer shares a baseline with its question across four evenly spaced rows in the same order."
+        "evidence": "Row-aligned question and answer pairs in order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "Title 'Moving support to Porto: what the team will ask' covers all four questions, which are all about the Porto move."
+        "evidence": "All concern the Porto move."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "No answer wraps; each is one line of text next to its question."
+        "evidence": "One line each."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Short plain sentences with numbers and no marketing language, for example 'In two waves: billing in March, then technical support in June.'"
+        "evidence": "Plain sentences."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "There is no statistical chart here, so the rule cannot apply; a bold title still heads the slide."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart exists on this Q&A slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart exists; the title is nine words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart exists; the title leads with 'Moving support to Porto' anyway."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or chart is visible, so there is no measure or period to identify."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is shown; the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on a warm off-white background reads at high contrast for title, questions and answers."
+        "evidence": "Near-black title on cream."
       }
     },
     "midnight": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Questions like 'Will anyone lose their job?' and 'Who pays to relocate?' are in the words staff would use, not heading rewrites."
+        "evidence": "Real staff questions such as 'Who pays to relocate?'."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Answers start with 'No.', 'In two waves:', 'We do,' and 'They should fall from 6 hours to 2,' putting the answer before any explanation."
+        "evidence": "Each answer opens with the answer itself."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions are bold white text in a left column, while the answers are lighter-weight in a separate column to the right."
+        "evidence": "Bold white questions in a left column, lighter-weight answers in the right."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer is level with its question across four rows, in the same order."
+        "evidence": "Each answer level with its question."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The title names the Porto move and every question is about it."
+        "evidence": "All about the Porto move."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Each answer is a single line; the longest ends at x=1546 without wrapping."
+        "evidence": "One line each."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain, factual sentences with figures (140 agents, EUR 8,000, 6 hours to 2) and no hype."
+        "evidence": "Plain sentences."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is on this slide so the rule does not apply; a bold white title sits at the top-left."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present; the slide is a Q&A list."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is shown; the title is nine words in any case."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is shown; the title still starts with the subject."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or chart appears, so there is nothing to specify."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White text on a very dark navy background (about #0f1626) is far above 4.5:1 for every line on the slide."
+        "evidence": "White title on dark navy."
       }
     },
     "neutral": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The questions are ones a support agent would ask in their own words about job security, timing, who pays and waiting times."
+        "evidence": "Questions are phrased as staff would ask them."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "'No.' opens the first answer, 'In two waves:' the second, 'We do,' the third and 'They should fall from 6 hours to 2,' the fourth; reasons follow."
+        "evidence": "Answers begin with the answer."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold near-black questions are aligned in their own left column, distinct from the regular-weight answer column."
+        "evidence": "Bold questions in own left column."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Answers are on the same line as their question in four rows, in the same order."
+        "evidence": "Answers level with questions, same order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "Every question concerns the Porto move named in the title."
+        "evidence": "All about the Porto move."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "No answer wraps; each fits on one line."
+        "evidence": "One line each."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Answers are plain sentences with concrete numbers, with no sales language."
+        "evidence": "Plain sentences."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears, so the rule cannot apply; the slide has a bold title at top-left."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is on the slide, so the rule is not applicable."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the title is nine words in any case."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the title still opens with 'Moving support to Porto'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle and no chart, so nothing needs a measure or period."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This slide is not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This slide is not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on a white background gives contrast well above 4.5:1."
+        "evidence": "Near-black title on white."
       }
     },
     "technical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "'Will anyone lose their job?', 'When does the move happen?', 'Who pays to relocate?' and 'What happens to waiting times?' are genuine audience questions, not retitled headings."
+        "evidence": "Questions like 'Will anyone lose their job?' are in the audience's words."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Each answer leads with a yes/no, a timing, a payer or a number: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,'."
+        "evidence": "Each answer opens with its answer."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions are bold dark navy in a left-hand column that can be scanned alone, answers are in a lighter weight at x=712."
+        "evidence": "Bold questions in a left column, regular answers right."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer lines up on the same row as its question, four rows, same order."
+        "evidence": "Row-aligned pairs in matching order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The title says 'Moving support to Porto' and all four questions are about that move."
+        "evidence": "All about the Porto move in the title."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "All answers are one line each, the longest reaching x=1594 without wrapping."
+        "evidence": "One line each."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain wording and concrete figures, for example 'We do, up to EUR 8,000 a person plus three months' rent.'"
+        "evidence": "Plain sentences."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so this rule cannot apply; the slide does have a bold title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present on this Q&A slide."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the visible title is nine words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart; the title still puts the subject first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or chart is on the slide, so there is nothing to qualify."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide is not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on a near-white background is clearly above 4.5:1 for all text, including the lighter-weight answers."
+        "evidence": "Dark navy title on off-white."
       }
     }
   }

@@ -69,7 +69,7 @@ export const disclaimer = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: { mode: "column", gap: "{space.100}", padding: { ...flat, t: "{space.150}" }, align: "top-left" },
             children: [
-              kit.part("header", { name: `Notice heading: ${key}`, text: heading, size: "smaller" }),
+              kit.part("label", { name: `Notice heading: ${key}`, text: heading, size: "subheading" }),
               kit.part("note", { name: `Notice text: ${key}`, text }),
             ],
           },

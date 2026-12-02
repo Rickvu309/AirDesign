@@ -1,153 +1,21 @@
 {
   "block": "callout-box",
   "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
-  "checklist": "sha256:25669dc65f70152d37becefe614f6e434efac19823808c985bd061953883f08e",
+  "checklist": "sha256:e38b0373159ff0351de9a4815311ccee1561079fa00ec89e2815c910afa5185f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "cb-one": {
         "answer": "yes",
-        "evidence": "A single pale grey-blue box under the bar chart; no other callout on the slide."
+        "evidence": "Single grey 'Caveat' box under the chart."
       },
       "cb-kind-first": {
         "answer": "yes",
-        "evidence": "The box opens with a bold word, 'Caveat', before the text."
-      },
-      "cb-short": {
-        "answer": "yes",
-        "evidence": "One-word lead plus two short sentences about Q4 26 and the Lyon store."
-      },
-      "cb-beside-content": {
-        "answer": "yes",
-        "evidence": "Box sits directly below the revenue bars and category labels, the chart it qualifies."
-      },
-      "cb-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "The word 'Caveat' and the sentences carry the purpose; the faint grey fill is only a background."
-      },
-      "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon is shown, so the rule does not apply."
-      },
-      "cb-warning": {
-        "answer": "yes",
-        "evidence": "The note is an estimate and scope caveat, not a warning of a serious consequence."
-      },
-      "cb-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black slate text on the very pale grey-blue box is well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the bars."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the finding and the bars rise from 38 to 59 each quarter, matching it."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with 'Revenue rose every quarter', the key point, before the figure."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives the measure, the group coverage, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a bar chart, not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names the reporting unit (Group), the measure with unit (revenue, $M) and the period (Q1 25-Q4 26)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white, plus dark axis and value labels, all read above 4.5:1."
-      }
-    },
-    "consulting": {
-      "cb-one": {
-        "answer": "yes",
-        "evidence": "One light grey box under the chart and nothing else like it on the slide."
-      },
-      "cb-kind-first": {
-        "answer": "yes",
-        "evidence": "The note begins with a bold 'Caveat' line."
-      },
-      "cb-short": {
-        "answer": "yes",
-        "evidence": "'Caveat' plus two short sentences, a single line of body text."
-      },
-      "cb-beside-content": {
-        "answer": "yes",
-        "evidence": "Box is right under the axis labels, flush with the chart's left and right edges."
-      },
-      "cb-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "The note is identified by its word 'Caveat' and its text; the neutral grey fill carries no meaning by itself."
-      },
-      "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon appears; rule not applicable."
-      },
-      "cb-warning": {
-        "answer": "yes",
-        "evidence": "It is a caveat about an estimate and a left-out store, not a serious-consequence warning."
-      },
-      "cb-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy text on a light grey fill is far above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' is clearly shown above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The bars climb every quarter to 59, the finding the title states, with the last bar highlighted blue."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Revenue rose every quarter' comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' states measure, coverage, period and unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "A bar chart, not a C4 diagram; rule not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26) are all in the subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title, mid grey subtitle (about 5.7:1) and grey axis labels on white all meet AA."
-      }
-    },
-    "editorial": {
-      "cb-one": {
-        "answer": "yes",
-        "evidence": "A single beige box under the chart on the cream slide."
-      },
-      "cb-kind-first": {
-        "answer": "yes",
-        "evidence": "Bold 'Caveat' leads the note."
+        "evidence": "Box opens with the bold word 'Caveat'."
       },
       "cb-short": {
         "answer": "yes",
@@ -155,127 +23,61 @@
       },
       "cb-beside-content": {
         "answer": "yes",
-        "evidence": "Box sits immediately beneath the quarter labels of the bar chart."
+        "evidence": "Box sits directly below the quarterly revenue chart it qualifies."
       },
       "cb-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The word 'Caveat' and the explanation say what the note is; the beige fill is just a quiet background."
+        "evidence": "Purpose is stated by the word 'Caveat' and the text; fill is just pale grey."
       },
       "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon is used, so nothing to fail."
+        "answer": "n/a",
+        "evidence": "No icon is shown."
       },
       "cb-warning": {
-        "answer": "yes",
-        "evidence": "A caveat about an estimate, not a serious-consequence warning, so bold warning text and icon are not required."
+        "answer": "n/a",
+        "evidence": "The note is a data caveat, not a warning of serious consequence."
       },
       "cb-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on the light beige fill is far above 4.5:1."
+        "evidence": "Dark text on pale grey-blue fill, well above 4.5:1."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' above the bars."
+        "evidence": "Each bar has its quarter (Q1 25 to Q4 26) beneath and its value above."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Bars rise each quarter to the rust-highlighted 59, matching the title."
+        "evidence": "Axis and subtitle use the same quarter and $M terms ('Group revenue by quarter, Q1 25–Q4 26, $M')."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "Title is nine words."
+        "evidence": "All category and value labels are horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with 'Revenue rose every quarter'."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category names are short (Q1 25 etc.)."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' covers measure, group, period and unit."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns, not horizontal bars."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Bar chart, not a C4 diagram; rule not applicable."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names Group, revenue in $M and Q1 25-Q4 26."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on cream and warm grey subtitle and axis labels (about 5.5:1) all pass AA."
+        "evidence": "Slate category labels and dark value labels on white."
       }
     },
-    "midnight": {
+    "consulting": {
       "cb-one": {
         "answer": "yes",
-        "evidence": "One slightly lighter navy panel under the bars on the dark slide."
-      },
-      "cb-kind-first": {
-        "answer": "yes",
-        "evidence": "The panel opens with bold white 'Caveat'."
-      },
-      "cb-short": {
-        "answer": "yes",
-        "evidence": "'Caveat' then two short sentences on one line."
-      },
-      "cb-beside-content": {
-        "answer": "yes",
-        "evidence": "Panel is directly under the quarter labels, the same width as the chart."
-      },
-      "cb-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Purpose is stated by the word 'Caveat' and the text; the subtle navy fill adds nothing on its own."
-      },
-      "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon shown, rule not applicable."
-      },
-      "cb-warning": {
-        "answer": "yes",
-        "evidence": "Content is an estimate and scope caveat, not a serious-consequence warning."
-      },
-      "cb-contrast": {
-        "answer": "yes",
-        "evidence": "White text on the dark navy panel is well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Bars step up every quarter to the highlighted blue 59, exactly what the title says."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Revenue rose every quarter'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, coverage, period, unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "A bar chart, no C4 diagram; rule not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle includes Group, revenue with $M, and Q1 25-Q4 26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle and axis labels on near-black navy are all well above 4.5:1."
-      }
-    },
-    "neutral": {
-      "cb-one": {
-        "answer": "yes",
-        "evidence": "A single pale lavender-grey box below the chart on the white slide."
+        "evidence": "One 'Caveat' box on the slide."
       },
       "cb-kind-first": {
         "answer": "yes",
@@ -287,121 +89,319 @@
       },
       "cb-beside-content": {
         "answer": "yes",
-        "evidence": "Box sits directly under the chart's axis labels."
+        "evidence": "Directly below the bar chart."
       },
       "cb-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The word 'Caveat' and the sentences state the purpose, not the faint fill."
+        "evidence": "Word 'Caveat' says the kind; fill is neutral grey."
       },
       "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon is shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icon."
       },
       "cb-warning": {
-        "answer": "yes",
-        "evidence": "It is a caveat, not a serious-consequence warning."
+        "answer": "n/a",
+        "evidence": "Caveat, not a serious-consequence warning."
       },
       "cb-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on a very light grey fill is far above 4.5:1."
+        "evidence": "Near-black text on light grey fill."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' above the bars."
+        "evidence": "Quarter label under each column, value above."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The bars rise every quarter to the blue 59, as the title says."
+        "evidence": "Subtitle and axis use consistent quarter and $M terms."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "Nine words."
+        "evidence": "Labels all horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Revenue rose every quarter' leads the title."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short category names."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, group coverage, period and unit."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Bar chart, no C4 diagram; rule not applicable."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting unit Group, revenue in $M and period Q1 25-Q4 26 are in the subtitle."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title, grey subtitle (about 6:1) and grey axis labels on white all pass."
+        "evidence": "Grey category labels and black values on white."
+      }
+    },
+    "editorial": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One beige 'Caveat' box."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "Starts with bold 'Caveat'."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "Lead word and two short sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "Sits below the chart it qualifies."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Kind given in words; fill is neutral beige."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "Not a serious-consequence warning."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Quarter labels under columns and values above."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms between subtitle and axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey labels and dark values on cream."
+      }
+    },
+    "midnight": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One 'Caveat' panel."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "Starts with bold 'Caveat'."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "Lead word and two short sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "Directly below the chart."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Word 'Caveat' conveys the kind; panel is neutral navy."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "Not a serious-consequence warning."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy panel."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Quarter labels beneath each column, values above."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent quarter and $M terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue category labels and white values on near-black."
+      }
+    },
+    "neutral": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "One 'Caveat' box."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "Starts with bold 'Caveat'."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "Lead word plus two short sentences."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "Below the revenue chart."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Word 'Caveat'; fill is pale grey."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "No icon."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "Not a serious-consequence warning."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on very light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Quarter labels under columns, values above."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms in subtitle and axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels and black values on white."
       }
     },
     "technical": {
       "cb-one": {
         "answer": "yes",
-        "evidence": "A single pale blue-grey box under the chart; no other callout."
+        "evidence": "One 'Caveat' box."
       },
       "cb-kind-first": {
         "answer": "yes",
-        "evidence": "The note opens with bold 'Caveat'."
+        "evidence": "Starts with bold 'Caveat'."
       },
       "cb-short": {
         "answer": "yes",
-        "evidence": "One-word lead and two short sentences."
+        "evidence": "Lead word and two short sentences."
       },
       "cb-beside-content": {
         "answer": "yes",
-        "evidence": "Box is immediately below the chart's category labels and spans the chart's width."
+        "evidence": "Below the chart it qualifies."
       },
       "cb-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The word 'Caveat' and the text say what the note is; the pale fill does not carry meaning."
+        "evidence": "Kind named by 'Caveat'; fill is pale blue-grey."
       },
       "cb-icon-with-words": {
-        "answer": "yes",
-        "evidence": "No icon appears, so nothing to fail."
+        "answer": "n/a",
+        "evidence": "No icon."
       },
       "cb-warning": {
-        "answer": "yes",
-        "evidence": "The note is a caveat about an estimate, not a serious-consequence warning."
+        "answer": "n/a",
+        "evidence": "Not a serious-consequence warning."
       },
       "cb-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on the very pale blue-grey fill is far above 4.5:1."
+        "evidence": "Dark navy text on pale blue-grey."
       },
-      "header-present": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold navy title 'Revenue rose every quarter to $59M in Q4 26' clearly labels the chart."
+        "evidence": "Quarter labels under columns, values above."
       },
-      "header-finding": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Bars rise every quarter to the dark blue 59 bar, which is the stated finding."
+        "evidence": "Consistent terms."
       },
-      "header-length": {
+      "label-horizontal": {
         "answer": "yes",
-        "evidence": "Nine words."
+        "evidence": "Labels horizontal."
       },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with 'Revenue rose every quarter'."
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short category names."
       },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' names measure, group, period and unit."
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns."
       },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Bar chart, not a C4 diagram; rule not applicable."
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle gives Group, revenue in $M and the Q1 25-Q4 26 period."
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
-      "header-contrast": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy title and slate subtitle and axis labels on the near-white background all clear 4.5:1."
+        "evidence": "Slate labels and dark values on near-white."
       }
     }
   }
