@@ -38,6 +38,7 @@ export function memoryDecks(start: () => doom.Doom, initial: ReadonlyMap<string,
   }
   const host: MemoryDecks = {
     account: "test-account",
+    sendFeedback: async () => ({ ok: true }),
     admit: async () => ({ ok: true }),
     decks,
     agentReads: {

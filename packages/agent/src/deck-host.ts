@@ -1,4 +1,4 @@
-import type { DeckId, DoomRefusal, SlideFormat, TabSelection } from "@airdesign/catalog"
+import type { DeckId, DoomRefusal, FeedbackResult, SlideFormat, TabSelection } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { NamedImages } from "./named-image.js"
@@ -39,6 +39,7 @@ export type Admitted = { readonly ok: true } | { readonly ok: false; readonly te
 
 export type DeckHost = {
   readonly account: string
+  readonly sendFeedback: (text: string, once: string) => Promise<FeedbackResult>
   readonly admit: (kind: "tool" | "deck") => Promise<Admitted>
   readonly agentReads: {
     readonly last: (deck: DeckId, agent: string) => Promise<doom.Rev | undefined>

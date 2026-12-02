@@ -4,9 +4,10 @@ dependencies:
   - apps/api/src/oauth
   - apps/api/src/platform
 public:
-  runtime: [account-route.ts, account.ts, admit.ts, caller-log.ts, session-cookie.ts]
+  runtime: [feedback.ts, linear-feedback.ts, account-route.ts, account.ts, admit.ts, caller-log.ts, session-cookie.ts]
   testing: [testing/read-sign-in-mail.ts]
 owns_tables:
+  - session.feedback
   - session.account
   - session.access
   - session.code

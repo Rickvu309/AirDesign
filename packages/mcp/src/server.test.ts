@@ -71,7 +71,7 @@ describe("createServer", () => {
     expect(remotes).toEqual([{ type: "streamable-http", url: "https://studio.example/mcp" }])
   })
 
-  it("lists six tools", async () => {
+  it("lists seven tools", async () => {
     const projected = projectTools(catalog)
     await withClient(sessionFor(), memoryDecks(started), async (client) => {
       const { tools } = await client.listTools()
@@ -80,6 +80,7 @@ describe("createServer", () => {
         "airdesign_get_app_state",
         "airdesign_get_style",
         "airdesign_read_skill",
+        "airdesign_send_feedback",
         "airdesign_stop_run",
         "airdesign_undo_run",
       ])

@@ -23,6 +23,8 @@ import {
 } from "@airdesign/catalog"
 import { acceptCode, acceptLink, findAccess, issueMail, openSmokeSession } from "./account/account.js"
 import { agentKey, airaName } from "./oauth/agent-key.js"
+import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
+import type { FeedbackSender } from "./account/linear-feedback.js"
 import { accountRouteList } from "./account/account-route.js"
 import { admitCaller } from "./account/caller-log.js"
 import { accountCookie, clearSessionCookie, keptSeconds, signedInCookies } from "./account/session-cookie.js"
@@ -59,6 +61,7 @@ export type ApiOptions = {
   readonly session: Sql
   readonly deck: Sql
   readonly listen: DeckListen
+  readonly forwardFeedback?: FeedbackSender
   readonly send: Sender
   readonly publicOrigin: string
   readonly siteOrigin: string
@@ -83,6 +86,7 @@ export type ApiOptions = {
 }
 
 type ServedOptions = ApiOptions & {
+  readonly reports: FeedbackReports
   readonly clients: ClientDocuments
   readonly fonts: FontSource
   readonly closing: Closing
@@ -405,6 +409,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         deckCreated: () =>
           options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
       }),
+      sendFeedback: (text, once) => options.reports.save(called.email, { text }, "agent", once),
       admit: (kind) => admitCaller(options.session, called.email, kind, at, called.agentKey),
     },
     {
@@ -467,6 +472,7 @@ export const routes: readonly Route[] = [
   { method: "any", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
   ...airaRouteList({ signedIn, answerSize, parsedJson, sendJson }),
   airaUsageRoute({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
+  feedbackHttp({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
   ...creditsRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
   { method: "POST", path: oauthRoutes.register.path, serve: registerRoute },
   ...oauthConsentRoutes({ signedIn, readJson, sendJson }),
@@ -536,6 +542,12 @@ async function handle(context: Context): Promise<void> {
 export function createApi(given: ApiOptions): Server {
   const options: ServedOptions = {
     ...given,
+    reports: new FeedbackReports({
+      db: given.session,
+      commit: given.commit ?? "unknown",
+      now: given.now ?? Date.now,
+      ...(given.forwardFeedback && { send: given.forwardFeedback }),
+    }),
     clients: new ClientDocuments(given.clientNet),
     fonts: given.fonts ?? new FontSource(given.originals),
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
@@ -551,7 +563,15 @@ export function createApi(given: ApiOptions): Server {
   const now = options.now ?? Date.now
   const mint = options.mint ?? randomUUID
   void options.listen.open().catch(() => undefined)
-  return createServer((req, res) => {
+  const server = createServer((req, res) => {
     void handle({ options, now, mint, req, res })
   })
+  if (given.forwardFeedback) {
+    server.once("listening", () => {
+      options.reports.retry()
+      const interval = setInterval(() => options.reports.retry(), 30_000).unref()
+      server.once("close", () => clearInterval(interval))
+    })
+  }
+  return server
 }

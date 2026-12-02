@@ -1,6 +1,7 @@
 import * as z from "zod/v4"
 
 import { advertisedSchema } from "./advertised-schema.js"
+import { readFeedbackText } from "./feedback.js"
 import { readExecute } from "./execute-wire.js"
 import { inputRefusal, readInput } from "./wire.js"
 import { readAppState } from "./read-wire.js"
@@ -40,6 +41,14 @@ export type AgentTool<Op extends string = AgentOp> = {
 }
 
 export const catalog = {
+  send_feedback: {
+    title: "Send feedback",
+    kind: "command",
+    runsOn: "server",
+    openWorld: true,
+    read: readFeedbackText,
+    description: "Send feedback when the person asks or a fault blocks you.",
+  },
   stop_run: {
     title: "Finish run",
     idempotent: true,
