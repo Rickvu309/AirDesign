@@ -40,7 +40,7 @@ export function builtSite(repo) {
   const partial = `${cached}.partial-${String(process.pid)}`
   rmSync(partial, { recursive: true, force: true })
   mkdirSync(path.dirname(cached), { recursive: true })
-  execFileSync("pnpm", ["exec", "astro", "build", "--outDir", partial], {
+  execFileSync("pnpm", ["exec", "astro", "build", "--mode", "test", "--outDir", partial], {
     cwd: path.join(repo, "apps/site"),
     stdio: ["ignore", "pipe", "pipe"],
     maxBuffer: 1 << 28,

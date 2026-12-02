@@ -58,6 +58,26 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon-art.svg" />
     {serializedStructuredData && <script type="application/ld+json" set:html={serializedStructuredData} />}
+    <script>
+      const key = import.meta.env.PUBLIC_POSTHOG_KEY
+      if (import.meta.env.PROD && import.meta.env.MODE === "production" && key) {
+        void import("posthog-js").then(({ default: posthog }) => {
+          posthog.init(key, {
+            persistence: "memory",
+            autocapture: false,
+            capture_pageview: true,
+            capture_pageleave: false,
+            save_referrer: true,
+            disable_session_recording: true,
+            disable_surveys: true,
+            disable_external_dependency_loading: true,
+            advanced_disable_flags: true,
+            person_profiles: "identified_only",
+            before_send: (event) => (event?.event === "$pageview" ? event : null),
+          })
+        })
+      }
+    </script>
   </head>
   <body>
     <slot />
