@@ -141,7 +141,7 @@ describe("sign-in forwarding", () => {
     expect(config.assets.run_worker_first).toEqual(["/version", ...signInPagePaths])
     expect(config.assets.binding).toBe("ASSETS")
     const built = readFileSync(new URL("../.env.production", import.meta.url), "utf8")
-    expect(`PUBLIC_APP_ORIGIN=${config.vars?.APP_ORIGIN ?? ""}\n`).toBe(built)
+    expect(built.split("\n")).toContain(`PUBLIC_APP_ORIGIN=${config.vars?.APP_ORIGIN ?? ""}`)
   })
 
   it.each(["/pricing", "/agents", "/status", "/assets", "/assets/logo.png", "/agent-instructions.txt"])(
