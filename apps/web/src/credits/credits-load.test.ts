@@ -9,7 +9,7 @@ const response =
 
 describe("credits requests", () => {
   it("loads stored credits and rejects malformed amounts", async () => {
-    expect(await loadCredits(response({ ok: true, credits }))).toEqual({ kind: "credits", credits })
+    expect(await loadCredits(response({ ok: true, credits }))).toEqual({ kind: "credits", credits, waitlisted: false })
     expect(await loadCredits(response({ ok: true, credits: { ...credits, cents: -1 } }))).toEqual({
       kind: "unavailable",
     })

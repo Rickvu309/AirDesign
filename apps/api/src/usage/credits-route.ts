@@ -1,7 +1,7 @@
 import { creditsRoutes, readAutoReset, readCreditReset, readNoFields } from "@airdesign/catalog"
 import { sessionBody, type AccountHttp, type AccountVisit } from "../account/account-route.js"
 import { withAddress } from "../account/account.js"
-import { readCredits, resetCredits, setAutoReset } from "./credits.js"
+import { joinCreditsWaitlist, readCredits, resetCredits, setAutoReset } from "./credits.js"
 
 type CreditsVisit = AccountVisit & { readonly now: () => number }
 
@@ -33,15 +33,18 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
           http.sendJson(visit.res, 400, parsed)
           return
         }
-        http.sendJson(visit.res, 200, { ok: true, credits: await setAutoReset(db, session.email, parsed.enabled) })
+        http.sendJson(visit.res, 200, { ok: true, ...(await setAutoReset(db, session.email, parsed.enabled)) })
       } else {
         const parsed = readNoFields(body)
         if (!parsed.ok) {
           http.sendJson(visit.res, 400, parsed)
           return
         }
-        const credits = await withAddress(db, session.email, (client) => readCredits(client, session.email))
-        http.sendJson(visit.res, 200, { ok: true, credits })
+        const result =
+          name === "waitlist"
+            ? await joinCreditsWaitlist(db, session.email)
+            : await withAddress(db, session.email, (client) => readCredits(client, session.email))
+        http.sendJson(visit.res, 200, { ok: true, ...result })
       }
     },
   }))

@@ -38,5 +38,6 @@ export function readAutoReset(raw: unknown) {
 export const creditsRoutes = {
   read: { path: "/aira/credits", method: "POST", read: readNoFields },
   reset: { path: "/aira/credits/reset", method: "POST", read: readCreditReset },
+  waitlist: { path: "/aira/credits/waitlist", method: "POST", read: readNoFields },
   autoReset: { path: "/aira/credits/auto-reset", method: "POST", read: readAutoReset },
 } as const
