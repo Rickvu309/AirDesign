@@ -1,0 +1,128 @@
+{
+  "name": "survival-curve",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Report a time-to-event endpoint as the estimated share still event-free, or the cumulative share with the event, over follow-up, with the number at risk by group.",
+  "references": [
+    {
+      "title": "Morris et al., KMunicate, Figure 1",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/de9f/6773317/64a17458bad3/bmjopen-2019-030215f01.jpg",
+      "what was measured": "Example using trial data, two groups. The y range spans about y=8–431 and the last at-risk baseline is near y=561. Measured 423 / 553 on the source figure or page (76.5%).",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bristol Myers Squibb, CheckMate 649, public ODAC slides",
+      "url": "https://www.fda.gov/media/182208/download",
+      "what was measured": "CG-14, primary endpoint panel at left. Plot from the 100% tick to zero, followed by the two at-risk rows. Public sponsor chart, measured in place. Measured 183 / 258 on the source figure or page (70.9%).",
+      "page": 14
+    },
+    {
+      "title": "Janssen, AQUILA, public ODAC briefing document",
+      "url": "https://www.fda.gov/media/186528/download",
+      "what was measured": "Figure 10, overall survival. Plot from the 100% tick to zero and body through the last risk row. Public sponsor chart, measured in place. Measured 206 / 274 on the source figure or page (75.2%).",
+      "page": 29
+    }
+  ],
+  "rules": [
+    {
+      "id": "survival-curve-steps",
+      "rule": "Is each group’s estimate drawn as steps, not a smoothed line, with the share free of or experiencing the outcome on the vertical axis and time on the horizontal axis?",
+      "source": {
+        "id": "FIELD-jama-instructions-for-authors",
+        "section": "Table of Figure Requirements, Survival plot (“The curve should be drawn as a step function (not smoothed)”; proportion “represented on the y-axis”, time “represented on the x-axis”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "survival-curve-risk-rows",
+      "rule": "Are the numbers at risk shown under the time axis, one row per group, each count under its time tick?",
+      "source": {
+        "id": "W4-QUAN-TRIAL",
+        "section": "Recommendations, B) Kaplan Meier plot, 12 (“Plots should include numbers at risk over time under the time axis”); JAMA, Survival plot, agrees"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "survival-curve-scale",
+      "rule": "Is the vertical scale free of a cut-off that exaggerates the gap: a falling curve runs from 100% to 0, and a rising curve, used when events are few, starts at 0?",
+      "source": {
+        "id": "W4-QUAN-TRIAL",
+        "section": "Kaplan Meier plot, Figure 6 (“a cut-off at 0.70. This tends to deceptively exaggerate any treatment differences”), Figure 7 and recommendation 14 (“relatively low event rates should be displayed going up”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "survival-curve-uncertainty",
+      "rule": "When bands or bars show uncertainty along the curves, does the figure say what they are, confidence intervals or standard errors, and at what level?",
+      "source": {
+        "id": "W3R-PB-CUMMING-2007",
+        "section": "Rule 1 (“when showing error bars, always describe in the figure legends what they are”); Pocock et al. 2007 recommendation 15 and KMunicate Figure 5 show such intervals"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "survival-curve-group-identity",
+      "rule": "Can the reader match each curve to its group and risk row using a name or a line treatment in addition to hue?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "WCAG 2.2, 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "survival-curve-censor-key",
+      "rule": "When the curves carry censor marks, does a visible explanation distinguish them from event steps?",
+      "source": {
+        "id": "W4-QUAN-KM",
+        "section": "Introduction (censoring shown “as ticks on the lines” or in a table beneath the plot); explaining the marks is AirDesign convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "survival-curve-tail",
+      "rule": "Does the plot stop before the numbers at risk become very small, rather than running on into the last few people followed?",
+      "source": {
+        "id": "W4-QUAN-TRIAL",
+        "section": "Recommendations, B) Kaplan Meier plot, 13 (“The plot should not extend too far in time, to avoid the numbers at risk becoming unduly small”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1060 × 550 px for two groups and six risk times. Allow 280 px for the axis and risk labels (“Supportive care” is 178 px and “Treatment plus” 170 px in Geist at 24 px), 730 px for six aligned time columns and 50 px for edges. Allow 365 px for the probability scale and plot, 68 px below it for time labels and two 31 px count rows, leaving 55 px for heading or key; the plot share is then 365 / 495 = 74%. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two step curves with one time scale, a common endpoint, distinguishable group identifiers and two aligned risk rows."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to four groups and eight risk times in a 1280 × 680 px body. Give each group at least 31 px and reserve 92 px for time-axis labels and risk heading. At narrower widths, drop intermediate display ticks and their aligned tabulations together. Put extended at-risk, censor and event breakdowns on a companion slide when they make the body exceed 680 px."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap group names to two lines in the key or risk label gutter. Expand only the affected risk rows; use shorter, defined group labels if the rows exceed 680 px."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep the time and group row. Print “NA” for an unavailable risk count and define it. Break a curve where estimates are unavailable and avoid a continuation beyond the last supported estimate."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse unsorted times, a survival estimate that rises or a cumulative incidence that falls, or an unsupported extrapolation. Correct the estimates, or use a labelled time-to-event summary if the risk table cannot be supplied."
+    }
+  ],
+  "measures": [
+    {
+      "id": "survival-curve-plot-share",
+      "what": "Probability plot height as a share of the chart and risk-table height",
+      "how": "On a two-group figure, measure the height from the highest plotted probability tick to the lowest tick. Divide by the height from that highest tick to the baseline of the last at-risk row. Exclude title, top key and source line. Each further group adds a risk row of about 31 px, so the range applies to two groups.",
+      "min": 70,
+      "max": 77,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. Three two-arm figures with numbers at risk. The shorter clinical slide panel uses a proportionally deeper risk-table and time-label area."
+    }
+  ]
+}

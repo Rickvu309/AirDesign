@@ -1,0 +1,768 @@
+{
+  "block": "forest-plot",
+  "definition": "sha256:175d24662c581b32ff89312000756fb822ff713960b9e0f3e93b3353635f133f",
+  "checklist": "sha256:b531da388f8f59343c7dbbbb63130e27dc747eaf36ed007e59479f208fe4fced",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each study name on the left lines up with its square, whisker and 'HR (CI)' text on the same row."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "One horizontal axis with 0.5, 1, 2 evenly spaced (log) and labelled in hazard ratio values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Vertical reference line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Footnote says 'Whiskers show 95% confidence intervals'."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "'Favours treatment' left and 'Favours control' right under the axis."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Squares differ in size and the note says 'Square area shows weight'."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Rows run Aspen 2021 to Spruce 2025, by enrolment year, stated in the note."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Pooled estimate is a diamond below a divider rule, with 'random-effects, inverse-variance' in the note."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study names with year and column heads 'Study' and 'Hazard ratio' are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' appears in the title, column head and subtitle consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Study names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; rows are CI whiskers."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; 'Hazard ratio' spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white, grey footnote still above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Not an IBCS bar chart; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No IBCS variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values shown."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two decimals, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value text is dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Pooled hazard ratio of 0.84 favours treatment'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the pooled 0.84 favouring treatment, matching the diamond left of 1."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Pooled hazard ratio of 0.84'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: time to relapse, Northlake trial programme, Canada, 2021-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white pass AA."
+      }
+    },
+    "consulting": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Name, square-and-whisker and HR text sit on one row each."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Axis 0.5, 1, 2 equally spaced (log) with original values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Grey vertical line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note states 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "'Favours treatment' and 'Favours control' under the axis on correct sides."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Square sizes vary; note says square area shows weight."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Ordered 2021 to 2025, as the note says."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Diamond for pooled below a rule; method named in note."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study names and column heads clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short study names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey note above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-decimal values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value text dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states pooled 0.84 favours treatment, matching the diamond."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key figure 'Pooled hazard ratio of 0.84' first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives outcome, programme, Canada and 2021-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass AA."
+      }
+    },
+    "editorial": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each row pairs name, rust square with whisker and HR text at the same height."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Single axis 0.5, 1, 2 evenly spaced (log), original values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Vertical line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note: 'Whiskers show 95% confidence intervals'."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Favours treatment left, favours control right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Varying squares explained by 'Square area shows weight'."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Studies ordered by year 2021 to 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Pooled diamond set apart by a rule; random-effects, inverse-variance stated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study names and column heads are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, grey note still above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-decimal values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title gives the pooled 0.84 result shown by the diamond."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Pooled hazard ratio of 0.84'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has outcome, programme, Canada, 2021-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and warm grey subtitle on cream pass AA."
+      }
+    },
+    "midnight": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each study name aligns with its marker and HR text in one row."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Axis 0.5, 1, 2 evenly spaced (log) with original values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Thin vertical line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note states 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "'Favours treatment' and 'Favours control' on each side of the axis."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Note says square area shows weight; squares vary."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Rows run 2021 to 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Light blue diamond below a rule, method in note."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study and column labels are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey text on dark navy exceed 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-decimal values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value text on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states pooled 0.84 favours treatment, matching the diamond."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has outcome, programme, Canada, years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy pass AA."
+      }
+    },
+    "neutral": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Name, marker with whisker and HR text share each row."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Axis 0.5, 1, 2 evenly spaced (log), original values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Vertical reference line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note says whiskers show 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Favours treatment left, favours control right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Squares vary; 'Square area shows weight' stated."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Ordered by year 2021 to 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Diamond set apart by a rule, method stated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey note above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-decimal values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the pooled finding the diamond shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the pooled ratio."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names outcome, programme, Canada, 2021-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass AA."
+      }
+    },
+    "technical": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each study row has name, navy marker with whisker, and HR text aligned."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "Axis 0.5, 1, 2 evenly spaced (log) in original values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "Vertical line at 1."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note states 95% confidence intervals."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Both 'Favours treatment' and 'Favours control' labelled under axis."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Note says square area shows weight; squares vary."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Rows by year 2021 to 2025."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "Diamond for pooled below a rule, method named."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white pass 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars; not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks; not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart; not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-decimal values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states pooled 0.84 favours treatment, matching the diamond."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names outcome, programme, Canada, 2021-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white pass AA."
+      }
+    }
+  }
+}

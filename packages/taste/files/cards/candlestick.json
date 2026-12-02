@@ -1,0 +1,107 @@
+{
+  "name": "candlestick",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show how one instrument traded through successive periods by comparing the open, high, low and close in each.",
+  "references": [
+    {
+      "title": "StockCharts ChartSchool, Dow Jones Industrial Average daily chart",
+      "url": "https://436553459-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FERtrZrZOhufFzk6ZQO4B%2Fuploads%2FCPzEnmINaUOyIPu4L7Fz%2Fevwcandles1.png?alt=media&token=36b6a796-5c27-4c9a-8820-280ece688d79",
+      "what was measured": "Moving Averages figure. Filled body widths near x=437 and x=483, against the local candle centre pitch. Measured 6 / 7.67 on the source figure or page (78.2%)."
+    },
+    {
+      "title": "StockCharts ChartSchool, Exxon Mobil daily chart",
+      "url": "https://436553459-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FERtrZrZOhufFzk6ZQO4B%2Fuploads%2FnJRpExN87P4OOWzcpaQ6%2Fevwcandles2.png?alt=media&token=f3b43436-80a5-49cf-92b6-e71b725c6d47",
+      "what was measured": "Breakouts figure. Filled bodies near x=637 and x=658, three trading slots apart. Measured 6 / 7 on the source figure or page (85.7%)."
+    },
+    {
+      "title": "StockCharts ChartSchool, Abercrombie & Fitch daily chart",
+      "url": "https://436553459-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FERtrZrZOhufFzk6ZQO4B%2Fuploads%2FaBVczSbddfz5FYQc3HBm%2Fevwcandles4.png?alt=media&token=8de79099-251f-4505-89ef-6b2707bc0e62",
+      "what was measured": "Head and Shoulders figure. Filled bodies near x=282 and x=303, three trading slots apart. Measured 6 / 7 on the source figure or page (85.7%)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "candlestick-periods",
+      "rule": "Does the chart show one candle for each trading period, in time order along the time axis?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Change over time, Stock price (“Usually focused on day-to-day activity, these charts show opening/closing and hi/low points of each day”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "candlestick-price-range",
+      "rule": "Does each candle show the period’s high and low as a thin line and its open and close as a wider body, all on one price scale?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Change over time, Stock price (“show opening/closing and hi/low points”); body and shadow names from StockCharts, Introduction to Candlesticks, Formation of Candlestick Charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "candlestick-direction",
+      "rule": "Does one treatment, used across the whole chart, tell a period that closed above its open from one that closed below it?",
+      "source": {
+        "id": "W4R-A-STOCKCHARTS-INTRO",
+        "section": "Formation of Candlestick Charts (“If the stock closes higher than its opening price, a hollow candlestick is drawn”; lower, “a filled candlestick”). Field convention; no tier 1 text found"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "candlestick-direction-key",
+      "rule": "Can the reader tell which direction a candle represents from its shape, fill or a readable text cue without relying on hue alone?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "WCAG 2.2, 1.4.1 Use of Color; StockCharts’ hollow and filled bodies are such a non-hue cue"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "candlestick-series",
+      "rule": "Does the heading identify one instrument and the time axis state the period or trading cadence?",
+      "source": {
+        "id": "W4-QUAN-CL9",
+        "section": "Applied charts, which identify instrument and Daily cadence"
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 900 × 430 px. Allow 175 px for the price scale and inset (“US$ 1,234.56” is 145 px in Geist at 24 px), a 675 px plot and 50 px at the edges. Four date labels up to 151 px fit with endpoint insets. Reserve 290 px for price marks and 140 px for heading, dates, key and source. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show both trading periods left to right with one price scale. Draw an equal-open-and-close period as a horizontal mark at that price."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to 60 trading periods with at least 11 px per slot, including gaps. At the minimum width the 675 px plot fits 60 slots. Label dates at wider intervals than the candles."
+    },
+    {
+      "case": "Long names",
+      "expected": "Keep the ticker and currency visible. Wrap a long instrument name to two lines above the plot and add 34 px of height if needed."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep the missing trading slot, show a gap and disclose the gap. Refuse an incomplete OHLC tuple for that candle."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse unordered or duplicate periods, inverted OHLC ranges or excessive density. Use fewer periods, aggregate to a larger valid OHLC period, or use a closing-price line if close is all that is available."
+    }
+  ],
+  "measures": [
+    {
+      "id": "candlestick-body-to-pitch",
+      "what": "Candle body width relative to trading-slot pitch",
+      "how": "Divide the median body width of ordinary candles by the centre-to-centre distance of adjacent trading slots. Skip flat marks, gaps and overlaid annotations.",
+      "min": 78,
+      "max": 86,
+      "unit": "%",
+      "basis": "Measured, no published source. Bounds rounded outward from the displayed observations. Ratios are invariant under proportional fitting inside 1920 × 1080. Filled-body pixel widths were sampled in unoverlaid portions of the three charts. All three examples are from one publisher."
+    }
+  ]
+}

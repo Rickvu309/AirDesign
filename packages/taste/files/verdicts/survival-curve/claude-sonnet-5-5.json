@@ -1,0 +1,576 @@
+{
+  "block": "survival-curve",
+  "definition": "sha256:b3d6b87ed406593c764d536d157dc3738d6cdeef14f232a6dce96b3b1ff165a4",
+  "checklist": "sha256:e51f8c408be25d3ebb079cb7b95088ce5b38b74b4e6a340b5342072b67962180",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Both curves are right-angle steps; y axis in % relapse-free, x axis months."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Treatment and Control counts (188...35, 191...27) sit under ticks 0 to 36."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Falling curves on a full 100% to 0% axis."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands or bars are drawn, so nothing needs stating."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid blue Treatment versus dashed black Control, repeated in the risk table legend."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "Tick marks keyed by 'Censored' at the bottom left."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Stops at 36 months with 35 and 27 still at risk, not tiny."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis, group and risk labels name what they show."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Treatment', 'Control' and 'relapse-free' used consistently in title, legend and table."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Group names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey tick labels above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title gives 56% versus 39% at 36 months, matching curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens 'At 36 months, 56% stayed relapse-free'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: relapse-free survival, Northlake trial sites, Canada, 2022-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white pass AA."
+      }
+    },
+    "consulting": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Stepped curves, % on y, months on x."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Two rows of counts aligned under each tick."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Axis runs 100% to 0%."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands drawn."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid bright blue versus dashed black, matched in the risk table."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "'Censored' key with tick symbol at bottom."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Ends at 36 months with 35 and 27 at risk."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clearly name groups and axes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Treatment/Control wording consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short group names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey ticks about 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "56% versus 39% headline matches curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Time point and key result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass AA."
+      }
+    },
+    "editorial": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Stepped rust and black curves, % on y, months on x."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Two count rows under ticks 0 to 36."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Full 100% to 0% axis."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands drawn."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid rust versus dashed black, with the same line samples in the table."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "'Censored' key with tick."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Stops with 35 and 27 still at risk."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent Treatment/Control terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; warm grey ticks above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "56% versus 39% matches curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with time point and result."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and warm grey subtitle on cream pass AA."
+      }
+    },
+    "midnight": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Stepped curves, % on y, months on x."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Treatment and Control counts under each tick."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Axis 100% to 0%."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands drawn."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid light blue versus dashed white, matched in the table."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "'Censored' key with tick symbol."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Ends with 35 and 27 at risk."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark navy well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "56% versus 39% matches curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Time point and result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, sites, Canada, years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey on dark navy pass AA."
+      }
+    },
+    "neutral": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Stepped blue and black curves, % on y, months on x."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Two count rows aligned under ticks."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Full 100% to 0% axis."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands drawn."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid blue versus dashed black, same samples in the table."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "'Censored' key with tick."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Stops with 35 and 27 at risk."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey ticks above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "56% versus 39% matches curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Time point and result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass AA."
+      }
+    },
+    "technical": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Stepped navy and black curves, % on y, months on x."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Two count rows under ticks 0 to 36."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "Axis 100% to 0%."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "yes",
+        "evidence": "No bands drawn."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Solid navy versus dashed black, matched in the table."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "'Censored' key with tick."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "Ends with 35 and 27 still at risk."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on near-white above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "56% versus 39% matches curve ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Time point and result first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white pass AA."
+      }
+    }
+  }
+}

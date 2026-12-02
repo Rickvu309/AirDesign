@@ -6,6 +6,7 @@ import { bubbleMap } from "../bubble-map.js"
 import { bumpChart } from "../bump-chart.js"
 import { butterfly } from "../butterfly.js"
 import { calendarHeatMap } from "../calendar-heat-map.js"
+import { candlestick } from "../candlestick.js"
 import { cohortTable } from "../cohort-table.js"
 import { column } from "../column.js"
 import { columnWithLine } from "../column-with-line.js"
@@ -17,6 +18,7 @@ import { dotPlot } from "../dot-plot.js"
 import { errorBarChart } from "../error-bar-chart.js"
 import { fanChart } from "../fan-chart.js"
 import { financialTable } from "../financial-table.js"
+import { forestPlot } from "../forest-plot.js"
 import { gauge } from "../gauge.js"
 import { heatMap } from "../heat-map.js"
 import { histogram } from "../histogram.js"
@@ -42,6 +44,7 @@ import { smallMultiples } from "../small-multiples.js"
 import { sparklineTable } from "../sparkline-table.js"
 import { stackedColumn } from "../stacked-column.js"
 import { statStrip } from "../stat-strip.js"
+import { survivalCurve } from "../survival-curve.js"
 import { table } from "../table.js"
 import { targetAgainstActual } from "../target-against-actual.js"
 import { tornado } from "../tornado.js"
@@ -60,6 +63,7 @@ export const prove = [
   bumpChart,
   butterfly,
   calendarHeatMap,
+  candlestick,
   cohortTable,
   column,
   columnWithLine,
@@ -71,6 +75,7 @@ export const prove = [
   errorBarChart,
   fanChart,
   financialTable,
+  forestPlot,
   gauge,
   heatMap,
   histogram,
@@ -96,6 +101,7 @@ export const prove = [
   sparklineTable,
   stackedColumn,
   statStrip,
+  survivalCurve,
   table,
   targetAgainstActual,
   tornado,
