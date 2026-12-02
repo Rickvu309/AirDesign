@@ -1,551 +1,911 @@
 {
   "block": "benchmark-table",
-  "definition": "sha256:6ce785da0e83f93a9e1cfcd0323ea639c2bdda25cde317326661a86ea4f2170c",
-  "checklist": "sha256:4c400a41a7b3de71eea1259025403584e26c2fd1754e30f4a96c7e3f9133fe74",
+  "definition": "sha256:03315fd7eaeda7f11beb78cb641cddb8b3a6d94dd88eea3f416836cfe03dd420",
+  "checklist": "sha256:a3cb90b6160851595dfc53fbab1d7d4c3f78557483db3e7ba2bf45dd2c296c67",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "bench-reference-drawn": {
         "answer": "yes",
-        "evidence": "Each of the two measures has one thin vertical line (x about 1135 for visits, x about 1737 for cost) that all seven bars run up against."
+        "evidence": "Both measures show a thin dark vertical line (x about 1135 and 1737) that every bar can be read against."
       },
       "bench-reference-named": {
         "answer": "yes",
-        "evidence": "Column heads carry 'England average 4.6' and 'England average 34', each with a small tick key, so both the standard and its value are written on the block."
+        "evidence": "Labels 'England average 4.6' and 'England average 34' sit above each reference line."
       },
       "bench-reference-spans": {
         "answer": "yes",
-        "evidence": "Both lines start at the header rule (y about 378) and run past the London row to y about 816, so every one of the seven rows is crossed."
+        "evidence": "Each line runs from the header rule down past the London row, the full height of all seven item rows."
       },
       "bench-one-scale": {
         "answer": "yes",
-        "evidence": "All bars start at the same left edge (x 758 and x 1341); lengths are proportional (5.4 gives 443 px, 3.9 gives 320 px, about 82 px per visit) and the 4.6 line sits at the Midlands bar end; no bar is cut off."
+        "evidence": "All bars start at one left edge per measure (x 758, x 1341) and lengths match values: 4.6 ends at the line, 5.4 is longest, none clipped."
       },
       "bench-bars-in-rows": {
         "answer": "yes",
-        "evidence": "Each bar is centred on its row (North East name, 5.4, bar and 36 all at y about 407) and the hairlines separate the rows."
+        "evidence": "Each bar is level with its region name and its figure on the same row, with rules between rows."
       },
       "bench-order": {
         "answer": "yes",
-        "evidence": "Rows run 5.4, 5.1, 4.9, 4.6, 4.4, 4.2, 3.9, which is descending by the lead measure (GP visits per person), not random."
+        "evidence": "Rows run 5.4 down to 3.9 in GP visits per person, the measure the title is about."
       },
       "bench-focus": {
         "answer": "yes",
-        "evidence": "Only the North East bars are blue and its name is bold; the other six rows are all one light grey."
+        "evidence": "Only North East (the title subject) is blue and bold; every other bar is the same light grey."
       },
       "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "The standard is drawn as a vertical line, not as a row, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "The standard is drawn as a line, not as its own row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region, 'GP visits per person, 2025', 'Cost per visit, £' and 'England average' each name a plain thing, and the tick key sits beside the average text so the vertical line reads as the average."
+        "evidence": "Region names (North East, Yorkshire, London) and column headers 'GP visits per person, 2025' and 'Cost per visit, £' name what each label refers to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The block uses plain terms (visits per person, cost per visit, England average) and no other text on the image uses a different term for them."
+        "evidence": "Title says 'GP visits per person' and the column header repeats the same term."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every header, row name and figure is set horizontally; nothing is rotated."
+        "evidence": "All region and header labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category name is 'South West', which fits its column whole; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No category name is long; the longest is 'South West'."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Row names and headers are set in a humanist sans serif (no serifs on 'North East', 'Yorkshire')."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; labels are sans serif anyway but the rule is scoped to that kind."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'GP' appears, a standard abbreviation; no label has been shortened into a new abbreviation."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only 'GP' appears, a common term in the title."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured: row names and 'England average' text are about 14.4:1 on white, the muted slate headers about 6.4:1, above 4.5:1."
+        "evidence": "Dark text on white, and slate-grey header and value text read clearly on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'North East has the most GP visits per person' above the table."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding visible in the exhibit: North East has the longest top bar at 5.4."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 9 words in any case)."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle under the title; measure and year sit in the column headers."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Every figure in the visits column ends at x about 749 and every figure in the cost column ends at x about 1333, a shared right edge."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table (figures here do share a right edge before their bars)."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names and the 'Region' head all start at x 120, left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The visits column is all one decimal (5.4 to 3.9) and the cost column is all whole numbers (31 to 38)."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No value is below one; every decimal is 3.9 or higher."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table; no decimal below one appears."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; there is no blank row or empty column between data."
+        "evidence": "Rows are separated by thin rules and padding, with no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "All 14 cells have a figure, so there is no missing value to mark."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit and no value is missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Measured: figures are slate at about 6.4:1 on white and row names about 14.4:1, both above 4.5:1."
+        "evidence": "Region names dark on white; grey figures (5.1, 4.9) are still clearly legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; values sit left of the bars and none is negative."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns and not IBCS."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS and no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; values are two digits or less anyway."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Figures are dark or mid grey on white, readable."
       }
     },
     "consulting": {
       "bench-reference-drawn": {
         "answer": "yes",
-        "evidence": "One thin vertical line per measure (about x 1135 and x 1737) is drawn through all seven rows for the bars to be read against."
+        "evidence": "A thin dark vertical line per measure crosses all bars at x about 1135 and 1737."
       },
       "bench-reference-named": {
         "answer": "yes",
-        "evidence": "'England average 4.6' and 'England average 34' appear under the two column heads, each beside a small tick key."
+        "evidence": "'England average 4.6' and 'England average 34' are written beside each line's header."
       },
       "bench-reference-spans": {
         "answer": "yes",
-        "evidence": "The lines run from the header rule (y about 378) down past the London row to y about 821, covering every row."
+        "evidence": "Line runs from the header rule to below the London row, covering all seven rows."
       },
       "bench-one-scale": {
         "answer": "yes",
-        "evidence": "Bars share a start edge at x 758 and x 1341 with proportional lengths (about 82 px per visit, 11.7 px per pound); the 4.6 and 34 lines land on the Midlands bars; nothing is clipped."
+        "evidence": "Bars share a left baseline per measure and lengths are proportional (4.6 ends at the line, 36 and 38 beyond 34); none clipped."
       },
       "bench-bars-in-rows": {
         "answer": "yes",
-        "evidence": "Name, figure and bar share one baseline band per row (North East at y about 408, London at y about 790)."
+        "evidence": "Each bar is level with the region name and figure in its own ruled row."
       },
       "bench-order": {
         "answer": "yes",
-        "evidence": "Visits fall 5.4, 5.1, 4.9, 4.6, 4.4, 4.2, 3.9 down the rows, so the table is ranked by the first measure."
+        "evidence": "Rows descend 5.4 to 3.9 on GP visits per person, the title's measure."
       },
       "bench-focus": {
         "answer": "yes",
-        "evidence": "Only North East gets the saturated blue bars and bold name; all other rows are the same pale grey."
+        "evidence": "Only North East is bright blue and bold; the other six bars are one neutral grey."
       },
       "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "The average is a line, not a row, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "The standard is a line, not a row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers say what each column measures and the 'England average' key sits right under the head, so each label points at a clear thing."
+        "evidence": "Region names and the measure headers clearly name what each column and row shows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms are plain (visits per person, cost per visit, average) and nothing else on the image names them differently."
+        "evidence": "'GP visits per person' in title matches the column header wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including column heads, runs horizontally."
+        "evidence": "All labels are horizontal text."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long; 'South West' is the widest and shows in full."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names and heads are set in a clean grotesque sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'GP' is the only abbreviation and is standard; none was made up to fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured: dark navy names and average text about 17.4:1 on white, grey headers about 5.8:1, above 4.5:1."
+        "evidence": "Dark navy and grey text on white are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'North East has the most GP visits per person'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the top bar shows (North East 5.4 highest)."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Figures in each column end at the same x (about 749 for visits, about 1333 for cost)."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names are flush left at x 120, matching the 'Region' head."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "Visits are all to one decimal place; costs are all whole numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No figure is under one, so no leading zero is missing."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules and padding separate rows; there are no empty spacer rows or columns."
+        "evidence": "Spacing is by row padding and hairlines; no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "Every cell holds a value, so nothing needs an em dash."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; no missing value."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Measured: grey figures about 5.8:1 and names about 17.4:1 on white, both pass 4.5:1."
+        "evidence": "Region names near-black; grey figures such as 5.1 remain legible on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negative values."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value figures are dark or mid grey on white."
       }
     },
     "editorial": {
       "bench-reference-drawn": {
         "answer": "yes",
-        "evidence": "A thin vertical line per measure (about x 1135 and x 1737) runs through the rows on the cream background, one standard per measure."
+        "evidence": "Thin dark vertical line per measure at x about 1135 and 1737 crosses every bar."
       },
       "bench-reference-named": {
         "answer": "yes",
-        "evidence": "'England average 4.6' and 'England average 34' are written under the column heads with a tick key."
+        "evidence": "'England average 4.6' and 'England average 34' label the lines."
       },
       "bench-reference-spans": {
         "answer": "yes",
-        "evidence": "Both lines run from the header rule (y about 378) to below the London row (y about 827), the full height of the seven rows."
+        "evidence": "Lines run from the header rule to just below the London row, across all seven rows."
       },
       "bench-one-scale": {
         "answer": "yes",
-        "evidence": "Bars begin at the same x (758 and 1341) and scale evenly (5.4 is 443 px, 3.9 is 320 px); the reference lines sit on the 4.6 and 34 bar ends; no clipped bar."
+        "evidence": "Bars share a baseline per measure and lengths track values, with the 4.6 bar ending on the line; none clipped."
       },
       "bench-bars-in-rows": {
         "answer": "yes",
-        "evidence": "Each bar is level with its region name and both figures (North East at y about 410, London at y about 795)."
+        "evidence": "Every bar sits level with its region name and figure within a ruled row."
       },
       "bench-order": {
         "answer": "yes",
-        "evidence": "Rows are in descending order of the first measure, 5.4 down to 3.9."
+        "evidence": "Rows run 5.4 down to 3.9 in GP visits per person, matching the title."
       },
       "bench-focus": {
         "answer": "yes",
-        "evidence": "Only North East is rust-orange with a bold name; every other bar is the same beige-grey."
+        "evidence": "Only North East is rust-coloured and bold; all others are one warm grey."
       },
       "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "The standard is a line, not its own row, so this does not apply."
+        "answer": "n/a",
+        "evidence": "Standard is drawn as a line, not a row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column heads and the 'England average' key say plainly what each column and line stand for."
+        "evidence": "Region names and column headers name each row and measure."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms throughout (visits per person, cost per visit, England average); no clashing term elsewhere."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No label is rotated; all text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; 'South West' fits whole."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Region names and heads are in a sans serif, with no serifs visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard 'GP' appears; no invented abbreviation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Measured on cream: names and average text about 15.4:1, brown-grey headers about 6.0:1, above 4.5:1."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Visits figures all end at x about 749 and cost figures at x about 1333."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names and the head are flush left at x 120."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Visits use one decimal throughout; costs are whole numbers throughout."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one is shown."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Only hairlines and row padding; no blank spacer row or column."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No cell is empty, so no em dash is needed."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Measured: brown-grey figures about 6.0:1 and dark names about 15.4:1 on cream, both above 4.5:1."
-      }
-    },
-    "midnight": {
-      "bench-reference-drawn": {
-        "answer": "yes",
-        "evidence": "A light thin vertical line for each measure (about x 1135 and x 1737) is visible over the dark rows and the bars, one standard per measure."
-      },
-      "bench-reference-named": {
-        "answer": "yes",
-        "evidence": "'England average 4.6' and 'England average 34' are set in white under the column heads next to a tick key."
-      },
-      "bench-reference-spans": {
-        "answer": "yes",
-        "evidence": "The lines start at the white header rule (y about 378) and stop below London (y about 827), spanning all seven rows."
-      },
-      "bench-one-scale": {
-        "answer": "yes",
-        "evidence": "Bars start at x 758 and x 1341 with even scaling (82 px per visit, 11.7 px per pound); the average lines meet the Midlands bars; no bar is clipped."
-      },
-      "bench-bars-in-rows": {
-        "answer": "yes",
-        "evidence": "Names, figures and bars share each row band (North East y about 410, London y about 795)."
-      },
-      "bench-order": {
-        "answer": "yes",
-        "evidence": "Rows go from 5.4 down to 3.9, ranked by GP visits per person."
-      },
-      "bench-focus": {
-        "answer": "yes",
-        "evidence": "Only North East is light blue with a bold white name; all other bars are the same dark slate."
-      },
-      "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "The standard is a vertical line, not a row; the rule does not apply."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Heads and the 'England average' key make clear what each column and line mean."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Wording is plain and consistent (visits per person, cost per visit, England average)."
+        "evidence": "Title and column header both say 'GP visits per person'."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category; 'South West' shows in full."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a modern sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'GP' is a standard abbreviation and nothing else is abbreviated."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on dark navy: white-ish names and average text about 16.7:1, grey-blue headers about 7.4:1, above 4.5:1."
+        "evidence": "Near-black labels on cream; brown-grey headers still readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states that North East has the most visits, which the top bar shows."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Figures in each column share a right edge (x about 749 and x about 1333)."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names start at x 120, left-aligned under the 'Region' head."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "Visits to one decimal throughout; costs as whole numbers throughout."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No value is below one."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are divided by faint hairlines and padding, with no spacer row or empty column."
+        "evidence": "Rows separated by hairlines and padding, no empty spacer rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "Every cell is filled, so there is no missing value."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; nothing missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Measured: grey-blue figures about 7.4:1 and bright names about 16.7:1 on the navy, both pass 4.5:1."
+        "evidence": "Dark names on cream; the lighter grey figures (5.1, 4.9) are still legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-brown figures read on cream background."
+      }
+    },
+    "midnight": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "A thin light vertical line per measure crosses the bars at x about 1135 and 1737."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "'England average 4.6' and 'England average 34' appear beside each line."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "Line extends from the header rule below the London row, covering all rows."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Bars share a left baseline per measure with proportional lengths; none clipped."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Each bar is level with its name and figure in a ruled row."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "Rows descend 5.4 to 3.9 on GP visits per person, as the title concerns."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Only North East has a light-blue bar and bold name; all other bars are one dark grey."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "Standard is a line, not a row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names and measure headers identify each row and column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and header both use 'GP visits per person'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey text on near-black navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states North East has the most visits, matching the longest bar."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding separate rows; no empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; nothing missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy; grey figures remain clearly legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey figures on dark navy."
       }
     },
     "neutral": {
       "bench-reference-drawn": {
         "answer": "yes",
-        "evidence": "One thin vertical standard line per measure (about x 1135 and x 1737) crosses the rows for the bars to be read against."
+        "evidence": "A thin dark vertical line per measure crosses every bar."
       },
       "bench-reference-named": {
         "answer": "yes",
-        "evidence": "'England average 4.6' and 'England average 34' are written below the column heads with a tick key."
+        "evidence": "'England average 4.6' and 'England average 34' name the lines."
       },
       "bench-reference-spans": {
         "answer": "yes",
-        "evidence": "The lines run from the header rule (y about 377) through every row to below London (y about 817)."
+        "evidence": "Lines run from the header rule to below London, spanning all seven rows."
       },
       "bench-one-scale": {
         "answer": "yes",
-        "evidence": "Same left start for all bars (x 758 and x 1341) and linear lengths; the lines fall on the 4.6 and 34 bars' ends; no broken or clipped bar."
+        "evidence": "Common left baseline per measure, lengths proportional, none clipped."
       },
       "bench-bars-in-rows": {
         "answer": "yes",
-        "evidence": "Each bar is level with its region name and its figures (North East at y about 408, London at y about 785)."
+        "evidence": "Each bar level with its region name and figure in its ruled row."
       },
       "bench-order": {
         "answer": "yes",
-        "evidence": "Rows descend 5.4, 5.1, 4.9, 4.6, 4.4, 4.2, 3.9 by the lead measure."
+        "evidence": "Descending 5.4 to 3.9 on GP visits per person, as in the title."
       },
       "bench-focus": {
         "answer": "yes",
-        "evidence": "Only North East is royal blue with a bold name; the six other rows are the same light grey."
+        "evidence": "Only North East is blue and bold; other bars all light grey."
       },
       "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "No standard row is drawn, since the average is a line, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Standard is a line, not a row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heads such as 'GP visits per person, 2025' and the 'England average' key leave no doubt what is named."
+        "evidence": "Region names and measure headers are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording used consistently; no second term for the same thing appears."
+        "evidence": "Title and header both say 'GP visits per person'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is set horizontally."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short; 'South West' is whole."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Neo-grotesque sans serif for all labels."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'GP', a standard term, appears; no new abbreviation."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on white: names and average text about 17.6:1, grey headers about 6.0:1, above 4.5:1."
+        "evidence": "Near-black and mid-grey text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the longest bar shows."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Figures in both columns end at one x (about 749 and about 1333)."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names are left-aligned at x 120."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal in the visits column, whole numbers in the cost column."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal under one shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and padding only; no empty row or column inserted."
+        "evidence": "Hairlines and padding only; no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No cell is blank, so no em dash is needed."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; nothing missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Measured: figures about 6.0:1 and names about 17.6:1 on white, both above 4.5:1."
+        "evidence": "Dark names on white; grey figures legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey figures readable on white."
       }
     },
     "technical": {
       "bench-reference-drawn": {
         "answer": "yes",
-        "evidence": "A thin vertical line per measure (about x 1135 and x 1737) is drawn across the rows for each column's bars."
+        "evidence": "A thin dark vertical line per measure crosses all bars."
       },
       "bench-reference-named": {
         "answer": "yes",
-        "evidence": "'England average 4.6' and 'England average 34' sit under the column heads with a tick key."
+        "evidence": "'England average 4.6' and 'England average 34' label the lines."
       },
       "bench-reference-spans": {
         "answer": "yes",
-        "evidence": "Both lines begin at the header rule (y about 375) and end below the London row (y about 795), so all seven rows are crossed."
+        "evidence": "Lines run from the header rule to below London, over all seven rows."
       },
       "bench-one-scale": {
         "answer": "yes",
-        "evidence": "All bars start at x 758 or x 1341 and are drawn to scale (443 px for 5.4, 320 px for 3.9); the average lines match the 4.6 and 34 bars; nothing is clipped."
+        "evidence": "Shared left baseline per measure, proportional lengths, none clipped."
       },
       "bench-bars-in-rows": {
         "answer": "yes",
-        "evidence": "Each row's bar is level with its name and figure (North East at y about 404, London at y about 764), with tighter rows than the other styles but still aligned."
+        "evidence": "Each bar level with its name and figure in its own ruled row."
       },
       "bench-order": {
         "answer": "yes",
-        "evidence": "Rows are ranked by the first measure, 5.4 down to 3.9."
+        "evidence": "Descending 5.4 to 3.9 on the title's measure."
       },
       "bench-focus": {
         "answer": "yes",
-        "evidence": "Only North East is dark blue with a bold name; every other bar is the same blue-grey."
+        "evidence": "Only North East is dark blue and bold; the rest are one grey."
       },
       "bench-reference-row-apart": {
-        "answer": "yes",
-        "evidence": "The average is a line, not a row, so the rule is not in play."
+        "answer": "n/a",
+        "evidence": "Standard is a line, not a row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column heads and the 'England average' key name each thing plainly."
+        "evidence": "Region names and measure headers are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is plain and uniform across heads and key."
+        "evidence": "Title and header both say 'GP visits per person'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text anywhere; all labels are horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name; every name shows complete."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif (Inter-like)."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'GP' appears, a standard abbreviation, and nothing was invented to fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on the pale blue-white background: names and average text about 15.9:1, slate headers about 7.2:1, above 4.5:1."
+        "evidence": "Dark navy and slate text on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states that North East has the most visits, matching the top bar."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Visits figures end at x about 749 and cost figures at x about 1333, a shared right edge in each column."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Region names and the head are left-aligned at x 120."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "Visits all have one decimal; costs are all whole numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one is shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairlines and padding separate rows; no blank spacer row or column."
+        "evidence": "Hairlines and padding only; no empty spacer rows."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells hold a figure, so no missing value."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; nothing missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Measured: slate figures about 7.2:1 and dark names about 15.9:1 on the pale background, both above 4.5:1."
+        "evidence": "Dark text on near-white; slate figures legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate figures readable on near-white."
       }
     }
   }

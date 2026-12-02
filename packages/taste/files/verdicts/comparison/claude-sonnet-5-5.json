@@ -1,12 +1,12 @@
 {
   "block": "comparison",
-  "definition": "sha256:dab3a757924b92aa44531790621d5ca60ab862197c8743ec68e6136fd2bd9163",
-  "checklist": "sha256:ad990bbecf28f339f170b125fa02e883875257e160ba87d596cce54d535eac7e",
+  "definition": "sha256:f47c3da4290c914fc43d5480ff3139507761ca40f4166baf427a76cd88aff9dd",
+  "checklist": "sha256:e6dfe6fa9b2efbe8d2a8d64118e18e4b57d2cb95556eaa493061c0284f276689",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "comparison-subject-count": {
@@ -15,193 +15,193 @@
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Each column opens with a bold heading ('Build', 'Buy') above its bullets."
+        "evidence": "Each column opens with a heading, 'Build' and 'Buy', above its bullets."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns run time, cost, roadmap in that order: 'Takes 14 / 5 months', 'Costs $6.2M / $8.9M over three years', roadmap in house / with the vendor."
+        "evidence": "Both list time, cost over three years, then roadmap in the same order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two columns sit on one grid with equal width and the same left edges for bullets; no free-standing cards."
+        "evidence": "Two equal-width columns on one grid, same left edges and row positions."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each column is a top rule, a heading and three bullets; neither has an extra box or picture."
+        "evidence": "Both columns have a top rule, heading and three bullets; no extra elements."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Both top rules sit at y about 281 and both headings share one baseline, so the first bullets start level."
+        "evidence": "Both headings sit at the same height under rules at the same top edge, so first bullets are level."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the Build column's top rule is the blue accent; Buy's rule is thin grey."
+        "evidence": "Only the Build column (the one the title favours) has the blue top rule; Buy's rule is grey."
       },
       "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "This is a two-option Build versus Buy comparison, not a current-versus-proposed variant; the rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the columns carry their own headings, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are one word each."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears, nothing to fault."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate headings on white, high contrast."
+        "answer": "n/a",
+        "evidence": "This is the plain comparison, not the versus variant."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Both columns use verb-first lines: 'Takes', 'Costs', 'Keeps'/'Shares'."
+        "evidence": "Bullets are verb-led: Takes, Costs, Keeps / Takes, Costs, Shares."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Points are not ranked or sequenced; no numbering is shown."
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round bullets on all six points."
+        "evidence": "Plain dot bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Build' and 'Buy' headings introduce their bullets."
+        "evidence": "Headings 'Build' and 'Buy' introduce the bullets."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short single clause."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in ; , or a conjunction."
+        "evidence": "No trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same round bullet in both columns."
+        "answer": "n/a",
+        "evidence": "Dot bullets, not an icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate bullet text on white, well above 4.5:1."
+        "evidence": "Dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Building saves $2.7M over three years'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding: $8.9M minus $6.2M is $2.7M."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
       }
     },
     "consulting": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two columns only: Build and Buy."
+        "evidence": "Two subjects, Build and Buy."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Serif headings 'Build' and 'Buy' sit above each column's bullets."
+        "evidence": "Serif headings 'Build' and 'Buy' open each column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Same three points in the same order: duration, three-year cost, roadmap ownership."
+        "evidence": "Same three points in the same order: time, cost, roadmap."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Both columns share one grid with the same widths and baselines; they read as columns, not cards."
+        "evidence": "Two equal columns on one grid with level rows."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each has a top rule, a heading and three bullets; no extra boxes or pictures."
+        "evidence": "Both columns have rule, heading and three bullets."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Top rules align at the same height and 'Build' and 'Buy' share a baseline, so bullets start level."
+        "evidence": "Rules and headings share the same top edge and height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has the bright blue top rule; Buy's rule is thin grey."
+        "evidence": "Only Build (the favoured option) has the bright blue rule; Buy's is grey."
       },
       "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Build versus Buy are options rather than a current and proposed state; rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; column headings are present, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy serif headings on white, high contrast."
+        "answer": "n/a",
+        "evidence": "Plain comparison, not the versus variant."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Items begin with matching present-tense verbs (Takes, Costs, Keeps/Shares)."
+        "evidence": "Bullets are verb-led: Takes, Costs, Keeps / Shares."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No order or rank is implied and none is numbered."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Bullets are used for all points."
+        "evidence": "Dot bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each column's heading leads into its bullets."
+        "evidence": "Headings introduce the bullets."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short clause per bullet."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No semicolons, commas or conjunctions at line ends."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only identical round bullets."
+        "answer": "n/a",
+        "evidence": "Not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white, high contrast."
+        "evidence": "Near-black text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Building saves $2.7M over three years'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the saving visible in the cost bullets."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy title on white."
       }
     },
     "editorial": {
@@ -211,95 +211,95 @@
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Serif 'Build' and 'Buy' headings top each column."
+        "evidence": "Serif headings 'Build' and 'Buy' open each column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns carry time, cost and roadmap, in that order, with matching wording."
+        "evidence": "Same three points in the same order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two aligned columns of one grid with identical structure."
+        "evidence": "Two equal columns on one grid with level rows."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns are a top rule, heading and three bullets; nothing extra on either."
+        "evidence": "Both columns have rule, heading and three bullets."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Both rules start at the same height and both headings sit on one line, so bullets begin level."
+        "evidence": "Rules and headings share one top edge and height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build's rule is the terracotta accent; Buy's is a thin grey line."
+        "evidence": "Only Build has the rust-coloured rule; Buy's rule is grey."
       },
       "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Build and Buy are two options, not a current-versus-proposed pair; rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; column headings are present, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black headings on cream, high contrast."
+        "answer": "n/a",
+        "evidence": "Plain comparison, not the versus variant."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Verb-first lines in both columns (Takes, Costs, Keeps/Shares)."
+        "evidence": "Bullets verb-led: Takes, Costs, Keeps / Shares."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Points have no rank or sequence and no numbers."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round bullets are used."
+        "evidence": "Dot bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Headings introduce each column's bullets."
+        "evidence": "Headings introduce the bullets."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short clause."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing ; , or conjunctions."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same round bullet on every line in both columns."
+        "answer": "n/a",
+        "evidence": "Not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on off-white cream, well above 4.5:1."
+        "evidence": "Near-black text on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $2.7M saving visible in the bullets."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
       }
     },
     "midnight": {
@@ -309,291 +309,291 @@
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "White headings 'Build' and 'Buy' open the two columns."
+        "evidence": "White headings 'Build' and 'Buy' open each column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns list duration, cost over three years, and roadmap in the same order."
+        "evidence": "Same three points in the same order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Equal-width aligned columns on one grid; no separate cards."
+        "evidence": "Two equal columns on one grid with level rows."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each column has the same rule, heading and three bullets."
+        "evidence": "Both columns have rule, heading and three bullets."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Top rules share one y and the headings share one baseline; first bullets are level."
+        "evidence": "Rules and headings share one top edge and height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build's rule is the periwinkle blue accent; Buy's is a dim grey-blue line."
+        "evidence": "Only Build has the bright blue rule; Buy's rule is dim grey."
       },
       "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Options Build and Buy, not current and proposed states; rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; column headings are present, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headings on very dark navy, very high contrast."
+        "answer": "n/a",
+        "evidence": "Plain comparison, not the versus variant."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Matching verb-first bullets (Takes, Costs, Keeps/Shares)."
+        "evidence": "Bullets verb-led: Takes, Costs, Keeps / Shares."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Not ranked or sequential; no numbering."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "White round bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each heading introduces its bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short clause per bullet."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Identical white bullets throughout."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "White body text on dark navy, well above 4.5:1."
-      }
-    },
-    "neutral": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Two columns, Build and Buy."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Bold 'Build' and 'Buy' headings above their bullets."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Same three points in the same order on both sides."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "Both are aligned columns of one grid with the same structure."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Rule, heading and three bullets in each; no extra box or picture."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "Rules and headings share the same top edge; the first bullets start level."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "Only Build carries the blue top rule; Buy's is grey."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Two alternative options, not a current-versus-proposed variant; rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; column headings serve, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black headings on white, high contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Verb-first bullets match across both columns."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Points are not ordered or ranked; no numbers."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Round bullets are used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Headings lead into the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one clause."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing ; , or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "One bullet shape throughout."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white, well above 4.5:1."
-      }
-    },
-    "technical": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Two subjects side by side."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "'Build' and 'Buy' headings sit above each column's points."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Both columns cover duration, cost and roadmap in the same order."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "Aligned equal columns on one grid; not separate cards."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Identical parts in each column: rule, heading and three bullets."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "Rules at the same height and headings on one baseline; first bullets level."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "Only Build has the dark-blue accent rule; Buy has a thin grey rule."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Build and Buy are options, not current and proposed states; rule does not apply."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; column headings are present, so rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; headings are single words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy headings on pale blue-white, high contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Verb-first bullets match across columns."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No sequence or rank implied and none shown."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Round bullets used."
+        "evidence": "Dot bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Headings introduce the bullets."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One clause per bullet."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same small round bullet on every line."
+        "answer": "n/a",
+        "evidence": "Not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white blue, well above 4.5:1."
+        "evidence": "White text on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $2.7M saving visible in the bullets."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy."
+      }
+    },
+    "neutral": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects, Build and Buy."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Headings 'Build' and 'Buy' open each column."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Same three points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Rules and headings share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Build has the blue rule; Buy's rule is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "Plain comparison, not the versus variant."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets verb-led: Takes, Costs, Keeps / Shares."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $2.7M saving visible in the bullets."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      }
+    },
+    "technical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects, Build and Buy."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Headings 'Build' and 'Buy' open each column."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Same three points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Rules and headings share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Build has the dark blue rule; Buy's rule is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "Plain comparison, not the versus variant."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets verb-led: Takes, Costs, Keeps / Shares."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $2.7M saving visible in the bullets."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
       }
     }
   }

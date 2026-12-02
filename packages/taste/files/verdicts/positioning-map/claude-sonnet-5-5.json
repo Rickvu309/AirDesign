@@ -1,527 +1,671 @@
 {
   "block": "positioning-map",
-  "definition": "sha256:7f2b5b937f8eeb037fc3c299006bf1f2b0adeee22e8b71b24a7a3b754f50375c",
-  "checklist": "sha256:d23b7daacffe96ffa245c3ea26bd080b246fc7cd46e510bd7bb453fcd3b6f8fc",
+  "definition": "sha256:74d72e400649ff89608ba2d963bfbcb632f89445bcedd3c0d86d75a14c3802fb",
+  "checklist": "sha256:342ae7650ef38d7af2605bfe3b19dcd7d97c9e4c56238aacc5e29121c5765f63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "Axes are list price (£) and tested range (km), two attributes a buyer weighs when choosing an e-bike."
+        "evidence": "Axes are EPA range (miles) and 240 V charge time (hours), two attributes a buyer weighs between electric SUVs."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Each numbered bubble sits at one price on the x axis and one range on the y axis; 5 and 7 use a short leader to a small dot at the true point."
+        "evidence": "Each numbered dot sits at one range value and one charge-time value, readable against both axis scales."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Cedar (1, blue, marked focal) is plotted with Alder, Birch, Elm, Hazel, Willow and Rowan, all UK step-through e-bikes on the same axes."
+        "evidence": "Focal Cadillac Lyriq (blue 1) is plotted among five competing 2025 U.S. electric SUVs."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer reads 'Source: Illustrative list prices and range tests', which says the positions come from list prices and range tests."
+        "evidence": "Source line 'U.S. EPA and DOE, 2025 Fuel Economy Guide data' shows the positions are measured data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "No two players coincide; seven separate bubbles and every name is in the Offerings legend."
+        "answer": "n/a",
+        "evidence": "No two dots coincide; all six sit at distinct positions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbered bubbles map one to one to the names in the Offerings legend, with Cedar marked focal."
+        "evidence": "Numbered dots map to the 'Offerings' key naming each model; axis titles name the measures."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles 'List price (£)' and 'Tested range (km)' reuse the subtitle's 'List price and tested range'."
+        "evidence": "Subtitle 'Range' and 'charge time' match axis titles 'EPA range' and 'charge time'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis titles, tick numbers and legend names are all set horizontally."
+        "evidence": "Axis titles, tick labels and key are all horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the longest label is 'Cedar (focal)'."
+        "answer": "n/a",
+        "evidence": "Names such as 'Chevrolet Equinox EV' are short enough; none is shortened."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The map has no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a humanist sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the unit 'km' and the £ sign appear; no abbreviation was invented to fit a label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; units mi and h are spelled out on the axes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey-blue axis and source text is about 6.4:1 on white, and the bubble numbers are white on dark or blue discs."
+        "evidence": "Slate and near-black labels on white, white numerals on dark or blue dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Cedar costs least among e-bikes that reach 80 km' sits at the top left."
+        "evidence": "Bold title 'Lyriq pairs 303 miles of range with a 7-hour charge'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the finding; the plot shows only Cedar, Hazel and Rowan at or above about 80 km, and Cedar is leftmost, so cheapest."
+        "evidence": "Title states Lyriq's position, matching dot 1 near 300 miles and 7 hours."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with 'Cedar costs least', the key claim."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'List price and tested range, UK step-through e-bikes, Q3 2026' gives measures, geography and period."
+        "evidence": "Subtitle names the measures (range vs charge time), the market (U.S.) and the period (2025)."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the title and subtitle still name the measures with units and the Q3 2026 period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title on white, and the grey-blue subtitle is about 6.4:1."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown below the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white is readable."
       }
     },
     "consulting": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "x axis is list price (£) and y axis is tested range (km), both things a buyer compares."
+        "evidence": "Axes are EPA range (miles) and charge time (hours), attributes buyers choose between."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Every bubble has a price on x and a range on y; Hazel and Rowan are tied to exact dots by leader lines."
+        "evidence": "Each numbered dot sits at one value on each axis, readable on both scales."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Focal Cedar in bright blue sits among six rival e-bikes in the same UK step-through market."
+        "evidence": "Focal Lyriq (bright blue 1) sits among five competitor SUVs."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer 'Source: Illustrative list prices and range tests' names list prices and range tests as the source."
+        "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "Seven bubbles at distinct positions; none overlap and all are named in the legend."
+        "answer": "n/a",
+        "evidence": "No dots coincide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered bubble is keyed to a name in the Offerings list, Cedar bold and marked focal."
+        "evidence": "Numbers on dots resolve through the 'Offerings' key; axes are titled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles 'List price (£)' and 'Tested range (km)' use the same words as the subtitle."
+        "evidence": "Subtitle and axis titles use the same terms range and charge time."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the y axis title, runs horizontally."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short (Alder, Birch, Elm); nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a clean sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'km' and £ units appear; no new abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey text measures about 5.8:1 on white; bubble numbers are white on navy or bright blue (about 5.7:1)."
+        "evidence": "Grey and near-black labels on white; white numerals on dark dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Large bold title 'Cedar costs least among e-bikes that reach 80 km' above the plot."
+        "evidence": "Bold title 'Lyriq pairs 303 miles of range with a 7-hour charge'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Only Cedar, Hazel and Rowan reach about 80 km on the y axis, and Cedar is farthest left on price, which matches the headline."
+        "evidence": "Title states Lyriq's range and charge time, which dot 1 shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The claim 'Cedar costs least' comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names list price, tested range, UK step-through e-bikes and Q3 2026."
+        "evidence": "Subtitle gives measures, U.S. coverage and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measures and the Q3 2026 period are still named in the subtitle."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on white and a grey subtitle at about 5.8:1."
+        "evidence": "Near-black navy title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white is readable."
       }
     },
     "editorial": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "Axes read 'List price (£)' and 'Tested range (km)', attributes that drive an e-bike purchase."
+        "evidence": "Axes are EPA range (miles) and charge time (hours), attributes buyers choose between."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Each bubble is placed by one price and one range; 5 and 7 have leader lines to small dots marking the exact point."
+        "evidence": "Each numbered dot sits at one value on each axis."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Rust-coloured Cedar is drawn among six competing e-bikes in the same UK market."
+        "evidence": "Focal Lyriq (rust-coloured 1) sits among five competitor SUVs."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer says 'Source: Illustrative list prices and range tests'."
+        "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "All seven players have separate positions; none coincide."
+        "answer": "n/a",
+        "evidence": "No dots coincide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbers on the bubbles are keyed to names in the Offerings legend; Cedar is bold and marked focal."
+        "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles repeat the subtitle's 'list price' and 'tested range'."
+        "evidence": "Subtitle and axis titles use the same terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names appear in the legend or on the axes."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a clean sans serif on the cream background."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'km' and £; nothing invented."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey text is about 6.0:1 on cream; the '1' on the rust disc is cream and about 5.3:1."
+        "evidence": "Brown-grey and near-black labels on cream; white numerals on dark dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top left reads 'Cedar costs least among e-bikes that reach 80 km'."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The plot shows Cedar as the cheapest of the three bikes near or above 80 km, matching the title."
+        "evidence": "Title states Lyriq's range and charge time as dot 1 shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Cedar costs least' opens the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measures, UK step-through e-bikes and Q3 2026."
+        "evidence": "Subtitle gives measures, U.S. coverage and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measures with units and the period are still named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on cream and a warm grey subtitle at about 6.0:1."
+        "evidence": "Near-black title and grey-brown subtitle on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-brown source text on cream is readable."
       }
     },
     "midnight": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "x is list price (£) and y is tested range (km), both buyer-facing attributes."
+        "evidence": "Axes are EPA range (miles) and charge time (hours), attributes buyers choose between."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "White bubbles sit at a price on x and a range on y; Hazel and Rowan have leaders to small dots."
+        "evidence": "Each numbered dot sits at one value on each axis."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Blue focal Cedar is drawn with six competing UK step-through e-bikes on the same grid."
+        "evidence": "Focal Lyriq (blue 1) sits among five white-dot competitors."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer reads 'Source: Illustrative list prices and range tests'."
+        "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "No bubbles coincide; seven distinct positions, all named in the legend."
+        "answer": "n/a",
+        "evidence": "No dots coincide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bubble numbers match the Offerings legend names; Cedar is bold and marked focal."
+        "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles use the subtitle's wording 'list price' and 'tested range'."
+        "evidence": "Subtitle and axis titles use the same terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short; nothing is truncated."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'km' and £ appear."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue text is about 7.4:1 on the dark navy; bubble numbers are dark on white or light blue discs."
+        "evidence": "White and light grey-blue labels on dark navy; dark numerals on white dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title 'Cedar costs least among e-bikes that reach 80 km' at the top."
+        "evidence": "Bold white title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Only Cedar, Hazel and Rowan reach about 80 km and Cedar is the leftmost, matching the headline."
+        "evidence": "Title states Lyriq's range and charge time as dot 1 shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with 'Cedar costs least'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measures, UK step-through e-bikes and Q3 2026."
+        "evidence": "Subtitle gives measures, U.S. coverage and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measures and period are still stated."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on navy and a grey-blue subtitle at about 7.4:1."
+        "evidence": "White title and light grey subtitle on dark navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey source text on dark navy is readable."
       }
     },
     "neutral": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "Axes are list price (£) and tested range (km), attributes customers use to choose."
+        "evidence": "Axes are EPA range (miles) and charge time (hours), attributes buyers choose between."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Each bubble has a price on x and a range on y; leaders on 5 and 7 point to exact dots."
+        "evidence": "Each numbered dot sits at one value on each axis."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Blue Cedar is plotted among six competitors in the same UK step-through market."
+        "evidence": "Focal Lyriq (blue 1) sits among five competitor SUVs."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer 'Source: Illustrative list prices and range tests' states the basis."
+        "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "No overlapping players; each of the seven has its own position and legend entry."
+        "answer": "n/a",
+        "evidence": "No dots coincide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbers on bubbles are keyed to named entries in the Offerings legend, Cedar marked focal."
+        "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles match the subtitle's 'List price and tested range'."
+        "evidence": "Subtitle and axis titles use the same terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels run horizontally."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names only."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Neutral grotesque sans serif throughout."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'km' and £; nothing invented."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey text is about 6.0:1 on white and bubble numbers are white on black or blue (about 5.9:1)."
+        "evidence": "Grey and near-black labels on white; white numerals on dark dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black title 'Cedar costs least among e-bikes that reach 80 km'."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Cedar is the leftmost of the few bikes at or above about 80 km, supporting the headline."
+        "evidence": "Title states Lyriq's range and charge time as dot 1 shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title starts with 'Cedar costs least'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the two measures, UK step-through e-bikes and Q3 2026."
+        "evidence": "Subtitle gives measures, U.S. coverage and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; units and period are still named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title on white and grey subtitle at about 6.0:1."
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white is readable."
       }
     },
     "technical": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "x is list price (£), y is tested range (km), both attributes a buyer uses to compare bikes."
+        "evidence": "Axes are EPA range (miles) and charge time (hours), attributes buyers choose between."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Every bubble is placed by one price and one range; 5 and 7 are tied to exact dots by leader lines."
+        "evidence": "Each numbered dot sits at one value on each axis."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Dark-blue Cedar is shown among six rival e-bikes in the same UK step-through market."
+        "evidence": "Focal Lyriq (dark blue 1) sits among five competitor SUVs."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Footer reads 'Source: Illustrative list prices and range tests'."
+        "evidence": "Source line cites U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "positioning-map-05": {
-        "answer": "yes",
-        "evidence": "Seven distinct positions, no coinciding players, all listed in the legend."
+        "answer": "n/a",
+        "evidence": "No dots coincide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bubble numbers map to names in the Offerings list with Cedar bold and marked focal."
+        "evidence": "Dot numbers resolve through the 'Offerings' key; axes are titled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles repeat the subtitle's terms 'list price' and 'tested range'."
+        "evidence": "Subtitle and axis titles use the same terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All axis and legend text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names to shorten."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Geometric sans serif throughout."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'km' and £; no new abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate text is about 7.2:1 on the pale background; bubble numbers are light on navy or blue (about 7.5:1)."
+        "evidence": "Slate and near-black labels on near-white; white numerals on dark dots."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title 'Cedar costs least among e-bikes that reach 80 km'."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Cedar is the cheapest of the bikes reaching about 80 km, as the title says."
+        "evidence": "Title states Lyriq's range and charge time as dot 1 shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 9 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key claim 'Cedar costs least' comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measures, UK step-through e-bikes and Q3 2026."
+        "evidence": "Subtitle gives measures, U.S. coverage and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measures and period are still named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on a near-white background and slate subtitle at about 7.2:1."
+        "evidence": "Dark navy title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit, though a source line is shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the dataset: U.S. EPA and DOE, 2025 Fuel Economy Guide data."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on near-white is readable."
       }
     }
   }

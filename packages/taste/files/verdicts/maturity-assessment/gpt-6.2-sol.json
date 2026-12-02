@@ -1,7 +1,7 @@
 {
   "block": "maturity-assessment",
   "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
-  "checklist": "sha256:16c9f3851ab711d6242b80ba1a2004ef922d570b4217b2665f7f0ff0aefa4db7",
+  "checklist": "sha256:d6fc2a5d0e90869d6c3ede2a0615588a3590821948b90f290411dc6bce34bab8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

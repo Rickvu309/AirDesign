@@ -1,25 +1,25 @@
 {
   "block": "scenario-comparison",
-  "definition": "sha256:b3089c884a186e6ae4713dc456d5c2b6a317ed6d93dbf1cdcc3cdd64007f222d",
-  "checklist": "sha256:a01b22985b075d5ba405c3be38deff1eb8aea742dfad5e441c522cbe9939077a",
+  "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+  "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "scenario-one-plan": {
         "answer": "yes",
-        "evidence": "Downside, Base case and Upside are three outcomes of one operating-profit forecast for 2028 under different assumptions."
+        "evidence": "Downside, Base case and Upside all report 2028 operating profit under different assumptions, outcomes of one forecast."
       },
       "scenario-case-count": {
         "answer": "yes",
-        "evidence": "Three cases are shown."
+        "evidence": "Three cases shown."
       },
       "scenario-named-cases": {
         "answer": "yes",
-        "evidence": "Cards are titled Downside, Base case and Upside."
+        "evidence": "Cards are headed Downside, Base case, Upside."
       },
       "scenario-assumptions-stated": {
         "answer": "yes",
@@ -27,121 +27,153 @@
       },
       "scenario-same-measures": {
         "answer": "yes",
-        "evidence": "Every card shows operating profit, 2028 in $m and the same three assumptions in the same order."
+        "evidence": "Each card shows likelihood, $ profit for 2028, then volume, prices, steel in the same order."
       },
       "scenario-equal-prominence": {
         "answer": "yes",
-        "evidence": "The three cards are the same size, fill and weight with no highlight."
+        "evidence": "Three cards are identical in size, fill and type weight; none is highlighted."
       },
       "scenario-likelihood-complete": {
         "answer": "yes",
-        "evidence": "All three carry a likelihood in the same format: 25% likely, 50% likely, 25% likely."
+        "evidence": "All three carry a tag in one format: 25% likely, 50% likely, 25% likely."
       },
       "scenario-case-order": {
         "answer": "yes",
-        "evidence": "Left to right is Downside, Base case, Upside, with the middle case between the others."
+        "evidence": "Left to right Downside, Base case, Upside, with the middle case between the others."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart is shown, so not applicable."
+        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart is shown."
+        "evidence": "Title states the $31m to $62m range the three cards show."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is shown."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title is shown."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown."
+        "answer": "n/a",
+        "evidence": "No subtitle; each card carries 'Operating profit, 2028'."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title is shown; each card still names 'Operating profit, 2028' under its $m figure."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black case names on pale grey card."
+        "evidence": "Near-black bold title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Likelihood tags '25% likely' and '50% likely' are 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each likelihood tag sits on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tag wording ends in the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The percentage and word 'likely' carry the meaning in text; there is no colour fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three likelihood tags use the same slate-grey text."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey tag text on pale grey card is readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Operating profit, 2028' sits directly under each figure."
+        "evidence": "Labels 'Operating profit, 2028' and 'Assumes' identify the figure and list they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms such as 'likely', 'Assumes', 'rise a year' are used consistently."
+        "evidence": "Title says 'operating profit' and the card labels use the same term."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m' and '%' appear, both standard."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only '$31m' style figures."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate-grey '25% likely' and 'Operating profit' lines on pale grey are above 5:1."
+        "evidence": "Slate-grey labels on pale grey cards read clearly."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Items follow 'Volume ...', 'Prices ...', 'Steel costs ...' with a subject and verb phrase each."
+        "evidence": "Items are all subject plus verb: 'Volume falls 3% a year', 'Prices stay flat', 'Steel costs rise 5% a year'."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Assumptions are not a sequence or ranking."
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Assumptions use bullets."
+        "evidence": "Assumptions are bulleted with dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "An 'Assumes' heading introduces each list."
+        "evidence": "The word 'Assumes' introduces each list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short single clause."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation on bullets."
+        "evidence": "Bullets end with no semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullets are the same dot."
+        "answer": "n/a",
+        "evidence": "Plain dot bullets, not an icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bullet text on pale grey."
+        "evidence": "Dark text on pale grey card."
       }
     },
     "consulting": {
       "scenario-one-plan": {
         "answer": "yes",
-        "evidence": "The three cards are alternate outcomes of one 2028 operating-profit forecast, not options to pick between."
+        "evidence": "Three cards give 2028 operating profit under different assumptions of one forecast."
       },
       "scenario-case-count": {
         "answer": "yes",
@@ -149,153 +181,23 @@
       },
       "scenario-named-cases": {
         "answer": "yes",
-        "evidence": "Titles read Downside, Base case, Upside."
+        "evidence": "Headed Downside, Base case, Upside."
       },
       "scenario-assumptions-stated": {
         "answer": "yes",
-        "evidence": "Each card lists three assumptions under 'Assumes'."
+        "evidence": "Each card has an 'Assumes' list."
       },
       "scenario-same-measures": {
         "answer": "yes",
-        "evidence": "Same operating profit measure in $m and same three assumption lines in the same order on every card."
+        "evidence": "Same order in each: likelihood, profit figure, volume, prices, steel."
       },
       "scenario-equal-prominence": {
         "answer": "yes",
-        "evidence": "Cards share size and styling; no case is enlarged or accented."
+        "evidence": "Cards identical in size and grey fill; none enlarged."
       },
       "scenario-likelihood-complete": {
         "answer": "yes",
-        "evidence": "25%, 50% and 25% likely, in one format on all three."
-      },
-      "scenario-case-order": {
-        "answer": "yes",
-        "evidence": "Downside to Base case to Upside, left to right."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title; each figure is labelled 'Operating profit, 2028' with $m."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy case names on light grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The measure label sits right under each large figure."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Wording is plain and repeated identically across cards."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif, and only the large figures are serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m' appears."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey '25% likely' and measure lines on light grey are about 5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each bullet is a subject plus verb phrase about a driver."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Assumptions are not ranked."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "'Assumes' introduces each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short clause per bullet."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing marks."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot on every bullet."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on light grey."
-      }
-    },
-    "editorial": {
-      "scenario-one-plan": {
-        "answer": "yes",
-        "evidence": "Three outcomes of one forecast, Operating profit 2028, under different volume, price and cost assumptions."
-      },
-      "scenario-case-count": {
-        "answer": "yes",
-        "evidence": "Three cards."
-      },
-      "scenario-named-cases": {
-        "answer": "yes",
-        "evidence": "Downside, Base case, Upside."
-      },
-      "scenario-assumptions-stated": {
-        "answer": "yes",
-        "evidence": "'Assumes' lists sit under each case name with specific rates."
-      },
-      "scenario-same-measures": {
-        "answer": "yes",
-        "evidence": "Identical measure and assumption rows in the same order on each card."
-      },
-      "scenario-equal-prominence": {
-        "answer": "yes",
-        "evidence": "Cards are the same size, same beige fill, no emphasis."
-      },
-      "scenario-likelihood-complete": {
-        "answer": "yes",
-        "evidence": "25% likely, 50% likely, 25% likely, all in the same format."
+        "evidence": "All three show 'NN% likely' in the same format."
       },
       "scenario-case-order": {
         "answer": "yes",
@@ -303,129 +205,161 @@
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart; not applicable."
+        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart."
+        "evidence": "Title states the range shown by the cards."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title; 'Operating profit, 2028' and $m appear on each card."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black case names on beige."
+        "evidence": "Near-black navy title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'25% likely' is 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag is on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Ends with the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text; no colour coding."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All tags are the same grey."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey text on light grey card is readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Operating profit, 2028' directly under each figure."
+        "evidence": "'Operating profit, 2028' and 'Assumes' name what they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain terms on every card."
+        "evidence": "Title and card labels both say 'operating profit'."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m'."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey '25% likely' and 'Assumes' text on beige looks about 4.8:1 or better, close but passing."
+        "evidence": "Grey labels on light grey cards are legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All bullets are subject plus verb phrase."
+        "evidence": "All items are subject plus verb phrases."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Not a ranked sequence."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Bullets used."
+        "evidence": "Dot bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Assumes' leads each list."
+        "evidence": "'Assumes' introduces each list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short clause."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation."
+        "evidence": "No trailing punctuation on bullets."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot bullet throughout."
+        "answer": "n/a",
+        "evidence": "Dot bullets, not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on beige."
+        "evidence": "Dark text on light grey."
       }
     },
-    "midnight": {
+    "editorial": {
       "scenario-one-plan": {
         "answer": "yes",
-        "evidence": "Three cases of one 2028 operating-profit forecast under different assumptions."
+        "evidence": "Three cards show 2028 operating profit under different assumptions of one forecast."
       },
       "scenario-case-count": {
         "answer": "yes",
-        "evidence": "Three cards."
+        "evidence": "Three cases."
       },
       "scenario-named-cases": {
         "answer": "yes",
-        "evidence": "Titles Downside, Base case, Upside."
+        "evidence": "Headed Downside, Base case, Upside."
       },
       "scenario-assumptions-stated": {
         "answer": "yes",
-        "evidence": "Each card has an 'Assumes' list under its figure."
+        "evidence": "Each card carries an 'Assumes' list."
       },
       "scenario-same-measures": {
         "answer": "yes",
-        "evidence": "Same measure, unit and three assumption rows in the same order on every card."
+        "evidence": "Same fields in the same order on every card."
       },
       "scenario-equal-prominence": {
         "answer": "yes",
-        "evidence": "Cards are identical in size and styling, with no highlight."
+        "evidence": "Cards equal in size and beige fill; none highlighted."
       },
       "scenario-likelihood-complete": {
         "answer": "yes",
-        "evidence": "All three show a likelihood: 25%, 50%, 25%."
+        "evidence": "25%, 50%, 25% likely all in one format."
       },
       "scenario-case-order": {
         "answer": "yes",
@@ -433,95 +367,289 @@
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart; not applicable."
+        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart."
+        "evidence": "Title states the range the cards show."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title; each figure carries 'Operating profit, 2028' and $m."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White case names on dark navy."
+        "evidence": "Near-black title on cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'25% likely' is 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Ends in the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text, not the colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All tags are the same brown-grey."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey tag text on beige card is readable, if on the lighter side."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The measure label sits directly under each figure."
+        "evidence": "'Operating profit, 2028' and 'Assumes' are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain wording on all cards."
+        "evidence": "Title and labels use 'operating profit'."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m'."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Muted blue-grey 'likely', measure and 'Assumes' lines on dark navy are about 5.5:1 or better."
+        "evidence": "Brown-grey labels on beige remain legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets share subject plus verb phrase form."
+        "evidence": "All items are subject plus verb phrases."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Not ranked."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Bullets used."
+        "evidence": "Dot bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Assumes' introduces each list."
+        "evidence": "'Assumes' introduces the list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short clause each."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing marks."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Dot bullets, not icon-led."
+      },
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Identical dots."
+        "evidence": "Near-black text on beige."
+      }
+    },
+    "midnight": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Three cards show 2028 operating profit under different assumptions of one forecast."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Headed Downside, Base case, Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an 'Assumes' list."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Same fields in the same order on every card."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Cards equal in size and navy fill; none highlighted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "25%, 50%, 25% likely in one format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside left to right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title on the dark slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $31m to $62m range the cards show."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'25% likely' is 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Ends in the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All tags are the same blue-grey."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey on dark navy card is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' and 'Assumes' name what they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels use 'operating profit'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue labels on dark navy are legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are subject plus verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Dot bullets, not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
@@ -531,137 +659,7 @@
     "neutral": {
       "scenario-one-plan": {
         "answer": "yes",
-        "evidence": "Three alternate outcomes of one forecast, not options to choose."
-      },
-      "scenario-case-count": {
-        "answer": "yes",
-        "evidence": "Three cards."
-      },
-      "scenario-named-cases": {
-        "answer": "yes",
-        "evidence": "Downside, Base case, Upside."
-      },
-      "scenario-assumptions-stated": {
-        "answer": "yes",
-        "evidence": "Each card has bulleted assumptions under 'Assumes'."
-      },
-      "scenario-same-measures": {
-        "answer": "yes",
-        "evidence": "Same measure, unit and assumption order across cards."
-      },
-      "scenario-equal-prominence": {
-        "answer": "yes",
-        "evidence": "All cards the same size and tone."
-      },
-      "scenario-likelihood-complete": {
-        "answer": "yes",
-        "evidence": "25% likely, 50% likely, 25% likely on all cards."
-      },
-      "scenario-case-order": {
-        "answer": "yes",
-        "evidence": "Downside to Base case to Upside, left to right."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title; 'Operating profit, 2028' and $m appear on each card."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black case names on pale grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Measure label sits right under each figure."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey secondary lines on pale grey are about 5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Same subject plus verb phrase pattern."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Not ranked."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "'Assumes' leads each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One clause per bullet."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot on all."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on pale grey."
-      }
-    },
-    "technical": {
-      "scenario-one-plan": {
-        "answer": "yes",
-        "evidence": "Three outcomes of one 2028 operating-profit forecast under different assumptions."
+        "evidence": "Three cards show 2028 operating profit under different assumptions of one forecast."
       },
       "scenario-case-count": {
         "answer": "yes",
@@ -669,23 +667,23 @@
       },
       "scenario-named-cases": {
         "answer": "yes",
-        "evidence": "Downside, Base case, Upside titles."
+        "evidence": "Headed Downside, Base case, Upside."
       },
       "scenario-assumptions-stated": {
         "answer": "yes",
-        "evidence": "'Assumes' list in each card."
+        "evidence": "Each card has an 'Assumes' list."
       },
       "scenario-same-measures": {
         "answer": "yes",
-        "evidence": "Same measure and same three assumptions in the same order on all cards."
+        "evidence": "Same fields in the same order on every card."
       },
       "scenario-equal-prominence": {
         "answer": "yes",
-        "evidence": "Cards identical in size and tint."
+        "evidence": "Cards equal in size and fill; none highlighted."
       },
       "scenario-likelihood-complete": {
         "answer": "yes",
-        "evidence": "25%, 50%, 25% likely, same format."
+        "evidence": "25%, 50%, 25% likely in one format."
       },
       "scenario-case-order": {
         "answer": "yes",
@@ -693,99 +691,293 @@
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart; not applicable."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart."
+        "evidence": "Title states the $31m to $62m range."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
+        "answer": "n/a",
+        "evidence": "No subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title; each figure is labelled 'Operating profit, 2028' with $m."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy case names on pale blue-grey."
+        "evidence": "Near-black title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'25% likely' is 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Ends in the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All tags are the same grey."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey text on pale card is readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Measure label sits under each figure."
+        "evidence": "'Operating profit, 2028' and 'Assumes' are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent plain terms."
+        "evidence": "Title and labels use 'operating profit'."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '$m'."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate secondary lines on pale card are above 6:1."
+        "evidence": "Grey labels on pale grey cards are legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Same subject plus verb phrase pattern."
+        "evidence": "All items are subject plus verb phrases."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Not ranked."
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Bullets used."
+        "evidence": "Dot bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Assumes' leads each list."
+        "evidence": "'Assumes' introduces the list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One clause per bullet."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot throughout."
+        "answer": "n/a",
+        "evidence": "Dot bullets, not icon-led."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on pale card."
+        "evidence": "Near-black text on pale grey."
+      }
+    },
+    "technical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Three cards show 2028 operating profit under different assumptions of one forecast."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Headed Downside, Base case, Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an 'Assumes' list."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Same fields in the same order on every card."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Cards equal in size and fill; none highlighted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "25%, 50%, 25% likely in one format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside left to right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $31m to $62m range."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'25% likely' is 10 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Ends in the adjective 'likely'."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All tags are the same slate blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue text on pale card is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' and 'Assumes' are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels use 'operating profit'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate labels on pale blue-grey cards are legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are subject plus verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Dot bullets, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale card."
       }
     }
   }

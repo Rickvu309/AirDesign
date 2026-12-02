@@ -1,0 +1,793 @@
+{
+  "block": "comparison",
+  "variant": "versus",
+  "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
+  "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Branch dispatch and Shared dispatch are the only subjects."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Both columns have an explicit heading above their dispatch points."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Both sides cover job assignment, queue arrangement and urgent call routing in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The columns share aligned headings and three aligned bullet rows around a central gutter."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have a rule, a heading and three bullets. VS is centered in the gutter."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The top rules line up and the first assignment bullets start level."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the blue top rule. Current has a light gray rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch is on the right."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares two narrative dispatch states without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The dispatch finding is presented as text in the two columns."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading describes an operational proposal without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares operational states in prose."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Below the headline are the two state headings and no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is current and proposed dispatch operations."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The dispatch comparison presents narrative operational descriptions."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold headline is dark on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The central VS badge is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both characters in VS appear on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The VS badge links the two columns. Current and Proposed are in the headings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The uppercase VS badge signals a comparison, with no GOV.UK status badge."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "VS signals the relationship of the two sides without relying on its pale fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is one standalone comparison badge in the gutter."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The central VS badge occurs once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate VS text sits on a very pale gray fill."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All six bullets are simple present-tense statements with an explicit subject."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Assignment mode, queue and urgent handling are peer comparison attributes."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each dispatch attribute has a dot bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each dispatch state is named immediately before its own list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullets belong to an internal operations comparison."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every line ends with a content word and no trailing punctuation or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain dots mark both lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark dispatch descriptions and bullets are on white."
+      }
+    },
+    "consulting": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two dispatch models occupy the grid."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Serif headings name Current · Branch dispatch and Proposed · Shared dispatch above the bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Assignment timing, queues and urgent calls are covered on both sides in the same sequence."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The two rules have equal spans and counterpart bullets share baselines."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both subjects have a top rule, a serif name and three bullet points."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The two column rules, names and first bullets start level."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the proposed Shared dispatch side has a vivid blue upper rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "The Current prefix appears on the left and the Proposed prefix on the right."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This compares process descriptions in lists without a statistical plot."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The headline describes an operational change rather than a chart finding."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares dispatch arrangements in a business slide."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The two sets of dispatch bullets do not form an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical subtitle in the two-state display."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares dispatch operations without software architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline and bullets describe workflow without IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline uses large dark navy lettering on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The badge reads VS, two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS fits on one line inside the rounded square."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The badge is a separator and the state labels are in the headings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "VS is a comparison badge in an operations slide."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The VS letters express the comparison without relying on the light gray background."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Only one central badge appears."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No second VS badge is shown."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray letters sit on a pale gray badge."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All the bullets pair a subject with a present-tense verb, such as Branches assign and One team assigns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The bullets list distinct features without sequence or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain dots mark all three features in each column."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The two serif state headings introduce their own lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "This is a private dispatch proposal with narrative bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a conjunction, semicolon or comma."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists use plain dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy list text contrasts with white."
+      }
+    },
+    "editorial": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Branch dispatch and Shared dispatch are the two subjects."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Each serif state heading names the dispatch model above its points."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "The corresponding bullets address when jobs are assigned, who shares a queue and urgent call routing."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The two columns align their heads and matching bullets across the center badge."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns use the same order of rule, serif heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The two rules start level, as do the first job assignment items."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The rust rule appears only over Proposed. Current uses a neutral rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch precedes Proposed · Shared dispatch from left to right."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a narrative comparison of two workflows."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The exhibit presents operational bullet lists without a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The title introduces a dispatch proposal."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The subject is process comparison without an ONS plot."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle appears below the headline and there is no statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide describes operating practices in two lists."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The lists compare service dispatch procedures without financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline sits on pale cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The cream badge contains just VS."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS is on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The badge expresses comparison. The headings carry the state wording."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The VS comparison badge has no GOV.UK status role."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "VS gives the comparison meaning regardless of its cream fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is a single central badge without a tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The VS badge appears once in the center."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Deep brown-gray VS letters stand out against the beige fill."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each entry is a simple present-tense statement with a subject and verb."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The three operational attributes are presented without priority or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The six attribute lines each have a black dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch and Proposed · Shared dispatch introduce the lists under them."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullet lists are part of an operational proposal."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet ends flush at its last word without punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The bullets are plain dots rather than pictograms."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black text and dots sit on light cream."
+      }
+    },
+    "midnight": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two dispatch states are shown on the dark slide."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Each state appears in a white heading above its descriptions."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Both sides follow jobs, queues and urgent calls in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The two columns use equal widths and corresponding items align across the central gap."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Each column has a rule, a white heading and three bullet lines."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both rules and titles align horizontally, and both first bullets start at the same height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The light blue rule marks Proposed only. Current has a subdued gray rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "The left heading identifies Current · Branch dispatch and the right identifies Proposed · Shared dispatch."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a pair of workflow lists without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The heading summarizes a proposed operating change in a text comparison."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading belongs to an operational proposal."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The display compares two process states without an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The comparison has a single headline and no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide displays narrative dispatch choices."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The slide is about dispatch practice and has no financial report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White heading letters sit against a deep navy background."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The central pill contains the two letters VS."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS is horizontal on a single line in the dark pill."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The pill denotes versus. Status appears in the column headings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The VS pill is a comparison marker without a GOV.UK status role."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "VS shows the relationship of the columns even without its navy pill fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Only a single VS pill appears between the headings."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The VS label occurs once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray letters contrast with the dark navy pill."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet has an explicit subject and a simple present-tense verb."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Dispatch timing, queue setup and urgency are attributes without a stated rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All entries start with a plain white bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The name of each dispatch state serves as its list heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The lists compare dispatch options in a corporate operations slide."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet ends with its final word, without a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The white markers are simple dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white list text sits on deep navy."
+      }
+    },
+    "neutral": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "The layout compares only Branch dispatch and Shared dispatch."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Large headings give the name and state of each dispatch model above its points."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Job assignment, queue sharing and urgent dispatch match across all three rows."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The columns align at their rules, titles and every matching bullet line."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both sides have a rule, a subject heading and three dot bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both column heads start level and both job assignment lines start level."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Proposed alone has the blue rule, with gray on Current."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch sits to the left of Proposed · Shared dispatch."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The picture is a comparison of operational descriptions in text."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart behind the dispatch proposal heading."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading is for a business process exhibit."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The display is a narrative operations comparison."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No general statistical chart or subtitle is shown."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The content compares branch and shared dispatch operations."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The display concerns assignment, queues and urgent calls without a financial figure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black headline appears on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The central tag reads VS, just two letters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS fits on one line in the gray pill."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The VS marker separates the columns. State words are in the headings."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The comparison pill is not a GOV.UK status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The VS text identifies the comparison independently of the fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "One pill appears in the gutter without a tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "Only one VS instance is shown."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray VS glyphs sit on a very pale gray pill."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use a subject and present-tense action verb."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The characteristics have no indicated rank or step order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dots mark each bullet in both lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The Current and Proposed subject headings introduce the two lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "These lists describe an internal dispatch proposal."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All six dispatch descriptions end with a content word and omit trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "All entries use plain dots with no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black list lettering sits on white."
+      }
+    },
+    "technical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Only the current and proposed dispatch models are shown."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Dark bold headings name Branch dispatch and Shared dispatch above their lists."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "The same three rows compare assignment timing, queues and treatment of urgent calls."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Equal spans and a common set of text baselines form the two-column grid."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both subjects have a top rule followed by a heading and three dot bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both rules and the first bullet lines start level across the VS gutter."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The saturated navy rule is exclusive to Proposed. The Current rule is gray."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current · Branch dispatch is explicitly named on the left and Proposed · Shared dispatch on the right."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "This exhibit consists of a pair of narrative dispatch lists."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "This headline gives a proposed practice over written comparisons."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The title heads an operations proposal without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares two dispatch processes in text."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle beneath the dispatch headline."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The comparison concerns staff assignment and queue practices."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The proposals involve dispatch operations without financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline appears on pale blue-gray."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The central badge contains only VS."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The badge has a single line of text."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The badge signals comparison. The headings identify the actual states."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The VS marker is used as a separator in a business comparison."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The letters VS signal the contrast without a color key."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "A single comparison badge occupies the gutter."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The VS badge has no repeated instance."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate letters contrast with the pale blue badge."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet is a simple subject-and-verb statement in the present tense."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The board compares unordered dispatch attributes."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both columns use an ordinary dot for each entry."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The state headings introduce their dispatch lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bullets describe business operations in comparison columns."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All six lines end with a word and have no final comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists use dot bullets without icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bullet text and markers sit on a light blue-gray ground."
+      }
+    }
+  }
+}

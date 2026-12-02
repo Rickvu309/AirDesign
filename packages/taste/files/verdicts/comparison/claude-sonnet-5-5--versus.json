@@ -1,0 +1,793 @@
+{
+  "block": "comparison",
+  "variant": "versus",
+  "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
+  "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side, Branch dispatch and Shared dispatch."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open the columns."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Overnight vs as calls arrive, own queue vs shared queue, urgent calls wait vs go to next free crew, in order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level bullet rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have a rule, a heading and three bullets; the VS chip sits between, not in a column."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the Proposed column has the blue top rule; Current's rule is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current is left, Proposed right, and both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Shared dispatch would assign jobs as calls arrive'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposed column shows: jobs assigned as calls arrive."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The VS chip between the columns is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The VS chip is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'VS' reads as versus from its text, not its fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The VS chip appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text on pale grey chip is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Column headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "consulting": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three counterpart points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the bright blue rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposal does, shown in the right column."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "VS chip is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "VS is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text 'VS'."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "VS appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text on light grey chip is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white."
+      }
+    },
+    "editorial": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three counterpart points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the rust rule; Current's is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposal does, shown in the right column."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "VS chip is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "VS is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text 'VS'."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "VS appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey on beige chip is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream."
+      }
+    },
+    "midnight": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "White headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three counterpart points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the bright blue rule; Current's is dim grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposal does, shown in the right column."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "VS pill is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "VS is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text 'VS'."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "VS appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark pill is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy."
+      }
+    },
+    "neutral": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three counterpart points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the blue rule; Current's is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposal does, shown in the right column."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "VS pill is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "VS is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text 'VS'."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "VS appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text on light grey pill is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white."
+      }
+    },
+    "technical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three counterpart points in the same order."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two equal columns on one grid with level rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both have rule, heading and three bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Headings and rules share one top edge and height."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the dark blue rule; Current's is grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, both headings name their state."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the proposal does, shown in the right column."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "VS chip is two characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "VS on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "VS is a connector, not a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the text 'VS'."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "VS appears only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text on pale chip is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Short subject-verb clauses in both columns."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      }
+    }
+  }
+}
