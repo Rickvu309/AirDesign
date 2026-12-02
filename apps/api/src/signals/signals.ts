@@ -41,6 +41,10 @@ type Settings = {
   readonly secret?: string | undefined
 }
 
+type Signals = Track & { readonly drain: () => Promise<void> }
+const noSignals: Signals = Object.assign(() => undefined, { drain: async () => {} })
+const sendBound = 2_000
+
 export function accountId(secret: string, account: string): string {
   return createHmac("sha256", secret).update(account).digest("hex")
 }
@@ -54,14 +58,15 @@ function permitted({ event, properties }: Signal): boolean {
   )
 }
 
-export function createSignals({ key, host, internalEmails, secret }: Settings): Track {
-  if (!key) return () => undefined
+export function createSignals({ key, host, internalEmails, secret }: Settings): Signals {
+  if (!key) return noSignals
   if (!secret) {
     process.stderr.write("signals require AIRA_USER_SECRET\n")
-    return () => undefined
+    return noSignals
   }
   const endpoint = `${(host || "https://us.i.posthog.com").replace(/\/+$/, "")}/i/v0/e/`
   const internal = new Set((internalEmails ?? "").split(",").map((email) => email.trim().toLowerCase()))
+  const pending = new Set<Promise<void>>()
 
   const send = async (email: string, signal: Signal): Promise<void> => {
     if (!permitted(signal)) return
@@ -70,7 +75,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
         method: "POST",
         headers: { "content-type": "application/json" },
         redirect: "error",
-        signal: AbortSignal.timeout(2_000),
+        signal: AbortSignal.timeout(sendBound),
         body: JSON.stringify({
           api_key: key,
           event: signal.event,
@@ -90,7 +95,22 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
     }
   }
 
-  return (email, signal) => {
-    void send(email, signal)
+  const track: Track = (email, signal) => {
+    const sending = send(email, signal)
+    pending.add(sending)
+    const forget = () => pending.delete(sending)
+    void sending.then(forget, forget)
   }
+
+  async function drain(): Promise<void> {
+    if (pending.size === 0) return
+    let timer: NodeJS.Timeout | undefined
+    const deadline = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, sendBound)
+    })
+    await Promise.race([Promise.allSettled(pending), deadline])
+    clearTimeout(timer)
+  }
+
+  return Object.assign(track, { drain })
 }
