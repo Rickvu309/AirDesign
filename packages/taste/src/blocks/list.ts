@@ -45,7 +45,7 @@ export const list = defineBlock({
     ),
     marker: choice(["bullet", "number"], "bullet"),
   },
-  variants: ["numbered"],
+  variants: ["number"],
   build: ({ heading, items, marker }, kit) => {
     if (items.length < counts.fewest || items.length > counts.most)
       throw new BlockPropertyError(

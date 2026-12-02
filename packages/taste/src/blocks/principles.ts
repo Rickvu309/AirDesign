@@ -119,7 +119,7 @@ export const principles = defineBlock({
     ),
     marker: choice(["number", "plain"], "number"),
   },
-  variants: ["unnumbered"],
+  variants: ["plain"],
   build: ({ principles: given, marker }, kit) => {
     const keys = keysOf(checked(given).map(({ name }) => name))
     const rows = given.flatMap(({ name, explanation }, at): Child[] => {

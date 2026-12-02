@@ -38,7 +38,7 @@ export const takeaways = defineBlock({
     ),
     marker: choice(["plain", "number"], "plain"),
   },
-  variants: ["numbered"],
+  variants: ["number"],
   build: ({ points, marker }, kit) => {
     if (points.length < counts.fewest || points.length > counts.most)
       throw new BlockPropertyError(

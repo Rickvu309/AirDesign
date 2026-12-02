@@ -3,6 +3,7 @@ import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
+import { definitions } from "./blocks/block-list.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
 import type { Kit } from "./parts/define-part.js"
@@ -16,18 +17,20 @@ const blockCases = blocks()
 
 describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (need) => {
   const listed = blockCases.filter((block) => block.need === need)
-  const { theme } = styles[0]!
+  const { id, theme } = styles[0]!
   const neutral = style("neutral")!.theme
 
-  it.each(listed)(
-    "builds $name using only parts and layout frames, with unique sibling names",
+  it.each(definitions.filter((definition) => definition.need === need))(
+    "builds $name and its declared variants using only parts and layout frames, with unique sibling names",
     ({ name, props, variants }) => {
-      for (const variant of variants.length === 0 ? [undefined] : variants) {
-        const input = variant !== undefined && "emphasis" in props ? { emphasis: variant } : {}
-        expect(block(name, input, { theme, size: wide })).toMatchObject({
-          type: "frame",
-          props: { origin: { block: name } },
-        })
+      const draw = (input: Record<string, string>) => block(name, input, { theme, size: wide })
+      expect(draw({})).toMatchObject({ type: "frame", props: { origin: { block: name } } })
+      for (const variant of variants) {
+        const selectors = Object.entries(props).filter(([, { options }]) => options?.includes(variant))
+        expect(selectors, `${name} in ${id} / wide: one property must select "${variant}"`).toHaveLength(1)
+        const [field] = selectors[0]!
+        const input = { [field]: variant }
+        expect(draw(input)).toMatchObject({ type: "frame", props: { origin: { block: name, props: input } } })
       }
     },
   )
