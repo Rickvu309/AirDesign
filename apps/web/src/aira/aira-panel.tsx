@@ -361,15 +361,17 @@ export function AiraPanel({
           ? ""
           : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
-      {todo === undefined || todo.end === "undone" ? null : (
-        <AiraTasks
-          key={`${history.openId}-${String(chat.exchanges.length)}`}
-          steps={todo.steps}
-          history={chat.history}
-          activeTool={activity?.tool}
-        />
-      )}
       <AiraComposer
+        todo={
+          todo === undefined || todo.end === "undone" ? null : (
+            <AiraTasks
+              key={`${history.openId}-${String(chat.exchanges.length)}`}
+              steps={todo.steps}
+              history={chat.history}
+              activeTool={activity?.tool}
+            />
+          )
+        }
         draft={draft}
         working={working}
         blocked={blocked}

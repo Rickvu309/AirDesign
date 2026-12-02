@@ -30,11 +30,8 @@ export function AiraTasks({
   const done = tasks.filter((task) => task.state === "done").length
 
   return (
-    <details
-      className="group/tasks relative mx-5 -mb-px shrink-0 rounded-t-[var(--shape-control)] border border-b-0 border-line bg-white"
-      data-aira-tasks
-    >
-      <summary className="flex min-h-8 cursor-pointer list-none items-center gap-1 rounded-t-[var(--shape-control)] px-2 text-xs outline-offset-2 hover:bg-line/50 [&::-webkit-details-marker]:hidden">
+    <details className="group/tasks shrink-0 border-b border-line" data-aira-tasks>
+      <summary className="flex min-h-8 cursor-pointer list-none items-center gap-1 rounded-t-[var(--shape-dialog)] pr-3 pl-3 text-xs outline-offset-2 hover:bg-line/50 [&::-webkit-details-marker]:hidden">
         <span className="font-medium">{airaCopy.tasks}</span>
         <span aria-hidden="true" className="text-muted-foreground tabular-nums">
           ({done}/{tasks.length})
@@ -46,7 +43,7 @@ export function AiraTasks({
       </summary>
       <ul
         aria-label={airaCopy.tasks}
-        className="max-h-[min(10rem,25dvh)] overflow-y-auto overscroll-contain px-1 pb-1 text-xs"
+        className="max-h-[min(10rem,25dvh)] overflow-y-auto overscroll-contain px-2 pb-1 text-xs"
       >
         {tasks.map((task) => (
           <li
