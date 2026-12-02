@@ -19,6 +19,7 @@ public:
   - design-copy.ts
   - editor-copy.ts
   - export-copy.ts
+  - feedback-copy.ts
   - fill-copy.ts
   - format-copy.ts
   - geometry-copy.ts
@@ -31,6 +32,7 @@ public:
   - selection-colors-copy.ts
   - settings-copy.ts
   - shape-copy.ts
+  - shortcut-copy.ts
   - slide-list-copy.ts
   - story-ideas-copy.ts
   - text-copy.ts

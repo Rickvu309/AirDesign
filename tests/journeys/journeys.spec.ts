@@ -58,6 +58,7 @@ for (const name of [
   "path-seams",
   "usage-page",
   "account-name",
+  "send-feedback",
   "slide-size",
   "sign-in-mail",
   "sign-in-pages",

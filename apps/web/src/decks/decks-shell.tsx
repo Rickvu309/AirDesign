@@ -1,5 +1,6 @@
 import { useAccountProfile } from "@/account/account-profile"
-import { useId, useState, type ReactNode } from "react"
+import { FeedbackDialog } from "@/account/feedback-dialog"
+import { useId, useRef, useState, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { SparkIcon } from "@/components/ui/editor-icons"
 import { Input } from "@/components/ui/input"
@@ -12,6 +13,7 @@ import { deckPath } from "@/decks/deck-listing"
 import { account, starredFolders } from "@/decks/sample-decks"
 import { deckRoutes, type DeckSection } from "@/decks/deck-routes"
 import { settingsPaths, type SettingsPath } from "@/account/settings-paths"
+import { feedbackCopy } from "@/copy/feedback-copy"
 import { settingsCopy } from "@/copy/settings-copy"
 import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
@@ -115,6 +117,8 @@ export function DecksShell({
   starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[]
 }) {
   const profile = useAccountProfile()
+  const accountTrigger = useRef<HTMLButtonElement>(null)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [deletingAccount, setDeletingAccount] = useState(false)
   const [connecting, setConnecting] = useState(false)
   const onConnect = () => setConnecting(true)
@@ -132,8 +136,16 @@ export function DecksShell({
             {deletingAccount && (
               <DeleteAccountDialog email={realAccount.email} onCancel={() => setDeletingAccount(false)} />
             )}
+            {feedbackOpen && (
+              <FeedbackDialog
+                source={{ page: "home" }}
+                onClose={() => setFeedbackOpen(false)}
+                returnFocus={accountTrigger}
+              />
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger
+                ref={accountTrigger}
                 type="button"
                 className={accountButton}
                 aria-label={
@@ -144,7 +156,7 @@ export function DecksShell({
               >
                 <AccountFace account={realAccount} />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
+              <DropdownMenuContent align="start" finalFocus={() => !feedbackOpen}>
                 {realAccount.email !== "" && (
                   <p
                     data-account-email
@@ -164,6 +176,9 @@ export function DecksShell({
                     {item.label}
                   </DropdownMenuItem>
                 ))}
+                <DropdownMenuItem data-feedback-action onClick={() => setFeedbackOpen(true)}>
+                  {feedbackCopy.title}
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setDeletingAccount(true)}>
                   {settingsCopy.deleteAccount}
                 </DropdownMenuItem>

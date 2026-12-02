@@ -1,8 +1,9 @@
 import { Input } from "@/components/ui/input"
-import { FileDown, Image, Search } from "lucide-react"
+import { FileDown, Image, MessageSquare, Search } from "lucide-react"
 import { DynamicIcon, type IconName } from "lucide-react/dynamic"
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
+import { feedbackCopy } from "@/copy/feedback-copy"
 import { iconMatches, startingIcons } from "@/design/icon-search"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
@@ -75,7 +76,11 @@ const highlightKey = (key: string): key is HighlightKey => highlightKeys.has(key
 const optionClass = "cursor-default rounded-md aria-selected:bg-muted"
 const rowClass = cn(optionClass, "flex h-8 w-full items-center gap-2.5 px-2 text-left text-[length:var(--type-dense)]")
 
-export function ActionsPanel(props: { readonly run: ActionRun; readonly finish: () => void }) {
+export function ActionsPanel(props: {
+  readonly run: ActionRun
+  readonly finish: () => void
+  readonly onFeedback: () => void
+}) {
   const id = useId()
   const field = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
@@ -89,8 +94,10 @@ export function ActionsPanel(props: { readonly run: ActionRun; readonly finish: 
     : actionGroups
         .map((group) => ({ group, actions: group.find(words.toLowerCase()) }))
         .filter((each) => each.actions.length > 0)
+  const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
   const rows = sections.flatMap((each) => each.actions)
-  const layout = { rows: rows.length, icons: iconNames.length, columns: iconColumns }
+  const actionCount = rows.length + Number(feedback)
+  const layout = { rows: actionCount, icons: iconNames.length, columns: iconColumns }
   const total = layout.rows + layout.icons
   const highlighted = active !== null && active < total ? active : null
   const optionId = (index: number) => `${id}-option-${index}`
@@ -108,7 +115,12 @@ export function ActionsPanel(props: { readonly run: ActionRun; readonly finish: 
       row.run(props.run, props.finish)
       return
     }
-    const name = iconNames[index - rows.length]
+    if (feedback && index === rows.length) {
+      props.finish()
+      props.onFeedback()
+      return
+    }
+    const name = iconNames[index - actionCount]
     if (name === undefined) return
     props.run.icon(name)
     props.finish()
@@ -186,6 +198,12 @@ export function ActionsPanel(props: { readonly run: ActionRun; readonly finish: 
             ))}
           </div>
         ))}
+        {feedback && (
+          <div data-feedback-action className={rowClass} {...option(rows.length)}>
+            <MessageSquare className="size-4" aria-hidden="true" />
+            {feedbackCopy.title}
+          </div>
+        )}
         <div role="group" aria-labelledby={`${id}-icons`} data-actions-group="icons">
           <p id={`${id}-icons`} className="px-2 pt-2 pb-1 text-quiet">
             {editorCopy.iconsGroup}
@@ -198,7 +216,7 @@ export function ActionsPanel(props: { readonly run: ActionRun; readonly finish: 
                   aria-label={name}
                   title={name}
                   className={cn(optionClass, "flex size-8 items-center justify-center")}
-                  {...option(rows.length + index)}
+                  {...option(actionCount + index)}
                 >
                   <DynamicIcon name={name as IconName} size={18} aria-hidden="true" />
                 </div>

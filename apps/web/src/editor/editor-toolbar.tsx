@@ -1,3 +1,4 @@
+import { FeedbackDialog } from "@/account/feedback-dialog"
 import { Check, ChevronDown } from "lucide-react"
 import { memo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -47,6 +48,7 @@ const moves = [
 ] as const satisfies readonly { tool: string; icon: EditorIconName; label: string; key: string }[]
 
 export const EditorToolbar = memo(function EditorToolbar(props: {
+  readonly deck: string
   readonly tool: Tool
   readonly onTool: (next: Tool) => void
   readonly actionsOpen: boolean
@@ -58,6 +60,8 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
 }) {
   const { tool, onTool } = props
   const bar = useRef<HTMLDivElement>(null)
+  const actions = useRef<HTMLButtonElement>(null)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [actionsSession, setActionsSession] = useState(0)
   const [wasActionsOpen, setWasActionsOpen] = useState(props.actionsOpen)
   if (props.actionsOpen !== wasActionsOpen) {
@@ -139,12 +143,20 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
       >
         <EditorIcon name="text" />
       </Button>
+      {feedbackOpen && (
+        <FeedbackDialog
+          source={{ page: "editor", deck: props.deck }}
+          onClose={() => setFeedbackOpen(false)}
+          returnFocus={actions}
+        />
+      )}
       <Popover open={props.actionsOpen} onOpenChange={props.onActionsOpen}>
         <PopoverTrigger
           render={
             <Button
               variant="ghost"
               size="icon"
+              ref={actions}
               aria-label={editorCopy.actions}
               aria-pressed={props.actionsOpen}
               className={cn(toolButton, props.actionsOpen ? armed : null)}
@@ -154,6 +166,7 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
           <ActionsIcon />
         </PopoverTrigger>
         <PopoverContent
+          finalFocus={() => !feedbackOpen}
           anchor={bar}
           side="top"
           align="center"
@@ -161,7 +174,12 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
           className="w-75 rounded-2xl p-2"
           data-keeps-format
         >
-          <ActionsPanel key={actionsSession} run={props.run} finish={() => props.onActionsOpen(false)} />
+          <ActionsPanel
+            key={actionsSession}
+            run={props.run}
+            finish={() => props.onActionsOpen(false)}
+            onFeedback={() => setFeedbackOpen(true)}
+          />
         </PopoverContent>
       </Popover>
       <Divider />
