@@ -79,7 +79,6 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: "signature", size: "pill", class: "text-navy" },
       {
         variant: "outline",
         size: "consent",
