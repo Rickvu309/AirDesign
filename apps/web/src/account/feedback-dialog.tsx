@@ -15,7 +15,6 @@ import { productCopy } from "@/copy/product-copy"
 import { shortcutCopy } from "@/copy/shortcut-copy"
 import { composing } from "@/lib/composing"
 import { feedbackTextLimit, sendFeedback, type FeedbackAnswer, type FeedbackSource } from "./send-feedback"
-import "./feedback-dialog.css"
 
 type FeedbackState = { kind: "editing" } | { kind: "sending" } | FeedbackAnswer
 const editing: FeedbackState = { kind: "editing" }
@@ -40,8 +39,14 @@ export function FeedbackDialog({
     return () => window.clearTimeout(timer)
   }, [state])
 
+  useEffect(() => {
+    if (state.kind !== "limit") return
+    const timer = window.setTimeout(() => setState(editing), state.retryAt.getTime() - Date.now())
+    return () => window.clearTimeout(timer)
+  }, [state])
+
   async function submit() {
-    if (inFlight.current || state.kind === "sent" || text.trim() === "") return
+    if (inFlight.current || state.kind === "limit" || text.trim() === "") return
     inFlight.current = true
     setState({ kind: "sending" })
     const result = await sendFeedback({ ...source, text })
@@ -59,11 +64,10 @@ export function FeedbackDialog({
       <FeedbackContent
         state={state}
         text={text}
-        theme={source.page === "home" ? "system" : "light"}
         returnFocus={returnFocus}
         onChange={(next) => {
           setText(next)
-          if (state.kind === "failed") setState(editing)
+          if (state.kind === "failed" || state.kind === "limit") setState(editing)
         }}
         onSubmit={() => void submit()}
       />
@@ -77,14 +81,12 @@ export function FeedbackContent({
   onChange,
   onSubmit,
   returnFocus,
-  theme = "system",
 }: {
   state: FeedbackState
   text: string
   onChange?: (text: string) => void
   onSubmit?: () => void
   returnFocus?: RefObject<HTMLButtonElement | null> | undefined
-  theme?: "light" | "system"
 }) {
   const id = useId()
   const box = useRef<HTMLTextAreaElement>(null)
@@ -93,7 +95,7 @@ export function FeedbackContent({
   const error =
     state.kind === "limit" ? feedbackCopy.limit(state.retryAt) : state.kind === "failed" ? feedbackCopy.failed : ""
   return (
-    <DialogPortal data-feedback-theme={theme}>
+    <DialogPortal>
       <DialogOverlay variant="dimmed" />
       <DialogPopup data-feedback-dialog variant="form" initialFocus={sent ? false : box} finalFocus={returnFocus}>
         <DialogTitle variant="section" className={sent ? "sr-only" : undefined}>
@@ -165,7 +167,7 @@ export function FeedbackContent({
               <Button
                 type="submit"
                 size="dialog"
-                disabled={sending || text.trim() === ""}
+                disabled={sending || state.kind === "limit" || text.trim() === ""}
                 focusableWhenDisabled={sending}
                 aria-busy={sending}
                 className="min-w-32 gap-1.5"

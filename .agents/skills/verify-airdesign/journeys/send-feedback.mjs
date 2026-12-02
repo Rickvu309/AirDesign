@@ -1,17 +1,23 @@
 import { expect } from "@playwright/test"
 import { packageBuild } from "../../../../scripts/package-build.mjs"
-import { shortcutCopy } from "../bin/product-copy.mjs"
+import { accountCopy, settingsCopy, shortcutCopy } from "../bin/product-copy.mjs"
 import { openFeedbackMenu } from "../look/open-feedback.mjs"
 
 const { feedbackCopy: copy } = await import("../../../../apps/web/src/copy/feedback-copy.ts")
 const { Enter, Escape } = shortcutCopy.keyNames
 
-async function verifyFeedback(kit, surface) {
+function surfaceColors(dialog) {
+  return dialog.evaluate((element) => {
+    const { backgroundColor, color } = getComputedStyle(element)
+    return { backgroundColor, color }
+  })
+}
+
+async function verifyFeedback(kit, surface, cookie, colors) {
   const { page, post, holdReply, failReply, note } = kit
   const capture =
     surface === "home" ? kit.capture : (label) => kit.capture(label.replace("feedback-", "feedback-editor-"))
   const { feedbackRoute } = await packageBuild(kit.repo, "@airdesign/catalog")
-  const { cookie } = await kit.signIn()
   const { trigger, deck } = await openFeedbackMenu(kit, surface)
   const row = page.getByRole(surface === "home" ? "menuitem" : "option", { name: copy.title, exact: true })
   await capture("feedback-menu")
@@ -21,8 +27,7 @@ async function verifyFeedback(kit, surface) {
   const send = dialog.getByRole("button", { name: copy.send, exact: true })
   await expect(box).toBeFocused()
   await expect(send).toBeDisabled()
-  const dark = await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches)
-  await expect(dialog).toHaveCSS("color-scheme", surface === "home" && dark ? "dark" : "light")
+  expect(await surfaceColors(dialog)).toEqual(colors)
   await capture("feedback-empty")
   await box.press(Escape)
   await expect(dialog).toBeHidden()
@@ -80,6 +85,7 @@ async function verifyFeedback(kit, surface) {
   await expect(box).toHaveValue(text)
   const alert = dialog.getByRole("alert")
   await expect(alert).not.toBeEmpty()
+  await expect(send).toBeDisabled()
   await capture("feedback-limit")
   await expect(alert).toContainText("You can send another")
   await expect(alert).not.toContainText("UTC")
@@ -89,6 +95,14 @@ async function verifyFeedback(kit, surface) {
 }
 
 export default async function drive(kit) {
-  await verifyFeedback(kit, "home")
-  await verifyFeedback(kit, "editor")
+  const home = await kit.signIn()
+  await openFeedbackMenu(kit, "home")
+  await kit.page.getByRole("menuitem", { name: settingsCopy.deleteAccount, exact: true }).click()
+  const reference = kit.page.getByRole("dialog", { name: accountCopy.deleteTitle })
+  await expect(reference).toBeVisible()
+  const colors = await surfaceColors(reference)
+  await kit.capture("delete-account-reference")
+  await verifyFeedback(kit, "home", home.cookie, colors)
+  const editor = await kit.signIn()
+  await verifyFeedback(kit, "editor", editor.cookie, colors)
 }
