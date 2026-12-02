@@ -10,6 +10,8 @@
     "sizing.criticalPath.finishRow": 156,
     "sizing.criticalPath.h": 600,
     "sizing.criticalPath.node": 120,
+    "sizing.lessonPlan.minimum.h": 490,
+    "sizing.lessonPlan.w": 1020,
     "sizing.percent": 72,
     "sizing.resourcePlan.bar": 8,
     "sizing.resourcePlan.minimum.h": 628,

@@ -1,0 +1,265 @@
+import { BlockPropertyError, blockRules, filled, list, reference, text } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import { number } from "../number-property.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "./table.js"
+
+const rules = blockRules({
+  minW: 1000,
+  minH: 475,
+  rowH: 51,
+  smallRows: 3,
+  wideW: 1214,
+  wideFrom: 7,
+  fewest: 2,
+  most: 7,
+  stub: 0.2,
+  cents: 2,
+  digits: 20,
+  fractionLimit: 100,
+})
+const advice =
+  "Hold other assumptions fixed, split the scenarios across slides, or use a one-variable table for one changing assumption."
+const assumption = number(0, "a numeric assumption")
+const axisMeaning = `a list of two to seven numeric assumptions in strictly increasing order. ${advice}`
+const ordered = (values: readonly number[]) =>
+  values.length >= rules.fewest && values.every((value, at) => at === 0 || value > values[at - 1]!)
+function assumptionNumbers(values: readonly number[]) {
+  const places = values.map((value) => {
+    const [mantissa = "", exponent = "0"] = String(value).split("e")
+    return (mantissa.split(".")[1]?.length ?? 0) - Number(exponent)
+  })
+  const digits = Math.max(0, ...places)
+  if (digits > rules.fractionLimit)
+    throw new BlockPropertyError("outcomes", "Use units that let the assumptions fit as decimals.")
+  return new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })
+}
+
+export const sensitivityTable = defineBlock({
+  name: "sensitivity-table",
+  need: "prove",
+  purpose: "Compare one financial result across two assumptions.",
+  guidance:
+    "Name each assumption and its unit. Give increasing row and column values, plus one result per intersection in that order. Use null for an unavailable result. Name the result and unit in the subtitle. Supply the two numeric assumptions for the base case, or set both to null if there is no base case.",
+  layout: "grid",
+  minimum: ({ columnValues, rowValues }) => ({
+    w: columnValues.length >= rules.wideFrom ? rules.wideW : rules.minW,
+    h: rules.minH + Math.max(0, rowValues.length - rules.smallRows) * rules.rowH,
+  }),
+  props: {
+    title: text("Northwind’s base case is $39.20 a share, falling to $36.18 at an 8.5% discount rate", titleMeaning),
+    subtitle: filled("Equity value per share, US$ · Northwind Tools · 2025 year-end valuation", subtitleMeaning),
+    rowAssumption: filled("Discount rate, %", "the assumption down the rows, including its unit"),
+    columnAssumption: filled("Perpetuity growth rate, %", "the assumption across the columns, including its unit"),
+    rowValues: list(assumption, [7, 7.5, 8, 8.5, 9], rules.most, axisMeaning),
+    columnValues: list(assumption, [1, 1.5, 2, 2.5, 3], rules.most, axisMeaning),
+    outcomes: list(
+      list(reference(null), [], rules.most),
+      [
+        [40.12, 43.29, 47.09, 51.73, 57.54],
+        [37.02, 39.66, 42.77, 46.5, 51.06],
+        [34.36, 36.59, 39.2, 42.28, 45.97],
+        [32.06, 33.97, 36.18, 38.76, 41.81],
+        [30.04, 31.7, 33.59, 35.78, 38.33],
+      ],
+      rules.most,
+      `one row of numeric results in the same unit for each row assumption, with null for unavailable results. ${advice}`,
+    ),
+    baseRow: reference(8, "the row assumption that identifies the base case, or null"),
+    baseColumn: reference(2, "the column assumption that identifies the base case, or null"),
+  },
+  variants: [],
+  advice,
+  build: (
+    { title, subtitle, rowAssumption, columnAssumption, rowValues, columnValues, outcomes, baseRow, baseColumn },
+    kit,
+  ) => {
+    if (!ordered(rowValues) || !ordered(columnValues))
+      throw new BlockPropertyError(
+        "outcomes",
+        `Give two to seven distinct values in strictly increasing order on each axis. ${advice}`,
+      )
+    if (rowAssumption.trim() === columnAssumption.trim())
+      throw new BlockPropertyError("rowAssumption", `Name two distinct assumptions. ${advice}`)
+    if (outcomes.length !== rowValues.length || outcomes.some((row) => row.length !== columnValues.length))
+      throw new BlockPropertyError("outcomes", "Give one result per intersection. Use null for an unavailable result.")
+    const baseY = baseRow === null ? -1 : rowValues.indexOf(baseRow)
+    const baseX = baseColumn === null ? -1 : columnValues.indexOf(baseColumn)
+    if ((baseRow !== null || baseColumn !== null) && outcomes[baseY]?.[baseX] == null)
+      throw new BlockPropertyError(
+        "baseRow",
+        "Identify an available base case with one value from each axis, or leave both null.",
+      )
+
+    const rowNumber = assumptionNumbers(rowValues)
+    const columnNumber = assumptionNumbers(columnValues)
+    const digits = Math.max(rules.cents, digitsOf(outcomes.flat()))
+    const resultNumber = new Intl.NumberFormat("en-US", { minimumFractionDigits: Math.min(digits, rules.digits) })
+    const reading = (column: number, child: Child, header = false): LayoutFrame => ({
+      type: "frame",
+      name: `Reading: ${column}`,
+      props: {
+        cell: { row: 0, col: column },
+        sizing: { w: "fill", h: "hug" },
+        layout: {
+          ...stacked,
+          padding: {
+            ...none,
+            t: header ? 0 : "{space.075}",
+            r: header && column === 0 ? 0 : "{space.100}",
+            b: "{space.075}",
+          },
+        },
+      },
+      children: [child],
+    })
+    const header = [
+      reading(0, kit.part("cell", { name: "Row assumption", text: rowAssumption, role: "head" }), true),
+      ...columnValues.map((value, at) =>
+        reading(
+          at + 1,
+          kit.part("cell", {
+            name: `Column: ${value}`,
+            text: columnNumber.format(value),
+            role: "head",
+            align: "end",
+          }),
+          true,
+        ),
+      ),
+    ]
+    const body = outcomes.map((values, row) => {
+      const key = rowValues[row]!
+      return [
+        reading(
+          0,
+          kit.part("cell", { name: `Stub: ${key}`, text: rowNumber.format(key), weight: "bold", align: "end" }),
+        ),
+        ...values.map((value, col): Child => {
+          const base = row === baseY && col === baseX
+          const printed = reading(
+            1,
+            kit.part("cell", {
+              name: `Outcome: ${key} / ${columnValues[col]}`,
+              text: value === null ? "n/a" : resultNumber.format(value),
+              align: "end",
+              weight: base ? "bold" : "regular",
+            }),
+          )
+          return {
+            type: "frame",
+            name: `Scenario: ${key} / ${columnValues[col]}`,
+            props: {
+              cell: { row: 0, col: col + 1 },
+              sizing: { w: "fill", h: "fill" },
+              layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: 0, padding: none },
+            },
+            children: [
+              ...(base
+                ? [
+                    kit.part(
+                      "highlight",
+                      { name: "Base case outline", look: "ring", round: "none" },
+                      { cell: { row: 0, col: 0 } },
+                    ),
+                  ]
+                : []),
+              { ...printed, props: { ...printed.props, cell: { row: 0, col: 0 } } },
+            ],
+          }
+        }),
+      ]
+    })
+    const grid = gridOf(
+      shared([rules.stub, ...columnValues.map(() => (1 - rules.stub) / columnValues.length)]),
+      0,
+      (kind) => ({ ...none, b: kind === "head" ? "{space.075}" : 0 }),
+    )
+    return {
+      type: "frame",
+      name: "Sensitivity table",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{sizing.sensitivityTable.w}",
+          h: "{sizing.sensitivityTable.minimum.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { ...stacked, gap: "{space.050}" },
+      },
+      children: [
+        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
+        kit.part("caption", { name: "Subtitle", text: subtitle }),
+        {
+          type: "frame",
+          name: "Scenarios",
+          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
+          children: [
+            {
+              type: "frame",
+              name: "Assumption headings",
+              props: grid("head"),
+              children: [
+                ruledHeading(
+                  kit,
+                  "Column assumption group",
+                  [
+                    kit.part("label", {
+                      name: "Column assumption",
+                      text: columnAssumption,
+                      size: "small",
+                      align: "center",
+                    }),
+                  ],
+                  {
+                    cell: { row: 0, col: 1, colSpan: columnValues.length },
+                    sizing: { w: "fill", h: "hug" },
+                    layout: { ...stacked, padding: { ...none, t: "{space.050}", b: "{space.100}" } },
+                  },
+                ),
+              ],
+            },
+            ...ruledRows(kit, {
+              header,
+              body,
+              rowNames: rowValues.map((value) => `Assumption: ${value}`),
+              total: false,
+              grid,
+            }),
+          ],
+        },
+        {
+          type: "frame",
+          name: "Scenario key",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "row", gap: "{gap.group}", padding: none, align: "center-left", wrap: true },
+          },
+          children: [
+            ...(baseY === -1
+              ? []
+              : [
+                  kit.part("label", { name: "Base case key", text: "Base case outlined", size: "caption", fit: "hug" }),
+                ]),
+            ...(outcomes.some((row) => row.includes(null))
+              ? [
+                  kit.part("label", {
+                    name: "Unavailable key",
+                    text: "n/a = unavailable",
+                    size: "caption",
+                    fit: "hug",
+                    emphasis: "muted",
+                  }),
+                ]
+              : []),
+          ],
+        },
+      ],
+    }
+  },
+})

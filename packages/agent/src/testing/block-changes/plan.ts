@@ -11,6 +11,7 @@ export const plan: Readonly<Record<string, Readonly<Record<string, unknown>>>> =
     today: "2027-05-03",
     focus: "Fit the stores",
   },
+  "lesson-plan": { sessionMinutes: 50 },
   "resource-plan": { bars: "show" },
   roadmap: {
     themes: ["Open stores", "Grow online"],

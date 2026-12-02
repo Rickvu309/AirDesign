@@ -1,0 +1,528 @@
+{
+  "block": "confusion-matrix",
+  "definition": "sha256:06c56b68d13334d00e22ded1b083a377c6bf23f259ea587f4e3c4ded9669fb94",
+  "checklist": "sha256:97c05a6db4b83738b280b0be05b04cc7abccddaa4501e51eed051dc7ca14613d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Actual class' down the left, 'Predicted class' across the top."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Billing, Returns, Shipping on both axes; 780, 720, 650 on the diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Every cell shows a count, including a real 0 for Billing to Shipping."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'US support test set · 2,400 held-out tickets, 2025'; cells sum to 2,400."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue ramp with a four-step Count legend; same shade for same range everywhere."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Class names and axis titles say what each row and column is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline says 'Shipping' and 'returns', matching the axis labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in this matrix."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue and dark on pale blue cells, both clear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline 'Shipping misread as returns is the top error'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 shipping tickets predicted as returns is the largest off-diagonal cell."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the key error, shipping misread as returns."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names US support test set, 2,400 held-out tickets, 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and slate subtitle on white."
+      }
+    },
+    "consulting": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Actual class' rows, 'Predicted class' columns, both titled."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Same Billing, Returns, Shipping order both ways, diagonal 780/720/650."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine cells show counts incl. 0."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names the support test set and 2,400 held-out tickets, 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue ramp and legend for the whole grid."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axes and classes named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline terms match axis labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on saturated blue and dark on pale lavender cells readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline above."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 is the largest error cell, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key error first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives dataset, size and year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy headline and grey subtitle on white."
+      }
+    },
+    "editorial": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Actual class' and 'Predicted class' labelled."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Identical class order, diagonal 780/720/650."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Every cell numbered, 0 shown."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names test set and 2,400 held-out tickets."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One rust ramp, four-step legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axes and classes named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms in headline and labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust and dark on pale pink readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 largest off-diagonal cell supports the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key error first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives dataset, size, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and grey subtitle on cream."
+      }
+    },
+    "midnight": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Both axes titled 'Actual class' and 'Predicted class'."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Same order both axes, bright diagonal."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All cells counted, 0 present."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names test set and 2,400 tickets, 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue-on-navy ramp with legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear axis and class names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy cells, dark text on bright blue cells, both high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 largest error matches headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key error first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives dataset, size, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and grey-blue on near-black."
+      }
+    },
+    "neutral": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "Axes titled 'Actual class' and 'Predicted class'."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Same class order, diagonal highlighted."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "All nine counts shown including 0."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle gives test set, 2,400 held-out tickets, 2025."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue ramp and legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on mid-blue and dark on pale blue pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 largest off-diagonal matches headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key error first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names dataset, size, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black and grey on white."
+      }
+    },
+    "technical": {
+      "confusion-matrix-axes": {
+        "answer": "yes",
+        "evidence": "'Actual class' and 'Predicted class' titled."
+      },
+      "confusion-matrix-matched-order": {
+        "answer": "yes",
+        "evidence": "Same order on both axes."
+      },
+      "confusion-matrix-counts": {
+        "answer": "yes",
+        "evidence": "Every cell numbered, 0 included."
+      },
+      "confusion-matrix-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names test set and 2,400 held-out tickets."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One navy ramp with legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on deep blue and dark on pale blue-grey pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "141 largest error supports headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key error first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives dataset, size, year."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate on near-white."
+      }
+    }
+  }
+}

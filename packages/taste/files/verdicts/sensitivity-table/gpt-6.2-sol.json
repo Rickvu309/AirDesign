@@ -1,0 +1,720 @@
+{
+  "block": "sensitivity-table",
+  "definition": "sha256:7d7ba8009e40fd29cf610714142e897bda0f8a7f15a1f8d0f52789c14b4f06ce",
+  "checklist": "sha256:261e0c155c19e419c36f9a1f8c748d398e0c34258741ca2451704b23addfe12c",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "Discount rate labels the five rows and Perpetuity growth rate spans the five columns."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "All 25 intersections contain values, including 36.18 at 8.5% discount and 2.0% growth."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "Discount rates rise from 7.0 to 9.0 down the left and growth rates rise from 1.0 to 3.0 across the top."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "Both rate headings carry % and the subtitle specifies equity value per share in US$."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "The note reads Base case outlined and the boxed 39.20 is bold with the same dark ink as its neighbors."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "The subtitle names equity value per share as the one measure for every discount-and-growth pair."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The numbers beneath 2.0, from 47.09 to 33.59, end at the same right edge as 2.0."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The left stub begins with a flush-left Discount rate heading and contains only numeric row labels."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The 2.0 column uses two decimal places throughout, including the trailing zero in 39.20, and all rate headers use one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The smallest decimal displayed is the 1.0 growth rate, so there is no decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules and padding separate the five consecutive data rows, with all five result columns populated."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "There is a number at each of the 25 intersections, so no missing-value marker is needed."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark cell digits measure 14.42:1 on white and the muted rate headers measure 6.37:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line beginning Northwind’s base case sits above the subtitle and table."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title gives 39.20 and the decline to 36.18 at 8.5% discount, both visible in the 2.0% growth column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline from Northwind’s through rate contains 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Northwind’s base-case value of $39.20 a share before giving the alternate discount rate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives equity value per share in US$, the coverage of Northwind Tools, and the 2025 year-end valuation date."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a valuation grid of rate pairs with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle identify Northwind Tools, equity value per share in US$, the 2025 year-end valuation, and the base and 8.5% cases."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is 14.42:1 against white and the muted subtitle is 6.37:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The centered growth label spans the column headings and Discount rate sits over the row values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title and table both use discount rate, and the title's base case is named again in the note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both rate headings, their values, and the base-case note read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full Perpetuity growth rate label fits over the columns without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels belong to rows and columns in a grid, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Discount rate and Perpetuity growth rate are both in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both rate labels use full words and the subtitle marks currency with US$."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The growth heading and base-case note use dark text at 14.42:1, while the discount heading is 6.37:1 against white."
+      }
+    },
+    "consulting": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "The top group is labeled Perpetuity growth rate and the left-hand series is labeled Discount rate."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "Each row has five visible results, such as 41.81 where the 8.5% row meets the 3.0% column."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "The row sequence 7.0, 7.5, 8.0, 8.5, 9.0 ascends just as the column sequence 1.0, 1.5, 2.0, 2.5, 3.0 does."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "The two rate headers show percent, and Equity value per share, US$ defines the entries."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "The blue rectangle encloses the bold 39.20 and the note identifies the outline as the base case."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "The numbers all represent Northwind Tools equity value per share under one discount rate and one growth rate."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The values in the 3.0 column from 57.54 to 38.33 line up at the right."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The only nonnumeric stub label is Discount rate, which is flush with the grid's left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Values such as 51.73 and 46.50 retain two decimals in their column, and the assumption headings use one decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Every visible decimal is at least 1.0."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine horizontal rules space the data, and each row and column in the scenario grid carries values."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All five growth entries in each discount row are numeric, leaving no missing-value marker to display."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy cell type is 17.37:1 against white, and the gray numeric headings are 5.83:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy Northwind headline appears immediately above the gray valuation subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports the drop from the outlined 39.20 to the visible 36.18 one row below it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding from Northwind’s through discount rate is 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Northwind’s base-case share price is given first, followed by the value at an 8.5% discount rate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the company the figures cover, the per-share US dollar measure, and 2025 year-end."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible exhibit is a financial sensitivity table without C4 elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Northwind Tools, US dollar equity value per share, and 2025 year-end are given in the subtitle beneath the scenario headline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle text measure 17.37:1 and 5.83:1 against the white canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The top rule under Perpetuity growth rate groups the five growth heads and Discount rate occupies the left stub."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Discount rate appears verbatim in both the headline and row heading, and base case in the headline and footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column group name and the left stub heading both read left to right on a level baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Perpetuity growth rate and Discount rate are fully spelled out and each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The numerical labels head a grid of cells, with no bar marks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The letterforms in both rate headings have sans serif strokes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The assumption headings are spelled out, and % and US$ function as unit symbols."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray discount label measures 5.83:1 and the navy growth and base-case labels measure 17.37:1 on white."
+      }
+    },
+    "editorial": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "Discount rate is shown at left above 7.0 through 9.0, while Perpetuity growth rate sits above 1.0 through 3.0."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "There are five results per row, including 30.04 at 9.0% discount and 1.0% growth."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "The left values step up by 0.5 down the grid and the top values step up by 0.5 to the right."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "The assumption labels explicitly include %, and US$ per share is stated in the subtitle."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "The rust outline and bold digits distinguish 39.20, and the note explicitly calls the outlined cell the base case."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "The grid reports only equity value per share for the combinations of the two labeled rates."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The rightmost digits in the 1.0 column line up at the right from 40.12 down to 30.04."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Discount rate is flush left and the table body contains numeric entries throughout."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The row ending in 38.33 uses two decimals in every result, including 31.70, as do the other result rows."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The leftmost growth heading is 1.0 and all other decimals shown are greater."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The cream data rows are divided by thin lines, with no blank row or column between entries."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every scenario has a printed result, including 57.54 in the top-right and 38.33 in the bottom-right."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "On the cream background, the dark results measure 15.44:1 and the muted headers are 5.98:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold Northwind sentence is set above the smaller equity-value line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's $39.20 base value and $36.18 at an 8.5% discount match the two adjacent values in the 2.0% growth column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline starting Northwind’s has 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The base-case $39.20 a share leads the headline, then the $36.18 scenario follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states equity value per share in US$, names Northwind Tools as the coverage, and specifies 2025 year-end."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains a table of valuation scenarios and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle gives Northwind Tools, equity value per share in US$, and 2025 year-end, while the headline identifies the base and 8.5% cases."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title has 15.44:1 contrast and the warmer muted subtitle has 5.98:1 on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The top spanner identifies growth for the five columns and the left-hand heading identifies discount for the rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Discount rate stays the same between the headline and the stub, and Base case outlined repeats the headline's term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels across the top and at the left are both horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full Perpetuity growth rate wording is visible on one line across the grid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses text cells and thin table rules without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The rate headings are displayed in a sans serif face, including the full growth label."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The assumption labels use full terms and their only shorthand is the standard % symbol."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The discount label reaches 5.98:1, and the growth label and note reach 15.44:1 on the cream background."
+      }
+    },
+    "midnight": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "Discount rate heads the rows and Perpetuity growth rate heads the columns on the dark grid."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "Every crossing shows a light numeric value, including 42.28 for 8.0% discount and 2.5% growth."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "The discount rates rise down the table from 7.0 to 9.0 and growth rises across it from 1.0 to 3.0."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "Both headings show %, and the subtitle gives equity value per share in US$."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "Base case outlined identifies the rectangle around 39.20, whose bold pale digits read clearly against the dark fill."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "Each result in the matrix is a Northwind Tools equity value per share for one pair of rate assumptions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The five values under 2.5, including 51.73 and 35.78, share a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The text heading Discount rate is at the left edge and the entries below it are numbers."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every result uses two decimal places, including 39.20 and 46.50, while the rates each show one decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The smallest visible rate is 1.0 and the scenario results are all greater than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin gray rules separate populated rows without consuming a data row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each of the five discount rows shows five results, so there is no missing value to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Pale data type measures 16.71:1 on the dark navy ground and muted headers measure 7.35:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The pale bold headline starts with Northwind’s base case above the muted subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the decline from 39.20 to 36.18 and the latter appears in the 8.5% row directly below the base case."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The complete bold valuation headline contains 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first clause gives the base-case price of $39.20 a share before the alternate scenario."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the equity value measure and US dollar unit, the Northwind Tools coverage, and 2025 year-end."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a financial data grid without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading pair gives the reporting company, equity value in US$ per share, the 2025 year-end date, and the two scenario figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures 16.71:1 and the blue-gray subtitle 7.35:1 on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The growth label is centered over the column strip, and the discount label sits directly over the row-heading stub."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row label uses discount rate as in the title and the note uses the title's base case wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All rate headings and the note are set on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Perpetuity growth rate fits across the top in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars beside the rates or results."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible white and blue-gray rate labels use sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The rate terms are written in full and the subtitle uses the standard US$ currency symbol."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lighter growth heading and base-case note are 16.71:1 against navy and the muted discount heading is 7.35:1."
+      }
+    },
+    "neutral": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "The left side says Discount rate and the label above all five result columns says Perpetuity growth rate."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "All 25 combinations are populated, including 33.97 at the 8.5% discount and 1.5% growth crossing."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "The top headings increase in 0.5 steps from 1.0 to 3.0, and the left headings increase in 0.5 steps from 7.0 to 9.0."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "Discount and growth are explicitly percentages, and the heading line gives equity value per share in US$."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "An outline and bold text mark the exact 39.20 figure, and the footer identifies it as the base case."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "The sole result in the subtitle is equity value per share, with each grid cell showing that measure for its rate pair."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The 1.5 column heading and the results from 43.29 through 31.70 sit against the same right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The left-aligned Discount rate heading precedes a column with numeric values only."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The cells preserve two decimals, including 39.20 and 31.70, and the two assumption series use one decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No value displayed is below one, with 1.0 as the lowest growth assumption."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The grid uses internal padding and fine dividers between consecutive populated rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All five cells in each of the five rows contain a value, so a missing-value symbol is unnecessary."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The black cell digits measure 17.63:1 on white, and gray table headings measure 5.96:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The top bold line states Northwind’s base case above the smaller line about 2025 year-end."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies 39.20 as the base case and calls out the fall to 36.18, both shown at 2.0% growth."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The Northwind finding above the subtitle runs to 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words identify Northwind’s base case and give its share price before the alternate rate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies US dollar equity value per share, Northwind Tools as the covered company, and 2025 year-end valuation."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title belongs to a valuation table without any C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The text above the grid identifies Northwind Tools, US dollar equity value per share, 2025 year-end, and the base and 8.5% discount scenarios."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline measures 17.63:1 on white and the gray subtitle 5.96:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Discount rate sits at the left of the column headings over its row series, and the top spanner marks the growth series."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Discount rate and base case use the same language in their labels as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The rate labels and Base case outlined note read left to right with no rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full growth-rate name is set on one line and has space on both sides."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The scenario labels are table headings without bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The discount and growth headings are visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The two assumptions are named in full and % and US$ are the only unit shorthand used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The discount heading measures 5.96:1 on white and the growth heading and outline note measure 17.63:1."
+      }
+    },
+    "technical": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "Perpetuity growth rate appears over the five columns, and Discount rate appears over the five row values at left."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "Each of the five-by-five scenario cells has a printed result, such as 51.06 at 7.5% discount and 3.0% growth."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "The discount order runs 7.0 to 9.0 down the rows and the growth order runs 1.0 to 3.0 across the columns."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "The table headers designate both rates in %, and the subtitle specifies equity value per share in US$."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "The Base case outlined note identifies the rectangle, and its bold 39.20 can be read independently of the blue border."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "The heading names one outcome, equity value per share, and the body gives it for each discount and growth combination."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The results from 47.09 to 33.59 in the 2.0 column sit on a shared right edge, including the bold 39.20."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Discount rate is flush left over a stub made entirely of numeric entries."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The result cells consistently show two decimal places, including 31.70, and the rates consistently show one decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The lowest numeric header is 1.0, so there are no sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The close-set rows are separated by light lines and there are no blank rows or columns within the grid."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The five rows each show five explicit numbers, so no cell needs a missing-value symbol."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy cell text has 15.91:1 contrast on the pale background, and muted header text has 7.22:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The first and boldest line identifies Northwind’s base-case value above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The drop cited in the title is visible at 2.0% growth, from boxed 39.20 to 36.18 in the 8.5% discount row."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold sentence beginning Northwind’s base case contains 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with Northwind’s $39.20 base-case valuation and gives the alternate discount scenario second."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the per-share US dollar measure, Northwind Tools as the covered entity, and the 2025 year-end timing."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows rate assumptions and valuations in a table without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Northwind Tools, equity value per share in US$, and the 2025 year-end period appear beneath the base-case and 8.5% findings."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline measures 15.91:1 and the subtitle 7.22:1 against the pale blue-white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The growth heading spans the numeric column headers and the discount heading occupies the row-label stub."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and row heading both say discount rate, and the headline and note both say base case."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each rate heading and each rate value is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full Perpetuity growth rate label appears without truncation above its columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in the slide, and the assumption labels serve the matrix."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both assumption names are in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Discount rate and Perpetuity growth rate are written in full, with only standard % and US$ unit notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lighter discount heading measures 7.22:1, and the growth heading and base-case note measure 15.91:1 against the same pale field."
+      }
+    }
+  }
+}

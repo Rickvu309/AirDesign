@@ -1,0 +1,131 @@
+import { BlockPropertyError, blockRules, filled, keysOf, list, reference, text, type Property } from "../block-props.js"
+import { subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+import { gridOf, none, ruledRows, shared, stacked } from "./table.js"
+
+const rules = blockRules({ minW: 920, minH: 490, fewest: 2, most: 8, timeShare: 0.2 })
+const advice =
+  "Split a longer lesson at a natural transition. For meeting topics without activity times, use the agenda block."
+const positiveMinutes = (value: number) => Number.isSafeInteger(value) && value > 0
+const words = filled("")
+const minutes = reference(null)
+
+type Activity = { readonly activity: string; readonly minutes: number | null }
+const activity: Property<Activity> = {
+  type: "{ activity: a teaching or learning action, minutes: a positive whole number or null when untimed }",
+  default: { activity: "", minutes: null },
+  accepts(value): value is Activity {
+    return (
+      typeof value === "object" &&
+      value !== null &&
+      "activity" in value &&
+      "minutes" in value &&
+      Object.keys(value).length === 2 &&
+      words.accepts(value.activity) &&
+      minutes.accepts(value.minutes) &&
+      (value.minutes === null || positiveMinutes(value.minutes))
+    )
+  },
+}
+
+export const lessonPlan = defineBlock({
+  name: "lesson-plan",
+  need: "plan",
+  purpose: "Show how a lesson will unfold and how long each activity takes.",
+  guidance:
+    "Write activities in teaching order, from the introduction through practice to the close. Start each activity with a verb, and include a check that states what learners will do to show understanding. Give each activity its minutes, or null if the time is undecided.",
+  layout: "grid",
+  minimum: blockRules({ w: rules.minW, h: rules.minH }),
+  props: {
+    title: text("More than half the workshop is paired practice", titleMeaning),
+    subtitle: text("Feedback workshop · Toronto · 2026", subtitleMeaning),
+    activities: list(
+      activity,
+      [
+        { activity: "Introduce the feedback model", minutes: 5 },
+        { activity: "Model a feedback conversation", minutes: 5 },
+        { activity: "Practice a feedback conversation in pairs", minutes: 25 },
+        { activity: "Submit an exit ticket with feedback for a new case", minutes: 5 },
+        { activity: "Recap the model and name a next step", minutes: 5 },
+      ],
+      rules.most,
+      `two to eight activities in delivery order, each ${activity.type}. ${advice}`,
+    ),
+    sessionMinutes: reference(null, "the session budget in whole minutes, or null"),
+  },
+  variants: [],
+  advice,
+  build: ({ title, subtitle, activities, sessionMinutes }, kit) => {
+    if (activities.length < rules.fewest)
+      throw new BlockPropertyError("activities", `Give at least two teaching activities with minutes. ${advice}`)
+    const total = activities.reduce((sum, { minutes }) => sum + (minutes ?? 0), 0)
+    const complete = activities.every(({ minutes }) => minutes !== null)
+    if (sessionMinutes !== null && (!positiveMinutes(sessionMinutes) || total > sessionMinutes))
+      throw new BlockPropertyError(
+        "sessionMinutes",
+        "Give a whole-minute session budget that covers the activity minutes, or revise the timings.",
+      )
+    const columns = shared([1 - rules.timeShare, rules.timeShare])
+    const grid = gridOf(columns, "{space.200}", (kind) => ({
+      ...none,
+      t: kind === "head" ? 0 : "{space.150}",
+      b: kind === "head" ? "{space.075}" : "{space.150}",
+    }))
+    return {
+      type: "frame",
+      name: "Lesson plan",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{sizing.lessonPlan.w}",
+          h: "{sizing.lessonPlan.minimum.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        layout: stacked,
+      },
+      children: [
+        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
+        ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
+        {
+          type: "frame",
+          name: "Lesson activities",
+          props: { sizing: { w: "fill", h: "hug" }, layout: { ...stacked, padding: { ...none, t: "{space.200}" } } },
+          children: ruledRows(kit, {
+            header: [
+              kit.part("cell", { name: "Activity header", text: "Learning activity", role: "head" }),
+              kit.part("cell", { name: "Duration header", text: "Duration", role: "head", align: "end" }),
+            ],
+            body: activities.map(({ activity, minutes }) => [
+              kit.part("cell", { name: "Activity", text: activity }),
+              kit.part("cell", {
+                name: "Duration",
+                text: minutes === null ? "Time TBD" : `${minutes} min`,
+                align: "end",
+              }),
+            ]),
+            rowNames: keysOf(activities.map(({ activity }) => `Lesson: ${activity}`)),
+            total: false,
+            grid,
+          }),
+        },
+        ...(complete
+          ? [
+              kit.part("cell", {
+                name: "Lesson total",
+                text:
+                  sessionMinutes === null || sessionMinutes === total
+                    ? `${total} min total`
+                    : `${total} min of ${sessionMinutes} min session`,
+                weight: "bold",
+                align: "end",
+              }),
+            ]
+          : []),
+      ],
+    }
+  },
+})
