@@ -1,3 +1,3 @@
 # Design values are named
 
-The check scans kit design fields including root boxes, guides, part and block definitions, and Doom defaults for typed design values or misbound kit names, with exemptions for arithmetic literals 0, 1 and 2, the listed count, limit and sample arguments, and `facts({...})` in `fixed-facts.ts`. Each file's todo must match its remaining findings and may only shrink.
+The check scans kit design fields, guides, part and block definitions, and Doom defaults. At geometry and paint fields it follows constant references across local modules and evaluates arithmetic. Sample properties and cardinalities can supply data, limits and collection sizes. A constant reused as an offset, dimension or paint still needs a design value. Zero, normalized endpoints and centers, and SVG outlines declared in part settings can describe shape structure.

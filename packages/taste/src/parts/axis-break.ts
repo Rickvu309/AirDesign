@@ -2,11 +2,6 @@ import { emphasis, emphases, text } from "../block-props.js"
 import { orientation } from "./bar.js"
 import { definePart } from "./define-part.js"
 
-const paths = {
-  horizontal: "M0.2 0.875 L0.5 0.125 M0.5 0.875 L0.8 0.125",
-  vertical: "M0.125 0.2 L0.875 0.5 M0.125 0.5 L0.875 0.8",
-}
-
 export const axisBreak = definePart({
   name: "axis-break",
   group: "scale",
@@ -14,13 +9,17 @@ export const axisBreak = definePart({
   props: { name: text("Axis break"), orientation, emphasis },
   variants: emphases,
   settings: {
+    paths: {
+      horizontal: "M0.2 0.875 L0.5 0.125 M0.5 0.875 L0.8 0.125",
+      vertical: "M0.125 0.2 L0.875 0.5 M0.125 0.5 L0.875 0.8",
+    },
     length: "{part.axis-break.length}",
     span: "{part.axis-break.span}",
     weight: "{part.axis-break.weight}",
     ink: "text",
     surface: "background",
   },
-  build: ({ name, orientation }, { length, span, weight, ink, surface }) => ({
+  build: ({ name, orientation }, { paths, length, span, weight, ink, surface }) => ({
     type: "frame",
     name,
     props: {

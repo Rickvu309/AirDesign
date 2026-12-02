@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { parseSync } from "oxc-parser"
 import { worktreeFiles } from "./git-files.mjs"
+import { definitionValues } from "./typed-definition-values.mjs"
 
 await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
@@ -11,37 +11,6 @@ const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
-const arithmetic = new Set([0, 1, 2])
-const tasteDir = "packages/taste/src"
-const factsFile = `${tasteDir}/fixed-facts.ts`
-const propertyArguments = new Map([
-  [
-    "block-props.js",
-    {
-      aspect: { data: [0] },
-      counts: { data: [0] },
-      fraction: { data: [0] },
-      goals: { data: [0], bounds: 1 },
-      items: { bounds: 2 },
-      level: { data: [0, 1] },
-      list: { data: [1, 2] },
-      names: { bounds: 1 },
-      portion: { data: [0] },
-      records: { bounds: 2 },
-      reference: { data: [0] },
-      row: { data: [0] },
-      rows: { data: [0] },
-      series: { data: [0], bounds: 1 },
-      spots: { data: [0, 1] },
-      stages: { data: [0], bounds: 1 },
-      whole: { data: [0, 1] },
-    },
-  ],
-  ["measure-property.js", { measures: { data: [0] } }],
-  ["number-property.js", { number: { data: [0] } }],
-  ["plotted-property.js", { plotted: { data: [0], bounds: 1 }, sized: { data: [0], bounds: 1 } }],
-  ["target-rows-property.js", { targetRows: { data: [0] } }],
-])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
 
 export function kitValues(piece, where) {
@@ -92,83 +61,6 @@ export function kitValues(piece, where) {
     for (const child of node.children ?? []) walk(child, flows)
   }
   walk(piece, false)
-  return found
-}
-
-const nodesOf = (node, visit) => {
-  if (Array.isArray(node)) for (const each of node) nodesOf(each, visit)
-  else if (node !== null && typeof node === "object") {
-    if (typeof node.type === "string") visit(node)
-    for (const [key, value] of Object.entries(node)) if (key !== "parent") nodesOf(value, visit)
-  }
-}
-
-function literalData(node, exempt) {
-  if (node?.type === "Literal") exempt.add(node)
-  else if (node?.type === "UnaryExpression" && ["-", "+"].includes(node.operator) && node.argument.type === "Literal")
-    exempt.add(node.argument)
-  else if (node?.type === "ArrayExpression") for (const element of node.elements) literalData(element, exempt)
-  else if (node?.type === "ObjectExpression")
-    for (const property of node.properties) {
-      if (property.type === "Property" && !property.computed) literalData(property.value, exempt)
-    }
-}
-
-function exemptNumbers(program, where) {
-  const constructors = new Map()
-  if (where === factsFile) constructors.set("facts", { name: "facts", data: [0] })
-  for (const node of program.body) {
-    if (node.type !== "ImportDeclaration" || !node.source.value.startsWith(".")) continue
-    const source = path.posix.join(path.posix.dirname(where), node.source.value)
-    if (path.posix.dirname(source) !== tasteDir) continue
-    const properties = propertyArguments.get(path.posix.basename(source))
-    for (const specifier of node.specifiers) {
-      if (specifier.type !== "ImportSpecifier") continue
-      const name = specifier.imported.name
-      if (properties && Object.hasOwn(properties, name))
-        constructors.set(specifier.local.name, { name, ...properties[name] })
-    }
-  }
-  const exempt = new Set()
-  nodesOf(program, (node) => {
-    if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return
-    const constructor = constructors.get(node.callee.name)
-    if (constructor === undefined) return
-    const bounds = node.arguments[constructor.bounds]
-    if (bounds?.type === "ObjectExpression")
-      for (const property of bounds.properties) {
-        if (property.type !== "Property" || property.computed) continue
-        const key = property.key.name ?? property.key.value
-        if (key === "min" || key === "max") literalData(property.value, exempt)
-      }
-    for (const position of constructor.data ?? []) {
-      const argument = node.arguments[position]
-      if (
-        constructor.name === "aspect" &&
-        argument?.type === "BinaryExpression" &&
-        argument.operator === "/" &&
-        argument.left.type === "Literal" &&
-        argument.right.type === "Literal"
-      ) {
-        literalData(argument.left, exempt)
-        literalData(argument.right, exempt)
-      } else literalData(argument, exempt)
-    }
-  })
-  return exempt
-}
-
-function definitionValues(script, where) {
-  const { program, errors } = parseSync(where, script)
-  if (errors.length > 0) return [{ source: "definition", where, field: "parse", value: errors[0].message }]
-  const found = []
-  const exempt = exemptNumbers(program, where)
-  nodesOf(program, (node) => {
-    if (node.type !== "Literal" || typeof node.value !== "number" || arithmetic.has(node.value)) return
-    if (exempt.has(node)) return
-    const line = script.slice(0, node.start).split("\n").length
-    found.push({ source: "definition", where: `${where}:${line}`, field: node.raw, value: node.value })
-  })
   return found
 }
 
@@ -234,11 +126,11 @@ export function typedValues(root) {
     .filter((file) => file.startsWith(`${kitDir}/`) && file.endsWith(".json"))
     .flatMap((file) => kitValues(JSON.parse(read(root, file)), file))
   const guides = files.filter((file) => file.endsWith(".md")).flatMap((file) => guideValues(read(root, file), file))
-  const definitions = definitionDirs.flatMap((dir) =>
-    files.filter((file) => file.startsWith(`${dir}/`)).flatMap((file) => definitionValues(read(root, file), file)),
+  const definitions = definitionValues(
+    root,
+    definitionDirs.flatMap((dir) => files.filter((file) => file.startsWith(`${dir}/`))),
   )
-  const facts = existsSync(path.join(root, factsFile)) ? definitionValues(read(root, factsFile), factsFile) : []
-  return [...kit, ...guides, ...definitions, ...facts, ...doomValues(root)]
+  return [...kit, ...guides, ...definitions, ...doomValues(root)]
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
