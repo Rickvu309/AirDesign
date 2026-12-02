@@ -1,7 +1,7 @@
 {
   "block": "kpi",
   "variant": "row",
-  "definition": "sha256:c07ac72f1b365865055b1295f004778e1a7dd71f543a0d7a7c8e7e0ff526694d",
+  "definition": "sha256:9c2c27a20cd52b06cdd20021e6e8ece8d1b2aaae309982d8b4f3595ea94f6e14",
   "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
   "judge": {
     "vendor": "openai",

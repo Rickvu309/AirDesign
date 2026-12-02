@@ -1,6 +1,6 @@
 {
   "block": "problem-and-solution",
-  "definition": "sha256:c0f336843a0094f5067d679a3d740f7a10f3ddb37dfb51d25c97d9c207d2ea80",
+  "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
   "checklist": "sha256:f63d750dd23314756b51025c9b8581af471dcadbe69ff42da020f1c9cec3a238",
   "judge": {
     "vendor": "openai",

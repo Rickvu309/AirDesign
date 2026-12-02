@@ -79,7 +79,7 @@ describe("scenario, classification and teaching grids", () => {
 
   it("sums the activity minutes and leaves the total open if any time is missing", () => {
     const layers = layersOf("lesson-plan", theme, format)
-    expect(layers.find(({ name }) => name === "Lesson total")?.chars).toBe("45 min total")
+    expect(layers.find(({ name }) => name === "Lesson total")?.chars).toBe("45\u00a0min total")
     expect(
       layers
         .filter(({ name }) => name === "Activity")

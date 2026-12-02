@@ -47,7 +47,7 @@ describe("the line block", () => {
       expect(middle(chart.at(label))).toBeCloseTo(area.y + area.h * (1 - value / 6))
     }
     expect(chart.text("Gap label")).toMatchObject({
-      chars: "+1.2 pts",
+      chars: "+1.2\u00a0pts",
       spans: [{ bold: true, color: { var: "accent1" } }],
     })
     const gap = chart.at("Gap")

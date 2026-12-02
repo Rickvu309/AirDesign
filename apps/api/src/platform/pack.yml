@@ -2,6 +2,8 @@ layer: platform
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
+  - packages/taste#runtime
+  - packages/taste#testing
 public:
   runtime:
     [

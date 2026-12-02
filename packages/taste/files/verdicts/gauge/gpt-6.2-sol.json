@@ -1,6 +1,6 @@
 {
   "block": "gauge",
-  "definition": "sha256:03221720461e5ece453f2e56c61afdea112a0ab0339cbbda42d629aea7185ab5",
+  "definition": "sha256:4b0dafea04e82c3fa151285faaea7dc0b05fa59efb5d6ff813c5f3588b620646",
   "checklist": "sha256:3f722a6b81befe20389b53d4b591e3283fefb141bfdcb59e7a02dafc1be5c9da",
   "judge": {
     "vendor": "openai",

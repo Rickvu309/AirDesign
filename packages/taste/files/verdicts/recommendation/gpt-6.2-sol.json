@@ -1,551 +1,359 @@
 {
   "block": "recommendation",
-  "definition": "sha256:49526c1a6b2d8a5b5de9ad81d559603a2f8e3e06039f030da8ac2ab31607ac70",
+  "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
   "checklist": "sha256:aff61162ae6c5cc78a6e4b9ab0c6f04a012f77843bd8dc45c128f827fc00cb50",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "The bold text is one imperative beginning Consolidate and ending by mid-2027."
+        "evidence": "The bold two-line directive begins with Consolidate and names the Midlands hub and mid-2027 deadline."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Rationale appears over three separate short bullets on the right."
+        "evidence": "Three separate bullets sit immediately below Rationale in the right column."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The prominent two-line callout gives the action, the Midlands destination and the deadline."
+        "evidence": "The short emphasized action gives the move, destination and deadline in eleven words."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "The imperative is in the left box and the reasons are plain bullets on the white canvas."
+        "evidence": "The grey-topped left panel frames the directive while the three reasons sit on bare white."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "Annual savings, a 27-month payback and preserved delivery coverage all support consolidation."
+        "evidence": "Annual savings, payback in 27 months and maintained next-day coverage all support the consolidation."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "There are three reasons, each at most ten words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The content is a decision callout and a list headed Rationale."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The bold main text calls for a warehouse consolidation and the right side lists reasons."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The lead imperative has eleven words, counting mid-2027 as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Consolidate our three regional warehouses puts the action and object first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The two sections are Recommendation and Rationale, without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains text on a warehouse move and presents no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dollar amounts appear in supporting bullets for a warehouse decision."
+        "evidence": "There are only three short single-line reasons, each under twenty words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headings are dark against light gray and white."
+        "evidence": "Dark bold heads stand on light grey and white respectively."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The three reasons begin with parallel third-person verbs, Saves, Pays and Keeps."
+        "evidence": "The three reasons all begin with third-person verbs: Saves, Pays and Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The three bullets describe separate benefits, and the delivery point does not depend on reading the savings point first."
+        "answer": "n/a",
+        "evidence": "The bullets give independent benefits without a ranked or sequential claim."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All three reasons use dots."
+        "evidence": "Every reason is introduced by a round dot."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Rationale introduces the bullet list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a single statement."
+        "evidence": "Rationale is printed immediately above the bullet run."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets end in costs, months and customers."
+        "evidence": "The lines end on costs, months and customers, with no trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same dot marks savings, payback and delivery."
+        "answer": "n/a",
+        "evidence": "The list is introduced with standard bullets rather than icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark body text sits on the white background."
+        "evidence": "Dark rationale wording is clearly visible on white."
       }
     },
     "consulting": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "One bold imperative directs the reader to consolidate three warehouses into a Midlands hub by mid-2027."
+        "evidence": "A single bold command in the left panel calls for consolidating three warehouses into one Midlands hub by mid-2027."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "A bold Rationale heading introduces three separately bulleted lines."
+        "evidence": "The Rationale heading identifies three discrete supporting lines."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The large bold text fits in two lines and leads with Consolidate."
+        "evidence": "The one short action is isolated at left and readable across two lines."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "Only the left panel has a shaded header and border, and the reasons sit directly on white."
+        "evidence": "Only the recommendation is enclosed by the grey-bordered card, with the rationale in plain bullets."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "The right-hand bullets cite lower logistics costs, payback and next-day delivery retention."
+        "evidence": "The three bullets address recurring cost, capital recovery and next-day reach for the proposed hub."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "The right column contains three short reasons, all below twenty words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The two visible headings introduce an action and its rationale."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The main callout proposes a move, with three pieces of support in prose."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The recommendation takes eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first line directs consolidation of the three regional warehouses."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The numerical details are rationale bullets and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows two text sections about a warehouse decision."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide proposes an operational change and places financial evidence in the rationale."
+        "evidence": "The rationale shows just three bullets and none approaches twenty words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Heavy near-black headings appear on light gray and white."
+        "evidence": "Both section headings use deep navy against pale grey or white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Saves, Pays back and Keeps start three parallel verb phrases."
+        "evidence": "Saves, Pays back and Keeps make all three bullets verb-led statements."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Savings, payback and service coverage describe benefits without numbered stages or rankings."
+        "answer": "n/a",
+        "evidence": "The reasons are separate benefits with no advertised order or priority."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A dot marks each reason on the right."
+        "evidence": "Three identical dots mark the three supporting reasons."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Rationale sits directly above the right-hand entries."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single statement, including the one with an explanatory 18% phrase."
+        "evidence": "The bare right-hand list has the bold Rationale heading above it."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Costs, months and customers are the three terminal words."
+        "evidence": "Each line ends on its final noun without a joining mark or word."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Each reason uses the same small filled bullet."
+        "answer": "n/a",
+        "evidence": "There are no item icons, only simple dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The three lines have dark lettering on white."
+        "evidence": "The regular navy letters are clear against the white canvas."
       }
     },
     "editorial": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "The boxed text presents one bold command beginning Consolidate."
+        "evidence": "The left card contains one bold imperative, with the second line completing the destination and deadline."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "The three short items sit directly under Rationale on the right."
+        "evidence": "Rationale names the three supporting bullets at the right."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The bold callout communicates the three-to-one move and mid-2027 deadline in two lines."
+        "evidence": "The visually prominent 11-word directive identifies the action and date without dependencies on the reasons."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "The beige-banded left box contains the recommendation and the rationale is unboxed."
+        "evidence": "A single square-corner box holds the directive and the reasons remain on the cream canvas."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "The savings, investment recovery and retention of next-day service support the one-hub plan."
+        "evidence": "The $4.2M savings, 27-month payback and 96% coverage all bear directly on the decision to consolidate."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three short bullets appear, each at most ten words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Recommendation and Rationale head the action card and supporting list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The main wording proposes a future move supported by a prose list."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The bold action is eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Consolidate is the first word and the warehouses follow immediately."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The monetary and delivery figures appear only in bullets under Rationale."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The two text areas concern facilities and contain no diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit is an operational recommendation with dollars and percentages in support."
+        "evidence": "Only three single-line reasons are present and each is well under twenty words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headings and bold action stand out on beige and cream."
+        "evidence": "Dark label text contrasts with the light beige card band and cream rationale background."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each line begins with a present-tense verb, Saves, Pays or Keeps."
+        "evidence": "Each bullet is a present-tense verb phrase beginning Saves, Pays back or Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The reasons state independent grounds for the move without a sequence or rank."
+        "answer": "n/a",
+        "evidence": "The items report three benefits without ranking or sequencing them."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Three round bullets mark the reasons."
+        "evidence": "Each reason has one standard black dot."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold Rationale label introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every reason is presented as one short statement."
+        "evidence": "A bold Rationale heading introduces the findings together."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullet text ends in costs, months or customers without trailing punctuation."
+        "evidence": "Costs, months and customers are the clean ends of the three items."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All rationale lines share the same round marker."
+        "answer": "n/a",
+        "evidence": "No meaning-bearing icon is present in the dot-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark reasons are easy to read on the light cream canvas."
+        "evidence": "Black bullet text contrasts with warm white."
       }
     },
     "midnight": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "One bold imperative in the left card specifies consolidation into one Midlands hub by mid-2027."
+        "evidence": "The white bold body in the card is one Consolidate command ending in the mid-2027 target."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Rationale is printed above three separate short bullet lines."
+        "evidence": "Rationale labels three stacked short bullets outside the left panel."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The white two-line command is prominent in the left card and puts the requested move first."
+        "evidence": "The emphasized two-line sentence gives the three-to-one consolidation, place and time at once."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "The rounded box sets apart the recommendation while the reasons sit on the flat navy canvas."
+        "evidence": "The left recommendation is the only outlined card and the rationale is plain white type on navy."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "Each bullet gives a benefit of the move through savings, payback or delivery coverage."
+        "evidence": "All three lines quantify advantages of consolidation: savings, recovery time and delivery coverage."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "The list has three reasons, all well within twenty words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The two visible headings label a decision box and a bullet list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The prominent sentence is a proposed action, supported by the items to its right."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The displayed action contains eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Consolidate our three regional warehouses leads before the destination and deadline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The dollar and percentage figures belong to the Rationale bullets, with no chart subtitle visible."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The dark slide shows a text recommendation and its reasons."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The box proposes a warehouse move, and currency figures occur within the reasons."
+        "evidence": "The three bullets are all compact, with no line exceeding twenty words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White heading and recommendation text appear over dark navy surfaces."
+        "evidence": "White section headings contrast with the dark panel strip and dark navy canvas."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The three lines use parallel verb openings, Saves, Pays back and Keeps."
+        "evidence": "Saves, Pays and Keeps share the same implied subject and present-tense construction."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "There are three distinct kinds of support with no indicated order of execution or priority."
+        "answer": "n/a",
+        "evidence": "These are unranked benefits rather than successive actions."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A white dot precedes each reason."
+        "evidence": "Three white dots introduce the three reasons."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Rationale sits immediately above the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each reason has a single statement on one line."
+        "evidence": "The heading Rationale sits immediately above the three white bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The rightmost words of the bullets are costs, months and customers."
+        "evidence": "All three bullets finish without commas, semicolons or dangling conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The three markers share the same white dot shape."
+        "answer": "n/a",
+        "evidence": "White bullet dots are the only markers."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The white list lettering stands out against deep navy."
+        "evidence": "The near-white rationale text stands out on deep navy."
       }
     },
     "neutral": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "The bold text is a single command to consolidate three regional warehouses into one hub."
+        "evidence": "One bold directive instructs the reader to consolidate the regional warehouses into a single Midlands hub."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "The heading Rationale names the purpose of the three short entries underneath."
+        "evidence": "A bold Rationale title sits over the three brief reasons."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The instruction begins with Consolidate and fits into two bold lines with the date at the end."
+        "evidence": "A short, isolated two-line directive makes the action and mid-2027 deadline immediately legible."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "A rounded card sets off the action and the supporting points remain plain bullets outside it."
+        "evidence": "The rounded grey-topped outline encloses only the left recommendation and the right bullets remain plain."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "The listed savings, 27-month payback and coverage for 96% of customers all build the case for the hub."
+        "evidence": "The three items give the proposal’s logistics savings, investment payback and next-day service reach."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "There are three one-line reasons of fewer than twenty words apiece."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The labelled regions contain an imperative and a list of supporting points."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The central statement recommends an action and the block contains no statistical plot."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The bold recommendation contains eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The action to consolidate appears before location and timing."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The numerical claims are in the bulleted rationale, with no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Only a recommendation card and rationale list are visible."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide presents a warehouse decision, with financial and delivery evidence in the right column."
+        "evidence": "Exactly three items are visible and each is fewer than twenty words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark headings and callout text sit against pale gray and white."
+        "evidence": "The near-black Recommendation and Rationale headers stand against pale grey or white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each reason begins with a third-person present-tense verb."
+        "evidence": "The three items begin with the parallel verbs Saves, Pays and Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The reasons cover different benefits with no dependence on order."
+        "answer": "n/a",
+        "evidence": "The cost and service reasons have no indicated sequence or rank."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All three reasons have round bullets."
+        "evidence": "Round bullets lead the savings, payback and delivery items."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Rationale precedes the three reasons in the right-hand column."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet communicates one statement, with no second sentence."
+        "evidence": "Rationale directly introduces the three bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All reasons finish with content words and no stray punctuation."
+        "evidence": "The last words costs, months and customers appear without trailing separators."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The right-hand bullets use three identical circular marks."
+        "answer": "n/a",
+        "evidence": "The three reasons use bullets rather than pictograms."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The list text is almost black against white."
+        "evidence": "The regular-weight list has near-black lettering against near-white."
       }
     },
     "technical": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "The box contains one bold imperative beginning Consolidate our three regional warehouses."
+        "evidence": "The bold Consolidate instruction runs across two lines as one sentence and names the mid-2027 target."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Rationale sits above three distinct single-line items."
+        "evidence": "Rationale identifies a right-hand group of three separate short bullets."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The action leads the two-line bold callout and names the destination and deadline directly."
+        "evidence": "The action is a prominent eleven-word instruction in its own left-side panel."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "The left decision card alone has a border and tinted band, and the reasons sit directly on the canvas."
+        "evidence": "Only the proposed action has an outlined card, and the bullets sit on the page background."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "The bullets explain the financial upside and how much next-day coverage remains."
+        "evidence": "Savings of $4.2M, recovery of a $9.5M move and 96% next-day coverage all address the move."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three reasons appear and the longest is eight words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The exhibit has a labelled command and a rationale list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The block shows a proposal and three reasons in text."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The recommendation uses eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The command starts by naming the consolidation and the three warehouses."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The right-hand list holds the numbers and there is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains a decision and rationale in text form."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline action concerns facilities, and financial values support it in the list."
+        "evidence": "The list contains three individually short reasons well below twenty words apiece."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The labels and recommendation use dark lettering on pale blue-gray."
+        "evidence": "Deep navy headers contrast with the pale card band and pale canvas."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Saves, Pays back and Keeps give all three entries the same present-tense verb structure."
+        "evidence": "The list uses consistent verb-led clauses beginning Saves, Pays back and Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "None of the bullets is presented as a step or ranked position."
+        "answer": "n/a",
+        "evidence": "The numerical claims are independent reasons, with no sequential numbering called for."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A small dot introduces each rationale entry."
+        "evidence": "All three independent benefits have small dot markers."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The heading over the three bullets is Rationale."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item contains one statement on one line."
+        "evidence": "The right-side heading Rationale names the items directly underneath."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The three reasons finish with costs, months and customers, respectively."
+        "evidence": "The list ends each item on its final noun, with no trailing connector."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same dot is used beside each line."
+        "answer": "n/a",
+        "evidence": "Plain dots introduce the reasons, with no icons on display."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text is legible on the very pale blue-gray background."
+        "evidence": "The dark navy body text has clear separation from the pale blue-white canvas."
       }
     }
   }

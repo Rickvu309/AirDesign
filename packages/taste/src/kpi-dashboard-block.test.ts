@@ -56,7 +56,7 @@ describe("the KPI dashboard", () => {
     const board = drawn({ periods: months, measures: three })
     expect(board.words("Tile: Orders shipped on time/Name")).toBe("Orders shipped on time")
     expect(board.words("Tile: Orders shipped on time/Figure/Number")).toBe("96.2%")
-    expect(board.words("Tile: Orders shipped on time/Change/Delta")).toBe("+1.2 pts")
+    expect(board.words("Tile: Orders shipped on time/Change/Delta")).toBe("+1.2\u00a0pts")
     expect(board.words("Tile: Orders shipped on time/Change/Against")).toBe("vs target")
     expect(board.has("Tile: Orders shipped on time/Trend/Reference")).toBe(true)
     expect(board.words("Tile: Parcels lost/Change/Delta")).toBe("−5")

@@ -84,7 +84,7 @@ describe("the delta", () => {
     const resolved = (props: Readonly<Record<string, unknown>>) =>
       doom.resolveColor(said(props).color as never, looks[0]!.theme)
     expect(said({}).chars).toBe("▲ 12%")
-    expect(said({ direction: "down", mark: "sign", value: "3 pts" }).chars).toBe("−3 pts")
+    expect(said({ direction: "down", mark: "sign", value: "3 pts" }).chars).toBe("−3\u00a0pts")
     expect(said({ direction: "flat", mark: "sign", value: "0%" }).chars).toBe("±0%")
     expect(resolved({ direction: "up" })).toBe(ink("color.status.positive"))
     expect(resolved({ direction: "down" })).toBe(ink("color.status.negative"))
@@ -185,12 +185,11 @@ describe("the caption", () => {
     return { lines: lines.length, words: last.trim().split(" ").length, problems: drawn.problems }
   }
 
-  it("never leaves one word alone on the last line of a caption that wraps in a column that holds two words, and breaks no word", () => {
-    for (const look of looks)
-      for (let width = 160; width <= 720; width += 8) {
-        const { lines, words, problems } = lastLineWords(width, look)
-        if (lines > 1 && width >= 240) expect(words, `${look.label} at ${String(width)} px`).toBeGreaterThan(1)
-        expect(problems, `${look.label} at ${String(width)} px`).toEqual([])
-      }
+  it.each(looks)("keeps captions from breaking words or leaving one word alone in $label", (look) => {
+    for (let width = 160; width <= 720; width += 8) {
+      const { lines, words, problems } = lastLineWords(width, look)
+      if (lines > 1 && width >= 240) expect(words, `${look.label} at ${String(width)} px`).toBeGreaterThan(1)
+      expect(problems, `${look.label} at ${String(width)} px`).toEqual([])
+    }
   })
 })

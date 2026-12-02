@@ -1,6 +1,6 @@
 {
   "block": "takeaways",
-  "definition": "sha256:a9e450403503774b6d4975cb1df78f260a53ad388cc1354de801f9f7494e3fba",
+  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
   "checklist": "sha256:a5270213694670ad6fdadc069bcb593255e4cbc35c6759c0b2818a69e89c4456",
   "judge": {
     "vendor": "openai",

@@ -1,6 +1,6 @@
 {
   "block": "sparkline-table",
-  "definition": "sha256:1c6c8472f72bc447011a7da0ac6ce1f8b8da30204f8072840911b4aeea1c9d1d",
+  "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
   "checklist": "sha256:28dc5d1886a1e831ac13dcdeee61239dbfc166f9ca7634a7743744a31710b8f7",
   "judge": {
     "vendor": "anthropic",

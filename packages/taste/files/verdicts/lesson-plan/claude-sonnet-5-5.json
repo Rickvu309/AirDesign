@@ -1,6 +1,6 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:299a36d7af4f436fa2a38dea8fd6d32d5cc20ebe05bb57dda340594e178a848c",
+  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
   "checklist": "sha256:b9b3110cdad780c63d8ed00301b55977ab2bed9c7d08dea5b485841ebc4e418f",
   "judge": {
     "vendor": "anthropic",

@@ -1,6 +1,6 @@
 {
   "block": "cause-and-effect",
-  "definition": "sha256:68656bbb1a0b18182039abdfaf110cc2377aa6cba71d5479b7f9bee936050653",
+  "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
   "checklist": "sha256:88ed58ca4de2d64a9e9fa385a279b460364ce4a4551955d1af91d9067456d957",
   "judge": {
     "vendor": "anthropic",
@@ -11,613 +11,349 @@
     "clinical": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One effect box on the right, 'Late deliveries rose from 4% to 11% in Q3 2026', and the single arrowhead ends there."
+        "evidence": "One blue box on the right reads 'Late deliveries rose from 4% to 11% in Q3 2026'; all five connectors end at it."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect is a blue-filled box with a heavy blue border, unlike the pale grey cause boxes."
+        "evidence": "Effect box has saturated blue fill and a heavier blue border, unlike the pale grey cause cards."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "Effect carries numbers and a date: 4% to 11%, Q3 2026."
+        "evidence": "Effect carries 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "All five connectors run left to right from the causes and merge into one arrow at the effect; none runs back."
+        "evidence": "Connectors run from the left cards through a bracket to a single right-pointing arrowhead on the effect; nothing points back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top (Driver turnover) and bottom (Storms) causes sit above and below the central three, in lighter slate text."
+        "evidence": "Top (driver turnover) and bottom (storms) cards have greyed titles and text, so the three middle causes read as the main line."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Every cause names its source: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Every cause has a source line such as 'HR records: 31% of drivers left in Q3' or 'Scanner logs: nine hours of downtime a week'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed cause appears; all five are evidenced."
+        "answer": "yes",
+        "evidence": "No cause is assumed; all five cite a record, so no dashed question-mark node is needed and none is drawn."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Exactly five causes, so no grouping needed."
+        "evidence": "Exactly five causes, not more than five, so grouping is not required."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events (turnover rose, carriers left) and the effect is a real condition, late deliveries rising."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold visible name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Colour is not a C4 meaning here."
+        "evidence": "Nodes are conditions like 'Orders outgrew the depots'; the effect is a measured rise, not an absence."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Lighter slate text on pale grey measures about 5.7:1; the effect's dark text on blue about 7.5:1."
+        "evidence": "Dark slate text on pale grey cards and dark navy on light blue are clearly high contrast; the dimmed cards' slate text is still readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold heading names its cause and the line beneath names the source."
+        "evidence": "Each bold cause title sits atop its own card and names that cause."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms, e.g. 'Late deliveries' consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Headings are short; no long category names."
+        "evidence": "Titles and source lines use the same plain terms (drivers, carriers, orders, scanners, roads)."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3; none invented to fit."
+        "evidence": "No horizontal bars on this slide, only cause cards."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Source lines at least 5.7:1 against their boxes."
+        "evidence": "Card titles and text are dark on pale grey; the greyed ones are lighter but still legible."
       }
     },
     "consulting": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One effect box 'Late deliveries rose from 4% to 11% in Q3 2026' where the arrow ends."
+        "evidence": "Single periwinkle effect box 'Late deliveries rose from 4% to 11% in Q3 2026' receives all connectors."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect is a saturated periwinkle fill with a blue border, distinct from grey causes."
+        "evidence": "Effect box is a saturated blue fill with a blue border; causes are plain grey cards."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "4% to 11% and Q3 2026 stated."
+        "evidence": "Effect states 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Connectors all run left to right into the one effect arrow."
+        "evidence": "Left-to-right bracket ends in one arrowhead pointing at the effect box; no return arrow."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "Top and bottom causes are drawn in lighter grey text above and below the three darker central causes."
+        "evidence": "First and last cards are set in lighter grey text, the three middle cards in black."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause cites a source (HR records, Contract register, Order logs, Scanner logs, Highways agency)."
+        "evidence": "Each card gives a source and figure, for example 'Order logs: 14,200 orders a day in August for 11,000 of capacity'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed causes."
+        "answer": "yes",
+        "evidence": "All five causes are evidenced; no assumed cause, so no dashed node is drawn."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Five causes only."
+        "evidence": "Five causes only, grouping applies above five."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events; effect is a rise in late deliveries."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold name on every node."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
+        "evidence": "Every node is a cause (turnover, carriers leaving, capacity, scanners, storms); effect is a measured rise."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Lightest text (grey on light grey) measures 5.1:1; effect text is dark on periwinkle about 9:1."
+        "evidence": "Black on light grey and near-black navy on periwinkle are strong; dimmed mid-grey text on light grey is still readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heading plus source line identifies each cause."
+        "evidence": "Bold titles name the cause in each card."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "Title and source line use the same wording for the same thing."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3."
+        "evidence": "No bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Secondary text at 5.1:1 on its box."
+        "evidence": "Black titles on light grey; dimmed grey titles are lighter but legible."
       }
     },
     "editorial": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "Single effect box 'Late deliveries rose from 4% to 11% in Q3 2026' receives the arrow."
+        "evidence": "One terracotta box states 'Late deliveries rose from 4% to 11% in Q3 2026'; every connector ends there."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect is a terracotta-filled box with a rust border; causes are pale beige."
+        "evidence": "Effect is a terracotta-filled box with a rust border, distinct from the beige cause cards."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "Numbers and quarter given."
+        "evidence": "Effect gives 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "All connectors go left to right into the effect."
+        "evidence": "Connectors run left to right into one arrowhead at the effect; none points back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "First and last causes are lighter brown-grey, above and below the three darker central ones."
+        "evidence": "Top and bottom cards use faded brown-grey text while the middle three are near-black."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Every cause names its source."
+        "evidence": "Each cause is followed by a named source and figure, e.g. 'Highways agency: main routes shut on 12 days in September'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed causes."
+        "answer": "yes",
+        "evidence": "No assumed causes; all five cite records, nothing dashed."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Five causes only."
+        "evidence": "Only five causes."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events; effect is a real condition."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold name on every node."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
+        "evidence": "Nodes are conditions, effect is a measured rise in late deliveries."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Lighter brown-grey on beige measures about 5.2:1; effect text near-black on terracotta about 8.6:1."
+        "evidence": "Dark text on beige and on terracotta is strong; the faded brown-grey text on beige is the dimmest but still readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heading and source line name each cause."
+        "evidence": "Each bold title names the cause in its card."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "Same plain terms across title and source line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3."
+        "evidence": "No bars present."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Secondary text 5.2:1 on beige."
+        "evidence": "Titles are dark on beige; faded ones are lighter brown-grey but legible."
       }
     },
     "midnight": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One effect box on the right where the arrow ends."
+        "evidence": "One blue-filled box 'Late deliveries rose from 4% to 11% in Q3 2026' is the only arrow target."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect is a brighter blue filled box with a light blue border against dark navy cause panels."
+        "evidence": "Effect has a lighter blue fill and bright blue border against the dark navy cause cards."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "4% to 11% in Q3 2026."
+        "evidence": "Effect includes 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "All connectors run left to right into the effect."
+        "evidence": "Bracketed lines lead right to a single arrowhead on the effect; no backward arrows."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "Top and bottom causes are dimmer grey-blue text, above and below the three white-text central causes."
+        "evidence": "Top and bottom cards have dimmed grey text, the middle three bright white."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause names its source."
+        "evidence": "Each card cites a source and number, e.g. 'Contract register: both carrier contracts ended on 30 June'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed causes."
+        "answer": "yes",
+        "evidence": "No assumed cause; all evidenced, none dashed."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Five causes only."
+        "evidence": "Five causes, not above five."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events; effect is a real condition."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold name on every node."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
+        "evidence": "All nodes are causes; effect is a measured rise."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dimmer text on dark navy measures about 6.3:1; white effect text on blue about 8:1."
+        "evidence": "White on dark navy and white on mid blue are high contrast; dimmed grey on navy is lower but clearly readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heading and source line name each cause."
+        "evidence": "Bold titles name each cause."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "Titles and source lines share plain terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3."
+        "evidence": "No bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dimmest text is 6.3:1 against its panel."
+        "evidence": "White titles on dark navy; dimmed grey-blue titles still legible."
       }
     },
     "neutral": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One effect box where the arrow ends."
+        "evidence": "One periwinkle box 'Late deliveries rose from 4% to 11% in Q3 2026' is where all connectors end."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect has a periwinkle fill and blue border, unlike grey cause boxes."
+        "evidence": "Effect has blue fill and blue border; causes are pale grey cards with no border."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "4% to 11% in Q3 2026."
+        "evidence": "Effect includes 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "All connectors run left to right."
+        "evidence": "Single arrowhead points right into the effect; lines run only from causes toward it."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "First and last causes in lighter grey above and below the three black-text central ones."
+        "evidence": "Top and bottom cards have grey text; the three middle ones are black."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause names its source."
+        "evidence": "Each cause names a source and figure, e.g. 'Scanner logs: nine hours of downtime a week from July'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed causes."
+        "answer": "yes",
+        "evidence": "No assumed cause; each has evidence, so nothing is dashed."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Five causes only."
+        "evidence": "Only five causes."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events; effect is a real condition."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold name on every node."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
+        "evidence": "Nodes are concrete causes; effect is a measured rise."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Lighter grey text on pale grey is 5.4:1; effect text black on periwinkle 9.4:1."
+        "evidence": "Black on pale grey and near-black on periwinkle; grey dimmed text on pale grey remains readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heading and source line name each cause."
+        "evidence": "Bold titles identify each cause."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "Same plain wording in title and source line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3."
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Secondary text 5.4:1."
+        "evidence": "Black titles on pale grey; grey ones still legible."
       }
     },
     "technical": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One effect box where the arrow ends."
+        "evidence": "One blue box 'Late deliveries rose from 4% to 11% in Q3 2026' is the only connector target."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "Effect has a darker blue-grey fill and heavier navy border."
+        "evidence": "Effect has a blue fill with a dark blue border; cause cards are pale lavender-grey."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "4% to 11% in Q3 2026."
+        "evidence": "Effect carries 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "All connectors run left to right."
+        "evidence": "Bracket lines lead right to one arrowhead on the effect; no arrows pointing back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "First and last causes use lighter slate text, above and below the three darker central causes."
+        "evidence": "Top and bottom cards use slate-grey text, the middle three near-black."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause names its source."
+        "evidence": "Every cause gives a source and number, e.g. 'HR records: 31% of drivers left in Q3, against 22% a year before'."
       },
       "cause-presumed-marked": {
-        "answer": "n/a",
-        "evidence": "No assumed causes."
+        "answer": "yes",
+        "evidence": "All five are evidenced; no assumed cause, none dashed."
       },
       "cause-grouped-above-five": {
         "answer": "n/a",
-        "evidence": "Five causes only."
+        "evidence": "Five causes, grouping applies above five."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Causes are events; effect is a real condition."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold name on every node."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "No C4 colour meaning."
+        "evidence": "All nodes are causes; effect is a measured rise."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Slate text on pale blue-grey measures 6.7:1; effect text dark navy on mid blue 8.1:1."
+        "evidence": "Near-black on pale cards and navy on blue are strong; slate dimmed text is lighter but legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heading and source line name each cause."
+        "evidence": "Bold titles name each cause card."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain consistent wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "Title and source line use consistent plain terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (text is sans serif)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only conventional HR and Q3."
+        "evidence": "No bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Secondary text 6.7:1."
+        "evidence": "Dark titles on pale cards; slate dimmed titles readable."
       }
     }
   }

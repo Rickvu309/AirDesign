@@ -12,7 +12,6 @@ export { firstDifference, judgingCommit, restamped } from "./judge-restamp.mjs"
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs")
 const shots = path.join(repo, "scripts/judge-shots.mjs")
-const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
   node scripts/judge-blocks.mjs render <folder> [block or block--variant ...] [--format <wide|standard>] [--variant <name>]
       draws each block in every style through the real editor and writes a judge folder:
@@ -22,7 +21,8 @@ const usage = `usage:
       packages/taste/files/verdicts/<block>/<model>.json for each block in the folder
   node scripts/judge-blocks.mjs restamp [--judged-at <commit>]
       lays out each stale verdict's block with the code that wrote its answers. The same drawing takes today's
-      definition. A strict subset takes today's checklist digest if judges from at least two vendors
+      definition, as does a change limited to new no-break spaces with identical painted line breaks across
+      looks and formats. A strict subset takes today's checklist digest if judges from at least two vendors
       answered yes or n/a for every dropped rule in every image.
       --judged-at names the code judged for verdicts written on commits not on origin/main, such as the
       branch tip before a rebase

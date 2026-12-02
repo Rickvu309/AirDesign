@@ -1,6 +1,6 @@
 {
   "block": "framework",
-  "definition": "sha256:28b869352b106bba7b1038ce25b144f48c4101bb3737eb35668c5ead662c2068",
+  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
   "checklist": "sha256:ab081e40e0d939a0b0fdb94597c905c8f58ba203eface1cea6a48c58ee2f0d7e",
   "judge": {
     "vendor": "openai",
@@ -11,7 +11,7 @@
     "clinical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The blue header names PESTLE."
+        "evidence": "The blue heading explicitly starts with PESTLE."
       },
       "framework-all-elements": {
         "answer": "yes",
@@ -19,557 +19,365 @@
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The first row reads P–E–S and the second T–L–E."
+        "evidence": "The top row reads P–E–S and the second reads T–L–E."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Six distinct boxes hold the six categories without duplication."
+        "evidence": "The six factor headings each sit inside one bordered box."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Every box offers subject-specific observations, from the £7,500 grant to CO2 savings."
+        "evidence": "The boxes name heat pump specifics from the £7,500 grant to projected annual CO2 savings."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "The six categories are peers with no all-category element."
+        "evidence": "The six PESTLE dimensions are peer factors, with no common enabler shown."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "A category heading and two concrete observations repeat in each panel."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an analysis grid without a statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The header poses a scope question rather than introducing a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The grid is outside ONS chart formatting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart on the slide."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The model and scope are in one header above a qualitative grid."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The grid has no IBCS reporting measure."
+        "evidence": "Each factor has a bold category heading followed by two findings."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The blue header contrasts with white and the category headers are dark on pale fill."
+        "evidence": "The main blue header is on white and the black category headings are on light grey."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All bullets are declarative clauses with a named subject and verb."
+        "evidence": "The bullets are declarative clauses, as in the Economic pair on install and running costs."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The parallel observations are neither ranked nor sequential instructions."
+        "evidence": "The two findings within each category carry no sequential or ranked meaning."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Two dot-led bullets sit beneath each category heading."
+        "evidence": "Two dot bullets appear in each of the six boxes."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each category name introduces its own bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets sit in a PESTLE grid outside GOV.UK styling."
+        "evidence": "Each tinted category heading introduces the two items beneath it."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All bullets end on words, units or years without trailing list punctuation or conjunctions."
+        "evidence": "Bullet endings such as 2028, ahead and year are unpunctuated."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The lists use plain dot bullets."
+        "evidence": "The entries use plain dot bullets rather than icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark bullets and text are clear on white."
+        "evidence": "Dark bullet text stands out against the near-white card bodies."
       }
     },
     "consulting": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "PESTLE leads the vivid blue header."
+        "evidence": "PESTLE is the first word in the blue title above the six cards."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Six grey headers show all model categories."
+        "evidence": "The grid has all six factors, from Political at upper left to Environmental at lower right."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The cards read in PESTLE order across two rows."
+        "evidence": "Political, Economic and Social precede Technological, Legal and Environmental in row reading order."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "One bounded card represents each model category."
+        "evidence": "Six separate grey-topped cards each hold one unique PESTLE name."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Costs and running-cost parity are tied to heat pumps, as all cards are tied to the subject."
+        "evidence": "Each card addresses UK heat pumps, including boiler policy, installation costs, owner concerns, technology, permission and emissions."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No factor is drawn or described as spanning all others."
+        "evidence": "The model here is six parallel categories without a spanning factor."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each box repeats one header and two standalone observations."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The cards summarize factors rather than plot a statistical series."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The header asks what drives demand, with no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The PESTLE grid is outside ONS format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS statistical chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The header introduces a framework without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The six cards are PESTLE categories outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The economic card is one factor and the overall exhibit is outside IBCS."
+        "evidence": "Every card starts with its factor name and then gives two short findings in matching form."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The blue title is distinct on white and the category headings are near-black on light gray."
+        "evidence": "The saturated blue title contrasts with white, and near-black headings contrast with grey."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The same-level bullets use full declarative clauses."
+        "evidence": "Every bullet provides a subject and a verb, including the two Social findings about owners and installers."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The entries list independent observations without rank or sequence."
+        "evidence": "The bullets present independent findings, such as the grid trend and annual savings, with no required rank."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each card uses two dot bullets for its observations."
+        "evidence": "Each factual entry starts with a dark round bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The six category headings directly introduce their bullet pairs."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The card grid is outside GOV.UK list styling."
+        "evidence": "Political through Environmental are explicit headings directly above their own lists."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+        "evidence": "The list entries have bare endings such as 2035 and permission, without trailing separators."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No pictorial icon leads a list item."
+        "evidence": "Only plain bullet dots lead the findings."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark bullets and copy read strongly on white."
+        "evidence": "All twelve entries use dark navy type against white."
       }
     },
     "editorial": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The rust-colored title begins with PESTLE."
+        "evidence": "The rust title spells out PESTLE before the subject of heat pump demand."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "All six model categories are named in the cream headers."
+        "evidence": "All six canonical dimensions are visible as full headings."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Reading left to right on each row gives P–E–S–T–L–E."
+        "evidence": "The cream cards follow P–E–S across the first row and T–L–E across the second."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each category has exactly one box."
+        "evidence": "Each of the six named dimensions is enclosed by a distinct square-corner card."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "New unit temperature, home radiators and other observations apply specifically to heat pumps."
+        "evidence": "Every box contains subject-specific findings, including 70°C units in Technology and the planning requirement in Legal."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "The model is shown as six parallel factors without a spanning element."
+        "evidence": "The exhibit shows PESTLE peer dimensions without a foundation or enabler."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Every card has a category and two applied observations in bullet form."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a framework card grid without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The rust header poses a topic question outside finding-led chart form."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The PESTLE analysis is outside ONS chart conventions."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The header is above cards rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The model is PESTLE and there is no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The framework is not an IBCS financial exhibit."
+        "evidence": "Each card has a bold factor label above two similarly styled findings."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The rust title is clear against warm off-white and black headings contrast with cream."
+        "evidence": "The rust title is readable on warm white, and dark type sits on light beige card heads."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet expresses a declarative claim with a subject and verb."
+        "evidence": "The entries consistently read as complete statements, including both Legal findings."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The observations are unordered within each box."
+        "evidence": "The items are facts within categories rather than steps or rank positions."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each of the six boxes has two visibly dotted bullet items."
+        "evidence": "Visible black bullets mark both items in each card."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Cream category strips introduce the bullets below."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style list."
+        "evidence": "A labeled beige header tops every two-item list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The twelve bullet lines end cleanly without trailing separators or conjunctions."
+        "evidence": "The bullet lines finish on their final words or figures, including each year and 70°C."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The lists use consistent dot markers without icons."
+        "evidence": "The lists use regular round bullets throughout."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text and dots stand out on the warm light card backgrounds."
+        "evidence": "Near-black findings stand out against the cream card bodies."
       }
     },
     "midnight": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "PESTLE appears at the start of the blue title."
+        "evidence": "The bright blue line above the grid opens with the model name PESTLE."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "The two rows show all six named categories."
+        "evidence": "All six dimensions are visible, with Legal and Environmental alongside Technological in the second row."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Political, Economic and Social precede Technological, Legal and Environmental in row order."
+        "evidence": "Reading the top row then the bottom row gives Political, Economic, Social, Technological, Legal, Environmental."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each category has one dark rounded card."
+        "evidence": "The six rounded rectangles map one-to-one to the six factor titles."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Each card has evidence tied to heat pumps, including running costs and planning permission."
+        "evidence": "Each box reports heat pump conditions, including grants, costs, installer availability, water temperature, permission and emissions."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No cross-cutting model element is shown."
+        "evidence": "There is no overarching category in the six-factor PESTLE exhibit."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "All six use a heading and two short observations, even where the grant note wraps."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide has no statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title identifies a question for a qualitative framework."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark card grid is outside ONS chart styling."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart appears below the header."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle appears in the PESTLE grid."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a PESTLE grid outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting exhibit."
+        "evidence": "Every card has one header and a pair of findings, including Political where the first finding wraps."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Light blue title and white category names contrast with navy."
+        "evidence": "Blue title lettering contrasts with the navy canvas, and white headings stand out against the slate bands."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All the bullets are complete declarative clauses, including the wrapped grant note."
+        "evidence": "The 12 bullets all use declarative clauses, including the wrapped statement about the grant."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The observations are independent and carry no rank or step order."
+        "evidence": "No pair gives a stated priority or sequence, including the two Environmental facts."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Two white dot bullets mark each pair of observations."
+        "evidence": "All findings are led by uniform white dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The navy heading bands label each set of bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The list format belongs to a PESTLE grid outside GOV.UK styles."
+        "evidence": "A white category heading in a navy band introduces each pair."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullet text never ends in a trailing punctuation separator or conjunction."
+        "evidence": "Neither wrapped nor single-line bullets finish with a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The lists use dots rather than icons."
+        "evidence": "All item markers are basic bullet dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-white list text and bullets stand out against dark navy."
+        "evidence": "White text is clearly distinguishable against the deep navy boxes."
       }
     },
     "neutral": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The blue line above the grid names PESTLE."
+        "evidence": "The title above the rounded cards explicitly names PESTLE."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Six cards account for the six components."
+        "evidence": "Political, Economic, Social, Technological, Legal and Environmental all have visible headings."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The row order follows the letters of PESTLE."
+        "evidence": "The two rows preserve the letter order of the PESTLE heading."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each named factor occupies its own rounded card exactly once."
+        "evidence": "Each distinct heading is on its own outlined card and appears once."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "The Political through Environmental boxes contain concrete findings about demand drivers for UK heat pumps."
+        "evidence": "The category findings address heat pump demand directly, including installation cost and homeowners’ concerns."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "The model has six peer factors without a shared band element."
+        "evidence": "None of the six PESTLE factors is shown as a foundation for the others."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each card contains two similarly presented applied findings below its heading."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This framework uses no statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The header announces a question and there is no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The PESTLE exhibit is outside ONS chart conventions."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The header gives scope without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in the exhibit."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide does not present an IBCS reporting measure."
+        "evidence": "The same sequence of category title and two findings repeats across the six cards."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Blue header text on white and dark category headings on gray are both clear."
+        "evidence": "Blue on white and near-black on pale grey are the two header pairings."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullet pairs use parallel declarative statements."
+        "evidence": "All the entries are statements, such as the two Technological bullets about units and home radiators."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The bullet pairs do not rank or sequence their observations."
+        "evidence": "These pairs read as independent observations without a stated process or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each pair uses two black dot bullets."
+        "evidence": "The lists use two round dark bullets per card."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Every pair has its category directly above it."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style list is present."
+        "evidence": "The tinted strip over each list names its governing PESTLE dimension."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The lines end without a trailing comma, semicolon or conjunction."
+        "evidence": "All items end on a word or figure, without trailing linking punctuation."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The exhibit uses dots rather than list icons."
+        "evidence": "No pictograms are used in the lists."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark bullet text strongly contrasts with white."
+        "evidence": "Dark bullet wording contrasts with the near-white interiors."
       }
     },
     "technical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The navy-blue header explicitly names PESTLE."
+        "evidence": "The navy-blue heading identifies PESTLE and the UK heat pump topic."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "The six pale cards contain every PESTLE category."
+        "evidence": "Six visible cards cover the full set of PESTLE elements."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The two rows follow Political through Environmental in acronym order."
+        "evidence": "Political, Economic and Social sit above Technological, Legal and Environmental in row order."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each factor appears once in its own separate card."
+        "evidence": "Each factor appears once in a distinct grey-topped rectangle."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Each factor applies to heat pumps, as shown by specifics such as 70°C water and 2 tonnes of annual CO2 savings."
+        "evidence": "Every card describes a real subject detail, including the eight-week booking lead and the projected carbon savings."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "The model has no cross-cutting element among its six factors."
+        "evidence": "The model consists of peer dimensions, and no shared enabling layer is identified."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "All cards use a heading followed by two subject-specific observations."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The cards contain findings and figures without a chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The header introduces a scope question outside a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The diagram is outside ONS chart formatting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is shown."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no general-audience statistical chart or separate subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header introduces PESTLE rather than C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The six factors form a qualitative framework outside IBCS."
+        "evidence": "Each of the six cards combines a label with two observations in the same hierarchy."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy-blue header text and near-black category headings contrast with the pale backgrounds."
+        "evidence": "The strong blue title and dark navy panel heads are clear against their light backgrounds."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The twelve bullets use declarative clause structure."
+        "evidence": "All bullets use subject–verb statements, including the claim about a £7,500 grant and the boiler sales date."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The findings are independent rather than ranked or ordered."
+        "evidence": "Two data points per factor give observations without asserting rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dots mark the two unordered observations in every card."
+        "evidence": "Round dot markers precede each of the twelve findings."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The category heading introduces each pair of observations."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets belong to a PESTLE card layout outside GOV.UK styling."
+        "evidence": "The six factor labels are immediately above their respective bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No list line ends with a semicolon, comma or conjunction."
+        "evidence": "The observations end cleanly, including the wrapped grant line ending in 2028."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The bullet markers are dots without icons."
+        "evidence": "The lists are dot-led, with no meaning-bearing icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bullet text stands out against the pale blue-white card bodies."
+        "evidence": "Dark navy findings sit on the pale blue-grey slide tone."
       }
     }
   }

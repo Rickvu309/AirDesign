@@ -1,6 +1,6 @@
 {
   "block": "framework",
-  "definition": "sha256:28b869352b106bba7b1038ce25b144f48c4101bb3737eb35668c5ead662c2068",
+  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
   "checklist": "sha256:ab081e40e0d939a0b0fdb94597c905c8f58ba203eface1cea6a48c58ee2f0d7e",
   "judge": {
     "vendor": "anthropic",
@@ -11,19 +11,19 @@
     "clinical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "Blue heading begins 'PESTLE:' naming the model."
+        "evidence": "Blue header reads 'PESTLE: what drives UK heat pump demand to 2028'."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Political, Economic, Social, Technological, Legal and Environmental all appear."
+        "evidence": "All six PESTLE boxes present: Political, Economic, Social, Technological, Legal, Environmental."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Boxes read P-E-S then T-L-E in the model's own order."
+        "evidence": "Boxes read P-E-S / T-L-E in the model's own order across two rows."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Six boxes, one per element, none repeated."
+        "evidence": "Six boxes, one per letter, no duplicates."
       },
       "framework-applied": {
         "answer": "yes",
@@ -31,47 +31,19 @@
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "PESTLE has no element spanning the others."
+        "evidence": "PESTLE has no element that spans the others."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each box holds two short bullet findings."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Blue bold heading 'PESTLE: what drives UK heat pump demand to 2028' above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic-style heading on a framework, not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Heading is 9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the model name and subject."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
+        "evidence": "Every box holds two short fact bullets in the same card layout."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Medium blue bold heading on white is above 4.5:1."
+        "evidence": "Blue title on white and dark box headings on pale grey are clearly legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets are all short declarative clauses, e.g. 'Sales of new gas boilers end in 2035'."
+        "evidence": "Bullets in each box are subject-verb clauses, e.g. 'Installs cost...' and 'Running costs match...'."
       },
       "list-item-numbering": {
         "answer": "n/a",
@@ -79,49 +51,45 @@
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Unordered items use bullets."
+        "evidence": "Unordered facts use bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list sits under its factor heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short sentence."
+        "evidence": "Each list sits under its box heading (Political, Economic and so on)."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+        "evidence": "No trailing commas, semicolons or conjunctions on any bullet."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
+        "evidence": "Plain bullets only, no icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white."
+        "evidence": "Dark text on white card bodies."
       }
     },
     "consulting": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "Heading starts 'PESTLE:'."
+        "evidence": "Blue header 'PESTLE: what drives UK heat pump demand to 2028' names the model."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "All six PESTLE elements present."
+        "evidence": "Six boxes cover Political through Environmental, none dropped."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "P, E, S on row one, T, L, E on row two."
+        "evidence": "Order is P, E, S, T, L, E across two rows."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "One box per element."
+        "evidence": "Exactly one box for each element."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Bullets give heat pump specifics such as '£10k-£14k before the grant'."
+        "evidence": "Bullets are specific to UK heat pumps (grant, gas boiler ban, 70°C units)."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
@@ -129,47 +97,81 @@
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Two bullets per box."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bright blue heading above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic heading, not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the model name."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
+        "evidence": "Each box has two fact bullets under a header strip."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Saturated blue bold heading on white passes."
+        "evidence": "Bright blue title on white and near-black headings on light grey are legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Short declarative bullets."
+        "evidence": "All bullets are full clauses with subject and verb."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not sequential."
+        "evidence": "No sequence or ranking among items."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullets used for unordered facts."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list has its box heading above it."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons, only bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white."
+      }
+    },
+    "editorial": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "Rust-coloured header 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six PESTLE elements shown."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "P, E, S in the top row and T, L, E in the bottom row."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One box per element, six in total."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Each box says what the factor means for heat pump demand, e.g. 'Installers are booked eight weeks ahead'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans all others in PESTLE."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box has two bullet facts of the same kind."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Rust title on cream and dark headings on beige strips read clearly."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are parallel subject-verb clauses."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Items are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -177,11 +179,131 @@
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list has its factor heading."
+        "evidence": "Box headings introduce each list."
       },
-      "list-item-one-sentence": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "One sentence per bullet."
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white box bodies."
+      }
+    },
+    "midnight": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "Blue header 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six boxes for all PESTLE factors."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Political, Economic, Social then Technological, Legal, Environmental."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One rounded card per element."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Content is specific, e.g. 'Sales of new gas boilers end in 2035'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element in this model."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Each card has two fact bullets under a heading strip."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue title and white headings on dark navy are clearly legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are subject-verb clauses."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ranked or sequential items."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullets used for unordered facts."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under its box heading."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons, plain bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy card bodies."
+      }
+    },
+    "neutral": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "Blue header names PESTLE and the subject."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six elements present."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Standard P-E-S-T-L-E order across two rows."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One card per element, no repeats."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Bullets are about UK heat pumps, e.g. 'Most homes keep their radiators'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Each card has two bullets of facts."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Blue title on white and black headings on pale grey."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are parallel clauses."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Card headings lead each list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -196,356 +318,46 @@
         "evidence": "Black text on white."
       }
     },
-    "editorial": {
-      "framework-named": {
-        "answer": "yes",
-        "evidence": "Rust heading begins 'PESTLE:'."
-      },
-      "framework-all-elements": {
-        "answer": "yes",
-        "evidence": "Six elements shown."
-      },
-      "framework-model-order": {
-        "answer": "yes",
-        "evidence": "Political, Economic, Social / Technological, Legal, Environmental."
-      },
-      "framework-one-box-per-element": {
-        "answer": "yes",
-        "evidence": "One box each."
-      },
-      "framework-applied": {
-        "answer": "yes",
-        "evidence": "Bullets are specific to UK heat pumps."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element."
-      },
-      "framework-parallel-content": {
-        "answer": "yes",
-        "evidence": "Two bullets per box."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Rust heading above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic heading, not a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Model name leads."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Rust bold heading on cream, large bold text, clears 3:1 and appears near 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Short declarative bullets."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Factor heading introduces each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One sentence each."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white boxes."
-      }
-    },
-    "midnight": {
-      "framework-named": {
-        "answer": "yes",
-        "evidence": "Blue heading begins 'PESTLE:'."
-      },
-      "framework-all-elements": {
-        "answer": "yes",
-        "evidence": "All six elements present."
-      },
-      "framework-model-order": {
-        "answer": "yes",
-        "evidence": "Model order kept across two rows."
-      },
-      "framework-one-box-per-element": {
-        "answer": "yes",
-        "evidence": "One rounded box per element."
-      },
-      "framework-applied": {
-        "answer": "yes",
-        "evidence": "Bullets are heat pump specific."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element."
-      },
-      "framework-parallel-content": {
-        "answer": "yes",
-        "evidence": "Two bullets per box, though the first Political bullet wraps to two lines."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Light blue heading above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic heading, not a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Model name leads."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Light blue heading on dark navy has strong contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Short declarative bullets."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Factor heading introduces each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One sentence each."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy."
-      }
-    },
-    "neutral": {
-      "framework-named": {
-        "answer": "yes",
-        "evidence": "Heading begins 'PESTLE:'."
-      },
-      "framework-all-elements": {
-        "answer": "yes",
-        "evidence": "All six elements present."
-      },
-      "framework-model-order": {
-        "answer": "yes",
-        "evidence": "P-E-S then T-L-E."
-      },
-      "framework-one-box-per-element": {
-        "answer": "yes",
-        "evidence": "One box each."
-      },
-      "framework-applied": {
-        "answer": "yes",
-        "evidence": "Heat pump specific bullets."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "n/a",
-        "evidence": "No spanning element."
-      },
-      "framework-parallel-content": {
-        "answer": "yes",
-        "evidence": "Two bullets per box."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Blue heading above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic heading, not a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Model name first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Blue bold heading on white passes."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Short declarative bullets."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not sequential."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Factor heading above each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One sentence each."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      }
-    },
     "technical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "Heading begins 'PESTLE:'."
+        "evidence": "Blue header 'PESTLE: what drives UK heat pump demand to 2028'."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "All six elements present."
+        "evidence": "Six cards for Political, Economic, Social, Technological, Legal, Environmental."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Model order kept."
+        "evidence": "P, E, S top row; T, L, E bottom row."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "One box each."
+        "evidence": "Exactly one card per element."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Heat pump specific bullets."
+        "evidence": "Facts are specific to UK heat pumps, such as '£10k-£14k before the grant'."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No spanning element."
+        "evidence": "PESTLE has no spanning element."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Two bullets per box, one wrapping in Political."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Blue heading above the grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Topic heading, not a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "9 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Model name first."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
+        "evidence": "Every card has two bullet facts."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep blue heading on near-white passes."
+        "evidence": "Blue title on near-white and dark headings on pale strips legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Short declarative bullets."
+        "evidence": "Bullets are subject-verb clauses."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not sequential."
+        "evidence": "Items are not ranked or sequential."
       },
       "list-item-unordered": {
         "answer": "yes",
@@ -553,11 +365,7 @@
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Factor heading above each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One sentence each."
+        "evidence": "Each list is introduced by its box heading."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -565,7 +373,7 @@
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons."
+        "evidence": "Plain bullets, no icons."
       },
       "list-item-contrast": {
         "answer": "yes",

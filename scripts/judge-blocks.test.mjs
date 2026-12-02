@@ -161,7 +161,13 @@ const judgeFolder = destination()
 const judgeScripts = path.join(judgeFolder, "..", "scripts")
 mkdirSync(judgeFolder)
 mkdirSync(judgeScripts)
-for (const file of ["judge-blocks.mjs", "judge-restamp.mjs", "judge-sheet.mjs", "package-build.mjs"]) {
+for (const file of [
+  "judge-blocks.mjs",
+  "judge-restamp.mjs",
+  "judge-sheet.mjs",
+  "judge-spaces.mjs",
+  "package-build.mjs",
+]) {
   copyFileSync(fileURLToPath(new URL(file, import.meta.url)), path.join(judgeScripts, file))
 }
 writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets }))
@@ -349,5 +355,65 @@ assert.match(scopeStamp(missingImage).stale, /second in editorial/)
 assert.match(scopeStamp(secondJudge, { ...scopedSheet, definition: "changed" }).stale, /drawing/)
 assert.match(scopeStamp(secondJudge, { ...scopedSheet, rules: [{ ...keptRule, rule: "Changed?" }] }).stale, /subset/)
 assert.deepEqual(scopeStamp(secondJudge), { verdict: { ...firstJudge, checklist: scopedSheet.checklist } })
+
+const quantity = (text) => ({
+  standard: { layers: [{ text: { lines: [{ runs: [{ text }] }] }, box: { w: 120 } }] },
+})
+const painted = {
+  wide: { standard: [[[0, 5]]], "standard/dense": [[[0, 5]]] },
+  standard: { standard: [[[0, 5]]], "standard/dense": [[[0, 5]]] },
+}
+const beforeSpace = { own: verdict.definition, definition: "sha256:regular", drawings: quantity("19 kW"), painted }
+const afterSpace = {
+  definition: "sha256:no-break",
+  checklist: verdict.checklist,
+  drawings: quantity("19\u00a0kW"),
+  painted,
+}
+const carrySpace = (then, now) => restamped({ verdict, filed: verdict, then, now })
+assert.deepEqual(
+  carrySpace(beforeSpace, afterSpace),
+  { verdict: { ...verdict, definition: afterSpace.definition }, noBreakSpaces: true },
+  "only a new no-break space and the same painted lines carry a verdict",
+)
+const differentBox = quantity("19\u00a0kW")
+differentBox.standard.layers[0].box.w = 121
+assert.ok(carrySpace(beforeSpace, { ...afterSpace, drawings: differentBox }).stale, "a box change stays stale")
+assert.deepEqual(
+  carrySpace(
+    { ...beforeSpace, paintedDrawing: beforeSpace.drawings },
+    { ...afterSpace, drawings: differentBox, paintedDrawing: afterSpace.drawings },
+  ),
+  { verdict: { ...verdict, definition: afterSpace.definition }, noBreakSpaces: true },
+  "the painted drawing can prove a space-only change when the estimate moved its box",
+)
+assert.ok(
+  carrySpace(beforeSpace, { ...afterSpace, drawings: quantity("25\u00a0kW") }).stale,
+  "changing the number stays stale",
+)
+assert.ok(
+  carrySpace({ ...beforeSpace, drawings: afterSpace.drawings }, { ...afterSpace, drawings: beforeSpace.drawings })
+    .stale,
+  "replacing a no-break space with a regular space stays stale",
+)
+assert.ok(
+  carrySpace(beforeSpace, {
+    ...afterSpace,
+    painted: {
+      ...painted,
+      standard: {
+        ...painted.standard,
+        "standard/dense": [
+          [
+            [0, 3],
+            [3, 5],
+          ],
+        ],
+      },
+    },
+  }).stale,
+  "a line break in one other look and format stays stale",
+)
+assert.ok(carrySpace(beforeSpace, { ...afterSpace, painted: undefined }).stale, "unavailable paint stays stale")
 
 console.log("judge-blocks tests passed")

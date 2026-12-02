@@ -1,6 +1,6 @@
 {
   "block": "gap-analysis",
-  "definition": "sha256:7adb9ea2e709ae80ba60d4503ddaf50c3a23d1074c3891fc3fa1292b324b6799",
+  "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
   "checklist": "sha256:5538d26415fa596335805e1c499b51ee5e44ede0a62a68a8ee513ca9c51c1be8",
   "judge": {
     "vendor": "anthropic",

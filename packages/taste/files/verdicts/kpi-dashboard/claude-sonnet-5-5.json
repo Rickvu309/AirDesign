@@ -1,6 +1,6 @@
 {
   "block": "kpi-dashboard",
-  "definition": "sha256:f24f3c64ea9bef80e3694eeaf0c3421b35f129ef9cb2e84a87b959774e410721",
+  "definition": "sha256:ece0567d044da4336e930c519fd8e2215c0d5c060785b5a6ec72969166f3fbb3",
   "checklist": "sha256:0177aabf2e6e9ac60607b6605064b3d15babef7c4920f642f25cc1200575077c",
   "judge": {
     "vendor": "anthropic",

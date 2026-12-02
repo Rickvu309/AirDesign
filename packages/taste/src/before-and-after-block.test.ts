@@ -136,7 +136,7 @@ describe("the before and after block", () => {
       return Math.round(amount.box.x + amount.box.w)
     })
     expect(new Set(edges).size).toBe(1)
-    expect(changes).toEqual(["Same day", "+24 pts", "−18% of stock", "+1.5 jobs"])
+    expect(changes).toEqual(["Same day", "+24\u00a0pts", "−18% of stock", "+1.5 jobs"])
     for (const row of rows.children) {
       const name = nameOf(row)!
       const after = named(row, `${name} after`)!
