@@ -37,12 +37,24 @@ const mapOf = (unitTests, parts = {}, readers = []) => ({
 })
 const document = inventory.slice(0, 300)
 same(
+  "over-budget readers and untimed files leave room for measured tests that fit",
+  testsFor({
+    map: mapOf(["packages/document/"], {}, [document[0], document[1], document[2]]),
+    related: [document[2], document[3], document[4]],
+    inventory,
+    changed: ["packages/document/src/x.ts"],
+    seconds: { [document[0]]: 100, [document[2]]: 2, [document[3]]: 2 },
+  }).files,
+  [document[2], document[3]],
+)
+same(
   "the gate runs only unit test files in the folders the map reaches, the same folders ci runs",
   testsFor({
     map: mapOf(["packages/oauth/"]),
     related: [...document, "packages/oauth/src/grant.test.ts"],
     inventory,
     changed: [],
+    seconds: { "packages/oauth/src/grant.test.ts": 2 },
   }),
   { files: ["packages/oauth/src/grant.test.ts"], reach: 1 },
 )
@@ -51,7 +63,13 @@ same(
   testsFor({ map: mapOf([]), related: [], inventory, changed: ["GLOSSARY.md"] }),
   { files: [], reach: 0 },
 )
-const wide = testsFor({ map: mapOf(["packages/document/", "tests/"]), related: document, inventory, changed: [] })
+const wide = testsFor({
+  map: mapOf(["packages/document/", "tests/"]),
+  related: document,
+  inventory,
+  changed: [],
+  seconds: Object.fromEntries(document.map((file) => [file, 0])),
+})
 same(
   "a wide reach runs as many files as fit the seconds budget, each at 1 s plus half its recorded seconds, and leaves the rest to ci",
   [wide.files.length, wide.reach],
@@ -87,23 +105,24 @@ same(
   ["packages/document/src/t299.test.ts"],
 )
 same(
-  "a test file the map names, because it reads a changed file, always runs, though Vitest does not relate it and the budget is spent",
+  "a measured reader takes priority over optional related tests, even outside Vitest's import graph",
   testsFor({
     map: mapOf(["packages/document/", "tests/edit-replay.test.ts"], {}, ["tests/edit-replay.test.ts"]),
     related: document,
     inventory,
     changed: ["tests/journeys/new-journey.mjs"],
-    seconds: { "tests/edit-replay.test.ts": 99 },
-  }).files.includes("tests/edit-replay.test.ts"),
-  true,
+    seconds: { [document[0]]: 14, "tests/edit-replay.test.ts": 14 },
+  }).files,
+  ["tests/edit-replay.test.ts"],
 )
 same(
-  "when the map runs everything, the gate still runs the test files that read a changed file, though ci runs them too",
+  "when the map runs everything, the gate considers readers within budget",
   testsFor({
     map: mapOf("all", {}, ["tests/edit-replay.test.ts"]),
     related: document,
     inventory,
     changed: ["tests/journeys/new-journey.mjs", ".github/workflows/ci.yml"],
+    seconds: { "tests/edit-replay.test.ts": 2 },
   }).files,
   ["tests/edit-replay.test.ts"],
 )
@@ -137,6 +156,7 @@ const cardTestsFor = (changed) =>
     related: qualityCards,
     inventory: qualityCards,
     blockScope: blockScopeFor(root, changed),
+    seconds: { [plan]: 2, [prove]: 2 },
   })
 same("a radar-only edit checks prove locally and leaves plan in CI's reach", cardTestsFor([radar]), {
   files: [prove],
@@ -157,7 +177,7 @@ for (const shared of [
   `${taste}/src/blocks/calendar-heat-map.ts`,
   `${taste}/src/blocks/deleted-block.ts`,
 ]) {
-  same(`${shared} keeps all quality cards in the gate`, cardTestsFor([radar, shared]).files, qualityCards)
+  same(`${shared} can select quality cards for every need`, cardTestsFor([radar, shared]).files, qualityCards)
 }
 same(
   "the end names what only ci runs: the unit files left out and each part the map turned on",
