@@ -108,7 +108,7 @@ describe("medical image panel", () => {
       message: expect.stringContaining("cropped source width"),
     })
     const laid = draw({ size: "Nodule diameter 5 mm." })
-    expect(laid.find(({ name }) => name === "Credit")?.chars).toContain("Nodule diameter 5 mm.")
+    expect(laid.find(({ name }) => name === "Credit")?.chars).toContain("Nodule diameter 5\u00a0mm.")
     expect(laid.some(({ name }) => name.endsWith(" scale"))).toBe(false)
   })
 

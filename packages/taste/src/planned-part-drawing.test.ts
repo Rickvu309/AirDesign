@@ -29,7 +29,7 @@ describe("planned connector and annotation parts", () => {
         end: { node: "Target" },
         arrows: ["triangle", "triangle"],
       },
-      text: { chars: "8 pp" },
+      text: { chars: "8\u00a0pp" },
     })
   })
 

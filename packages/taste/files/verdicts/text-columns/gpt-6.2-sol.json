@@ -1,0 +1,240 @@
+{
+  "block": "text-columns",
+  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "checklist": "sha256:d37e5c8fa1d4b99309df01de453a19797cea6c9761982a7f369a899e62ebb106",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "All three columns present retail findings with subject–verb declarative headings."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The three columns occupy equal-width positions with all heading and body starts on matching baselines."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The reading order moves from online growth to the delivery economics of that volume, then to stores’ supporting role."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Each column begins with a bold heading over its regular-weight paragraph."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "All three headings assert a finding about sales, delivery or stores."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "Each column body wraps to four lines."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Each paragraph explains a different retail finding without a repeated set of attributes across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "None of the text columns uses an icon."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold headings sit on plain white."
+      }
+    },
+    "consulting": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "The three heads make present-tense statements about retail performance."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The text blocks sit on a regular three-column grid with common heading and paragraph start heights."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "Online demand is established first, followed by the cost implication and the continuing contribution of stores."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "The dark left-aligned heading is visibly bolder than the paragraph in each column."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "Each heading is phrased as a finding, including Delivery gets cheaper with volume."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The three two-sentence paragraphs occupy four lines each."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Growth, the cost per drop and store proximity are developed in separate paragraphs with different evidence."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "The columns consist solely of a heading and paragraph apiece."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy headings contrast with the white canvas."
+      }
+    },
+    "editorial": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "Each heading is a complete statement about one part of the same retail story."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The three columns are evenly spaced and the bold heads and first body lines align across."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The text first establishes digital sales growth, uses that growth in the delivery case and closes with what stores contribute."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "The heading weight is visibly stronger than its supporting paragraph in all three columns."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The headings say what orders, delivery and stores do in direct statements."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The three bodies are all four lines of similarly sized text."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The text covers distinct findings and uses no repeated attribute rows across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "There is no icon beside or above any heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black heading ink is clear against the cream canvas."
+      }
+    },
+    "midnight": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "The heads use parallel declarative sentences about online demand, delivery economics and the role of stores."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "Equal-width columns start their headings and paragraphs on shared horizontal lines."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The columns begin with demand, continue with the scale benefit and end with the in-store contribution."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Each heading is set in heavier white type with a gap before the body."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "All headings are claims, including that stores still close the sale."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The three white paragraphs all have four lines and comparable amounts of copy."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The paragraphs discuss different evidence without lining up shared attributes for comparison."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "All three columns are text-only."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold heads stand out against the navy background."
+      }
+    },
+    "neutral": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "All headings take subject–verb statement form and introduce a retail finding."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The column starts have equal spacing and the headings and body starts line up across them."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "Left to right, sales growth establishes the premise, delivery describes its scale economics and the store column adds the physical channel’s contribution."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Each column uses a bold introductory line and then a regular-weight body."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The headings state that online orders lead growth, delivery gets cheaper and stores help close sales."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "All three body texts fill four lines."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The topics use their own evidence and no shared list of attributes repeats across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "The block has no pictograms or icons in any column."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark heading text contrasts with the nearly white canvas."
+      }
+    },
+    "technical": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "Each of the three heads gives a subject and present-tense finding."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The three equal intervals between columns preserve the same heading baseline and body start height despite different wrapping."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The story advances from online order growth to volume-driven cost savings to the contribution of nearby stores."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Bold navy heads are visibly distinct above the regular navy paragraphs."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "All three headings make claims rather than asking the reader a question."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The left paragraph fills four lines and the other two five, comfortably within the half-length threshold."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The three columns develop separate propositions without cross-column rows for comparable values."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No column includes an icon."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heads stand against the very pale blue-grey background."
+      }
+    }
+  }
+}

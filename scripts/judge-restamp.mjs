@@ -4,6 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { paintedProofs, spaceChange } from "./judge-spaces.mjs"
 import { packageBuild } from "./package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -61,9 +62,12 @@ export const firstDifference = (then, now, at = []) => {
 export function restamped({ verdict, filed, then, now, peers = [] }) {
   if (then?.own === undefined || then.own !== filed?.definition)
     return { stale: "its definition was not the block's own when its answers were written" }
-  if (then.definition !== now.definition)
+  const spaces = then.definition === now.definition ? undefined : spaceChange(then, now)
+  if (then.definition !== now.definition && spaces === undefined)
     return { stale: firstDifference(then.drawings, now.drawings) ?? "its drawing changed" }
-  if (verdict.checklist === now.checklist) return { verdict: { ...verdict, definition: now.definition } }
+  if (spaces?.stale !== undefined) return spaces
+  const carry = spaces?.same === true ? { noBreakSpaces: true } : {}
+  if (verdict.checklist === now.checklist) return { verdict: { ...verdict, definition: now.definition }, ...carry }
   if (then.checklist !== filed.checklist)
     return { stale: "its checklist was not the block's own when its answers were written" }
   const before = new Map(then.rules.map((rule) => [rule.id, rule]))
@@ -85,7 +89,7 @@ export function restamped({ verdict, filed, then, now, peers = [] }) {
           return { stale: `${id} has no recorded answer from ${judge.vendor} in ${style}` }
       }
   }
-  return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist } }
+  return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist }, ...carry }
 }
 
 export function formatOf(formats, name) {
@@ -148,6 +152,7 @@ export async function restamp(judgedAt) {
   const sheetKey = ({ block, format = "wide", variant }) =>
     JSON.stringify([block, format, variant ?? defaultVariantOf(block)])
   const sheets = new Map()
+  const currentDrawings = new Map()
   const todayOf = (verdict) => {
     const key = sheetKey(verdict)
     if (!sheets.has(key)) {
@@ -155,6 +160,16 @@ export async function restamp(judgedAt) {
       sheets.set(key, sheetOf(block, all, formatOf(formats, format), variant))
     }
     return sheets.get(key)
+  }
+  const compareWith = (verdict, previous) => {
+    const today = todayOf(verdict)
+    if (previous === undefined || previous.definition === today.definition) return today
+    const key = sheetKey(verdict)
+    if (!currentDrawings.has(key)) {
+      const format = formatOf(formats, today.format)
+      currentDrawings.set(key, Object.fromEntries(drawingsOf(verdict.block, { ...ownCode, format }, verdict.variant)))
+    }
+    return { ...today, drawings: currentDrawings.get(key) }
   }
   const filed = readdirSync(path.join(repo, verdictsDir))
     .flatMap((block) =>
@@ -190,6 +205,7 @@ export async function restamp(judgedAt) {
       .map(({ verdict }) => sheetKey(verdict)),
   )
   const byCode = new Map()
+  const byBase = new Map()
   const history = new Map()
   const peers = new Map()
   const exhibitKey = (verdict, then) => JSON.stringify([sheetKey(verdict), then.checklist, then.definition])
@@ -202,6 +218,14 @@ export async function restamp(judgedAt) {
   const rulesById = new Map(
     [...all].flatMap(([card, { rules }]) => rules.map(({ id, rule }) => [id, { card, id, rule }])),
   )
+  const base =
+    judgedAt === undefined
+      ? spawnSync("git", ["merge-base", "HEAD", "origin/main"], { cwd: repo, encoding: "utf8" }).stdout?.trim()
+      : undefined
+  const queue = (groups, job) => {
+    const key = JSON.stringify([job.code, job.verdict.format ?? "wide", job.verdict.variant])
+    groups.set(key, [...(groups.get(key) ?? []), job])
+  }
   const remember = ({ file, verdict, judged, code, original }, sheet) => {
     history.set(file, { judged, code, original, sheet })
     if (
@@ -216,6 +240,18 @@ export async function restamp(judgedAt) {
     }
   }
   for (const each of jobs) {
+    if (base) {
+      const { file, verdict } = each
+      const original = fileAt(base, file)
+      if (
+        original?.definition === verdict.definition &&
+        original.checklist === verdict.checklist &&
+        verdict.checklist === todayOf(verdict).checklist &&
+        original.judge?.vendor === verdict.judge.vendor &&
+        JSON.stringify(original.answers) === JSON.stringify(verdict.answers)
+      )
+        queue(byBase, { ...each, judged: base, code: base, original })
+    }
     const judgment = judgments.get(each.file)
     if (judgment === undefined) continue
     const { commit: judged, verdict: original } = judgment
@@ -225,17 +261,25 @@ export async function restamp(judgedAt) {
       continue
     }
     const code = judgedAt !== undefined && !onMain(judged) ? judgedAt : judged
-    const key = JSON.stringify([code, each.verdict.format ?? "wide", each.verdict.variant])
-    byCode.set(key, [...(byCode.get(key) ?? []), { ...each, judged, code, original }])
+    queue(byCode, { ...each, judged, code, original })
   }
   const stale = []
+  const provePaint = paintedProofs(repo, run)
+  const compared = new Map()
+  const anchored = new Set()
   const temporary = mkdtempSync(path.join(os.tmpdir(), "judge-restamp-"))
   const scratch = path.join(temporary, "checkout")
   let builtCode
   let installed
   try {
-    const buildGroups = [...byCode].sort(([left], [right]) => left.localeCompare(right))
-    for (const [key, jobs] of buildGroups) {
+    const sorted = (groups) => [...groups].sort(([left], [right]) => left.localeCompare(right))
+    const buildGroups = [
+      ...sorted(byBase).map(([key, jobs]) => ({ key, jobs, fromBase: true })),
+      ...sorted(byCode).map(([key, jobs]) => ({ key, jobs, fromBase: false })),
+    ]
+    for (const { key, jobs: queued, fromBase } of buildGroups) {
+      const jobs = queued.filter(({ file }) => !anchored.has(file))
+      if (jobs.length === 0) continue
       const [code, format, variant] = JSON.parse(key)
       if (code !== builtCode) {
         if (!existsSync(scratch)) git(["worktree", "add", "--detach", scratch, code])
@@ -268,7 +312,18 @@ export async function restamp(judgedAt) {
       } catch {
         then = undefined
       }
-      for (const job of jobs) remember(job, then?.[job.verdict.block])
+      const comparisons = jobs.flatMap((job) => {
+        const previous = then?.[job.verdict.block]
+        if (fromBase && (previous?.own !== job.original.definition || previous.checklist !== job.original.checklist))
+          return []
+        return [{ ...job, filed: job.original, previous, current: compareWith(job.verdict, previous) }]
+      })
+      const painted = provePaint(scratch, code, variant, comparisons)
+      for (const { previous, current, ...job } of comparisons) {
+        remember(job, previous === undefined ? undefined : { ...previous, ...painted.previous[job.verdict.block] })
+        compared.set(job.file, { ...current, ...painted.current[job.verdict.block] })
+        if (fromBase) anchored.add(job.file)
+      }
     }
   } finally {
     if (existsSync(scratch)) git(["worktree", "remove", "--force", scratch])
@@ -281,8 +336,6 @@ export async function restamp(judgedAt) {
       continue
     }
     const { judged, code, original, sheet } = held
-    const today = todayOf(verdict)
-    const format = formatOf(formats, today.format)
     const result =
       sheet === undefined
         ? { stale: `the code at ${code.slice(0, 9)} cannot draw it` }
@@ -290,21 +343,14 @@ export async function restamp(judgedAt) {
             verdict,
             filed: original,
             then: sheet,
-            now:
-              sheet.definition === today.definition
-                ? today
-                : {
-                    ...today,
-                    drawings: Object.fromEntries(drawingsOf(verdict.block, { ...ownCode, format }, verdict.variant)),
-                  },
+            now: compared.get(file) ?? compareWith(verdict, sheet),
             peers: peers.get(exhibitKey(verdict, sheet)),
           })
     if (result.verdict !== undefined)
       writeFileSync(path.join(repo, file), `${JSON.stringify(result.verdict, null, 2)}\n`)
     else stale.push(`${file}, judged at ${judged.slice(0, 9)}: ${result.stale}`)
-    process.stdout.write(
-      `${file}: ${result.verdict === undefined ? "stale" : "restamped"} (code of ${code.slice(0, 9)})\n`,
-    )
+    const outcome = result.verdict === undefined ? "stale" : result.noBreakSpaces ? "restamped by D92" : "restamped"
+    process.stdout.write(`${file}: ${outcome} (code of ${code.slice(0, 9)})\n`)
   }
   process.stdout.write(`${behind.length - stale.length} verdicts restamped, ${stale.length} stale.\n`)
   if (stale.length > 0) throw new Error(`Judge these again:\n${stale.join("\n")}`)

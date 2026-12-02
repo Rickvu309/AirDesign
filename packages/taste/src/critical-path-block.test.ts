@@ -17,7 +17,7 @@ it("measures the drawn driving tasks and labels the finish", () => {
   const layers = layersOf("critical-path", theme, format)
   expect(criticalPath["critical-path-tasks"](layers)).toEqual([6])
   expect(criticalPath["critical-path-critical-share"](layers)).toEqual([(4 / 6) * 100])
-  expect(layers.find(({ name }) => name === "Finish")?.chars).toBe("Finish\nPlant ready for service\n24 days")
+  expect(layers.find(({ name }) => name === "Finish")?.chars).toBe("Finish\nPlant ready for service\n24\u00a0days")
   expect(layers.find(({ name }) => name === "Schedule basis")?.chars).toContain("Working days")
 })
 
@@ -54,7 +54,7 @@ it("uses the driving task's fill and border in the key", () => {
 
 it("marks both co-critical tasks at a shared finish", () => {
   const diagram = block("critical-path", { tasks }, deck)
-  expect(JSON.stringify(diagram)).toContain("4 days")
+  expect(JSON.stringify(diagram)).toContain("4\u00a0days")
   const network = diagram.children?.find(({ name }) => name === "Task network")
   expect(
     network?.children?.filter(
@@ -93,8 +93,8 @@ it("draws twelve tasks in six ranks on wide and gives 4:3 split advice", () => {
 
 it("names a near-critical float threshold and keeps the critical total", () => {
   const diagram = JSON.stringify(block("critical-path", { near: 4 }, deck))
-  expect(diagram).toContain("24 days")
-  expect(diagram).toContain("Up to 4 days of float")
+  expect(diagram).toContain("24\u00a0days")
+  expect(diagram).toContain("Up to 4\u00a0days of float")
   expect(diagram).toContain('"dash":"dash"')
 })
 

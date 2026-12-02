@@ -56,7 +56,7 @@ describe("the KPI with trend block", () => {
 
   it("states the comparison against the target with its sign, and the run of each series", () => {
     const layers = panel()
-    expect(charsOf(layers, "Delta")).toEqual(["+1.1 pts", "\u22124.8 pts", "\u22124.0 pts"])
+    expect(charsOf(layers, "Delta")).toEqual(["+1.1\u00a0pts", "\u22124.8\u00a0pts", "\u22124.0\u00a0pts"])
     expect(charsOf(layers, "Against")).toEqual(["vs 95% target", "vs 95% target", "vs 95% target"])
     expect(charsOf(layers, "Run")).toEqual([
       "Steady rise since Q1 2023",
@@ -70,11 +70,11 @@ describe("the KPI with trend block", () => {
 
   it("compares with the first period and draws no target line when no target is given", () => {
     const chart = drawn("kpi-with-trend", { ...one, target: null })
-    expect(chart.text("Delta: Europe").chars).toBe("▶ 0.0 pts")
+    expect(chart.text("Delta: Europe").chars).toBe("▶\u00a00.0\u00a0pts")
     expect(chart.text("Against: Europe").chars).toBe("vs Q1 2023")
     expect(chart.has("Reference")).toBe(false)
     const rising = drawn("kpi-with-trend", { ...one, series: [["North America", delivered.north]], target: null })
-    expect(rising.text("Delta: North America").chars).toBe("▲ 7.7 pts")
+    expect(rising.text("Delta: North America").chars).toBe("▲\u00a07.7\u00a0pts")
     expect(rising.problems()).toEqual([])
   })
 

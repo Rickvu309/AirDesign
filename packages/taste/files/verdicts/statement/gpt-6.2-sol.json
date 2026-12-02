@@ -1,6 +1,6 @@
 {
   "block": "statement",
-  "definition": "sha256:ae773e9acbb14f40d110ee8f471df8989bdbfae3d667ec568c7f3e2a895343c1",
+  "definition": "sha256:56876a6dbf408429224bc080c4ce95375c97feb5e1ea7e60ef52b287c3539412",
   "checklist": "sha256:0a6d6411da7f0fbc47f6fc10f120c4a5037c86610bb8deb3c83fb339f04cf8f6",
   "judge": {
     "vendor": "openai",

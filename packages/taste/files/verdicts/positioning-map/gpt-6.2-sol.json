@@ -1,6 +1,6 @@
 {
   "block": "positioning-map",
-  "definition": "sha256:74d72e400649ff89608ba2d963bfbcb632f89445bcedd3c0d86d75a14c3802fb",
+  "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
   "checklist": "sha256:342ae7650ef38d7af2605bfe3b19dcd7d97c9e4c56238aacc5e29121c5765f63",
   "judge": {
     "vendor": "openai",

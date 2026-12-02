@@ -1,6 +1,6 @@
 {
   "block": "survival-curve",
-  "definition": "sha256:12627e9fcd3af71e3f0b026240ecb4dc8661aa40831d20f34a41ee1fedfd5f78",
+  "definition": "sha256:57c8c056d0f48fd12679a499fe820d740a0e8e4c9de79353231e41571d1128ea",
   "checklist": "sha256:2e78f5f00b0a558fa355bb25f7ad80d8851f3140183463637a19a9e933bd16d2",
   "judge": {
     "vendor": "openai",

@@ -1,6 +1,6 @@
 {
   "block": "histogram",
-  "definition": "sha256:a68eac084e9ce8de83094f3a781bf718d0d9cc1fa2d5cd26bfacc5cfcc1ff248",
+  "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
   "checklist": "sha256:0d4053c4eb59a967b0432d81dc35a371229cd72195a149c4b65d60ac2c9d98c6",
   "judge": {
     "vendor": "openai",

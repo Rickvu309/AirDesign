@@ -1,6 +1,6 @@
 {
   "block": "findings-and-implications",
-  "definition": "sha256:5c855b131a0072edf402b252769335b05f3024e944352865d00fb548b9fcaa01",
+  "definition": "sha256:b0f9ca07d4877e605b1d7203dbd5c5468184c68c3178b52c54ddc458144d55a0",
   "checklist": "sha256:7a750f604f39562c65e1d595bb7e0fefc0c1129cb440d0b9dd77dcb54ab013a1",
   "judge": {
     "vendor": "anthropic",

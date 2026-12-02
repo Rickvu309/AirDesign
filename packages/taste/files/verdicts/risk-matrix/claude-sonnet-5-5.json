@@ -1,6 +1,6 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:e9c3bf01d0cea6c716dbb0cad0dc37872e917a25c9cc86c8051efaa49fd70df6",
+  "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
   "checklist": "sha256:9f0617537c3eef64d95f23ef65a26a2ba1e061422f950f58680afc5ba6945aa6",
   "judge": {
     "vendor": "anthropic",

@@ -1,575 +1,311 @@
 {
   "block": "team-grid",
-  "definition": "sha256:d7a39e757bac884ee9598accae93fed80e99a78f6d43949c7d280e86fedf6f44",
+  "definition": "sha256:53f5cd5775e8bbff5f9f18cf5c3e3f08ed416565213c3b4f925d977d34d83648",
   "checklist": "sha256:b68131a2d2bbd8aea566ffaf928f7f34229f237f2f27473c39cbfa78b162830d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "Four photographic head-and-shoulders portraits of Wiseman, Glover, Koch and Hansen in flight suits; none is a silhouette, stock image or empty frame."
+        "evidence": "Four photographic portraits of the astronauts, none a silhouette or empty frame."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "All four portraits are the same-sized circle with the same dark studio lighting, all in colour."
+        "evidence": "All four portraits are the same-sized circle with the same colour studio treatment."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "Every person sits in a circle; no square or logo-shaped frames appear."
+        "evidence": "People are shown in circles, not squares or logo shapes."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "Each portrait has a bold name with the role (Commander, Pilot, Mission specialist) directly under it, in the same position and order for all four."
+        "evidence": "Each has a bold name with a role line directly below, in the same place and order."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Roles are mission roles, and a third line gives the reason, such as Former chief of NASA's Astronaut Office and Longest single flight by a woman, 328 days."
+        "evidence": "Third line states what suits each person, e.g. 'Pilot of SpaceX Crew-1, 168 days in space'."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "Reid Wiseman, the Commander, is first on the left, followed by the Pilot and then the two Mission specialists."
+        "evidence": "Commander Reid Wiseman is first at left, followed by Pilot and the two mission specialists."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are set larger and bold; the roles beneath are lighter regular weight."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title at top left reads Four astronauts flew Artemis II around the Moon."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states a plain finding that matches what the slide shows: four astronauts flew the mission."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 8 words, under the 15-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with Four astronauts flew Artemis II, so the key fact comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle on this slide, so nothing is missing its measure, place or period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram; the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit; the rule does not apply."
+        "evidence": "Names are larger and bold; roles are regular weight and smaller."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title on a white background, far above 4.5:1."
+        "evidence": "Dark bold headline on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name and role is centred directly under its own portrait, so it is clear whom it names."
+        "evidence": "Name and role sit centred directly under each portrait."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words like Commander, Pilot and Mission specialist, and the title uses the same terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All names, roles and detail lines run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names appear; the longest line wraps over two short lines cleanly."
+        "evidence": "Roles use plain terms (Commander, Pilot, Mission specialist) consistent with the headline."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviation is NASA, a well-known name; no invented abbreviations."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and roles and slate-grey detail lines on white; the lightest text still looks well above 4.5:1."
+        "evidence": "Black name and role and slate grey detail line on white are all legible."
       }
     },
     "consulting": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "All four people have real studio portraits in flight suits; no placeholders, silhouettes or empty circles."
+        "evidence": "Four real photographic portraits."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "The four circles are identical in size and share the same dark backdrop and full-colour treatment."
+        "evidence": "Identical circular crops, same size and colour treatment."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "All people are shown in circles, none in squares or logo frames."
+        "evidence": "All people in circles."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "Bold name over role (Commander, Pilot, Mission specialist) under each portrait, aligned identically in all four columns."
+        "evidence": "Bold name above role under each portrait, same order for everyone."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Each person has a role plus a line of credentials, for example Pilot of SpaceX Crew-1, 168 days in space and First Canadian to lead a NASA astronaut class."
+        "evidence": "Each has a credential line such as 'Longest single flight by a woman, 328 days'."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "The Commander, Reid Wiseman, leads on the left, then Pilot, then the two Mission specialists."
+        "evidence": "Commander is first at left."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are larger and heavy bold; roles below are smaller and regular weight."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold navy title reads Four astronauts flew Artemis II around the Moon."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the finding the slide supports, that four astronauts flew the mission."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, within 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key information, four astronauts and Artemis II, comes at the start of the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so there is nothing to lack context."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Names are bigger and bolder than role lines."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy title on white gives high contrast."
+        "evidence": "Near-black headline on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label block sits centred under its own portrait, so the person it names is clear."
+        "evidence": "Labels sit centred directly beneath their portrait."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Roles use plain terms that match the title's wording about astronauts and the mission."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No overly long category names; detail lines wrap to two short lines."
+        "evidence": "Plain role terms consistent with the headline."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names, roles and detail lines are all in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only NASA and SpaceX appear as names; no new abbreviation was invented."
+        "answer": "n/a",
+        "evidence": "No bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text and mid-grey detail lines on white; even the grey lines read comfortably above 4.5:1."
+        "evidence": "Black names and roles and mid-grey detail text on white are legible."
       }
     },
     "editorial": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "Four genuine portrait photos of the astronauts in flight suits, none a stock, silhouette or blank frame."
+        "evidence": "Four real portrait photographs."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "Same circle size, same framing of face and shoulders, same colour treatment on all four."
+        "evidence": "Same circle size and same colour treatment for all four."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "People are in circles throughout; no square or logo shapes."
+        "evidence": "Circular portraits."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "Name in bold with role directly beneath on every column, in the same spot and order."
+        "evidence": "Name then role under each portrait in the same layout."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Roles name what each does on the mission, and the line below gives why, such as Longest single flight by a woman, 328 days."
+        "evidence": "Detail lines like 'First Canadian to lead a NASA astronaut class' say why each is there."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "Commander Reid Wiseman is first, then the Pilot, then the Mission specialists."
+        "evidence": "Commander Reid Wiseman leads at left."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are bigger and bolder than the lighter roles under them."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left reads Four astronauts flew Artemis II around the Moon on a cream background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding shown: four astronauts flew the mission."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, within the 15-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key subject, Four astronauts flew Artemis II, opens the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is present, so nothing lacks context."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Names bold and larger than the regular role text."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on warm off-white, very high contrast."
+        "evidence": "Dark headline on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is centred under the matching portrait, so it clearly names that person."
+        "evidence": "Labels centred directly under each face."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain role words are used consistently and match the headline's terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the longer lines wrap to two tidy lines."
+        "evidence": "Roles are plain and consistent."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names, roles and detail lines are all in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only NASA appears as an abbreviation, a known name; none invented."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and roles on cream, with warm-grey detail lines that remain clearly above 4.5:1."
+        "evidence": "Dark names and roles on cream; brown-grey detail line is lighter but still legible."
       }
     },
     "midnight": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "All four are real portrait photos of the named astronauts; they are dark but each face is visible and none is a placeholder."
+        "evidence": "Four real portrait photos."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "Four same-sized circles with the same framing and the same colour treatment."
+        "evidence": "Same circular crop and colour treatment, though dark backdrops blend toward the navy slide."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "Each person is in a circle; no squares or logo frames."
+        "evidence": "People are in circles."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "White bold name with the role directly under it for each person, identical placement across the row."
+        "evidence": "Name and role below each portrait in the same order."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Roles describe mission duties and the extra line gives credentials like Former chief of NASA's Astronaut Office."
+        "evidence": "Third lines give credentials such as 'Former chief of NASA's Astronaut Office'."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "Commander Reid Wiseman is first on the left, then Pilot, then two Mission specialists."
+        "evidence": "Commander leads at left."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are larger and bold white; roles are smaller and regular."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title Four astronauts flew Artemis II around the Moon sits top left on the navy background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline gives the finding that four astronauts flew the mission, which the slide shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, under 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with the key fact, Four astronauts flew Artemis II."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so the rule does not bite."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Names are bold and larger than roles."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on very dark navy has very high contrast."
+        "evidence": "White headline on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name and role is centred under its own portrait so the person named is clear."
+        "evidence": "Labels sit centred directly under their portraits."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain role words consistent with the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; longer lines wrap cleanly in two lines."
+        "evidence": "Plain consistent role terms."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names, roles and details are set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only NASA appears; no invented abbreviations."
+        "answer": "n/a",
+        "evidence": "No bars present."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White names and roles on navy, and lavender-grey detail lines that still look well above 4.5:1."
+        "evidence": "White names and roles and light grey detail lines on navy are legible."
       }
     },
     "neutral": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "Four real studio portraits of the astronauts in flight suits, no stock or silhouettes."
+        "evidence": "Four real photographs."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "All four circles are the same size, same framing and all in colour."
+        "evidence": "Same circular crop, size and colour treatment."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "People are in circles only."
+        "evidence": "All in circles."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "Each has a bold name with the role right beneath, in the same position for all four."
+        "evidence": "Bold name then role beneath each portrait, same order."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Each role line is followed by a credential line, for instance Pilot of SpaceX Crew-1, 168 days in space; none is a bare advisor list."
+        "evidence": "Detail lines state achievements, e.g. 'Pilot of SpaceX Crew-1, 168 days in space'."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "Commander Reid Wiseman comes first, followed by the Pilot and the Mission specialists."
+        "evidence": "Commander first at left."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are larger and bold; roles are smaller and regular weight."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title Four astronauts flew Artemis II around the Moon at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding the slide shows: four astronauts flew the mission."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, within 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It leads with Four astronauts flew Artemis II, the key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Names larger and bolder than roles."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white, very high contrast."
+        "evidence": "Near-black headline on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are centred right under each portrait, so who they name is clear."
+        "evidence": "Labels directly under each portrait."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain role names are used and agree with the headline wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No very long category name; detail lines wrap to two short lines."
+        "evidence": "Plain role terms."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only NASA is abbreviated, and it is a known name."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names and roles and mid-grey detail lines on white; the grey lines read above 4.5:1."
+        "evidence": "Black names and roles and grey detail text on white are legible."
       }
     },
     "technical": {
       "team-grid-real-portraits": {
         "answer": "yes",
-        "evidence": "Four real portrait photos, each a recognisable face in a flight suit; no stock images or empty frames."
+        "evidence": "Four real portraits."
       },
       "team-grid-one-crop": {
         "answer": "yes",
-        "evidence": "Identical circle size, framing and colour treatment across all four."
+        "evidence": "Same circular crop and treatment for all."
       },
       "team-grid-person-circle": {
         "answer": "yes",
-        "evidence": "All four people are shown in circles."
+        "evidence": "Circles for every person."
       },
       "team-grid-named": {
         "answer": "yes",
-        "evidence": "Bold name with role directly beneath for each, in the same place and order in every column."
+        "evidence": "Name with role beneath each, in the same position and order."
       },
       "team-grid-why-them": {
         "answer": "yes",
-        "evidence": "Roles state the mission duty and a line follows with credentials such as First Canadian to lead a NASA astronaut class."
+        "evidence": "Each has a credential line, e.g. 'Longest single flight by a woman, 328 days'."
       },
       "team-grid-lead-first": {
         "answer": "yes",
-        "evidence": "Reid Wiseman, the Commander, is first on the left, followed by Pilot and Mission specialists."
+        "evidence": "Commander at far left."
       },
       "team-grid-name-over-role": {
         "answer": "yes",
-        "evidence": "Names are bigger and bold; roles are smaller regular text."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title at top left reads Four astronauts flew Artemis II around the Moon."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the finding the slide shows, that four astronauts flew Artemis II."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words, under the 15-word cap."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key information, Four astronauts flew Artemis II, comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is present, so nothing is missing."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the rule does not apply."
+        "evidence": "Names bold and bigger than role text."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy title on a near-white background gives high contrast."
+        "evidence": "Dark navy headline on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label block is centred under its own portrait, so the person it names is clear."
+        "evidence": "Labels sit centred under their portraits."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain role terms are used and match the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name appears; the detail lines wrap to two short lines."
+        "evidence": "Roles use plain consistent terms."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names, roles and details are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only NASA appears as an abbreviation; nothing invented."
+        "answer": "n/a",
+        "evidence": "No bars on this slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and roles and slate-grey detail lines on near-white; the grey is dark enough for over 4.5:1."
+        "evidence": "Dark names and roles and slate detail lines on near-white are legible."
       }
     }
   }

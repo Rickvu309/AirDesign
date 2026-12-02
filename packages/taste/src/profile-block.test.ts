@@ -60,7 +60,7 @@ describe("the profile", () => {
     const picture = layers.get("Picture")!
     expect(doom.propOf(picture.node, "geometry")).toEqual({ kind: "ellipse" })
     expect(picture.box.x + picture.box.w).toBeLessThan(layers.get("Name")!.box.x)
-    expect(chars(layers.get("Fact: Longest single flight"))).toBe("Longest single flight: 328 days")
+    expect(chars(layers.get("Fact: Longest single flight"))).toBe("Longest single flight: 328\u00a0days")
     expect(layers.get("Fact: Spacewalks")!.box.y).toBeGreaterThan(layers.get("Fact: Longest single flight")!.box.y)
   })
 

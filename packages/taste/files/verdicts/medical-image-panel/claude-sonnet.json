@@ -1,6 +1,6 @@
 {
   "block": "medical-image-panel",
-  "definition": "sha256:f9a267dc2f5a489ea1413208a7a1669cb3c65e0a7e62a5b8f0970eb4e0ab470d",
+  "definition": "sha256:7badb18df3c85a2f2ae31d79864a969d461e3e2d64ed11d8fc25c62dc5c7d13b",
   "checklist": "sha256:969cbe5322cdc634846df75168750b1aec733c80f8f35f96ef4d8eaa63b5de15",
   "judge": {
     "vendor": "anthropic",

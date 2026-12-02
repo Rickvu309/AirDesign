@@ -1,6 +1,6 @@
 {
   "block": "comparison",
-  "definition": "sha256:f47c3da4290c914fc43d5480ff3139507761ca40f4166baf427a76cd88aff9dd",
+  "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
   "checklist": "sha256:e6dfe6fa9b2efbe8d2a8d64118e18e4b57d2cb95556eaa493061c0284f276689",
   "judge": {
     "vendor": "openai",

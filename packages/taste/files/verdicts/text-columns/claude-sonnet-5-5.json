@@ -1,407 +1,239 @@
 {
   "block": "text-columns",
-  "definition": "sha256:d8ca6f105aae46391e873df1d939a2c9e2a450b2efa50e772fbf588d7ca03a02",
+  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
   "checklist": "sha256:d37e5c8fa1d4b99309df01de453a19797cea6c9761982a7f369a899e62ebb106",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "Headings 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale' are all short present-tense declarative clauses about one retail topic."
+        "evidence": "Headings are all subject-verb statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Three columns start at x=120, 684 and 1248 on an even pitch, headings all sit at y of about 297 and the body text all starts at about y 347."
+        "evidence": "Three equal-width columns, headings on one baseline and body text starting at one height."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "Left to right it runs online growth, then delivery cost with volume, then the store counterpoint: claim, economics, caveat."
+        "evidence": "Reads from online demand to delivery economics to the store's role, a coherent progression."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Each heading is bold and dark slate while the paragraph below is regular weight, and there is a clear gap between them."
+        "evidence": "Headings are bold and sit above regular-weight body text."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "All three headings are statements with verbs and no question marks."
+        "evidence": "All three headings are statements, none a question."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "Every column body wraps to exactly four lines of nearly equal length."
+        "evidence": "Each body runs about four lines of near equal length."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "The columns carry three separate ideas with their own figures, not the same attributes compared across columns."
+        "evidence": "Columns carry separate ideas, not attribute-by-attribute comparison."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "No icons appear in any column, so the all-or-none condition holds."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide shows text columns and no statistical chart, so this chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is on this slide, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists here, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title exists here, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is present, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide is not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons are used."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black slate headings and body on a plain white background are far above 4.5:1."
+        "evidence": "Dark slate bold headings on white."
       }
     },
     "consulting": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "The three headings are short declarative clauses in the same present-tense subject-verb form."
+        "evidence": "Three subject-verb statement headings in the same form."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Columns begin at x=120, 684 and 1248, headings share one line at y of about 298 and the paragraphs all begin at about y 349."
+        "evidence": "Equal columns, shared heading baseline and body start."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "The sequence of online growth, delivery economics, then the role of stores reads as a logical argument."
+        "evidence": "Online growth, then delivery cost, then stores: a logical progression."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Headings are bold dark navy over regular-weight body text, clearly distinguished by weight."
+        "evidence": "Bold headings above regular text."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "None of the headings is a question; each states a claim."
+        "evidence": "Headings are statements, not questions."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "All three paragraphs run four lines and end at almost the same length."
+        "evidence": "Four-line bodies of similar length."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "Each column makes its own point with its own numbers, so it is not a row-by-row attribute comparison."
+        "evidence": "No attribute-by-attribute comparison."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "There are no icons anywhere on the slide."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, only three text columns, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led chart to headline, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline is on the slide, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title is on the slide, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart or chart subtitle is present, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons used."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy text on white gives a contrast ratio well over 4.5:1 for both headings and body."
+        "evidence": "Near-black navy headings on white."
       }
     },
     "editorial": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "All three headings are present-tense declarative clauses with a subject and a verb."
+        "evidence": "All headings are short subject-verb statements."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Columns start at x=120, 684 and 1248, headings share y of about 299 and body text starts together at about y 350."
+        "evidence": "Columns equal in width with headings aligned and text starting at one height."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "Reads from the main online growth claim, through delivery cost, to what stores still do, a coherent order."
+        "evidence": "Sequence goes from online growth through delivery to stores."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Bold near-black headings sit above lighter regular body text on the cream background."
+        "evidence": "Bold headings set against regular body."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "The headings are statements, none ends in a question mark."
+        "evidence": "No heading is a question."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "Each column body is four lines and about the same width of text."
+        "evidence": "Each body is four lines."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "The three columns are separate points, not the same attributes lined up for comparison."
+        "evidence": "Three separate ideas, not a comparison grid."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "No icons are used in the columns."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide holds text columns only, no statistical chart, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline exists on this slide, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title exists on this slide, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle appears, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on a pale cream background is well above 4.5:1."
+        "evidence": "Dark brown-black bold headings on cream."
       }
     },
     "midnight": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "The three headings share one form: short present-tense declarative clauses."
+        "evidence": "Headings share a subject-verb statement form."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Left edges at x=120, 684 and 1248 are evenly spaced, headings share y of about 299 and paragraphs start together at about y 350."
+        "evidence": "Three equal columns, aligned headings and body starts."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "Online growth first, delivery economics second, stores third makes a logical flow from claim to caveat."
+        "evidence": "Online growth, delivery cost, then stores read as a logical sequence."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Headings are bold white against regular-weight white body text with a visible gap beneath each."
+        "evidence": "Bold white headings above regular body text."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "Every heading is a statement, not a question."
+        "evidence": "All headings are statements."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "All three bodies wrap to four lines of near equal length."
+        "evidence": "All bodies are four lines."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "Columns hold different ideas with their own evidence, not a compared attribute set."
+        "evidence": "Not a comparison across attributes."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "The slide has no icons."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is no statistical chart on this dark slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is present, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is present, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title is present, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is present, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White and near-white text on a very dark navy background gives a ratio far above 4.5:1."
+        "evidence": "White headings on dark navy."
       }
     },
     "neutral": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "All headings are present-tense declarative clauses of the same shape."
+        "evidence": "Parallel subject-verb statement headings."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Columns start at x=120, 684 and 1248 on an equal pitch, headings sit at y of about 298 and paragraphs begin at about y 348."
+        "evidence": "Equal-width columns with aligned headings and text."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "The left-to-right run of growth, delivery cost, then stores forms a reasoned argument."
+        "evidence": "Logical order: online growth, delivery, stores."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Black bold headings contrast with the regular-weight body text below them."
+        "evidence": "Headings bold against regular body."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "No heading is phrased as a question."
+        "evidence": "Headings are statements."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "Each paragraph is four lines long and ends at a similar width."
+        "evidence": "Each body is four lines."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "The columns are three distinct ideas, not a grid of shared attributes."
+        "evidence": "No comparison structure."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "No icons are drawn on the slide."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is on the slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart exists here, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline exists here, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title exists here, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle exists here, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons used."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black and dark grey text on pure white is far above 4.5:1."
+        "evidence": "Black bold headings on white."
       }
     },
     "technical": {
       "tc-parallel": {
         "answer": "yes",
-        "evidence": "The three headings are the same kind of present-tense declarative clause."
+        "evidence": "Three parallel statement headings."
       },
       "tc-equal": {
         "answer": "yes",
-        "evidence": "Columns start at x=120, 684 and 1248, headings share y of about 296 and body text starts together at about y 343; only the third paragraph has an odd early line break after 'than'."
+        "evidence": "Equal columns, headings on one baseline, body text starting together."
       },
       "tc-order": {
         "answer": "yes",
-        "evidence": "Online growth, then delivery economics, then the continuing role of stores reads as a logical sequence."
+        "evidence": "Online growth, delivery cost, store role: coherent progression."
       },
       "tc-heading-set-apart": {
         "answer": "yes",
-        "evidence": "Bold dark navy headings stand apart from the regular weight body text beneath."
+        "evidence": "Bold navy headings over regular text."
       },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "All headings are statements and none is a question."
+        "evidence": "Statements, not questions."
       },
       "tc-similar-length": {
         "answer": "yes",
-        "evidence": "The first body runs four lines and the other two five, so the shortest is well over half the longest."
+        "evidence": "Bodies are four to five lines, shortest well over half the longest."
       },
       "tc-not-comparison": {
         "answer": "yes",
-        "evidence": "Each column makes its own claim with its own figures, not an attribute-by-attribute comparison."
+        "evidence": "No attribute-by-attribute comparison."
       },
       "tc-icons-all-or-none": {
-        "answer": "yes",
-        "evidence": "No icons appear in the columns."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide shows three text columns and no statistical chart, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline is shown, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title is shown, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No icons."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on a very pale blue-white background gives a ratio well above 4.5:1."
+        "evidence": "Dark navy headings on near-white."
       }
     }
   }

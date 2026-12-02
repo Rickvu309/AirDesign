@@ -1,5 +1,6 @@
 import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
+import { joinNumberUnits } from "../number-units.js"
 import { newDeckTheme } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import { agendaItem } from "./agenda-item.js"
@@ -215,6 +216,16 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 
 const estimateLabel = measureWith({})
 
+function keepNumberUnits(node: TemplateNode): TemplateNode {
+  const children = node.children?.map(keepNumberUnits)
+  const built = children?.some((child, index) => child !== node.children?.[index]) ? { ...node, children } : node
+  const { props } = built
+  const text = props?.text
+  if (typeof text !== "object" || text.wrap === "none") return built
+  const chars = joinNumberUnits(text.chars)
+  return chars === text.chars ? built : { ...built, props: { ...props, text: { ...text, chars } } }
+}
+
 export function kitFor(
   owner: { readonly name: string; readonly tier?: Part["tier"] },
   {
@@ -252,7 +263,7 @@ export function kitFor(
         throw new Error(`${owner.name}: ${name} lays out its own content`)
       const own = node.props?.plot
       const plot = isRecord(own) && isRecord(placed.plot) ? { plot: { ...own, ...placed.plot } } : {}
-      return markPart({ ...node, props: { ...node.props, ...placed, ...plot } }, name)
+      return markPart(keepNumberUnits({ ...node, props: { ...node.props, ...placed, ...plot } }), name)
     },
   }
 }

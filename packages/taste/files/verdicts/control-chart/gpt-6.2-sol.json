@@ -1,6 +1,6 @@
 {
   "block": "control-chart",
-  "definition": "sha256:21c3c01fdfbfb6f73222566f590808099520c2c85190dfc84165bc0a6cf0dcb9",
+  "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
   "checklist": "sha256:a12e5cdb4757b8688cff485fc5584452ec500b5d9a93fb844d35dcda9745cdaa",
   "judge": {
     "vendor": "openai",

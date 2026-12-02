@@ -105,7 +105,7 @@ describe("risk matrix", () => {
   it("names the lowest and highest likelihood scores and states the period", () => {
     const labels = words("risk-matrix", {})
     expect(labels.get("Likelihood axis")).toBe("Likelihood (1 lowest, 5 highest)")
-    expect(labels.get("Subtitle")).toContain("at least one event in the next 12 months")
+    expect(labels.get("Subtitle")).toContain("at least one event in the next 12\u00a0months")
   })
 
   it("holds twelve risks, including a cell with three two-digit IDs", () => {

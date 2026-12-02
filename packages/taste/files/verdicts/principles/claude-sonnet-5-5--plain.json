@@ -1,7 +1,7 @@
 {
   "block": "principles",
   "variant": "plain",
-  "definition": "sha256:10698dd6027273e28da9c6fe1fa646e2d52123336ecbe87f7666086a6815b0f6",
+  "definition": "sha256:b6878ada46f3efa001b8d69aa85e5d9d6e0600f143d2529c6059bb22ec2657bf",
   "checklist": "sha256:da61b3d0cf9b6fa7cb771200abcf9c5f5aef11b11f739f2aa7d58bb9afb2e79f",
   "judge": {
     "vendor": "anthropic",
@@ -12,59 +12,31 @@
     "clinical": {
       "pr-few": {
         "answer": "yes",
-        "evidence": "Four principles in rows, within three to five."
+        "evidence": "Four principles, no numerals."
       },
       "pr-one-idea": {
         "answer": "yes",
-        "evidence": "Each name is a single instruction, e.g. 'Close a store before opening one', none joined by 'and'."
+        "evidence": "Each bold name states one idea."
       },
       "pr-name-short": {
         "answer": "yes",
-        "evidence": "Names are six words each, set in bold in a left column apart from regular-weight explanations."
+        "evidence": "Names are four to six words in bold, set apart from regular explanations."
       },
       "pr-why": {
         "answer": "yes",
-        "evidence": "Explanations give reasons, e.g. 'Sales targets pushed managers to discount, which cost us 2 points of margin'."
+        "evidence": "Each explanation says why or how, e.g. 'Online orders grow 38% a year while store sales stay flat'."
       },
       "pr-take-a-stand": {
         "answer": "yes",
-        "evidence": "Each takes a contestable side such as 'Pay bonuses on profit, not sales'."
+        "evidence": "Names such as 'Pay bonuses on profit, not sales' take a side."
       },
       "pr-parallel": {
         "answer": "yes",
-        "evidence": "All four names are imperatives: Close, Put, Let, Pay."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide holds four principle rows and no statistical chart, so a chart title does not apply."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no headline to judge."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title present."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "All names are imperatives."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "All text is near-black on white, far above 4.5:1."
+        "evidence": "Dark slate bold names on white."
       }
     },
     "consulting": {
@@ -74,55 +46,27 @@
       },
       "pr-one-idea": {
         "answer": "yes",
-        "evidence": "Each name carries one instruction."
+        "evidence": "One idea in each name."
       },
       "pr-name-short": {
         "answer": "yes",
-        "evidence": "Six-word bold names separated from regular explanations by weight and column."
+        "evidence": "Bold names of four to six words in a left column, regular text on the right."
       },
       "pr-why": {
         "answer": "yes",
-        "evidence": "Each explanation gives a reason or fact, such as online orders growing 38% a year."
+        "evidence": "Explanations state practice and reason with figures."
       },
       "pr-take-a-stand": {
         "answer": "yes",
-        "evidence": "'Put delivery ahead of floor space' picks a side one could dispute."
+        "evidence": "Each name is arguable, e.g. 'Close a store before opening one'."
       },
       "pr-parallel": {
         "answer": "yes",
-        "evidence": "Close, Put, Let, Pay: all imperatives."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Only text rows of principles and explanations; there is no chart whose title could be judged."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle; not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "All imperatives: Close, Put, Let, Pay."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy and near-black text on white."
+        "evidence": "Near-black navy bold names on white."
       }
     },
     "editorial": {
@@ -132,58 +76,90 @@
       },
       "pr-one-idea": {
         "answer": "yes",
-        "evidence": "Single idea per name, none with 'and'."
+        "evidence": "Each name has one idea."
       },
       "pr-name-short": {
         "answer": "yes",
-        "evidence": "Six-word bold names left, lighter regular text right."
+        "evidence": "Short bold names beside regular-weight explanations."
       },
       "pr-why": {
         "answer": "yes",
-        "evidence": "Explanations say why, e.g. managers 'see their trade first'."
+        "evidence": "Explanations give the practice and reason, e.g. 'because they see their trade first'."
       },
       "pr-take-a-stand": {
         "answer": "yes",
-        "evidence": "'Let managers set their own rotas' is an arguable position."
+        "evidence": "Names choose a side someone could argue against."
       },
       "pr-parallel": {
         "answer": "yes",
-        "evidence": "All names begin with an imperative verb."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A two-column text layout of principles on cream, with no statistical chart present."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline exists."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline exists."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title exists."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle; not a chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "All names are imperatives."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on cream, strong contrast."
+        "evidence": "Near-black bold names on cream."
       }
     },
     "midnight": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "One idea per name."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Short bold white names, explanations in regular weight."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations say what it means and why, with numbers like '38% a year'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Names such as 'Let managers set their own rotas' take a stand."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All imperatives."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold names on dark navy."
+      }
+    },
+    "neutral": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name is a single idea."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Bold four-to-six-word names set apart from regular text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation gives the reasoning or evidence."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Names such as 'Put delivery ahead of floor space' can be argued with."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All imperative names."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold names on white."
+      }
+    },
+    "technical": {
       "pr-few": {
         "answer": "yes",
         "evidence": "Four principles."
@@ -194,167 +170,23 @@
       },
       "pr-name-short": {
         "answer": "yes",
-        "evidence": "Six-word bold white names against regular-weight explanations."
+        "evidence": "Names are bold and short, with regular-weight explanations at right."
       },
       "pr-why": {
         "answer": "yes",
-        "evidence": "Each explanation gives a practical reason or number."
+        "evidence": "Explanations give reasons, e.g. 'Sales targets pushed managers to discount'."
       },
       "pr-take-a-stand": {
         "answer": "yes",
-        "evidence": "'Pay bonuses on profit, not sales' chooses a side."
+        "evidence": "Each name picks a side, e.g. 'Pay bonuses on profit, not sales'."
       },
       "pr-parallel": {
         "answer": "yes",
-        "evidence": "Close, Put, Let, Pay are all imperatives."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Dark slide with principle names and explanations only; no statistical chart to title."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Names all begin with an imperative verb."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy, very high contrast."
-      }
-    },
-    "neutral": {
-      "pr-few": {
-        "answer": "yes",
-        "evidence": "Four principles."
-      },
-      "pr-one-idea": {
-        "answer": "yes",
-        "evidence": "One instruction per name."
-      },
-      "pr-name-short": {
-        "answer": "yes",
-        "evidence": "Six words each, bold against regular explanation text."
-      },
-      "pr-why": {
-        "answer": "yes",
-        "evidence": "Explanations give reasons such as the 2019 overspend."
-      },
-      "pr-take-a-stand": {
-        "answer": "yes",
-        "evidence": "'Close a store before opening one' could be argued against."
-      },
-      "pr-parallel": {
-        "answer": "yes",
-        "evidence": "All four start with imperative verbs."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Bold names beside explanations, no chart anywhere, so the chart-title rule cannot apply."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black and dark grey text on white."
-      }
-    },
-    "technical": {
-      "pr-few": {
-        "answer": "yes",
-        "evidence": "Four principles."
-      },
-      "pr-one-idea": {
-        "answer": "yes",
-        "evidence": "Each name expresses one idea."
-      },
-      "pr-name-short": {
-        "answer": "yes",
-        "evidence": "Six-word bold navy names beside regular body text."
-      },
-      "pr-why": {
-        "answer": "yes",
-        "evidence": "Each explanation says what it means in practice, e.g. head office sets hours and budget."
-      },
-      "pr-take-a-stand": {
-        "answer": "yes",
-        "evidence": "'Put delivery ahead of floor space' takes a clear side."
-      },
-      "pr-parallel": {
-        "answer": "yes",
-        "evidence": "Names are all imperatives."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Principle rows only and no statistical chart, so there is nothing for this rule to test."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on near-white."
+        "evidence": "Dark navy bold names on near-white."
       }
     }
   }

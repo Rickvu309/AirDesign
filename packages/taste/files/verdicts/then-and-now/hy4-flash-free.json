@@ -1,6 +1,6 @@
 {
   "block": "then-and-now",
-  "definition": "sha256:26a3e47e46f0968c2812bf4cd4d19c7989fd695cdb4604fbecdd81cb69c36d49",
+  "definition": "sha256:2c50937587b6c337fad12e773ed35e76725d1f717b3336588017489465bf0173",
   "checklist": "sha256:e69791a845fe6054ffb8eb96463daf3edf304e2c6ee983640c13e9dcdb129ee3",
   "judge": {
     "vendor": "tencent",

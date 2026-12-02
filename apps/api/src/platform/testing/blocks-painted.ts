@@ -1,24 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { block, blocks, formats, problemRules, styles, type Need } from "@airdesign/taste"
+import { blocks, formats, problemRules, styles, type Need } from "@airdesign/taste"
+import { numberUnitPairs } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
-import { fontShelf, shelfFolder } from "../../../../../scripts/font-shelf.mjs"
-import { loadMeasure } from "../bake-measure.js"
-import { FontSource } from "../font-source.js"
+import { blockPainter, looksOf, resolvedTexts, type ResolvedText } from "./painted-block.js"
 
-const offlineFonts = new FontSource(fontShelf(shelfFolder), async (url) => {
-  throw new Error(`Missing offline font asset ${String(url)}`)
-})
+const paint = blockPainter()
 const estimate = doom.measureWith({})
-const looks = styles.flatMap(({ id, theme, variants }) => [
-  { style: id, theme },
-  ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
-])
-
-type ResolvedText = {
-  readonly id: doom.NodeId
-  readonly chars: string
-  readonly lines: readonly doom.ResolvedLine[]
-}
+const looks = looksOf(styles)
 
 type Finding = {
   readonly block: string
@@ -29,26 +17,15 @@ type Finding = {
   readonly size: "minimum" | "default"
 }
 
-function propsOf(tree: doom.TreeNode) {
-  if (tree.props === undefined || typeof tree.props === "function") throw new Error("A block must have resolved props")
-  return tree.props
-}
-
-function resolvedTexts(nodes: readonly doom.Resolved[], fold: doom.Doom): readonly ResolvedText[] {
-  const found: ResolvedText[] = []
-  const visit = (node: doom.Resolved) => {
-    const id = doom.readNodeId(node.id)
-    if (id === undefined) throw new Error(`Invalid node id ${node.id}`)
-    const text = doom.propOf(fold.nodes.get(id), "text")
-    if (text !== undefined && node.text !== null) found.push({ id, chars: text.chars, lines: node.text.lines })
-    node.children.forEach(visit)
-  }
-  nodes.forEach(visit)
-  return found
-}
-
 function shown(lines: readonly doom.ResolvedLine[], chars: string): string {
   return lines.map(({ start, end }) => chars.slice(start, end).trimEnd()).join(" / ")
+}
+
+function splitAmounts({ chars, lines }: ResolvedText): string[] {
+  const starts = lines.slice(1).map(({ start }) => start)
+  return Array.from(numberUnitPairs(chars)).flatMap(({ text, from, to }) =>
+    starts.some((start) => from <= start && start <= to) ? [text] : [],
+  )
 }
 
 function message({ block, style, format, width, size, text }: Finding): string {
@@ -61,39 +38,15 @@ async function findingsAt(
   style: string,
   format: (typeof formats)[number],
   width: number | undefined,
+  input: unknown = {},
 ): Promise<readonly Finding[]> {
-  const room = width === undefined ? {} : { w: width }
-  const tree = block(name, {}, { theme, size: format.size, room })
-  const props = propsOf(tree)
-  const box = props.box
-  if (box === undefined) throw new Error(`${name} has no box`)
-  const placed = width === undefined ? tree : { ...tree, props: { ...props, box: { ...box, x: 0, y: 0, w: width } } }
-  const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [placed] }] })
-  const [slide] = grown.slides
-  if (slide === undefined) throw new Error("The sweep needs a slide")
-  const actualWidth = width ?? box.w
+  const { fold, slide, actualWidth, measure, texts } = await paint({ name, theme, size: format.size, width, input })
   const size = width === undefined ? "default" : "minimum"
   const finding = { block: name, style, format: format.name, width: actualWidth, size } as const
   const fail = (text: string) => new Error(message({ ...finding, text }))
-  const measure = await loadMeasure(
-    offlineFonts,
-    grown.doom,
-    (measure) => doom.resolveSlide(grown.doom, slide, (...args) => measure(...args)),
-    () => false,
-    { requireFonts: true },
-  )
-  if (measure === "fonts") throw fail("failed to load offline fonts")
   const planned = new Map(
-    resolvedTexts(doom.resolveSlide(grown.doom, slide, estimate), grown.doom).map(({ id, lines }) => [
-      id,
-      lines.length,
-    ]),
+    resolvedTexts(doom.resolveSlide(fold, slide, estimate), fold).map(({ id, lines }) => [id, lines.length]),
   )
-  const painted = doom.resolveSlide(grown.doom, slide, measure)
-  if (painted[0]?.box.w !== actualWidth) throw fail("the block resolved at " + String(painted[0]?.box.w) + " px")
-  const texts = resolvedTexts(painted, grown.doom)
-  const pending = texts.find(({ lines }) => lines.some((line) => line.pending))
-  if (pending !== undefined) throw fail("font still pending for " + pending.chars)
   const lineCounts = texts.flatMap(({ id, chars, lines }) => {
     const count = planned.get(id)
     if (count === undefined) throw fail(`no planned lines for ${JSON.stringify(chars)}`)
@@ -107,13 +60,19 @@ async function findingsAt(
         ]
   })
   const byId = new Map(texts.map((text) => [text.id, text]))
-  const wordProblems = doom.layoutProblems(grown.doom, grown.slides, measure, problemRules).flatMap((problem) => {
+  const wordProblems = doom.layoutProblems(fold, [slide], measure, problemRules).flatMap((problem) => {
     const text = byId.get(problem.node)
     if (text === undefined || (problem.code !== "broken-word" && problem.code !== "lone-word")) return []
     const words = problem.code === "broken-word" ? `breaks ${problem.word}` : `leaves ${shown(text.lines, text.chars)}`
     return [{ ...finding, text: words }]
   })
-  return [...lineCounts, ...wordProblems]
+  const amountProblems = texts.flatMap((text) =>
+    splitAmounts(text).map((pair) => ({
+      ...finding,
+      text: `splits ${JSON.stringify(pair)} (${shown(text.lines, text.chars)})`,
+    })),
+  )
+  return [...lineCounts, ...wordProblems, ...amountProblems]
 }
 
 type Block = ReturnType<typeof blocks>[number]
@@ -142,4 +101,26 @@ export function testPaintedBlocks(need: Need, file = 1): void {
     },
     60_000,
   )
+}
+
+export function testPaintedPositioningMap(): void {
+  it("keeps the number and unit together in the positioning map key", async () => {
+    const focal = "Cadillac Lyriq (19 kW charge)"
+    const props = {
+      focal,
+      items: [
+        [focal, 303, 7],
+        ["Mini Countryman SE", 212, 8],
+        ["Chevrolet Equinox EV", 307, 9],
+        ["Toyota bZ4X", 222, 10],
+        ["Tesla Model Y", 311, 11],
+        ["Nissan Ariya", 272, 12],
+      ],
+    }
+    const findings = []
+    for (const { style, theme } of looks) {
+      findings.push(...(await findingsAt("positioning-map", theme, style, formats[0]!, undefined, props)))
+    }
+    expect(findings.filter(({ text }) => text.startsWith("splits ")).map(message)).toEqual([])
+  })
 }

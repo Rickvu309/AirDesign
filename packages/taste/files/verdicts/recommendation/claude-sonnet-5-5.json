@@ -1,389 +1,145 @@
 {
   "block": "recommendation",
-  "definition": "sha256:49526c1a6b2d8a5b5de9ad81d559603a2f8e3e06039f030da8ac2ab31607ac70",
+  "definition": "sha256:1b5d26094480f869965dc163123d0f3fde7add8f3c6ba01d788d34579ee726f6",
   "checklist": "sha256:aff61162ae6c5cc78a6e4b9ab0c6f04a012f77843bd8dc45c128f827fc00cb50",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "Bold 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is one imperative sentence."
+        "evidence": "Bold imperative 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is one sentence."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Three short bullets sit under a bold 'Rationale' heading."
+        "evidence": "Bold 'Rationale' heading sits above the three reasons."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "The boxed bold sentence is 13 words and reads in one glance."
+        "evidence": "Single two-line bold sentence in a labelled box reads in a moment."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "Only the recommendation is boxed; the rationale bullets are plain text."
+        "evidence": "Only the recommendation sits in a bordered box; the rationale is plain text."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "Savings, payback and next-day delivery all support consolidating."
+        "evidence": "Savings, payback and next-day delivery all back the consolidation."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three reasons, each about seven words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the 'Recommendation' and 'Rationale' labels head the content."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "evidence": "Three reasons, each under ten words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white and pale grey, high contrast."
+        "evidence": "Dark slate bold headings on pale grey strip and white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets begin with verbs: 'Saves', 'Pays back', 'Keeps'."
+        "evidence": "Items all start with a present-tense verb: Saves, Pays back, Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Reasons are not a sequence, so bullets without numbers suit."
+        "answer": "n/a",
+        "evidence": "Reasons are not sequential or ranked."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Plain bullets for the unordered reasons."
+        "evidence": "Reasons use bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The 'Rationale' heading introduces the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single short sentence fragment."
+        "evidence": "'Rationale' heading introduces the bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions, though 'Saves $4.2M a year, 18%...' has an inner comma only."
+        "evidence": "No trailing commas, semicolons or conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullets share one dot."
+        "answer": "n/a",
+        "evidence": "Plain bullets, no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey text on white, above 4.5:1."
+        "evidence": "Dark text on white."
       }
     },
     "consulting": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "Bold 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is one imperative sentence."
+        "evidence": "One bold imperative sentence about consolidating warehouses into a Midlands hub."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "A bold 'Rationale' heading sits over three short bullets."
+        "evidence": "'Rationale' heading over three bullets."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "One bold two-line sentence, readable in under three seconds."
+        "evidence": "Short bold two-line statement is quick to grasp."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "Only the recommendation sits in a bordered box; reasons are plain."
+        "evidence": "Only the recommendation is boxed; reasons are plain."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "All three reasons (savings, payback, delivery) back the move."
+        "evidence": "All three reasons support consolidation."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three reasons, each under ten words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; 'Recommendation' and 'Rationale' labels head each part."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "evidence": "Three reasons, each about eight words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy text on white and light grey."
+        "evidence": "Near-black navy headings on light grey and white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet starts with a verb: Saves, Pays back, Keeps."
+        "evidence": "Saves, Pays back, Keeps: parallel verb-led items."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Reasons are unranked, so no numbering."
+        "answer": "n/a",
+        "evidence": "No sequence or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Plain bullets used."
+        "evidence": "Bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Rationale' leads in the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short sentence."
+        "evidence": "Introduced by 'Rationale'."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "One dot style for all bullets."
+        "answer": "n/a",
+        "evidence": "No icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white, high contrast."
+        "evidence": "Near-black on white."
       }
     },
     "editorial": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "Bold 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is a single imperative."
+        "evidence": "One bold imperative sentence 'Consolidate our three regional warehouses into one Midlands hub by mid-2027'."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Three short bullets sit under a 'Rationale' heading."
+        "evidence": "'Rationale' heading above the bullets."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "Two bold lines in a box; understood at once."
+        "evidence": "Two bold lines, immediately readable."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "Only the recommendation is boxed on the cream slide; the reasons are plain."
-      },
-      "recommendation-reasons-support": {
-        "answer": "yes",
-        "evidence": "Cost saving, payback and delivery reach all support the recommendation."
-      },
-      "recommendation-reasons-count": {
-        "answer": "yes",
-        "evidence": "Three reasons, all short."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; 'Recommendation' and 'Rationale' headings are present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on cream and beige."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Saves, Pays back, Keeps: parallel verb-first bullets."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No sequence or rank, so no numbers."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Plain bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "'Rationale' introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short line."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot on every bullet."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream, above 4.5:1."
-      }
-    },
-    "midnight": {
-      "recommendation-one-sentence": {
-        "answer": "yes",
-        "evidence": "Bold white 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is one imperative sentence."
-      },
-      "recommendation-rationale-heading": {
-        "answer": "yes",
-        "evidence": "A 'Rationale' heading sits above three short bullets."
-      },
-      "recommendation-glance": {
-        "answer": "yes",
-        "evidence": "One bold two-line sentence, quick to read."
-      },
-      "recommendation-set-apart-once": {
-        "answer": "yes",
-        "evidence": "Only the recommendation sits in a rounded outlined box; reasons are plain."
-      },
-      "recommendation-reasons-support": {
-        "answer": "yes",
-        "evidence": "All three reasons favour the consolidation."
-      },
-      "recommendation-reasons-count": {
-        "answer": "yes",
-        "evidence": "Three reasons, each under ten words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; 'Recommendation' and 'Rationale' headings present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy, very high contrast."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Bullets start Saves, Pays back, Keeps."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Reasons are not ordered, so bullets are fine."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Plain white bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The 'Rationale' heading leads in."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short line."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "One bullet style throughout."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white text on dark navy, far above 4.5:1."
-      }
-    },
-    "neutral": {
-      "recommendation-one-sentence": {
-        "answer": "yes",
-        "evidence": "Bold 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is one imperative sentence."
-      },
-      "recommendation-rationale-heading": {
-        "answer": "yes",
-        "evidence": "Three short bullets sit under a bold 'Rationale' heading."
-      },
-      "recommendation-glance": {
-        "answer": "yes",
-        "evidence": "The boxed bold sentence reads at a glance."
-      },
-      "recommendation-set-apart-once": {
-        "answer": "yes",
-        "evidence": "Only the recommendation has a rounded box; reasons stay plain."
+        "evidence": "Only the recommendation has a box and header strip."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
@@ -391,161 +147,213 @@
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three reasons, each about seven words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; 'Recommendation' and 'Rationale' headings are visible."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "evidence": "Three short reasons."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white and pale grey."
+        "evidence": "Dark brown-black headings on beige and cream."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Verb-first bullets: Saves, Pays back, Keeps."
+        "evidence": "All items start with a verb in the third person: Saves, Pays back, Keeps."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "No sequence, so no numbering needed."
+        "answer": "n/a",
+        "evidence": "Not sequential."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Plain bullets."
+        "evidence": "Bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Rationale' introduces the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short line."
+        "evidence": "Rationale heading leads the list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "One dot style."
+        "answer": "n/a",
+        "evidence": "Bullets only."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white, well above 4.5:1."
+        "evidence": "Dark text on cream."
+      }
+    },
+    "midnight": {
+      "recommendation-one-sentence": {
+        "answer": "yes",
+        "evidence": "Bold white imperative sentence recommending one Midlands hub by mid-2027."
+      },
+      "recommendation-rationale-heading": {
+        "answer": "yes",
+        "evidence": "'Rationale' heading over three bullets."
+      },
+      "recommendation-glance": {
+        "answer": "yes",
+        "evidence": "Short bold statement readable at once."
+      },
+      "recommendation-set-apart-once": {
+        "answer": "yes",
+        "evidence": "Only the recommendation has an outlined box; reasons sit plain on the background."
+      },
+      "recommendation-reasons-support": {
+        "answer": "yes",
+        "evidence": "All three reasons support the recommendation."
+      },
+      "recommendation-reasons-count": {
+        "answer": "yes",
+        "evidence": "Three reasons, all under twenty words."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings on dark navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Saves, Pays back, Keeps share a verb-first form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Reasons are unordered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Rationale' introduces them."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy."
+      }
+    },
+    "neutral": {
+      "recommendation-one-sentence": {
+        "answer": "yes",
+        "evidence": "One bold imperative sentence."
+      },
+      "recommendation-rationale-heading": {
+        "answer": "yes",
+        "evidence": "'Rationale' heading above reasons."
+      },
+      "recommendation-glance": {
+        "answer": "yes",
+        "evidence": "Brief bold statement is quickly read."
+      },
+      "recommendation-set-apart-once": {
+        "answer": "yes",
+        "evidence": "Only the recommendation is boxed."
+      },
+      "recommendation-reasons-support": {
+        "answer": "yes",
+        "evidence": "Every reason supports the consolidation."
+      },
+      "recommendation-reasons-count": {
+        "answer": "yes",
+        "evidence": "Three reasons, each short."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headings on pale grey and white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Verb-led parallel items."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ranking or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Introduced by 'Rationale'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Plain bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
       }
     },
     "technical": {
       "recommendation-one-sentence": {
         "answer": "yes",
-        "evidence": "Bold 'Consolidate our three regional warehouses into one Midlands hub by mid-2027' is a single imperative."
+        "evidence": "One bold imperative sentence on the left."
       },
       "recommendation-rationale-heading": {
         "answer": "yes",
-        "evidence": "Three short bullets under a bold 'Rationale' heading."
+        "evidence": "Bold 'Rationale' heading over the reasons."
       },
       "recommendation-glance": {
         "answer": "yes",
-        "evidence": "One bold sentence in a box, understood immediately."
+        "evidence": "Two bold lines, instantly readable."
       },
       "recommendation-set-apart-once": {
         "answer": "yes",
-        "evidence": "Only the recommendation is boxed; bullets are plain."
+        "evidence": "Only the recommendation sits in a bordered box."
       },
       "recommendation-reasons-support": {
         "answer": "yes",
-        "evidence": "Each reason argues for consolidation."
+        "evidence": "All reasons favour the consolidation."
       },
       "recommendation-reasons-count": {
         "answer": "yes",
-        "evidence": "Three reasons, each well under twenty words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; 'Recommendation' and 'Rationale' headings are present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "evidence": "Three reasons, each very short."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on off-white and pale grey."
+        "evidence": "Dark navy headings on light strip and near-white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Saves, Pays back, Keeps: parallel openings."
+        "evidence": "Saves, Pays back, Keeps are parallel."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Reasons are unranked, so no numbers."
+        "answer": "n/a",
+        "evidence": "Reasons are not ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Plain bullets."
+        "evidence": "Bullets used."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The 'Rationale' heading leads in."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short line."
+        "evidence": "'Rationale' heading leads the list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
+        "evidence": "No trailing punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Same dot for every bullet."
+        "answer": "n/a",
+        "evidence": "No icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on near-white, above 4.5:1."
+        "evidence": "Dark text on near-white."
       }
     }
   }

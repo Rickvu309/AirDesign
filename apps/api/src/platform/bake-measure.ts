@@ -1,17 +1,9 @@
 import * as doom from "@airdesign/doom"
-import {
-  fontRevision,
-  hanLanguage,
-  loadFontLayout,
-  pickServedFace,
-  pinnedOpticalSize,
-  servedFontName,
-  servedLayout,
-  weightRange,
-  type LayoutFace,
-  type LayoutRequest,
-} from "@airdesign/fonts"
+import * as served from "@airdesign/fonts"
+import type { LayoutFace, LayoutRequest } from "@airdesign/fonts"
 import type { FontSource } from "./font-source.js"
+
+const ownCode = { doom, served }
 
 export async function bakeMeasure(
   fonts: Pick<FontSource, "family" | "file">,
@@ -27,16 +19,27 @@ export async function loadMeasure(
   fold: doom.Doom,
   layout: (measure: doom.Measure) => void,
   stopped: () => boolean,
-  { requireFonts = false }: { readonly requireFonts?: boolean } = {},
+  { requireFonts = false, code = ownCode }: { readonly requireFonts?: boolean; readonly code?: typeof ownCode } = {},
 ): Promise<doom.Measure | "fonts"> {
+  const { doom: core, served: fontsCode } = code
+  const {
+    fontRevision,
+    hanLanguage,
+    loadFontLayout,
+    pickServedFace,
+    pinnedOpticalSize,
+    servedFontName,
+    servedLayout,
+    weightRange,
+  } = fontsCode
   const engine = await loadFontLayout()
-  const { language } = doom.deckOf(fold)
-  const locale = language === undefined || language === "und" ? hanLanguage(doom.deckTexts(fold)) : language
+  const { language } = core.deckOf(fold)
+  const locale = language === undefined || language === "und" ? hanLanguage(core.deckTexts(fold)) : language
   const ready = new Map<string, LayoutFace | null>()
   const queued = new Map<string, LayoutRequest>()
   const pins = new Map<string, () => void>()
   let pending = false
-  const measure = doom.measureWithLayout((input) => {
+  const measure = core.measureWithLayout((input) => {
     if (requireFonts) {
       const unknown = input.runs.find(({ font }) => servedFontName(font) === undefined)
       if (unknown !== undefined) throw new Error(`No served face for ${unknown.font}`)
