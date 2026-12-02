@@ -90,10 +90,16 @@ function StepReason({ text, className }: { readonly text: string; readonly class
   )
 }
 
-function StepsRow({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
+function StepsRow({
+  row,
+  activeTool,
+}: {
+  row: Extract<ReplyPiece, { kind: "steps" }>
+  activeTool: string | undefined
+}) {
   return (
     <div className="flex flex-col">
-      <StepsLine row={row} />
+      <StepsLine row={row} activeTool={activeTool} />
       {row.reasons.map((reason) => (
         <StepReason key={reason} text={reason} />
       ))}
@@ -101,10 +107,20 @@ function StepsRow({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
   )
 }
 
-function StepsLine({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
+function StepsLine({
+  row,
+  activeTool,
+}: {
+  row: Extract<ReplyPiece, { kind: "steps" }>
+  activeTool: string | undefined
+}) {
   if (row.lines.length === 1) {
+    const queued = row.state === "working" && row.lines[0]?.id !== activeTool
     return (
-      <ChainOfThoughtLine data-tool-state={row.state} status={statusOf[row.state]}>
+      <ChainOfThoughtLine
+        data-tool-state={queued ? "queued" : row.state}
+        status={queued ? "queued" : statusOf[row.state]}
+      >
         {row.title}
       </ChainOfThoughtLine>
     )
@@ -126,8 +142,8 @@ function StepsLine({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
   )
 }
 
-function PieceView({ piece }: { piece: ReplyPiece }) {
-  if (piece.kind === "steps") return <StepsRow row={piece} />
+function PieceView({ piece, activeTool }: { piece: ReplyPiece; activeTool: string | undefined }) {
+  if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
   return <MessageResponse>{piece.text}</MessageResponse>
 }
 
@@ -435,6 +451,7 @@ export function ExchangeView({
   exchange,
   resets,
   phase = "waiting",
+  activeTool,
   slow = false,
   onUndo,
   onRetry,
@@ -443,6 +460,7 @@ export function ExchangeView({
   exchange: AiraExchange
   resets: string | undefined
   phase?: Activity | undefined
+  activeTool?: string | undefined
   slow?: boolean
   onUndo: (() => void) | undefined
   onNewChat?: (() => void) | undefined
@@ -468,7 +486,7 @@ export function ExchangeView({
           <Message key={index} from="assistant">
             {index === parts.length - 1 ? activity : null}
             {replyPieces(part.steps).map((piece, at) => (
-              <PieceView key={at} piece={piece} />
+              <PieceView key={at} piece={piece} activeTool={activeTool} />
             ))}
             {index === parts.length - 1 ? ending : null}
           </Message>

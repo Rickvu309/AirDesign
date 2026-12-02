@@ -23,8 +23,16 @@ function exchange(steps: readonly AiraStep[], end: AiraEnd = "done", runs: reado
 }
 
 function view(of: AiraExchange, onRetry?: () => void, phase?: Activity) {
+  const running = of.steps.find((step) => step.kind === "tool" && step.state === "working")
   return renderToStaticMarkup(
-    <ExchangeView exchange={of} resets={undefined} onUndo={undefined} onRetry={onRetry} phase={phase} />,
+    <ExchangeView
+      exchange={of}
+      resets={undefined}
+      onUndo={undefined}
+      onRetry={onRetry}
+      phase={phase}
+      activeTool={running?.kind === "tool" ? running.id : undefined}
+    />,
   )
 }
 
@@ -51,6 +59,21 @@ describe("a step Aira takes", () => {
     }
   })
 
+  it("moves only the step that is executing while later steps wait", () => {
+    const first = { kind: "tool", id: "first", name: "airdesign_execute", state: "working" } satisfies AiraStep
+    const second = { ...first, id: "second" }
+    const markup = renderToStaticMarkup(
+      <ExchangeView
+        exchange={exchange([first, second], "working")}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+        activeTool={first.id}
+      />,
+    )
+    expect(marks(markup)).toEqual(["progress", "queued"])
+  })
+
   it("marks the summary of several finished steps and each step it opens to", () => {
     const steps: AiraStep[] = [
       { kind: "tool", id: "t1", name: "airdesign_execute", state: "done" },
@@ -72,32 +95,31 @@ describe("Aira's reply activity", () => {
 
   it("starts inside an Aira message before the first reply", () => {
     expect(view(exchange([], "working"))).toMatch(/data-role="assistant"[^>]*>.*data-aira-activity="waiting"/u)
+    expect(view(exchange([], "working"))).not.toContain(`>${productCopy.agentName}</span>`)
   })
 
   it("keeps tool activity through trailing text and waits for the next reply after the result", () => {
     const delta = { type: "text", text: text.text } as const
-    const writing = airaActivityAfter("waiting", delta, [text])
-    expect(view(exchange([text], "working"), undefined, writing)).toContain(airaCopy.writing)
-    const running = airaActivityAfter(writing, { type: "tool", id: tool.id, name: tool.name }, [tool])
-    expect(airaActivityAfter(running, delta, [tool, text])).toBe("tool")
-    expect(view(exchange([tool, text], "working"), undefined, running)).toContain(airaCopy.runningStep)
+    const writing = airaActivityAfter({ phase: "waiting" }, delta)
+    expect(view(exchange([text], "working"), undefined, writing?.phase)).toContain(airaCopy.writing)
+    const announced = { type: "tool", id: tool.id, name: tool.name } as const
+    expect(airaActivityAfter(writing, announced)).toBe(writing)
+    const running = airaActivityAfter(writing, { ...announced, type: "running" })
+    expect(airaActivityAfter(running, delta)).toEqual({ phase: "tool", tool: tool.id })
+    expect(view(exchange([tool, text], "working"), undefined, running?.phase)).toContain(airaCopy.runningStep)
     const finished = { ...tool, state: "done" } satisfies AiraStep
-    const next = airaActivityAfter(
-      running,
-      {
-        type: "answered",
-        answer: { type: "tool_result", tool_use_id: tool.id, content: "OK" },
-        state: "done",
-        run: undefined,
-      },
-      [finished, text],
-    )
-    expect(view(exchange([finished, text], "working"), undefined, next)).toContain(airaCopy.waitingForNext)
-    expect(airaActivityAfter(next, delta, [finished, text])).toBe("writing")
+    const next = airaActivityAfter(running, {
+      type: "answered",
+      answer: { type: "tool_result", tool_use_id: tool.id, content: "OK" },
+      state: "done",
+      run: undefined,
+    })
+    expect(view(exchange([finished, text], "working"), undefined, next?.phase)).toContain(airaCopy.waitingForNext)
+    expect(airaActivityAfter(next, delta)).toEqual({ phase: "writing" })
   })
 
   it("starts a retry from waiting and gives an interrupted reply an ending", () => {
-    expect(airaActivityAfter("writing", { type: "retry" }, [text])).toBe("waiting")
+    expect(airaActivityAfter({ phase: "writing" }, { type: "retry" })).toEqual({ phase: "waiting" })
     expect(view(exchange([], "stopped"))).toContain(airaCopy.requestStopped)
     expect(view(exchange([text]))).not.toContain(airaCopy.writing)
   })

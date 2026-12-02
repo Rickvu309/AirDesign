@@ -1,29 +1,21 @@
-.aira-activity-dots > span {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .aira-activity-phase {
     animation: aira-phase var(--ease-grid) both;
   }
 
-  .aira-activity-dots > span {
-    animation: aira-dot 1.4s ease-in-out infinite both;
+  :is([data-aira-activity="waiting"], [data-aira-activity="writing"], [data-aira-activity="next"])
+    .aira-activity-icon::before {
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    animation: aira-halo 1600ms var(--ease-out) infinite;
   }
 
-  [data-aira-activity="writing"] .aira-activity-dots > span {
-    animation-duration: 900ms;
-  }
-
-  .aira-activity-dots > span:nth-child(2) {
-    animation-delay: 120ms;
-  }
-
-  .aira-activity-dots > span:nth-child(3) {
-    animation-delay: 240ms;
+  [data-aira-activity="writing"] .aira-activity-icon::before {
+    animation-duration: 1200ms;
   }
 }
 
@@ -34,15 +26,19 @@
   }
 }
 
-@keyframes aira-dot {
-  0%,
-  60%,
-  100% {
-    opacity: 0.4;
+@keyframes aira-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
   }
 
-  30% {
-    opacity: 1;
-    transform: translateY(-2px);
+  22% {
+    opacity: 0.35;
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
   }
 }

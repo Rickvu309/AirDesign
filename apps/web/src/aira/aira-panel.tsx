@@ -10,7 +10,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
-import { airaActivityAfter, airaActivityCopy, type Activity } from "@/aira/aira-activity"
+import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { AiraComposer } from "@/aira/aira-composer"
 import { Asked, ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -65,7 +65,7 @@ export function AiraPanel({
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
   const [slow, setSlow] = useState(false)
-  const [activity, setActivity] = useState<Activity>()
+  const [activity, setActivity] = useState<ReplyActivity>()
   const latest = useRef(chat)
   const waiting = useRef<string[]>([])
   const stopper = useRef<AbortController | null>(null)
@@ -158,10 +158,11 @@ export function AiraPanel({
       show: (next, event) => {
         if (stopper.current !== controller) return
         shown(next)
-        if (event !== undefined) {
-          const steps = next.exchanges.at(-1)?.steps ?? []
-          setActivity((previous) => airaActivityAfter(previous, event, steps))
-        }
+        if (event !== undefined) setActivity((previous) => airaActivityAfter(previous, event))
+      },
+      onToolStart: ({ id, name }) => {
+        if (stopper.current === controller)
+          setActivity((previous) => airaActivityAfter(previous, { type: "running", id, name }))
       },
       added: takeQueued,
       after: finishing.current,
@@ -329,7 +330,8 @@ export function AiraPanel({
                   key={index}
                   exchange={settledByRuns(exchange, undoneRun)}
                   resets={usage?.resets}
-                  phase={index === chat.exchanges.length - 1 ? activity : undefined}
+                  phase={index === chat.exchanges.length - 1 ? activity?.phase : undefined}
+                  activeTool={index === chat.exchanges.length - 1 ? activity?.tool : undefined}
                   slow={slow && index === chat.exchanges.length - 1}
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
@@ -355,7 +357,7 @@ export function AiraPanel({
       <div role="status" className="sr-only">
         {activity === undefined
           ? ""
-          : `${productCopy.agentName}. ${airaActivityCopy[activity]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
+          : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
       <AiraComposer
         draft={draft}
