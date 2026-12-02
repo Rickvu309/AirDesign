@@ -1,9 +1,8 @@
-import { BlockPropertyError, blockRules, choice, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, text, counts } from "../block-props.js"
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
-const minimum = blockRules({ w: 1200, h: 440 })
 const limits = counts({ lines: 14 })
 const advice =
   "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
@@ -32,7 +31,7 @@ export const apiExample = defineBlock({
   guidance:
     "Give the method and endpoint path for one operation, and the status with its phrase. Use concrete values in request and response, formatted as JSON with two spaces per level, up to fourteen lines per body. Use matching values where the exchange echoes an input. Empty strings show an explicitly empty body. Use requestNote or responseNote for a short field explanation, and name its field in requestField or responseField to put it on that line. Label an excerpt in the corresponding note and explain endpoint-specific errors in responseNote.",
   layout: "grid",
-  minimum,
+  minimum: { w: "{sizing.apiExample.minimum.w}", h: "{sizing.apiExample.minimum.h}" },
   advice,
   props: {
     heading: filled("A 750 g parcel costs $6.50 to ship"),

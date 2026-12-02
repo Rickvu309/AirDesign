@@ -1,31 +1,13 @@
-import {
-  aspect,
-  BlockPropertyError,
-  blockRules,
-  filled,
-  keysOf,
-  picture,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { aspect, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const letters = "ABCDEF"
-const rules = blockRules({
-  ...counts({ fewest: 2, standard: 4, columns: 3 }),
-  panelShare: 16,
-  gutterShare: 1,
-  wideOnly: 1280,
-  pairHeight: 292,
-  gridHeight: 132,
-  twoColumnsWidth: 518,
-  threeColumnsWidth: 400,
-})
-const minimum = blockRules({ w: 1090, h: 644 })
+const rules = counts({ fewest: 2, standard: 4, columns: 3 })
+const panelShare = "{layout.region.figurePanels.panelShare}"
+const gutterShare = "{layout.region.figurePanels.gutterShare}"
 const split = "Split the figure across two slides, each with its own title and caption."
 const sample = [
   { caption: "Average land surface temperature (°C).", missing: "Temperature map pending." },
@@ -44,7 +26,10 @@ export const figurePanels = defineBlock({
   guidance:
     "Give two to six panels in reading order on 16:9, or up to four on 4:3. Start the caption with the figure's finding. Give each panel a picture and a short description. Use a shared aspect ratio to align the pictures without cutting off their content. Define any symbols and abbreviations in those descriptions or in the figure. If an absent panel is evidence, describe it and give the reason in missing. Provide a credit for reused imagery. For one panel, use annotated-picture or a chart that fits the data.",
   layout: "grid",
-  minimum: (props) => (props.panels.length <= rules.standard ? minimum : { ...minimum, w: rules.wideOnly }),
+  minimum: ({ panels }) => ({
+    w: panels.length > rules.standard ? "{sizing.figurePanels.minimum.wide.w}" : "{sizing.figurePanels.minimum.w}",
+    h: "{sizing.figurePanels.minimum.h}",
+  }),
   props: {
     title: filled("South Florida’s east coast was hotter"),
     finding: filled(
@@ -66,19 +51,25 @@ export const figurePanels = defineBlock({
 
     const columns = panels.length > rules.standard ? rules.columns : rules.fewest
     const panelBox = pictureBox(aspect, {
-      w: columns === rules.columns ? rules.threeColumnsWidth : rules.twoColumnsWidth,
-      h: panels.length === rules.fewest ? rules.pairHeight : rules.gridHeight,
+      w: kit.number(
+        columns === rules.columns
+          ? "{layout.region.figurePanels.threeColumns.panel.w}"
+          : "{layout.region.figurePanels.twoColumns.panel.w}",
+      ),
+      h: kit.number(
+        panels.length === rules.fewest
+          ? "{layout.region.figurePanels.pair.panel.h}"
+          : "{layout.region.figurePanels.grid.panel.h}",
+      ),
     })
-    const gutter = (panelBox.w * rules.gutterShare) / rules.panelShare
+    const gutter = (panelBox.w * kit.number(gutterShare)) / kit.number(panelShare)
     const panelsTracks = Array.from({ length: columns * 2 - 1 }, (_, at) => ({
       px: at % 2 === 0 ? panelBox.w : gutter,
     }))
     const captionTracks =
       panels.length === rules.fewest
         ? panelsTracks
-        : Array.from({ length: columns * 2 - 1 }, (_, at) => ({
-            fr: at % 2 === 0 ? rules.panelShare : rules.gutterShare,
-          }))
+        : Array.from({ length: columns * 2 - 1 }, (_, at) => ({ fr: at % 2 === 0 ? panelShare : gutterShare }) as const)
     const keys = keysOf(panels.map(({ picture, caption }) => picture || caption || ""))
     const shown = panels.map(({ picture: image = "", caption = "", missing = "" }, at) => {
       const letter = letters.charAt(at)

@@ -1,17 +1,16 @@
-import { aspect, blockRules, filled, keysOf, picture, spots, text, counts } from "../block-props.js"
+import { aspect, filled, keysOf, picture, spots, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 
 const minimum = {
-  regular: blockRules({ w: 1240, h: 560 }),
-  compact: blockRules({ w: 1032, h: 340 }),
-}
-const photoWidth = blockRules({ regular: 716, compact: 590 })
+  regular: { w: "{sizing.annotatedPicture.minimum.regular.w}", h: "{sizing.annotatedPicture.minimum.regular.h}" },
+  compact: { w: "{sizing.annotatedPicture.minimum.compact.w}", h: "{sizing.annotatedPicture.minimum.compact.h}" },
+} as const
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
-const rules = blockRules({ ...counts({ notes: 6 }), reach: 0.14 })
+const rules = counts({ notes: 6 })
 
 export const annotatedPicture = defineBlock({
   name: "annotated-picture",
@@ -38,7 +37,15 @@ export const annotatedPicture = defineBlock({
   },
   variants: [],
   build: ({ picture, aspect, title, notes, caption }, kit, form) => {
-    const box = pictureBox(aspect, { w: photoWidth[form], h: minimum[form].h })
+    const box = pictureBox(aspect, {
+      w: kit.number(
+        form === "compact"
+          ? "{layout.region.annotatedPicture.photo.compact.w}"
+          : "{layout.region.annotatedPicture.photo.regular.w}",
+      ),
+      h: kit.number(minimum[form].h),
+    })
+    const reach = kit.number("{layout.region.annotatedPicture.markerReach}")
     const keys = keysOf(notes.map(({ text }) => text))
     const pictureFrame: LayoutFrame = {
       type: "frame",
@@ -76,7 +83,7 @@ export const annotatedPicture = defineBlock({
               "marker-number",
               { name: marker, number },
               {
-                plot: { ...point, x: x + (x < 1 / 2 ? rules.reach : -rules.reach) },
+                plot: { ...point, x: x + (x < 1 / 2 ? reach : -reach) },
               },
             ),
             kit.part("leader-line", {

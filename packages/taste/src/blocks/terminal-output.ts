@@ -1,9 +1,8 @@
-import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
-const minimum = blockRules({ w: 1080, h: 469 })
 const limits = counts({ input: 2, output: 12, columns: 64 })
 const advice = "Use a relevant excerpt or a separate slide. Use api-example to pair an HTTP request with its response."
 const refuse = (field: string, reason: string): never => {
@@ -17,7 +16,7 @@ export const terminalOutput = defineBlock({
   guidance:
     "Supply one shell command without a prompt, using a backslash and four-space indentation for a continuation. Use up to two input lines and twelve output lines. Keep column spacing and headers in the output. Mark skipped output with three periods on a line by themselves. Set output to empty only for a command that produces no output. For a placeholder, supply its uppercase token in placeholder and explain it in placeholderMeaning. Say what to check or copy in check.",
   layout: "sequence",
-  minimum,
+  minimum: { w: "{sizing.terminalOutput.minimum.w}", h: "{sizing.terminalOutput.minimum.h}" },
   advice,
   props: {
     heading: filled("The root filesystem is 90% full"),

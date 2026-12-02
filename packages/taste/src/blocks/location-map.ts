@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, keysOf, names, text, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import { type MapBounds, type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
@@ -8,21 +8,7 @@ import { type Plotted, plotted } from "../plotted-property.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ most: 12, direct: 2, keyColumn: 6, directCharacters: 18 }),
-  longitudeLimit: fixedFacts.longitudeLimitDegrees,
-  latitudeLimit: fixedFacts.latitudeLimitDegrees,
-  mapWidth: 640,
-  mapHeight: 460,
-  compactHeight: 152,
-  insetWidth: 180,
-  insetGap: 24,
-  mapPadding: 40,
-  pinHeadroom: 60,
-  landClearance: 4,
-  labelClearance: 148,
-  pinClearance: 72,
-})
+const rules = counts({ most: 12, direct: 2, keyColumn: 6, directCharacters: 18 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const guidance =
   "Use separate location maps for the regional overview and detail, or the comparison block for a site list."
@@ -31,6 +17,7 @@ const fixed = { w: "fixed", h: "fixed" } as const
 
 type Coordinates = readonly [name: string, longitude: number, latitude: number]
 type Site = { readonly name: string; readonly key: string; readonly point: Coordinates; readonly number: number }
+type MapPadding = { readonly sides: number; readonly above: number; readonly below: number }
 
 const regions = new Map([...ukRegions, ...worldCountries].map((region) => [region.code, region]))
 const ukCodes = new Set(ukRegions.map(({ code }) => code))
@@ -58,7 +45,7 @@ function viewport(regions: readonly MapRegion[]): MapBounds {
 
 function dimensions(bounds: MapBounds, width: number, height: number) {
   const { west, east, south, north } = bounds
-  const standardParallel = ((south + north) / 2) * (Math.PI / rules.longitudeLimit)
+  const standardParallel = ((south + north) / 2) * (Math.PI / fixedFacts.longitudeLimitDegrees)
   const aspect = ((east - west) * Math.cos(standardParallel)) / (north - south)
   const h = Math.min(height, width / aspect)
   return { w: h * aspect, h }
@@ -76,7 +63,7 @@ function mapPlot(
   name: string,
   regions: readonly MapRegion[],
   bounds: MapBounds,
-  size: ReturnType<typeof dimensions>,
+  { size, padding }: { readonly size: ReturnType<typeof dimensions>; readonly padding: MapPadding },
   sites: readonly Site[],
   keyed: boolean,
   kit: Kit,
@@ -84,14 +71,14 @@ function mapPlot(
   const { west, east, south, north } = bounds
   const degreesAcross = (east - west) / size.w
   const degreesUp = (north - south) / size.h
-  const northWithHeadroom = north + rules.pinHeadroom * degreesUp
+  const northWithHeadroom = north + padding.above * degreesUp
   const plot = {
-    box: { ...box, w: size.w + rules.mapPadding * 2, h: size.h + rules.pinHeadroom + rules.landClearance },
+    box: { ...box, w: size.w + padding.sides * 2, h: size.h + padding.above + padding.below },
     sizing: fixed,
     layout: {
       mode: "plot",
-      x: { kind: "linear", min: west - rules.mapPadding * degreesAcross, max: east + rules.mapPadding * degreesAcross },
-      y: { kind: "linear", min: south - rules.landClearance * degreesUp, max: northWithHeadroom },
+      x: { kind: "linear", min: west - padding.sides * degreesAcross, max: east + padding.sides * degreesAcross },
+      y: { kind: "linear", min: south - padding.below * degreesUp, max: northWithHeadroom },
       padding: flat,
     },
   } satisfies LayoutProps
@@ -123,10 +110,10 @@ function mapPlot(
               props: {
                 box: {
                   ...box,
-                  x: rules.mapPadding,
-                  y: ukViewport ? 0 : rules.pinHeadroom,
+                  x: padding.sides,
+                  y: ukViewport ? 0 : padding.above,
                   w: size.w,
-                  h: ukViewport ? size.h + rules.pinHeadroom : size.h,
+                  h: ukViewport ? size.h + padding.above : size.h,
                 },
                 sizing: fixed,
                 clip: true,
@@ -190,20 +177,25 @@ function pixelsApart(a: Site, b: Site, bounds: MapBounds, size: ReturnType<typeo
   }
 }
 
-function needsKey(sites: readonly Site[], bounds: MapBounds, size: ReturnType<typeof dimensions>) {
+function needsKey(
+  sites: readonly Site[],
+  bounds: MapBounds,
+  size: ReturnType<typeof dimensions>,
+  { sides, labelClearance, pinClearance }: Readonly<{ sides: number; labelClearance: number; pinClearance: number }>,
+) {
   if (
     sites.some(
       ({ name, point: [, x] }) =>
         [...name].length > rules.directCharacters ||
-        (Math.min(x - bounds.west, bounds.east - x) * size.w) / (bounds.east - bounds.west) + rules.mapPadding <
-          rules.labelClearance / 2,
+        (Math.min(x - bounds.west, bounds.east - x) * size.w) / (bounds.east - bounds.west) + sides <
+          labelClearance / 2,
     )
   )
     return true
   return sites.some((a, index) =>
     sites.slice(index + 1).some((b) => {
       const { x, y } = pixelsApart(a, b, bounds, size)
-      return x < rules.labelClearance && y < rules.pinClearance
+      return x < labelClearance && y < pinClearance
     }),
   )
 }
@@ -215,8 +207,8 @@ export const locationMap = defineBlock({
   guidance: `Give [name, longitude, latitude] in WGS84, most important first. Supply the outline codes framing the sites. Use null for an unknown coordinate. Give insetRegions and insetTitle for a distant or crowded area; list names in insetSites to move sites that also lie in the main view into the inset. ${guidance}`,
   layout: "plot",
   minimum: {
-    default: blockRules({ w: 960, h: 660 }),
-    compact: blockRules({ w: 960, h: 340 }),
+    default: { w: "{sizing.locationMap.minimum.w}", h: "{sizing.locationMap.minimum.h}" },
+    compact: { w: "{sizing.locationMap.minimum.w}", h: "{sizing.locationMap.minimum.compact.h}" },
   },
   forms: ["default", "compact"],
   props: {
@@ -262,7 +254,7 @@ export const locationMap = defineBlock({
     const inset: Site[] = []
     for (const site of known) {
       const [, x, y] = site.point
-      if (Math.abs(x) > rules.longitudeLimit || Math.abs(y) > rules.latitudeLimit)
+      if (Math.abs(x) > fixedFacts.longitudeLimitDegrees || Math.abs(y) > fixedFacts.latitudeLimitDegrees)
         throw new BlockPropertyError("items", `location-map: give ${site.name} a valid WGS84 longitude and latitude.`)
       if (!insetSites.includes(site.name) && contains(bounds, site.point)) main.push(site)
       else if (insetBounds !== undefined && contains(insetBounds, site.point)) inset.push(site)
@@ -274,24 +266,46 @@ export const locationMap = defineBlock({
     }
 
     const compact = form === "compact"
-    const height = (compact ? rules.compactHeight : rules.mapHeight) - rules.pinHeadroom - rules.landClearance
-    const insetWidth = insetBounds === undefined ? 0 : rules.insetWidth + rules.insetGap
-    const mainSize = dimensions(bounds, rules.mapWidth - rules.mapPadding * 2 - insetWidth, height)
+    const padding = {
+      sides: kit.number("{layout.region.locationMap.plot.padding}"),
+      above: kit.number("{layout.region.locationMap.plot.pinHeadroom}"),
+      below: kit.number("{layout.region.locationMap.plot.landClearance}"),
+    }
+    const labelRoom = {
+      sides: padding.sides,
+      labelClearance: kit.number("{layout.region.locationMap.plot.labelClearance}"),
+      pinClearance: kit.number("{layout.region.locationMap.plot.pinClearance}"),
+    }
+    const plotHeight = kit.number(
+      compact ? "{layout.region.locationMap.plot.compact.h}" : "{layout.region.locationMap.plot.h}",
+    )
+    const height = plotHeight - padding.above - padding.below
+    const insetWidth = kit.number("{layout.region.locationMap.inset.w}")
+    const reserved = insetBounds === undefined ? 0 : insetWidth + kit.number("{layout.region.locationMap.inset.gap}")
+    const mainSize = dimensions(
+      bounds,
+      kit.number("{layout.region.locationMap.views.w}") - padding.sides * 2 - reserved,
+      height,
+    )
     const insetSize =
       insetBounds === undefined
         ? undefined
-        : dimensions(insetBounds, rules.insetWidth - rules.mapPadding * 2, height / 2)
+        : dimensions(
+            insetBounds,
+            insetWidth - padding.sides * 2,
+            height * kit.number("{layout.region.locationMap.inset.heightShare}"),
+          )
     const keyed =
       known.length > rules.direct ||
-      needsKey(main, bounds, mainSize) ||
-      (insetBounds !== undefined && insetSize !== undefined && needsKey(inset, insetBounds, insetSize))
+      needsKey(main, bounds, mainSize, labelRoom) ||
+      (insetBounds !== undefined && insetSize !== undefined && needsKey(inset, insetBounds, insetSize, labelRoom))
     const unmapped = items.filter((point) => !located(point)).map(([name]) => name)
     const mapSource = [
       ...([...regions, ...insetRegions].some((code) => ukCodes.has(code)) ? [ukMapAttribution] : []),
       ...([...regions, ...insetRegions].some((code) => !ukCodes.has(code)) ? ["Boundaries: Natural Earth."] : []),
     ].join(" ")
     const attribution = [source, mapSource].filter(Boolean).join("\n")
-    const map = mapPlot("Main map", land, bounds, mainSize, main, keyed, kit)
+    const map = mapPlot("Main map", land, bounds, { size: mainSize, padding }, main, keyed, kit)
     const insetFrame: Child[] =
       insetBounds === undefined || insetSize === undefined
         ? []
@@ -312,7 +326,15 @@ export const locationMap = defineBlock({
                   emphasis: "emphasised",
                   align: "center",
                 }),
-                mapPlot(`Inset: ${insetTitle}`, insetLand, insetBounds, insetSize, inset, keyed, kit),
+                mapPlot(
+                  `Inset: ${insetTitle}`,
+                  insetLand,
+                  insetBounds,
+                  { size: insetSize, padding },
+                  inset,
+                  keyed,
+                  kit,
+                ),
               ],
             },
           ]
