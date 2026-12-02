@@ -14,7 +14,7 @@ import {
   ChainOfThoughtStep,
   type StepStatus,
 } from "@/components/ai-elements/chain-of-thought"
-import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message"
+import { Message, MessageResponse } from "@/components/ai-elements/message"
 import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn } from "@/copy/aira-copy"
 import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
@@ -27,7 +27,7 @@ import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
-import { AiraFileChips } from "@/aira/aira-file-chips"
+import { Asked } from "@/aira/aira-asked"
 
 type Segment =
   | { readonly from: "user"; readonly text: string; readonly files?: readonly AttachmentDetails[] | undefined }
@@ -48,19 +48,6 @@ function segments(exchange: AiraExchange): Segment[] {
     else found.push({ from: "assistant", steps: [step] })
   }
   return found
-}
-
-export function Asked({ text, files = [] }: { text: string; files?: readonly AttachmentDetails[] | undefined }) {
-  return (
-    <Message from="user">
-      <AiraFileChips files={files} className="justify-end" />
-      {text === "" ? null : (
-        <MessageContent className="rounded-[var(--shape-dialog)] bg-line px-3.5 py-2.5 leading-[1.5] break-words whitespace-pre-wrap">
-          {text}
-        </MessageContent>
-      )}
-    </Message>
-  )
 }
 
 const statusOf: Readonly<Record<ToolState, StepStatus | undefined>> = {
