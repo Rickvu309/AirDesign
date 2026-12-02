@@ -1,4 +1,11 @@
-import { airaBodyCap, airaMessageCap, airaWordBytes, type ModelMessage, type ToolAnswer } from "@airdesign/catalog"
+import {
+  airaBodyCap,
+  airaMessageCap,
+  airaTodoTool,
+  airaWordBytes,
+  type ModelMessage,
+  type ToolAnswer,
+} from "@airdesign/catalog"
 
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 
@@ -13,6 +20,17 @@ function hasInstructions(message: ModelMessage): boolean {
 
 function resultBytes(answer: ToolAnswer): number {
   return airaWordBytes([{ role: "user", content: [answer] }])
+}
+
+function acceptedTodo(reply: ModelMessage, answer: ModelMessage | undefined): boolean {
+  if (reply.role !== "assistant" || answer?.role !== "user" || typeof answer.content === "string") return false
+  const results = answer.content
+  return reply.content.some(
+    (call) =>
+      call.type === "tool_use" &&
+      call.name === airaTodoTool.name &&
+      results.some((result) => result.type === "tool_result" && result.tool_use_id === call.id && !result.is_error),
+  )
 }
 
 function fitToolResults(messages: IndexedMessage[], bytes: number, cap: number): number {
@@ -52,12 +70,13 @@ export function turnContext(
   if (first === undefined) return undefined
   const kept: IndexedMessage[] = [{ at: 0, message: first }]
   const older: { at: number; reply: ModelMessage; answer: ModelMessage }[] = []
+  const todoAt = messages.findLastIndex((message, at) => at > requestAt && acceptedTodo(message, messages[at + 1]))
   for (let at = 1; at < messages.length; at += 2) {
     const reply = messages[at]
     const answer = messages[at + 1]
     if (reply === undefined || answer === undefined) break
     const active = at + 1 === requestAt || (at + 1 > requestAt && hasInstructions(answer))
-    if (active || at + 1 === history.length) {
+    if (active || at === todoAt || at + 1 === history.length) {
       kept.push({ at, message: reply }, { at: at + 1, message: answer })
     } else {
       older.push({ at, reply, answer })

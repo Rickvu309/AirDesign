@@ -70,6 +70,14 @@ describe("a chat's title", () => {
 })
 
 describe("a saved chat", () => {
+  it("restores a model-authored Todo after an interrupted request", () => {
+    const chat = doneChat()
+    const todo = { tasks: ["Shorten the title", "Check its line breaks"], completed: 1 }
+    const exchange = { ...chat.exchanges[0], asked, steps: [], runs: [], end: "working" as const, todo }
+    const read = readSavedChat(JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [exchange] }))), deck)
+    expect(read && restoredChat(read).exchanges[0]).toMatchObject({ todo, end: "stopped" })
+  })
+
   it("keeps the first ask whole, the title from it, the steps, the runs, and no usage", () => {
     const kept = saved({ ...doneChat(), usage: { used: 1, allowed: 2, resets: "2026-11-16T00:00:00.000Z" } })
     expect(kept).toMatchObject({ id: "c1", deck, title: asked, asked, started: 1_000, updated: 2_000 })

@@ -1,5 +1,6 @@
 export { intentsSchema } from "./intent-schema.js"
 export { refusalCopy } from "./refusal-words.js"
+export { airaTodoTool, readAiraTodo, type AiraTodo } from "./aira-todo.js"
 export {
   airaBodyCap,
   airaMessageCap,

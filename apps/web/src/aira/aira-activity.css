@@ -25,6 +25,6 @@
   }
 }
 
-[data-aira-panel]:has([data-aira-tasks][open]) [data-step-mark="progress"] > span {
+[data-aira-panel]:has([data-aira-tasks][open][data-active]) [data-step-mark="progress"] > span {
   animation: none;
 }

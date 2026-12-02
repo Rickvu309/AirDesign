@@ -9,6 +9,29 @@ test.use({ viewport: { width: 1600, height: 1000 }, locale: "en-US", timezoneId:
 
 const asked = "Add a results grid to this slide"
 
+function todoReply(completed: number) {
+  return { name: "todo.sse", fill: { completed: String(completed) } }
+}
+
+function pauseCall() {
+  let reached = () => {}
+  let release = () => {}
+  const received = new Promise<void>((resolve) => {
+    reached = resolve
+  })
+  const allowed = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  return {
+    received,
+    release,
+    hold: () => {
+      reached()
+      return allowed
+    },
+  }
+}
+
 async function saved(stack: Stack, opened: Opened) {
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   const answer = await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)
@@ -62,6 +85,7 @@ test("Aira adds a results grid through the MCP address, the canvas paints them a
   await expect(side.getByText("I will add a results grid to the slide.", { exact: true })).toBeVisible()
   await expect(side.getByText("The slide now shows revenue, customers and churn.", { exact: true })).toBeVisible()
   await expect(side.locator('[data-tool-state="done"]')).toHaveText("Add the results grid")
+  await expect(side.locator("[data-aira-tasks]")).toHaveCount(0)
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect
     .poll(async () => [...(await saved(stack, opened)).runs.values()].map((run) => run.phase))
@@ -107,15 +131,7 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
   await expect(side.locator("[data-aira-activity]")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toBeVisible()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
-  const tasks = side.locator("[data-aira-tasks]")
-  const disclosure = tasks.locator("summary")
-  await expect(disclosure.getByText("(1/1)", { exact: true })).toBeVisible()
-  await expect(tasks.getByRole("list")).toBeHidden()
-  await disclosure.focus()
-  await page.keyboard.press("Enter")
-  await expect(tasks.getByRole("listitem")).toContainText("Add the results grid")
-  await disclosure.click()
-  await expect(tasks.getByRole("list")).toBeHidden()
+  await expect(side.locator("[data-aira-tasks]")).toHaveCount(0)
   await page.clock.fastForward(30_000)
   await expect(side.getByText("The slide now shows revenue, customers and churn.")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
@@ -124,6 +140,84 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
   await expect
     .poll(async () => [...(await saved(stack, opened)).runs.values()].map((run) => run.phase))
     .toEqual(["stopped"])
+})
+
+test("Aira shows the model's plan before the first edit and advances after each task", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const { airaRoutes } = await import("../../packages/catalog/src/index.ts")
+  const opened = await openEditor(page, context, stack)
+  const initial = (await saved(stack, opened)).rev
+  const side = page.locator("[data-editor-panel]")
+  const canvas = page.locator("[data-slide-box]")
+  const todo = side.locator("[data-aira-tasks]")
+  const current = todo.locator('[aria-current="step"]')
+  const list = todo.getByRole("list")
+  const disclosure = todo.locator("summary")
+  const fill = { deck: opened.deck, slide: opened.slide }
+  stack.aira(
+    todoReply(0),
+    { name: "add-results-grid.sse", fill },
+    todoReply(1),
+    { name: "add-revenue-takeaway.sse", fill },
+    todoReply(2),
+    { name: "added-results-grid.sse" },
+  )
+  const grid = "Add the results grid"
+  const takeaway = "Write the revenue takeaway"
+  const beforeGrid = pauseCall()
+  const beforeTakeaway = pauseCall()
+  let turns = 0
+  await page.route(
+    (url) => url.pathname === airaRoutes.turn.path,
+    async (route) => {
+      turns += 1
+      if (turns === 2) await beforeGrid.hold()
+      await route.fallback()
+    },
+  )
+  const edits: string[] = []
+  await page.route("**/mcp", async (route) => {
+    const call: { params?: { arguments?: { summary?: string } } } | null = route.request().postDataJSON()
+    const title = call?.params?.arguments?.summary
+    if (title !== undefined) edits.push(title)
+    if (title === takeaway) await beforeTakeaway.hold()
+    await route.fallback()
+  })
+  await ask(page, "Build a results slide with a metrics grid and a takeaway about revenue.")
+  await beforeGrid.received
+  await expect(list.getByRole("listitem")).toHaveCount(2)
+  await expect(disclosure).toContainText("(0/2)")
+  await expect(current).toContainText(grid)
+  await expect(list.getByText(takeaway, { exact: true })).toBeVisible()
+  expect((await saved(stack, opened)).rev).toBe(initial)
+  expect(edits).toEqual([])
+  await expect(side.getByRole("log").locator("[data-tool-state]")).toHaveCount(0)
+  await disclosure.press("Enter")
+  await expect(list).toBeHidden()
+  beforeGrid.release()
+
+  await beforeTakeaway.received
+  await expect(disclosure).toContainText("(1/2)")
+  await expect(list).toBeHidden()
+  await disclosure.press("Enter")
+  await expect(current).toContainText(takeaway)
+  await expect(canvas.getByText("$4.2M", { exact: true })).toBeVisible()
+  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toHaveCount(0)
+  expect(edits).toEqual([grid, takeaway])
+  beforeTakeaway.release()
+
+  await expect(disclosure).toContainText("(2/2)")
+  await expect(current).toHaveCount(0)
+  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toBeVisible()
+  await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await page.reload()
+  await expect(disclosure).toContainText("(2/2)")
+  await side.getByRole("log").getByRole("button", { name: productCopy.undo, exact: true }).click()
+  await expect(todo).toHaveCount(0)
+  await expect(canvas.getByText("Revenue reached $4.2M", { exact: true })).toHaveCount(0)
 })
 
 test("Stop ends Aira's turn before its edit lands and the deck stays as it was", async ({ page, context, stack }) => {
@@ -180,7 +274,10 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const base = (await saved(stack, opened)).rev
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
-  stack.aira({ name: "add-results-grid.sse", fill: { deck: opened.deck, base: String(base), slide: opened.slide } })
+  stack.aira(todoReply(0), {
+    name: "add-results-grid.sse",
+    fill: { deck: opened.deck, base: String(base), slide: opened.slide },
+  })
   let sent: string | undefined
   const inFlight = new Promise<void>((reached) => {
     void page.route("**/mcp", (route) => {
@@ -194,8 +291,7 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   await inFlight
   const todo = side.locator("[data-aira-tasks]")
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  await todo.locator("summary").click()
-  const task = todo.getByRole("listitem")
+  const task = todo.locator('[aria-current="step"]')
   await expect(task.getByText(airaCopy.taskState.working)).toHaveClass("sr-only")
   await expect(task.locator(".motion-safe\\:animate-spin")).toHaveCSS("animation-name", "spin")
   await expect(side.getByRole("log").locator('[data-step-mark="progress"] > span').first()).toHaveCSS(
@@ -205,6 +301,8 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   await side.getByRole("button", { name: "Stop" }).click()
   expect(JSON.parse((await stopped).request().postData() ?? "{}")).toMatchObject({ call: { deck: opened.deck } })
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await expect(todo.locator("summary")).toContainText("(0/2)")
+  await expect(task).toHaveCount(0)
   const spent = (await saved(stack, opened)).rev
   expect(spent).toBe(base + 1)
 
