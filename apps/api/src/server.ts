@@ -4,7 +4,7 @@ import { servedFontMetrics } from "./platform/font-metrics.js"
 import { FontSource } from "./platform/font-source.js"
 import { randomUUID } from "node:crypto"
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http"
-import { bytesOf, limits } from "@airdesign/doom"
+import { limits } from "@airdesign/doom"
 
 import {
   signInRoutes,
@@ -53,6 +53,7 @@ import { checkedResource, readUrl } from "./platform/resource.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
+import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import type { Track } from "./signals/signals.js"
@@ -120,31 +121,10 @@ export type Route = {
 
 export const smokeEmail = "smoke@airdesign.app"
 const localBase = "http://127.0.0.1"
-const unreadTarget = "The request target could not be read."
 const unservedMethod = "This address does not answer that method."
 const unreadHost = "The request host could not be read."
 const mcpMethods = ["GET", "HEAD", "POST", "DELETE"]
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
-
-type Cookie = string | readonly string[]
-
-function sendJson(res: ServerResponse, status: number, body: unknown, cookie?: Cookie): void {
-  if (res.writableEnded || res.destroyed) return
-  const payload = JSON.stringify(body)
-  if (cookie !== undefined) res.setHeader("set-cookie", cookie)
-  res.writeHead(status, {
-    "content-type": "application/json; charset=utf-8",
-    "content-length": bytesOf(payload),
-  })
-  res.end(payload)
-}
-
-function redirect(res: ServerResponse, location: string, cookie?: Cookie): void {
-  if (res.writableEnded || res.destroyed) return
-  if (cookie !== undefined) res.setHeader("set-cookie", cookie)
-  res.writeHead(302, { location })
-  res.end()
-}
 
 function parsedJson(body: Buffer): unknown {
   if (body.length === 0) return undefined
@@ -153,11 +133,6 @@ function parsedJson(body: Buffer): unknown {
   } catch {
     return undefined
   }
-}
-
-function answerSize(res: ServerResponse): void {
-  res.setHeader("connection", "close")
-  sendJson(res, 413, { ok: false, refusal: "size" })
 }
 
 type Reader = (raw: unknown) => { readonly ok: boolean }
@@ -255,11 +230,6 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
   res.setHeader("www-authenticate", resourceChallenge(options, "invalid_token"))
   sendJson(res, 401, { error: "invalid_token" })
   return undefined
-}
-
-function notFound(res: ServerResponse): void {
-  res.writeHead(404)
-  res.end()
 }
 
 async function smokeRoute({ options, req, res, body }: Visit): Promise<void> {
@@ -510,11 +480,6 @@ function answerThrow({ req, res }: Context, name: string, error: unknown): void 
     return
   }
   sendJson(res, 500, { ok: false, refusal: "server" })
-}
-
-function answerNoRoute(res: ServerResponse, url: URL | undefined): void {
-  if (url === undefined) sendJson(res, 400, { ok: false, refusal: unreadTarget })
-  else notFound(res)
 }
 
 async function handle(context: Context): Promise<void> {
