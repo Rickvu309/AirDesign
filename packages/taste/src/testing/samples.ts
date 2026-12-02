@@ -15,6 +15,43 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
   "calendar-heat-map": pairedCalendarSample,
   "document-excerpt": { picture: samplePictures["constitution-senate-manual-p569.png"] },
+  "figure-panels": {
+    panels: [
+      {
+        picture: samplePictures["coastal-temperature.png"],
+        caption: "Average land surface temperature (°C).",
+      },
+      { picture: samplePictures["coastal-canopy.png"], caption: "Tree canopy coverage (% of land area)." },
+    ],
+  },
+  "medical-image-panel": {
+    size: "Scale shown for b.",
+    views: [
+      {
+        picture: samplePictures["orbital-oblique.png"],
+        clearance: "cleared",
+        plane: "Left oblique",
+        modality: "Computed tomography",
+        sequence: "Three-dimensional bone rendering",
+        side: "L",
+        arrow: "0.487, 0.494, 0.387, 0.494\n0.838, 0.21, 0.838, 0.382",
+        mark: "the red landmarks",
+      },
+      {
+        picture: samplePictures["orbital-axial.png"],
+        clearance: "cleared",
+        plane: "Axial",
+        modality: "Computed tomography",
+        sequence: "1 mm slice thickness, bone window",
+        side: "R",
+        arrow: "0.688, 0.052, 0.688, 0.219\n0.047, 0.812, 0.147, 0.812\n0.953, 0.864, 0.853, 0.864",
+        mark: "the red landmarks",
+        pixelSpacing: "0.21819580061056604",
+        sourceWidth: "830",
+        barLength: "30",
+      },
+    ],
+  },
   storyboard: {
     title: "A port crew moves a container from ship to gate",
     scenes: [

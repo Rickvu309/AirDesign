@@ -1,0 +1,360 @@
+{
+  "block": "figure-panels",
+  "definition": "sha256:c9d93bcf0428909d9b9f3f63dc4749fcd8dd99625daede40cf03cd61db72ff89",
+  "checklist": "sha256:e64c4b41d4725e5aa7469821a7a767aaa677b8b5708d53ae18136198ee6f1f3e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "The temperature and canopy maps sit together under the South Florida heat headline and above one caption."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "Badge A matches the average land surface temperature line, and badge B matches the tree canopy coverage line."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "A starts the only row above the left map, followed by B above the right map."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The caption connects the 2023 east-coast surface heat with sparse tree cover in parts of that strip."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "The orange-to-red swatches have temperature bins in °C, and the green swatches have bins in percent of land area."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "Two top-aligned map-and-key columns read left to right with a white gutter between them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title about South Florida’s east coast sits above both maps."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline calls the east coast hotter, matching the warmer orange and red strip along the right edge of A."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "South Florida’s east coast was hotter is six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words identify South Florida’s east coast, the geographic focus of the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title names South Florida and the caption below the maps gives 2023, surface temperature and tree canopy coverage."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "A and B are thematic maps of surface temperature and tree cover, so the C4 title rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The legends give Celsius and canopy percentages for geographic maps, so the IBCS exhibit rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white slide yields 14.4:1 for the title and 6.4:1 for the caption, with white badge letters on dark discs and black key text on white."
+      }
+    },
+    "consulting": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "One bold navy headline spans a pair of adjacent Florida maps with a common caption below."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "The A and B circles above the maps match the A temperature and B canopy descriptions underneath."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "A is above the left-hand temperature map and B is next to it over the canopy map."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The shared text explains that the east coast ran hotter in 2023 and that parts of the same strip had sparse tree cover."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "Each color square is paired with a numeric range, and the caption specifies surface temperature in °C and canopy as a share of land area."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "Both panel tops line up and a white gap separates the first legend from the second map."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "South Florida’s east coast was hotter appears in large bold text before the panel badges."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The east-coast heat finding in the title corresponds to the band of warm colors along map A’s eastern shoreline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has six words, from South through hotter."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the specific region and coast, then states that it was hotter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle above the maps, and the title and captions supply South Florida, 2023 and both map measures."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of two geographic maps and numeric color keys, making C4 scope inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The depicted measures are land surface temperature and canopy coverage, so an IBCS reporting subject is inapplicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and caption measure 17.4:1 and 5.8:1 on white, and the badge and legend text also use strong light-dark pairs."
+      }
+    },
+    "editorial": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "The two white map panels share one title above and a single explanatory caption underneath on the cream background."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "The A badge identifies the map described as average land surface temperature and B identifies the one described as tree canopy coverage."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "The row begins with A over the left white panel and proceeds to B over the right panel."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The caption identifies the 2023 hot coastal strip and says tree cover was sparse in parts of it."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "Both white panels include a swatch key with labeled ranges, and the caption specifies what the °C and percent values measure."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "The equal-height white panels share a horizontal alignment with a cream gutter between them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold South Florida headline occupies its own line directly over the pair."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heat claim in the headline is visible as a warmer-colored belt along the east side of the temperature map."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains six words, well within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "South Florida’s east coast comes first in the title and locates the heat finding immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The maps sit directly below the title and badges, with the 2023 period and the temperature and canopy measures explained in the caption."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The panels show mapped land measurements, so a C4 diagram type and scope do not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Celsius and percentage of land area are the displayed measures, making the IBCS exhibit rule inapplicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and brown-gray caption text have 15.4:1 and 6.0:1 contrast against cream, with black legend labels on white."
+      }
+    },
+    "midnight": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "Both white map cards are grouped under one white headline on navy, with one caption below them."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "A and B appear in light circles and repeat in the caption next to the temperature and tree canopy descriptions."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "A appears over the left card and B over the right card in the same row."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The caption says higher 2023 surface temperatures followed the coast and parts of that strip had sparse tree cover."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "The temperature and canopy cards both include color keys, labeled in °C and percent respectively, with both measures named underneath."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "A navy gutter divides two white cards that read in one horizontal row."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A single large white headline about South Florida’s east coast sits above the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies the east coast as hotter, which matches the oranges and reds near the right shoreline in A."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The sole title line contains six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the affected coast and pairs it with the finding in the same short line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "South Florida is named in the title, and the caption under the maps supplies 2023 and defines both measures."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The white cards contain geographic color scales and maps, so the C4 rule is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit compares temperature and tree cover in mapped areas, so the IBCS reporting rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title reaches 16.7:1 and the blue-gray caption reaches 7.4:1 on navy, while black legend text is on white."
+      }
+    },
+    "neutral": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "One headline groups the two maps on the white slide, and one caption runs beneath the pair."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "The left A label maps to average land surface temperature and the right B label maps to tree canopy coverage below the figure."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "The black badges read A on the left and B next on the right."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The shared caption connects higher coastal surface temperatures in 2023 with sparse tree cover in parts of the hot strip."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "The colored squares are decoded by temperature and canopy bins, and the A and B caption lines identify the units."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "The panels form a single aligned row, and a blank strip separates the left legend from the right map."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title about the hotter east coast is bold and placed immediately above the two letter badges."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The claim about hotter conditions on the east coast matches the orange and red band at the eastern edge of A."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The six-word headline fits on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the geographic subject, South Florida’s east coast."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title locates the exhibit, and the caption supplies 2023 plus the definitions for the temperature and canopy values."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The Florida silhouettes and numeric color keys identify this as a pair of thematic maps, outside the C4 rule."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The figure presents land surface heat and tree cover, so no IBCS reporting subject is required."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled title and gray caption text measure 17.6:1 and 6.0:1 on white, with black-on-white key labels and white-on-dark badges."
+      }
+    },
+    "technical": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "A single navy headline and a shared two-line caption enclose both maps as one exhibit."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "The A and B badges align with the descriptions that name average land surface temperature and tree canopy coverage respectively."
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "A starts at the left of the panel row and B follows on the same line."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The two-line caption identifies the 2023 coastal heat pattern and the sparse tree cover along parts of that strip."
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "The temperature colors have °C bins, the canopy colors have percent bins and both quantities are named in the caption."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "The two white panels run horizontally with aligned tops and bottoms and a light blue-gray gutter."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large dark-blue title about South Florida is clearly separated above the maps."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the coastal heat finding shown by the orange and red concentrations on the east side of A."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title’s six words are below the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase names South Florida’s east coast, the part of the map the finding concerns."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title supplies the region and the caption directly below the maps gives the period and both mapped measures."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Two geographic maps with legends are visible, so the C4 title requirement has no application."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The map values describe Celsius and canopy cover rather than an IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark-blue title measures 15.9:1 and the blue-gray caption 7.2:1 against the pale slide, with black-on-white legends."
+      }
+    }
+  }
+}

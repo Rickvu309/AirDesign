@@ -1,0 +1,116 @@
+{
+  "name": "figure-panels",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Present related scientific subfigures as one figure, using lettered panels and a shared caption that explains how the parts fit together.",
+  "references": [
+    {
+      "title": "High Functional Diversity in Mycobacterium tuberculosis Driven by Genetic Drift and Human Demography, PLOS Biology, Fig 4",
+      "url": "https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/journal.pbio.0060311.g004",
+      "what was measured": "Measured horizontally adjacent maps C and D in the lower row. Raster visual-box x edges are about 1–1027 and 1084–2130 px. Gap 57 px, mean width 1036 px, gap ratio 5.5%."
+    },
+    {
+      "title": "The complex genetic architecture of shoot growth natural variation in Arabidopsis thaliana, PLOS Genetics, Fig 2",
+      "url": "https://journals.plos.org/plosgenetics/article/figure/image?size=large&id=10.1371/journal.pgen.1007954.g002",
+      "what was measured": "Measured the framed panels B and C in the top row. Raster frame edges x≈822–1677 and 1772–2627 px. Gap 95 px, mean width 855 px, gap ratio 11.1%. Panel letters and axis text outside the frames are excluded."
+    },
+    {
+      "title": "The heat exposure, aging trajectories, and Alzheimer’s disease study protocol, PLOS One, Fig 2",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0350611.g002",
+      "what was measured": "Measured both composite map frames, each with its own map title and key. Raster x edges about 3–1251 and 1288–2536 px. Gap about 37 px on mean width 1248 px, gap ratio 3.0%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "figure-panels-one-figure",
+      "rule": "Are all the panels of the figure set together in one exhibit under one figure title?",
+      "source": {
+        "id": "W4-EFS-PLOS-FIGURES",
+        "section": "Multi-panel Figures (\"Place all panels from a multi-part figure into a single page and single file\"); Captions (figure label and figure title required)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-panels-mapping",
+      "rule": "Does each panel carry its own letter, and does the shared caption describe each panel under that letter?",
+      "source": {
+        "id": "W4-EFS-PLOS-FIGURES",
+        "section": "Figure legends tips (\"Describe each part of a multipart figure with a lettered panel label: for example, (A) or (a)\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-panels-letter-order",
+      "rule": "Do the letters start at the top-left panel and run left to right, then top to bottom?",
+      "source": {
+        "id": "WILKE-FDV-MULTIPANEL",
+        "section": "21.2 Compound figures (\"the convention is to start in the top-left corner with 'a' and label consecutively left to right and top to bottom\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-panels-figure-message",
+      "rule": "Does the caption state the figure's key message clearly enough to understand without the rest of the deck?",
+      "source": {
+        "id": "W4-EFS-PLOS-FIGURES",
+        "section": "Figure legends tips (\"Describe the key messages of a figure\"; \"understand it without referring to the text\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-panels-shared-key",
+      "rule": "Are all non-standard symbols and abbreviations in the panels defined, in the caption or in the figure?",
+      "source": {
+        "id": "W4-EFS-PLOS-FIGURES",
+        "section": "Figure legends tips (\"Define all non-standard symbols and abbreviations\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-panels-structure",
+      "rule": "Are the panels arranged in rows or columns that read in one direction, with white space separating the rows or columns?",
+      "source": {
+        "id": "W4-EFS-PLOS-IMAGE-LAYOUT",
+        "section": "5. Design the figure (\"Selecting one reading direction and arranging panels in rows or columns\"; \"enough white space to separate rows or columns\"), Fig 9"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1090 × 520 px (estimate)",
+      "expected": "Two panels in 500 px slots with a 40 px gap (8% of the panel width, inside the measured 2–12%) and 24 px insets: 24 + 500 + 40 + 500 + 24 = 1088 px. Each panel holds a 30 px letter row, a plot about 300 px tall, 24 px tick labels and an axis title (Axis 1 (47.48%) is 164 px in Geist at 24 px): about 390 px. The shared caption at 24 px is two lines at 1040 px (a title plus (A) and (B) entries measured 1642 px). Height 24 + 390 + 16 + 60 + 24 = 514 px. Refuse a smaller box and name the 1090 × 520 px minimum."
+    },
+    {
+      "case": "Two panels",
+      "expected": "Letter them in reading order, left to right. The shared caption states the figure's message and gives what each panel contributes under its letter."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Six panels as three columns by two rows on 16:9, each about 517 × 258 px (estimate), as in the six-panel PLOS Genetics reference. Four panels as two by two on 4:3, each about 579 × 258 px. A 258 px panel leaves a plot about 168 px tall at 24 px labels. Split larger figures into two slides, each with its own title and caption."
+    },
+    {
+      "case": "Long panel names or caption",
+      "expected": "Keep only the letter (and at most a short title) on each panel. Put the detail in that letter's caption entry, and keep the figure's message first in the caption."
+    },
+    {
+      "case": "Missing panel or caption information",
+      "expected": "Ask for the missing panel, or remove it and re-letter the panels and caption together. If an absent panel is itself part of the evidence, keep its slot, label it, and give the reason."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse to shrink panel text below 24 px. Split into two figures with their own titles and captions, or use annotated picture (one image) or the matching chart block, such as bar or line, when only one panel supports the point."
+    }
+  ],
+  "measures": [
+    {
+      "id": "figure-panels-panel-gutter",
+      "what": "Horizontal panel gap relative to the width of the adjoining frames",
+      "how": "For each horizontally adjacent pair of panels in a row, measure the horizontal gap between their visual frame edges. Divide by the mean of the two frame widths. Use the map or chart frame or the boundary of an explicitly grouped composite panel. Exclude outside letters, captions and figure-level legends. Take the median percent of qualifying pairs.",
+      "min": 2,
+      "max": 12,
+      "unit": "%",
+      "basis": "Measured, no published source. Raster measurements from three CC BY PLOS figures, rechecked on the large images: 57 / 1036 = 5.5%, 95 / 855 = 11.1%, 37 / 1248 = 3.0%. The metric applies to horizontal adjacency and is independent of page aspect."
+    }
+  ]
+}

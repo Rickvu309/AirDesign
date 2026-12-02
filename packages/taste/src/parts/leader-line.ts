@@ -18,6 +18,7 @@ export const leaderLine = definePart({
     fromSite: sites,
     toSite: sites,
     start: choice(["none", "dot"], "none"),
+    end: choice(["none", "arrow"], "none"),
     backing: choice(["none", "photo"], "none"),
     emphasis,
   },
@@ -29,10 +30,11 @@ export const leaderLine = definePart({
     photoCap: "{part.leader-line.photo.cap}",
     haloCap: "{part.leader-line.photo.haloCap}",
     haloWeight: "{part.leader-line.photo.haloWeight}",
+    arrowHaloWeight: "{part.leader-line.photo.arrowHaloWeight}",
     weight: "{part.leader-line.weight}",
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
   },
-  build: ({ name, from, to, fromSite, toSite, start, backing, emphasis }, settings) => {
+  build: ({ name, from, to, fromSite, toSite, start, end, backing, emphasis }, settings) => {
     const line = (
       name: string,
       color: Color | `{${string}}`,
@@ -50,7 +52,7 @@ export const leaderLine = definePart({
           end: { node: layerNamed(to), site: toSite },
           route: "straight",
           ...(gap === undefined ? {} : { gap }),
-          arrows: [start === "dot" ? "circle" : "none", "none"],
+          arrows: [start === "dot" ? "circle" : "none", end === "arrow" ? "triangle" : "none"],
         },
       },
     })
@@ -60,8 +62,13 @@ export const leaderLine = definePart({
       name: `${name} with halo`,
       props: { absolute: true },
       children: [
-        line(`${name} halo`, settings.photoHalo, settings.haloWeight, settings.haloCap),
-        line(name, settings.photoInk, settings.photoWeight, settings.photoCap),
+        line(
+          `${name} halo`,
+          settings.photoHalo,
+          end === "arrow" ? settings.arrowHaloWeight : settings.haloWeight,
+          end === "arrow" ? undefined : settings.haloCap,
+        ),
+        line(name, settings.photoInk, settings.photoWeight, end === "arrow" ? undefined : settings.photoCap),
       ],
     }
   },

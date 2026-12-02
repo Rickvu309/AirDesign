@@ -128,7 +128,7 @@ async function sweep({ name, minimum }: Block): Promise<readonly string[]> {
   return findings.map(message)
 }
 
-const filesByNeed: Partial<Record<Need, number>> = { compare: 2, explain: 2, plan: 2, prove: 3 }
+const filesByNeed: Partial<Record<Need, number>> = { compare: 2, explain: 2, plan: 2, prove: 3, show: 2 }
 const maxBlocksPerFile = 24
 
 export function testPaintedBlocks(need: Need, file = 1): void {

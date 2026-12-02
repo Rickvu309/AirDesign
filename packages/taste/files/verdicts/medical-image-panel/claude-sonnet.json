@@ -1,0 +1,384 @@
+{
+  "block": "medical-image-panel",
+  "definition": "sha256:f9a267dc2f5a489ea1413208a7a1669cb3c65e0a7e62a5b8f0970eb4e0ab470d",
+  "checklist": "sha256:8e3ae9738613e508a0d6d5da76aa0cb311251383f66feac698e58f31fdd8f582",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption says the lower left orbital rim and both upper ear canal edges define the Frankfurt plane, with arrows on red landmarks."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption gives 'All views · Computed tomography', a left oblique 3D bone rendering, and an axial 1 mm bone window slice."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "Circles a and b sit on the images and caption lines begin with bold a and b."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White outlined arrows with red dots are visible on both images and the caption says arrows point to the red landmarks."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "A white bar labelled 30 mm sits at the top left of image b, and the caption notes scale shown for b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "L marker on image a and R marker on image b, and caption says left oblique."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No names, dates, institution text or vendor logos on the images."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Three landmarks define the Frankfurt plane' above the panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states what the images show, three landmarks define the plane."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key information, three landmarks."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate caption on white pass 4.5:1; labels in the images are white on dark."
+      }
+    },
+    "consulting": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption explains the three landmarks defining the Frankfurt plane and what the arrows mark."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption lists computed tomography, left oblique 3D rendering for a, axial 1 mm bone window for b."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "Navy circles a and b on the images match bold a and b in the caption."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White arrows with red dots are legible on both images and are explained in the caption."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "A 30 mm white scale bar with its label is on image b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "L badge on a, R badge on b, caption says left oblique."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No identifiers, institution names or logos in the images."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding about the Frankfurt plane."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information (three landmarks) leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and grey caption on white are above 4.5:1."
+      }
+    },
+    "editorial": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption states the landmarks that define the Frankfurt plane and that arrows point to red landmarks."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption gives CT, left oblique 3D bone rendering and axial 1 mm bone window."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "Black circles a and b on the images; caption lines use bold a and b."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White arrows with red markers are visible on both images and described in the caption."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "30 mm scale bar with label at top left of image b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "L and R badges on the images and 'Left oblique' in the caption."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No patient text, institution names or logos visible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title above the panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states what the images show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and warm grey caption on cream are above 4.5:1."
+      }
+    },
+    "midnight": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption states the three landmarks defining the Frankfurt plane and what the arrows mark."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption gives computed tomography, left oblique 3D rendering (a), axial 1 mm bone window (b)."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "White circles a and b on the images match bold a and b in the caption."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White arrows with red dots show clearly on both images and the caption explains them."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "30 mm white bar with label on image b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "White L and R badges on the images and caption says left oblique."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No identifiers, institution names or vendor logos."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title on dark navy."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the finding about the Frankfurt plane."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey caption on near-black navy are well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption explains the landmarks defining the Frankfurt plane and that arrows point to red landmarks."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption lists CT, left oblique 3D bone rendering and axial 1 mm bone window."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "Black circles a and b on images; caption lines start with bold a and b."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White arrows with red dots are visible on both images and explained in the caption."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "30 mm scale bar and label at top left of image b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "L badge on a, R badge on b, caption says left oblique."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No patient text, institution names or logos."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title above the panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states what the images show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey caption on white pass 4.5:1."
+      }
+    },
+    "technical": {
+      "medical-image-panel-finding": {
+        "answer": "yes",
+        "evidence": "Caption names the three landmarks that define the Frankfurt plane and says arrows mark them."
+      },
+      "medical-image-panel-views": {
+        "answer": "yes",
+        "evidence": "Caption gives computed tomography, left oblique 3D rendering for a and axial 1 mm bone window for b."
+      },
+      "medical-image-panel-caption-map": {
+        "answer": "yes",
+        "evidence": "Navy circles a and b on the images match bold a and b in the caption."
+      },
+      "medical-image-panel-marks": {
+        "answer": "yes",
+        "evidence": "White arrows with red dots read clearly on both images and the caption explains them."
+      },
+      "medical-image-panel-scale": {
+        "answer": "yes",
+        "evidence": "30 mm bar with label on image b."
+      },
+      "medical-image-panel-laterality": {
+        "answer": "yes",
+        "evidence": "L and R badges on the images and 'Left oblique' in the caption."
+      },
+      "medical-image-panel-identifiers": {
+        "answer": "yes",
+        "evidence": "No identifiers, institution names or vendor logos."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title above the images."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding about the Frankfurt plane."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate caption on near-white pass 4.5:1."
+      }
+    }
+  }
+}

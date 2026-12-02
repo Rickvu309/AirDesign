@@ -6,8 +6,14 @@ export const caption = definePart({
   name: "caption",
   group: "text",
   tier: "simple",
-  props: { name: text("Caption"), text: text(""), emphasis, align: choice(aligns, "left") },
+  props: {
+    name: text("Caption"),
+    text: text(""),
+    emphasis,
+    align: choice(aligns, "left"),
+    size: choice(["regular", "compact"], "regular"),
+  },
   variants: emphases,
-  settings: { style: "body2", color: { var: "text2" } },
-  build: textLayer,
+  settings: { styles: { regular: "body2", compact: "caption" }, color: { var: "text2" } },
+  build: ({ size, ...words }, { styles, color }) => textLayer(words, { style: styles[size], color }),
 })
