@@ -21,7 +21,7 @@ async function holdTrace(page: Page, holdCursor = false) {
 
 test("a batch points to a visible ellipse instead of an off-slide layer", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
-  await holdTrace(page)
+  await holdTrace(page, true)
   const call = agentCall(stack, await connectClaudeCode(stack, opened.cookie))
   const written = await call("execute", {
     deck: opened.deck,
@@ -41,9 +41,18 @@ test("a batch points to a visible ellipse instead of an off-slide layer", async 
   const cursor = canvas.locator("[data-agent-cursor]")
   const ellipse = canvas.locator("[data-agent-arrival] ellipse")
   await expect(ellipse).toHaveCount(1)
-  const id = await canvas.locator('[data-node][data-geometry="ellipse"]').getAttribute("data-node")
+  const shape = canvas.locator('[data-node][data-geometry="ellipse"]')
+  const id = await shape.getAttribute("data-node")
   await expect(cursor).toHaveAttribute("data-target", id ?? "")
   await expect(cursor).toHaveText(settingsCopy.claudeCode)
+  const contact = await cursor.evaluate((element) => {
+    const travel = element.getAnimations().find((animation) => animation.id === "travel")
+    const duration = travel?.effect?.getComputedTiming().duration
+    if (travel === undefined || typeof duration !== "number") throw new Error("Expected a cursor flight")
+    travel.currentTime = duration
+    return duration
+  })
+  expect(await shape.evaluate((element) => element.getAnimations()[0]?.effect?.getTiming().delay)).toBe(contact)
   const outline = await ellipse.boundingBox()
   if (outline === null) throw new Error("no outline around the ellipse")
   await expect

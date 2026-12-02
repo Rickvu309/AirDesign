@@ -11,7 +11,7 @@ type CursorTarget = {
   readonly element: HTMLElement
   readonly name: string
   readonly wrote: doom.Rev
-  readonly trace: Playing
+  readonly trace: ReturnType<typeof playArrival>
   readonly landing: NonNullable<ReturnType<typeof cursorLanding>>
 }
 
@@ -81,7 +81,7 @@ export function AgentArrival({
     }
     if (pointer === null || target === undefined) return
     const { element, name, trace, landing } = target
-    pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, { clientWidth, clientHeight })
+    trace.meet(pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, { clientWidth, clientHeight }))
     pointed.current = target
     void trace.ended.then(() => {
       if (pointed.current !== target) return

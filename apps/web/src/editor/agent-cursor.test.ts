@@ -22,12 +22,22 @@ it.each([
 it("curves a long flight between its exact endpoints and keeps it under 300 ms", () => {
   const from = { x: 100, y: 100 }
   const to = { x: 440, y: 180 }
-  const flight = cursorFlight(from, to, 500)
+  const flight = cursorFlight(from, to, { clientWidth: 600, clientHeight: 500 })
   expect(flight.points[0]).toEqual(from)
   expect(flight.points.at(-1)).toEqual(to)
-  const halfway = flight.points[4]
-  expect(halfway?.x).toBe(270)
-  expect(halfway?.y).toBeLessThan(125)
+  expect(flight.points.some(({ x, y }) => x > 230 && x < 310 && y < 125)).toBe(true)
   expect(flight.duration).toBeLessThan(300)
-  expect(flight.duration).toBeGreaterThan(cursorFlight(from, { x: 110, y: 100 }, 500).duration)
+  expect(flight.duration).toBeGreaterThan(
+    cursorFlight(from, { x: 110, y: 100 }, { clientWidth: 600, clientHeight: 500 }).duration,
+  )
+})
+
+it("carries its approach briefly through a reversal, then lands on the new target", () => {
+  const from = { x: 250, y: 180 }
+  const to = { x: 140, y: 200 }
+  const flight = cursorFlight(from, to, { clientWidth: 600, clientHeight: 500 }, { x: 1, y: -0.25 })
+  expect(flight.points[0]).toEqual(from)
+  expect(flight.points[1]?.x).toBeGreaterThan(from.x)
+  expect(flight.points[1]?.y).toBeLessThan(from.y)
+  expect(flight.points.at(-1)).toEqual(to)
 })
