@@ -15,6 +15,7 @@ export function AgentPanel({
   target,
   hasSlides,
   onWorking,
+  onFinishedAway,
 }: {
   readonly deck: Pick<EditorClient, "deck" | "undoRun" | "view" | "server">
   readonly view: doom.Doom
@@ -23,6 +24,7 @@ export function AgentPanel({
   readonly target?: AiraTarget | undefined
   readonly hasSlides?: boolean | undefined
   readonly onWorking?: (working: boolean) => void
+  readonly onFinishedAway?: () => void
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   return (
@@ -38,6 +40,7 @@ export function AgentPanel({
       undoneRun={(run) => view.runs.get(run)?.undone}
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}
+      {...(onFinishedAway === undefined ? {} : { onFinishedAway })}
     />
   )
 }

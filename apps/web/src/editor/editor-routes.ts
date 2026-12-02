@@ -10,6 +10,8 @@ export const editorRoutes = {
   agentQueue: "/screens/s42-08-editor-agent-queue",
   agentQuestion: "/screens/s42-09-editor-agent-question",
   agentAnswered: "/screens/s42-10-editor-agent-answered",
+  agentResume: "/screens/s42-05-editor-agent-continue-building",
+  agentNotify: "/screens/s42-06-editor-agent-notify-when-done",
   designPanel: "/screens/s43-02-editor-tools-design-panel",
   shapes: "/screens/s43-04-editor-tools-shapes",
   shapesExpanded: "/screens/s43-05-editor-tools-shapes-expanded",

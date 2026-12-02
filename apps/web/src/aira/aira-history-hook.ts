@@ -136,11 +136,17 @@ export function useChatHistory({
     }
   }, [deck, store])
 
-  function remember(chat: AiraChat) {
+  function remember(chat: AiraChat, notifyAsked = false) {
     if (chat.exchanges.length === 0) return
     const current = open.current ?? { id: mint(), started: now() }
     if (open.current === null) opened(current)
-    const saved = savedChat(chat, { id: current.id, started: current.started, updated: now() })
+    const asked = notifyAsked || kept.current.some((each) => each.id === current.id && each.notifyAsked === true)
+    const saved = savedChat(chat, {
+      id: current.id,
+      started: current.started,
+      updated: now(),
+      ...(asked ? { notifyAsked: true } : {}),
+    })
     const dropped = droppedChats([saved, ...kept.current.filter((each) => each.id !== saved.id)], saved.id)
     listed([saved, ...kept.current.filter((each) => each.id !== saved.id && !dropped.includes(each.id))])
     for (const id of dropped) unwritten.current.delete(id)

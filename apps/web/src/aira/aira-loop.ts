@@ -63,7 +63,7 @@ export type AiraEvent =
       readonly fontIssue?: FontIssue | undefined
     }
   | { readonly type: "landed"; readonly run: string; readonly id: string }
-  | { readonly type: "end"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
+  | { readonly type: "end"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined; readonly pageClosed?: true }
   | ({ readonly type: "undone" | "undo-stays"; readonly exchange: number } & UndoStays)
   | { readonly type: "undo-refused"; readonly exchange: number }
   | {

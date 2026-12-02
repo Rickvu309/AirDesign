@@ -1,11 +1,12 @@
 import type { Run } from "@airdesign/catalog"
+import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaCopy } from "@/copy/aira-copy"
 
 const mark = { planned: null, checking: "search", done: "check", left: "minus" } as const
 
-export function AiraPlanDock({ run }: { readonly run: Run }) {
+export function AiraPlanDock({ run, onNotify }: { readonly run: Run; readonly onNotify?: (() => void) | undefined }) {
   const done = run.rows.filter((row) => row.state === "done").length
 
   return (
@@ -56,6 +57,13 @@ export function AiraPlanDock({ run }: { readonly run: Run }) {
           )
         })}
       </ul>
+      {onNotify === undefined ? null : (
+        <div className="border-t border-line px-2 py-1">
+          <Button type="button" variant="ghost" size="xs" onClick={onNotify}>
+            {airaCopy.notifyWhenDone}
+          </Button>
+        </div>
+      )}
     </details>
   )
 }

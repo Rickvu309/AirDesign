@@ -41,6 +41,7 @@ export type SavedChat = {
   readonly requestAt?: number
   readonly answers: readonly ToolAnswer[]
   readonly exchanges: readonly AiraExchange[]
+  readonly notifyAsked?: true
 }
 
 export type SaveQueue = { readonly writing: boolean; readonly next: readonly SavedChat[] }
@@ -133,7 +134,7 @@ function withoutModel({ requestAt: _, ...chat }: SavedChat): SavedChat {
 
 export function savedChat(
   chat: AiraChat,
-  at: { readonly id: string; readonly started: number; readonly updated: number },
+  at: { readonly id: string; readonly started: number; readonly updated: number; readonly notifyAsked?: true },
 ): SavedChat {
   const first = chat.exchanges[0]
   const asked = first?.asked || first?.files?.[0]?.name || ""
@@ -144,6 +145,7 @@ export function savedChat(
     asked,
     started: at.started,
     updated: at.updated,
+    ...(at.notifyAsked === true ? { notifyAsked: true } : {}),
     history: chat.history.map((message) => withoutFiles(sentWithoutScreenshots(message))),
     ...(chat.requestAt === undefined ? {} : { requestAt: chat.requestAt }),
     answers: [...chat.answers, ...openCalls(chat)].map(withoutScreenshots),
@@ -151,14 +153,16 @@ export function savedChat(
   })
 }
 
+export const closedSources =
+  "The source files from this message are unavailable after reopening the chat. Ask for them again if needed."
+
 function withoutFiles(message: ModelMessage): ModelMessage {
   if (message.role !== "user" || typeof message.content === "string") return message
   if (!message.content.some((block) => block.type === "image" || block.type === "document")) return message
-  const note =
-    "The source files from this message are unavailable after reopening the chat. Ask for them again if needed."
+
   const target = message.content.find((block) => block.type === "text" && block.text.startsWith(airaTargetPrefix))
   const original = message.content.find((block) => block.type === "text" && block !== target)
-  const text = original?.type !== "text" ? note : `${note}\n\n${original.text}`.slice(0, airaTextCap)
+  const text = original?.type !== "text" ? closedSources : `${closedSources}\n\n${original.text}`.slice(0, airaTextCap)
   const answers = toolAnswers(message)
   const context = target === undefined ? answers : [...answers, target]
   return { role: "user", content: context.length === 0 ? text : [...context, { type: "text", text }] }
@@ -184,7 +188,9 @@ export function restoredChat(saved: SavedChat): AiraChat {
     exchanges: saved.exchanges,
   }
   const settled = { ...chat, answers: [...chat.answers, ...openCalls(chat)] }
-  return chat.exchanges.at(-1)?.end === "working" ? airaStep(settled, { type: "end", end: "stopped" }) : settled
+  return chat.exchanges.at(-1)?.end === "working"
+    ? airaStep(settled, { type: "end", end: "stopped", pageClosed: true })
+    : settled
 }
 
 export function newestOfEach(chats: readonly SavedChat[]): readonly SavedChat[] {
@@ -293,6 +299,7 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(target === undefined ? {} : { target }),
     ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
     ...(continuations === undefined ? {} : { continuations }),
+    ...(exchange.end === "stopped" && exchange.pageClosed === true ? { pageClosed: true } : {}),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
     ...(kept.length === 0 ? {} : { kept }),
@@ -361,6 +368,7 @@ export function readSavedChat(raw: unknown, deck: string): SavedChat | undefined
     asked: chat.asked,
     started: chat.started,
     updated: chat.updated,
+    ...(chat.notifyAsked === true ? { notifyAsked: true } : {}),
     ...model,
     ...(hasRequest ? { requestAt } : {}),
     exchanges: exchanges as AiraExchange[],

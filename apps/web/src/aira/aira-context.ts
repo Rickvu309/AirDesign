@@ -16,6 +16,7 @@ import {
 } from "@airdesign/catalog"
 import type { AiraRequest } from "@/aira/aira-target"
 import { cappedScreenshots } from "@/aira/aira-answers"
+import { unfinished } from "@/aira/aira-run"
 
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 
@@ -193,7 +194,7 @@ export function runTurnContext(
       : undefined
   const first = sourceOpening ?? history[0] ?? sent
   const reply = history.at(-1)
-  const current = run.rows.find((row) => row.state === "checking") ?? run.rows.find((row) => row.state === "planned")
+  const current = run.rows.find(unfinished)
   const recent = onlyNewestScreenshot(sent)
   const outline = run.rows.map(({ key, title, job, evidence, block }) =>
     block !== undefined

@@ -29,10 +29,9 @@ import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
+import { resumableRun } from "@/aira/aira-resume"
+import { cardClass, cardTitle, ContinueCard, FailedMark, LimitMark } from "@/aira/aira-cards"
 
-const cardClass =
-  "flex flex-col gap-3 rounded-xl bg-white p-3.5 shadow-[0px_0px_0px_1px_var(--line),0px_1px_2px_var(--black-5)]"
-const cardTitle = "text-[length:var(--type-dense)] leading-ui-tight font-semibold text-foreground"
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
 
@@ -397,13 +396,15 @@ function endingOf(
   onUndo: (() => void) | undefined,
   onRetry: Retry | undefined,
   onNewChat: (() => void) | undefined,
+  continuation: ReactNode,
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
   const undoOffer = undoable ? onUndo : undefined
   const note = undoNoteOf(exchange)
-  const card = cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
+  const card = continuation ?? cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
   if (card !== null) {
-    const undoBelow = undoable && (interrupted[exchange.end] !== undefined || exchange.end === "out-of-usage")
+    const undoBelow =
+      continuation === null && undoable && (interrupted[exchange.end] !== undefined || exchange.end === "out-of-usage")
     return (
       <>
         {card}
@@ -475,6 +476,7 @@ export function ExchangeView({
   onRetry,
   onNewChat,
   onAnswer,
+  onResume,
 }: {
   exchange: AiraExchange
   resets: string | undefined
@@ -485,16 +487,32 @@ export function ExchangeView({
   onNewChat?: (() => void) | undefined
   onAnswer?: ((id: string, text: string) => void) | undefined
   onRetry: Retry | undefined
+  onResume?: (() => void) | undefined
 }) {
-  const separate = fontRefusal(exchange)
+  const resume = onResume === undefined ? undefined : resumableRun(exchange)
+  const separate = resume === undefined ? fontRefusal(exchange) : undefined
   const steps = remainingSteps(exchange.steps).filter((step) => step !== separate)
   const parts = segments({ ...exchange, steps })
-  const ending = endingOf(exchange, resets, onUndo, onRetry, onNewChat)
+  const ending = endingOf(
+    exchange,
+    resets,
+    onUndo,
+    onRetry,
+    onNewChat,
+    resume === undefined || onResume === undefined ? null : (
+      <ContinueCard
+        progress={airaCopy.rowsLeft(resume.left, resume.run.rows.length)}
+        onResume={onResume}
+        undo={exchange.runs.length === 0 || onUndo === undefined ? null : <UndoLink onUndo={onUndo} />}
+      />
+    ),
+  )
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
   const reviewLatest = steps.at(-1)?.kind === "review"
   const activity =
-    (exchange.end === "working" && !waiting && !reviewLatest) || exchange.end === "stopped" ? (
+    (exchange.end === "working" && !waiting && !reviewLatest) ||
+    (exchange.end === "stopped" && resume === undefined) ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null)) {
@@ -553,24 +571,5 @@ export function UsagePop({ usage }: { usage: WeekUsage }) {
         </a>
       </span>
     </PopoverContent>
-  )
-}
-
-function FailedMark() {
-  return (
-    <span className="flex size-5 items-center justify-center rounded-[var(--shape-control)] bg-[linear-gradient(180deg,var(--danger-light),var(--destructive))] shadow-[inset_0px_1px_0px_var(--white-35),0px_0px_0px_1px_var(--danger-edge),0px_1px_2px_var(--black-12)]">
-      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-        <path d="M6 2.6v4.2" stroke="var(--background)" strokeWidth="1.9" strokeLinecap="round" />
-        <circle cx="6" cy="9.2" r="1" fill="var(--background)" />
-      </svg>
-    </span>
-  )
-}
-
-function LimitMark() {
-  return (
-    <span className="flex size-5 items-center justify-center rounded-[var(--shape-control)] bg-[linear-gradient(180deg,var(--danger-light),var(--destructive))] shadow-[0_1px_0_0_rgb(255_255_255/35%),0_0_0_1px_var(--danger-edge),0_1px_2px_rgb(0_0_0/12%)]">
-      <span className="size-[var(--space-8)] rounded-full shadow-[0_0_0_0.82px_var(--background),inset_0_0_0_0.82px_var(--background)]" />
-    </span>
   )
 }
