@@ -20,6 +20,8 @@ import {
 import type { GridCard, GridLayout, GridSize } from "@/editing/grid-layout"
 import { slideNumber } from "@/lib/slide-numbering"
 
+import { useGridArrival } from "./use-grid-arrival"
+
 export type DeckCanvasHandle = {
   readonly zoomBy: (factor: number) => void
   readonly fit: () => void
@@ -121,6 +123,7 @@ const Card = memo(function Card({
 
 export function DeckCanvas({
   handle,
+  caught,
   view,
   layout,
   current,
@@ -130,6 +133,7 @@ export function DeckCanvas({
   onOpen,
 }: {
   readonly handle: Ref<DeckCanvasHandle>
+  readonly caught: () => doom.Rev
   readonly view: doom.Doom
   readonly layout: GridLayout
   readonly current: number
@@ -278,6 +282,8 @@ export function DeckCanvas({
   useLayoutEffect(() => {
     if (active) reveal(current)
   }, [current, active])
+
+  useGridArrival(board, view, caught, active)
 
   useEffect(() => {
     const element = board.current

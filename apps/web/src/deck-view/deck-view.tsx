@@ -1,14 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { DoomRemote, DoomView } from "@airdesign/live"
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-  type RefObject,
-} from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -23,7 +15,6 @@ import { appUrl } from "./app-url"
 import type { ChatHost, HostContext, Viewed } from "./chat-host"
 import { DeckStage } from "./deck-stage"
 import { OpenLink, opener } from "./open-link"
-import { useViewArrival } from "./use-view-arrival"
 import { useViewDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 import "./deck-view.css"
@@ -114,8 +105,6 @@ function ShownDeck({
   const { tellModel, fitHeight, requestDisplayMode } = shell
   const fullscreen = shell.displayMode === "fullscreen"
   const card = fitHeight !== undefined && !fullscreen
-  const root = useRef<HTMLDivElement>(null)
-  useViewArrival(root, view, client.caught, card)
   const layers =
     picked !== null && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
   const name = doom.deckName(view)
@@ -137,7 +126,6 @@ function ShownDeck({
   if (card)
     return (
       <DeckCard
-        root={root}
         view={view}
         id={id}
         name={name}
@@ -153,7 +141,7 @@ function ShownDeck({
     )
   return (
     <DeckStage
-      root={root}
+      caught={client.caught}
       view={view}
       id={id}
       name={name}
@@ -173,7 +161,6 @@ function ShownDeck({
 }
 
 function DeckCard({
-  root,
   view,
   id,
   name,
@@ -186,7 +173,6 @@ function DeckCard({
   shell,
   fitHeight,
 }: {
-  readonly root: RefObject<HTMLDivElement | null>
   readonly view: doom.Doom
   readonly id: string
   readonly name: string
@@ -247,7 +233,6 @@ function DeckCard({
   const width = room === null ? 0 : fitWidth(room, size, { x: 0, top: 0, bottom: 0 })
   return (
     <div
-      ref={root}
       className="deck-view flex h-dvh flex-col"
       data-deck-view-ready={id}
       data-deck-view-look="card"
