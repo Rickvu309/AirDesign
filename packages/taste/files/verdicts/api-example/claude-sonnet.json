@@ -1,0 +1,576 @@
+{
+  "block": "api-example",
+  "definition": "sha256:650674fb61f42881f17867395271a0d42670422d7d5ec56138a0ac8b9ee13e14",
+  "checklist": "sha256:6a51004826649f63a3de51767a8aad1223bb210b5c9d4f388946cd357e714ac2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "Request header reads 'POST /v1/shipping-quotes', one operation with method and path."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Request body carries weightGrams 750 and service 'standard'."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response is JSON like the request and echoes weightGrams 750 and service standard; priceCents 650 matches the $6.50 title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Notes beside the fields: 'Optional. Use standard or express. Defaults to standard.' and 'Counts business days'."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "Response header reads '200 OK'."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error is shown, so nothing is missing."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request panel sits on the left and the Response panel on the right, side by side."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'A 750 g parcel costs $6.50 to ship' is clear."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the result the response shows, priceCents 650."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the parcel and its cost."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the title already gives the amount and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on white passes comfortably."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels 'Request POST /v1/shipping-quotes' and 'Response 200 OK' name the panels, and field names are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes say 'standard or express' and 'business days', matching the field values."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; panel labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; 'g' in the title is a standard unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate note text on pale grey panel looks about 6:1, above 4.5."
+      }
+    },
+    "consulting": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "Header 'Request POST /v1/shipping-quotes' names one operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Body has weightGrams 750 and service standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "JSON response repeats 750 and standard and returns priceCents 650, consistent with $6.50 title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Side notes explain the optional service field and that deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "'Response 200 OK' is shown."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Two adjacent panels, Request left then Response right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title 'A 750 g parcel costs $6.50 to ship'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the price the response returns."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Parcel and cost come first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; amount and unit are in the title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel labels and field names are unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use 'standard or express' and 'business days' consistent with the values."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; panel labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey note text (about #666) on #f0f0f0 panel is about 5:1."
+      }
+    },
+    "editorial": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "'Request POST /v1/shipping-quotes' is the single operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "weightGrams 750 and service standard are concrete."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response echoes 750 and standard and gives priceCents 650 matching the title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Notes 'Optional. Use standard or express. Defaults to standard.' and 'Counts business days' sit beside the fields."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "'Response 200 OK' label."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error case shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request panel left, response panel right, grouped together."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title on cream background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title gives the $6.50 result shown in priceCents."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel labels and field keys are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use the same plain words as the values."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; panel labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey note text on beige panel looks about 4.8:1 or better; still readable and above 4.5."
+      }
+    },
+    "midnight": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "Header names POST /v1/shipping-quotes."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Request body has weightGrams 750 and service standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response JSON echoes the request values and returns priceCents 650, matching the title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Short notes beside service and deliveryDays explain optionality and units."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "'Response 200 OK'."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request left, response right in matching navy cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White title on dark navy reads 'A 750 g parcel costs $6.50 to ship'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the price returned."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Parcel and price lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy is very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel labels and keys name their targets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes match the values' plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif panel labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue note text on #1b2538 card is about 6:1."
+      }
+    },
+    "neutral": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "'Request POST /v1/shipping-quotes' names the single operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Concrete values 750 and 'standard'."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response mirrors 750 and standard and returns priceCents 650, equal to $6.50 in the title."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Notes beside the pair cover the optional service and business-day counting."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "Header shows '200 OK'."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request then response, side by side."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the $6.50 result."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Parcel and cost first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use plain terms matching values."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey note text on #f3f4f8 panel is about 5:1."
+      }
+    },
+    "technical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "One operation labelled 'POST /v1/shipping-quotes'."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Request includes weightGrams 750 and service standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response JSON echoes the inputs and gives priceCents 650, matching $6.50."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Notes 'Optional. Use standard or express. Defaults to standard.' and 'Counts business days' appear beside fields."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "'Response 200 OK' is labelled."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "No error case is shown."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request on the left, response on the right in one grouped row."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'A 750 g parcel costs $6.50 to ship'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the price shown in the response."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Parcel and cost lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels and keys are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use the same plain terms as the values."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate note text on light lavender panel is about 6:1."
+      }
+    }
+  }
+}

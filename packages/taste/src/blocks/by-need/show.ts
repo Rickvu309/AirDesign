@@ -1,4 +1,5 @@
 import { annotatedPicture } from "../annotated-picture.js"
+import { apiExample } from "../api-example.js"
 import { cardGrid } from "../card-grid.js"
 import { caseCard } from "../case-card.js"
 import { codeBlock } from "../code-block.js"
@@ -21,10 +22,12 @@ import { quoteWall } from "../quote-wall.js"
 import { screenshot } from "../screenshot.js"
 import { storyboard } from "../storyboard.js"
 import { teamGrid } from "../team-grid.js"
+import { terminalOutput } from "../terminal-output.js"
 import { video } from "../video.js"
 
 export const show = [
   annotatedPicture,
+  apiExample,
   cardGrid,
   caseCard,
   codeBlock,
@@ -47,5 +50,6 @@ export const show = [
   screenshot,
   storyboard,
   teamGrid,
+  terminalOutput,
   video,
 ]

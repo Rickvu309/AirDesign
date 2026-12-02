@@ -1,0 +1,552 @@
+{
+  "block": "worked-example",
+  "definition": "sha256:80020da85a4a76567abb369883adee65d60e78b9647b46816abc0ef819db6464",
+  "checklist": "sha256:52e588efd72f5b82a690d651f18871c120983bbd7512fbac6c067e7934e24e9a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Title 'Solve for y by keeping both sides equal' and the equation 5(y + 2) = 3(y + 2) + 8 appear above the steps."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five lines run from the expanded equation to y = 2, highlighted, plus a Check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Each step has a note in the right column on its own row, such as 'Subtract 3y from both sides'."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No wrong step is presented, so no prompt is needed."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One problem solved by one method of balancing both sides."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 5 run in order down the slide; 5 is the filled result."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each note sits on the row of the equation it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use plain words like 'Expand', 'Subtract', 'Divide' that match the changes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate note text on white is about 8:1; number badges are readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the task and method, and the result y = 2 is visible."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Solve for y', the key action."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on white."
+      }
+    },
+    "consulting": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Serif title and the starting equation 5(y + 2) = 3(y + 2) + 8 appear before the steps."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Steps 1 to 5 reach y = 2 and a Check line confirms 20 = 20."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Grey notes align on each step's row, so each operation matches its equation."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No wrong step is shown."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "A single problem and a single method."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 through 5 are continuous, with the final one in blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes sit beside the step they explain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verbs match the algebra."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; notes are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey notes (about #555) on white are above 4.5:1; white digit on blue badge is above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the method and the answer is shown below."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Solve for y'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy on white."
+      }
+    },
+    "editorial": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "The title and the equation 5(y + 2) = 3(y + 2) + 8 come first on the cream slide."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five numbered lines lead to the highlighted y = 2 and a Check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Each note shares a row with its equation."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No incorrect step is presented."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One problem, one method."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 5 in order; the rust-coloured 5 marks the result."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes are aligned to their steps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words like 'Add 6 and 8' match the equation change."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; notes are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey notes on cream are above 4.5:1; white digit on rust badge is above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the task and the result is visible."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with 'Solve for y'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on cream."
+      }
+    },
+    "midnight": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Title and the starting equation appear in white at the top of the dark slide."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Steps 1 to 5 end at y = 2 with a Check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Notes sit on the same row as each equation."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No wrong step is shown."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "Single problem, single method."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 5 are continuous; the last is light blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes are beside the steps they explain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain operation words match the changes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue notes on #0f1626 are about 6:1; dark digit on light-blue badge is readable; badge digits 1-4 are light grey on a slate circle, above 3:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the method and the result is on the slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Solve for y'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy."
+      }
+    },
+    "neutral": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Title and equation 5(y + 2) = 3(y + 2) + 8 precede the steps."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five lines move from expansion to y = 2, then a Check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Each grey note shares a row with its step."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No wrong step is presented."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One problem, one method."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 5 are in order, with the final in blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes are aligned with the equations they explain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verbs match the operations."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey notes (about #666) on white pass 4.5:1; white digit on blue badge passes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline names the method and the result is shown below."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with 'Solve for y'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
+      }
+    },
+    "technical": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Title and the equation to solve appear above the steps."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five steps reach y = 2 and a Check line confirms both sides equal 20."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Each note is on the same row as its equation."
+      },
+      "worked-example-validity": {
+        "answer": "yes",
+        "evidence": "No wrong step is shown."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One problem, one method."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Badges 1 to 5 run continuously, the last in dark blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Notes are beside their steps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words match the algebraic changes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate notes on near-white are about 7:1; white digit on dark blue badge passes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the method; the result y = 2 is visible."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Solve for y'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white."
+      }
+    }
+  }
+}

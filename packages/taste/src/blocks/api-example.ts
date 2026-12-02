@@ -1,0 +1,154 @@
+import { BlockPropertyError, blockRules, choice, filled, text } from "../block-props.js"
+import { codeLines } from "../code-property.js"
+import { defineBlock } from "./define-block.js"
+import { flat } from "./network.js"
+
+const minimum = blockRules({ w: 1200, h: 440 })
+const limits = blockRules({ lines: 14 })
+const advice =
+  "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
+const refuse = (field: string, reason: string): never => {
+  throw new BlockPropertyError(field, `api-example: ${field}: ${reason}. ${advice}`)
+}
+
+function jsonBody(field: string, body: string) {
+  const lines = codeLines(body)
+  if (lines.length > limits.lines) refuse(field, "show up to fourteen lines or move the body to a continuation slide")
+  if (body.trim() === "") return ""
+  try {
+    JSON.parse(body)
+  } catch {
+    return refuse(field, "give a valid JSON example or leave the body empty")
+  }
+  if (lines.some((line) => (/^ */u.exec(line)?.[0].length ?? 0) % 2 !== 0) || body.includes("\t"))
+    refuse(field, "use two spaces per level of JSON indentation")
+  return lines.join("\n")
+}
+
+export const apiExample = defineBlock({
+  name: "api-example",
+  need: "show",
+  purpose: "Show one API request beside the response it returns.",
+  guidance:
+    "Give the method and endpoint path for one operation, and the status with its phrase. Use concrete values in request and response, formatted as JSON with two spaces per level, up to fourteen lines per body. Use matching values where the exchange echoes an input. Empty strings show an explicitly empty body. Use requestNote or responseNote for a short field explanation, and name its field in requestField or responseField to put it on that line. Label an excerpt in the corresponding note and explain endpoint-specific errors in responseNote.",
+  layout: "grid",
+  minimum,
+  advice,
+  props: {
+    heading: filled("A 750 g parcel costs $6.50 to ship"),
+    method: choice(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE", "CONNECT"], "POST"),
+    path: text("/v1/shipping-quotes", "one endpoint path, with concrete path or query parameters"),
+    status: text("200 OK", "an HTTP status code followed by its phrase"),
+    request: text('{\n  "weightGrams": 750,\n  "service": "standard"\n}'),
+    response: text('{\n  "weightGrams": 750,\n  "service": "standard",\n  "priceCents": 650,\n  "deliveryDays": 3\n}'),
+    requestField: text("service"),
+    requestNote: text("Optional. Use standard or express. Defaults to standard."),
+    responseField: text("deliveryDays"),
+    responseNote: text("Counts business days"),
+  },
+  variants: [],
+  build: (
+    { heading, method, path, status, request, response, requestField, requestNote, responseField, responseNote },
+    kit,
+  ) => {
+    if (!/^\/(?!\/)[^\s#]*$/u.test(path))
+      refuse("path", "give one endpoint path and put any base URL in the request note")
+    if (!/^[1-5]\d{2} \S[^\r\n]*$/u.test(status)) refuse("status", "give an HTTP status code and its phrase")
+    if (/^[45]/u.test(status) && responseNote.trim() === "")
+      refuse("responseNote", "say what the status means for this endpoint")
+    const pair = [
+      {
+        name: "Request",
+        title: `${method} ${path}`,
+        body: jsonBody("request", request),
+        field: requestField,
+        note: requestNote,
+      },
+      {
+        name: "Response",
+        title: status,
+        body: jsonBody("response", response),
+        field: responseField,
+        note: responseNote,
+      },
+    ]
+
+    return {
+      type: "frame",
+      name: "API example",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.apiExample.w}",
+          h: "{layout.region.apiExample.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+      },
+      children: [
+        kit.part("header", { name: "Heading", text: heading }),
+        {
+          type: "frame",
+          name: "Request and response",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: {
+              mode: "grid",
+              columns: [{ fr: 1 }, { fr: 1 }],
+              rows: ["hug"],
+              gap: "{gap.related}",
+              padding: flat,
+            },
+          },
+          children: pair.map(({ name, title, body, field, note }) => {
+            const key = `${JSON.stringify(field)}:`
+            const noteAt = field === "" ? 0 : codeLines(body).findIndex((line) => line.trimStart().startsWith(key)) + 1
+            const showNote = note.trim() !== ""
+            const inline = showNote && noteAt > 0
+            return kit.part(
+              "panel",
+              { name, title: "", density: "compact" },
+              {
+                sizing: { w: "fill", h: "fill" },
+                children: [
+                  {
+                    type: "frame",
+                    name: `${name} heading group`,
+                    props: {
+                      sizing: { w: "fill", h: "hug" },
+                      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
+                    },
+                    children: [
+                      kit.part("label", { name: `${name} role`, text: name, size: "small", fit: "hug" }),
+                      kit.part("code-mark", { name: `${name} heading`, code: title, emphasis: "emphasised" }),
+                    ],
+                  },
+                  ...(body === ""
+                    ? [kit.part("label", { name: `${name} body`, text: "No body", size: "caption", emphasis: "muted" })]
+                    : [
+                        kit.part("code-snippet", {
+                          name: `${name} code`,
+                          code: body,
+                          density: "compact",
+                          numbers: "hide",
+                          noteLine: inline ? noteAt : null,
+                          note,
+                          noteName: `${name} note`,
+                        }),
+                      ]),
+                  ...(showNote && field === ""
+                    ? [kit.part("label", { name: `${name} note`, text: note, size: "caption", emphasis: "muted" })]
+                    : []),
+                ],
+              },
+            )
+          }),
+        },
+      ],
+    }
+  },
+})

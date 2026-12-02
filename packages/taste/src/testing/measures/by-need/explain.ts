@@ -35,6 +35,7 @@ import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
 import { valueChain } from "../value-chain.js"
 import { venn } from "../venn.js"
+import { workedExample } from "../worked-example.js"
 
 export const explain = {
   architecture,
@@ -74,4 +75,5 @@ export const explain = {
   swot,
   "value-chain": valueChain,
   venn,
+  "worked-example": workedExample,
 }

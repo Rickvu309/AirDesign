@@ -177,4 +177,5 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     sets: [{ name: "Need it" }, { name: "Do it well" }, { name: "Rivals weak" }],
     zones: [{ in: "Need it + Do it well + Rivals weak", says: "Sweet spot" }],
   },
+  "worked-example": { check: "Both sides equal 20." },
 }

@@ -41,6 +41,8 @@ export const equation = definePart({
   props: {
     name: text("Equation"),
     terms: equationTerms,
+    size: choice(["heading", "body"], "heading"),
+    weight: choice(["regular", "bold"], "regular"),
     align: choice(aligns, "left"),
     emphasis,
   },
@@ -49,7 +51,7 @@ export const equation = definePart({
     inset: "{part.equation.inset}",
     inks: { default: "text", emphasised: "text", muted: "text2" },
   },
-  build: ({ name, terms, align, emphasis }, { inset, inks }) => {
+  build: ({ name, terms, size, weight, align, emphasis }, { inset, inks }) => {
     const chars = terms.map((term) => term.text).join("")
     if (chars.trim() === "") throw new BlockPropertyError("terms", "equation: terms must contain visible text")
     let end = 0
@@ -63,10 +65,15 @@ export const equation = definePart({
           chars,
           spans: terms.map(({ kind, text }) => {
             end += text.length
-            return { end, italic: kind === "variable", color: { var: inks[emphasis] } }
+            return {
+              end,
+              ...(weight === "bold" ? { bold: true } : {}),
+              italic: kind === "variable",
+              color: { var: inks[emphasis] },
+            }
           }),
           paras: [{ align }],
-          style: "heading",
+          style: size,
           resize: "height",
           alignV: "top",
           wrap: "none",
