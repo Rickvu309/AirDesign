@@ -51,6 +51,7 @@ test("Export prints every slide on its own 16:9 page under the deck's name, with
   context,
   stack,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)
   const slides = await deckOfSlides(page, stack, opened, 3)
@@ -190,6 +191,7 @@ test("the current slide or a range prints only those slides, and a wrong range s
   const first = dialog(page).getByRole("spinbutton", { name: exportCopy.from })
   const last = dialog(page).getByRole("spinbutton", { name: exportCopy.to })
   const action = dialog(page).getByRole("button", { name: exportCopy.action })
+  const actionBox = await action.boundingBox()
   for (const value of ["4", "", "0"]) {
     await first.fill(value)
     await expect(first).toHaveAttribute("aria-invalid", "true")
@@ -197,6 +199,7 @@ test("the current slide or a range prints only those slides, and a wrong range s
     await expect(first).toHaveCSS("outline-style", "solid")
     await expect(first).toHaveAccessibleDescription(exportCopy.rangeOf(3))
     await expect(action).toBeDisabled()
+    expect(await action.boundingBox()).toEqual(actionBox)
   }
   await first.fill("2")
   await expect(dialog(page).getByRole("alert")).toHaveCount(0)
