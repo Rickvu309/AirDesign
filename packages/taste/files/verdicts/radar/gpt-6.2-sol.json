@@ -1,551 +1,407 @@
 {
   "block": "radar",
-  "definition": "sha256:02bb346d3c0db1486172411f1e8be35dfe977167507ce52915495c67ffd583bd",
+  "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
   "checklist": "sha256:eedc2e1f42bbeaf80ac9670221b087f45f3a6fabf1466a3f912710370c1357be",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "The subtitle says common scale 0 to 100 and the same concentric hexagons mark outward distance on all six axes."
+        "evidence": "The subtitle specifies a common 0 to 100 scale, and the concentric grid crosses all six spokes at the same distances from the center."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Clockwise from Appointment access, both lines use the same care sequence through Intake, Assessment, Follow-up, Referral closure and Discharge."
+        "evidence": "Both profiles follow the clockwise care sequence from Appointment access through Intake, Assessment, Follow-up, Referral closure and Discharge."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spoke labels surround the grid, with open space between the two upper labels and the two lower labels."
+        "evidence": "Six criterion names sit clear of their neighbors, including Referral closure and Discharge above the chart."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The profiles are unfilled outlines, and both the blue solid and dark dashed paths can be followed where they meet near Appointment access."
+        "evidence": "Blue and dark dashed outlines leave the interior clear, and both paths can be followed through the crossings at right."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "The key names North in solid blue and South in dark dashes, and those styles carry through the crossings."
+        "evidence": "Blue North names the solid profile and dark South names the dashed profile, with a blue dot inside the dark ring at the shared Assessment point."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The headline compares North on follow-up and referral closure, which are two named score criteria."
+        "evidence": "The title names North's lead on the Follow-up and Referral closure criteria."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Follow-up is directly left of its spoke, Appointment access is directly right of its spoke, and the key pairs line samples with profile names."
+        "evidence": "The North and South names match their profiles' colors, and each criterion is placed beside the end of its spoke."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North, Follow-up and Referral closure in the plot repeat the terms in the headline."
+        "evidence": "The plot's North, Follow-up and Referral closure use the same wording as the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both key names and all six criterion names sit on level baselines."
+        "evidence": "North, South and all six criterion names read horizontally, including the names at the diagonal spoke ends."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Appointment access and Referral closure are spelled out and fit cleanly."
+        "answer": "n/a",
+        "evidence": "Appointment access, the longest criterion name, fits comfortably on one line."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart uses radial score axes and two outlines, with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The spoke and key names are all set in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key uses full compass names and the spokes use full terms such as Referral closure."
+        "answer": "n/a",
+        "evidence": "The criterion labels sit beside radar spokes, and the exhibit has no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Criterion and key text use dark ink on a white field outside the grid."
+        "evidence": "The dark criterion names and South label, as well as the deep blue North label, have strong contrast against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title above the subtitle begins North leads on follow-up."
+        "evidence": "The bold upper-left line above the subtitle is the identifiable chart title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue North markers are much farther out than the South markers on Follow-up and Referral closure, the two leads named above."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has seven words with follow-up counted as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "North leads opens the title, followed immediately by the two criteria."
+        "evidence": "The blue North points sit markedly farther out than South at Follow-up and Referral closure, matching the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies care pathway audit scores, East Wharf clinics, 2025 and the shared 0 to 100 scale."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is a clinic score radar chart, so the C4 title condition is inapplicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit is about audit scores on a care pathway and has no financial reporting subject."
+        "evidence": "The subtitle identifies care pathway audit scores for East Wharf clinics in 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and medium-dark slate context line are both on white."
+        "evidence": "The dark charcoal headline and slate subtitle both have strong contrast against white."
       }
     },
     "consulting": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "The six equal-length spokes share the same rings and the subtitle gives a common scale of 0 to 100."
+        "evidence": "A single centered hexagonal grid spans all six axes, and the subtitle gives their common range as 0 to 100."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Intake sits between Appointment access and Assessment, and Follow-up, Referral closure and Discharge continue around the same axes for both clinics."
+        "evidence": "Both traces use the same progression around the plot, with Appointment access next to Intake, Intake next to Assessment, and Referral closure next to Discharge."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "The chart has six criteria and each name has its own space around the hexagon."
+        "evidence": "There are six spokes, and each name has its own space, including the two names under the plot."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The bright-blue and dark dashed outlines have open interiors and each remains traceable on the right where they intersect."
+        "evidence": "The bright solid and dark dashed outlines have clear interiors and stay traceable where they meet near Assessment and cross on the right."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "The legend explicitly keys solid blue to North and dashed dark to South, including at the crossing toward Intake."
+        "evidence": "The bright blue North and navy South names match the solid and dashed traces, and their filled and hollow marks are both legible at Assessment."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The title names North's lead on two individual criteria, Follow-up and Referral closure."
+        "evidence": "The title expresses North's lead in two named audit criteria, Follow-up and Referral closure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The criteria appear at their own axis ends, and the North and South names are next to matching line swatches."
+        "evidence": "Individual spoke names sit outside their spokes, and the blue North and navy South labels match the nearby profiles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Follow-up and Referral closure around the grid use the same terms as the bold title."
+        "evidence": "North, Follow-up and Referral closure are written the same way in the headline and the plotting labels apart from capitalization."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels above, below and beside the hexagon are all horizontal."
+        "evidence": "The six criteria and both profile names are set on level baselines."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longer spoke names, Referral closure and Appointment access, fit on one line each."
+        "answer": "n/a",
+        "evidence": "The criterion names are short phrases, and even Appointment access fits on a single line with room to spare."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has spokes and outline profiles rather than horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The criterion names, including Assessment, use sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The six names and both legend entries are written out without abbreviations."
+        "answer": "n/a",
+        "evidence": "This chart uses radial axes and has no horizontal bars to align labels against."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy names in the legend and around the axes contrast with the white surface."
+        "evidence": "The bright blue North name and the very dark navy names are clearly legible on the white background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The prominent top line announces North's lead over the smaller audit context line."
+        "evidence": "A bold navy title beginning North leads appears above the chart and the smaller gray subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The two biggest outward differences in favor of the solid blue profile are on the criteria called out in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The bold main line contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first two words, North leads, identify the profile and its result immediately."
+        "evidence": "The widest gaps with North farther out occur at Follow-up and Referral closure, the two criteria called out above."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The gray subtitle identifies the audit measure, East Wharf clinics, 2025 and the common score range."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The hexagonal exhibit compares clinic scores and is outside the C4 rule."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies care pathway scores and gives no financial measure."
+        "evidence": "The subtitle names the care pathway audit scores, the East Wharf clinics and the year 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and dark gray subtitle sit on a plain white background."
+        "evidence": "The navy heading and medium-dark gray subtitle are both clear against the white field."
       }
     },
     "editorial": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Both profiles share the regularly spaced hexagonal rings and a stated 0 to 100 scale on all spokes."
+        "evidence": "All spokes share the nested hexagonal grid and the common 0 to 100 range called out in the subtitle."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "The two profiles run through the same clockwise progression from Appointment access and Intake through Assessment, Follow-up, Referral closure and Discharge."
+        "evidence": "Both outlines follow the same pathway from access to Intake, Assessment, Follow-up, Referral closure and Discharge."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "There are six spaced-out spoke names, including the separated Referral closure and Discharge above the plot."
+        "evidence": "The six spoke names are well separated, including the longer Appointment access phrase at the right."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The rust and dark paths are outlines with visible interiors, and the dark ring around the coincident Assessment marker preserves both profiles at that point."
+        "evidence": "The rust and nearly black paths are outlines, and their solid and dashed strokes stay visible around each right-side crossing."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "North is identified by a solid rust sample and South by dark dashes, which remain distinguishable on either side of Appointment access."
+        "evidence": "The rust North name matches the solid stroke and the dark South name matches the dashed stroke, with both rust fill and dark ring visible at Assessment."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The headline names leads on Follow-up and Referral closure, the two upper and leftward spoke comparisons it highlights."
+        "evidence": "The title frames the finding around North's scores on Follow-up and Referral closure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Assessment and Intake sit below their own lower spokes, and North and South sit directly beside their matching line samples."
+        "evidence": "North is printed next to its rust outline, South uses the dark dashed profile's color, and each criterion sits by its spoke."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "North in the key and Follow-up and Referral closure on the axes match the title's wording."
+        "evidence": "The same plain terms North, Follow-up and Referral closure appear in the headline and the chart."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The spoke names and legend entries stay horizontal even beside diagonal spokes."
+        "evidence": "All profile names and criterion labels remain horizontal, including Assessment and Intake at the bottom."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest criterion, Appointment access, fits whole to the right of the plot."
+        "answer": "n/a",
+        "evidence": "The criteria use compact terms, with Appointment access fitting fully beside its spoke."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or bar category labels on the radar plot."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The axis labels have plain sans serif strokes, visible in Intake and Discharge."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The exhibit uses North and South and full criteria names, without new shorthand."
+        "answer": "n/a",
+        "evidence": "The plot uses six spokes and contains no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black key and axis names are placed on light cream."
+        "evidence": "The dark brown-black names and the rust North text are clearly legible against the light cream behind them."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold top line about North serves as the title and is separated from the lighter subtitle."
+        "evidence": "The bold dark headline at the upper left is distinct from the lighter subtitle immediately beneath it."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rust North profile is markedly farther from the center than South on Follow-up and Referral closure."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title has seven words, counting the hyphenated term as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "North leads comes first and is followed by the specific score criteria."
+        "evidence": "The rust profile extends substantially beyond the dashed profile on the left and upper-left spokes named in the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle lists care pathway audit scores for East Wharf clinics in 2025 on a common 0 to 100 scale."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure shows two score profiles and no C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measure in the subtitle is a care audit score, and no financial exhibit is present."
+        "evidence": "The subtitle gives the measure as care pathway audit scores, the coverage as East Wharf clinics and the period as 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is nearly black and the subtitle dark brown-gray, both on a light cream background."
+        "evidence": "The nearly black headline and dark taupe subtitle stand out against the light cream slide."
       }
     },
     "midnight": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "The subtitle explicitly states a common scale of 0 to 100 and all spokes reach the same outer hexagon."
+        "evidence": "The six spokes share a single centered grid and the subtitle explicitly states a common scale of 0 to 100."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Both outlines follow the care process clockwise from Appointment access through Intake, Assessment, Follow-up, Referral closure and Discharge."
+        "evidence": "Both outlines put Intake and Assessment next to each other and then proceed clockwise to Follow-up, Referral closure and Discharge."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "The chart uses six spokes with no adjacent criterion names touching or overlapping."
+        "evidence": "Six names sit around the radar with visible space between each pair, including the two labels at the top."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "No polygon fill obscures the blue and white paths, and both can be followed through the crossings around Appointment access."
+        "evidence": "The blue solid and white dashed outlines are visible through the overlap and can be followed across the two intersections on the right."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "The key names North as solid blue and South as white dashes, with that distinction visible around the whole hexagon."
+        "evidence": "Blue North identifies the solid profile and white South the dashed one, with a white ring around the blue point where they meet at Assessment."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The title makes a claim about Follow-up and Referral closure, both labeled score axes."
+        "evidence": "The headline draws attention to North's lead on the two named scoring criteria."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The light criteria sit just beyond the appropriate spoke ends, and both legend names have adjacent samples."
+        "evidence": "The two profile names match their line colors, and each white criterion name sits outside the corresponding spoke."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The North key and the Follow-up and Referral closure labels match the terms on the headline line."
+        "evidence": "North, Follow-up and Referral closure use the same words on the chart as in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Even the labels for the angled spokes are displayed as horizontal words."
+        "evidence": "The blue and white profile names and all six criteria are written horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Appointment access and Referral closure fit in full with open space before the next label."
+        "answer": "n/a",
+        "evidence": "Even Appointment access and Referral closure are short enough to fit easily at their spokes."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has an outward score grid and line profiles, with no bar labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The light spoke labels use sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The two profile names and every care stage use full words."
+        "answer": "n/a",
+        "evidence": "The exhibit is a radar plot with spoke labels and no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The pale axis words and white key labels are on dark navy outside the plot."
+        "evidence": "The white criteria and South name and the light blue North name all stand out against the dark navy behind them."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white chart title appears at top left above the gray context line."
+        "evidence": "A prominent bold white title heads the chart above its muted blue-gray subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue North markers clearly lead the dashed South profile by the largest gaps on the two spokes named in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title puts North leads before naming the criteria on which it leads."
+        "evidence": "The blue line is substantially outside the white dashed line at Follow-up and Referral closure, as stated in the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the audit score measure, East Wharf clinics, the year 2025 and the common 0 to 100 range."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The diagram charts clinic performance across six axes, outside the C4 title rule."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The displayed scores concern a care pathway and are outside financial reporting."
+        "evidence": "The subtitle identifies care pathway audit scores for the East Wharf clinics in 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white headline and light slate subtitle contrast against the dark navy slide."
+        "evidence": "The near-white headline and light blue-gray subtitle both remain clear on the dark navy field."
       }
     },
     "neutral": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "The same centered rings apply to every criterion and the text states a common scale of 0 to 100."
+        "evidence": "The subtitle states a common scale of 0 to 100, and each spoke runs outward through the same set of grid rings."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Appointment access and Intake are adjacent, with Assessment and Follow-up next, and both profiles use this same arrangement through Referral closure and Discharge."
+        "evidence": "The shared clockwise sequence begins at Appointment access, moves through Intake and Assessment, and ends at Discharge after Follow-up and Referral closure."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "The six axis names are separated around the grid with visible room between neighbors."
+        "evidence": "All six spoke names are separated, including the two longer phrases placed at the upper left and far right."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Both profiles are drawn as outlines, with the dashed line distinguishable from the solid line as they meet around the right side."
+        "evidence": "The profiles are clear-interior outlines, with the blue solid stroke and the black dashes both visible around Appointment access."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "North's blue solid line and South's near-black dashed line are keyed above the chart and retain those styles at intersections."
+        "evidence": "The blue North and black South names match the solid and dashed strokes, and the shared Assessment marker retains a blue center and black ring."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The title singles out scores on Follow-up and Referral closure."
+        "evidence": "The title identifies North's relative lead in Follow-up and Referral closure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Referral closure is above the upper-left spoke and Discharge above the upper-right spoke, with the other criteria similarly placed at their ends."
+        "evidence": "The six criterion names are nearest their own spoke ends, and profile names use their respective stroke colors."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The plot labels use the same North, Follow-up and Referral closure wording as the title."
+        "evidence": "The headline and chart labels share North, Follow-up and Referral closure as their terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All words around the grid and in the legend are level."
+        "evidence": "All text associated with the radar, including labels around diagonal spokes, reads horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Appointment access is shown in full and sits clear of every other category."
+        "answer": "n/a",
+        "evidence": "There is room for every criterion name in full, including the longest, Appointment access."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot contains polygon outlines and spokes, so there are no horizontal bar category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The letters around the radar grid, including in Discharge, are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The image uses fully spelled care criteria and full names North and South."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear in the six-spoke exhibit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark axis terms and legend text are all on white."
+        "evidence": "The rich blue North label and the near-black South and criterion labels stand out on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The title is the prominent dark line above the smaller gray audit description."
+        "evidence": "The bold statement above the smaller gray context line functions as the chart title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "North's solid outline extends well beyond South's dashed outline on Follow-up and Referral closure, matching the title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has seven words and fits on one line."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding starts with North leads and immediately specifies the two areas."
+        "evidence": "The headline's two named criteria correspond to the strongest outward gaps in favor of the solid blue line."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states care pathway audit scores, East Wharf clinics, 2025 and a common scale of 0 to 100."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a two-profile radar chart and the C4 title condition does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is a clinical audit comparison with no financial measures."
+        "evidence": "The subtitle supplies the measure, care pathway audit scores, and places it in East Wharf clinics in 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark gray subtitle are distinct against white."
+        "evidence": "The near-black headline and dark slate-gray subtitle both stand out on the white canvas."
       }
     },
     "technical": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Six equal-radius spokes use one shared hexagonal grid and the subtitle states the common scale is 0 to 100."
+        "evidence": "One set of evenly spaced rings crosses all six spokes, with the subtitle specifying a common 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "The same axes for both lines proceed through Appointment access, Intake, Assessment, Follow-up, Referral closure and Discharge."
+        "evidence": "The two traces share an order that groups the beginning of the pathway at right and bottom and carries Follow-up into Referral closure and Discharge."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "There are six criterion labels, all separated, including Assessment and Intake along the bottom."
+        "evidence": "Six widely spaced criterion names are visible, including Referral closure and Discharge at separate positions above the chart."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The two open outlines remain visible across the grid, with the coincident Assessment point showing a dark rim and blue center."
+        "evidence": "There are two unfilled outlines whose blue solid and navy dashed strokes remain traceable where they intersect."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "The key names solid blue North and dashed navy South, and the dashes can still be followed through the right-side crossings."
+        "evidence": "Blue North names the solid route and navy South the dashed route, with the blue fill and navy ring visible at Assessment."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The title names the lead on follow-up and referral closure as the finding, and those are two individual criteria."
+        "evidence": "The title names the two care pathway criteria where North leads."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Appointment access is aligned with the rightward spoke, and the two legend names are next to their corresponding strokes."
+        "evidence": "The two series names are color-matched to their lines, and each criterion is nearest its own spoke endpoint."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The chart uses North, Follow-up and Referral closure as in the headline."
+        "evidence": "The exhibit and the headline share the names North, Follow-up and Referral closure."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All six criteria and both profile names read horizontally."
+        "evidence": "Profile names and all six criteria use horizontal baselines, including the labels below the diagonal spokes."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No criterion needs shortening, including the fully rendered Appointment access at right."
+        "answer": "n/a",
+        "evidence": "All categories are short enough to fit comfortably in full, including Appointment access at right."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The six radial axes support outline profiles, and the chart has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The criteria and legend entries use sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Technical presentation retains full category names such as Appointment access and introduces no acronym."
+        "answer": "n/a",
+        "evidence": "This chart positions labels around spokes and includes no horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy category and legend names are rendered against a pale blue-gray field."
+        "evidence": "The deep blue North label and dark navy text for South and the criteria are clear against the pale blue-gray background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The prominent bold navy headline above the smaller subtitle identifies the chart."
+        "evidence": "The large bold line at the upper left is visually distinct as the chart title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The solid North profile has especially large leads on the left Follow-up and upper-left Referral closure axes, as stated."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There are seven words in the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The result North leads opens the title before the two care criteria are named."
+        "evidence": "North's blue line runs much farther from the center at Follow-up and Referral closure than South's dashed line, matching the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies care pathway audit scores for East Wharf clinics, 2025, and gives the common scale."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows comparative care scores and has no C4 diagram scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Both profiles describe clinic audit scores, so the financial title rule does not apply."
+        "evidence": "The subtitle specifies care pathway audit scores from East Wharf clinics for 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and dark slate subtitle sit on the pale blue-gray background."
+        "evidence": "The dark navy headline and slate-blue subtitle are clearly legible over the pale blue-gray background."
       }
     }
   }
