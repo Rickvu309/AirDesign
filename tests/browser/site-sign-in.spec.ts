@@ -67,7 +67,7 @@ test("the 6-digit code marks the active box with a dark edge on focus and rings 
       expect(focused.caretColor, `${reducedMotion} ${size.width}px focused caret colour`).toBe("rgb(45, 111, 205)")
 
       await input.pressSequentially("000000")
-      await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible()
+      await expect(page.locator("[data-code-error] [data-failure]")).toBeVisible()
 
       const invalid = await readCodeRings(page)
       expect(invalid.outlineStyle, `${reducedMotion} ${size.width}px invalid outline`).toBe("solid")
@@ -249,7 +249,7 @@ test("the check-email card balances its bottom space without jumping when errors
     expect(initial.bottomSpace, `${size.width}px bottom balance`).toBeLessThanOrEqual(initial.topSpace + 12)
 
     await page.getByLabel("Or enter the 6-digit code").pressSequentially("000000")
-    await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible()
+    await expect(page.locator("[data-code-error] [data-failure]")).toBeVisible()
     const afterCode = await measure()
     expect(
       Math.abs(afterCode.cardHeight - initial.cardHeight),
