@@ -313,7 +313,7 @@ function LimitCard({ resets, edits }: { resets: string | undefined; edits: strin
           href={settingsPaths.usage}
           className={buttonVariants({
             variant: "ghost",
-            className: `${cardButton} focus-visible:ring-2 focus-visible:ring-ring`,
+            className: cardButton,
           })}
         >
           {airaCopy.viewUsage}
