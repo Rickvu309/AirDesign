@@ -1,7 +1,7 @@
 {
   "block": "survival-curve",
-  "definition": "sha256:b3d6b87ed406593c764d536d157dc3738d6cdeef14f232a6dce96b3b1ff165a4",
-  "checklist": "sha256:29928adb3d7fb4a4e4aa42563d2c722301a90f3bccc79a3301192187a87b9be6",
+  "definition": "sha256:12627e9fcd3af71e3f0b026240ecb4dc8661aa40831d20f34a41ee1fedfd5f78",
+  "checklist": "sha256:2e78f5f00b0a558fa355bb25f7ad80d8851f3140183463637a19a9e933bd16d2",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -11,565 +11,493 @@
     "clinical": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Both curves have level runs and vertical drops, with relapse-free percentages plotted against months since randomisation."
+        "evidence": "Both curves descend by horizontal runs and vertical drops, with survival percentages against days since randomization."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Treatment and Control each occupy a row beneath the axis, with counts under all seven time labels from 0 through 36."
+        "evidence": "Standard and test therapy each have a row of seven counts directly under ticks from day 0 to day 90."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The falling curves start at 100%, and the lowest labelled horizontal line is 0%."
+        "evidence": "The falling curves use the full vertical range from 100% to 0%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "Only the two step estimates and keyed censor marks are drawn."
+        "answer": "n/a",
+        "evidence": "The only marks along the steps are censor ticks and there are no uncertainty bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "The Treatment risk row carries the solid swatch and Control the dashed swatch, matching the two curves."
+        "evidence": "The right endpoints are named Standard therapy and Test therapy, matching the two risk row names."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "A short vertical mark labelled Censored appears below the risk rows and matches the ticks on curve plateaus."
+        "evidence": "The note beneath the risk rows says vertical ticks mark censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "The lines stop at 36 months, when 35 treatment and 27 control participants are still at risk."
+        "evidence": "The plot ends at day 90 with 37 standard and 25 test patients still at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Months since randomisation names the time scale and the Number at risk heading and line swatches identify the rows."
+        "evidence": "Standard therapy and Test therapy sit level with the solid and dashed endpoints respectively."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Treatment and Control on the risk rows match the groups named in the headline."
+        "evidence": "The line labels and risk rows repeat standard therapy and test therapy from the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The time and percentage ticks, row names and censor key all read horizontally."
+        "evidence": "Axis ticks, the axis caption, curve names and risk row labels all read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Treatment and Control are short enough to appear in full beside their swatches."
+        "answer": "n/a",
+        "evidence": "Standard therapy and Test therapy are short enough to fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot shows step curves with a risk table underneath."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The group labels use sans serif type on the Canadian trial slide."
+        "answer": "n/a",
+        "evidence": "The group names label curves and risk rows, with no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The chart spells out Months since randomisation, Number at risk and Censored."
+        "evidence": "The group names and days since randomization are written out on the chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy row text and slate percentage ticks contrast against the near-white slide."
+        "evidence": "Dark slate group names, tick values and risk counts are clear on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence above the chart compares relapse-free survival at 36 months."
+        "evidence": "The bold 90-day survival comparison is the headline above the plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title’s 56% for treatment and 39% for control match the solid and dashed endpoints."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 12 words with relapse-free counted as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline immediately gives the 36-month comparison, with trial details in the subtitle."
+        "evidence": "The title gives the 55% versus 38% survival difference shown at the right edge."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies relapse-free survival at Northlake trial sites, Canada, 2022–2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading describes a survival result above a time-to-event chart."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading identifies a relapse-free survival outcome from a trial."
+        "evidence": "The subtitle names Kaplan–Meier overall survival, the US Veterans’ Administration lung cancer trial and its first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and dark slate subtitle contrast with the near-white canvas."
+        "evidence": "The slate subtitle and darker bold title both stand out against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the Veterans’ Administration Lung Cancer Study and the veteran dataset in the R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is printed in dark blue-gray on white."
       }
     },
     "consulting": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "The bright blue and dashed dark curves descend by discrete vertical drops, with percent on the left and months below."
+        "evidence": "The bright blue and navy paths use discrete drops and flat stretches over days since randomization, with survival given in percent."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "The two named rows have a count centered under each month tick, including 71 and 57 under month 24."
+        "evidence": "The two therapy rows are placed below the time axis, with counts vertically aligned to the seven day marks."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The vertical ticks span the full 0%, 25%, 50%, 75% and 100% range."
+        "evidence": "The upper guide reads 100% and the baseline reads 0%, with quarter-scale ticks between."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "The short on-curve ticks match the Censored key and there are no uncertainty bands."
+        "answer": "n/a",
+        "evidence": "There are no interval bars or shaded bands around the two curves."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "A solid line sample labels Treatment and a dashed line sample labels Control in the risk table."
+        "evidence": "The solid and dashed curves end beside the same therapy names used at the left of the risk table."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "A vertical tick beside Censored identifies the isolated ticks on the curves."
+        "evidence": "The line above the source explicitly defines the vertical ticks as censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "At the last time tick, month 36, the risk rows still show 35 and 27."
+        "evidence": "The 90-day column still shows 37 and 25 at risk when the curves end."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The axis caption names the elapsed time and the risk labels and swatches identify each group."
+        "evidence": "Each therapy text label is immediately to the right of its own line endpoint."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The row labels repeat Treatment and Control from the headline."
+        "evidence": "Standard therapy and Test therapy match the treatments named in the main statement."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The percentage and time axes and the risk table use horizontal type."
+        "evidence": "The therapy labels, tick labels and time-axis title are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The group names are short and fully visible."
+        "answer": "n/a",
+        "evidence": "The two therapy names are brief and both fit on one line."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The categories belong to step curves and risk rows."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The Treatment and Control labels are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The data are curves and the list below them is a risk table."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The time and risk labels use fully written words, with standard percent notation on the scale."
+        "evidence": "The end labels and table use the full therapy names, and the time caption spells out days since randomization."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The time and risk labels are near-black and the darker gray percentages contrast with white."
+        "evidence": "The dark navy labels and charcoal percentage ticks are on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large bold treatment-versus-control sentence anchors the top of the exhibit."
+        "evidence": "A bold line above the subtitle gives the 90-day survival comparison."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The two curves end near 56% and 39% at month 36, which are the headline figures."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The single headline uses 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first line gives the endpoint and both group results ahead of the trial setting."
+        "evidence": "The headline's 55% standard and 38% test values match the approximate curve heights at 90 days."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names relapse-free survival, the Northlake sites, Canada and 2022–2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title heads an outcome-over-time survival exhibit."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle refer to clinical outcome percentages."
+        "evidence": "The subtitle identifies overall survival in the US Veterans’ Administration lung cancer trial over the first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Both the nearly black title and dark gray subtitle have high contrast against the light canvas."
+        "evidence": "The bold navy headline and dark gray subtitle stand out on the white slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names both the lung cancer study and its veteran dataset in the R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The bottom source line uses dark gray text on white."
       }
     },
     "editorial": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Both the rust solid line and the darker dashed line consist of horizontal plateaus and abrupt drops across the month axis."
+        "evidence": "Horizontal stretches and vertical drops show the two survival estimates over the day axis."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Under the axis, the two risk rows each put seven counts beneath the 0 to 36 month ticks."
+        "evidence": "The two therapy rows sit below the time ticks, with each count in the corresponding day column."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The percent scale covers 100% at the top down to 0% at the baseline."
+        "evidence": "The left scale runs from 100% at the top down to the 0% baseline."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "The plot shows two step lines with censor marks and no confidence bands or error bars."
+        "answer": "n/a",
+        "evidence": "The cream space around both step curves contains no uncertainty bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "The solid rust swatch in the Treatment row and the dark dashed swatch in the Control row correspond to their curves."
+        "evidence": "The brown solid and dark dashed curves have endpoint names that repeat verbatim in the risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "A small vertical sample tick followed by Censored identifies the marks on level curve segments."
+        "evidence": "The note below the table explains the small vertical ticks as censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "The figure ends at 36 months with risk counts still in the tens for both rows."
+        "evidence": "The final plotted day still has 37 at risk for standard therapy and 25 for test therapy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The axis title defines the month counts, while numbered risk rows are identified with names and line samples."
+        "evidence": "Standard therapy aligns with the upper endpoint and Test therapy with the lower endpoint."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Treatment and Control in the risk key are the same names used in the finding headline."
+        "evidence": "The curve and row labels use the same therapy names as the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The axes, group names and explanatory note are horizontally set."
+        "evidence": "Both endpoint names, the time caption and the risk table read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Treatment and Control are fully visible at the left of their rows."
+        "answer": "n/a",
+        "evidence": "Both treatment categories fit with their full two-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are step curves and numeric risk rows in place of bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The Canadian trial group names are set in sans serif type."
+        "answer": "n/a",
+        "evidence": "The categories belong to survival curves and a count table with no bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The scale uses a percent symbol and the time caption spells out months since randomisation."
+        "evidence": "No therapy or time label has been compressed into initials."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark-brown text and darker axis lettering stand out against light cream."
+        "evidence": "The dark labels and taupe percentage ticks stand out against the warm cream field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold upper line identifies the 36-month survival comparison."
+        "evidence": "The bold estimated 90-day survival statement clearly heads the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The solid curve ends just over 50% and the dashed curve near 39%, agreeing with the headline’s 56% and 39%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline fits within the limit at 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the 36-month endpoint and immediately states the relapse-free shares."
+        "evidence": "The plotted endpoints show the higher survival with standard therapy stated in the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle supplies relapse-free survival, Northlake trial sites in Canada, and 2022–2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading introduces a clinical survival chart."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header describes percentage relapse-free at Northlake trial sites."
+        "evidence": "Kaplan–Meier overall survival, the US trial and the first 90 days appear together in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and brown-gray subtitle are legible on pale cream."
+        "evidence": "Near-black headline text and dark taupe subtitle text contrast with cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source gives the Veterans’ Administration Lung Cancer Study and the veteran dataset within the R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source footer is dark taupe on the light cream field."
       }
     },
     "midnight": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "The solid blue and dashed white lines use horizontal runs broken by vertical declines, with percent on the left and months below."
+        "evidence": "The blue and white estimates descend as stairs on percentage survival and days since randomization axes."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "The Treatment and Control rows keep their seven counts centered under the matching time ticks."
+        "evidence": "Both named therapy rows align their seven light count values beneath the seven day ticks."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The axis ranges from 100% on the top gridline all the way down to 0%."
+        "evidence": "The dark chart includes both the 100% top tick and the 0% bottom tick."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "The only marks beyond the two step estimates are the identified censor ticks."
+        "answer": "n/a",
+        "evidence": "Neither the blue nor the white curve carries interval bars or surrounding bands."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "The risk rows show a solid sample for Treatment and a dashed sample for Control, matching the plot."
+        "evidence": "Endpoint names connect the solid blue and dashed white curves to the matching named rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "The white vertical tick beside Censored matches the isolated white marks cutting across flat segments."
+        "evidence": "A note explicitly says vertical ticks mark censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Both curves end at 36 months with 35 and 27 participants still at risk."
+        "evidence": "At the 90-day stopping point both groups retain dozens at risk, 37 and 25."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The horizontal caption names elapsed months and the line samples and names identify each group’s risk counts."
+        "evidence": "Each near-white therapy name is at the same height as its adjacent curve end."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline’s treatment and control are repeated as the two risk row names."
+        "evidence": "Standard therapy and Test therapy appear in the heading, next to the lines and in the risk table."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white tick text, group names and axis title all read horizontally."
+        "evidence": "The day labels, percentages, curve names and table text are level."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both short group names fit beside their line samples without truncation."
+        "answer": "n/a",
+        "evidence": "Both therapy labels fit on one line without shortening."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The swatches identify line series and the rows contain counts."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Treatment and Control use sans serif type on the Canadian trial slide."
+        "answer": "n/a",
+        "evidence": "The chart has step lines and numbers at risk with no horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The figure writes out the time axis, risk row heading and censor key."
+        "evidence": "The label wording uses complete therapy names and a full time-axis caption."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels and light blue-gray percentages stand out against the navy background."
+        "evidence": "Near-white labels and light slate percentages contrast with the dark navy field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white title compares treatment and control outcomes at 36 months."
+        "evidence": "The prominent white headline gives the estimated 90-day survival comparison."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue solid line and white dashed line end at the headline’s respective 56% and 39% levels."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title states the finding in 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens directly with the follow-up endpoint and the comparison of the two survival shares."
+        "evidence": "The title gives the higher 90-day estimate for the solid standard curve, about 55% versus about 38%."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names relapse-free survival at Northlake trial sites in Canada, 2022–2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading introduces a clinical step-curve chart."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title reports a comparison of trial outcomes in percentages."
+        "evidence": "The subtitle specifies overall survival in percent, the US Veterans’ Administration trial and the first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white title and light blue-gray subtitle contrast strongly with the deep navy slide."
+        "evidence": "White headline and light blue-gray subtitle text are bright against navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The bottom line cites the named study and the veteran dataset in the R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate citation sits on deep navy."
       }
     },
     "neutral": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "The solid and dashed relapse-free curves drop in discrete steps along a horizontal month scale."
+        "evidence": "Both profiles are stair steps with overall survival in percent plotted across days since randomization."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Separate Treatment and Control rows place 188 and 191 under month 0, continuing through 35 and 27 under month 36."
+        "evidence": "There are two labeled rows under the axis and their 0- through 90-day counts line up with the time ticks."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The y-axis marks the full range from 100% down to 0% in 25-point increments."
+        "evidence": "The full 0% to 100% range remains visible even though neither curve reaches zero."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "The two curves have censor marks and no shaded bands or error bars."
+        "answer": "n/a",
+        "evidence": "The plot contains only estimate steps and censor ticks, with no uncertainty display."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid and dashed swatches beside the respective row names match the line treatments above."
+        "evidence": "The two end-labeled therapy names identify exactly the same two groups as the row labels."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "The legend labels a sample vertical tick Censored, matching the marks on horizontal portions of both curves."
+        "evidence": "The note below the risk counts identifies the vertical ticks as censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "The lines stop while the final risk column still shows 35 for treatment and 27 for control."
+        "evidence": "The 90-day endpoint precedes a tiny tail, with 37 standard and 25 test patients at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The axes and subtitle identify elapsed months and relapse-free percentages, and the named risk rows include matching swatches."
+        "evidence": "The name for each therapy is adjacent to its own final step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The two group labels match the headline terms treatment and control."
+        "evidence": "The standard and test therapy terms from the headline carry through to the line and risk labels."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The risk table, censor key and both sets of ticks use horizontal text."
+        "evidence": "All visible label text, including the percentage ticks, runs horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The short group names appear in full beside the swatches."
+        "answer": "n/a",
+        "evidence": "Neither therapy category has a long name that needs shortening."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart is made of two stepped lines and a risk table."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The two trial group labels are sans serif."
+        "answer": "n/a",
+        "evidence": "There are no bars alongside the two risk-table row names."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The labels use fully written terms including Number at risk and Months since randomisation."
+        "evidence": "The technical chart writes both treatment names and the time caption in full."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black row and time labels and dark gray percentage labels contrast with near-white."
+        "evidence": "Nearly black group names and gray percentage ticks are distinct against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The opening bold line identifies the 36-month relapse-free comparison."
+        "evidence": "The bold 90-day finding is clearly set above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 56% and 39% stated in the heading match the solid and dashed endpoints at month 36."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The main headline is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with the endpoint and its treatment and control comparison before any setting details."
+        "evidence": "The 55% and 38% estimates in the headline agree with the two rightmost step heights."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives relapse-free survival, Northlake trial sites, Canada and 2022–2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title heads a survival curve plotting clinical outcomes over time."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Both lines of the header describe clinical relapse-free survival."
+        "evidence": "The subtitle supplies the survival measure, the US Veterans’ Administration trial and the 90-day follow-up window."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is near-black and the subtitle dark gray on the near-white background."
+        "evidence": "The headline is nearly black and the subtitle is dark gray on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer points to a particular lung cancer study and the veteran dataset in R's survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray source text is distinct on the white slide."
       }
     },
     "technical": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Each line is stepped with flat runs and vertical drops on a percentage-by-month grid."
+        "evidence": "The blue and dashed navy survival estimates use step drops, with percentages by days since randomization."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Both named risk rows align counts under the seven ticks, including 123 and 111 under month 12."
+        "evidence": "One count row per therapy sits beneath the axis, with values centered below the appropriate ticks through day 90."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "The vertical scale explicitly extends from the 100% starting line down to the 0% baseline."
+        "evidence": "Vertical labels span 100%, 75%, 50%, 25% and 0%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "The step estimates carry identified censor ticks, with no uncertainty bands or bars."
+        "answer": "n/a",
+        "evidence": "No bands or interval bars accompany either estimate."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "The Treatment swatch is solid and the Control swatch dashed, so their curves and risk rows can be matched by pattern."
+        "evidence": "The solid and dashed endpoints use full names that also label the corresponding risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "A dark vertical tick labelled Censored corresponds to the small isolated vertical marks on the step curves."
+        "evidence": "The line just above the source names the vertical ticks as censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "The right edge stops at month 36 with 35 treatment and 27 control participants at risk."
+        "evidence": "The last displayed risk counts are 37 and 25, and the curves both stop at that 90-day tick."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Months since randomisation describes the horizontal axis and names and swatches identify the two risk rows."
+        "evidence": "Both names sit just after their curve ends, with Standard therapy higher than Test therapy."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The chart uses Treatment and Control on the table exactly as in the headline."
+        "evidence": "The labels retain standard therapy and test therapy as written in the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Percentage ticks, time ticks and all labels beneath the plot are horizontal."
+        "evidence": "The labels on the axes, curves and risk rows all run left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Treatment and Control each fit in full on one line."
+        "answer": "n/a",
+        "evidence": "The treatment names are compact even when written in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The group names label step lines and risk rows."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The group labels use sans serif on the Canadian trial chart."
+        "answer": "n/a",
+        "evidence": "The exhibit consists of curves and a risk table rather than horizontal bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The time, risk and censor labels use complete words."
+        "evidence": "The clinical groups and days since randomization appear in full even in this compact technical rendering."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy risk labels and slate tick labels contrast with pale blue-gray."
+        "evidence": "Navy names and risk counts and slate axis values stand out on pale blue-gray."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold upper-left headline states the treatment and control percentages at month 36."
+        "evidence": "The bold navy 90-day result is identifiable as the title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The solid line ends around 56% and the dashed line around 39%, matching the stated comparison."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The main heading states the comparison in 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening gives the 36-month endpoint and the percentages side by side, ahead of site and date information."
+        "evidence": "The title states the day-90 endpoint comparison visible at approximately 55% and 38%."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names relapse-free survival, Northlake trial sites in Canada and the 2022–2025 period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title describes a clinical outcome shown by survival curves."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header identifies a relapse-free survival comparison at clinical trial sites."
+        "evidence": "The subtitle names the Kaplan–Meier percentage, the US lung cancer trial and the first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is dark navy and the subtitle dark slate on a pale blue-gray slide."
+        "evidence": "Both the navy title and slate subtitle contrast with the pale field."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation names the Veterans’ Administration Lung Cancer Study and its veteran dataset in the survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray footer text is visible on the pale blue-gray background."
       }
     }
   }

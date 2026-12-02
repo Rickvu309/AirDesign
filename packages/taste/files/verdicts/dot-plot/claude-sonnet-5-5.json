@@ -1,719 +1,479 @@
 {
   "block": "dot-plot",
-  "definition": "sha256:a22d485f1f4017de85294f6362d7049669b49ee3b6bfd9b3f5c12c3e429320ac",
-  "checklist": "sha256:726227b9d58f06bd87e1214b1c0f7d5a93c7c7d2eca89bed8a776060d8d36c3a",
+  "definition": "sha256:cc552b652ebadf998825e88fd187b559eb58a1e8e3c55eb1f8fdab6ce16ba1a6",
+  "checklist": "sha256:931732247e3bb532e4bc484a95fb34ef488acab36ff31ce2140a8a3698279dfd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Seven rows, each with one hollow FY21 dot and one filled FY25 dot, same roles on every row."
+        "evidence": "Each of seven rows has one hollow 2019 dot and one filled 2024 dot, same roles every row."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "Every row joins its two dots with a line ending in an arrowhead pointing from FY21 to FY25."
+        "evidence": "Every pair is joined by an arrow running from 2019 to 2024."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "Rows run UK 31, Poland 27, Germany 22, Netherlands 20, France 16, Spain 14, Italy 11: sorted by FY25 value, descending."
+        "evidence": "Rows descend by rise: Brazil 25, India 19, Kenya 15, Argentina 14, Mexico 13, Tunisia 12, Turkey 12."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "A key under the subtitle shows a hollow dot named FY21 and a filled dot named FY25."
+        "evidence": "First row labels the dots 2019 · 26% and 2024 · 51%; hollow versus filled carries on below."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "The scale starts near 6 percent, not zero, and only dots plus a thin arrow are drawn; no bar or stem rises from an axis."
+        "evidence": "Only dots and a connecting arrow between them; nothing rises from an axis."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "The headline and rows compare the FY21 to FY25 gap across seven markets, with Poland's longest arrow highlighted."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars in this chart; values sit outside the dots (FY21 left, FY25 right), all positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns in this chart, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No IBCS variance marks; the arrows carry no label of their own."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; each row prints only its two end values."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive percentages (7% to 31%); nothing negative to format."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Every label is a whole percentage of one or two digits, such as 24% and 31%."
+        "evidence": "Message compares the 2019 to 2024 change across seven countries."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels are near-black (33,43,50) on white, about 14:1."
+        "evidence": "Dark percentage labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Online sales gained share in all seven markets, most in Poland' sits above the chart."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the exhibit shows: every arrow points right and Poland's is longest."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 10 words, under the limit of 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the subject and the finding ('Online sales gained share'), with Poland following."
+        "evidence": "Brazil has the longest arrow (26% to 51%), matching the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Online share of group sales by market, FY21 and FY25, %' gives measure, coverage (group markets) and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names the unit (group sales by market), the measure with unit (online share, %) and the periods FY21 and FY25."
+        "evidence": "Subtitle gives measure, seven countries, 2019 and 2024, percent."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title is near-black on white (about 14:1) and the slate subtitle (76,98,114) measures about 6.4:1."
+        "evidence": "Near-black title and slate subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row is named with its market at the left, and the key names the two kinds of dot."
+        "evidence": "Country names sit left of each row; percentages sit beside their dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Rows say 'United Kingdom', 'Poland' and so on, matching the 'markets' and 'FY21 and FY25' wording in the title and subtitle."
+        "evidence": "Plain country names and years; title and subtitle use consistent influence wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All category and value labels are set horizontally."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name is 'United Kingdom' and it fits on one line, unshortened and clear."
+        "answer": "n/a",
+        "evidence": "Country names are short; no long category name."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names are right-aligned and end at the same x position (about 382)."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only FY21 and FY25, the standard fiscal-year shorthand, appear in the subtitle and key; nothing invented to fit."
+        "evidence": "Country labels beside the horizontal rows are right-aligned to one edge near x=382."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels are near-black on white, about 14:1."
+        "evidence": "Dark country labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Pew Research Center, Global Attitudes Survey, 2024 report, p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey source on white, above 4.5:1."
       }
     },
     "consulting": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Each of seven rows holds exactly one hollow FY21 dot and one filled FY25 dot."
+        "evidence": "One hollow and one filled dot per row, consistent roles."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "A grey line with an arrowhead runs from the FY21 dot to the FY25 dot on every row; Poland's is blue."
+        "evidence": "Arrows join each 2019 dot to its 2024 dot."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "FY25 values fall down the page: 31, 27, 22, 20, 16, 14, 11."
+        "evidence": "Sorted by size of rise, largest (Brazil) to smallest (Turkey)."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "Key row 'FY21' (hollow) and 'FY25' (filled) sits above the rows."
+        "evidence": "Top row says 2019 · 26% and 2024 · 51%."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "Axis starts above zero and the chart draws dots and thin arrows only, no bars or stems."
+        "evidence": "Dots and joining arrows only; no stems from an axis."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "The chart compares the size of the FY21 to FY25 gap across seven markets."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars here; labels sit outside the dots and are all positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No IBCS variance marks are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; only the two end values per row are printed."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive percentages; none negative."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are whole percentages of at most two digits."
+        "evidence": "Compares change between 2019 and 2024 across countries."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels are dark navy (5,28,44) on white, about 17:1."
+        "evidence": "Dark value labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Online sales gained share in all seven markets, most in Poland' is at the top."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states what the arrows show: all markets rose, Poland most."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key finding, online sales gaining share, comes first in the title."
+        "evidence": "Brazil highlighted in blue with the longest arrow."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (online share of group sales), coverage (by market) and period (FY21 and FY25), with the % unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group sales by market, online share in %, FY21 and FY25 are all named in the subtitle."
+        "evidence": "Subtitle has measure, seven countries, 2019 and 2024, percent."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title navy on white about 17:1; grey subtitle (101,101,101) about 5.8:1."
+        "evidence": "Dark navy title and mid grey subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Market names label each row; the key names the dots."
+        "evidence": "Country labels per row and value labels at dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row names and the FY21 and FY25 key match the subtitle's wording."
+        "evidence": "Plain names and years, consistent with title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'United Kingdom' is the longest and fits on one line without shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Market names share a right edge at about x 382."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard FY21 and FY25 abbreviations appear."
+        "evidence": "Country labels right-aligned at a common edge beside the rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels are dark navy on white, about 17:1."
+        "evidence": "Dark labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Pew Research Center Global Attitudes Survey 2024 report p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid grey on white, about 5:1."
       }
     },
     "editorial": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Seven rows, each with one hollow and one filled dot, same roles throughout."
+        "evidence": "Hollow 2019 and filled 2024 dot on every row."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "Brown arrows join FY21 to FY25 on each row, with a rust arrow for Poland."
+        "evidence": "Arrows join the dots from earlier to later."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "Rows descend by FY25 value: 31, 27, 22, 20, 16, 14, 11."
+        "evidence": "Descending by rise from Brazil to Turkey."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "Key above the rows shows hollow FY21 and filled FY25."
+        "evidence": "First row names 2019 · 26% and 2024 · 51%."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "Scale starts above zero; only dots and arrows are drawn, no bars or stems."
+        "evidence": "No bars or stems from an axis."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "The chart compares the FY21 to FY25 gap across seven markets."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars; labels are outside the dots, all positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks are present."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; just the two end values per row."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of one or two digits."
+        "evidence": "Cross-country comparison of change."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels near-black (35,31,28) on cream (251,248,243), about 15:1."
+        "evidence": "Dark labels on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title is set above the chart."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Online sales gained share in all seven markets, most in Poland' matches the arrows shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It leads with online sales gaining share."
+        "evidence": "Brazil row in rust with the longest arrow supports the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, markets and the FY21 and FY25 periods with the % unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+        "evidence": "Subtitle names measure, seven countries, 2019 and 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15:1; the brown-grey subtitle (107,93,82) on cream measures about 6.0:1."
+        "evidence": "Near-black title and warm grey subtitle on cream, about 5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row carries its market name; the key names the dot types."
+        "evidence": "Country names left, values at dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Market names and FY labels match the title and subtitle wording."
+        "evidence": "Plain terms consistent with title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'United Kingdom' fits on one line."
+        "answer": "n/a",
+        "evidence": "Short country names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Market names are right-aligned to one edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard FY21 and FY25 appear."
+        "evidence": "Country labels share a right edge beside the rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels near-black on cream, about 15:1."
+        "evidence": "Dark labels on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Pew Research Center Global Attitudes Survey 2024 report p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, around 4.7:1 or better."
       }
     },
     "midnight": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Each row has one hollow FY21 dot and one filled FY25 dot, on a dark navy slide."
+        "evidence": "One hollow, one filled dot per row."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "Light slate arrows join the two dots on each row; Poland's arrow is bright blue."
+        "evidence": "Light arrows connect 2019 to 2024."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "FY25 values run 31, 27, 22, 20, 16, 14, 11 down the rows."
+        "evidence": "Rows sorted by size of rise, descending."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "Key shows a hollow dot named FY21 and a filled dot named FY25."
+        "evidence": "Top row labelled 2019 · 26% and 2024 · 51%."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "Only dots and thin arrows on an axis that starts above zero; no bars or stems."
+        "evidence": "Only dots and connecting arrows."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "The chart compares FY21 to FY25 gaps across seven markets."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars; labels sit outside the dots, all positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; only end values per row."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of one or two digits."
+        "evidence": "Compares 2019 to 2024 change across countries."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels near-white (244,246,250) on navy (14,22,38), about 16.7:1."
+        "evidence": "White value labels on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white title heads the chart."
+        "evidence": "Bold white title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title says all seven markets gained and Poland most, which the arrows show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding about online sales gaining share is at the start."
+        "evidence": "Blue Brazil arrow is longest, matching headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, market coverage, FY21 and FY25, and the % unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+        "evidence": "Subtitle gives measure, seven countries, 2019 and 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title about 16.7:1; muted blue-grey subtitle (154,166,186) about 7.4:1."
+        "evidence": "White title and light grey subtitle on navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Market names label each row; a key names the dots."
+        "evidence": "Country labels and value labels clearly attached."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row and key wording matches the title and subtitle."
+        "evidence": "Plain wording consistent with title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'United Kingdom' fits on a single line."
+        "answer": "n/a",
+        "evidence": "Short country names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Market names share a right edge at about x 382."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY21 and FY25 are used."
+        "evidence": "Country labels right-aligned to one edge."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels near-white on navy, about 16.7:1."
+        "evidence": "White labels on navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Pew Research Center Global Attitudes Survey 2024 report p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source text on navy, comfortably above 4.5:1."
       }
     },
     "neutral": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Seven rows each carry one hollow and one filled dot in the same roles."
+        "evidence": "Hollow and filled dot per row throughout."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "Dark grey arrows join FY21 to FY25 on every row; Poland's is blue."
+        "evidence": "Arrows join earlier to later dots."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "Rows are sorted by FY25 value, 31 down to 11."
+        "evidence": "Descending by gap from Brazil to Turkey."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "Key beneath the subtitle names hollow FY21 and filled FY25."
+        "evidence": "First row names 2019 · 26% and 2024 · 51%."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "Axis starts above zero and only dots and arrows are drawn, no bars or stems."
+        "evidence": "Dots only with connecting arrows."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "The message compares gaps between FY21 and FY25 across markets."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars; labels are outside the dots and positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; only end values are printed."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of one or two digits."
+        "evidence": "Change compared across rows."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels near-black (22,25,29) on white, about 17.6:1."
+        "evidence": "Dark labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline sits above the subtitle and chart."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline matches what the arrows show: every market rose, Poland most."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key finding opens the headline."
+        "evidence": "Highlighted Brazil arrow is longest."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle covers measure, markets, FY21 and FY25 and the % unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+        "evidence": "Subtitle states measure, seven countries, 2019 and 2024."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 17.6:1; grey subtitle (95,100,107) about 6.0:1."
+        "evidence": "Black title and grey subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Markets are named at each row's left; the key names the dots."
+        "evidence": "Country and value labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is consistent with the title and subtitle."
+        "evidence": "Plain terms consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'United Kingdom' fits unshortened."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Names share a right edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard FY21 and FY25 appear."
+        "evidence": "Country labels share a right edge."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels near-black on white, about 17.6:1."
+        "evidence": "Dark labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Pew Research Center Global Attitudes Survey 2024 report p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white, about 5:1."
       }
     },
     "technical": {
       "dot-two-per-row": {
         "answer": "yes",
-        "evidence": "Each row has exactly one hollow FY21 dot and one filled FY25 dot."
+        "evidence": "Hollow and filled dot on each row."
       },
       "dot-joined-change": {
         "answer": "yes",
-        "evidence": "Navy arrows join FY21 to FY25 on every row; Poland's is a heavier blue."
+        "evidence": "Arrows join 2019 to 2024."
       },
       "dot-order": {
         "answer": "yes",
-        "evidence": "FY25 values descend 31, 27, 22, 20, 16, 14, 11."
+        "evidence": "Sorted by gap descending."
       },
       "dot-named-dots": {
         "answer": "yes",
-        "evidence": "Key above the rows names hollow FY21 and filled FY25."
+        "evidence": "Top row names 2019 · 26% and 2024 · 51%."
       },
       "dot-no-bars-off-zero": {
         "answer": "yes",
-        "evidence": "Axis starts above zero; only dots and arrows are drawn, no bars or stems."
+        "evidence": "Only dots and arrows."
       },
       "dot-range-or-change": {
         "answer": "yes",
-        "evidence": "It compares the FY21 to FY25 gap across markets."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars; labels are outside the dots and positive."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; only end values per row."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of one or two digits."
+        "evidence": "Compares change across countries."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels dark navy (21,30,50) on pale (248,250,255), about 15.9:1."
+        "evidence": "Dark navy labels on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title is at the top."
+        "evidence": "Bold navy title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names the finding the arrows show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding comes first."
+        "evidence": "Blue Brazil arrow longest, matching headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle covers measure, markets, FY21 and FY25 and the % unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+        "evidence": "Subtitle gives measure, seven countries, years, percent."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15.9:1; slate subtitle (70,85,110) about 7.2:1."
+        "evidence": "Navy title and slate subtitle on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Market names label each row; a key names the dots."
+        "evidence": "Country and value labels attached to rows and dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is consistent with the title and subtitle."
+        "evidence": "Plain terms consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'United Kingdom' fits on one line."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Names share a right edge near x 382."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard FY21 and FY25 appear."
+        "evidence": "Country labels right-aligned to one edge."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Category labels dark navy on pale, about 15.9:1."
+        "evidence": "Dark labels on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Pew Research Center Global Attitudes Survey 2024 report p. 23."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white, above 4.5:1."
       }
     }
   }

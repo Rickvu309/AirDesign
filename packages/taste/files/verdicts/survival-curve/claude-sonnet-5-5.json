@@ -1,7 +1,7 @@
 {
   "block": "survival-curve",
-  "definition": "sha256:b3d6b87ed406593c764d536d157dc3738d6cdeef14f232a6dce96b3b1ff165a4",
-  "checklist": "sha256:29928adb3d7fb4a4e4aa42563d2c722301a90f3bccc79a3301192187a87b9be6",
+  "definition": "sha256:12627e9fcd3af71e3f0b026240ecb4dc8661aa40831d20f34a41ee1fedfd5f78",
+  "checklist": "sha256:2e78f5f00b0a558fa355bb25f7ad80d8851f3140183463637a19a9e933bd16d2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -11,565 +11,493 @@
     "clinical": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Both curves are right-angle steps; y axis in % relapse-free, x axis months."
+        "evidence": "Both curves are stair-steps; y axis is survival percent, x axis is days since randomization."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Treatment and Control counts (188...35, 191...27) sit under ticks 0 to 36."
+        "evidence": "Number at risk table under the axis with one row per therapy; each count sits under its 0/15/.../90 tick."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Falling curves on a full 100% to 0% axis."
+        "evidence": "Falling curves on a 0% to 100% axis."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands or bars are drawn, so nothing needs stating."
+        "answer": "n/a",
+        "evidence": "No confidence bands or error bars drawn."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid blue Treatment versus dashed black Control, repeated in the risk table legend."
+        "evidence": "Direct end labels Standard therapy and Test therapy, solid versus dashed lines, same names on risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "Tick marks keyed by 'Censored' at the bottom left."
+        "evidence": "Note under the table: Vertical ticks mark censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Stops at 36 months with 35 and 27 still at risk, not tiny."
+        "evidence": "Plot stops at day 90 with 37 and 25 still at risk, not a tiny remnant."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis, group and risk labels name what they show."
+        "evidence": "End labels sit beside each curve end and axis title says Days since randomization."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Treatment', 'Control' and 'relapse-free' used consistently in title, legend and table."
+        "evidence": "Standard therapy and Test therapy used identically in title, end labels and risk rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Group names are short."
+        "answer": "n/a",
+        "evidence": "Only short group names; no very long category name."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "No invented abbreviations; terms are written out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; grey tick labels above 4.5:1."
+        "evidence": "Dark labels and slate tick labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Bold title above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title gives 56% versus 39% at 36 months, matching curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens 'At 36 months, 56% stayed relapse-free'."
+        "evidence": "Title gives 55% versus 38% at 90 days, matching the curve ends near 55% and about 38 to 39%."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle: relapse-free survival, Northlake trial sites, Canada, 2022-2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle names Kaplan-Meier overall survival, VA lung cancer trial, first 90 days, percent."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white pass AA."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Veterans Administration Lung Cancer Study, veteran dataset in the R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey source text on white, readable above 4.5:1."
       }
     },
     "consulting": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Stepped curves, % on y, months on x."
+        "evidence": "Stair-step curves, survival percent up, days across."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Two rows of counts aligned under each tick."
+        "evidence": "Two risk rows (Standard, Test) with counts aligned under each day tick."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Axis runs 100% to 0%."
+        "evidence": "Axis from 0% to 100%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands drawn."
+        "answer": "n/a",
+        "evidence": "No bands or error bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid bright blue versus dashed black, matched in the risk table."
+        "evidence": "Direct labels, solid blue versus dashed black, named risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "'Censored' key with tick symbol at bottom."
+        "evidence": "Vertical ticks mark censoring note below the table."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Ends at 36 months with 35 and 27 at risk."
+        "evidence": "Ends at day 90 with 37 and 25 at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clearly name groups and axes."
+        "evidence": "Labels next to curve ends and a clear axis title."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Treatment/Control wording consistent."
+        "evidence": "Same therapy names in title, labels and table."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short group names."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; grey ticks about 5:1."
+        "evidence": "Dark navy labels and mid-grey ticks (about #666) on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Bold title present."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "56% versus 39% headline matches curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Time point and key result first."
+        "evidence": "55% versus 38% matches curve endpoints."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle gives measure, trial and first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white pass AA."
+        "evidence": "Dark title, grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Veterans Administration Lung Cancer Study veteran dataset in R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white, about 5:1."
       }
     },
     "editorial": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Stepped rust and black curves, % on y, months on x."
+        "evidence": "Step curves, rust solid and black dashed, percent versus days."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Two count rows under ticks 0 to 36."
+        "evidence": "Per-group risk rows with counts under each tick 0 to 90."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Full 100% to 0% axis."
+        "evidence": "0% to 100% axis."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands drawn."
+        "answer": "n/a",
+        "evidence": "No uncertainty bands drawn."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid rust versus dashed black, with the same line samples in the table."
+        "evidence": "Direct end labels, solid versus dashed, named risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "'Censored' key with tick."
+        "evidence": "Vertical ticks mark censoring note present."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Stops with 35 and 27 still at risk."
+        "evidence": "Stops at day 90 with 37 and 25 at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clear."
+        "evidence": "End labels adjacent to the curves."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent Treatment/Control terms."
+        "evidence": "Same terms across title, labels, table."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names."
+        "answer": "n/a",
+        "evidence": "No very long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "None invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream; warm grey ticks above 4.5:1."
+        "evidence": "Dark labels on cream; warm grey ticks look about 4.7:1 or better."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "56% versus 39% matches curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with time point and result."
+        "evidence": "55% and 38% figures match the curves."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle names measure, trial and first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and warm grey subtitle on cream pass AA."
+        "evidence": "Near-black title; warm grey subtitle on cream readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the VA lung cancer study dataset and R package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, legible and about 4.7:1 or better."
       }
     },
     "midnight": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Stepped curves, % on y, months on x."
+        "evidence": "Stair-step curves with survival percent against days."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Treatment and Control counts under each tick."
+        "evidence": "Two rows of counts aligned under day ticks."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Axis 100% to 0%."
+        "evidence": "0% to 100%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands drawn."
+        "answer": "n/a",
+        "evidence": "No bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid light blue versus dashed white, matched in the table."
+        "evidence": "Direct labels, solid light blue versus dashed white, named risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "'Censored' key with tick symbol."
+        "evidence": "Note: Vertical ticks mark censoring."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Ends with 35 and 27 at risk."
+        "evidence": "Ends at day 90 with 37 and 25 at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clear."
+        "evidence": "End labels beside curves."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent terms."
+        "evidence": "Consistent therapy names."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "None invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light text on dark navy well above 4.5:1."
+        "evidence": "White labels and light grey-blue ticks on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title."
+        "evidence": "Bold white title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "56% versus 39% matches curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Time point and result first."
+        "evidence": "55% versus 38% matches curves."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, sites, Canada, years."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle gives measure, trial, first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey on dark navy pass AA."
+        "evidence": "White title and light grey subtitle on dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names VA Lung Cancer Study and R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy, high contrast."
       }
     },
     "neutral": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Stepped blue and black curves, % on y, months on x."
+        "evidence": "Stepped curves, percent versus days."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Two count rows aligned under ticks."
+        "evidence": "One risk row per group, counts under ticks."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Full 100% to 0% axis."
+        "evidence": "0% to 100%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands drawn."
+        "answer": "n/a",
+        "evidence": "No uncertainty bands."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid blue versus dashed black, same samples in the table."
+        "evidence": "Direct labels, solid blue versus dashed black, named risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "'Censored' key with tick."
+        "evidence": "Censoring note below the table."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Stops with 35 and 27 at risk."
+        "evidence": "Stops at day 90, 37 and 25 still at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clear."
+        "evidence": "Labels next to the curve ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent terms."
+        "evidence": "Same therapy names throughout."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; grey ticks above 4.5:1."
+        "evidence": "Black labels and grey ticks on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "56% versus 39% matches curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Time point and result first."
+        "evidence": "55% versus 38% matches curve ends."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle names measure, trial, first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white pass AA."
+        "evidence": "Black title, grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names VA Lung Cancer Study veteran dataset, R survival package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white, about 5:1."
       }
     },
     "technical": {
       "survival-curve-steps": {
         "answer": "yes",
-        "evidence": "Stepped navy and black curves, % on y, months on x."
+        "evidence": "Stair-step curves with percent and days axes."
       },
       "survival-curve-risk-rows": {
         "answer": "yes",
-        "evidence": "Two count rows under ticks 0 to 36."
+        "evidence": "Risk rows per therapy aligned under each tick."
       },
       "survival-curve-scale": {
         "answer": "yes",
-        "evidence": "Axis 100% to 0%."
+        "evidence": "0% to 100%."
       },
       "survival-curve-uncertainty": {
-        "answer": "yes",
-        "evidence": "No bands drawn."
+        "answer": "n/a",
+        "evidence": "No bands or bars."
       },
       "survival-curve-group-identity": {
         "answer": "yes",
-        "evidence": "Solid navy versus dashed black, matched in the table."
+        "evidence": "Direct labels, solid navy-blue versus dashed dark, named risk rows."
       },
       "survival-curve-censor-key": {
         "answer": "yes",
-        "evidence": "'Censored' key with tick."
+        "evidence": "Vertical ticks mark censoring note present."
       },
       "survival-curve-tail": {
         "answer": "yes",
-        "evidence": "Ends with 35 and 27 still at risk."
+        "evidence": "Ends at day 90 with 37 and 25 at risk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels clear."
+        "evidence": "Labels beside curve ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent terms."
+        "evidence": "Consistent names in title, labels, table."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None used."
+        "evidence": "None invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on near-white above 4.5:1."
+        "evidence": "Dark navy labels and slate ticks on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top."
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "56% versus 39% matches curve ends."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Twelve words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Time point and result first."
+        "evidence": "55% versus 38% matches curves."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, sites, Canada, 2022-2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "evidence": "Subtitle includes measure, trial, first 90 days."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white pass AA."
+        "evidence": "Navy title and slate subtitle on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the VA Lung Cancer Study dataset and R package."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white, above 4.5:1."
       }
     }
   }
