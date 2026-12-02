@@ -11,17 +11,14 @@ import {
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { gridOf, ruledRows, shared } from "./table.js"
 
 const rules = counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
-const tracks = {
-  mode: "grid",
-  columns: [{ fr: 1 }, { fr: "{layout.region.findingsAndImplications.gutterShare}" }, { fr: 1 }],
-  rows: ["hug"],
-  gap: 0,
-  padding: flat,
-} as const
+const tracks = gridOf(shared([1, "{layout.region.findingsAndImplications.gutterShare}", 1]), 0, (kind) =>
+  kind === "head" ? { ...flat, b: "{space.150}" } : flat,
+)
 
 type Pair = Item<"finding" | "implication">
 
@@ -113,39 +110,42 @@ export const findingsAndImplications = defineBlock({
       },
       children: [kit.part("label", { name: `${name} heading`, text: words.trim(), size: "small" })],
     })
-    const rows = pairs.map(({ finding, implication }, at): Child => {
+    const cells = pairs.map(({ finding, implication }, at): readonly Child[] => {
       const key = keys[at]!
-      return kit.part(
-        "row",
-        { name: `Pair: ${key}`, rule: "none" },
+      return [
         {
-          sizing: { w: "fill", h: "hug" },
-          layout: tracks,
-          children: [
-            {
-              type: "frame",
-              name: `Found: ${key}`,
-              props: {
-                cell: { row: 0, col: 0 },
-                sizing: { w: "fill", h: "fill" },
-                layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-              },
-              children: [kit.part("note", { name: `Finding: ${key}`, text: finding.trim() })],
-            },
-            kit.part(
-              "card",
-              { name: `Means: ${key}` },
-              {
-                cell: { row: 0, col: 2 },
-                sizing: { w: "fill", h: "fill" },
-                layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-                children: [meaningOf(kit, key, implication, marker)],
-              },
-            ),
-            kit.part("arrow", { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}`, ends: "clear" }),
-          ],
+          type: "frame",
+          name: `Found: ${key}`,
+          props: {
+            cell: { row: 0, col: 0 },
+            sizing: { w: "fill", h: "fill" },
+            layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
+          },
+          children: [kit.part("note", { name: `Finding: ${key}`, text: finding.trim() })],
         },
-      )
+        kit.part(
+          "card",
+          { name: `Means: ${key}` },
+          {
+            cell: { row: 0, col: 2 },
+            sizing: { w: "fill", h: "fill" },
+            layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
+            children: [meaningOf(kit, key, implication, marker)],
+          },
+        ),
+      ]
+    })
+    const [header, ...rows] = ruledRows(kit, {
+      header: [heading("Found", found, 0), heading("Means", means, 2)],
+      body: cells,
+      rowNames: keys.map((key) => `Pair: ${key}`),
+      total: false,
+      grid: tracks,
+      separator: "space",
+      arrow: (at) => {
+        const key = keys[at]!
+        return { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}` }
+      },
     })
     return {
       type: "frame",
@@ -156,15 +156,7 @@ export const findingsAndImplications = defineBlock({
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
-        kit.part(
-          "header-row",
-          { name: "Header" },
-          {
-            sizing: { w: "fill", h: "hug" },
-            layout: { ...tracks, padding: { ...flat, b: "{space.150}" } },
-            children: [heading("Found", found, 0), heading("Means", means, 2)],
-          },
-        ),
+        header,
         {
           type: "frame",
           name: "Pairs",

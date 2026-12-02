@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, type Item, items, keysOf } from "../block-p
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { gridOf, ruledRows, shared } from "./table.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
@@ -21,13 +22,9 @@ type State = Extract<Column, "before" | "after">
 
 const columnOf = (column: Column) => tracks.findIndex((track) => track.column === column)
 
-const paired = {
-  mode: "grid",
-  columns: tracks.map(({ fr }) => ({ fr })),
-  rows: ["hug"],
-  gap: "{inset.text}",
-  padding: flat,
-} as const
+const paired = gridOf(shared(tracks.map(({ fr }) => fr)), "{inset.text}", (kind) =>
+  kind === "head" ? { ...flat, b: "{space.150}" } : flat,
+)
 
 const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: flat, align: "top-left" }) as const
 const held = { mode: "column", gap: "{gap.related}", padding: inside, align: "top-left" } as const
@@ -86,23 +83,17 @@ function panelOf(kit: Kit, name: string, state: State, content: readonly Child[]
   )
 }
 
-function rowOf(
+function cellsOf(
   kit: Kit,
   { name, before, after, change }: Item<"name" | "before" | "after" | "change">,
   key: string,
-): LayoutFrame {
-  return {
-    type: "frame",
-    name: key,
-    props: { sizing: { w: "fill", h: "hug" }, layout: paired },
-    children: [
-      besideOf(`${key} aspect`, "aspect", [kit.part("cell", { name: "Name", text: name.trim(), weight: "bold" })]),
-      panelOf(kit, key, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
-      panelOf(kit, key, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
-      changeOf(kit, key, change),
-      kit.part("arrow", { name: `${key} arrow`, from: `${key} before`, to: `${key} after`, ends: "clear" }),
-    ],
-  }
+): readonly Child[] {
+  return [
+    besideOf(`${key} aspect`, "aspect", [kit.part("cell", { name: "Name", text: name.trim(), weight: "bold" })]),
+    panelOf(kit, key, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
+    panelOf(kit, key, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
+    changeOf(kit, key, change),
+  ]
 }
 
 export const beforeAndAfter = defineBlock({
@@ -165,6 +156,22 @@ export const beforeAndAfter = defineBlock({
         `before-and-after: aspect ${String(blank + 1)} has no name. Name the aspect the row compares.`,
       )
     const keys = keysOf(names, (at) => `Aspect ${String(at + 1)}`, ["Header", "Rows"])
+    const [header, ...rows] = ruledRows(kit, {
+      header: [
+        headingOf(kit, "Before", earlier),
+        headingOf(kit, "After", later),
+        ...(aspects.some((aspect) => aspect.change.trim() !== "") ? [headingOf(kit, "Change", change)] : []),
+      ],
+      body: aspects.map((aspect, at) => cellsOf(kit, aspect, keys[at]!)),
+      rowNames: keys,
+      total: false,
+      grid: paired,
+      separator: "space",
+      arrow: (at) => {
+        const key = keys[at]!
+        return { name: `${key} arrow`, from: `${key} before`, to: `${key} after` }
+      },
+    })
     return {
       type: "frame",
       name: "Before and after",
@@ -174,24 +181,12 @@ export const beforeAndAfter = defineBlock({
         layout: stacked("{gap.group}"),
       },
       children: [
-        kit.part(
-          "header-row",
-          { name: "Header" },
-          {
-            sizing: { w: "fill", h: "hug" },
-            layout: { ...paired, padding: { ...flat, b: "{space.150}" } },
-            children: [
-              headingOf(kit, "Before", earlier),
-              headingOf(kit, "After", later),
-              ...(aspects.some((aspect) => aspect.change.trim() !== "") ? [headingOf(kit, "Change", change)] : []),
-            ],
-          },
-        ),
+        header,
         {
           type: "frame",
           name: "Rows",
           props: { sizing: { w: "fill", h: "hug" }, layout: stacked("{space.150}") },
-          children: aspects.map((aspect, at) => rowOf(kit, aspect, keys[at]!)),
+          children: rows,
         },
       ],
     }
