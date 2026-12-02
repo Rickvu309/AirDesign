@@ -1,24 +1,11 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  gridMost,
-  list,
-  picture,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, gridMost, list, picture, records, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, answerOf } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 import { numberColumn } from "./table-values.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6 }),
-  nameShare: 0.195,
-})
+const rules = counts({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const words = { has: "Yes", partly: "Partly", lacks: "No", unknown: "Not known" } as const
@@ -40,7 +27,7 @@ export const competitorGrid = defineBlock({
   guidance:
     "One row per competitor, the header row first with the attributes as columns: two to six attributes that mix figures, yes or no, and short words. Put our company first and set focus to its name, so its row is the only one set apart; order the rest by size or by the attribute the title argues about. A column of yes, partly and no draws marks the key spells out. Leave a cell empty where the answer is not known and it reads as a dash the key explains; write n/a where the attribute does not apply. Give a competitor's logo in logos to show it instead of its name. One figure per player goes to the ranking table, many yes-or-no features to the feature matrix.",
   layout: "grid",
-  minimum: blockRules({ w: 928 }),
+  minimum: { w: "{sizing.competitorGrid.minimum.w}" },
   props: {
     rows: list(
       list(text(""), [], gridMost.columns),
@@ -154,7 +141,8 @@ export const competitorGrid = defineBlock({
       ...row.map((said, column) => holder(column, "body", [column === 0 ? nameOf(said) : entry(said, column)])),
     ]
     const players = body.map(player)
-    const nameColumn = (attributes * rules.nameShare) / (1 - rules.nameShare)
+    const nameShare = kit.number("{layout.region.competitorGrid.nameShare}")
+    const nameColumn = (attributes * nameShare) / (1 - nameShare)
     const grid = gridOf(shared([nameColumn, ...header.slice(1).map(() => 1)]), 0, underRule)
     return {
       type: "frame",

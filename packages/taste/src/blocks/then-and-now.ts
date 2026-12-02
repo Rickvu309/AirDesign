@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 3, aspects: 5 }), gutter: 0.2 })
+const rules = counts({ fewest: 2, most: 3, aspects: 5 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const none = "None"
 const quoted = (said: string) => JSON.stringify(said)
@@ -36,7 +36,7 @@ export const thenAndNow = defineBlock({
   guidance:
     "Two or three generations of the same subject, the earliest first and today's last, each with its name and its date or period. Give each aspect a row with one text per generation, in the generations' order, so every point has its counterpart; an empty text reads None. Give each later generation its change, what changed since the one before, in one line; the block writes it under that generation, with an arrow between neighbours. A planned future state goes to before and after; dated eras beyond three go to the timeline.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.thenAndNow.minimum.w}" },
   props: {
     generations: items(
       ["name", "date", "change"],
@@ -107,7 +107,13 @@ export const thenAndNow = defineBlock({
             },
           ]),
     ]
-    return cardColumns(kit, { name: "Then and now", keys, rows, gutter: rules.gutter, joined: true })
+    return cardColumns(kit, {
+      name: "Then and now",
+      keys,
+      rows,
+      gutter: kit.number("{layout.region.thenAndNow.gutterShare}"),
+      joined: true,
+    })
   },
   advice: "Keep the aspects that changed, or set them as shared rows across the generations on a table.",
 })

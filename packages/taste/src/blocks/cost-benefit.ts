@@ -1,9 +1,10 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, list, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, list, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ mostLines: 5 }), operatorShare: 0.52 })
+const rules = counts({ mostLines: 5 })
+const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const money = /^([^\d−-]*)(\d[\d,]*(?:\.(\d+))?)(\D*)$/u
 const between = /\s+(?:to|–)\s+/u
@@ -44,10 +45,7 @@ function rangeOf(line: Line, unit: Unit): readonly [number, number] | undefined 
   return [ends[0]!.value, ends[1]!.value]
 }
 
-const pitch = 1 + rules.operatorShare
-
-function plotted(kit: Kit, { key, value, said, tone }: Slot, at: number): readonly Child[] {
-  const left = at * pitch
+function plotted(kit: Kit, { key, value, said, tone }: Slot, left: number): readonly Child[] {
   return [
     ...(value === 0
       ? []
@@ -102,7 +100,7 @@ export const costBenefit = defineBlock({
   guidance:
     'Give the benefits and the costs, each with its amount in one unit, such as £12.4m, and its range as "£10.1m to £14.6m" when the figures are estimates. The block draws every amount on one scale from one zero line, works out the net and sets it apart. State the period, price year and discount rate in basis, and name anything that matters but was not put in money in unvalued: it is written, never drawn as zero. Up to five money lines; sum the small ones into Other costs or Other benefits. Many steps from a start to an end go to the waterfall; several options with costs and benefits to the options table.',
   layout: "plot",
-  minimum: blockRules({ w: 760 }),
+  minimum: { w: "{sizing.costBenefit.minimum.w}" },
   props: {
     benefits: items(["name", "amount", "range"], [{ name: "Benefits", amount: "£12.4m", range: "£10.1m to £14.6m" }], {
       min: 1,
@@ -208,7 +206,9 @@ export const costBenefit = defineBlock({
       .slice(1)
       .map((_, at) => (at + 1 === slots.length - 1 ? "=" : at + 1 >= benefits.length ? minus : "+"))
     const scale = { min: Math.min(0, net), max: Math.max(0, ...slots.map(({ value }) => value)) }
-    const columns = slots.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : [{ fr: rules.operatorShare }, { fr: 1 }]))
+    const operatorShare = kit.number(operatorTrack.fr)
+    const pitch = 1 + operatorShare
+    const columns = slots.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : [operatorTrack, { fr: 1 }]))
     return {
       type: "frame",
       name: "Cost benefit",
@@ -235,18 +235,18 @@ export const costBenefit = defineBlock({
                 sizing: { w: "fill", h: "fixed" },
                 layout: {
                   mode: "plot",
-                  x: { kind: "linear", min: 0, max: slots.length * pitch - rules.operatorShare },
+                  x: { kind: "linear", min: 0, max: slots.length * pitch - operatorShare },
                   y: { kind: "linear", min: scale.min, max: scale.max },
                   padding: flat,
                 },
               },
               children: [
-                ...slots.flatMap((slot, at) => plotted(kit, slot, at)),
+                ...slots.flatMap((slot, at) => plotted(kit, slot, at * pitch)),
                 ...signs.map((sign, at) =>
                   kit.part(
                     "operator",
                     { name: `Operator ${String(at + 1)}`, sign },
-                    { plot: { x: at * pitch + 1 + rules.operatorShare / 2, y: scale.max / 2, align: "center-center" } },
+                    { plot: { x: at * pitch + 1 + operatorShare / 2, y: scale.max / 2, align: "center-center" } },
                   ),
                 ),
                 kit.part(

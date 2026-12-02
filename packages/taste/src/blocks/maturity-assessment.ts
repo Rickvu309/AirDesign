@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, list, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn } from "./scale-track.js"
-import { gridOf, ruledRows } from "./table.js"
+import { type Column, gridOf, ruledRows } from "./table.js"
 
-const rules = blockRules({ ...counts({ least: 2, most: 7, levels: 5 }), nameShare: 2, w: 1216, h: 360 })
+const rules = counts({ least: 2, most: 7, levels: 5 })
 const advice = "Split by capability domain, or use maturity ladder to explain the model."
 const levels = list(
   filled("Level"),
@@ -19,7 +19,7 @@ export const maturityAssessment = defineBlock({
   guidance:
     "Give two to seven capability rows. Current and target are one-based level numbers in text. An empty string records a missing status. Name the assessment model and snapshot period.",
   layout: "grid",
-  minimum: { w: rules.w, h: rules.h },
+  minimum: { w: "{sizing.maturityAssessment.minimum.w}", h: "{sizing.maturityAssessment.minimum.h}" },
   props: {
     title: filled("Release checks have the farthest to go"),
     model: filled("Platform operations maturity model"),
@@ -52,7 +52,10 @@ export const maturityAssessment = defineBlock({
         throw new BlockPropertyError("areas", `maturity-assessment: ${status} must name a level by number`)
       return index
     }
-    const columns = [{ fr: rules.nameShare }, ...levels.map(() => ({ fr: 1 }))]
+    const columns: readonly Column[] = [
+      { fr: "{layout.region.maturityAssessment.nameShare}" },
+      ...levels.map(() => ({ fr: 1 })),
+    ]
     const grid = gridOf(columns, "{space.100}", (kind) =>
       kind === "head" ? flat : { ...flat, t: "{space.100}", b: "{space.100}" },
     )

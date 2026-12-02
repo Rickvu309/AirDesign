@@ -1,4 +1,3 @@
-import { blockRules } from "../block-props.js"
 import { optionsBlock } from "./table.js"
 
 export const optionsTable = optionsBlock({
@@ -6,7 +5,7 @@ export const optionsTable = optionsBlock({
   root: "Options",
   need: "compare",
   purpose: "Recommend one option.",
-  minimum: blockRules({ w: 944 }),
+  minimum: { w: "{sizing.optionsTable.minimum.w}" },
   guidance:
     'Two to five options as columns, the criteria that decide as rows, each entry in the same unit across its row. Start an entry, or each line of it, with + for in favour, − for against, ! for a caveat or = for no difference, and the block draws the mark. An empty entry reads Not assessed; write Not applicable where a criterion does not apply. Set focus to the recommended option, or "" while the decision is open, and keep its unfavourable entries.',
   rows: [

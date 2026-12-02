@@ -1,20 +1,9 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  keysOf,
-  list,
-  reference,
-  text,
-  whole,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, reference, text, whole, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
-const rules = blockRules({ ...counts({ named: 5, points: 7 }), w: 904, namedW: 984, h: 330 })
+const rules = counts({ named: 5, points: 7 })
 const advice = "Use an options table for more choices or a two-by-two for two dimensions."
 const words = list(filled("Level"), [], rules.named, `up to five named levels in order, including the poles. ${advice}`)
 const pointCount = whole(5, rules.points)
@@ -41,7 +30,10 @@ export const tradeOffScale = defineBlock<typeof props>({
   guidance:
     "Name antonym poles on one dimension. Use position as a one-based point number or null for a pending decision. Use 2 to 7 plain or numbered points, or supply 2 to 5 named levels including both poles. With named levels, their first and last entries are the pole labels.",
   layout: "sequence",
-  minimum: ({ levels }) => ({ w: levels.length === 0 ? rules.w : rules.namedW, h: rules.h }),
+  minimum: ({ levels }) => ({
+    w: levels.length === 0 ? "{sizing.tradeOffScale.minimum.w}" : "{sizing.tradeOffScale.minimum.named.w}",
+    h: "{sizing.tradeOffScale.minimum.h}",
+  }),
   props,
   variants: [],
   build: ({ left, right, points, labels, levels, position, selected, rationale }, kit) => {

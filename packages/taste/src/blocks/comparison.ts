@@ -1,4 +1,4 @@
-import { blockRules, focusIn, items, text, keysOf } from "../block-props.js"
+import { focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const comparison = defineBlock({
@@ -7,7 +7,7 @@ export const comparison = defineBlock({
   purpose: "Compare options.",
   guidance: "Use two or three options. For four or more, use a table.",
   layout: "grid",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.comparison.minimum.w}" },
   props: {
     options: items(
       ["heading", "points"],

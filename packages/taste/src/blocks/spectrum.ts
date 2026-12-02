@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -13,7 +13,7 @@ export const spectrum = defineBlock({
   guidance:
     "Name the two opposite ends of one quality in left and right, such as Manual and Automated. Give three to seven positions in order from the left end, each with a short name and a one-line caption; the block spaces them evenly along a thick band and pins each to it. Set focus to the one position to single out, such as where we stand today, and the block marks it Current. Leave a position whose place is not known off the line and name it in the caption under the block. Positions in time go to the timeline, items scored on two criteria to the two-by-two.",
   layout: "sequence",
-  minimum: blockRules({ w: 984 }),
+  minimum: { w: "{sizing.spectrum.minimum.w}" },
   props: {
     left: filled("Manual", "the left end of the scale"),
     right: filled("Automated", "the right end, the opposite of the left end"),

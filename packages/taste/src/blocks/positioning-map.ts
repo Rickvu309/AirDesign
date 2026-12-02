@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import { type Plotted, plotted } from "../plotted-property.js"
@@ -7,7 +7,7 @@ import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { measuresPlot } from "./two-measures.js"
 
-const rules = blockRules({ ...counts({ least: 4, most: 11, slots: 9 }), clearance: 0.12 })
+const rules = counts({ least: 4, most: 11, slots: 9 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 type Known = readonly [name: string, x: number, y: number]
 type Position = { readonly x: number; readonly y: number }
@@ -37,6 +37,7 @@ function markers(groups: ReturnType<typeof positions>, xs: Ticks, ys: Ticks, foc
   const anchors = groups.map(({ x, y }) => ({ x: (x - xs.low) / width, y: (y - ys.low) / height }))
   const steps = Array.from({ length: rules.slots }, (_, i) => i / (rules.slots - 1))
   const slots = steps.flatMap((x) => steps.map((y) => ({ x, y })))
+  const clearance = kit.number("{layout.region.positioningMap.markerClearance}")
   const placed: Position[] = []
   const leaders: Child[] = []
   const dots: Child[] = []
@@ -45,12 +46,11 @@ function markers(groups: ReturnType<typeof positions>, xs: Ticks, ys: Ticks, foc
   for (const [index, { key, x, y, players, number }] of groups.entries()) {
     const anchor = anchors[index]!
     const peers = anchors.filter((_, i) => i !== index)
-    const free = (point: Position) =>
-      [...peers, ...placed].every((other) => separation(point, other) >= rules.clearance)
+    const free = (point: Position) => [...peers, ...placed].every((other) => separation(point, other) >= clearance)
     const label = free(anchor)
       ? anchor
       : (slots
-          .filter((point) => free(point) && separation(point, anchor) >= rules.clearance)
+          .filter((point) => free(point) && separation(point, anchor) >= clearance)
           .toSorted((a, b) => separation(a, anchor) - separation(b, anchor))[0] ?? anchor)
     placed.push(label)
     const emphasis = players.some(([player]) => player === focal) ? "emphasised" : "default"
@@ -83,7 +83,7 @@ export const positioningMap = defineBlock({
   guidance:
     "Give 4 to 11 players from one market and name your offering in focal. Say in source how you measured the two attributes. Give null for a missing score. Players with both scores share an ID at the same position, and the key names everyone.",
   layout: "plot",
-  minimum: blockRules({ w: 1000, h: 600 }),
+  minimum: { w: "{sizing.positioningMap.minimum.w}", h: "{sizing.positioningMap.minimum.h}" },
   props: {
     title: text("Cedar costs least among e-bikes that reach 80 km", titleMeaning),
     subtitle: text("List price and tested range, UK step-through e-bikes, Q3 2026", subtitleMeaning),

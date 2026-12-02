@@ -1,21 +1,11 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  gridMost,
-  keysOf,
-  picture,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, gridMost, keysOf, picture, records, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { ratingLevels } from "../parts/rating.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ most: 3, findings: 2 }), gutter: 0.1 })
+const rules = counts({ most: 3, findings: 2 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function findingsOf(words: string) {
@@ -38,7 +28,7 @@ export const vendorShortlist = defineBlock({
   guidance:
     "Give two or three finalists in the panel's order, preferred first. State the common criteria in the subtitle. Score every finalist on the same 0–4 scale and leave an unknown score empty. Give up to two strengths and two concerns as short lines of evidence per card. Use status for the panel's recommendation or the award decision, naming the stage. Use a comparison table for four or five finalists and weighted scoring for the full criteria breakdown.",
   layout: "grid",
-  minimum: blockRules({ w: 1024, h: 416 }),
+  minimum: { w: "{sizing.vendorShortlist.minimum.w}", h: "{sizing.vendorShortlist.minimum.h}" },
   props: {
     title: text("The panel recommends Fenwick for the payroll pilot", titleMeaning),
     subtitle: text("UK payroll pilot · May 2026 · Accuracy and recovery, 0–4 overall", subtitleMeaning),
@@ -106,7 +96,7 @@ export const vendorShortlist = defineBlock({
     const cards = cardColumns(kit, {
       name: "Finalists",
       keys: keysOf(entries.map(({ name }) => name)),
-      gutter: rules.gutter,
+      gutter: kit.number("{layout.region.vendorShortlist.gutterShare}"),
       joined: false,
       rows: [
         ...(entries.some(({ logo }) => logo !== "")
