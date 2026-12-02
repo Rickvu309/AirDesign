@@ -62,3 +62,34 @@ test("desktop nav tabs keep their widths as the active tab changes with and with
     expect(await widths(), reducedMotion).toEqual(initial)
   }
 })
+
+test("the pricing heading keeps its width when Newsreader arrives", async ({ page }) => {
+  let release = () => {}
+  const font = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(/newsreader-latin-wght-normal\.[^.]+\.woff2$/, async (route) => {
+    await font
+    await route.continue()
+  })
+  const heading = page.locator("#pricing h2")
+  const position = () =>
+    heading.evaluate((element) => ({
+      x: element.getBoundingClientRect().x,
+      width: element.getBoundingClientRect().width,
+    }))
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  let before
+  try {
+    await page.goto(`${site.origin}/#pricing`, { waitUntil: "domcontentloaded" })
+    await expect(heading).toBeInViewport()
+    expect(await page.evaluate(() => document.fonts.check('16px "Newsreader Variable"'))).toBe(false)
+    before = await position()
+  } finally {
+    release()
+  }
+  await page.evaluate(() => document.fonts.ready)
+  expect(await page.evaluate(() => document.fonts.check('16px "Newsreader Variable"'))).toBe(true)
+  expect(await position()).toEqual(before)
+})
