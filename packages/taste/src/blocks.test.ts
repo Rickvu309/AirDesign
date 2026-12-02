@@ -9,6 +9,7 @@ import { partVariablesByName } from "./part-variables.js"
 import type { Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
+import { sampleOf } from "./testing/samples.js"
 import { baseVariables } from "./variables.js"
 
 const wide = formats[0]!.size
@@ -310,8 +311,20 @@ describe("part settings", () => {
     )
   })
 
-  it("defines every part setting a part draws with in every style and format, and no other", () => {
+  it("defines every part setting used to place or draw a part in every style and format, and no other", () => {
     const reached = new Set(named.flatMap(({ names }) => names))
+    for (const definition of definitions) {
+      const kit = kitFor(definition)
+      const observed: Kit = {
+        ...kit,
+        number(reference) {
+          if (reference.startsWith("{part.")) reached.add(reference.slice(1, -1))
+          return kit.number(reference)
+        },
+      }
+      for (const variant of [undefined, ...definition.variants])
+        definition.build(sampleOf(definition.name, variant), observed)
+    }
     for (const key of reached)
       for (const alias of namedIn(baseVariables[key], "")) if (alias.startsWith("part.")) reached.add(alias)
     const drawn = [...reached]

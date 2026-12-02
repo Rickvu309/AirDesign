@@ -142,8 +142,8 @@
   "measures": [
     {
       "id": "column-fill",
-      "what": "Column width as a share of the column pitch",
-      "how": "Divide a column’s width by the distance between neighbouring column left edges. Multiply by 100.",
+      "what": "Column or group width as a share of its pitch",
+      "how": "Divide a column’s width by the distance between neighbouring column left edges. For grouped columns, use each group's total span and the pitch between neighbouring groups. Multiply by 100.",
       "min": 57.1,
       "max": 66.7,
       "unit": "%",

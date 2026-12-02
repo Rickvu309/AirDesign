@@ -42,6 +42,7 @@ export type Rule = {
 export type Measure = {
   readonly id: string
   readonly how: string
+  readonly applicability?: readonly string[]
   readonly min: number
   readonly max: number
   readonly unit: string
@@ -164,9 +165,20 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
   const instead: unknown = card.instead
   if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
     throw new CardError(`${name} instead: name the part rules this card answers instead, as a list of rule ids`)
-  for (const measure of (card.measures ?? []) as readonly Partial<Measure>[])
+  for (const measure of card.measures ?? []) {
     if (!(typeof measure.min === "number" && typeof measure.max === "number" && measure.min <= measure.max))
       throw new CardError(`${name} ${String(measure.id)}: min and max must be numbers with min at most max`)
+    const applicability: unknown = measure.applicability
+    if (
+      applicability !== undefined &&
+      !(
+        Array.isArray(applicability) &&
+        applicability.length > 0 &&
+        applicability.every((variant) => typeof variant === "string" && variantsOf(name).includes(variant))
+      )
+    )
+      throw new CardError(`${name} ${measure.id}: measure applicability must name at least one renderable variant`)
+  }
   return card as Card
 }
 
@@ -334,16 +346,14 @@ export function sheetOf(
   }
 }
 
+export const sheetVariantsOf = (name: string): readonly (string | undefined)[] => [
+  ...new Set([defaultVariantOf(name), ...variantsOf(name)]),
+]
+
 export function sheetsOf(
   name: string,
   all: ReadonlyMap<string, Card> = cards(),
   format = ownCode.format,
 ): readonly Sheet[] {
-  const base = sheetOf(name, all, format)
-  return [
-    base,
-    ...variantsOf(name)
-      .filter((variant) => variant !== base.variant)
-      .map((variant) => sheetOf(name, all, format, variant)),
-  ]
+  return sheetVariantsOf(name).map((variant) => sheetOf(name, all, format, variant))
 }

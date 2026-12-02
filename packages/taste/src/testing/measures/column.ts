@@ -1,12 +1,18 @@
 import type { Layer } from "../layers.js"
 import { itemsOf, spanOf } from "./marks.js"
 
+import { categoryBoxes, seriesMarks } from "./series-marks.js"
+
 const percent = 100
 
-const columnsOf = (layers: readonly Layer[]) =>
-  itemsOf(layers, "Column")
-    .map(({ box }) => box)
-    .toSorted((a, b) => a.x - b.x)
+const columnsOf = (layers: readonly Layer[]) => {
+  const segments = seriesMarks(layers)
+  const columns =
+    segments.length === 0
+      ? itemsOf(layers, "Column").map(({ box }) => box)
+      : [...categoryBoxes(segments, itemsOf(layers, "Name")).values()]
+  return columns.toSorted((a, b) => a.x - b.x)
+}
 
 export const column = {
   "column-fill": (layers: readonly Layer[]) => {
@@ -17,6 +23,8 @@ export const column = {
     const columns = columnsOf(layers)
     if (columns.length === 0) return []
     const run = spanOf(columns, "x", "w")
-    return [(run.to - run.from) / Math.max(...columns.map(({ h }) => h))]
+    return [
+      (run.to - run.from) / Math.max(...[...itemsOf(layers, "Column"), ...seriesMarks(layers)].map(({ box }) => box.h)),
+    ]
   },
 }

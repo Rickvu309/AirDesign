@@ -1,17 +1,23 @@
 import type { Layer } from "../layers.js"
 import { median, itemsOf, spanOf } from "./marks.js"
 
+import { categoryBoxes, seriesMarks } from "./series-marks.js"
+
 const percent = 100
 
 export const bar = {
   "bar-category-fill": (layers: readonly Layer[]) => {
-    const bars = itemsOf(layers, "Bar").map(({ box }) => box)
+    const segments = seriesMarks(layers)
+    const bars =
+      segments.length === 0
+        ? itemsOf(layers, "Bar").map(({ box }) => box)
+        : [...categoryBoxes(segments, itemsOf(layers, "Name")).values()]
     const centres = bars.map(({ y, h }) => y + h / 2).toSorted((a, b) => a - b)
     const pitches = centres.slice(1).map((centre, i) => centre - centres[i]!)
     return bars.length < 2 ? [] : [(median(bars.map(({ h }) => h)) / median(pitches)) * percent]
   },
   "bar-mark-width-share": (layers: readonly Layer[]) => {
-    const marks = itemsOf(layers, "Bar").map(({ box }) => box)
+    const marks = [...itemsOf(layers, "Bar"), ...seriesMarks(layers)].map(({ box }) => box)
     const names = itemsOf(layers, "Name").map(({ box }) => box)
     if (marks.length === 0) return []
     const drawn = spanOf(marks, "x", "w")

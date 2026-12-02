@@ -53,10 +53,13 @@ export const bar = defineBlock({
           suffix,
           orientation: "horizontal",
           mode: variant,
-          groupShare: kit.number(stacked ? "{chart.stackShare}" : "{layout.region.seriesBars.groupShare}"),
-          gapShare: stacked ? 0 : kit.number("{layout.region.seriesBars.innerGapShare}"),
+          groupShare: kit.number(stacked ? "{part.bar.stackShare}" : "{part.bar.groupShare}"),
+          gapShare: stacked ? 0 : kit.number("{part.bar.seriesGapShare}"),
+          preferredPlot: {
+            width: kit.number("{part.bar.seriesPlotWidth}"),
+            minMarkWidth: kit.number("{sizing.bar.minimum.w}"),
+          },
           labelledShare: kit.number("{layout.region.seriesBars.labelledShare}"),
-          maxNameWidth: "{layout.region.barNames.w}",
         },
         kit,
       )

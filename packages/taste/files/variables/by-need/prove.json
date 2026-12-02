@@ -318,7 +318,6 @@
     "sizing.waffle.small": 24,
     "sizing.waterfall.minimum.h": 396,
     "sizing.waterfall.minimum.w": 624,
-    "layout.region.seriesBars.groupShare": 0.76,
     "layout.region.seriesBars.innerGapShare": 0.035,
     "layout.region.seriesBars.scenarioGapShare": 0.018,
     "layout.region.seriesBars.labelledShare": 0.1,
