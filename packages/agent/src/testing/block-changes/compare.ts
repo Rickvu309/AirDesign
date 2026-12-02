@@ -1,3 +1,7 @@
+import { blocks } from "@airdesign/taste"
+
+const positioningMap = blocks().find(({ name }) => name === "positioning-map")!
+
 export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   comparison: {
     options: [
@@ -15,7 +19,10 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
   "peer-strip": {
     benchmark: 94,
   },
-  "positioning-map": { focal: "Hazel" },
+  "positioning-map": {
+    focal: positioningMap.props.focal!.default,
+    subtitle: "2025 EPA estimates for U.S. electric SUVs",
+  },
   "risk-matrix": { period: "five years", zones: "none" },
   "test-result": { treatmentResult: 63.6, interval: [1.1, 3.7] },
   "trade-off-scale": {
