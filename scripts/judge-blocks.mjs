@@ -74,6 +74,15 @@ export const judgeText = (sheets) => `If any file named below is missing, stop a
 
 # Block judge
 
+${sheets
+  .map(
+    ({ block, rules, styles }) =>
+      `- **${block}**: Answer all ${rules.length} ${rules.length === 1 ? "rule" : "rules"} for each of its ${styles.length} ${styles.length === 1 ? "image" : "images"}: ${rules.length} x ${styles.length} answers.`,
+  )
+  .join("\n")}
+
+**Folder total: ${sheets.reduce((total, { rules, styles }) => total + rules.length * styles.length, 0)} answers.**
+
 You check slide images against yes-or-no rules. This folder holds:
 
 - \`images/\`, each a 1920 by 1080 slide that shows one block in one style, named \`<block>-<style>.png\`;
@@ -163,16 +172,26 @@ function record(folder, answersFile, { vendor, model }) {
   const { sheets } = JSON.parse(readFileSync(path.join(folder, "manifest.json"), "utf8"))
   const answers = JSON.parse(readFileSync(answersFile, "utf8"))
   const gaps = sheets.flatMap(({ block, styles, rules }) =>
-    styles.flatMap((style) =>
-      rules.flatMap(({ id }) => {
-        const given = answers[imageOf(block, style)]?.[id]
-        return (given?.answer === "yes" || given?.answer === "no") && typeof given.evidence === "string"
-          ? []
-          : [`${imageOf(block, style)} ${id}`]
-      }),
-    ),
+    styles.flatMap((style) => {
+      const image = imageOf(block, style)
+      const given = answers?.[image] ?? {}
+      const count = Object.keys(given).length
+      const missing = []
+      const invalid = []
+      for (const { id } of rules) {
+        const answer = given[id]
+        if (!Object.hasOwn(given, id)) missing.push(id)
+        else if ((answer?.answer !== "yes" && answer?.answer !== "no") || typeof answer.evidence !== "string")
+          invalid.push(id)
+      }
+      if (count === rules.length && missing.length === 0 && invalid.length === 0) return []
+      const details = [`${image}: expected ${rules.length} answers, got ${count}.`]
+      if (missing.length > 0) details.push(`Missing rule ids: ${missing.join(", ")}.`)
+      if (invalid.length > 0) details.push(`No yes or no with evidence for rule ids: ${invalid.join(", ")}.`)
+      return [details.join(" ")]
+    }),
   )
-  if (gaps.length > 0) return stop(`The answers give no yes or no with evidence for:\n${gaps.join("\n")}`)
+  if (gaps.length > 0) return stop(`Cannot record answers:\n${gaps.join("\n")}`)
   const date = new Date().toISOString().slice(0, 10)
   for (const { block, definition, checklist, styles, rules } of sheets) {
     const verdict = {
