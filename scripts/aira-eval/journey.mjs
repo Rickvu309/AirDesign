@@ -81,9 +81,7 @@ export default async function drive(kit) {
   }
   const chat = await savedChat(kit, deck, 15_000)
   const endedAt = chat.updated
-  const timing = { ...(await page.evaluate(() => window.airaEvalTiming)), endedAt, timedOut }
   const { calls, shots } = await stopWatching()
-  assert(Number.isFinite(timing.sentAt) && timing.endedAt >= timing.sentAt, "The composer did not capture a send")
   const panelText = await panel.locator('[data-role="assistant"]').last().innerText()
   writeFileSync(path.join(dir, "panel.txt"), `${panelText.trim()}\n`)
   writeJson(path.join(dir, "chat.json"), chat)
@@ -96,5 +94,7 @@ export default async function drive(kit) {
   const found = await inspectSlides({ call, deck, before, after, doom, shots })
   await contactSheet(page, found.images, path.join(dir, "contact.png"))
   await page.screenshot({ path: path.join(dir, "editor.png"), animations: "disabled" })
+  const timing = { ...(await page.evaluate(() => window.airaEvalTiming)), endedAt, timedOut }
+  assert(Number.isFinite(timing.sentAt) && endedAt >= timing.sentAt, "The composer did not capture a send")
   writeJson(path.join(dir, "run.json"), { brief: id, sample, requirement, timing, slides: found.slides })
 }

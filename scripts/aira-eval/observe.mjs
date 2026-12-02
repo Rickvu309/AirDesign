@@ -122,13 +122,25 @@ export async function turnLog(kit, email, calls) {
 
 export async function watchVisible(button) {
   await button.evaluate((send) => {
-    const canvas = "[data-slide-box] [data-slide-paint] > div"
+    const paintBox = "[data-slide-paint] > div"
+    const canvas = `[data-slide-box] ${paintBox}`
     const plan = "[data-aira-tasks], [data-aira-run], [data-aira-plan], [data-aira-outline]"
     const visible = (element) => element?.checkVisibility() === true
     const paint = () => {
       const node = document.querySelector(canvas)
       const strip = document.querySelector("[data-slide-list]")
-      return [visible(node) ? node.innerHTML : "", strip?.querySelectorAll("[data-slide-entry]").length ?? 0].join("|")
+      const entries = [...(strip?.querySelectorAll("[data-slide-entry]") ?? [])]
+      const filmstrip = new Map()
+      const bounds = strip?.getBoundingClientRect()
+      for (const entry of entries) {
+        const id = entry.querySelector("[data-thumb-arrival]")?.getAttribute("data-thumb-arrival")
+        const thumb = entry.querySelector(paintBox)
+        const rect = thumb?.getBoundingClientRect()
+        if (id && visible(thumb) && rect.top < bounds.bottom && rect.bottom > bounds.top) {
+          filmstrip.set(id, thumb.innerHTML)
+        }
+      }
+      return { canvas: visible(node) ? node.innerHTML : "", count: entries.length, filmstrip }
     }
     const now = () => performance.timeOrigin + performance.now()
     send.addEventListener(
@@ -143,7 +155,11 @@ export async function watchVisible(button) {
           frame = requestAnimationFrame(() => {
             frame = 0
             const hasPlan = [...document.querySelectorAll(plan)].some(visible)
-            const hasEdit = paint() !== before
+            const after = paint()
+            const hasEdit =
+              after.canvas !== before.canvas ||
+              after.count !== before.count ||
+              [...after.filmstrip].some(([id, html]) => before.filmstrip.has(id) && before.filmstrip.get(id) !== html)
             if (!hasPlan && !hasEdit) return
             result.first = { at: now(), kind: hasPlan ? "plan" : "edit" }
             observer.disconnect()
