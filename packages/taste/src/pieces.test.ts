@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { guides, needs, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
+import { guide, guides, needs, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
 import { pieceFromFile } from "./pieces.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -36,11 +36,15 @@ describe("kit pieces", () => {
     expect(files).toEqual(["cover"])
   })
 
-  it("has every piece a guide names", () => {
-    const named = guides().flatMap((entry) => [...entry.markdown.matchAll(/kit\/([a-z0-9-]+)/g)].map((m) => m[1]))
-    expect(named.length).toBeGreaterThan(0)
-    const known = [...pieces().map((each) => each.name), ...Object.keys(needs)]
-    expect([...new Set(named)].filter((name) => !known.includes(name!))).toEqual([])
+  it("resolves each concrete kit path the guides name", () => {
+    const named = guides().flatMap((entry) =>
+      [...entry.markdown.matchAll(/\bkit\/[a-z0-9-]+(?:\/[a-z0-9-]+)*(?![a-z0-9/-])/g)].map(([path]) => path),
+    )
+    expect(named).toContain("kit/cover")
+    const templates = new Set(pieces().map(({ name }) => `kit/${name}`))
+    for (const path of new Set(named)) {
+      expect(templates.has(path) || guide(path) !== undefined, path).toBe(true)
+    }
   })
 
   it("lists every piece file and opens each one with its size", () => {

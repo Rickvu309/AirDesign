@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { blocks, guide, guides, needs } from "./index.js"
+import { jobMap } from "./blocks/slide-jobs.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
@@ -48,7 +49,7 @@ describe("guides", () => {
       const body = raw.slice(raw.indexOf("\n---\n", 4) + 5).trim()
       expect(guide(each.name)).toEqual(each)
       if (each.name === "kit") {
-        const [before, after] = body.split("{{needs}}")
+        const [before, after] = body.replace("{{jobs}}", jobMap).split("{{needs}}")
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
         for (const [need, when] of Object.entries(needs)) expect(each.markdown).toContain(needLine(need, when))
@@ -101,12 +102,15 @@ describe("guides", () => {
         const bytes = readFileSync(path.join(filesDir, each.name, file.path))
         if (each.name === "kit" && file.path === "SKILL.md") {
           expect(new TextDecoder().decode(file.bytes)).toBe(
-            bytes.toString().replace(
-              "{{needs}}",
-              Object.entries(needs)
-                .map(([need, when]) => needLine(need, when))
-                .join("\n"),
-            ),
+            bytes
+              .toString()
+              .replace("{{jobs}}", jobMap)
+              .replace(
+                "{{needs}}",
+                Object.entries(needs)
+                  .map(([need, when]) => needLine(need, when))
+                  .join("\n"),
+              ),
           )
         } else expect(file.bytes).toEqual(new Uint8Array(bytes))
         expect(file.size).toBe(file.bytes.byteLength)
@@ -138,12 +142,18 @@ describe("guides", () => {
       expect(guide(name), name).toBeUndefined()
   })
 
-  it("sends the agent from picking a style to reading its design text", () => {
-    const styleLine = guide("slides")
-      ?.markdown.split("\n")
-      .find((line) => line.includes("variables("))
-    expect(styleLine).toContain("variables({ style, variant })")
-    expect(styleLine).toContain("airdesign_get_style {name: <style>}")
+  it("reads the style and the outline before building slides", () => {
+    const markdown = (guide("slides")?.markdown ?? "").replace(/[ \t]+/g, " ")
+    const steps = [
+      "airdesign_get_style {name: <style>}",
+      "Action title | Evidence | Slide job",
+      "Read the titles in order.",
+      "variables({ style, variant })",
+      'airdesign_read_skill({ name: "kit/jobs/<job>" })',
+    ]
+    const positions = steps.map((step) => markdown.indexOf(step))
+    expect(positions).not.toContain(-1)
+    expect(positions).toEqual(positions.toSorted((first, second) => first - second))
   })
 
   it("states the title limit without a trigger, in the router and every Headlines pause", () => {

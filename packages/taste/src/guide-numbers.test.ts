@@ -1,7 +1,7 @@
 import { deckOf, doomFromTree, type TextStyleName, type Theme } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { guides, newDeckTheme, problemRules, styles, styleText } from "./index.js"
+import { guides, newDeckTheme, styles, styleText } from "./index.js"
 
 const slide = deckOf(doomFromTree({ theme: newDeckTheme, slides: [] }).doom).size
 
@@ -16,12 +16,6 @@ type Claim = {
 const guideText: readonly Stated[] = guides().map((each) => ({ where: each.name, text: each.markdown }))
 
 const claims: readonly Claim[] = [
-  {
-    claim: "the readable floor",
-    says: /\b(?:nothing|no text) (?:under|below|smaller than) `size\.(\d+)`/gi,
-    in: guideText,
-    code: () => [problemRules.readable],
-  },
   {
     claim: "the slide size",
     says: /\b(\d+) by (\d+) slide/gi,

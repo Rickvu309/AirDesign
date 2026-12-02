@@ -4,7 +4,7 @@ import ts from "typescript-api"
 import { expect, it } from "vitest"
 
 import { verbFields } from "./execute-ops.js"
-import { guides } from "./guides.js"
+import { guide, guides } from "./guides.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 import { testTheme } from "@airdesign/doom/testing"
@@ -97,7 +97,14 @@ it("keeps every guide's tool, operation, input and answer references on the agen
     return returned
   }
 
-  for (const { name, description, markdown } of guides()) {
+  const listed = guides()
+  const kit = listed.find(({ name }) => name === "kit")?.markdown ?? ""
+  const jobs = [...kit.matchAll(/\x60(kit\/jobs\/[a-z-]+)\x60/g)].map(([, name]) => {
+    const job = name === undefined ? undefined : guide(name)
+    if (job === undefined) throw new Error(`Missing guide ${name}`)
+    return job
+  })
+  for (const { name, description, markdown } of [...listed, ...jobs]) {
     const prose = `${description}\n${markdown.replace(/\x60{3}js\n([\s\S]*?)\x60{3}/g, (_, code: string) => {
       checkCalls(code, name, getFields)
       return ""

@@ -51,7 +51,13 @@ async function largestAnswers(): Promise<{
   const decks = memoryDecks(() => suite[0]!.task.deck())
   const skillIndex = await call(decks, "airdesign_read_skill", {})
   for (const { name } of guides()) await call(decks, "airdesign_read_skill", { name })
-  for (const name of [...Object.keys(needs), ...blocks().map((each) => each.name)]) {
+  const library = blocks()
+  const jobs = [...new Set(library.flatMap((block) => block.jobs))]
+  for (const name of [
+    ...Object.keys(needs),
+    ...library.map((each) => each.name),
+    ...jobs.map((job) => `jobs/${job}`),
+  ]) {
     const detail = await call(decks, "airdesign_read_skill", { name: `kit/${name}` })
     skillDetails.push({ name, ok: detail.ok })
   }

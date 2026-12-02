@@ -24,6 +24,7 @@ import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
 import type { Laid, Minimum, Room } from "./define-block.js"
 import { type Need, needs } from "./needs.js"
+import { jobsOf } from "./slide-jobs.js"
 
 const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
@@ -44,6 +45,7 @@ export function blocks(variables: Variables = defaults) {
   return definitions.map(({ name, need, purpose, layout, fills, minimum, minimumOf, forms, props, variants }) => ({
     name,
     need,
+    jobs: jobsOf(name),
     purpose,
     layout,
     ...(fills === undefined ? {} : { fills }),
