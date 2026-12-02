@@ -47,12 +47,12 @@
     },
     {
       "id": "box-plot-whisker",
-      "rule": "Does the figure state whether the whiskers mark extrema or a specified fence convention?",
+      "rule": "Does the figure caption explain what the whisker endpoints represent?",
       "source": {
-        "id": "W3-PROVE-BOX",
-        "section": "NIST gives distinct conventions under Definition and Box plots with fences; AirDesign makes the selected convention explicit"
+        "id": "FIELD-freshwater-science-preparing-figures",
+        "section": "Instructions for specific types of plots / Boxplots"
       },
-      "basis": "convention"
+      "basis": "standard"
     },
     {
       "id": "box-plot-outliers",

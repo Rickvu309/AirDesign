@@ -1,11 +1,12 @@
 import type { Layer } from "../layers.js"
+import { narrowClusterGaps } from "./cluster-gap.js"
 import { median, itemsOf, spanOf } from "./marks.js"
-
 import { categoryBoxes, seriesMarks } from "./series-marks.js"
 
 const percent = 100
 
 export const bar = {
+  "bar-cluster-gap": (layers: readonly Layer[]) => narrowClusterGaps(layers, "horizontal"),
   "bar-category-fill": (layers: readonly Layer[]) => {
     const segments = seriesMarks(layers)
     const bars =

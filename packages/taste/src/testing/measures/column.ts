@@ -1,6 +1,6 @@
 import type { Layer } from "../layers.js"
+import { narrowClusterGaps } from "./cluster-gap.js"
 import { itemsOf, spanOf } from "./marks.js"
-
 import { categoryBoxes, seriesMarks } from "./series-marks.js"
 
 const percent = 100
@@ -15,6 +15,7 @@ const columnsOf = (layers: readonly Layer[]) => {
 }
 
 export const column = {
+  "column-cluster-gap": (layers: readonly Layer[]) => narrowClusterGaps(layers, "vertical"),
   "column-fill": (layers: readonly Layer[]) => {
     const columns = columnsOf(layers)
     return columns.slice(1).map((next, i) => (columns[i]!.w / (next.x - columns[i]!.x)) * percent)
