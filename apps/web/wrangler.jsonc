@@ -24,6 +24,7 @@
       "/account/agents/revoke",
       "/decks/*",
       "/doom/*",
+      "/feedback",
       "/oauth/client",
       "/oauth/approve",
       "/oauth/register",

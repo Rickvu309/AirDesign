@@ -23,6 +23,7 @@ export {
   type ToolCall,
 } from "./aira-turn.js"
 export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
+export { browserApiPaths } from "./browser-api-paths.js"
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"
 export { readCreateDeck } from "./create-wire.js"
@@ -45,7 +46,6 @@ export {
   accountRoutes,
   accountPaths,
   airaRoutes,
-  airaPaths,
   countryHeader,
   forwardSecretHeader,
   signOutPaths,
@@ -98,7 +98,7 @@ export { readExecute } from "./execute-wire.js"
 export { readAppState } from "./read-wire.js"
 export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"
 
-export { mcpRoutes, mcpPaths, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } from "./mcp-routes.js"
+export { mcpRoutes, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } from "./mcp-routes.js"
 
 export { fallbackFont, fontRoutes, resolveFont, servedFontName } from "@airdesign/fonts"
 

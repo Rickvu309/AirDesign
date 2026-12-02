@@ -1,0 +1,18 @@
+import { fontRoutes } from "@airdesign/fonts"
+import { accountPaths, airaPaths, deckPaths, oauthPaths, signInPaths, signOutPaths } from "./deck-routes.js"
+import { doomPaths } from "./doom-wire.js"
+import { feedbackRoute } from "./feedback.js"
+import { mcpPaths } from "./mcp-routes.js"
+
+export const browserApiPaths: readonly string[] = [
+  ...Object.values(fontRoutes).map((route) => route.path),
+  ...accountPaths,
+  ...signInPaths,
+  ...signOutPaths,
+  ...deckPaths,
+  ...doomPaths,
+  ...oauthPaths,
+  ...mcpPaths,
+  ...airaPaths,
+  feedbackRoute.path,
+]
