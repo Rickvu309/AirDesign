@@ -326,19 +326,16 @@ function connected(
       return { ok: false, reason: "nothing" }
     }
     const guarded = step.guarded === true
-    const undone = doom.undo(
-      now,
-      { step: { once: last, author, writes: step.writes, rev: at }, before: step.before },
-      {
-        author,
-        once: nextOnce(),
-        measure: measure(),
-        owned: ownedRevs([...turned.keys(), ...step.onces]),
-        variables: variablesOf,
-        ...(step.run === undefined ? {} : { runUndo: { run: step.run, undone: to === redoSteps } }),
-        ...(guarded ? { readBase: now.rev } : {}),
-      },
-    )
+    const undoable = { step: { once: last, author, writes: step.writes, rev: at }, before: step.before }
+    const undone = doom.undo(now, undoable, {
+      author,
+      once: nextOnce(),
+      measure: measure(),
+      owned: ownedRevs([...turned.keys(), ...step.onces]),
+      variables: variablesOf,
+      ...(step.run === undefined ? {} : { runUndo: { run: step.run, undone: to === redoSteps } }),
+      ...(guarded ? { readBase: now.rev } : {}),
+    })
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
     if (undone.edit.writes.length === 0) {
       from.pop()
@@ -354,7 +351,7 @@ function connected(
       ...(step.run === undefined ? {} : { run: step.run }),
       ...(guarded ? { guarded: true } : {}),
     })
-    remember(turned, pushed.once, pressedOn(server, now, pushed.writes, step.onces))
+    remember(turned, pushed.once, pressedOn(server, now, pushed.writes, step.onces, undoable))
     return { ok: true, once: pushed.once, saved: pushed.saved }
   }
 
@@ -372,18 +369,15 @@ function connected(
     if (edits === undefined || edits.length === 0 || view().runs.get(run)?.undone === true)
       return { ok: false, reason: "nothing" }
     const now = view()
-    const undone = doom.undo(
-      now,
-      { run: edits, started },
-      {
-        author,
-        once: nextOnce(),
-        measure: measure(),
-        owned: ownedRevs(turned.keys()),
-        runUndo: { run, undone: true },
-        variables: variablesOf,
-      },
-    )
+    const undoable = { run: edits, started }
+    const undone = doom.undo(now, undoable, {
+      author,
+      once: nextOnce(),
+      measure: measure(),
+      owned: ownedRevs(turned.keys()),
+      runUndo: { run, undone: true },
+      variables: variablesOf,
+    })
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
     const stays = runUndoStays(edits, undone)
     if (undone.edit.writes.length === 0)
@@ -398,7 +392,7 @@ function connected(
       writes: pushed.writes,
       run,
     })
-    remember(turned, pushed.once, pressedOn(server, now, pushed.writes))
+    remember(turned, pushed.once, pressedOn(server, now, pushed.writes, [], undoable))
     return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
   }
 

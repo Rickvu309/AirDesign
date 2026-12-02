@@ -14,6 +14,7 @@ export type AiraStep =
       readonly name: string
       readonly state: ToolState
       readonly summary?: string
+      readonly redo?: true
       readonly refusal?: string
       readonly bakedLayouts?: readonly string[] | undefined
       readonly fontIssue?: FontIssue

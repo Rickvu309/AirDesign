@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes, readDeckId } from "@airdesign/catalog"
+import { doomRoutes, mcpRoutes, readDeckId } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
+import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -135,6 +136,80 @@ describe("a run's edits and the values each one replaced", () => {
       { once: "other", kept: true },
     ])
   })
+
+  it.each(["compact", "original"])(
+    "undoes a two-year calendar insert from the %s run record",
+    async (record) => {
+      const client = new McpClient({ name: "airdesign-test", version: "0.0.0" })
+      await client.connect(
+        new StreamableHTTPClientTransport(new URL(mcpRoutes.mcp.path, base), {
+          requestInit: { headers: { cookie: owner.cookie } },
+        }),
+      )
+      const call = async (name: string, args: Record<string, unknown>) => {
+        const { structuredContent: answer } = await client.callTool({ name: `airdesign_${name}`, arguments: args })
+        if (typeof answer !== "object" || answer === null || !("ok" in answer) || answer.ok !== true)
+          throw new Error(JSON.stringify(answer))
+        const fields: Record<string, unknown> = { ...answer }
+        return fields
+      }
+      try {
+        const { deck } = await call("execute", { script: 'createDeck({ name: "Board" })' })
+        const blank = await call("execute", { deck, script: 'insert({ kind: "slide" })' })
+        const slide = doom.readNodeId(blank.result)
+        if (slide === undefined) throw new Error("Unable to open the slide")
+        const layers = async () => {
+          const fold = doom.readFold((await post(doomRoutes.open.path, { deck })).fold)
+          if (fold === undefined) throw new Error("Unable to open the deck")
+          return { fold, roots: doom.childrenOf(fold, slide).map(({ id }) => id) }
+        }
+        const before = await layers()
+        const sizes = () => admin.query("select elements, slides from deck.doom where id = $1", [deck])
+        const initialSizes = (await sizes()).rows
+        const years = (
+          [
+            ["2024", 366],
+            ["2025", 365],
+          ] as const
+        ).map(([year, days]) => [year, Array.from({ length: days }, (_, day) => day % 64)])
+        const inserted = await call("execute", {
+          deck,
+          script: `insert({ kind: "block", block: "calendar-heat-map", parent: ${JSON.stringify(slide)}, years: ${JSON.stringify(years)} })`,
+        })
+        const root = doom.readNodeId(inserted.result)
+        if (root === undefined) throw new Error("Unable to open the calendar")
+        const { fold, roots } = await layers()
+        expect(roots).toEqual([...before.roots, root])
+        expect(doom.descendantsOf(fold, root).filter(({ name }) => name?.startsWith("Day: "))).toHaveLength(731)
+
+        if (record === "original") {
+          await admin.query(
+            `update deck.doom_edit set replaced = (
+              select jsonb_agg(jsonb_build_object('node', w -> 'node', 'key', w -> 'prop', 'value', null, 'rev', null))
+              from jsonb_array_elements(edit -> 'writes') as w where w ->> 'prop' <> 'type'
+            ) where deck = $1 and rev = $2`,
+            [deck, fold.rev],
+          )
+        }
+
+        const log = await post(doomRoutes.run.path, { deck, run: inserted.runId })
+        expect(log.ok).toBe(true)
+        expect(doom.bytesOf(JSON.stringify(log))).toBeLessThan(doom.limits.body / 2)
+        await call("undo_run", { deck, runId: inserted.runId })
+        const undone = await layers()
+        expect(undone.roots).toEqual(before.roots)
+        expect([...undone.fold.nodes.keys()]).toEqual([...before.fold.nodes.keys()])
+        expect((await sizes()).rows).toEqual(initialSizes)
+        expect(await post(doomRoutes.since.path, { deck, rev: fold.rev })).toMatchObject({
+          ok: true,
+          edits: [{ writes: [{ node: root, prop: "parent", value: null, blockUndo: "discard" }] }],
+        })
+      } finally {
+        await client.close()
+      }
+    },
+    30_000,
+  )
 })
 
 it("reads a layer's rotation and ancestors as of the start of its run, for the owner alone", async () => {

@@ -48,6 +48,13 @@ export const airaStepWords: Readonly<Record<AgentOp, StepWords | null>> = {
   },
 }
 
+export const airaRedoRunWords: StepWords = {
+  working: "Restoring the run",
+  done: "Restored the run",
+  refused: "Unable to restore the run",
+  stopped: "Stopped restoring the run",
+}
+
 export const airaOtherStepWords: StepWords = {
   working: "Working on the deck",
   done: "Worked on the deck",

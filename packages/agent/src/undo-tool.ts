@@ -1,10 +1,11 @@
-import { readNamedDeck, readRun, runUndoStays, undoStaysNote } from "@airdesign/catalog"
+import { catalog, readNamedDeck, runUndoStays, undoStaysNote } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
 
 import { answered, doomRefused, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost, RunLog, UndoHost } from "./deck-host.js"
 import { deckMeasure } from "./deck-measure.js"
+import { redoDiscardedRun } from "./redo-tool.js"
 
 const nothingLeft = "Unable to undo. Everything it changed was changed or deleted since."
 const undoRefused = "Unable to undo. Something it changed was changed again after its edit."
@@ -69,9 +70,11 @@ function positionNodes(fold: doom.Doom, edits: readonly doom.RunEdit[]): readonl
 export async function undoRunTool(raw: unknown, agent: string, once: string, host: DeckHost): Promise<Answer> {
   const named = readNamedDeck(raw)
   if (!named.ok) return refused(named.refusal)
-  const parsed = readRun(raw)
+  const parsed = catalog.undo_run.read(raw)
   if (!parsed.ok) return refused(parsed.refusal)
-  const result = await host.withUndo(named.deck, (locked) => turnRun(named.deck, parsed.runId, agent, once, locked))
+  const result = await host.withUndo(named.deck, (locked) =>
+    turnRun(named.deck, parsed.runId, agent, once, locked, parsed.redo === true),
+  )
   return "fields" in result ? result : hostRefused(result)
 }
 
@@ -81,11 +84,13 @@ async function turnRun(
   agent: string,
   once: string,
   host: UndoHost,
+  redo: boolean,
 ): Promise<Answer> {
   const opened = await host.open(deck)
   if (!opened.ok) return hostRefused(opened)
   const run = opened.fold.runs.get(runId)
   if (run === undefined || run.agent !== agent) return refused("run-fenced", { rev: opened.rev })
+  if (redo) return redoDiscardedRun(opened, runId, run, once, host)
   const empty = { deck: opened.deck, rev: opened.rev, runId: runId, kept: [], left: [], waiting: [] }
   if (run.undone) return answered(nothingLeft, { ok: false, reason: "nothing", ...empty })
   const logged = await host.run(opened.deck, runId)

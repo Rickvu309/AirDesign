@@ -8,7 +8,7 @@ import { readThemeKey, readThemeValue } from "./theme.js"
 
 export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
-const writeKeys = new Set(["node", "prop", "value", "base"])
+const writeKeys = new Set(["node", "prop", "value", "base", "blockUndo"])
 const required: readonly PropName[] = ["type", "theme", "size"]
 
 const plain = (raw: unknown): Record<string, unknown> | undefined =>
@@ -42,7 +42,17 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   if (key === undefined || !Object.hasOwn(found, "value")) return refuse("shape", node)
   const base = Object.hasOwn(found, "base") ? readRev(found.base) : undefined
   if (Object.hasOwn(found, "base") && base === undefined) return refuse("shape", node, key)
-  const made = { node, prop: key, ...(base === undefined ? {} : { base }) }
+  const blockUndo = found.blockUndo
+  if (Object.hasOwn(found, "blockUndo")) {
+    const valid = blockUndo === "discard" ? found.value === null : blockUndo === "restore" && found.value !== null
+    if (key !== "parent" || !valid) return refuse("shape", node, key)
+  }
+  const made: Omit<Write, "value"> = {
+    node,
+    prop: key,
+    ...(base === undefined ? {} : { base }),
+    ...(blockUndo === "discard" || blockUndo === "restore" ? { blockUndo } : {}),
+  }
   const type = lookup.type(node)
 
   if (key === "type") {

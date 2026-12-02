@@ -23,6 +23,7 @@ import {
   runPositions,
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
+import { readRunRedo } from "./doom-run-redo.js"
 import { keepMedia, storedPixelSize } from "./media.js"
 
 const measureBudget = 2_500
@@ -131,6 +132,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       }
     },
     undoRevs: (deck, agent) => runUndoRevs(client, deck, email, agent),
+    redoWrites: guarded((deck, run, agent) => readRunRedo(client, deck, run, agent)),
   })
   return {
     account: email,

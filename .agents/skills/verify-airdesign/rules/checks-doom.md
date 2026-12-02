@@ -62,9 +62,19 @@ Planted faults, each put in the model and then in the code:
 
 Sync: `specs/doom-runs/covers.json`.
 
+## Block undo
+
+Tab A prepares a compact undo of an untouched calendar. Tab B queues an edit to a cell. If the undo lands first, it removes the whole tree in one revision. A later cell edit is refused, and the editor shows a save notice. If the cell edit lands first, the compact undo is stale. Undo rebuilt on that revision removes untouched layers and keeps the edited cell and its ancestors on the slide.
+
+`NoOrphans`, `EditRemains`, `RefusalIsVisible` and `UndoRemovesUntouchedLayers` hold in six states. Run `pnpm check:specs block-undo`. The `tests/block-undo-replay.test.ts` replay drives all five edges through Doom with one edited cell and one untouched sibling under the same frame. PostgreSQL ordering and ownership are covered by `apps/api/src/doom-deck-discard.test.ts`. Device retry and redo are covered by `packages/live/src/doom-undo-steps.test.ts`. The model represents a save notice as a flag. The browser journey checks the visible notice.
+
+Sync: `specs/block-undo/covers.json`.
+
 ## Structure on Doom
 
 No model: a property test drives the editor's writes. `apps/web/src/editor/children-keep-place.property.test.ts` runs up to eight steps on four layers, each turned 0°, 30°, 90° or 135°: wrap in a group or a frame (`wrapped`), ungroup (`ungrouped`), move any layer or group (`moveWrites`), and the person's undo and redo (`invert` with the device's turned revs, as `turn` in `packages/live/src/doom-deck.ts` does). After each step every layer shows where it showed before, or moved by exactly the move when it or a group holding it moved; an undo or redo leaves the slide holding the same layers as before the step it turns. A second test undoes a run that wrapped two layers, as `undoRun` does: the group is gone and the layers show where they did. This ports structure's `ChildrenKeepPlace`, `LeftChildStaysOut`, `EmptiedGroupHoldsNoLayer` and `RunUndoTurnsBackGroup`.
+
+When an undo removes an untouched block inserted in one edit, `keepInsertedRoots` emits one parent write marked `blockUndo: "discard"` after the standing-layer checks. `landEdit` checks that the whole block still has its original revision before removing it from the fold. The API removes the node rows in the transaction that saves the undo. Keyboard redo reads the tab's pre-undo fold. The run's owner can set `redo: true` on `airdesign_undo_run` to read the original block writes at the revision named by the undo. Both restore the same IDs and values. If another writer deleted its frame, the block stays hidden until the frame comes back. Blocks changed since insertion use the ordinary per-layer inverse. `invert-inserted-block.test.ts` checks undo, redo and a later writer. `apps/api/src/doom-run.test.ts` checks the saved rows and counts for a 731-day calendar undone over MCP with current and older run records. The `calendar-undo` journey checks redo through the same MCP tool for Aira and an outside agent with no open tab, and what the canvas, filmstrip, agent reads, MCP App and PDF show after undo.
 
 Leaves out: auto layout (Shift+A, padding, Remove auto layout), a drag into or out of a group, and the read set and counts of the stored deck (structure's `ReadSetHeld`, `AbsentEditLeavesCounts`, `StructuralRecord`), which have no doom code; a frame's backdrop (`BackdropOnlyInFrame`): a doom frame paints its own fills. The run's undo of a group the person moved since (`PersonMoveKeepsAgentGroup`) differs from the stored deck, which refused it: the doom keeps the group with its layers where the person put it, takes back the rest of the run, and names the group as kept (`invertRun` in `packages/doom/src/invert-run.ts`, held by `invert-run.test.ts`, `doom-undo-run.test.ts` and `tests/browser/editor-agent-undo-kept.spec.ts`).
 

@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { measuredName } from "./spec-seconds.mjs"
 import { knowsMain } from "./checked.mjs"
-import { changedPaths, foldTimings, timingRefusals, timingsCommand } from "./timings.mjs"
+import { changedPaths, firstUnitTimings, foldTimings, timingRefusals, timingsCommand } from "./timings.mjs"
 
 const pdfExport = [
   "apps/web/src/export/print-page.ts",
@@ -104,6 +104,22 @@ try {
     ["feature.ts"],
     "a branch rebased past a landed record change is judged against the fetched main, not a stale origin/main",
   )
+  const base = git(clone, "merge-base", "origin/main", "HEAD").trim()
+  const record = "tests/unit-seconds.json"
+  const added = "tests/new.test.ts"
+  fs.writeFileSync(path.join(clone, added), "")
+  fs.writeFileSync(path.join(clone, record), JSON.stringify({ "a.test.ts": 1, [added]: 215.1 }))
+  git(clone, "add", "-A")
+  const first = firstUnitTimings(clone, base)
+  assert.deepEqual(first, { [added]: 215.1 })
+  assert.deepEqual(timingRefusals(changedPaths(clone), first), [])
+
+  fs.writeFileSync(path.join(clone, record), JSON.stringify({ "a.test.ts": 2, [added]: 215.1 }))
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a changed existing timing still requires a timing-only PR")
+  fs.writeFileSync(path.join(clone, record), JSON.stringify({ "a.test.ts": 1, "feature.ts": 215.1 }))
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a production file cannot be timed as a new unit test")
+  fs.writeFileSync(path.join(clone, record), JSON.stringify({ [added]: 215.1 }))
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "an accompanying record cannot drop an existing timing")
 } finally {
   fs.rmSync(repos, { recursive: true, force: true })
 }

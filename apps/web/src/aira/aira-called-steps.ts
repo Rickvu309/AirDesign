@@ -16,9 +16,14 @@ export function calledSteps(steps: readonly AiraStep[], content: readonly ReplyB
     (block): block is ToolCall => block.type === "tool_use" && block.name !== airaPlanTool.name,
   )
   const summaries = new Map(calls.map((block) => [block.id, stepSummary(block.input.summary)]))
+  const redos = new Set(
+    calls.filter((block) => block.name === "airdesign_undo_run" && block.input.redo === true).map((block) => block.id),
+  )
   const labelled = (step: ToolStep): ToolStep => {
     const summary = summaries.get(step.id)
-    return summary === undefined ? step : { ...step, summary }
+    const redo = redos.has(step.id)
+    if (summary === undefined && !redo) return step
+    return { ...step, ...(summary === undefined ? {} : { summary }), ...(redo ? { redo: true } : {}) }
   }
   const shown = new Set(steps.flatMap((step) => (step.kind === "tool" ? [step.id] : [])))
   const missing = calls

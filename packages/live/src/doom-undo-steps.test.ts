@@ -62,6 +62,66 @@ const textOf = (view: doom.Doom) => (view.nodes.get(title) as { text?: doom.Text
 const parentOf = (view: doom.Doom, node: doom.NodeId) =>
   (view.nodes.get(node) as { parent?: { id: doom.NodeId } | null }).parent?.id
 
+it("rebuilds a compact block undo after a second tab edits a cell", async () => {
+  const shared = memoryDoomRemote(start)
+  let received = () => {}
+  let release = () => {}
+  const held = new Promise<void>((resolve) => {
+    received = resolve
+  })
+  const released = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const mine = await join(
+    {
+      ...shared,
+      edit: async (body) => {
+        if (body.edit.writes.some((write) => write.blockUndo === "discard")) {
+          received()
+          await released
+        }
+        return shared.edit(body)
+      },
+    },
+    "a",
+    "create",
+  )
+  const theirs = await join(shared, "b", "open")
+  const block = id("s:8")
+  const cell = id("s:9")
+  const sibling = id("s:10")
+  expect(
+    mine.push([
+      { node: block, prop: "type", value: "frame" },
+      { node: block, prop: "parent", value: at(slide) },
+      { node: block, prop: "origin", value: { block: "calendar-heat-map", props: {} } },
+      { node: cell, prop: "type", value: "shape" },
+      { node: cell, prop: "parent", value: at(block) },
+      { node: cell, prop: "text", value: words("Original") },
+      { node: sibling, prop: "type", value: "shape" },
+      { node: sibling, prop: "parent", value: at(block) },
+    ]).ok,
+  ).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect(mine.undo().ok).toBe(true)
+  await held
+  try {
+    expect(theirs.push([{ node: cell, prop: "text", value: words("Tab B") }]).ok).toBe(true)
+    expect(await theirs.sync()).toEqual({ ok: true })
+  } finally {
+    release()
+  }
+  expect(await mine.sync()).toEqual({ ok: true })
+  expect(mine.notices()).toEqual([])
+  expect(mine.server().nodes.get(cell)).toMatchObject({ parent: { id: block }, text: { chars: "Tab B" } })
+  expect(doom.onDeck(mine.server().nodes, cell)).toBe(true)
+  expect(mine.server().nodes.get(sibling)).toMatchObject({ parent: null })
+  expect(mine.redo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  expect(mine.server().nodes.get(sibling)).toMatchObject({ parent: { id: block } })
+})
+
 describe("an undo the deck refuses", () => {
   it("keeps its step, so the undo works once the deck allows it", async () => {
     const shared = memoryDoomRemote(start)
