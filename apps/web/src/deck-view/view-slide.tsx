@@ -95,6 +95,7 @@ export function ViewSlide({
     <div
       className={cn("relative overflow-hidden bg-white", onPick !== undefined && "select-none", className)}
       style={{ width, height: Math.round((width * size.h) / size.w) }}
+      data-view-paint={slide}
       data-view-slide={slide}
       data-fonts-pending={painted.ready && painted.fontsReady ? undefined : ""}
       {...(onPick === undefined
@@ -112,6 +113,12 @@ export function ViewSlide({
         width={width}
         assetUrl={assetUrl}
         iconsReady={painted.ready}
+      />
+      <div
+        key={`${slide}:${String(width)}`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        data-view-arrival
       />
       <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
         {hover === undefined ? null : <Outline placed={hover} scale={scale} width={1} data-view-hover="" />}

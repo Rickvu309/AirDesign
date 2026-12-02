@@ -169,7 +169,13 @@ function outlineFade(arrival: Arrival): { readonly delay: number; readonly durat
   return { delay: traceSpark.outline.fadeAt, duration: traceSpark.outline.fade }
 }
 
-export function playArrival(layer: HTMLElement, element: HTMLElement, arrival: Arrival, order: number): Playing {
+export function playArrival(
+  layer: HTMLElement,
+  element: HTMLElement,
+  arrival: Arrival,
+  order: number,
+  screenScale = 1,
+): Playing {
   const delay = Math.min(order * traceSpark.stagger, traceSpark.staggerCap)
   const round = element.dataset.geometry === "ellipse"
   const rect = arrival === "slide" || arrival === "thumb" ? element.getBoundingClientRect() : paintedBox(element)
@@ -182,6 +188,8 @@ export function playArrival(layer: HTMLElement, element: HTMLElement, arrival: A
     height: Math.max(whole.height - 2 * inset, 0),
   }
   const group = document.createElement("div")
+  if (screenScale !== 1)
+    group.style.cssText = `position:absolute;inset:0;transform-origin:0 0;transform:scale(${String(1 / screenScale)})`
   const outline = outlineOf(
     box,
     round,

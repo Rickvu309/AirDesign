@@ -264,18 +264,16 @@
 }
 
 .deck-view [data-view-thumb] {
-  flex: none;
-  width: 56px;
   border-radius: 3px;
 }
 
-.deck-view [data-view-thumb] > [data-slide-card] {
+.deck-view [data-view-thumb] + [data-slide-card] {
   border-radius: 3px;
   box-shadow: 0 0 0 1px var(--deck-view-edge);
   transition: opacity 140ms ease;
 }
 
-.deck-view [data-view-thumb]:not([aria-current="true"]) > [data-slide-card] {
+.deck-view [data-view-thumb]:not([aria-current="true"]) + [data-slide-card] {
   opacity: 0.6;
 }
 
@@ -338,7 +336,7 @@
   transition: box-shadow 180ms ease;
 }
 
-[data-view-tile][aria-current="true"] .deck-view-frame {
+[data-view-tile][aria-current="true"] + .deck-view-lift .deck-view-frame {
   box-shadow:
     0 0 0 2px var(--deck-view-accent),
     var(--deck-view-paper-shadow);
@@ -404,15 +402,15 @@
     background-color: transparent;
   }
 
-  .deck-view [data-view-thumb]:hover > [data-slide-card] {
+  .deck-view [data-view-thumb]:hover + [data-slide-card] {
     opacity: 1;
   }
 
-  .deck-view-board:not([data-panning]) [data-view-tile]:hover .deck-view-frame {
+  .deck-view-board:not([data-panning]) [data-view-tile]:hover + .deck-view-lift .deck-view-frame {
     box-shadow: var(--deck-view-paper-lift);
   }
 
-  .deck-view-board:not([data-panning]) [data-view-tile][aria-current="true"]:hover .deck-view-frame {
+  .deck-view-board:not([data-panning]) [data-view-tile][aria-current="true"]:hover + .deck-view-lift .deck-view-frame {
     box-shadow:
       0 0 0 2px var(--deck-view-accent),
       var(--deck-view-paper-lift);
@@ -474,19 +472,21 @@
 
   .deck-view-island :is([data-slot="button"], a):not([aria-disabled="true"]):active,
   .deck-view-edge:has(:active),
-  .deck-view [data-view-thumb]:active {
+  .deck-view [data-view-thumb]:active + [data-slide-card] {
     transform: scale(0.94);
   }
 
-  .deck-view [data-view-thumb] {
-    transition: transform 140ms var(--ease-out);
+  .deck-view [data-view-thumb] + [data-slide-card] {
+    transition:
+      opacity 140ms ease,
+      transform 140ms var(--ease-out);
   }
 
   .deck-view-lift {
     transition: transform 180ms var(--ease-out);
   }
 
-  .deck-view-board:not([data-panning]) [data-view-tile]:active > .deck-view-lift {
+  .deck-view-board:not([data-panning]) [data-view-tile]:active + .deck-view-lift {
     transform: scale(0.97);
   }
 
@@ -497,7 +497,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .deck-view-board:not([data-panning]) [data-view-tile]:hover:not(:active) > .deck-view-lift {
+    .deck-view-board:not([data-panning]) [data-view-tile]:hover:not(:active) + .deck-view-lift {
       transform: translateY(calc(-2px / var(--grid-scale)));
     }
   }
