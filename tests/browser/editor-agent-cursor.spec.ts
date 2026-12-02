@@ -49,7 +49,10 @@ test("a batch points to a visible ellipse instead of an off-slide layer", async 
     const travel = element.getAnimations().find((animation) => animation.id === "travel")
     const duration = travel?.effect?.getComputedTiming().duration
     if (travel === undefined || typeof duration !== "number") throw new Error("Expected a cursor flight")
+    const drawing = element.getAnimations().find((animation) => animation.id === "draw")
+    if (drawing === undefined) throw new Error("Expected a creation stroke")
     travel.currentTime = duration
+    drawing.currentTime = duration
     return duration
   })
   expect(await shape.evaluate((element) => element.getAnimations()[0]?.effect?.getTiming().delay)).toBe(contact)
@@ -63,6 +66,31 @@ test("a batch points to a visible ellipse instead of an off-slide layer", async 
       }, outline),
     )
     .toBe(true)
+  const ink = canvas.locator("[data-creation-stroke]")
+  await expect(ink).toHaveCount(1)
+  const distance = await ink.evaluate((line, contact) => {
+    if (!(line instanceof SVGPolylineElement)) throw new Error("Expected the painted stroke")
+    const pointer = line.closest("[data-slide-box]")?.querySelector("[data-agent-cursor]")
+    const drawing = pointer?.getAnimations().find((animation) => animation.id === "draw")
+    const paint = line.getAnimations()[0]
+    const duration = drawing?.effect?.getComputedTiming().duration
+    if (
+      drawing === undefined ||
+      pointer === undefined ||
+      pointer === null ||
+      paint === undefined ||
+      typeof duration !== "number"
+    )
+      throw new Error("Expected the cursor to draw the stroke")
+    drawing.currentTime = paint.currentTime = contact + duration / 2
+    const progress = 1 - Number.parseFloat(getComputedStyle(line).strokeDashoffset)
+    const screen = line.getScreenCTM()
+    if (screen === null) throw new Error("Expected the stroke to be on screen")
+    const tip = line.getPointAtLength(progress * line.getTotalLength()).matrixTransform(screen)
+    const cursor = pointer.getBoundingClientRect()
+    return Math.hypot(cursor.x - tip.x, cursor.y - tip.y)
+  }, contact)
+  expect(distance).toBeLessThan(2)
   await page.emulateMedia({ reducedMotion: "reduce" })
   await expect(cursor).not.toHaveAttribute("data-target")
   await expect(ellipse).toHaveCount(0)

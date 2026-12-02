@@ -81,7 +81,9 @@ export function AgentArrival({
     }
     if (pointer === null || target === undefined) return
     const { element, name, trace, landing } = target
-    trace.meet(pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, { clientWidth, clientHeight }))
+    const size = { clientWidth, clientHeight }
+    const stroke = trace.strokeFrom(landing, size)
+    trace.meet(pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, size, stroke), stroke)
     pointed.current = target
     void trace.ended.then(() => {
       if (pointed.current !== target) return
