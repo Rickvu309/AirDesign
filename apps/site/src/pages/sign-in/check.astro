@@ -1,10 +1,26 @@
 ---
 import CheckEmailCard from "../../access/check-email/check-email-card.astro";
+import { pendingEmailKey } from "../../access/pending-sign-in-email";
 import AirdesignMark from "../../site/airdesign-mark.astro";
 import SiteDocument from "../../site/site-document.astro";
 ---
 
 <SiteDocument route="/sign-in/check" top="canvas">
+  <script is:inline slot="head" data-key={pendingEmailKey}>
+    (() => {
+      const key = document.currentScript?.dataset.key;
+      if (!key) return;
+      customElements.define("pending-sign-in-address", class extends HTMLElement {
+        connectedCallback() {
+          try {
+            this.textContent = sessionStorage.getItem(key);
+          } catch {
+            return;
+          }
+        }
+      });
+    })();
+  </script>
   <div class="flex min-h-dvh items-center justify-center edge-inline bg-canvas pt-8 pb-[max(2rem,env(safe-area-inset-bottom,0px))]">
     <main class="w-full max-w-[440px]">
       <div class="flex flex-col items-center">
@@ -33,9 +49,6 @@ import SiteDocument from "../../site/site-document.astro";
   if (pendingEmail === null) {
     location.replace("/sign-in");
   } else {
-    document.querySelectorAll("[data-pending-email]").forEach((element) => {
-      element.textContent = pendingEmail;
-    });
     document.querySelectorAll("[data-six-digit-code]").forEach((entry) => connectSixDigitCodeEntry(entry));
     const sendAgain = document.querySelector<HTMLButtonElement>("[data-send-again]");
     const sendAgainStatus = document.querySelector<HTMLElement>("[data-send-again-status]");

@@ -18,10 +18,10 @@ import { signInCopy } from "../sign-in-copy";
     enterkeyhint="go"
     required
   />
-  <p id="sign-in-error" class="reserved-line mt-1.5 text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" data-sign-in-error>
+  <p id="sign-in-error" class="reserved-line mt-1.5 text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" data-sign-in-error data-reserve={signInCopy.emailFailed} data-reserve-alternate={signInCopy.emailRefused}>
     <span data-failure hidden>{signInCopy.emailFailed}</span>
   </p>
-  <button class="primary-button mt-3 h-11 w-full cursor-pointer rounded-lg text-[length:var(--type-section)]" type="submit"><span data-sign-in-label>Continue with email</span></button>
+  <button class="primary-button mt-3 h-11 w-full cursor-pointer rounded-lg text-[length:var(--type-section)]" type="submit"><span class="w-full text-center" data-sign-in-label>Continue with email</span></button>
   <p class="mt-5 text-center text-[length:var(--type-dense)] leading-[1.31] text-muted-foreground">New email? The same link creates your account.</p>
 </form>
 

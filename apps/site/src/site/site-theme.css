@@ -4,6 +4,10 @@
 @import "@fontsource-variable/newsreader";
 @import "@airdesign/theme/tokens.css";
 
+:root {
+  --font-sans: "Geist Variable", Arial, system-ui, sans-serif;
+}
+
 @custom-variant hover {
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -177,6 +181,7 @@
     padding-inline: 16px;
     color: var(--muted-foreground);
     font-size: 14px;
+    font-weight: 500;
     transition:
       color 150ms ease,
       transform var(--transition-micro);
@@ -188,7 +193,6 @@
     box-shadow:
       0 1px 3px var(--navy-12),
       0 0 0 1px var(--navy-5);
-    font-weight: 500;
   }
 
   .nav-tabs[data-pill-ready] .nav-tab[data-active] {
@@ -218,6 +222,7 @@
   .fit-frame {
     position: relative;
     aspect-ratio: var(--frame-width) / var(--frame-height);
+    overflow: clip;
   }
 
   .fit-frame-content {
@@ -310,7 +315,24 @@
   }
 
   .reserved-line {
+    display: grid;
     min-height: 1lh;
+  }
+
+  .reserved-line > span,
+  .reserved-line::before,
+  .reserved-line[data-reserve-alternate]::after {
+    grid-area: 1 / 1;
+  }
+
+  .reserved-line::before {
+    content: attr(data-reserve);
+    visibility: hidden;
+  }
+
+  .reserved-line[data-reserve-alternate]::after {
+    content: attr(data-reserve-alternate);
+    visibility: hidden;
   }
 
   .sign-in-email {

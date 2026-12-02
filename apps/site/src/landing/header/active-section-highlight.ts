@@ -28,15 +28,6 @@ function markActive(links: HTMLAnchorElement[], activeLink: HTMLAnchorElement): 
   })
 }
 
-function lockTabWidths(links: HTMLAnchorElement[], activeLink: HTMLAnchorElement): void {
-  links.forEach((link) => link.toggleAttribute("data-active", true))
-  const widths = links.map((link) => link.offsetWidth)
-  links.forEach((link, index) => {
-    link.style.width = `${widths[index]}px`
-  })
-  markActive(links, activeLink)
-}
-
 function placePill(pill: HTMLElement, activeLink: HTMLAnchorElement, motion: PillMotion | null): void {
   const from = pill.getBoundingClientRect()
   pill.getAnimations().forEach((animation) => animation.cancel())
@@ -70,7 +61,6 @@ export async function highlightActiveSection(tabs: HTMLElement): Promise<void> {
 
   let activeLink = firstLink
   if (showsMotion) {
-    lockTabWidths(links, activeLink)
     placePill(pill, activeLink, null)
     tabs.toggleAttribute("data-pill-ready", true)
     new ResizeObserver(() => placePill(pill, activeLink, null)).observe(tabs)

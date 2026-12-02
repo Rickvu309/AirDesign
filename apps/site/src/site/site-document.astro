@@ -1,5 +1,7 @@
 ---
 import tokens from "@airdesign/theme/tokens.css?raw";
+import geistFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import newsreaderFont from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
 import {
   canonicalUrlFor,
   pageMetadata,
@@ -30,6 +32,11 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <slot name="head" />
+    <link rel="preload" as="font" type="font/woff2" href={geistFont} crossorigin="anonymous" />
+    {(route === "/" || route === "/privacy" || route === "/terms") && (
+      <link rel="preload" as="font" type="font/woff2" href={newsreaderFont} crossorigin="anonymous" />
+    )}
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={topColor} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={topColor} />
