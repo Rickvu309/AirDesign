@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, names, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { sized, type Sized } from "../plotted-property.js"
@@ -6,27 +6,10 @@ import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { flat, geography, mapExtent, mapFrame, mapPlot, mapRules, regionMark, regionsOf } from "./map.js"
 
-const rules = blockRules({
-  ...counts({ least: 2, most: 30, named: 6 }),
-  largestShare: 0.115,
-  samplePlaces: fixedFacts.bubbleMapSampleSignificantDigits,
+const rules = counts({ least: 2, most: 30, named: 6 })
+const printed = new Intl.NumberFormat("en-GB", {
+  maximumSignificantDigits: fixedFacts.bubbleMapSampleSignificantDigits,
 })
-const mapSize = blockRules({
-  width: 748,
-  height: 470,
-  compactHeight: 234,
-  inset: 12,
-  labelRoom: 136,
-  labelHeight: 36,
-  keyWidth: 300,
-  keyRow: 34,
-})
-const rooms = {
-  regular: { w: mapSize.width, h: mapSize.height },
-  compact: { w: mapSize.width, h: mapSize.compactHeight },
-}
-const printed = new Intl.NumberFormat("en-GB", { maximumSignificantDigits: rules.samplePlaces })
-const samples = blockRules({ largest: 1, middle: 0.25, smallest: 0.0625 })
 
 type Extent = ReturnType<typeof mapExtent>
 
@@ -54,8 +37,8 @@ export const bubbleMap = defineBlock({
     "Give two to 30 sites and name the geographic pattern in the title. Use the actual longitude and latitude, or an area's centroid. All sites share one size scale. A zero has no circle and a null is hollow. Name up to six sites the finding needs, and they are labelled beside their bubbles. Split crowded or widely unequal values by geography or magnitude.",
   layout: "plot",
   minimum: {
-    regular: blockRules({ w: 1248, h: 680 }),
-    compact: blockRules({ w: 1140, h: 500 }),
+    regular: { w: "{sizing.bubbleMap.minimum.regular.w}", h: "{sizing.bubbleMap.minimum.regular.h}" },
+    compact: { w: "{sizing.bubbleMap.minimum.compact.w}", h: "{sizing.bubbleMap.minimum.compact.h}" },
   },
   forms: ["regular", "compact"],
   props: {
@@ -104,7 +87,13 @@ export const bubbleMap = defineBlock({
     const circle = kit.number("{size.80}")
     const dot = kit.number("{space.100}")
     const regions = regionsOf(geography, geography === "uk" ? [] : areas, "areas")
-    const extent = mapExtent(regions, rooms[form], mapSize.inset, named.length > 0 ? mapSize.labelRoom : circle / 2)
+    const room = {
+      w: kit.number("{sizing.bubbleMap.map.w}"),
+      h: kit.number(form === "regular" ? "{sizing.bubbleMap.map.regular.h}" : "{sizing.bubbleMap.map.compact.h}"),
+    }
+    const inset = kit.number("{sizing.bubbleMap.map.inset}")
+    const labelRoom = kit.number("{sizing.bubbleMap.labelRoom}")
+    const extent = mapExtent(regions, room, inset, named.length > 0 ? labelRoom : circle / 2)
     const places = placesWithin(sites, extent)
     const largest = Math.max(...places.map(({ value }) => value ?? 0))
     if (largest === 0)
@@ -112,8 +101,10 @@ export const bubbleMap = defineBlock({
         "sites",
         "Give at least one value above zero. Use a location map to show places without quantities.",
       )
-    const diameter = Math.min(circle, extent.w * rules.largestShare)
-    if (diameter * Math.sqrt(samples.middle) < dot)
+    const diameter = Math.min(circle, extent.w * kit.number("{layout.region.bubbleMap.largestShare}"))
+    const middleShare = kit.number("{layout.region.bubbleMap.keyMiddleShare}")
+    const smallestShare = kit.number("{layout.region.bubbleMap.keySmallestShare}")
+    if (diameter * Math.sqrt(middleShare) < dot)
       throw new BlockPropertyError("areas", "Choose a wider map so the smaller circles and size key remain visible.")
     const shareOf = (value: number) => (value / largest) * (diameter / circle) ** 2
     const diameterOf = (value: number | null) => (value === null ? dot : circle * Math.sqrt(shareOf(value)))
@@ -141,11 +132,11 @@ export const bubbleMap = defineBlock({
     if (unknown !== undefined)
       throw new BlockPropertyError("named", `Choose a place from sites. No site is named ${JSON.stringify(unknown)}.`)
 
+    const labelReach = kit.number("{sizing.bubbleMap.label.h}") / (2 * extent.scale)
     const labels = places
       .filter(({ name }) => named.includes(name))
       .map(({ name, x, y, value }) => {
-        const reach = mapSize.labelHeight / (2 * extent.scale)
-        const nearby = regions.filter(({ bounds }) => bounds.south <= y + reach && bounds.north >= y - reach)
+        const nearby = regions.filter(({ bounds }) => bounds.south <= y + labelReach && bounds.north >= y - labelReach)
         const west = Math.min(x, ...nearby.map(({ bounds }) => bounds.west))
         const east = Math.max(x, ...nearby.map(({ bounds }) => bounds.east))
         const side = x - west < east - x ? "left" : "right"
@@ -203,16 +194,17 @@ export const bubbleMap = defineBlock({
     ])
     const missing = points.some(({ value }) => value === null)
     const entries = [
-      ...Object.values(samples)
+      ...[1, middleShare, smallestShare]
         .map((fraction) => largest * fraction)
         .filter((value) => diameterOf(value) >= dot),
       ...(missing ? [null] : []),
     ]
+    const keyRowHeight = kit.number("{sizing.bubbleMap.key.row.h}")
     const key: LayoutFrame = {
       type: "frame",
       name: "Size key",
       props: {
-        box: { x: 0, y: 0, w: mapSize.keyWidth, h: 0, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w: "{sizing.bubbleMap.key.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },
@@ -229,7 +221,7 @@ export const bubbleMap = defineBlock({
                 x: 0,
                 y: 0,
                 w: 0,
-                h: Math.max(size + dot, mapSize.keyRow),
+                h: Math.max(size + dot, keyRowHeight),
                 rotation: 0,
                 flipH: false,
                 flipV: false,

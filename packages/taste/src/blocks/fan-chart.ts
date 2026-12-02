@@ -1,13 +1,13 @@
 import {
   type AreaPoint,
   BlockPropertyError,
-  blockRules,
   choice,
   list,
   names,
   type Property,
   series,
   text,
+  whole,
   counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
@@ -18,7 +18,8 @@ import { chartFrame, periodLabels, subtitleMeaning, titleMeaning, valueTicks } f
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 }), coverage: 90 })
+const rules = counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 })
+const coverage = whole(90, 90)
 const bandRamp = (count: number, index: number) => rampFill("sequential", rampSteps[count - index - 1]!)
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
 type Values = readonly (number | null)[]
@@ -28,13 +29,13 @@ const track = series([], { min: 1, max: 1 })
 const isTrack = (value: unknown): value is Values => track.accepts([["Bounds", value]])
 const band: Property<Band> = {
   type: "[coverage as text from 1 to 90, lower values, upper values], one value per horizon and null for missing bounds",
-  default: ["90", [], []],
+  default: [String(coverage.default), [], []],
   accepts: (value): value is Band =>
     Array.isArray(value) &&
     value.length === rules.bandFields &&
     typeof value[0] === "string" &&
     /^[1-9]\d?$/u.test(value[0]) &&
-    Number(value[0]) <= rules.coverage &&
+    coverage.accepts(Number(value[0])) &&
     isTrack(value[1]) &&
     isTrack(value[2]),
 }
@@ -92,7 +93,7 @@ export const fanChart = defineBlock({
   guidance:
     "Use consecutive, equally spaced periods with at least two forecast horizons. Give 2 to 4 nested prediction bands up to 90%, with a lower and upper value per horizon. Use an error bar for one horizon, additional panels for more than 24, and scenario comparison for discrete scenarios.",
   layout: "plot",
-  minimum: blockRules({ w: 1140, h: 470 }),
+  minimum: { w: "{sizing.fanChart.minimum.w}", h: "{sizing.fanChart.minimum.h}" },
   props: {
     title: text("The median forecast puts April demand at 51 GWh", titleMeaning),
     subtitle: text(
@@ -146,7 +147,7 @@ export const fanChart = defineBlock({
     const nested = bands.toSorted(([a], [b]) => Number(a) - Number(b))
     if (
       nested.length < 2 ||
-      Number(nested.at(-1)?.[0]) !== rules.coverage ||
+      Number(nested.at(-1)?.[0]) !== coverage.default ||
       new Set(nested.map(([coverage]) => coverage)).size !== nested.length ||
       nested.some(([, lower, upper]) => lower.length !== horizons.length || upper.length !== horizons.length)
     )

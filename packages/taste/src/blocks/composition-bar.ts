@@ -1,4 +1,4 @@
-import { blockRules, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
+import { choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -8,13 +8,14 @@ import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js
 import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
-const rules = blockRules({ ...counts({ parts: 4, ordered: 5 }), percent: fixedFacts.percentPerWhole, inside: 0.08 })
+const rules = counts({ parts: 4, ordered: 5 })
 const half = 1 / 2
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const bar = { x: 0, y: 0, w: 0, h: "{sizing.progress}", rotation: 0, flipH: false, flipV: false } as const
 const strongest = rampSteps.at(-1)!
 
 type Look = {
+  readonly insideShare: number
   readonly focus: string
   readonly unlit: readonly Part[]
   readonly keys: readonly string[]
@@ -45,8 +46,8 @@ function fillOf(part: Part, { focus, unlit, steps }: Look, k: number) {
   }
 }
 
-const wordsOf = ({ name, printed, share }: Part, { focus }: Look) => {
-  const words = share < rules.inside ? `**${printed}** ${name}` : name
+const wordsOf = ({ name, printed, share }: Part, { focus, insideShare }: Look) => {
+  const words = share < insideShare ? `**${printed}** ${name}` : name
   return name === focus ? `**${words}**` : words
 }
 
@@ -58,7 +59,7 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
       sizing: { w: "fill", h: "hug" },
       layout: {
         mode: "grid",
-        columns: parts.map(({ share }) => ({ fr: share * rules.percent })),
+        columns: parts.map(({ share }) => ({ fr: share * fixedFacts.percentPerWhole })),
         rows: ["hug"],
         gap: 0,
         padding: flat,
@@ -92,7 +93,7 @@ export const compositionBar = defineBlock({
   guidance:
     'Give two to four parts as shares in percent that add up to 100, five when they form an ordered scale such as age bands. Keep a natural order such as time or size bands with order "given"; otherwise the largest part comes first and Other last. Group more parts under at most four named groups, and name an unknown share "Not stated". Rates and answers that can fall in more than one part go to a bar block.',
   layout: "plot",
-  minimum: { direct: blockRules({ w: 624 }), key: blockRules({ w: 624 }) },
+  minimum: { w: "{sizing.compositionBar.minimum.w}" },
   props: {
     title: text("Checkout takes a third of store staff hours", titleMeaning),
     subtitle: text("Store staff hours by task, 2026, % of 1.2M hours", subtitleMeaning),
@@ -123,6 +124,7 @@ export const compositionBar = defineBlock({
       other: "group the rest under at most four named groups, or combine the smallest as Other",
     })
     const look = {
+      insideShare: kit.number("{layout.region.compositionBar.insideShare}"),
       focus,
       unlit: parts.filter(({ name }) => name !== focus),
       keys: keysOf(parts.map(({ name }) => name)),
@@ -169,7 +171,7 @@ export const compositionBar = defineBlock({
                   },
                   { plot: { x: [from, to] } },
                 ),
-                ...(share < rules.inside
+                ...(share < look.insideShare
                   ? []
                   : [
                       kit.part(

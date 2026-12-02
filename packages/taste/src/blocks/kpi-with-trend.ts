@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   choice,
   type Emphasis,
   focusIn,
@@ -17,7 +16,7 @@ import type { Kit } from "../parts/define-part.js"
 import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ figures: 4, points: 3, run: 3 }), headroom: 1 / 6 })
+const rules = counts({ figures: 4, points: 3, run: 3 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const way = (from: number, to: number) => Math.sign(to - from)
 const halfTheSpread = (net: number, spread: number) => Math.abs(net) * 2 >= spread
@@ -69,7 +68,7 @@ export const kpiWithTrend = defineBlock({
   guidance:
     "Give one measure and up to four figures, so every figure shares one scale; eight to sixteen periods read best. The target is drawn on every trend and each figure is compared against it; with no target a figure is compared with its first period. Set better to down when a lower value is better. One figure with no history goes to the kpi block.",
   layout: "plot",
-  minimum: blockRules({ w: 1008 }),
+  minimum: { w: "{sizing.kpiWithTrend.minimum.w}" },
   props: {
     title: text("Only North America delivers on target; Asia-Pacific is closing its gap, Europe is not", titleMeaning),
     subtitle: text("Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %", subtitleMeaning),
@@ -122,7 +121,7 @@ export const kpiWithTrend = defineBlock({
     const digits = digitsOf(values)
     const levels = [...values, ...(target === null ? [] : [target])]
     const reach = Math.max(...levels) - Math.min(...levels)
-    const room = (reach > 0 ? reach : 1) * rules.headroom
+    const room = (reach > 0 ? reach : 1) * kit.number("{layout.region.kpiWithTrend.headroomShare}")
     const high = Math.max(...levels) + room
     const low = Math.min(...levels) - room
     const down = (value: number) => (high - value) / (high - low)

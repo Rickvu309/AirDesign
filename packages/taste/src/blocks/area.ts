@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, focusIn, names, series, text, keysOf, counts } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, swatchKey, titleMeaning, valueTicks } from "./chart.js"
@@ -17,7 +17,7 @@ export const area = defineBlock({
   guidance:
     "Give more than five evenly spaced periods and up to four series that add up to a total, five for an ordered scale such as age bands; combine small series as Other. Values are zero or more. A null value needs a note saying why.",
   layout: "plot",
-  minimum: blockRules({ w: 760, h: 440 }),
+  minimum: { w: "{sizing.area.minimum.w}", h: "{sizing.area.minimum.h}" },
   props: {
     title: text("Online grew to 45% of orders while store orders held flat", titleMeaning),
     subtitle: text("Orders by channel, 2016–2025, millions", subtitleMeaning),

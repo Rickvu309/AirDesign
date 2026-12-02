@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, series, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, series, text, counts } from "../block-props.js"
+import { number } from "../number-property.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -9,17 +10,13 @@ import { heatScale, type HeatScale } from "./heat-scale.js"
 import { none, stacked } from "./table.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
+const rules = {
   days: fixedFacts.daysPerWeek,
   ...counts({ weeks: 53, strips: 2 }),
   dayMillis: fixedFacts.millisecondsPerDay,
-  minimumW: 1160,
-  minimumH: 340,
-  regularW: 1248,
-  pairedH: 500,
   precision: fixedFacts.calendarSampleFractionDigits,
   dateLength: fixedFacts.isoDateLength,
-})
+}
 const advice = "Split the years across slides with a common key, or use heat map rows for weekly or monthly totals."
 const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" })
 const gap = "{space.025}"
@@ -60,17 +57,17 @@ function daysOf(year: string) {
   return Array.from({ length: count }, (_, at) => new Date(start + at * rules.dayMillis))
 }
 
-const sample = blockRules({
+const sample = counts({
   base: 16,
   weekend: 22,
   summer: 39,
   seasonalCycle: 13,
-  dailyCycle: 3.91,
   variation: 29,
   busyYear: 8,
   missingFrom: 113,
   missingTo: 117,
 })
+const dailyCycle = number(3.91, "sample rental cycle in radians per day").default
 const rentals = (year: string) =>
   daysOf(year).map((day, at) => {
     if (year === "2024" && at === 0) return 0
@@ -84,7 +81,7 @@ const rentals = (year: string) =>
           warm * sample.summer +
           (weekend ? sample.weekend : 0) +
           (year === "2025" ? sample.busyYear : 0) +
-          (Math.sin(at * sample.dailyCycle) * sample.variation) / 2,
+          (Math.sin(at * dailyCycle) * sample.variation) / 2,
       ),
     )
   })
@@ -194,8 +191,8 @@ export const calendarHeatMap = defineBlock({
     "Give one or two calendar years, each with one number per day starting January 1. Use null for a day with no record. Both years use one scale. For a two-date comparison, use table.",
   layout: "grid",
   minimum: ({ years }, form) => ({
-    w: form === "regular" ? rules.regularW : rules.minimumW,
-    h: years.length === 1 ? rules.minimumH : rules.pairedH,
+    w: form === "regular" ? "{sizing.calendarHeatMap.minimum.regular.w}" : "{sizing.calendarHeatMap.minimum.compact.w}",
+    h: years.length === 1 ? "{sizing.calendarHeatMap.single.h}" : "{sizing.calendarHeatMap.paired.h}",
   }),
   props: {
     title: text("Bike rentals peak on summer weekends", titleMeaning),

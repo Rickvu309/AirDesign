@@ -1,4 +1,4 @@
-import { blockRules, emphases, emphasis, text } from "../block-props.js"
+import { emphases, emphasis, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const kpi = defineBlock({
@@ -6,7 +6,7 @@ export const kpi = defineBlock({
   need: "prove",
   purpose: "Benchmark a metric.",
   layout: "sequence",
-  minimum: blockRules({ w: 208 }),
+  minimum: { w: "{sizing.kpi.minimum.w}" },
   props: {
     value: text("41%"),
     label: text("Gross margin in the Nordics"),

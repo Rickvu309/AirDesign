@@ -23,6 +23,7 @@ export const fixedFacts = facts({
   bubbleMapSampleSignificantDigits: 6,
   cohortRateFractionDigits: 1,
   criticalPathDaySignificantDigits: 12,
+  boxPlotFence: 1.5,
   forestIntervalFractionDigits: 2,
   headToHeadSignificantDigits: 3,
   riskMatrixReviewScore: 8,

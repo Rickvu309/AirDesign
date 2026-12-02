@@ -99,6 +99,7 @@ describe("bound layers follow a switch between any two styles and formats", () =
       "strokes.0.opacity": "part.rule.faded",
       "stroke.weight": "part.rule.weight.default",
       "stroke.sides.t": "part.rule.weight.default",
+      "sizing.minW": "sizing.kpi.minimum.w",
     })
   })
 

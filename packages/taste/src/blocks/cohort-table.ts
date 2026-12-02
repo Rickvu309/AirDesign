@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  list,
-  reference,
-  text,
-  whole,
-  type Property,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, list, reference, text, whole, type Property, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
@@ -18,13 +8,12 @@ import { heatScale } from "./heat-scale.js"
 import { monthOf } from "./month-periods.js"
 import { fitTableWidth, none, ruledGrid, stacked, type RuledRow } from "./table.js"
 
-const rules = blockRules({
+const rules = {
   ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),
   percent: fixedFacts.percentPerWhole,
   digits: fixedFacts.cohortRateFractionDigits,
-  wideW: 1540,
-})
-const minimum = blockRules({ w: 1140, h: 550 })
+}
+const minimum = { w: "{sizing.cohortTable.minimum.w}", h: "{sizing.cohortTable.minimum.h}" } as const
 const advice = "Group cohorts by quarter or split the table across slides with the same elapsed periods."
 const blockName = "cohort-table"
 const missing = "—"
@@ -90,7 +79,8 @@ export const cohortTable = defineBlock({
   guidance:
     "Use one entry event and one retention definition for the whole table. Each cohort gives its start month, original size and a rate for each elapsed month, beginning the month after entry. Use null for a missing reading within an elapsed month. Leave future months out of the rate list. Use up to nine months on 4:3 or twelve on 16:9.",
   layout: "grid",
-  minimum: ({ months }) => (months > rules.standardMonths ? { ...minimum, w: rules.wideW } : minimum),
+  minimum: ({ months }) =>
+    months > rules.standardMonths ? { ...minimum, w: "{sizing.cohortTable.minimum.moreMonths.w}" } : minimum,
   props: {
     title: text("Subscribers still active at month 3 rose from 62% to 77%", titleMeaning),
     subtitle: text("", subtitleMeaning),

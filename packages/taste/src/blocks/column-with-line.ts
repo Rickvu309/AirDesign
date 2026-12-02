@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, names, series, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   digitsOf,
@@ -13,7 +13,6 @@ import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
-const rules = blockRules({ columnShare: 0.55, lineShare: 0.25 })
 
 type Values = readonly (number | null)[]
 
@@ -40,7 +39,7 @@ export const columnWithLine = defineBlock({
   guidance:
     'Give 3 to 20 periods, one column series and one line series in different units, each named with its measure and unit, such as "Revenue, $M". A second line goes to a second chart on the same periods. A null value needs a note saying why.',
   layout: "plot",
-  minimum: blockRules({ w: 840, h: 420 }),
+  minimum: { w: "{sizing.columnWithLine.minimum.w}", h: "{sizing.columnWithLine.minimum.h}" },
   props: {
     title: text("Revenue grew 86% since 2018 as operating margin recovered to 18.9%", titleMeaning),
     subtitle: text("Group revenue and operating margin by year, 2018–2025", subtitleMeaning),
@@ -79,9 +78,9 @@ export const columnWithLine = defineBlock({
       )
     const low = Math.min(0, ...present(heights))
     const high = Math.max(0, ...present(heights))
-    const reach = (high > low ? high - low : 1) / rules.columnShare
+    const reach = (high > low ? high - low : 1) / kit.number("{layout.region.columnWithLine.columnShare}")
     const top = low + reach
-    const band = { from: top - reach * rules.lineShare, to: top }
+    const band = { from: top - reach * kit.number("{layout.region.columnWithLine.lineShare}"), to: top }
     const least = Math.min(...present(rates))
     const most = Math.max(...present(rates))
     const lineAt = (rate: number) =>

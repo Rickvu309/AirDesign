@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, names, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, names, text, keysOf, counts } from "../block-props.js"
 import { sized, type Sized } from "../plotted-property.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -7,12 +7,7 @@ import { defineBlock } from "./define-block.js"
 import { measuresChart, measuresPlot, type Placed } from "./two-measures.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ least: 3, most: 500, named: 12 }),
-  largestShare: 0.36,
-  leadBelow: 0.25,
-  leastShare: 0.0001,
-})
+const rules = counts({ least: 3, most: 500, named: 12 })
 
 type Bubble = Placed & { readonly size: number | null }
 
@@ -23,7 +18,7 @@ export const bubble = defineBlock({
   guidance:
     "Give three items or more, each with two measures by position and a third, zero or more, by area. Say in the title what the size shows. Name in named only the items the message is about. A signed third measure goes on an axis; without a third measure use the scatter block.",
   layout: "plot",
-  minimum: blockRules({ w: 1000, h: 560 }),
+  minimum: { w: "{sizing.bubble.minimum.w}", h: "{sizing.bubble.minimum.h}" },
   props: {
     title: text("Cloud grows fast; the next-largest line barely grows", titleMeaning),
     subtitle: text("Product lines by revenue growth, margin and revenue, FY25", subtitleMeaning),
@@ -88,7 +83,9 @@ export const bubble = defineBlock({
         "items",
         "bubble: give at least one item a size above zero, or use the scatter block",
       )
-    const ceiling = largest / rules.largestShare
+    const ceiling = largest / kit.number("{layout.region.bubble.largestShare}")
+    const leastShare = kit.number("{layout.region.bubble.leastShare}")
+    const leadBelow = kit.number("{layout.region.bubble.leaderBelowShare}")
     const shareOf = (value: number) => Math.max(value, 0) / ceiling
     const xs = niceTicks(known.map(({ x }) => x))
     const ys = niceTicks(known.map(({ y }) => y))
@@ -114,7 +111,7 @@ export const bubble = defineBlock({
         "bubble",
         {
           name: `Bubble: ${key}`,
-          share: value === null ? 1 : Math.max(shareOf(value), rules.leastShare),
+          share: value === null ? 1 : Math.max(shareOf(value), leastShare),
           size: value === null ? "unknown" : "known",
           emphasis: light(name),
         },
@@ -122,7 +119,7 @@ export const bubble = defineBlock({
       ),
     )
     const leaders: readonly Child[] = labelled
-      .filter(({ size: value }) => value === null || shareOf(value) < rules.leadBelow)
+      .filter(({ size: value }) => value === null || shareOf(value) < leadBelow)
       .map((item) =>
         kit.part("leader-line", {
           name: `Leader: ${item.key}`,

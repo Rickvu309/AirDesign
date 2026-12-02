@@ -1,4 +1,4 @@
-import { blockRules, rows, text, keysOf } from "../block-props.js"
+import { rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   focusMeaning,
@@ -20,7 +20,7 @@ export const bar = defineBlock({
   purpose: "Rank categories.",
   guidance: "Use short row names. The chart leaves room beside it for a takeaway or a second exhibit.",
   layout: "plot",
-  minimum: blockRules({ w: 294, h: 428 }),
+  minimum: { w: "{sizing.bar.minimum.w}", h: "{sizing.bar.minimum.h}" },
   props: {
     title: text("Germany brings in the most revenue", titleMeaning),
     subtitle: text("Group revenue by market, Europe, FY26, $M", subtitleMeaning),

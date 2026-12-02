@@ -1,15 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  keysOf,
-  list,
-  names,
-  type Property,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, names, type Property, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
@@ -17,14 +6,7 @@ import { defineBlock } from "./define-block.js"
 import { groupChart, groupPlot, groupTicks } from "./group-plot.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  w: 1040,
-  h: 460,
-  wide: 1280,
-  ...counts({ usual: 6, most: 8, listed: 64 }),
-  pairShift: 0.23,
-  ...counts({ estimateFields: 3 }),
-})
+const rules = counts({ usual: 6, most: 8, listed: 64, estimateFields: 3 })
 const advice = "Shorten the group names or split the estimates into aligned charts with the same value scale."
 const nameOf = filled("")
 type Interval = readonly [lower: number, upper: number]
@@ -102,7 +84,10 @@ export const errorBarChart = defineBlock({
   guidance:
     "Use one unit and one interval definition and level for all groups. Supply computed bounds and sample sizes. Name the estimate in the subtitle and set sampling to repeated when measurements reuse the same sample. Show paired differences and their own intervals if the claim concerns a change within one sample. Leave a whole entry null for a missing estimate, or just its bounds null for a missing interval. Use up to six groups on a standard slide and eight on a wide slide, including up to two estimates in each group.",
   layout: "plot",
-  minimum: ({ groups }) => ({ w: groups.length > rules.usual ? rules.wide : rules.w, h: rules.h }),
+  minimum: ({ groups }) => ({
+    w: groups.length > rules.usual ? "{sizing.errorBarChart.minimum.moreGroups.w}" : "{sizing.errorBarChart.minimum.w}",
+    h: "{sizing.errorBarChart.minimum.h}",
+  }),
   props: {
     title: text("Toledo had the highest mean test score", titleMeaning),
     subtitle: text("Mean final test score by training cohort, Ohio plants, 2025, points", subtitleMeaning),
@@ -142,6 +127,7 @@ export const errorBarChart = defineBlock({
     const ticks = groupTicks(estimates.flatMap(([value, , interval]) => [value, ...(interval ?? [])]))
     const commonN = estimates[0]?.[1]
     const sameN = estimates.every(([, n]) => n === commonN)
+    const pairShift = kit.number("{layout.region.errorBarChart.pairShift}")
     const paired = seriesNames.length === 2
     const groupLabels = groups.map(([name, points], at) => ({
       name,
@@ -155,7 +141,7 @@ export const errorBarChart = defineBlock({
         if (point === null) return []
         const seriesKey = seriesKeys[series]
         const key = seriesKey === undefined ? keys[at]! : `${keys[at]!} / ${seriesKey}`
-        const x = paired ? at + (series === 0 ? -rules.pairShift : rules.pairShift) : at
+        const x = paired ? at + (series === 0 ? -pairShift : pairShift) : at
         return estimateMarks(point, key, x, kit)
       }),
     )

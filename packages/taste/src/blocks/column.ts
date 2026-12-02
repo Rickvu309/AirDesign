@@ -1,4 +1,4 @@
-import { blockRules, rows, text, keysOf } from "../block-props.js"
+import { rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   focusMeaning,
@@ -21,7 +21,7 @@ export const column = defineBlock({
   need: "prove",
   purpose: "Chart values over time.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 340 }),
+  minimum: { w: "{sizing.column.minimum.w}", h: "{sizing.column.minimum.h}" },
   props: {
     title: text("Revenue rose every quarter to $59M in Q4 26", titleMeaning),
     subtitle: text("Group revenue by quarter, Q1 25–Q4 26, $M", subtitleMeaning),

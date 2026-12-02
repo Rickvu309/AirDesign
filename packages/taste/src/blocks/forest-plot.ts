@@ -1,38 +1,112 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, type Property, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../block-props.js"
+import { number } from "../number-property.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  w: 1200,
-  h: 410,
-  ...counts({ minimumRows: 2, standardRows: 5, most: 10 }),
-  rowHeight: 48,
-  regularDirectionRoom: 48,
-  wrapRoom: 56,
-  wrapShare: 1.7,
-  ...counts({ oneLineChars: 31, axisRows: 3 }),
-  bodyHeight: 680,
-  ...counts({ intervalFields: 3, weightedFields: 4 }),
-  nameEnd: 0.4,
-  from: 0.43,
-  to: 0.7,
-  valueStart: 0.73,
-  rowGap: 0.45,
-  directionGap: 0.95,
-  compactDirectionGap: 1.5,
-  directionInset: 0.035,
-  ...counts({ headingGap: 1 }),
-  rounding: fixedFacts.forestIntervalFractionDigits,
-  maxSquare: 24,
-  exponentLimit: 16,
-  ...counts({ ticks: 4 }),
-  sampleRatio: 0.842132009,
-  sampleLower: 0.742011849,
-  sampleUpper: 0.955761451,
+const rules = counts({
+  minimumRows: 2,
+  standardRows: 5,
+  most: 10,
+  oneLineChars: 31,
+  axisRows: 3,
+  intervalFields: 3,
+  weightedFields: 4,
+  ticks: 4,
 })
+const ratioSpan = whole(1, 65_536)
+const minimumHeights = [
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra0.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra0.wrapped0.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra0.wrapped1.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra0.wrapped1.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra0.wrapped2.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra0.wrapped2.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra0.wrapped3.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra0.wrapped3.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra0.wrapped4.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra0.wrapped4.regular.h}",
+    },
+  ],
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra1.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra1.wrapped0.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra1.wrapped1.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra1.wrapped1.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra1.wrapped2.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra1.wrapped2.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra1.wrapped3.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra1.wrapped3.regular.h}",
+    },
+  ],
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra2.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra2.wrapped0.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra2.wrapped1.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra2.wrapped1.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra2.wrapped2.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra2.wrapped2.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra2.wrapped3.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra2.wrapped3.regular.h}",
+    },
+  ],
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra3.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra3.wrapped0.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra3.wrapped1.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra3.wrapped1.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra3.wrapped2.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra3.wrapped2.regular.h}",
+    },
+  ],
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra4.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra4.wrapped0.regular.h}",
+    },
+    {
+      compact: "{sizing.forestPlot.minimum.extra4.wrapped1.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra4.wrapped1.regular.h}",
+    },
+  ],
+  [
+    {
+      compact: "{sizing.forestPlot.minimum.extra5.wrapped0.compact.h}",
+      regular: "{sizing.forestPlot.minimum.extra5.wrapped0.regular.h}",
+    },
+  ],
+] as const
 const advice =
   "Split the results across slides and repeat the scale and direction labels, or report one estimate in text."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -72,7 +146,11 @@ const studiesProperty = list(
   rules.most,
   `up to ten rows, each ${study.type}. ${advice}`,
 )
-const samplePooled: Interval = [rules.sampleRatio, rules.sampleLower, rules.sampleUpper]
+const samplePooled: Interval = [
+  number(0.842132009, "the sample pooled estimate").default,
+  number(0.742011849, "the sample lower bound").default,
+  number(0.955761451, "the sample upper bound").default,
+]
 const sampleMethod = "random-effects, inverse-variance"
 const sampleKey = JSON.stringify(studiesProperty.default)
 const summary: Property<Interval | null | "sample"> = {
@@ -93,12 +171,12 @@ const checkInterval = ([estimate, lower, upper]: Interval, field: string) => {
     )
 }
 
-function effectScale(intervals: readonly Interval[]) {
+function effectScale(intervals: readonly Interval[], from: number, to: number) {
   const low = Math.min(-1, Math.floor(Math.log2(Math.min(...intervals.map(([, lower]) => lower)))))
   const high = Math.max(1, Math.ceil(Math.log2(Math.max(...intervals.map(([, , upper]) => upper)))))
-  if (low < -rules.exponentLimit || high > rules.exponentLimit)
+  if (!ratioSpan.accepts(Math.max(2 ** -low, 2 ** high)))
     throw new BlockPropertyError("studies", "The ratios span too wide a scale. Check the estimates or use a table.")
-  const position = (exponent: number) => rules.from + ((exponent - low) / (high - low)) * (rules.to - rules.from)
+  const position = (exponent: number) => from + ((exponent - low) / (high - low)) * (to - from)
   const tickStep = Math.ceil((high - low) / rules.ticks)
   const ticks = [
     ...new Set([
@@ -146,15 +224,15 @@ function estimate(kit: Kit, key: string, result: Interval, y: number, of: (ratio
 const wraps = (name: string) => name.length > rules.oneLineChars
 
 const reported = ([value, lower, upper]: Interval) =>
-  `${shown(value, rules.rounding, "")} (${shown(lower, rules.rounding, "")}–${shown(upper, rules.rounding, "")})`
+  `${shown(value, fixedFacts.forestIntervalFractionDigits, "")} (${shown(lower, fixedFacts.forestIntervalFractionDigits, "")}–${shown(upper, fixedFacts.forestIntervalFractionDigits, "")})`
 
-function heightFor(studies: readonly Study[], pooled: Interval | null) {
+function heightsFor(studies: readonly Study[], pooled: Interval | null) {
   const rows = studies.length + Number(pooled !== null)
-  return (
-    rules.h +
-    Math.max(0, rows - rules.standardRows) * rules.rowHeight +
-    studies.filter(([name]) => wraps(name)).length * rules.wrapRoom
-  )
+  const wrapped = studies.filter(([name]) => wraps(name)).length
+  const heights = minimumHeights[Math.max(0, rows - rules.standardRows)]?.[wrapped]
+  if (studies.length < rules.minimumRows || heights === undefined)
+    throw new BlockPropertyError("studies", `Show two to ten rows including any pooled result. ${advice}`)
+  return heights
 }
 
 export const forestPlot = defineBlock({
@@ -165,8 +243,8 @@ export const forestPlot = defineBlock({
     "Supply study or subgroup rows in meaningful order and state the order. Use the same outcome and hazard ratio definition throughout, with 95% confidence bounds. Give weights on one common basis. Use null for a result that is not estimable. Add a pooled result only when appropriate, with the analysis method stated.",
   layout: "plot",
   minimum: ({ studies, pooled }, form) => ({
-    w: rules.w,
-    h: heightFor(studies, pooledOf(studies, pooled)) + (form === "regular" ? rules.regularDirectionRoom : 0),
+    w: "{sizing.forestPlot.minimum.w}",
+    h: heightsFor(studies, pooledOf(studies, pooled))[form],
   }),
   props: {
     title: text("Pooled hazard ratio of 0.84 favours treatment", titleMeaning),
@@ -184,8 +262,7 @@ export const forestPlot = defineBlock({
     const pooled = pooledOf(studies, requestedPool)
     const method = requestedPool === "sample" ? sampleMethod : pooledMethod
     const count = studies.length + Number(pooled !== null)
-    if (studies.length < rules.minimumRows || count > rules.most || heightFor(studies, pooled) > rules.bodyHeight)
-      throw new BlockPropertyError("studies", `Show two to ten rows including any pooled result. ${advice}`)
+    heightsFor(studies, pooled)
     if (pooled !== null && method.trim() === "")
       throw new BlockPropertyError("pooledMethod", "Name the method used to pool the estimates.")
     const keys = keysOf(studies.map(([name]) => name))
@@ -200,38 +277,50 @@ export const forestPlot = defineBlock({
     if (intervals.length === 0)
       throw new BlockPropertyError("studies", "Give at least one estimable study to set the effect scale.")
     if (pooled !== null) checkInterval(pooled, "pooled")
-    const scale = effectScale(pooled === null ? intervals : [...intervals, pooled])
+    const from = kit.number("{layout.region.forestPlot.axisFrom}")
+    const to = kit.number("{layout.region.forestPlot.axisTo}")
+    const scale = effectScale(pooled === null ? intervals : [...intervals, pooled], from, to)
     const maxWeight = Math.max(
       ...studies.map(([, result]) => {
         const [, , , weight = 0] = result ?? []
         return weight
       }),
     )
-    const longRows = studies.filter(([name]) => wraps(name)).length * rules.wrapShare
-    const rowEnd = count + rules.headingGap + longRows
-    const axis = rowEnd + rules.rowGap
+    const wrapShare = kit.number("{layout.region.forestPlot.wrapShare}")
+    const nameEnd = kit.number("{layout.region.forestPlot.nameEnd}")
+    const valueStart = kit.number("{layout.region.forestPlot.valueStart}")
+    const maxSquare = kit.number("{sizing.forestPlot.largestSquare}")
+    const longRows = studies.filter(([name]) => wraps(name)).length * wrapShare
+    const rowEnd = count + 1 + longRows
+    const axis = rowEnd + kit.number("{layout.region.forestPlot.axisGap}")
     const zero = scale.of(1)
-    let nextRow = 1 + rules.headingGap
+    let nextRow = 1 + 1
     const marks = studies.flatMap(([name, result], at): Child[] => {
       const key = keys[at]!
-      const wrapped = wraps(name) ? rules.wrapShare : 0
+      const wrapped = wraps(name) ? wrapShare : 0
       const y = nextRow + wrapped * half
       nextRow += 1 + wrapped
       const [, , , weight = 0] = result ?? []
       return [
-        rowText(kit, `Study: ${key}`, name, [0, rules.nameEnd], y),
+        rowText(kit, `Study: ${key}`, name, [0, nameEnd], y),
         rowText(
           kit,
           `Interval text: ${key}`,
           result === null ? "Not estimable" : reported(resultToInterval(result)),
-          [rules.valueStart, 1],
+          [valueStart, 1],
           y,
         ),
         ...(result === null
           ? []
-          : estimate(kit, key, resultToInterval(result), y, scale.of, rules.maxSquare * Math.sqrt(weight / maxWeight))),
+          : estimate(kit, key, resultToInterval(result), y, scale.of, maxSquare * Math.sqrt(weight / maxWeight))),
       ]
     })
+    const directionInset = kit.number("{layout.region.forestPlot.directionInset}")
+    const directionGap = kit.number(
+      form === "regular"
+        ? "{layout.region.forestPlot.directionGap}"
+        : "{layout.region.forestPlot.compact.directionGap}",
+    )
     const plot: LayoutFrame = {
       type: "frame",
       name: "Rows",
@@ -245,8 +334,8 @@ export const forestPlot = defineBlock({
         },
       },
       children: [
-        rowText(kit, "Study heading", "**Study**", [0, rules.nameEnd], 0),
-        rowText(kit, "Effect heading", "**Hazard ratio**", [rules.valueStart, 1], 0),
+        rowText(kit, "Study heading", "**Study**", [0, nameEnd], 0),
+        rowText(kit, "Effect heading", "**Hazard ratio**", [valueStart, 1], 0),
         kit.part(
           "reference-line",
           { name: "No effect", orientation: "vertical" },
@@ -257,11 +346,11 @@ export const forestPlot = defineBlock({
           ? []
           : [
               kit.part("gridline", { name: "Pooled separator" }, { plot: { y: rowEnd - half } }),
-              rowText(kit, "Pooled heading", "**Pooled estimate**", [0, rules.nameEnd], rowEnd),
-              rowText(kit, "Pooled interval", reported(pooled), [rules.valueStart, 1], rowEnd),
+              rowText(kit, "Pooled heading", "**Pooled estimate**", [0, nameEnd], rowEnd),
+              rowText(kit, "Pooled interval", reported(pooled), [valueStart, 1], rowEnd),
               ...estimate(kit, "All studies", pooled, rowEnd, scale.of),
             ]),
-        kit.part("reference-line", { name: "Effect axis" }, { plot: { x: [rules.from, rules.to], y: axis } }),
+        kit.part("reference-line", { name: "Effect axis" }, { plot: { x: [from, to], y: axis } }),
         ...scale.ticks.map(([x, ratio]) =>
           kit.part(
             "value-label",
@@ -281,11 +370,8 @@ export const forestPlot = defineBlock({
             },
             {
               plot: {
-                x:
-                  at === 0
-                    ? (rules.from + zero) * half - rules.directionInset
-                    : (zero + rules.to) * half + rules.directionInset,
-                y: axis + (form === "regular" ? rules.directionGap : rules.compactDirectionGap),
+                x: at === 0 ? (from + zero) * half - directionInset : (zero + to) * half + directionInset,
+                y: axis + directionGap,
                 align: "top-center",
               },
             },

@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   type Emphasis,
   gridMost,
   keysOf,
@@ -101,7 +100,7 @@ export const heatMap = defineBlock({
   guidance:
     "Give 3 to 16 rows and 3 to 20 columns of one measure in one unit, values printed in the cells. Keep a natural order such as time or age bands; otherwise sort rows and columns by value. Name a total or latest-value column in apart to set it apart, uncoloured. Give a midpoint, such as 0, 50 or a target, only when the colours should run two ways from it, and say what it means in the subtitle. Name the rows or columns the title is about in focus to fade the rest. A null value needs a note. Exact comparisons of a few values go to a table or bar block.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.heatMap.minimum.w}" },
   props: {
     title: text("Flu vaccine uptake rises with age in every region", titleMeaning),
     subtitle: text("Adults in England vaccinated against flu, by age and region, winter 2025-26, %", subtitleMeaning),

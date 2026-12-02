@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Emphasis,
-  names,
-  type Series,
-  series,
-  text,
-  keysOf,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, type Emphasis, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -16,7 +6,7 @@ import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
-const column = blockRules({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
+const column = counts({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
 type Column = (typeof column)[keyof typeof column]
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const tied = "="
@@ -102,7 +92,7 @@ export const bumpChart = defineBlock({
   guidance:
     "Give each item its rank in three or more periods, rank 1 the highest, null where it was not ranked; equal ranks read =3 and sit on neighbouring rows. Name in focus the items the title is about; the rest are grey. Values over time go to the line block, two periods to the slope block, one ranking to the ranked list.",
   layout: "plot",
-  minimum: blockRules({ w: 720 }),
+  minimum: { w: "{sizing.bumpChart.minimum.w}" },
   props: {
     title: text("The app is now customers' first choice, up from fourth in 2021", titleMeaning),
     subtitle: text("Rank of each channel by number of first contacts, 2021 to 2025", subtitleMeaning),
