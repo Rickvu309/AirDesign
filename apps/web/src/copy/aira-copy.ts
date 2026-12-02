@@ -105,7 +105,7 @@ export const airaCopy = {
   tasks: "Todo",
   taskQueued: "Queued",
   tasksDone: (done: number, total: number) => `${String(done)} of ${String(total)} done`,
-  taskState: { working: "In progress", done: "Done", refused: "Failed", stopped: "Stopped" },
+  taskState: { working: "In progress", done: "Done", stopped: "Stopped" },
   askAira: "Ask Aira",
   newChat: "New chat",
   welcome: "Tell Aira what to change in this deck.",
