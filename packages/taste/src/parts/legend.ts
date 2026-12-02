@@ -390,13 +390,11 @@ export const legend = definePart({
                   : `${name}: ${text}`)
           const diameter = sampleSize === "proportional" ? entry.diameter : undefined
           const sized = diameter !== undefined
-          const label = kit.part("label", {
-            name: labelName,
-            text,
-            size: "caption",
-            fit: sized ? "wrap" : "hug",
-            emphasis: entry.labelEmphasis ?? "default",
-          })
+          const words = { name: labelName, text, emphasis: entry.labelEmphasis ?? "default" }
+          const label =
+            entry.part === "target-mark" && !sized
+              ? kit.part("threshold-label", { ...words, treatment: "key" })
+              : kit.part("label", { ...words, size: "caption", fit: sized ? "wrap" : "hug" })
           return {
             type: "frame",
             name:
@@ -507,22 +505,28 @@ export function legendNames(
   if (group < 0) return { labels: [], key: (fallback ?? keyed)() }
   return {
     group,
-    labels: groups[group]!.map(({ place, text, part = "label", on, backdrop, side, from, emphasis }, i) => {
+    labels: groups[group]!.map(({ place, text, part, on, backdrop, side, from, emphasis }, i) => {
       const entry = entries[i]!
-      const label = kit.part(
-        part,
-        {
-          name: ("label" in entry ? entry.label : undefined) ?? `Series: ${keys[i]!}`,
-          text: text ?? entry.words,
-          ...(part === "label" ? { size: "caption", fit: "hug" } : { side: "none" }),
-          ...(part === "label" && backdrop !== undefined ? { backdrop } : {}),
-          ...(side === undefined ? {} : { side }),
-          ...(on === undefined ? {} : { on }),
-          ...(from === undefined ? {} : { from }),
-          ...(emphasis === undefined ? {} : { emphasis }),
-        },
-        place,
-      )
+      const words = {
+        name: ("label" in entry ? entry.label : undefined) ?? `Series: ${keys[i]!}`,
+        text: text ?? entry.words,
+        ...(emphasis === undefined ? {} : { emphasis }),
+      }
+      const label =
+        part === undefined && entry.part === "target-mark"
+          ? kit.part("threshold-label", { ...words, treatment: "direct", side: side ?? "none" }, place)
+          : kit.part(
+              part ?? "label",
+              {
+                ...words,
+                ...(part === "value-label" ? { side: "none" } : { size: "caption", fit: "hug" }),
+                ...(part !== "value-label" && backdrop !== undefined ? { backdrop } : {}),
+                ...(side === undefined ? {} : { side }),
+                ...(on === undefined ? {} : { on }),
+                ...(from === undefined ? {} : { from }),
+              },
+              place,
+            )
       return entry.part !== "text" && (text === undefined || text === entry.words)
         ? { ...label, key: labelKey(i) }
         : label

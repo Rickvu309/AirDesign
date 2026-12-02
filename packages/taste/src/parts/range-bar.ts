@@ -7,7 +7,10 @@ export const rangeBar = definePart({
   tier: "compound",
   props: {
     name: text("Bar"),
-    mark: choice(["bar", "box"], "bar"),
+    mark: choice(["bar", "box", "line"], "bar"),
+    from: text(""),
+    to: text(""),
+    direction: choice(["left", "right"], "right"),
     edges: choice(["inset", "flush"], "inset"),
     fill: choice(["tint", "solid"], "tint"),
     candle: choice(["none", "rising", "falling", "flat"], "none"),
@@ -16,8 +19,17 @@ export const rangeBar = definePart({
   },
   variants: emphases,
   settings: { gap: "{part.range-bar.gap}" },
-  build: ({ name, mark, end, edges, fill, candle, emphasis }, { gap }, kit) => {
+  build: ({ name, mark, from, to, direction, end, edges, fill, candle, emphasis }, { gap }, kit) => {
     if (mark === "box") return kit.part("bar", { name, emphasis })
+    if (mark === "line")
+      return kit.part("leader-line", {
+        name,
+        from,
+        to,
+        fromSite: direction === "right" ? "r" : "l",
+        toSite: direction === "right" ? "l" : "r",
+        emphasis,
+      })
     if (candle !== "none") return kit.part("bar", { name, treatment: "candle", candle, emphasis })
     return {
       type: "frame",

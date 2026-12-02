@@ -11,6 +11,10 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
     "owners-table": "Column headings name roles, teams or organisations and can also include a person's name.",
     "stakeholder-map": "Names identify people, groups or institutions. The boxes state their stance and influence.",
   },
+  axis: {
+    "dot-plot":
+      "Dots share a floating value scale and print their exact values directly. The plot draws no axis or ticks.",
+  },
   "axis-break": {
     mekko: "The scales show each full normalized whole. An axis break would misstate the areas.",
   },
