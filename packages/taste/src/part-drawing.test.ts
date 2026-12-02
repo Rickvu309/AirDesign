@@ -48,6 +48,23 @@ function settingsOwners(file: ts.SourceFile) {
   return [...owners]
 }
 
+function placedPart(node: ts.CallExpression) {
+  const {
+    expression,
+    arguments: [name],
+  } = node
+  if (
+    ts.isPropertyAccessExpression(expression) &&
+    ts.isIdentifier(expression.expression) &&
+    expression.expression.text === "kit" &&
+    expression.name.text === "part" &&
+    name !== undefined &&
+    ts.isStringLiteralLike(name)
+  )
+    return name.text
+  return undefined
+}
+
 function blockSettingsOffenders(sources: readonly Source[]) {
   const files = new Map(
     sources.map(({ file, source }) => [
@@ -55,39 +72,45 @@ function blockSettingsOffenders(sources: readonly Source[]) {
       ts.createSourceFile(resolve(file), source, ts.ScriptTarget.Latest, true),
     ]),
   )
-  const options: ts.CompilerOptions = { noLib: true }
-  const program = ts.createProgram([...files.keys()], options, {
-    ...ts.createCompilerHost(options),
-    getSourceFile: (name) => files.get(name),
-    resolveModuleNames: (names, from) =>
-      names.map((name) => {
-        const path = resolve(dirname(from), name.replace(/\.js$/, ".ts"))
-        return name.startsWith(".") && files.has(path) ? { resolvedFileName: path } : undefined
-      }),
+  const readers = [...files.values()].flatMap((file) => {
+    const missing = new Set(settingsOwners(file))
+    if (missing.size === 0) return []
+    function visit(node: ts.Node) {
+      if (missing.size === 0) return
+      const part = ts.isCallExpression(node) ? placedPart(node) : undefined
+      if (part !== undefined) missing.delete(part)
+      ts.forEachChild(node, visit)
+    }
+    visit(file)
+    return missing.size === 0 ? [] : [{ file, missing }]
   })
+  if (readers.length === 0) return []
+
+  const options: ts.CompilerOptions = { noLib: true }
+  const program = ts.createProgram(
+    readers.map(({ file }) => file.fileName),
+    options,
+    {
+      ...ts.createCompilerHost(options),
+      getSourceFile: (name) => files.get(name),
+      resolveModuleNames: (names, from) =>
+        names.map((name) => {
+          const path = resolve(dirname(from), name.replace(/\.js$/, ".ts"))
+          return name.startsWith(".") && files.has(path) ? { resolvedFileName: path } : undefined
+        }),
+    },
+  )
   const checker = program.getTypeChecker()
-  return [...files.values()]
-    .flatMap((file) => {
-      const owners = settingsOwners(file)
-      if (owners.length === 0) return []
-      const placed = new Set<string>()
+  return readers
+    .flatMap(({ file, missing }) => {
       const visited = new Set<ts.Node>()
       function visit(node: ts.Node) {
-        if (visited.has(node)) return
+        if (missing.size === 0 || visited.has(node)) return
         visited.add(node)
         if (ts.isCallExpression(node)) {
-          const callee = node.expression
-          const [name] = node.arguments
-          if (
-            ts.isPropertyAccessExpression(callee) &&
-            ts.isIdentifier(callee.expression) &&
-            callee.expression.text === "kit" &&
-            callee.name.text === "part" &&
-            name !== undefined &&
-            ts.isStringLiteralLike(name)
-          )
-            placed.add(name.text)
-          const symbol = checker.getSymbolAtLocation(callee)
+          const part = placedPart(node)
+          if (part !== undefined) missing.delete(part)
+          const symbol = checker.getSymbolAtLocation(node.expression)
           const helper = symbol && (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol)
           for (const declaration of helper?.declarations ?? [])
             if (files.has(resolve(declaration.getSourceFile().fileName))) visit(declaration)
@@ -95,7 +118,7 @@ function blockSettingsOffenders(sources: readonly Source[]) {
         ts.forEachChild(node, visit)
       }
       visit(file)
-      return owners.filter((owner) => !placed.has(owner)).map((owner) => `${relative(".", file.fileName)}: ${owner}`)
+      return [...missing].map((owner) => `${relative(".", file.fileName)}: ${owner}`)
     })
     .sort()
 }
