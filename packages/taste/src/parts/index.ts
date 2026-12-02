@@ -23,14 +23,18 @@ import { chevron } from "./chevron.js"
 import { codeMark } from "./code-mark.js"
 import { codeSnippet } from "./code-snippet.js"
 import { colorScale } from "./color-scale.js"
+import { connector } from "./connector.js"
 import { cycleArc } from "./cycle-arc.js"
 import { definition } from "./definition.js"
 import type { Group, Kit } from "./define-part.js"
 import { delta } from "./delta.js"
 import { deviceFrame } from "./device-frame.js"
+import { differenceArrow } from "./difference-arrow.js"
 import { equation } from "./equation.js"
+import { flowArrow } from "./flow-arrow.js"
 import { footnote } from "./footnote.js"
 import { gridline } from "./gridline.js"
+import { growthArrow } from "./growth-arrow.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
 import { heatCell } from "./heat-cell.js"
@@ -125,13 +129,17 @@ export const parts: readonly Part[] = [
   codeMark,
   codeSnippet,
   colorScale,
+  connector,
   cycleArc,
   definition,
   delta,
   deviceFrame,
+  differenceArrow,
   equation,
+  flowArrow,
   footnote,
   gridline,
+  growthArrow,
   header,
   headerRow,
   heatCell,
@@ -227,7 +235,7 @@ export function kitFor(
         throw new Error(`${owner.name}: ${name} lays out its own content`)
       const own = node.props?.plot
       const plot = isRecord(own) && isRecord(placed.plot) ? { plot: { ...own, ...placed.plot } } : {}
-      return markPart({ ...node, props: { ...node.props, ...placed, ...plot } })
+      return markPart({ ...node, props: { ...node.props, ...placed, ...plot } }, name)
     },
   }
 }
