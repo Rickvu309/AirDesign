@@ -2,7 +2,7 @@ import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from 
 import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
+import { checkLayout, isPart, partNameOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
@@ -215,7 +215,11 @@ describe("part settings", () => {
     if (typeof value !== "object" || value === null) return []
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
-  const namedBy = (node: TemplateNode, owner: string, insidePart = false): readonly string[] => [
+  const namedBy = (
+    node: TemplateNode,
+    owner: string,
+    insidePart = partNameOf(node) !== undefined,
+  ): readonly string[] => [
     ...namedIn(node.props ?? {}, "").filter((key) => !insidePart || key.startsWith(`part.${owner}.`)),
     ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(child))),
   ]

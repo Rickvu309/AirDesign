@@ -7,13 +7,19 @@ export const thresholdLabel = definePart({
   name: "threshold-label",
   group: "annotation",
   tier: "simple",
-  props: { name: text("Threshold label"), text: text(""), emphasis, side: choice(["none", ...sides], "above") },
+  props: {
+    name: text("Threshold label"),
+    text: text(""),
+    emphasis,
+    side: choice(["none", ...sides], "above"),
+    tone: choice(["muted", "plain"], "muted"),
+  },
   variants: emphases,
-  settings: { style: "caption", gap: "{part.threshold-label.gap}" },
-  build: ({ name, text, emphasis, side }, { style, gap }) => {
-    const words = { name, text, emphasis: emphasis === "default" ? "muted" : emphasis } as const
+  settings: { style: "caption", gap: "{part.threshold-label.gap}", wrapGap: "{part.threshold-label.wrapGap}" },
+  build: ({ name, text, emphasis, side, tone }, { style, gap, wrapGap }) => {
+    const words = { name, text, emphasis: emphasis === "default" && tone === "muted" ? "muted" : emphasis } as const
     return side === "none"
       ? textLayer(words, { style })
-      : textBeside(words, { style }, { ...beside(side, gap), hug: true })
+      : textBeside(words, { style }, { ...beside(side, tone === "plain" ? wrapGap : gap), hug: tone !== "plain" })
   },
 })

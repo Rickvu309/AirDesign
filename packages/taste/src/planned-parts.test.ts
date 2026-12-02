@@ -31,6 +31,17 @@ function variantSamples({ name, props, variants }: (typeof definitions)[number])
   })
 }
 
+const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
+  area: [
+    {
+      series: [["Orders", [3, 4, 5, 5, 7, 8]]],
+      periods: ["2019", "2020", "2021", "2022", "2023", "2024"],
+      focus: "Orders",
+    },
+  ],
+  bubble: [{ named: ["Training"] }],
+}
+
 function missingParts() {
   return definitions.flatMap((definition) => {
     const { name, forms } = definition
@@ -43,7 +54,7 @@ function missingParts() {
       if (name !== undefined) used.add(name)
       node.children?.forEach(visit)
     }
-    for (const sample of [{}, ...variantSamples(definition)])
+    for (const sample of [{}, ...variantSamples(definition), ...(additionalInputs[name] ?? [])])
       for (const form of forms) visit(definition.build({ ...sampleOf(name), ...sample }, kit, form).frame)
     return required
       .filter((part) => !(builtAs[part] ?? [part]).some((name) => used.has(name)))

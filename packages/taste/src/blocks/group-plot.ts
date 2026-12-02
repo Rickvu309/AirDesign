@@ -3,7 +3,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { chartFrame, type ExhibitText, valueLabels } from "./chart.js"
+import { axisTicks, chartFrame, type ExhibitText } from "./chart.js"
 
 const half = 1 / 2
 const rules = counts({ labelledTicks: 4 })
@@ -56,9 +56,18 @@ export function groupPlot(
       },
     },
     children: [
-      ...valueLabels(labelledTicks(ticks), kit),
-      ...ticks.at.slice(1).map((y) => kit.part("gridline", { name: `Gridline: ${String(y)}` }, { plot: { y } })),
-      kit.part("reference-line", { name: "Baseline", orientation: "horizontal" }, { plot: { y: ticks.low } }),
+      kit.part("value-axis", { ticks: axisTicks(labelledTicks(ticks)), emphasis: "muted" }),
+      kit.part("value-axis", {
+        ticks: ticks.at.slice(1).map((at) => ({ at, text: null, gridlineName: `Gridline: ${String(at)}` })),
+        gridlines: "all",
+      }),
+      kit.part("value-axis", {
+        side: "bottom",
+        ticks: [],
+        baseline: "default",
+        baselineAt: ticks.low,
+        baselineName: "Baseline",
+      }),
       ...marks,
       ...groups.map(({ name, key, sampleSize }, at): LayoutFrame => ({
         type: "frame",

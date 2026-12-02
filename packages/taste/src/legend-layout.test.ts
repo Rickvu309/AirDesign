@@ -76,7 +76,6 @@ function keysIn(node: Placed, insideKey = false): readonly string[] {
 }
 
 const debt = [
-  { file: "area.ts", blocks: ["area"], reason: "swatchKey pairs band or stack fills with series names." },
   { file: "composition-bar.ts", blocks: ["composition-bar"], reason: "swatchKey names the ordered segment fills." },
   { file: "diverging-bar.ts", blocks: ["diverging-bar"], reason: "swatchKey names the diverging ramp's responses." },
   {

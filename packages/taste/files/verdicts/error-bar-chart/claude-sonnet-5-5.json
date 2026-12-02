@@ -1,52 +1,52 @@
 {
   "block": "error-bar-chart",
-  "definition": "sha256:289d2a1a1febde370b9333b8f6c600401de344ea5b269717fd7a86d0549d3bdc",
-  "checklist": "sha256:bcd485fff374e1be7948cb2179afa5d61d62015a1125ee7adbda65f1d79fa209",
+  "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
+  "checklist": "sha256:fe584bbc39ea6e8348584cc7af97368c893acb85f74fe2c1704dcd6a2ca64095",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote: whiskers show 95% confidence intervals."
+        "evidence": "Note: 'Whiskers show 95% confidence intervals.'"
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote: n = 80 per estimate."
+        "evidence": "Note: 'Independent samples, n = 80 per estimate.'"
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "All intervals are the same 95% CI, stated once."
+        "evidence": "All six bars are 95% confidence intervals as the note states."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each whisker is centered on its dot above its city label, and none overlap."
+        "evidence": "Each interval is centred on its own dot above its own city label; overlapping Canton and Findlay intervals still sit on separate columns."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval (about 70-80) is clearly above Findlay's (about 57-67), independent samples per footnote."
+        "evidence": "Toledo (70-80) is clear of Findlay (57-67); independent samples between cohorts."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City names sit under each estimate."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "City labels match the Ohio plants subtitle; title says mean test score as the subtitle does."
+        "evidence": "City names consistent with 'Ohio plants' in subtitle and 'Toledo' in title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short city names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -55,11 +55,11 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only 'n' in the footnote, a standard symbol; no invented abbreviation."
+        "evidence": "Only 'n' used in the note, a standard sample-size symbol defined by 'per estimate'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and slate footnote on white pass."
+        "evidence": "Dark names and slate axis numbers on white pass."
       },
       "header-present": {
         "answer": "yes",
@@ -67,7 +67,7 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo's point and interval are highest."
+        "evidence": "Toledo's dot (75) is highest and its interval clears the rest."
       },
       "header-length": {
         "answer": "yes",
@@ -75,64 +75,88 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo and the finding."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives mean final test score, training cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Training cohort at Ohio plants, mean score in points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white pass."
+        "evidence": "Near-black title, slate subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names 'Ohio plant training cohort score summaries, 2025'."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Sits below the chart and its note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on white passes."
       }
     },
     "consulting": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote says whiskers show 95% confidence intervals."
+        "evidence": "Note names 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote says n = 80 per estimate."
+        "evidence": "Note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "One interval kind and level for all, stated."
+        "evidence": "All intervals 95% CI."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each interval is centered on its blue dot, separated, with no overlaps."
+        "evidence": "Each interval is centred on its own dot above its own city label."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval is clearly above all others; independent samples."
+        "evidence": "Toledo 70-80 clear of Findlay 57-67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City labels under each dot."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match the subtitle."
+        "evidence": "Names consistent with subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -141,19 +165,19 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard 'n'."
+        "evidence": "Only standard 'n' in note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and grey footnote on white pass."
+        "evidence": "Dark names, grey axis numbers on white pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo highest, as shown."
+        "evidence": "Toledo highest and separate."
       },
       "header-length": {
         "answer": "yes",
@@ -161,64 +185,88 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white pass."
+        "evidence": "Dark title, grey subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white passes."
       }
     },
     "editorial": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote: 95% confidence intervals."
+        "evidence": "Note names 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote: n = 80 per estimate."
+        "evidence": "Note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "All the same kind and level."
+        "evidence": "All intervals 95% CI."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Whiskers centered on rust dots above city labels, no overlap."
+        "evidence": "Each interval centred on its own rust dot above its city label."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval clearly apart from Findlay's; independent samples."
+        "evidence": "Toledo 70-80 clear of Findlay 57-67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City labels under each dot."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match subtitle."
+        "evidence": "Names consistent with subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -227,19 +275,19 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard 'n'."
+        "evidence": "Only standard 'n' in note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream, brown-grey footnote passes."
+        "evidence": "Dark names, warm grey axis numbers on cream pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo's dot is the highest."
+        "evidence": "Toledo highest and separate."
       },
       "header-length": {
         "answer": "yes",
@@ -247,64 +295,88 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and brown-grey subtitle on cream pass."
+        "evidence": "Near-black title, warm grey subtitle on cream pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5:1."
       }
     },
     "midnight": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote: whiskers show 95% confidence intervals."
+        "evidence": "Note names 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote: n = 80 per estimate."
+        "evidence": "Note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "All 95% CIs, stated once."
+        "evidence": "All intervals 95% CI."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "White whiskers centered on light blue dots, no overlap."
+        "evidence": "Each white whisker is centred on its own light-blue dot above its city label."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval clearly above others; independent samples."
+        "evidence": "Toledo 70-80 clear of Findlay 57-67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City labels under dots."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match subtitle."
+        "evidence": "Names consistent with subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -313,19 +385,19 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard 'n'."
+        "evidence": "Only standard 'n' in note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey text on dark navy pass."
+        "evidence": "White names, light grey axis numbers on navy pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white title."
+        "evidence": "White bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo highest, as shown."
+        "evidence": "Toledo highest and separate."
       },
       "header-length": {
         "answer": "yes",
@@ -333,64 +405,88 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy pass."
+        "evidence": "White title, light grey-blue subtitle on navy pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey on navy passes."
       }
     },
     "neutral": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote: 95% confidence intervals."
+        "evidence": "Note names 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote: n = 80 per estimate."
+        "evidence": "Note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "Same kind and level for all."
+        "evidence": "All intervals 95% CI."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Whiskers centered on blue dots, no overlap."
+        "evidence": "Each interval centred on its own blue dot above its city label."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval clearly apart from the rest; independent samples."
+        "evidence": "Toledo 70-80 clear of Findlay 57-67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City names under dots."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match subtitle."
+        "evidence": "Names consistent with subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -399,19 +495,19 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard 'n'."
+        "evidence": "Only standard 'n' in note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and grey footnote on white pass."
+        "evidence": "Dark names, grey axis numbers on white pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo is highest."
+        "evidence": "Toledo highest and separate."
       },
       "header-length": {
         "answer": "yes",
@@ -419,64 +515,88 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and grey subtitle on white pass."
+        "evidence": "Black title, grey subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white passes."
       }
     },
     "technical": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "Footnote: whiskers show 95% confidence intervals."
+        "evidence": "Note names 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "Footnote: n = 80 per estimate."
+        "evidence": "Note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "All 95% CIs."
+        "evidence": "All intervals 95% CI."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Whiskers centered on navy dots, no overlap."
+        "evidence": "Each interval centred on its own navy dot above its city label."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Toledo's interval clearly above Findlay's; independent samples."
+        "evidence": "Toledo 70-80 clear of Findlay 57-67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City names under dots."
+        "evidence": "City names under each estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match subtitle."
+        "evidence": "Names consistent with subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
@@ -485,19 +605,19 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard 'n'."
+        "evidence": "Only standard 'n' in note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on near-white pass."
+        "evidence": "Dark names, slate axis numbers on near-white pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo is highest."
+        "evidence": "Toledo highest and separate."
       },
       "header-length": {
         "answer": "yes",
@@ -505,23 +625,47 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with Toledo."
+        "evidence": "Opens with 'Toledo had the highest'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+        "evidence": "Subtitle gives measure, cohort, Ohio plants, 2025, points."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Cohort at Ohio plants, points, 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on near-white pass."
+        "evidence": "Dark title, slate subtitle on near-white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white passes."
       }
     }
   }

@@ -1,193 +1,159 @@
 {
   "block": "pareto",
-  "definition": "sha256:9ed94ded14c01994154ad4f58026ac9449546305a56a303025c7192ef15895a0",
-  "checklist": "sha256:8eed7ba4f167bc1a5f44a15e49ad57e381ad7c27c7730bcad0ff81989bb7babb",
+  "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+  "checklist": "sha256:17411c9cb097bad2a8e54fd88db2b037610bad920ceb636f3a51239ea03d9e44",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "pareto-rank": {
         "answer": "yes",
-        "evidence": "Bars fall 72, 44, 32, 22, 18 left to right and a grey Other bar sits last"
+        "evidence": "Bars fall from Stock shortage (~72) to Other (~12), with Other last"
       },
       "pareto-running-total": {
         "answer": "yes",
-        "evidence": "A dark line rises across the bars to 100%, accumulating from the largest cause"
+        "evidence": "Dark cumulative line rises across all six categories"
       },
       "pareto-last": {
         "answer": "yes",
-        "evidence": "Line begins at 0 at the lower left axis corner and ends at 100% at the upper right"
+        "evidence": "Line starts at 0 at lower left and ends at 100% at upper right"
       },
       "pareto-axes": {
         "answer": "yes",
-        "evidence": "Left titled Late dispatches (0-200), right titled Cumulative percentage 0%-100%, 100% level with 200"
+        "evidence": "Left titled 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
       },
       "pareto-relevance": {
         "answer": "yes",
-        "evidence": "Blue dot and divider marked 74% First 3, the data value rather than 80%"
+        "evidence": "Marker and rule labelled '74% First 3' with the first three bars in blue"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Category names sit centred under each bar and the axis titles name the scales"
+        "evidence": "Category names under bars, axis titles above each scale"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says late dispatches and the left axis title says Late dispatches"
+        "evidence": "'Late dispatches' on axis matches title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All category and axis labels are set horizontally"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short two-word labels, none needs shortening"
+        "answer": "n/a",
+        "evidence": "Longest name 'Carrier handoff' is short"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Bars are vertical so no side labels exist; rule does not apply"
+        "answer": "n/a",
+        "evidence": "Vertical columns, not horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in the labels"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate label text on white is well above 4.5:1"
+        "evidence": "Dark slate labels on white above 4.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit and columns carry no value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart; only one point labelled anyway"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "'74% First 3' and axis values dark on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title Three causes account for 74% of late dispatches at top left"
+        "evidence": "Bold title 'Three causes account for 74% of late dispatches'"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the finding that three causes give 74%, which the exhibit shows"
+        "evidence": "States 74% from three causes, matching the marked point on the line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 9 words"
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the key point, Three causes account for 74%"
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre and July 2026"
+        "evidence": "Subtitle: primary cause of each late dispatch, Leeds distribution centre, July 2026"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; rule does not apply"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and mid slate subtitle on white both pass 4.5:1"
+        "evidence": "Dark title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Leeds dispatch delay classification, July 2026' names the dataset"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white above 4.5:1"
       }
     },
     "consulting": {
       "pareto-rank": {
         "answer": "yes",
-        "evidence": "Bars descend from Stock shortage to Address check with a grey Other last"
+        "evidence": "Bars descend from Stock shortage to Other, Other last"
       },
       "pareto-running-total": {
         "answer": "yes",
-        "evidence": "Navy cumulative line climbs across the chart to the 100% level"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line starts at 0 in the lower left and finishes at 100% upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Late dispatches on left, Cumulative percentage on right, 0%-100% with 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "Marker labelled 74% First 3 with a drop line after the third bar"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bar has its cause name directly beneath it"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis title Late dispatches matches the title wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short"
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Vertical bars, no side labels; not applicable"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations used"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on white pass easily"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold headline at top left"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline says three causes account for 74%, visible in the exhibit"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding comes first in the title"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure, Leeds site and July 2026"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Subtitle grey about 5:1 on white, title near black"
-      }
-    },
-    "editorial": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Rust bars shrink left to right ending with a grey Other"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Dark cumulative line rises to 100%"
+        "evidence": "Navy cumulative line across the six categories"
       },
       "pareto-last": {
         "answer": "yes",
@@ -195,333 +161,679 @@
       },
       "pareto-axes": {
         "answer": "yes",
-        "evidence": "Both axes titled, right 0%-100% with 100% level with 200"
+        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
       },
       "pareto-relevance": {
         "answer": "yes",
-        "evidence": "Rust dot and label 74% First 3"
+        "evidence": "'74% First 3' marker with first three bars in bright blue"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Category labels under each bar"
+        "evidence": "Category names and axis titles clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Late dispatches used in title and axis title"
+        "evidence": "'Late dispatches' matches title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names only"
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Vertical bars; not applicable"
+        "answer": "n/a",
+        "evidence": "Vertical columns"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels in a clean sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on cream is high contrast"
+        "evidence": "Dark navy labels on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no column value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline above the chart"
+        "evidence": "Bold navy title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "States 74% from three causes, as shown"
+        "evidence": "74% from three causes matches the marked point"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Three causes account for 74%"
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, place and month"
+        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey subtitle on cream appears about 5:1, title much higher"
+        "evidence": "Navy title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Leeds dispatch delay classification, July 2026"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white about 5:1"
+      }
+    },
+    "editorial": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Rust bars descend left to right, grey Other last"
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "Black cumulative line across six categories"
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "Line starts at 0 lower left and reaches 100% upper right"
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "Rust marker labelled '74% First 3' over the three rust bars"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Category names and axis titles clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Late dispatches' matches title"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on cream"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no column value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on cream"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "74% from three causes matches the marked point"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on cream; warm grey subtitle about 5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Leeds dispatch delay classification, July 2026"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source text on cream about 5:1"
       }
     },
     "midnight": {
       "pareto-rank": {
         "answer": "yes",
-        "evidence": "Bars descend left to right with dim Other last"
+        "evidence": "Bars descend from Stock shortage to Other, Other last"
       },
       "pareto-running-total": {
         "answer": "yes",
-        "evidence": "White cumulative line climbs to 100%"
+        "evidence": "White cumulative line across the categories"
       },
       "pareto-last": {
         "answer": "yes",
-        "evidence": "Starts at 0 lower left, ends 100% upper right"
+        "evidence": "Line runs from 0 at lower left to 100% at upper right"
       },
       "pareto-axes": {
         "answer": "yes",
-        "evidence": "Late dispatches and Cumulative percentage titles, 0%-100% aligned to 0-200"
+        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
       },
       "pareto-relevance": {
         "answer": "yes",
-        "evidence": "Blue dot labelled 74% First 3"
+        "evidence": "'74% First 3' marker with first three bars in bright blue"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cause names under each bar"
+        "evidence": "Category names and axis titles clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same late dispatches wording in title and axis"
+        "evidence": "'Late dispatches' matches title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text throughout"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short category names"
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Vertical bars; not applicable"
+        "answer": "n/a",
+        "evidence": "Vertical columns"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None used"
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on dark navy are very high contrast"
+        "evidence": "White labels on navy"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no column value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title on navy"
+        "evidence": "White bold title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the 74% finding shown"
+        "evidence": "74% from three causes matches the marked point"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key finding leads"
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Leeds, July 2026"
+        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue subtitle on dark navy well above 4.5:1"
+        "evidence": "White title and light grey subtitle on navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Leeds dispatch delay classification, July 2026"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey source on navy"
       }
     },
     "neutral": {
       "pareto-rank": {
         "answer": "yes",
-        "evidence": "Blue bars descend, grey Other last"
+        "evidence": "Bars descend from Stock shortage to Other, Other last"
       },
       "pareto-running-total": {
         "answer": "yes",
-        "evidence": "Black cumulative line across the bars"
+        "evidence": "Black cumulative line across the categories"
       },
       "pareto-last": {
         "answer": "yes",
-        "evidence": "Line from 0 lower left to 100% upper right"
+        "evidence": "Line runs from 0 lower left to 100% upper right"
       },
       "pareto-axes": {
         "answer": "yes",
-        "evidence": "Both scales titled; right 0%-100% with 100% at the 200 gridline"
+        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
       },
       "pareto-relevance": {
         "answer": "yes",
-        "evidence": "Dot marked 74% First 3"
+        "evidence": "'74% First 3' marker with first three bars in blue"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names below each bar"
+        "evidence": "Category names and axis titles clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Late dispatches wording is consistent"
+        "evidence": "'Late dispatches' matches title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Vertical bars; not applicable"
+        "answer": "n/a",
+        "evidence": "Vertical columns"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on white"
+        "evidence": "Dark labels on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no column value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline present"
+        "evidence": "Bold black title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline gives the 74% finding"
+        "evidence": "74% from three causes matches the marked point"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle includes measure, place, month"
+        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle on white about 5:1"
+        "evidence": "Black title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Leeds dispatch delay classification, July 2026"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white about 5:1"
       }
     },
     "technical": {
       "pareto-rank": {
         "answer": "yes",
-        "evidence": "Navy bars descend, grey Other last"
+        "evidence": "Bars descend from Stock shortage to Other, Other last"
       },
       "pareto-running-total": {
         "answer": "yes",
-        "evidence": "Dark cumulative line climbing to 100%"
+        "evidence": "Navy cumulative line across the categories"
       },
       "pareto-last": {
         "answer": "yes",
-        "evidence": "Starts at 0 lower left and ends at 100% upper right"
+        "evidence": "Line runs from 0 lower left to 100% upper right"
       },
       "pareto-axes": {
         "answer": "yes",
-        "evidence": "Axis titles Late dispatches and Cumulative percentage, 100% level with 200"
+        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
       },
       "pareto-relevance": {
         "answer": "yes",
-        "evidence": "Dot and text 74% First 3"
+        "evidence": "'74% First 3' marker with first three bars in deep blue"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Category labels beneath bars"
+        "evidence": "Category names and axis titles clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Consistent late dispatches term"
+        "evidence": "'Late dispatches' matches title"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Vertical bars; not applicable"
+        "answer": "n/a",
+        "evidence": "Vertical columns"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations"
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white"
+        "evidence": "Dark labels on near-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no column value labels"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on near-white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top"
+        "evidence": "Bold dark title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states 74% by three causes"
+        "evidence": "74% from three causes matches the marked point"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words"
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first"
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, Leeds centre, July 2026"
+        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Slate subtitle on near-white above 4.5:1"
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Leeds dispatch delay classification, July 2026"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on near-white above 4.5:1"
       }
     }
   }

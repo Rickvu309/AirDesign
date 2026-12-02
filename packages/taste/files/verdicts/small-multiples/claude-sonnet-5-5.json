@@ -1,647 +1,791 @@
 {
   "block": "small-multiples",
-  "definition": "sha256:dd06c4df3809a670c334011af9b8f94a8c253b4a5f300b2cd5a6ac5ba603c194",
-  "checklist": "sha256:99d5cdbe87ccf0a27778ff11aadd1b78821bf3aa1132ded92ee181785d7612c7",
+  "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+  "checklist": "sha256:83ba29e1550df388a9462f6826b4f3f0cd759989f471bf532177efcecc2d4249",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "Six panels (London, South East, Midlands, Wales, Scotland, North) are all identical-size line charts of the same online-share measure, differing only in which region is drawn in blue."
+        "evidence": "All six panels are line charts of online share, same size, differing only in which region is highlighted."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "Every panel runs 0% to 60% with gridlines at the same heights and the same 2016 to 2025 span, so the same value sits at the same height in all six."
+        "evidence": "Every panel runs 0% to 60% on the same height and 2016 to 2025 on the same width; the grey lines repeat at identical positions."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "I count six panels in a 3 by 2 grid, well under twelve."
+        "evidence": "Six panels in a 3 by 2 grid, under the limit of twelve."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "Blue end values fall from London (about 52%) through South East, Midlands, Wales and Scotland to North (about 30%), so the order is highest to lowest 2025 share."
+        "evidence": "London, South East, Midlands, Wales, Scotland, North run in falling 2025 share, about 52, 46, 41, 38, 36, 30 percent."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Each panel has its own bold region name as a title above it (London, South East, Midlands, Wales, Scotland, North); no letters, numbers or legend."
+        "evidence": "Each panel has its region name as a bold title above it."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "The 0% to 60% value labels appear only on the left panel of each row, the 2016 and 2025 labels only under the bottom row, and there is no legend or repeated axis title."
+        "evidence": "Percent tick labels appear only on the left panel of each row and year labels only under the bottom row; no axis title is repeated."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "In every panel the thick blue line is that panel's own region and the thin grey lines are the other five, so one reading serves the whole block."
+        "evidence": "In every panel the region's own line is blue and the other five are the same grey."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title says the North trails the others, and every panel carries the other five regions as light grey lines behind its own blue line."
+        "evidence": "Each panel carries the other five regions as light grey lines behind its own blue line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Each panel is a plain multi-series line chart with two gridline levels and no markers or extra layers."
+        "evidence": "Each panel is a plain multi-line chart, readable at panel size."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title claims every region rose and the North stays below the rest across the whole period, a trend and shape claim, not an exact comparison at a single date."
+        "evidence": "Title leads with every region's own rise in share; the North-last clause is read from the grey context lines, not exact values."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Panel titles name the region, the tick labels carry % and the subtitle names the measure, so a reader knows what each label refers to."
+        "evidence": "Region titles name each panel's highlighted line; ticks are plain percent and years."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Panel labels are plain region names and the subtitle says 'by UK region'; the title's 'share of orders' matches the subtitle's '% of all orders'."
+        "evidence": "Online orders, region and share wording is the same in title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All panel titles, tick labels and year labels read horizontally."
+        "evidence": "Panel titles, ticks and years are all horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category label is 'South East'; none is long or shortened."
+        "answer": "n/a",
+        "evidence": "Region names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, only line charts, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a clean humanist sans serif with no serifs."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; data is AirDesign illustrative and type is sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only short form is the % sign; no invented abbreviations appear in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations beyond the percent sign."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal panel titles and mid-dark slate tick and year labels on a white background look well above 4.5:1."
+        "evidence": "Slate ticks and near-black panel titles on white above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline sits at the top left: 'Online's share of orders rose in every region; the North still trails'."
+        "evidence": "Bold title Online orders gained share in every region, with the North still last."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the finding the chart shows: every line climbs from 2016 to 2025 and the North's blue line is the lowest."
+        "evidence": "All six blue lines rise and the North ends lowest near 30 percent, as the title says."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 12 words, at or under 15."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; headline is 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the key point, that online share of orders rose in every region, before the North detail."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; title does open with the key claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle reads 'Orders placed online, % of all orders, by UK region, 2016 to 2025', giving measure, coverage and period."
+        "evidence": "Subtitle: Orders placed online, % of all orders, by UK region, 2016 to 2025 gives measure, geography and period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a small-multiples line chart, not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit; in any case the subtitle gives measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headline and slate-grey subtitle on white both read with strong contrast."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: AirDesign, UK retail orders by region and channel, 2016-2025 names the dataset and years."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; AirDesign is named."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; source is below the panels anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source on white about 6:1."
       }
     },
     "consulting": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "All six panels are same-size line charts of online share of orders, with only the highlighted region changing from panel to panel."
+        "evidence": "Six identical line panels, same size and measure."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "Each panel shows 0% to 60% with gridlines at identical heights and an identical 2016 to 2025 axis; no panel is rescaled."
+        "evidence": "All panels share 0 to 60% and 2016 to 2025; grey lines sit at the same heights in each."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "Six panels in two rows of three."
+        "evidence": "Six panels, under twelve."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "The bright blue line ends lower in each successive panel, from London at about 52% down to North at about 30%, so the order is by 2025 value."
+        "evidence": "Panels descend by 2025 share from London about 52 to North about 30 percent."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Every panel carries a bold region name as its own title; none is lettered, numbered or left to a legend."
+        "evidence": "Region names as panel titles."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "Percentage ticks show only on the left panel of each row, years only under the bottom row, and there is no legend or per-panel axis title."
+        "evidence": "Percent ticks on left panels only, years under bottom row only."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "Bright blue always marks the panel's own region and grey always marks the other regions, consistently in all six panels."
+        "evidence": "Bright blue for the panel's region, same grey for the rest everywhere."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title contrasts the North with the rest, and each panel keeps the other five regions as grey lines behind its own blue one."
+        "evidence": "Other five regions shown in grey behind each blue line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Each panel is a simple line chart with light gridlines and no markers."
+        "evidence": "Plain line panels."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title says all regions rose and the North stays behind over the period, a claim about trend and position over time, not an exact value at one date."
+        "evidence": "Title leads with each region's rise; North-last is read from context lines."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region titles on the panels, % tick labels and the subtitle make clear what each label names."
+        "evidence": "Region titles over each panel."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Region names match the subtitle's 'by UK region', and 'share of orders' in the title matches '% of all orders'."
+        "evidence": "Consistent online orders and region wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is set horizontally, including tick and year labels."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long; 'South East' is the longest and shown in full."
+        "answer": "n/a",
+        "evidence": "Short region names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear in this block, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Every label is set in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the % symbol is used as a short form; no invented abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black panel titles and mid-grey tick and year labels on white read clearly and look above 4.5:1."
+        "evidence": "Grey ticks and near-black panel titles on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark headline at top left names the exhibit's finding."
+        "evidence": "Bold navy title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline says share rose in every region and the North trails, and the panels show every line rising with North lowest."
+        "evidence": "Every line rises; North ends lowest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 12 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key finding, that the online share rose in every region, comes first in the headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the measure (% of all orders placed online), the geography (UK regions) and the period (2016 to 2025)."
+        "evidence": "Subtitle gives measure, UK region and 2016 to 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The image is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the subtitle still gives measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy headline and grey subtitle on white give strong contrast."
+        "evidence": "Dark navy title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names UK retail orders by region and channel, 2016-2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1."
       }
     },
     "editorial": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "Six equal-size line panels draw the same online-share measure, and only the rust-coloured highlighted region differs between panels."
+        "evidence": "Six identical line panels with rust highlight."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "All panels share the same 0% to 60% gridlines and the same 2016 to 2025 span, with the highlight line sitting at the same heights for the same values."
+        "evidence": "All panels share 0 to 60% and 2016 to 2025."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "Six panels, three across and two down."
+        "evidence": "Six panels."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "The rust line's end value drops panel by panel, London highest then South East, Midlands, Wales, Scotland and North lowest, so it runs by 2025 value."
+        "evidence": "Descending 2025 share, London to North."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Each panel has its own bold region name above it, not a letter, number or legend."
+        "evidence": "Region names as bold panel titles."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "Value labels only at the left of each row, year labels only along the bottom row, no legend, no repeated axis titles."
+        "evidence": "Percent ticks only on left panels, years only under bottom row."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "Rust marks the panel's own region and grey marks the rest in every panel, so no per-panel key is needed."
+        "evidence": "Rust own line, warm grey for others in every panel."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title compares the North with the rest, and every panel shows the other five regions as grey lines behind its rust line."
+        "evidence": "Five other regions in grey behind each rust line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Panels are plain line charts with faint gridlines, readable at panel size."
+        "evidence": "Plain line panels."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title speaks of every region's rise and the North staying behind over time, which is a shape claim, not an exact comparison at one date."
+        "evidence": "Title leads with each region's rise; North-last read from context."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region titles, % ticks and the subtitle make it clear what each label refers to."
+        "evidence": "Panel titles name the highlighted region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Panel names are plain region names, consistent with 'by UK region' in the subtitle, and 'share of orders' matches '% of all orders'."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including ticks and years, is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name appears; 'South East' is shown in full."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a geometric sans serif, no serifs visible."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations beyond the % sign are used."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black titles and warm mid-grey tick labels on a cream background look clearly legible, judged by eye at or above 4.5:1."
+        "evidence": "Grey ticks on cream about 5:1, titles near-black."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline sits above the panels: 'Online's share of orders rose in every region; the North still trails'."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the finding visible in the exhibit, all lines rising and the North lowest."
+        "evidence": "All lines rise, North lowest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 12 words, under the 15-word limit."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with the main point, that online share rose in every region."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives measure (% of all orders placed online), coverage (UK regions) and period (2016 to 2025)."
+        "evidence": "Subtitle gives measure, UK region, period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit; the subtitle still identifies measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headline and taupe-grey subtitle on cream stay legible with strong contrast."
+        "evidence": "Near-black title and grey subtitle on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names UK retail orders by region and channel, 2016-2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on cream about 5:1."
       }
     },
     "midnight": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "All six panels are equal-size line charts of the same measure; only the light-blue highlighted region changes per panel."
+        "evidence": "Six identical line panels on navy."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "All panels share the 0% to 60% scale with matching gridlines and the same 2016 to 2025 axis, so no panel is rescaled."
+        "evidence": "Shared 0 to 60% and 2016 to 2025 in every panel."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "Six panels in a 3 by 2 grid."
+        "evidence": "Six panels."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "The light-blue line ends lower from panel to panel, London about 52% down to North about 30%, so the order is by 2025 value."
+        "evidence": "Descending 2025 share, London to North."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Each panel is titled with its own white bold region name; no letters, numbers or legend."
+        "evidence": "White region titles on each panel."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "Percent ticks only on the left panel of each row, years only along the bottom, and no legend or repeated axis titles."
+        "evidence": "Percent ticks on left panels only, years under bottom row only."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "Light blue always means the panel's own region and grey always means the other regions across all panels."
+        "evidence": "Light blue own line, dim grey for others in every panel."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title compares the North with others, and each panel keeps the other five regions as muted grey lines behind its own."
+        "evidence": "Other regions in grey behind each blue line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Simple line charts with faint gridlines, easy to read at panel size."
+        "evidence": "Plain line panels."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title claims every region rose and the North stays behind across the years, a shape claim, not an exact one-date comparison."
+        "evidence": "Title leads with each region's rise; North-last read from context."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region names on the panels, % ticks and the subtitle show what each label names."
+        "evidence": "Panel titles name the highlighted region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain region names match 'by UK region' in the subtitle; 'share of orders' matches '% of all orders'."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels run horizontally."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; 'South East' is the longest and complete."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is in a sans serif typeface."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the % sign is used; no invented abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White panel titles and light grey-blue tick and year labels on dark navy look high-contrast, well above 4.5:1."
+        "evidence": "Light grey ticks and white titles on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white headline at top left reads 'Online's share of orders rose in every region; the North still trails'."
+        "evidence": "White bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the visible finding: all lines rise and North's is lowest."
+        "evidence": "All lines rise, North lowest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 12 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline begins with the main point, online share rose in every region."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (% of all orders placed online), UK regions and 2016 to 2025."
+        "evidence": "Subtitle gives measure, UK region, period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the subtitle still identifies measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and light grey-blue subtitle on a dark navy background read with strong contrast."
+        "evidence": "White title and light grey subtitle on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names UK retail orders by region and channel, 2016-2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy above 7:1."
       }
     },
     "neutral": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "Six same-size line panels chart the same online-share measure, differing only in which region is drawn in blue."
+        "evidence": "Six identical line panels."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "Each panel has the same 0% to 60% gridlines and the same 2016 to 2025 span, so equal values draw at equal heights."
+        "evidence": "Shared 0 to 60% and 2016 to 2025."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "There are six panels, three per row."
+        "evidence": "Six panels."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "The blue line's end value steps down from London (about 52%) to North (about 30%), so the panels run by 2025 value."
+        "evidence": "Descending 2025 share, London to North."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Each panel has a bold region title above it, with no letters, numbers or legend."
+        "evidence": "Region names as panel titles."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "Value labels show only at the left end of each row, year labels only on the bottom row, and there is no legend."
+        "evidence": "Percent ticks on left panels only, years under bottom row only."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "Blue is the panel's own region and grey is the other regions in every panel."
+        "evidence": "Blue own line, grey others in every panel."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title sets the North against the rest, and each panel shows the other regions as grey lines behind its own."
+        "evidence": "Other regions in grey behind each blue line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Plain line charts with light gridlines and no extras."
+        "evidence": "Plain line panels."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title is about every region's rise and the North lagging over time, not one exact date's comparison."
+        "evidence": "Title leads with each region's rise; North-last read from context."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region titles and % ticks, plus the subtitle's measure, make clear what each label names."
+        "evidence": "Panel titles name the highlighted region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Panel names use plain region names that fit the 'by UK region' subtitle, and 'share of orders' matches '% of all orders'."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name; 'South East' is shown whole."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the % sign is used as a short form."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black titles and mid-grey tick and year labels on white are clearly legible, judged by eye at or above 4.5:1."
+        "evidence": "Grey ticks on white about 5.5:1, titles near-black."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black headline at the top left carries the title."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the finding the panels show, rising lines in every region and North lowest."
+        "evidence": "All lines rise, North lowest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 12 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline puts the key information, the rise in online share in every region, at the start."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the measure (% of all orders placed online), UK regions and 2016 to 2025."
+        "evidence": "Subtitle gives measure, UK region, period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit; the subtitle covers measure, unit and period anyway."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and mid-grey subtitle on white have strong contrast."
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names UK retail orders by region and channel, 2016-2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.5:1."
       }
     },
     "technical": {
       "sm-same-chart": {
         "answer": "yes",
-        "evidence": "All six panels are identical-size line charts of the same measure, with only the deep-blue highlighted region changing."
+        "evidence": "Six identical line panels."
       },
       "sm-one-scale": {
         "answer": "yes",
-        "evidence": "Every panel runs 0% to 60% with gridlines at matching heights and the same 2016 to 2025 span."
+        "evidence": "Shared 0 to 60% and 2016 to 2025."
       },
       "sm-panel-limit": {
         "answer": "yes",
-        "evidence": "Six panels, well under twelve."
+        "evidence": "Six panels."
       },
       "sm-order": {
         "answer": "yes",
-        "evidence": "The deep-blue end value falls panel by panel, London about 52% to North about 30%, so the order is by 2025 value."
+        "evidence": "Descending 2025 share, London to North."
       },
       "sm-panel-names": {
         "answer": "yes",
-        "evidence": "Each panel is titled with its own bold region name; no letters, numbers or legend."
+        "evidence": "Region names as panel titles."
       },
       "sm-label-once": {
         "answer": "yes",
-        "evidence": "Value ticks appear only on the left panels, year labels only along the bottom row, and there is no legend or repeated axis title."
+        "evidence": "Percent ticks on left panels only, years under bottom row only."
       },
       "sm-same-encoding": {
         "answer": "yes",
-        "evidence": "Deep blue always means the panel's own region and grey the others in all panels."
+        "evidence": "Navy own line, grey others in every panel."
       },
       "sm-context": {
         "answer": "yes",
-        "evidence": "The title contrasts the North with the others, and every panel carries the other five regions as grey lines behind its own."
+        "evidence": "Other regions in grey behind each navy line."
       },
       "sm-simple-panels": {
         "answer": "yes",
-        "evidence": "Each panel is a basic line chart with faint gridlines."
+        "evidence": "Plain line panels."
       },
       "sm-shape-not-exact": {
         "answer": "yes",
-        "evidence": "The title claims every region rose and the North lags across the period, a trend claim, not an exact one-date comparison."
+        "evidence": "Title leads with each region's rise; North-last read from context."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Panel titles name regions, tick labels carry %, and the subtitle names the measure."
+        "evidence": "Panel titles name the highlighted region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain region names agree with 'by UK region', and 'share of orders' agrees with '% of all orders'."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; 'South East' is the longest and complete."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif typeface."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the % sign is used; no made-up abbreviations."
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black titles and dark slate tick and year labels on a very light background show strong contrast, well above 4.5:1."
+        "evidence": "Slate ticks and near-black titles on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark headline at top left gives the chart its title."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states what the panels show: every line rises and the North's is lowest."
+        "evidence": "All lines rise, North lowest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 12 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 12 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the key information, online share rose in every region."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states measure (% of all orders placed online), geography (UK regions) and period (2016 to 2025)."
+        "evidence": "Subtitle gives measure, UK region, period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the subtitle still gives measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and dark slate subtitle on a near-white background have strong contrast."
+        "evidence": "Near-black title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names UK retail orders by region and channel, 2016-2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1."
       }
     }
   }

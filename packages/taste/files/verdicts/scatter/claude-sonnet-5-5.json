@@ -1,743 +1,887 @@
 {
   "block": "scatter",
-  "definition": "sha256:d8700ee8486e223a52a0fbc898dc3938b56438321b5b4016aa3a3d383190e94e",
-  "checklist": "sha256:c10acae24a0791d4f9f96c24e0b54197febad3513796a47cb2eab1943f78f3bd",
+  "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+  "checklist": "sha256:8dbf11cf4660f18c2110f3695fbc763dfe881893a7b579150c8a3241c5914a90",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Store size sits on the x axis and sales per m2 on the y axis; the dots fall from top left to bottom right with Bath sitting apart below the pattern."
+        "evidence": "Store size on x and sales per m2 on y; message is the downward pattern and the Bath outlier"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "The title 'Smaller stores sell more per square metre, except Bath' describes the pattern and says nothing about cause."
+        "evidence": "Title 'Smaller stores sell more per square metre, except Bath' states a pattern, no 'because'"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Only the two blue dots carry names, Leeds and Bath, next to them; the 16 grey dots stay unnamed."
+        "evidence": "Leeds and Bath named beside their blue dots; the 16 grey stores are unnamed"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Only two colours are used, blue for the two named stores and grey for the rest, well under four."
+        "evidence": "Only two colours, blue for the two named stores and grey for the rest, so under four groups"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "A vertical and a horizontal thin light-grey line are each labelled 'Average' and are lighter than the dots."
+        "evidence": "Both thin light grey reference lines are labelled 'Average' and lighter than the dots"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "I count 18 dots, matching '18 UK stores' in the subtitle."
+        "evidence": "18 stores drawn, subtitle says 18 UK stores"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "Leeds at the top left and Bath low on the left both sit inside the 0 to 8 and 0 to 15 axes and are drawn whole."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath sit beside their dots, and the axes carry titles for both measures."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Store size' and 'sales per' match between subtitle and axis titles; m2 is the standard symbol for the 'square metre' in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including both axis titles, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are Leeds and Bath, both short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the chart, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY25, m2 and the pound sign appear; FY25 is in the subtitle."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate axis and Average labels (76,98,114) on white measure about 6.4:1; Leeds and Bath near-black about 14.4:1."
+        "evidence": "Leeds at top left and Bath low are both inside the axes; nothing cut off"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No IBCS horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point carries a value label."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers appear on the axes."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negative values"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are 0, 5, 10, 15 and 0, 2, 4, 6, 8 with the unit in the axis title."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers are slate on white at about 6.4:1."
+        "evidence": "Leeds and Bath labels in dark text on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles name each measure and 'Average' sits at the end of each reference line"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Sales per m2' and 'Store size' match the subtitle's sales per square metre and store size"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis titles, ticks and point names all horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only short names Leeds and Bath"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate ticks and axis titles on white above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title sits above the chart."
+        "evidence": "Bold title at top left"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the pattern the plot shows (falling from top left to bottom right) and the Bath exception."
+        "evidence": "Title states the downward pattern and Bath as the exception, both visible"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 9 words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the main pattern, smaller stores selling more per square metre, and puts the exception last."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Sales per square metre against store size, 18 UK stores, FY25' gives measure, coverage and period."
+        "evidence": "Subtitle: sales per square metre against store size, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "18 UK stores, sales per square metre (GBP thousand on the axis title) and FY25 are all given."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title near-black about 14.4:1; slate subtitle about 6.4:1."
+        "evidence": "Dark title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'UK store footprint and sales productivity dataset, FY25' names the dataset"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white about 6:1"
       }
     },
     "consulting": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Two measures, store size and sales per m2, each on its own axis, with a visible downward drift and Bath apart."
+        "evidence": "Two measures on separate axes; message is pattern plus Bath outlier"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "The title is descriptive, 'Smaller stores sell more per square metre, except Bath', with no cause stated."
+        "evidence": "Title describes association only"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Only the two blue dots, Leeds and Bath, are named beside the dot."
+        "evidence": "Leeds and Bath labelled beside bright blue dots"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Just blue for the two named stores and grey for the rest."
+        "evidence": "Blue for two named stores, grey for the others; two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "Both thin pale-grey lines are labelled 'Average' and are lighter than the dots."
+        "evidence": "Thin pale average lines each labelled 'Average'"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "18 dots are plotted."
+        "evidence": "18 dots"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "Every dot lies inside the axes, including Leeds high left and Bath low left."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath sit next to their dots; both axes are titled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis titles repeat the subtitle's 'store size' and 'sales per'; m2 stands for 'square metre'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard FY25, m2 and the pound sign."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey axis and Average labels (101,101,101) on white about 5.8:1; point names about 17:1."
+        "evidence": "All 18 points are inside the plot area"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No IBCS bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point values printed."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are single or double digit with the unit in the axis title."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers about 5.8:1 on white."
+        "evidence": "Dark navy point names on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles and 'Average' labels at line ends are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis wording matches subtitle's sales per square metre and store size"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short names only"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey ticks and titles on white about 5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title at the top."
+        "evidence": "Bold navy title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the pattern and the Bath exception that the plot shows."
+        "evidence": "Title states pattern and exception visible in the dots"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main finding opens the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure, 18 UK stores and FY25."
+        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "18 UK stores, sales per square metre in GBP thousand and FY25 are all stated."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title about 17.4:1; grey subtitle about 5.8:1."
+        "evidence": "Navy title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white about 5:1"
       }
     },
     "editorial": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Store size on x and sales per m2 on y; the dots slope downward and Bath sits apart."
+        "evidence": "Two measures on two axes; message is the trend and Bath standing apart"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "Title is a description of the pattern with no because or leads-to wording."
+        "evidence": "Title claims only that smaller stores sell more per square metre"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Rust dots for Leeds and Bath are named beside them; the grey dots are not."
+        "evidence": "Leeds and Bath named beside rust dots"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Two colours only: rust for the two named stores and grey for the rest."
+        "evidence": "Rust accent versus grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "Both thin light lines are labelled 'Average' and are lighter than the dots."
+        "evidence": "Thin pale average lines both named 'Average'"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "18 dots are drawn."
+        "evidence": "18 dots"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "No dot is cut off; Leeds and Bath are both inside the axes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath are beside their dots; both axes carry titles."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Store size' and 'sales per' are used in subtitle and axis titles; m2 is the unit symbol for 'square metre'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY25, m2 and the pound sign."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey axis labels (107,93,82) on cream (251,248,243) about 6.0:1; point names about 15.4:1."
+        "evidence": "Every dot sits inside the axes"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No IBCS bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point values are printed."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are small whole numbers, unit in the axis title."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers about 6.0:1 on cream."
+        "evidence": "Near-black point names on cream"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles and Average labels identify what they name"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles match subtitle wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short names only"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey ticks on cream, roughly 5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold dark title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the pattern and the Bath exception, both visible in the plot."
+        "evidence": "Pattern and Bath exception are visible"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main pattern opens the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores and FY25."
+        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Stores, measure with unit (sales per m2, GBP thousand) and FY25 are named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15.4:1; subtitle about 6.0:1."
+        "evidence": "Dark title on cream; warm grey subtitle roughly 5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source on cream, roughly 5:1"
       }
     },
     "midnight": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Two measures on separate axes; the dots descend left to right and Bath sits apart."
+        "evidence": "Store size against sales per m2; pattern plus Bath apart"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "Title only describes the pattern, no cause."
+        "evidence": "Title states association only"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Only the two light-blue dots, Leeds and Bath, carry names beside them."
+        "evidence": "Leeds and Bath named in white beside blue dots"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Two colours: light blue for the two named stores and dim grey for the rest."
+        "evidence": "Blue accent versus dark grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "Both thin grey lines are labelled 'Average' and are lighter than the dots."
+        "evidence": "Thin dim average lines labelled 'Average'"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "18 dots are plotted."
+        "evidence": "18 dots"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "All dots, Leeds and Bath included, sit inside the axes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath are beside their dots; axes are titled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis titles share 'store size' and 'sales per' with the subtitle; m2 is the symbol for 'square metre'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY25, m2 and the pound sign."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Blue-grey axis labels (154,166,186) on navy (14,22,38) about 7.4:1; point names about 16.7:1."
+        "evidence": "All dots inside the plot"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No IBCS bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point values printed."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are small whole numbers."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers about 7.4:1 on navy."
+        "evidence": "White point names on navy"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles and Average labels are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis wording matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short names only"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue ticks and titles on navy above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white title at the top."
+        "evidence": "White bold title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the pattern and the Bath exception shown."
+        "evidence": "Pattern and exception visible"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main pattern opens the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, 18 UK stores and FY25."
+        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Stores, measure with unit (sales per m2, GBP thousand) and FY25 are named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title about 16.7:1; subtitle about 7.4:1."
+        "evidence": "White title and light grey subtitle on navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey source on navy"
       }
     },
     "neutral": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Store size on x and sales per m2 on y; the dots trend down and Bath sits apart."
+        "evidence": "Two measures on separate axes; trend and outlier message"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "Title describes the pattern only."
+        "evidence": "Title claims only a pattern"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Blue dots Leeds and Bath are named beside them; grey dots have no names."
+        "evidence": "Leeds and Bath labelled by blue dots"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Two colours: blue for the two named stores and grey for the rest."
+        "evidence": "Blue versus grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "Both thin grey lines are labelled 'Average' and are lighter than the dots."
+        "evidence": "Thin pale average lines named 'Average'"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "18 dots are drawn."
+        "evidence": "18 dots"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "Nothing is cut off; Leeds and Bath sit inside the axes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath are beside their dots; axes are titled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Subtitle and axis titles share 'store size' and 'sales per'; m2 is the symbol for 'square metre'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY25, m2 and the pound sign."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey axis labels (95,100,107) on white about 6.0:1; point names about 17.6:1."
+        "evidence": "No dot is cut off"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No IBCS bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point values printed."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are small whole numbers."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers about 6.0:1 on white."
+        "evidence": "Black point names on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles and Average labels are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis wording matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short names only"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey ticks on white about 5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold black title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the pattern and Bath exception shown."
+        "evidence": "Pattern and Bath exception visible"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main pattern opens the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, 18 UK stores and FY25."
+        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Stores, measure with unit (sales per m2, GBP thousand) and FY25 are named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 17.6:1; subtitle about 6.0:1."
+        "evidence": "Black title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source on white about 5:1"
       }
     },
     "technical": {
       "scatter-relation": {
         "answer": "yes",
-        "evidence": "Two measures on their own axes; the dots descend and Bath sits apart from the pattern."
+        "evidence": "Store size against sales per m2 on separate axes"
       },
       "scatter-no-causal-claim": {
         "answer": "yes",
-        "evidence": "The title is descriptive only."
+        "evidence": "Title describes pattern only"
       },
       "scatter-named-points": {
         "answer": "yes",
-        "evidence": "Only Leeds and Bath, the two navy dots, are named beside the dot."
+        "evidence": "Leeds and Bath named beside navy-blue dots"
       },
       "scatter-groups": {
         "answer": "yes",
-        "evidence": "Two colours: navy for the two named stores and grey for the rest."
+        "evidence": "Blue versus grey, two colours"
       },
       "scatter-reference-lines": {
         "answer": "yes",
-        "evidence": "Both thin pale lines are labelled 'Average' and are lighter than the dots."
+        "evidence": "Thin pale average lines labelled 'Average'"
       },
       "scatter-enough-points": {
         "answer": "yes",
-        "evidence": "18 dots are plotted."
+        "evidence": "18 dots"
       },
       "scatter-no-clipped-outlier": {
         "answer": "yes",
-        "evidence": "Every dot is drawn inside the axes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath are beside their dots; both axes are titled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Subtitle and axis titles share 'store size' and 'sales per'; m2 is the symbol for 'square metre'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard FY25, m2 and the pound sign."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate axis labels (70,85,110) on pale (248,250,255) about 7.2:1; point names about 15.9:1."
+        "evidence": "All dots inside the axes"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars."
+        "answer": "n/a",
+        "evidence": "No IBCS bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
+        "answer": "n/a",
+        "evidence": "No columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Not a line chart; no point values printed."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives"
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Axis ticks are small whole numbers."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tick numbers about 7.2:1 on the pale background."
+        "evidence": "Dark point names on near-white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis titles and Average labels are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis wording matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Short names only"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate ticks and titles on near-white above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold dark title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the pattern and Bath exception shown."
+        "evidence": "Pattern and exception visible"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 9 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main pattern opens the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, 18 UK stores and FY25."
+        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Stores, measure with unit (sales per m2, GBP thousand) and FY25 are named."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15.9:1; subtitle about 7.2:1."
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on near-white above 4.5:1"
       }
     }
   }

@@ -1,5 +1,5 @@
 import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { sourceLine } from "./source-line.js"
@@ -40,6 +40,21 @@ export const valueTicks = (ticks: Ticks, kit: Kit) =>
     tickLabel(ticks, tick, i, kit),
   ])
 
+export const axisTicks = (ticks: Ticks) =>
+  ticks.at.map((at, i) => ({
+    at,
+    text: ticks.printed[i]!,
+    name: `Tick ${String(i + 1)}`,
+    gridlineName: `Gridline ${String(i + 1)}`,
+  }))
+
+export const chartValueAxis = (ticks: Ticks, kit: Kit) =>
+  kit.part("value-axis", {
+    ticks: axisTicks(ticks),
+    gridlines: "nonzero",
+    emphasis: "muted",
+  })
+
 export const valueLabels = (ticks: Ticks, kit: Kit) => ticks.at.map((tick, i) => tickLabel(ticks, tick, i, kit))
 
 export const acrossLabels = (ticks: Ticks, y: number, kit: Kit) =>
@@ -72,6 +87,9 @@ export function periodLabels(periods: readonly string[], y: number, kit: Kit) {
       : [],
   )
 }
+
+export const chartTimeAxis = (periods: readonly string[], y: number, kit: Kit) =>
+  kit.part("time-axis", { name: "Time axis", mode: "plot" }, { children: periodLabels(periods, y, kit) })
 
 const isOther = ([name]: Row) => Number(name === "Other")
 const isMissing = ([, value]: Row) => Number(value === null)
@@ -192,7 +210,7 @@ export function chartFrame(
   plot: LayoutFrame,
   kit: Kit,
   note = "",
-  key?: LayoutFrame,
+  key?: Child,
 ): LayoutFrame {
   return {
     type: "frame",

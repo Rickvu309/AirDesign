@@ -89,7 +89,13 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
     ...(q3 === high ? [] : [whisker("Upper", "start", [q3, high])]),
     ...(q1 === q3
       ? []
-      : [kit.part("bar", { name: `Box: ${key}` }, { plot: { x, y: [q1, q3] }, sizing: { w: "fill", h: "fill" } })]),
+      : [
+          kit.part(
+            "range-bar",
+            { name: `Box: ${key}`, mark: "box" },
+            { plot: { x, y: [q1, q3] }, sizing: { w: "fill", h: "fill" } },
+          ),
+        ]),
     edge
       ? kit.part(
           "reference-line",

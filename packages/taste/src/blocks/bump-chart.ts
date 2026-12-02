@@ -216,12 +216,18 @@ export const bumpChart = defineBlock({
               },
             },
             children: [
-              ...keysOf(periods).map((key, at) =>
-                kit.part(
-                  "label",
-                  { name: `Period: ${key}`, text: periods[at]!, emphasis: "muted", size: "caption", fit: "hug" },
-                  { plot: { x: at, y: rows + 1, align: "center-center" } },
-                ),
+              kit.part(
+                "time-axis",
+                { name: "Time axis", mode: "plot" },
+                {
+                  children: keysOf(periods).map((key, at) =>
+                    kit.part(
+                      "label",
+                      { name: `Period: ${key}`, text: periods[at]!, emphasis: "muted", size: "caption", fit: "hug" },
+                      { plot: { x: at, y: rows + 1, align: "center-center" } },
+                    ),
+                  ),
+                },
               ),
               ...lines,
               ...points,

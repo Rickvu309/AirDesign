@@ -221,7 +221,8 @@ export function checklistOf(
   const base = variant === undefined || variant === defaultVariantOf(name)
   const instead = new Set(block.instead)
   const exhibits = new Set(block.exhibits)
-  const partRules = partsOf(name, base ? undefined : sampleOf(name, variant)).flatMap((part) => {
+  const sample = sampleOf(name, variant)
+  const partRules = partsOf(name, base && !("source" in sample) ? undefined : sample).flatMap((part) => {
     const card = all.get(part)
     return card?.kind === "part" ? card.rules.map((rule) => ({ card: part, ...rule })) : []
   })

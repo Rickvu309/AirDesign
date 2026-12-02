@@ -1,527 +1,671 @@
 {
   "block": "error-bar-chart",
-  "definition": "sha256:289d2a1a1febde370b9333b8f6c600401de344ea5b269717fd7a86d0549d3bdc",
-  "checklist": "sha256:bcd485fff374e1be7948cb2179afa5d61d62015a1125ee7adbda65f1d79fa209",
+  "definition": "sha256:95df898e94c5c3e0077ad6f8e451b3e6eecaa5ffa9f734a7b7f52bfce34e1d9d",
+  "checklist": "sha256:fe584bbc39ea6e8348584cc7af97368c893acb85f74fe2c1704dcd6a2ca64095",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The footnote identifies the whiskers as 95% confidence intervals."
+        "evidence": "The note says whiskers show 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The footnote gives n = 80 per estimate."
+        "evidence": "The note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "The single confidence interval definition applies to all six pairs of whiskers."
+        "evidence": "The shared note defines every whisker as a 95% confidence interval."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each thin black capped interval shares a vertical line with its blue estimate dot and is spaced apart horizontally from the others."
+        "evidence": "Each vertical whisker is centered on its blue mean dot."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "The note says the samples are independent, and Toledo's lower cap near 70 is above every other upper cap."
+        "evidence": "The note says samples are independent, and Toledo's lower cap near 70 exceeds Findlay's upper cap near 67."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each city name is directly beneath its corresponding dot and interval."
+        "evidence": "Each plant name sits below one dot and interval."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The rightmost category and the headline both use Toledo."
+        "evidence": "Toledo is named identically in the headline and at the right tick."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All city names and numeric tick labels are horizontal."
+        "evidence": "The city names and numerical ticks are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All six city names are short and fully visible."
+        "answer": "n/a",
+        "evidence": "All six city names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has points with vertical intervals and no horizontal bars."
+        "answer": "n/a",
+        "evidence": "City names are below vertical whiskers."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The city names are set in sans serif type."
+        "answer": "n/a",
+        "evidence": "The source is an illustrative Ohio plant analysis."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "City names and points are spelled out, and n = 80 is explained by per estimate in the sample note."
+        "evidence": "The note confines standard n notation to the sample-size statement and spells out confidence intervals."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark city labels measure about 14.4:1 and the slate ticks and note about 6.4:1 against the near-white field."
+        "evidence": "Dark city names and slate ticks stand out on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold text above the chart reads Toledo had the highest mean test score."
+        "evidence": "The bold title names Toledo's test result."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The Toledo dot is visibly highest, in agreement with the headline."
+        "evidence": "Toledo's mean dot is highest on the score scale."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is seven words long."
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with Toledo and promptly identifies its highest mean score."
+        "answer": "n/a",
+        "evidence": "The Ohio exhibit has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives mean final test score by training cohort, Ohio plants, 2025, and points."
+        "evidence": "The subtitle states mean final test score by training cohort, Ohio plants, 2025 and points."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure compares test scores with intervals, so C4 type and scope do not apply."
+        "answer": "n/a",
+        "evidence": "The figure plots test score estimates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title reports a training test score, outside the financial-reporting requirement."
+        "answer": "n/a",
+        "evidence": "The title describes training scores without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is about 14.4:1 and the subtitle about 6.4:1 against the near-white background."
+        "evidence": "Dark headline and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure credits AirDesign's illustrative analysis."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Ohio plant training cohort score summaries for 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The cited plant summaries are illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The plot has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text stands out on white."
       }
     },
     "consulting": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The note below the city labels names both the confidence interval and its 95% level."
+        "evidence": "The note identifies each whisker as a 95% confidence interval."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The note states there are 80 observations per estimate."
+        "evidence": "The sample note specifies 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "The note gives one 95% confidence interval convention for all capped whiskers."
+        "evidence": "A single 95% confidence-interval definition covers all six whiskers."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each bright blue dot is centered on its own capped line, including the horizontally separate Canton and Findlay intervals."
+        "evidence": "Each capped stroke uses the same horizontal position as its bright blue dot."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "The note specifies independent samples, and a clear gap separates Toledo's lower bound from Findlay's upper bound, the closest competitor."
+        "evidence": "Samples are stated to be independent and Toledo's lower cap is above every other upper cap."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The six cohort names are centered under their respective estimates, from Lima through Toledo."
+        "evidence": "Every city name is centered beneath its estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Toledo in the category row is the same name used in the finding."
+        "evidence": "Toledo appears at the right dot and in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The cohort labels and the response values read horizontally."
+        "evidence": "Plant names and ticks read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The six categories are single-word place names that fit on one line."
+        "answer": "n/a",
+        "evidence": "Every plant name fits as one short word."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars next to the city labels."
+        "answer": "n/a",
+        "evidence": "Plant labels sit below dot-and-whisker marks."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The city names along the baseline are sans serif."
+        "answer": "n/a",
+        "evidence": "The study uses illustrative Ohio data."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The chart spells out the city names, points and confidence intervals, with n tied to the sample count per estimate."
+        "evidence": "The figure uses standard n notation in the sample description and full terms for the measures."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy category labels measure about 17.4:1, and the gray ticks and note about 5.8:1, on white."
+        "evidence": "Near-black city names and dark gray ticks contrast with white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large bold Toledo sentence sits immediately above the gray subtitle."
+        "evidence": "The largest bold line above the plot names Toledo's result."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rightmost dot for Toledo is above all five other dots, matching the finding."
+        "evidence": "Toledo has the highest plotted mean."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold line contains seven words."
+        "answer": "n/a",
+        "evidence": "The plant results have no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The sentence begins with Toledo, then gives its top result before the contextual subtitle."
+        "answer": "n/a",
+        "evidence": "The AirDesign chart has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Mean final test score in points, the training cohorts, Ohio plants and 2025 are named beneath the title."
+        "evidence": "The subtitle specifies score measure, points, Ohio plants and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is an error-bar chart of scores, so the C4 scope rule does not apply."
+        "answer": "n/a",
+        "evidence": "The figure plots cohort estimates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible subject is a mean test score by cohort, outside the IBCS reporting-title rule."
+        "answer": "n/a",
+        "evidence": "The analysis describes cohort test scores without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline measures about 17.4:1 and the gray subtitle about 5.8:1 against white."
+        "evidence": "The near-black title and dark gray subtitle stand on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide cites AirDesign's illustrative analysis."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer specifies Ohio plant training cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The attribution is to illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit carries no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone plot carries no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution is legible on white."
       }
     },
     "editorial": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The bottom annotation defines the whiskers as 95% confidence intervals."
+        "evidence": "The note explicitly calls the whiskers 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The annotation ends with n = 80 per estimate."
+        "evidence": "The note gives n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "One note specifies the same 95% confidence interval convention for every whisker."
+        "evidence": "The note assigns the same 95% confidence level to the six intervals."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each rust dot is centered between the segments of its own capped black interval, with clear horizontal separation between cohorts."
+        "evidence": "Each rust dot intersects its own capped line at a distinct category position."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "The sample note explicitly says independent samples, and the entire Toledo interval sits higher than every other interval."
+        "evidence": "The samples are labelled independent, and Toledo's interval lies entirely above the others."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The names are centered below their own estimate columns, with Toledo directly below the far-right mark."
+        "evidence": "The horizontal positions pair city names with dots and whiskers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline and the rightmost category use the same place name, Toledo."
+        "evidence": "The title and last category both use Toledo."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The six city names and four response ticks are rendered with level baselines."
+        "evidence": "All labels and ticks are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Every category is a short place name displayed in full."
+        "answer": "n/a",
+        "evidence": "The axis lists short city names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "City labels sit below a plot of dots and vertical intervals, so the horizontal-bar rule does not apply."
+        "answer": "n/a",
+        "evidence": "The city labels sit beneath point estimates."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The type used for Lima through Toledo is sans serif."
+        "answer": "n/a",
+        "evidence": "The plot is an illustrative AirDesign Ohio study."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The chart uses full city names and writes out confidence intervals, with n = 80 per estimate in the explanatory note."
+        "evidence": "The exhibit uses standard n for its sample size and writes confidence intervals in full."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black city text is about 15.4:1 and the brown-gray tick and note text about 6.0:1 against cream."
+        "evidence": "Dark city names and brown-gray ticks contrast with cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title about Toledo's mean test score appears at the upper left of the chart."
+        "evidence": "A large dark line names Toledo's highest score."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The Toledo dot is at about 75, above Findlay and all other cohort means."
+        "evidence": "Toledo's rust dot is visibly higher than the five other estimates."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold headline has seven words."
+        "answer": "n/a",
+        "evidence": "The chart carries no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Toledo opens the title, followed immediately by the result about its mean test score."
+        "answer": "n/a",
+        "evidence": "The illustrative company study has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies mean final test score in points by training cohort at Ohio plants in 2025."
+        "evidence": "The subtitle gives mean final test score by cohort, Ohio plants, 2025 and points."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart shows cohort test scores, with no C4 diagram to title."
+        "answer": "n/a",
+        "evidence": "The exhibit is a statistical plot of scores."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is an educational measure for training cohorts, outside the IBCS title requirement."
+        "answer": "n/a",
+        "evidence": "The title gives a cohort result without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is about 15.4:1 and the subtitle about 6.0:1 against the cream slide."
+        "evidence": "Near-black and brown-gray header text stand out on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source identifies an illustrative AirDesign study."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names Ohio plant training cohort score summaries for 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The slide credits illustrative company summaries."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The figure lacks an ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone Ohio plot has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray source type is clear against cream."
       }
     },
     "midnight": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The light note reads Whiskers show 95% confidence intervals."
+        "evidence": "The note identifies the white whiskers as 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The same note specifies n = 80 per estimate."
+        "evidence": "The note states n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "The single 95% confidence interval definition covers all six white whiskers."
+        "evidence": "The note gives one confidence-interval type and level for the entire plot."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Every blue point lies on the centerline of a separate white whisker, even where different ranges overlap on the response scale."
+        "evidence": "White whiskers center on the separate blue dots with one per city."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "The note identifies independent samples, and Toledo's bottom cap is higher than every other top cap."
+        "evidence": "Samples are described as independent and Toledo's lower cap clears Findlay's upper cap."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "A city name is centered beneath each blue marker and its matching white interval."
+        "evidence": "Each city name lines up below its dot and whisker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The far-right category name Toledo matches the headline's subject."
+        "evidence": "Toledo repeats the headline's city name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both the pale city names and the numeric tick labels are unrotated."
+        "evidence": "The dates in the prose, city names and score ticks are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category is longer than one short word, and all six fit."
+        "answer": "n/a",
+        "evidence": "Every city is named with one short word."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The estimate marks are dots with vertical whiskers and there are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "City labels align under vertical point intervals."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white category text uses sans serif letterforms."
+        "answer": "n/a",
+        "evidence": "This is an illustrative company study of Ohio plants."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The labels use full place names and points is written out, with conventional n explained as per estimate in the footnote."
+        "evidence": "The chart spells out metrics and uses standard n only in the sample note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The off-white category labels measure about 16.7:1 and the gray ticks and note about 7.4:1 on navy."
+        "evidence": "White city names and pale blue-gray ticks contrast with navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold near-white sentence at the upper left identifies the chart's title."
+        "evidence": "The bold white headline identifies the Toledo finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The highest visible blue estimate is above Toledo, matching the main finding."
+        "evidence": "The rightmost dot for Toledo is the highest mean."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is seven words long."
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the winning cohort, Toledo, and its highest mean score."
+        "answer": "n/a",
+        "evidence": "The Ohio chart has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the mean final test score in points by training cohort for Ohio plants in 2025."
+        "evidence": "The subtitle identifies mean final test score by cohort, points, Ohio plants and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The plot presents statistical estimates and intervals, so the C4 rule is inapplicable."
+        "answer": "n/a",
+        "evidence": "The exhibit depicts estimates and intervals."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart concerns training test results, making the IBCS title rule inapplicable."
+        "answer": "n/a",
+        "evidence": "The header reports test scores without IBCS conventions."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The pale title and gray subtitle measure about 16.7:1 and 7.4:1 respectively against navy."
+        "evidence": "White title and pale slate subtitle stand out on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source is an illustrative AirDesign study."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit names the Ohio plant training cohort score summaries and 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative company results."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS designation appears."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone Ohio chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale gray credit text contrasts with navy."
       }
     },
     "neutral": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The note specifies the whisker meaning and level as 95% confidence intervals."
+        "evidence": "The annotation says whiskers show 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The note below the plot gives an explicit sample count of 80 per estimate."
+        "evidence": "The annotation gives a sample size of 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "All six capped lines use the single 95% confidence interval definition printed below the chart."
+        "evidence": "The note defines the whiskers uniformly as 95% confidence intervals."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "The blue estimate dots sit centrally on their own black intervals, which stay distinct in separate columns."
+        "evidence": "Each interval is in a separate city slot and meets its dot."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "Independent samples are stated below the chart, and Toledo's interval is visibly clear of even the next-highest Findlay interval."
+        "evidence": "The note identifies independent samples, and Toledo's interval is above the remaining intervals."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The names centered along the bottom identify the estimates directly above them."
+        "evidence": "Each city name centers under the matching estimate."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The x-axis and headline use Toledo for the same cohort."
+        "evidence": "The last tick names Toledo as in the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "City labels, score ticks and annotation read horizontally."
+        "evidence": "The tick labels, city labels and notes are all horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The category row contains short city names with visible space between all neighbors."
+        "answer": "n/a",
+        "evidence": "The city labels fit at full length."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars with side labels in this chart."
+        "answer": "n/a",
+        "evidence": "The marks are vertical dot intervals without horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category row uses a sans serif face."
+        "answer": "n/a",
+        "evidence": "AirDesign is credited for illustrative Ohio statistics."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The city names and score unit are spelled out, and the note supplies per estimate beside n = 80."
+        "evidence": "The point unit and confidence interval are spelled out, with standard n in the sample note."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The city labels are about 17.6:1 and the gray ticks and note about 6.0:1 against white."
+        "evidence": "Dark city labels and slate score ticks appear against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The chart has a clear bold headline above the measure, coverage and year."
+        "evidence": "The top bold text announces Toledo's lead."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The far-right blue dot for Toledo is the highest mean on the score axis, as the title states."
+        "evidence": "The Toledo dot is highest, near 75 points."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words."
+        "answer": "n/a",
+        "evidence": "The exhibit is shown without ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Toledo and places the top-score finding in that same short sentence."
+        "answer": "n/a",
+        "evidence": "The company cohort chart has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states the measure and its points unit, grouping by training cohort, Ohio plants and the 2025 period."
+        "evidence": "The subtitle includes the cohort metric and unit, Ohio plants and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a chart of estimates for cohorts, so the C4 rule does not apply."
+        "answer": "n/a",
+        "evidence": "This is a statistical figure with intervals."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart reports test scores in points and is outside the financial-title requirement."
+        "answer": "n/a",
+        "evidence": "The title gives a training score result without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title measures about 17.6:1 and the gray subtitle about 6.0:1 against white."
+        "evidence": "The dark title and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart has an illustrative AirDesign source."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit identifies the Ohio plant training cohort score summaries for 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit carries no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone plot has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate attribution is clear on white."
       }
     },
     "technical": {
       "error-bar-chart-interval-name": {
         "answer": "yes",
-        "evidence": "The bottom note identifies both the confidence interval type and the 95% level."
+        "evidence": "The note names the type and level as 95% confidence intervals."
       },
       "error-bar-chart-n": {
         "answer": "yes",
-        "evidence": "The text beneath the category labels explicitly says n = 80 per estimate."
+        "evidence": "The note reports n = 80 per estimate."
       },
       "error-bar-chart-comparable": {
         "answer": "yes",
-        "evidence": "The footnote calls the whiskers 95% confidence intervals without assigning different levels to different cohorts."
+        "evidence": "The six capped intervals share the same 95% confidence-interval note."
       },
       "error-bar-chart-attach": {
         "answer": "yes",
-        "evidence": "Each navy dot has a capped interval centered on its own x-position, so neighboring intervals remain distinguishable."
+        "evidence": "A single dot sits in each independently positioned vertical whisker."
       },
       "error-bar-chart-claim": {
         "answer": "yes",
-        "evidence": "The footnote calls the samples independent, and Toledo's lower cap near 70 sits above Findlay's upper cap near 67 and all others."
+        "evidence": "The note states independent samples and Toledo's lowest interval point exceeds all other upper bounds."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The names Lima through Toledo align directly under the corresponding estimate columns."
+        "evidence": "Plant names are centered directly under their marks."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Toledo is written the same way in the title and under its estimate."
+        "evidence": "Toledo is the same name used in the headline and the rightmost label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The cohort names and numeric ticks all have horizontal baselines."
+        "evidence": "All city names and value ticks are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each category is a single short name shown without truncation."
+        "answer": "n/a",
+        "evidence": "All city names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has dots and vertical whiskers, making horizontal-bar side alignment inapplicable."
+        "answer": "n/a",
+        "evidence": "Category labels sit beneath dot-and-whisker marks."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The six dark cohort labels are set in sans serif type."
+        "answer": "n/a",
+        "evidence": "The plot cites an illustrative Ohio company study."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Confidence intervals and city names are written out, and the sample notation n = 80 is contextualized by per estimate."
+        "evidence": "The chart spells out confidence intervals and uses standard n for sample size."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy labels give about 15.9:1 and the slate ticks and note about 7.2:1 against the pale blue-gray background."
+        "evidence": "Dark navy names and slate ticks stand out on pale blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The highest-score finding appears in bold above the descriptive subtitle."
+        "evidence": "The bold upper text names Toledo's mean score."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Toledo's rightmost estimate dot lies above all others, supporting the headline."
+        "evidence": "Toledo's dot is far above the next highest dot, Findlay."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has seven words from Toledo through score."
+        "answer": "n/a",
+        "evidence": "The Ohio study has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Toledo is the first word of the title, which immediately reports the highest mean."
+        "answer": "n/a",
+        "evidence": "There is no ONS designation on the chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives mean final test score in points by training cohort at Ohio plants in 2025."
+        "evidence": "The subtitle supplies the score definition by cohort, units, Ohio plant scope and 2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is an error-bar chart for training scores, with no C4 diagram scope to specify."
+        "answer": "n/a",
+        "evidence": "The chart depicts sample estimates with uncertainty."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit title is about training performance, so the IBCS financial-title rule does not apply."
+        "answer": "n/a",
+        "evidence": "The heading reports training results without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title measures about 15.9:1 and the subtitle about 7.2:1 against the pale blue-gray backdrop."
+        "evidence": "Dark navy headline and slate subtitle contrast on pale blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure identifies illustrative AirDesign data."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit names Ohio plant training cohort score summaries, 2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is illustrative data from AirDesign."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text is visible against pale blue."
       }
     }
   }

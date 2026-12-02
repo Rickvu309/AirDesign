@@ -3,6 +3,41 @@ import { blocks } from "../blocks/index.js"
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  line: {
+    title: "Pilot stores ended week 8 ahead of control by 1.2 percentage points",
+    subtitle: "Weekly conversion rate in pilot and control stores, weeks 1–8 (%)",
+    source: "AirDesign, store conversion pilot dataset (illustrative)",
+  },
+  area: {
+    title: "Online reached 45% of orders in 2025",
+    source: "AirDesign, retail order volumes by channel, 2016–2025 (illustrative)",
+  },
+  slope: {
+    title: "App satisfaction overtook branch satisfaction",
+    source: "AirDesign, channel satisfaction survey (illustrative)",
+  },
+  "bump-chart": {
+    title: "The app rose from fourth to first for customer contacts",
+    source: "AirDesign, first customer contacts by channel, 2021–2025 (illustrative)",
+  },
+  "small-multiples": {
+    title: "Online orders gained share in every region, with the North still last",
+    source: "AirDesign, UK retail orders by region and channel, 2016–2025 (illustrative)",
+  },
+  "control-chart": { source: "AirDesign, Riverside clinic weekly check-in waits, August–October 2026 (illustrative)" },
+  pareto: { source: "AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)" },
+  scatter: { source: "AirDesign, UK store footprint and sales productivity dataset, FY25 (illustrative)" },
+  bubble: {
+    title: "Cloud leads revenue and grows faster than the next-largest line",
+    source: "AirDesign, product-line revenue and margins dataset, FY25 (illustrative)",
+  },
+  "box-plot": { source: "AirDesign, Dayton weld cycle-time summaries, April–June 2025 (illustrative)" },
+  "error-bar-chart": { source: "AirDesign, Ohio plant training cohort score summaries, 2025 (illustrative)" },
+  "range-chart": { source: "AirDesign, Brightline Software valuation analysis, 28 November 2026 (illustrative)" },
+  histogram: {
+    title: "14% of claims take 12 weeks or more to pay",
+    source: "AirDesign, home insurance claim payment times, FY26 (illustrative)",
+  },
   "annotated-picture": {
     picture: samplePictures["perseverance-three-forks.jpg"],
     aspect: 1440 / 1354,

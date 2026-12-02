@@ -1,0 +1,888 @@
+{
+  "block": "histogram",
+  "definition": "sha256:a68eac084e9ce8de83094f3a781bf718d0d9cc1fa2d5cd26bfacc5cfcc1ff248",
+  "checklist": "sha256:0d4053c4eb59a967b0432d81dc35a371229cd72195a149c4b65d60ac2c9d98c6",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "All bounded intervals are two weeks and the last is marked 16+."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "Columns are about 140 px wide and the gaps about 46 px."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "The edge labels run 0, 2, 4 through 16+, under Weeks from first notice to payment."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "The bars share the zero baseline and each share is printed above it."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "Nine unstacked bars show one home insurance claim distribution."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "Only the three bins starting at 12 weeks are blue."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The finding concerns the right tail of time to payment."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The bars are vertical."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "This is a finding-led histogram with no IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variances are plotted."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no IBCS framing."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The display is a claims histogram without IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All percentages are dark on white above the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each share sits over its column and edge labels delimit the interval."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Weeks and payment are used in the headline and the axis text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Edge labels, axis name and percentages run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The bins have numeric edge labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chart has vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The data are an AirDesign illustration."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The plain-language claims finding is for general readers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate ticks and axis text are on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold 14% finding heads the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three highlighted tail bins add to 14% (6% + 4% + 4%)."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no visible ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart is identified as an AirDesign illustration."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the share of home insurance claims paid and FY26."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a statistical histogram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a claims distribution without IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and slate subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source is an illustrative AirDesign exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names AirDesign’s home insurance claim payment times for FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS identification is visible."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is attributed to AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source note stands out on white."
+      }
+    },
+    "consulting": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "The closed bins advance by two weeks, ending in a named 16+ bin."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "The pale gaps are about one-third the column width."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "The baseline prints bin edges from 0 to 16+ and names weeks from notice to payment."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "All columns start at a common baseline and carry share labels."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "Each time bin has a single column for FY26 home insurance claims."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "Only the 12-week-and-over bins have saturated blue fill."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The headline quantifies a payment-time tail."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The plotted columns form an illustrative histogram without IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks are shown."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "This is a histogram."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No IBCS presentation is identified."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart is not framed as IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The percentages above both grey and blue columns are dark on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The percentage annotations centre over each bin and numeric edges bracket its range."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis and title share the terms weeks and payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The individual percentages and axis text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The bins use short numbers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "AirDesign provides the illustrative data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels accompany an ordinary-language insurance finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Everything from the 16+ edge to the axis title is dark grey on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The 14%-of-claims title is set above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 12–14, 14–16 and 16+ shares add to 14%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The source identifies the data as an AirDesign illustration."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies share, the type of claims and FY26."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a quantitative payment distribution."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS presentation on the chart."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline and darker grey subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide credits an illustrative AirDesign example."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The agency line identifies AirDesign’s FY26 home insurance claim payment times."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The series is sourced to AirDesign and marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart is not identified as ONS."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS standalone exhibit is indicated."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text contrasts with white."
+      }
+    },
+    "editorial": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "Boundaries are in two-week increments and the only open bin is 16+."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "About 46 px of cream separates columns about 140 px wide."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "0 through 16+ appear by the bin edges, with the elapsed-weeks measure beneath."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "All nine columns rise from the same zero baseline and display their shares."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "One row of solid bars represents the distribution of paid claims."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "The rust accent is confined to the three right-tail bins."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The headline singles out the share taking at least 12 weeks."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are vertical columns only."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "This claims histogram has no IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance marks are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line in the histogram."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no IBCS presentation."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart is an illustrative distribution without IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The column-top percentages are dark on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The shares are centred above their bars and bin edges flank each bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's weeks to pay wording matches the elapsed-week axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The numbers and axis caption are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no long categorical names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The marks are columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source is an AirDesign illustration."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The claim about payment time is worded for general readers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis caption and numbers appear in dark brown-grey on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold 14% headline appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three rust labels are 6%, 4% and 4%, totaling the headline’s 14%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identification on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart credits illustrative data from AirDesign."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives home insurance claims paid, share in percent, and FY26."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit plots a distribution."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title is a general-audience finding on a histogram."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and brown-grey subtitle stand out on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The attribution identifies the contents as an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the AirDesign home insurance claim payment times and FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source calls the data illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS setting is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone chart credits AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-grey source note contrasts with the cream canvas."
+      }
+    },
+    "midnight": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "Regular bin edges are two weeks apart and the last bin is marked 16+."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "The dark gaps are about 46 px against column widths near 140 px."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "The axis marks the start of each interval and specifies weeks from notice to payment."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "The bars rise from a common zero baseline and carry white share labels."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "A single set of columns shows the paid claims distribution."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "Light blue is applied only to the three 12+ bins, while the earlier six are grey."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The highlighted finding measures the longer-payment tail."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit is an illustrative histogram with no IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance symbol appears."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart has no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart is not identified as IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This is a share histogram without IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white percentages are against navy above the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percentage sits above its bar and the edge labels bracket bins."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline’s weeks to pay matches the axis naming of weeks to payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The ticks, percentages and axis caption are level."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The time bins are numbered."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chart uses vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The figure credits illustrative AirDesign data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart presents a plainly worded consumer insurance finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The pale slate labels stand out against navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white 14% finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue tail sums to 14% with bars labelled 6%, 4% and 4%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identity visible."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies illustrative AirDesign data."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the percent share of home insurance claims paid during FY26."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a statistical distribution."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No IBCS title convention is identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light slate header text sits on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The footer identifies an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives the data owner, home insurance claim payment times and FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart is not identified as ONS."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS standalone chart context is visible."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source note contrasts against navy."
+      }
+    },
+    "neutral": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "The bounded bins are two weeks each and the open last bin reads 16+."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "Each gap is about one-third of a bar width."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Regular two-week edges are labelled with a 16+ end and an elapsed-weeks caption."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "All columns start on the common baseline and display a percentage."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "The nine interval bars contain one claim-payment distribution without stacks."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "The three bars from 12 weeks onward are blue and the earlier six are grey."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The message is about the share of claims in the long-payment tail."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The chart draws columns instead of horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The claims histogram has no IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark is present."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no connected line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS framing on the exhibit."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is not presented as IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The black percentages contrast with white above the columns."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Shares are centred over bars, whose limits follow the edge labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Weeks and payment are named consistently in the title and x-axis caption."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The axis caption, numeric edges and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are only numeric time thresholds."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source names AirDesign’s illustration."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The insurance headline addresses general readers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark axis text stands out against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit is headed by the bold claim about claims taking 12 weeks or more."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue tail’s 6%, 4% and 4% make the stated 14%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS context is visible."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The source line identifies an AirDesign chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the FY26 time frame and share of home insurance claims paid."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide shows a histogram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The format is a finding-led histogram without IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and muted dark subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credit identifies AirDesign’s illustrative data."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names home insurance claim payment times from AirDesign in FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identity."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is sourced to AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source note appears on white."
+      }
+    },
+    "technical": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "The bins have a regular two-week width up to the open 16+ bin."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "The roughly 46 px gaps remain narrower than the 139–140 px columns."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "The edge labels 0 to 16+ accompany Weeks from first notice to payment."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "The baseline is common and the share is printed for every column."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "A single bar per interval represents the same FY26 claims population."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "Only the 12–14, 14–16 and 16+ bins are navy."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The finding is the long tail of time to payment."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "This chart is presented as a claims histogram without IBCS framing."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance mark is shown."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart plots bars and no line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart has no IBCS presentation."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The shares are presented in a standalone histogram without IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages sit above the bars on pale blue-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar has a centred printed share and the edge labels locate its interval."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The weeks to pay in the headline match the weeks to payment on the axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The percentages, edge labels and axis title all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The intervals have short numeric labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The plot has vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is an AirDesign illustrative histogram."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The plain-language headline and share labels are for general readers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate axis labels are set on pale blue-grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline prominently states the 14% finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three navy columns add to 14% (6% + 4% + 4%)."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart has no visible ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The figure credits AirDesign’s illustrative example."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the percentage share, home insurance claims and FY26."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a statistical chart."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS framing for the claims histogram."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate title text are legible against the pale background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source identifies an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirDesign’s home insurance claim payment times and FY26 are specified."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS chart is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate footer contrasts with pale blue-grey."
+      }
+    }
+  }
+}

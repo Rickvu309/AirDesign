@@ -1,575 +1,719 @@
 {
   "block": "area",
-  "definition": "sha256:73ac2843b786edd30a518759c43187885bf2d29dbffd4fbe55d97009162ba9e2",
-  "checklist": "sha256:6b8f84f529368394c5f6269f54cdd401e57319365b9b6981d674170c5b78eac5",
+  "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+  "checklist": "sha256:ee1c85773770214534301a417e611212f822e4491a22c7b0e88c757f5a464b5d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "area-time": {
         "answer": "yes",
-        "evidence": "Evenly spaced years run from 2016 to 2025 along the horizontal axis."
+        "evidence": "2016–2025 appear in equal annual steps on a continuous horizontal axis."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "The three bands span ten annual dates from 2016 through 2025."
+        "evidence": "Each of the three layers spans ten annual observations."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The blue fill rests on the tick marked 0 and the scale rises in unbroken steps of five."
+        "evidence": "The baseline is labelled 0 and the value ticks continue 5, 10 and 15."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "Online, Stores and Phone are distinct order channels, with the combined volume at the top edge."
+        "evidence": "Online, Stores and Phone stack as order volumes, with the top boundary representing all three."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "There are three bands, including the thin gray Phone band."
+        "evidence": "The stack has three directly named series."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "The emphasized blue Online band starts at zero, with Stores and Phone labeled above it in that order."
+        "evidence": "Online is the headline subject and forms the base, with Stores and Phone in fixed order above."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "Phone, Stores and Online are named just beyond their right edges."
+        "evidence": "Each layer has its own label aligned to its 2025 right edge."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name lines up with the center of its band at 2025."
+        "evidence": "Phone, Stores and Online sit opposite the corresponding bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Online and Stores match the online and store orders discussed in the headline."
+        "evidence": "Online in the title matches the bold Online series label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Year ticks, volume ticks and channel names all read left to right."
+        "evidence": "All date, value and series labels read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All three channel names are short, and the dates are four-digit years."
+        "answer": "n/a",
+        "evidence": "The three category names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot uses filled bands and has no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are filled bands rather than horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The exhibit describes retail orders, and its year ticks are sans serif."
+        "answer": "n/a",
+        "evidence": "The source identifies illustrative AirDesign retail data."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The chart spells out the channels and millions without shortened technical terms."
+        "answer": "n/a",
+        "evidence": "The chart presents a general-audience order finding."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-gray ticks and channel names sit on the near-white background."
+        "evidence": "The dark right-side labels and slate ticks sit outside the fills on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline above the plot begins “Online grew to 45%”."
+        "evidence": "The bold statement about Online in 2025 heads the plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue layer grows to roughly 45% of the stack and the gray Stores layer stays about the same thickness."
+        "evidence": "At 2025, the blue band is about 200 of the 441 px total stack height, supporting 45%."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eleven words."
+        "answer": "n/a",
+        "evidence": "The chart has no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the 45% online share before mentioning stores."
+        "answer": "n/a",
+        "evidence": "The source identifies an AirDesign illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies orders by channel, 2016–2025, in millions, and the chart shows no geographic grouping."
+        "evidence": "The subtitle gives order volume in millions by channel and the 2016–2025 period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is an order-volume area chart with dates and channel names."
+        "answer": "n/a",
+        "evidence": "This is a statistical stacked area chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header specifies orders by channel in millions and gives the 2016–2025 period."
+        "answer": "n/a",
+        "evidence": "There is no IBCS framing on this channel-volume exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is nearly black and the subtitle is dark slate on near-white."
+        "evidence": "The dark headline and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart is an illustrative AirDesign exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit gives AirDesign’s retail order volumes by channel, 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source identifies the volumes as illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS attribution context appears."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has no visible ONS identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey attribution appears on white."
       }
     },
     "consulting": {
       "area-time": {
         "answer": "yes",
-        "evidence": "Each successive calendar year from 2016 to 2025 is one equal interval to the right."
+        "evidence": "The x-axis advances by one year at regularly spaced positions."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "The blue and both gray bands continue through all ten year ticks."
+        "evidence": "The series run from 2016 through 2025 inclusive, ten dates each."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The bottom of the blue band coincides with zero, below 5, 10 and 15."
+        "evidence": "The layers start at the labelled 0 baseline and ticks are regularly spaced through 15."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "The layers are volumes for three order channels, and their heights sum at the gray top boundary."
+        "evidence": "Three retail channel volumes stack without crossing and sum to the top edge."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "Online, Stores and Phone make up the three visible layers."
+        "evidence": "There are only three stacked areas: Online, Stores and Phone."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "Vivid blue Online is the focus and lies under gray Stores and Phone from left to right."
+        "evidence": "The emphasized Online area touches zero, then Stores and Phone stack in that order."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "All three channel names sit just outside the 2025 edge."
+        "evidence": "Online, Stores and Phone are labelled next to their right endpoints."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Phone lines up with the narrow upper strip, Stores with the middle band and Online with the blue base."
+        "evidence": "Each series name occupies the same height as the band it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Online and Stores echo the two order channels named in the headline."
+        "evidence": "The blue series is called Online in both the headline and its direct label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The ticks and all three right-end names are horizontal."
+        "evidence": "The series names and both axes’ ticks are level."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The category names Online, Stores and Phone each fit on one line."
+        "answer": "n/a",
+        "evidence": "The longest channel names have only six letters."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The fills extend across time rather than forming horizontal bars."
+        "answer": "n/a",
+        "evidence": "The exhibit uses area marks."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The year labels are sans serif on this retail-order chart."
+        "answer": "n/a",
+        "evidence": "AirDesign credits illustrative volumes."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle writes out millions and the series use full channel names."
+        "answer": "n/a",
+        "evidence": "The chart uses plain-language retail terminology."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray axis labels and dark navy channel names are set against white."
+        "evidence": "Dark text around the plot is on white, with no essential label on a fill."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold navy sentence over the subtitle is the chart title."
+        "evidence": "A bold headline states Online’s 2025 order share."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The expanding blue share and steady Stores thickness support the headline's two claims."
+        "evidence": "The blue layer is about 196 px of a roughly 433 px total at 2025, which is about 45%."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The finding occupies an eleven-word headline."
+        "answer": "n/a",
+        "evidence": "The chart is not identified as ONS."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first clause puts Online and its 45% share up front."
+        "answer": "n/a",
+        "evidence": "The exhibit credits illustrative AirDesign data."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies orders by channel, millions and 2016–2025, with no geography shown in the data."
+        "evidence": "The subtitle specifies orders by channel, millions, and 2016–2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The graphic plots annual order volumes and contains no C4 system elements."
+        "answer": "n/a",
+        "evidence": "The exhibit represents retail orders as a statistical plot."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle identify order volume in millions and 2016–2025 for a channel breakdown."
+        "answer": "n/a",
+        "evidence": "The display is a retail channel comparison without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and charcoal subtitle are clearly legible against white."
+        "evidence": "The dark title and grey subtitle are displayed on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "AirDesign’s illustrative dataset is credited."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the retail order volumes by channel and date range from AirDesign."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source marks the series illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit credits AirDesign’s illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source note contrasts with white."
       }
     },
     "editorial": {
       "area-time": {
         "answer": "yes",
-        "evidence": "The cream chart shows a calendar sequence from 2016 at left to 2025 at right at uniform spacing."
+        "evidence": "The years 2016 to 2025 are evenly spaced."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "Every band spans the ten annual positions, including the bend at 2020."
+        "evidence": "Phone, Stores and Online each extend across ten years."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The rust band meets the 0 line and the remaining ticks rise by five."
+        "evidence": "The axis begins at the labelled zero and advances continuously to 15."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "The subtitle defines a single order count split among Online, Stores and Phone, whose bands add to the top."
+        "evidence": "Each band is a channel’s volume in millions and the top edge follows the combined total."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "One rust band and two gray bands make three layers."
+        "evidence": "Three channels are drawn."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "Online is highlighted in rust on the bottom, then Stores and Phone stay in that order across all years."
+        "evidence": "The focal Online area sits on zero, with Stores then Phone above it throughout."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "The 2025 ends are labeled directly as Phone, Stores and Online."
+        "evidence": "All three names sit beside the right ends of their pieces of the stack."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels are beside their respective bands, including Phone beside the slim top layer."
+        "evidence": "The vertical positions of the names line up with the rust bottom and two grey bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Stores and Online labels use the same channel terms as the title."
+        "evidence": "Online is used consistently in the title and in the rust series label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The year labels, numeric scale and right-end series text read horizontally."
+        "evidence": "Axis ticks and right-end names read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Phone, Stores and Online are short single words."
+        "answer": "n/a",
+        "evidence": "The three channel names are compact."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This exhibit uses a band for each channel and shows no horizontal bars."
+        "answer": "n/a",
+        "evidence": "The chart uses stacked areas."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The chart covers retail orders, and the visible date labels are sans serif."
+        "answer": "n/a",
+        "evidence": "The source is an illustrative AirDesign dataset."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The channel names and volume unit are written out."
+        "answer": "n/a",
+        "evidence": "The exhibit is a plain-language retail finding."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The date and volume ticks are dark brown-gray, and the three channel labels are near-black on cream."
+        "evidence": "Dark labels and brown-grey tick text are against cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence starting with “Online grew” is set above the chart."
+        "evidence": "A bold 45% headline identifies the finding above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rust share approaches half the total while the Stores band is about equally thick at the two ends."
+        "evidence": "The 2025 rust band is approximately 196 px out of 433 px from zero to the top, about 45%."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline fits the cap at eleven words."
+        "answer": "n/a",
+        "evidence": "There is no ONS identification on this chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "“Online grew to 45% of orders” is the opening clause."
+        "answer": "n/a",
+        "evidence": "The chart is attributed to an AirDesign illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states orders by channel in millions for 2016–2025, with no geographic dimension visible."
+        "evidence": "The subtitle gives order volumes by channel in millions, 2016–2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart shows order volume by year and channel, with no C4 diagram present."
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail statistical chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit header gives orders, millions and the 2016–2025 reporting period for the channels shown."
+        "answer": "n/a",
+        "evidence": "There is no IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and brown-gray subtitle have strong contrast on the pale cream field."
+        "evidence": "Dark headline and brown-grey subtitle stand out against cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source credits AirDesign’s illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution identifies AirDesign’s retail order volumes by channel, 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are described as illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS chart is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is attributed to AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown-grey source text is on cream."
       }
     },
     "midnight": {
       "area-time": {
         "answer": "yes",
-        "evidence": "The 2016–2025 time axis advances by one year per equal interval."
+        "evidence": "The horizontal axis advances evenly through every year from 2016 to 2025."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "The three colored fills run across ten annual tick positions."
+        "evidence": "All three areas run across ten annual dates."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The blue band touches the zero line below the grid at 5, 10 and 15."
+        "evidence": "The filled plot starts on the labelled 0 line, with 5, 10 and 15 above it."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "The chart stacks order counts by channel, with the dark gray Phone edge marking their combined volume."
+        "evidence": "The three bands are channel order volumes and meet edge to edge under the total."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "The chart has three layers in light blue, medium gray and dark gray."
+        "evidence": "The plot stacks only Online, Stores and Phone."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "The highlighted blue Online series is anchored to zero, with Stores and Phone consistently above it."
+        "evidence": "The headline’s Online series is on the baseline, with Stores then Phone above it."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "White channel names are set at the right end of each band."
+        "evidence": "The three names sit just outside their bands at the 2025 edge."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "At the right edge, the bold Online name is centered on the blue band's height and the other names match the gray bands."
+        "evidence": "Each light-text name aligns to a distinct band on the right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The white Online and Stores labels match the channels named in the headline."
+        "evidence": "Online is both the headline subject and the name beside the blue area."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Each word and number around the plot reads left to right."
+        "evidence": "The right-end names and numeric ticks are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The three channel names and four-digit dates fit without truncation."
+        "answer": "n/a",
+        "evidence": "Channel names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit is made up of areas with no horizontal bars to label."
+        "answer": "n/a",
+        "evidence": "The figure shows areas rather than horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The yearly tick labels use sans serif numerals and no UK government scope is shown."
+        "answer": "n/a",
+        "evidence": "The source identifies illustrative AirDesign retail data."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Orders and millions are written in full and the channel names are ordinary words."
+        "answer": "n/a",
+        "evidence": "The exhibit uses plain retail terms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Pale blue-gray ticks and white channel names all sit against deep navy."
+        "evidence": "The light area names and slate ticks sit on navy outside the plot."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The chart opens with a prominent white headline above the subtitle."
+        "evidence": "The bold white 45% finding appears above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue band grows to just under half the total while the middle gray band's thickness is broadly steady."
+        "evidence": "At 2025, the blue band is about 198 px of a roughly 435 px stack, about 45%."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The large white headline has eleven words."
+        "answer": "n/a",
+        "evidence": "The chart shows no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Online's growth to 45% of orders."
+        "answer": "n/a",
+        "evidence": "AirDesign credits an illustrative dataset."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives orders by channel, the 2016–2025 span and millions, with no geographic split in the plot."
+        "evidence": "The supporting line gives orders by channel in millions and the 2016–2025 period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The image contains a statistical area chart without a C4 diagram."
+        "answer": "n/a",
+        "evidence": "The slide shows a statistical area chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header identifies channel orders, their unit in millions and the historical period."
+        "answer": "n/a",
+        "evidence": "There is no IBCS framing on the chart."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline text and muted light-blue subtitle text both stand out on deep navy."
+        "evidence": "The white title and pale slate subtitle stand out against navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This chart credits AirDesign’s illustrative dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names AirDesign, retail order volumes by channel, and 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source calls the underlying series illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The dark exhibit is not identified as ONS."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS standalone chart is identified."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey source text contrasts with navy."
       }
     },
     "neutral": {
       "area-time": {
         "answer": "yes",
-        "evidence": "The 2016 to 2025 tick labels appear at equal one-year intervals."
+        "evidence": "The chart spaces all ten annual ticks evenly from 2016 to 2025."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "The blue bottom and two gray upper bands each extend across ten named years."
+        "evidence": "Each series occupies the same ten annual observations."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The lowest blue edge lies on 0 and the tick spacing up to 15 is uniform."
+        "evidence": "The baseline has a 0 label and 5, 10 and 15 appear above on an unbroken scale."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "Phone, Stores and Online are channel components of orders, with the upper boundary giving the total."
+        "evidence": "The filled order volumes for Online, Stores and Phone form three nonoverlapping parts of total height."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "The one blue and two gray layers total three series."
+        "evidence": "The stack contains three channel series."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "The bold Online series starts at the baseline, below Stores and Phone in the same order throughout."
+        "evidence": "Online makes the lowest band and is the subject of the headline; Stores and Phone stay above it in order."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "Phone, Stores and Online sit just to the right of their respective layer ends."
+        "evidence": "Phone, Stores and Online are directly labelled at the right edge."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The channel labels are centered beside the corresponding 2025 slices."
+        "evidence": "Each channel label is centred at the height of its matching band."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's online and store orders are recognizable as Online and Stores next to the plot."
+        "evidence": "The name Online is repeated from the headline at the bottom band’s right end."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All axis and series labels are horizontal."
+        "evidence": "The annual ticks, value ticks and channel names are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Online, Stores and Phone are short labels with plenty of room beside the chart."
+        "answer": "n/a",
+        "evidence": "All channel names are brief."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only filled marks are continuous bands over dates."
+        "answer": "n/a",
+        "evidence": "The values appear as areas."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category text is sans serif and the subject is orders by retail channel."
+        "answer": "n/a",
+        "evidence": "The chart is based on illustrative AirDesign retail data."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All three channel names and the unit millions are spelled out."
+        "answer": "n/a",
+        "evidence": "The exhibit gives a plain-language retail finding."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All year and scale labels use dark gray, and channel names use near-black, against white."
+        "evidence": "Dark right-side channel names and grey axis labels sit on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold black sentence is plainly separated from the chart and subtitle as its title."
+        "evidence": "The chart has a bold Online share title above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue band expands to about 45% of the final stack while the middle gray band changes little in thickness overall."
+        "evidence": "At the right edge the blue band is about 200 px high, about 45% of the roughly 441 px stack."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is eleven words long."
+        "answer": "n/a",
+        "evidence": "The chart has no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The online share finding comes before the supporting comparison about Stores."
+        "answer": "n/a",
+        "evidence": "The footer identifies an illustrative AirDesign chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Orders by channel, the 2016–2025 period and number in millions are all in the subtitle, with no territory identified in the exhibit."
+        "evidence": "The subtitle states the order measure by channel, the unit millions, and 2016–2025."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows sales-channel order counts on a time axis, with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The slide plots retail volumes over time."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies which measure, unit and years the three channel layers use."
+        "answer": "n/a",
+        "evidence": "The exhibit does not have IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline text and dark gray subtitle text stand out against white."
+        "evidence": "The title and subtitle use dark text on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credited data are an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source specifies AirDesign’s retail order volumes by channel for 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identification on the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies an AirDesign illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source note is on white."
       }
     },
     "technical": {
       "area-time": {
         "answer": "yes",
-        "evidence": "The horizontal scale places each year from 2016 to 2025 one equal step apart."
+        "evidence": "The horizontal scale has a regular year-by-year sequence from 2016 to 2025."
       },
       "area-enough-points": {
         "answer": "yes",
-        "evidence": "Each layer is visible across the ten consecutive annual positions."
+        "evidence": "Ten dates are visible for every band."
       },
       "area-zero": {
         "answer": "yes",
-        "evidence": "The dark blue area has a 0 baseline with 5, 10 and 15 evenly spaced above it."
+        "evidence": "All filled values build from the labelled 0 line on an unbroken 0–15 scale."
       },
       "area-parts-of-total": {
         "answer": "yes",
-        "evidence": "Each band's thickness measures orders for one named channel and the top edge represents all three together."
+        "evidence": "The Phone, Stores and Online volumes layer into the total at the upper edge."
       },
       "area-series-count": {
         "answer": "yes",
-        "evidence": "Dark blue Online and gray Stores and Phone give a three-layer stack."
+        "evidence": "There are three stacked channels."
       },
       "area-baseline-series": {
         "answer": "yes",
-        "evidence": "The emphasized Online band is adjacent to zero and never switches order with Stores or Phone."
+        "evidence": "Online is the focal category and runs along the zero baseline, under Stores and Phone."
       },
       "area-direct-names": {
         "answer": "yes",
-        "evidence": "Each band carries its channel name at the right edge."
+        "evidence": "Every channel is named at its right end, with no remote key."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The top, middle and bottom names match the three respective band endpoints."
+        "evidence": "Each right-side name lines up with its own band."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Online and Stores are the same channel terms used in the headline."
+        "evidence": "The bold Online label matches the subject named in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Volume ticks, date ticks and names all use horizontal type."
+        "evidence": "All printed chart labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest channel name is six letters and fits easily."
+        "answer": "n/a",
+        "evidence": "The channel labels are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this filled time series."
+        "answer": "n/a",
+        "evidence": "The exhibit uses stacked areas, with no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The retail category names and dates use sans serif lettering."
+        "answer": "n/a",
+        "evidence": "The source names AirDesign’s illustrative volumes."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Phone, Stores, Online and millions are all written without technical abbreviations."
+        "answer": "n/a",
+        "evidence": "The chart uses straightforward retail terminology."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy names and dark slate tick text are set on the light blue-gray background."
+        "evidence": "Dark navy direct labels and dark slate ticks are on pale blue-grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold “Online grew to 45%” headline sits above the plot."
+        "evidence": "The top line is a bold finding about Online in 2025."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The dark blue share increases from a small strip to roughly 45% while the Stores band ends about as thick as it starts."
+        "evidence": "The navy band has about 203 of the roughly 449 px of total height at 2025, about 45%."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eleven words, within a fifteen-word limit."
+        "answer": "n/a",
+        "evidence": "There is no visible ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the Online growth finding and ends with the Stores comparison."
+        "answer": "n/a",
+        "evidence": "The attribution identifies an AirDesign illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies order count by channel, millions and 2016–2025, with no region indicated in the exhibit."
+        "evidence": "The subtitle gives order volumes by channel in millions and the 2016–2025 dates."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The plot is a statistical chart of retail orders and contains no C4 elements."
+        "answer": "n/a",
+        "evidence": "The exhibit is a statistical chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header gives the order measure, channel breakdown, units and years."
+        "answer": "n/a",
+        "evidence": "This illustrative area chart has no IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is nearly black and the subtitle dark blue-gray against a pale field."
+        "evidence": "The dark headline and slate subtitle stand out against pale blue-grey."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart is credited as an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit names AirDesign’s retail order volumes by channel, 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The underlying order data are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS source context on the exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The figure has AirDesign attribution."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source note is set on pale blue-grey."
       }
     }
   }

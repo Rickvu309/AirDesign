@@ -132,12 +132,10 @@ export const bubble = defineBlock({
     const marks = [...labels, ...bubbles, ...leaders]
     const plot = measuresPlot(xs, ys, () => marks, kit)
     const biggest = known.find(({ size: value }) => value === largest)!
-    const key = kit.part("label", {
-      name: "Key",
-      text: `Bubble area shows ${size}; the largest, ${biggest.name}, is ${shown(largest, digits, "")}`,
+    const key = kit.part("legend", {
+      prose: `Bubble area shows ${size}; the largest, ${biggest.name}, is ${shown(largest, digits, "")}`,
+      proseAlign: "right",
       emphasis: "muted",
-      size: "caption",
-      align: "right",
     })
     return measuresChart(
       "Bubble chart",
