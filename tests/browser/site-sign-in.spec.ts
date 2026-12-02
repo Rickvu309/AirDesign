@@ -277,3 +277,61 @@ test("the check-email card balances its bottom space without jumping when errors
     expect(afterResend.statusBottomClearance, `${size.width}px resend clearance`).toBeGreaterThanOrEqual(10)
   }
 })
+
+test("the 320px email submit button stays put while sending and after rejection", async ({ page }) => {
+  const { signInRoutes } = await import("../../packages/catalog/src/index.ts")
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  let release = () => {}
+  const reply = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(`**${signInRoutes.email.path}`, async (route) => {
+    await reply
+    await route.fulfill({ status: 503 })
+  })
+  await page.goto(`${site.origin}/sign-in`)
+  await page.evaluate(() => document.fonts.ready)
+  await page.getByRole("textbox", { name: "Email" }).fill("ada@example.com")
+  const submit = page.getByRole("button", { name: "Continue with email" })
+  const initial = await submit.boundingBox()
+  expect(initial).not.toBeNull()
+  try {
+    await submit.click()
+    const sending = page.getByRole("button", { name: "Sending email…" })
+    await expect(sending).toBeDisabled()
+    expect.soft(await sending.boundingBox(), "while sending").toEqual(initial)
+  } finally {
+    release()
+  }
+  await expect(page.getByRole("alert")).toHaveText("Not sent. Check your connection and try again.")
+  await expect(submit).toBeEnabled()
+  expect(await submit.boundingBox(), "after rejection").toEqual(initial)
+})
+
+test("the 320px code boxes and resend button stay put after code and resend failures", async ({ page }) => {
+  const { signInRoutes } = await import("../../packages/catalog/src/index.ts")
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.addInitScript(() => sessionStorage.setItem("airdesign.pending-sign-in-email", "ada@example.com"))
+  await page.route(`**${signInRoutes.code.path}`, (route) => route.fulfill({ status: 401 }))
+  await page.route(`**${signInRoutes.email.path}`, (route) => route.fulfill({ status: 503 }))
+  await page.goto(`${site.origin}/sign-in/check`)
+  await page.evaluate(() => document.fonts.ready)
+  const input = page.getByLabel("Or enter the 6-digit code")
+  const resend = page.getByRole("button", { name: "Send it again" })
+  const boxes = page.locator("[data-code-box]")
+  await expect(boxes).toHaveCount(6)
+  const codeBoxes = await boxes.all()
+  const positions = () => Promise.all([...codeBoxes, resend].map((control) => control.boundingBox()))
+  const initial = await positions()
+  expect(initial).not.toContain(null)
+
+  await input.pressSequentially("000000")
+  await expect(page.getByRole("alert")).toHaveText("That code didn't work. Enter the newest one.")
+  expect.soft(await positions(), "after the wrong code").toEqual(initial)
+
+  await resend.click()
+  await expect(page.getByRole("status")).toHaveText("Not sent. Check your connection and try again.")
+  expect(await positions(), "after resend fails").toEqual(initial)
+})
