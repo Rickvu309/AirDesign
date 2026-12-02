@@ -9,6 +9,7 @@ import type { DeckHost, Session } from "@airdesign/agent"
 
 import { appsExtension, type ViewHost, viewMimeType } from "./deck-view.js"
 import { createServer, type Origins } from "./server.js"
+import type { ToolCalled } from "./observe-tools.js"
 
 const clientApps = z.object({
   params: z.object({
@@ -35,9 +36,11 @@ export function createServerHandler(
   options: CreateMcpHandlerOptions,
   origins: Origins,
   view?: ViewHost,
+  called?: ToolCalled,
 ) {
   return createMcpHandler(
-    ({ era }) => createServer(session, host, origins, era === "legacy" || supportsDeckView(body) ? view : undefined),
+    ({ era }) =>
+      createServer(session, host, origins, era === "legacy" || supportsDeckView(body) ? view : undefined, called),
     options,
   )
 }

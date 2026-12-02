@@ -103,14 +103,20 @@ function* changedNodes(part: doom.Doom, next: doom.Doom): Iterable<doom.NodeId> 
   for (const [id, node] of next.nodes) if (part.nodes.get(id) !== node) yield id
 }
 
-export async function createDoom(db: Sql, parsed: { readonly deck: DeckId }, email: string, start: DeckStart = {}) {
+export async function createDoom(
+  db: Sql,
+  parsed: { readonly deck: DeckId },
+  email: string,
+  start: DeckStart = {},
+  created?: () => void,
+) {
   if ((await readStored(db, parsed.deck)) === undefined) {
     const format = start.format ?? (await accountFormat(db, email))
     const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
     if (doom.isRefusal(started)) throw new Error(`the starting doom was refused: ${started.refused}`)
     const counts = doom.countsOf(started)
-    await db.query(insertSql, [
+    const inserted = await db.query(insertSql, [
       parsed.deck,
       email,
       doom.deckName(started),
@@ -122,6 +128,7 @@ export async function createDoom(db: Sql, parsed: { readonly deck: DeckId }, ema
       JSON.stringify(doom.readEdit({ once: edit.once, author: edit.author, writes: edit.writes }, doom.emptyDoom)),
       JSON.stringify(nodeRows(started, started.nodes.keys())),
     ])
+    if (inserted.rows.length > 0) created?.()
   }
   return openDoom(db, parsed, email)
 }

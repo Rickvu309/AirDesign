@@ -3,11 +3,12 @@ import { openGrant } from "@airdesign/oauth"
 
 import type { Answer } from "../platform/answer.js"
 import type { ClientDocuments } from "./cimd.js"
-import { registeredRedirect, screenFor, type Client } from "./clients.js"
+import { registeredClientName, registeredRedirect, screenFor, type Client } from "./clients.js"
 import { newApprovalId, storeApproval } from "./grants.js"
 import type { Sql } from "../platform/pool.js"
 import { ownResource, readUrl } from "../platform/resource.js"
 import { newSecret } from "../platform/secrets.js"
+import type { Track } from "../signals/signals.js"
 
 export const codeLifetime = 600_000
 
@@ -57,7 +58,12 @@ export async function describeClient(host: ConsentHost, request: ClientRequest):
   }
 }
 
-export async function approve(host: ConsentHost, request: ApprovalRequest, email: string): Promise<Answer> {
+export async function approve(
+  host: ConsentHost,
+  request: ApprovalRequest,
+  email: string,
+  track: Track,
+): Promise<Answer> {
   const checked = await checkedClient(host, request)
   if (isAnswer(checked)) return checked
   const code = newSecret()
@@ -73,6 +79,7 @@ export async function approve(host: ConsentHost, request: ApprovalRequest, email
     },
     code,
   )
+  track(email, { event: "mcp_connected", properties: { client: registeredClientName(checked.client.name) } })
   const { target } = checked
   target.searchParams.set("code", code)
   if (request.state === undefined) target.searchParams.delete("state")

@@ -1,6 +1,7 @@
 layer: app
 public: []
 dependencies:
+  - apps/api/src/signals
   - packages/doom#runtime
   - packages/doom#testing
   - apps/api/src/account

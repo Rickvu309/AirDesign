@@ -135,12 +135,21 @@ export async function readClient(db: Sql, id: string): Promise<Client | undefine
   return { id: row.id, name: row.name, redirectUris: row.redirect_uris }
 }
 
-export async function grantAgentName(db: Sql, grant: string): Promise<string> {
+export function registeredClientName(name: string | null): string {
+  const clean = (name ?? "").replace(/[\p{Cc}\p{Cf}]/gu, "").trim()
+  return clean === "" || clean.includes("@") ? "Unknown" : clean
+}
+
+export async function grantAgent(db: Sql, grant: string): Promise<{ agentName: string; client: string }> {
   const found = await db.query<{ name: string | null; redirect_uris: string[]; redirect_uri: string }>(
     `select c.name, c.redirect_uris, g.redirect_uri from session.oauth_grant g
      join session.oauth_client c on c.id = g.client_id where g.id = $1`,
     [grant],
   )
   const row = found.rows[0]
-  return row === undefined ? "" : agentNameOf({ name: row.name, redirectUris: row.redirect_uris }, row.redirect_uri)
+  return {
+    agentName:
+      row === undefined ? "" : agentNameOf({ name: row.name, redirectUris: row.redirect_uris }, row.redirect_uri),
+    client: registeredClientName(row?.name ?? null),
+  }
 }

@@ -27,6 +27,7 @@ flowchart TD
     p_apps_web_src_settings["apps/web/src/settings"]
   end
   subgraph p_layer_shared["shared"]
+    p_apps_api_src_signals["apps/api/src/signals"]
     p_apps_web_src_account["apps/web/src/account"]
     p_apps_web_src_design["apps/web/src/design"]
     p_apps_web_src_editing["apps/web/src/editing"]
@@ -54,6 +55,7 @@ flowchart TD
     p_packages_theme["packages/theme"]
     p_packages_usage["packages/usage"]
   end
+  p_apps_api_src --> p_apps_api_src_signals
   p_apps_api_src --> p_packages_doom
   p_apps_api_src --> p_apps_api_src_account
   p_apps_api_src --> p_apps_api_src_aira
@@ -66,18 +68,22 @@ flowchart TD
   p_apps_api_src_account --> p_apps_api_src_doom
   p_apps_api_src_account --> p_apps_api_src_oauth
   p_apps_api_src_account --> p_apps_api_src_platform
+  p_apps_api_src_aira --> p_apps_api_src_signals
   p_apps_api_src_aira --> p_packages_agent
   p_apps_api_src_aira --> p_apps_api_src_account
   p_apps_api_src_aira --> p_apps_api_src_doom
   p_apps_api_src_aira --> p_apps_api_src_platform
   p_apps_api_src_aira --> p_apps_api_src_usage
+  p_apps_api_src_doom --> p_apps_api_src_signals
   p_apps_api_src_doom --> p_packages_doom
   p_apps_api_src_doom --> p_packages_agent
   p_apps_api_src_doom --> p_apps_api_src_platform
   p_apps_api_src_mcp --> p_packages_agent
   p_apps_api_src_mcp --> p_packages_mcp
+  p_apps_api_src_oauth --> p_apps_api_src_signals
   p_apps_api_src_oauth --> p_apps_api_src_platform
   p_apps_api_src_platform --> p_packages_doom
+  p_apps_api_src_usage --> p_apps_api_src_signals
   p_apps_api_src_usage --> p_apps_api_src_account
   p_apps_api_src_usage --> p_apps_api_src_platform
   p_apps_web_src --> p_packages_doom
@@ -169,14 +175,15 @@ flowchart TD
 
 | Pack | Layer | Public | Dependencies | Tables |
 | --- | --- | --- | --- | --- |
-| `apps/api/src` | app | none | packages/doom, apps/api/src/account, apps/api/src/aira, apps/api/src/doom, apps/api/src/mcp, apps/api/src/oauth, apps/api/src/platform, apps/api/src/usage, packages/agent | none |
+| `apps/api/src` | app | none | apps/api/src/signals, packages/doom, apps/api/src/account, apps/api/src/aira, apps/api/src/doom, apps/api/src/mcp, apps/api/src/oauth, apps/api/src/platform, apps/api/src/usage, packages/agent | none |
 | `apps/api/src/account` | feature | runtime: apps/api/src/account/account-route.ts, apps/api/src/account/account.ts, apps/api/src/account/admit.ts, apps/api/src/account/caller-log.ts, apps/api/src/account/session-cookie.ts; testing: apps/api/src/account/testing/read-sign-in-mail.ts | apps/api/src/doom, apps/api/src/oauth, apps/api/src/platform | session.account, session.access, session.code, session.sent, session.caller_log |
-| `apps/api/src/aira` | feature | aira-closing.ts, aira-route.ts, aira-usage-route.ts, aira.ts, anthropic-transport.ts | packages/agent, apps/api/src/account, apps/api/src/doom, apps/api/src/platform, apps/api/src/usage | session.aira_turn, session.aira_ask |
-| `apps/api/src/doom` | feature | agent-host.ts, deck-followers.ts, deck-list.ts, deck-screenshots.ts, doom-deck.ts, doom-route.ts, doom-start.ts, doom-write.ts, idle-runs.ts, media.ts, original.ts | packages/doom, packages/agent, apps/api/src/platform | deck.doom, deck.doom_agent_read, deck.doom_edit, deck.doom_node, deck.media, deck.original_delete |
+| `apps/api/src/aira` | feature | aira-closing.ts, aira-route.ts, aira-usage-route.ts, aira.ts, anthropic-transport.ts | apps/api/src/signals, packages/agent, apps/api/src/account, apps/api/src/doom, apps/api/src/platform, apps/api/src/usage | session.aira_turn, session.aira_ask |
+| `apps/api/src/doom` | feature | agent-host.ts, deck-followers.ts, deck-list.ts, deck-screenshots.ts, doom-deck.ts, doom-route.ts, doom-start.ts, doom-write.ts, idle-runs.ts, media.ts, original.ts | apps/api/src/signals, packages/doom, packages/agent, apps/api/src/platform | deck.doom, deck.doom_agent_read, deck.doom_edit, deck.doom_node, deck.media, deck.original_delete |
 | `apps/api/src/mcp` | feature | mcp.ts | packages/agent, packages/mcp | none |
-| `apps/api/src/oauth` | feature | runtime: apps/api/src/oauth/agent-key.ts, apps/api/src/oauth/cimd.ts, apps/api/src/oauth/clients.ts, apps/api/src/oauth/consent.ts, apps/api/src/oauth/discovery.ts, apps/api/src/oauth/grants.ts, apps/api/src/oauth/tokens.ts; testing: apps/api/src/oauth/testing/gemini-registration.ts, apps/api/src/oauth/testing/served-documents.ts | apps/api/src/platform | session.oauth_client, session.oauth_grant, session.oauth_token |
+| `apps/api/src/oauth` | feature | runtime: apps/api/src/oauth/agent-key.ts, apps/api/src/oauth/cimd.ts, apps/api/src/oauth/clients.ts, apps/api/src/oauth/consent.ts, apps/api/src/oauth/discovery.ts, apps/api/src/oauth/grants.ts, apps/api/src/oauth/tokens.ts; testing: apps/api/src/oauth/testing/gemini-registration.ts, apps/api/src/oauth/testing/served-documents.ts | apps/api/src/signals, apps/api/src/platform | session.oauth_client, session.oauth_grant, session.oauth_token |
 | `apps/api/src/platform` | platform | runtime: apps/api/src/platform/answer.ts, apps/api/src/platform/deck-answer.ts, apps/api/src/platform/font-metrics.ts, apps/api/src/platform/font-route.ts, apps/api/src/platform/font-source.ts, apps/api/src/platform/forward-secret.ts, apps/api/src/platform/image-fetch.ts, apps/api/src/platform/listen.ts, apps/api/src/platform/local-original-store.ts, apps/api/src/platform/mail.ts, apps/api/src/platform/original-store.ts, apps/api/src/platform/pinned-net.ts, apps/api/src/platform/pool.ts, apps/api/src/platform/provision.ts, apps/api/src/platform/r2-original-store.ts, apps/api/src/platform/resource.ts, apps/api/src/platform/schema.ts, apps/api/src/platform/secrets.ts, apps/api/src/platform/start-origins.ts, apps/api/src/platform/start-settings.ts; testing: apps/api/src/platform/testing/migrations.ts | packages/doom | none |
-| `apps/api/src/usage` | feature | aira-ledger.ts, credits-route.ts, credits.ts | apps/api/src/account, apps/api/src/platform | session.aira_ledger, session.credits, session.credit_history |
+| `apps/api/src/signals` | shared | signals.ts | none | none |
+| `apps/api/src/usage` | feature | aira-ledger.ts, credits-route.ts, credits.ts | apps/api/src/signals, apps/api/src/account, apps/api/src/platform | session.aira_ledger, session.credits, session.credit_history |
 | `apps/web/src` | app | none | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/connect, apps/web/src/copy, apps/web/src/credits, apps/web/src/deck-view, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/editor, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples, apps/web/src/settings | none |
 | `apps/web/src/account` | shared | account-load.ts, account-name-page.tsx, account-profile.tsx, name-form.tsx, settings-paths.ts, sign-in-address.ts, sign-out.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/aira` | feature | aira-loop.ts, aira-panel.tsx, aira-undo.ts, aira-usage.ts, usage-load.ts | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |

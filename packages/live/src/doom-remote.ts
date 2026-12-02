@@ -13,7 +13,7 @@ import {
 import * as doom from "@airdesign/doom"
 
 export type DoomRemote = {
-  create(body: { readonly deck: string }): Promise<DoomOpened>
+  create(body: { readonly deck: string; readonly source?: "aira" }): Promise<DoomOpened>
   open(body: { readonly deck: string; readonly trashed?: true }): Promise<DoomOpened>
   edit(body: { readonly deck: string; readonly edit: doom.Edit }): Promise<DoomLanded>
   since(

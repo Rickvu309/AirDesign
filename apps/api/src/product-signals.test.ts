@@ -1,0 +1,301 @@
+import { createHmac } from "node:crypto"
+import {
+  airaRoutes,
+  countryHeader,
+  creditsRoutes,
+  doomRoutes,
+  mcpRoutes,
+  oauthRoutes,
+  signInRoutes,
+} from "@airdesign/catalog"
+import { CLIENT_CAPABILITIES_META_KEY, PROTOCOL_VERSION_META_KEY } from "@modelcontextprotocol/server"
+import { Client } from "pg"
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
+import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { DeckListen, openPool, type Mail } from "./index.js"
+import { createSignals } from "./signals/signals.js"
+import { Replay } from "./testing/aira-replay.js"
+import { ask, askForm, postgresInfo, serve, signInByCode, verifierPair } from "./testing/harness.js"
+
+const secret = "test-user-secret-not-real-0123456789abcdef"
+const owner = "owner@example.com"
+const wednesday = Date.UTC(2026, 10, 11, 12)
+const registeredName = "Codex Example Client"
+const redirect = "http://127.0.0.1:37001/return"
+const replay = new Replay()
+const mails: Mail[] = []
+const fetch = vi.fn<typeof globalThis.fetch>()
+let base = ""
+let clock = wednesday
+let admin = new Client()
+let close = async () => {}
+
+beforeAll(async () => {
+  const info = await postgresInfo()
+  const session = openPool(info.session, "signals-session")
+  const deck = openPool(info.deck, "signals-deck")
+  const listen = new DeckListen(info.listen)
+  admin = new Client({ connectionString: info.admin })
+  await admin.connect()
+  const served = await serve({
+    session,
+    deck,
+    listen,
+    publicOrigin: "https://app.example",
+    siteOrigin: "https://site.example",
+    send: async (mail) => {
+      mails.push(mail)
+    },
+    now: () => clock,
+    track: createSignals({ key: "phc_example", secret, internalEmails: owner }),
+    aira: {
+      on: true,
+      key: "test-key-not-real",
+      secret,
+      model: "test-sonnet",
+      transport: async (...args) => {
+        clock += 137
+        return replay.transport(...args)
+      },
+      log: () => undefined,
+    },
+  })
+  base = served.base
+  close = async () => {
+    await served.close()
+    await listen.close()
+    await session.end()
+    await deck.end()
+    await admin.end()
+  }
+})
+
+beforeEach(() => {
+  clock = wednesday
+  fetch.mockReset().mockImplementation(async () => new Response())
+  vi.stubGlobal("fetch", fetch)
+})
+
+afterEach(() => vi.unstubAllGlobals())
+afterAll(async () => close())
+
+function sign(email: string) {
+  return signInByCode(base, mails, email)
+}
+
+function post(
+  route: { path: string },
+  cookie: string | undefined,
+  body: unknown = {},
+  headers: Record<string, string> = {},
+) {
+  return ask(base, "POST", route.path, body, cookie, headers)
+}
+
+function events(event: string, email: string, properties: object[]) {
+  const sent = fetch.mock.calls
+    .map(([, options]) => JSON.parse(String(options?.body)))
+    .filter((one) => one.event === event)
+  expect(sent).toEqual(
+    properties.map((allowed) => ({
+      api_key: "phc_example",
+      event,
+      distinct_id: createHmac("sha256", secret).update(email).digest("hex"),
+      properties: { ...allowed, internal: email === owner, $process_person_profile: false },
+    })),
+  )
+}
+
+it("counts the first verified code as a signup, once across sign-ins", async () => {
+  const first = await post(signInRoutes.email, undefined, { email: owner })
+  expect(first.status).toBe(202)
+  events("signed_up", owner, [])
+  const { code } = readSignInMail(mails.at(-1)?.text ?? "")
+  expect((await post(signInRoutes.code, undefined, { email: owner, code })).status).toBe(200)
+  const again = await post(signInRoutes.email, undefined, { email: owner })
+  expect(again.json).toEqual(first.json)
+  const nextCode = readSignInMail(mails.at(-1)?.text ?? "").code
+  expect((await post(signInRoutes.code, undefined, { email: owner, code: nextCode })).status).toBe(200)
+  events("signed_up", owner, [{}])
+})
+
+it("counts a new account verified by link only once", async () => {
+  const email = "link@example.com"
+  await post(signInRoutes.email, undefined, { email })
+  const { link } = readSignInMail(mails.at(-1)?.text ?? "")
+  const target = new URL(link)
+  expect((await ask(base, "GET", `${target.pathname}${target.search}`)).headers.location).toBe("/")
+  await sign(email)
+  events("signed_up", email, [{}])
+})
+
+it.each(["web", "aira"])("counts each %s deck only when inserted", async (source) => {
+  const email = `${source}-deck@example.com`
+  const cookie = await sign(email)
+  const body = { deck: `${source}-signal-deck`, ...(source === "aira" ? { source } : {}) }
+  const created = await Promise.all([post(doomRoutes.create, cookie, body), post(doomRoutes.create, cookie, body)])
+  for (const reply of created) expect(reply.json).toMatchObject({ ok: true })
+  events("deck_created", email, [{ source }])
+})
+
+it("counts the first waitlist join across concurrent requests", async () => {
+  const email = "waitlist@example.com"
+  const cookie = await sign(email)
+  const joined = await Promise.all([post(creditsRoutes.waitlist, cookie), post(creditsRoutes.waitlist, cookie)])
+  for (const reply of joined) expect(reply.json).toMatchObject({ ok: true, waitlisted: true })
+  events("credits_waitlist_joined", email, [{}])
+})
+
+function turn(cookie: string) {
+  replay.play({ name: "turn.sse" })
+  return post(
+    airaRoutes.turn,
+    cookie,
+    { deck: "signal-deck", messages: [{ role: "user", content: "Private prompt" }] },
+    {
+      [countryHeader]: "VN",
+    },
+  )
+}
+
+it("captures the committed Aira charge, elapsed time, outcome and model", async () => {
+  const email = "turn@example.com"
+  const reply = await turn(await sign(email))
+  expect(reply.status).toBe(200)
+  expect(reply.text).toContain('"type":"end","ok":true')
+  events("aira_turn_completed", email, [
+    { outcome: "settled", cost_cents: 0.1904, latency_ms: 137, model: "test-sonnet" },
+  ])
+  expect(JSON.stringify(fetch.mock.calls)).not.toContain("Private prompt")
+})
+
+it("counts a refused allowance without counting a turn", async () => {
+  const email = "limit@example.com"
+  const cookie = await sign(email)
+  await admin.query("insert into session.aira_ledger (email,monday,spent) values ($1,$2,$3)", [
+    email,
+    new Date(Date.UTC(2026, 10, 9)),
+    2_000_000_000,
+  ])
+  const reply = await turn(cookie)
+  expect(reply.status).toBe(402)
+  expect(reply.json).toMatchObject({ refusal: "allowance" })
+  events("aira_limit_reached", email, [{}])
+  events("aira_turn_completed", email, [])
+})
+
+function stringField(value: unknown, key: string): string {
+  if (typeof value !== "object" || value === null) throw new Error(key)
+  const field: unknown = Reflect.get(value, key)
+  if (typeof field !== "string") throw new Error(key)
+  return field
+}
+
+async function grant(cookie: string) {
+  const client = await post(oauthRoutes.register, undefined, { client_name: registeredName, redirect_uris: [redirect] })
+  const clientId = stringField(client.json, "client_id")
+  const { verifier, challenge } = verifierPair()
+  const approved = await post(oauthRoutes.approve, cookie, {
+    client_id: clientId,
+    redirect_uri: redirect,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+  })
+  const code = new URL(stringField(approved.json, "redirect")).searchParams.get("code") ?? ""
+  return { code, clientId, verifier }
+}
+
+async function bearer(cookie: string) {
+  const { code, clientId, verifier } = await grant(cookie)
+  const exchanged = await askForm(base, oauthRoutes.token.path, {
+    grant_type: "authorization_code",
+    code,
+    code_verifier: verifier,
+    client_id: clientId,
+    redirect_uri: redirect,
+  })
+  return `Bearer ${stringField(exchanged.json, "access_token")}`
+}
+
+function tool(name: string, args: object, credentials: Record<string, string>) {
+  const version = credentials["mcp-protocol-version"]
+  const params = {
+    name,
+    arguments: args,
+    ...(version === undefined
+      ? {}
+      : { _meta: { [PROTOCOL_VERSION_META_KEY]: version, [CLIENT_CAPABILITIES_META_KEY]: {} } }),
+  }
+  return post(
+    mcpRoutes.mcp,
+    credentials.cookie,
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params },
+    {
+      accept: "application/json, text/event-stream",
+      ...credentials,
+    },
+  )
+}
+
+it("reports the registered client when an OAuth grant is approved", async () => {
+  const email = "grant@example.com"
+  await grant(await sign(email))
+  events("mcp_connected", email, [{ client: registeredName }])
+})
+
+it("counts MCP-created decks and MCP tool results, including errors inside HTTP 200", async () => {
+  const email = "mcp@example.com"
+  const authorization = await bearer(await sign(email))
+  const called = await tool("airdesign_execute", { script: 'createDeck({name: "Private title"})' }, { authorization })
+  expect(called.status).toBe(200)
+  expect(called.text).toContain("Private title")
+  const failed = await tool("airdesign_execute", {}, { authorization })
+  expect(failed.status).toBe(200)
+  expect(failed.text).toContain('"isError":true')
+  await tool("private@example.com", {}, { authorization })
+  const modern = await tool(
+    "airdesign_execute",
+    {},
+    {
+      authorization,
+      "mcp-protocol-version": "2026-07-28",
+      "mcp-method": "tools/call",
+      "mcp-name": "airdesign_execute",
+    },
+  )
+  expect(modern.status, modern.text).toBe(200)
+  expect(modern.text).toContain('"isError":true')
+  events("deck_created", email, [{ source: "mcp" }])
+  events("mcp_tool_called", email, [
+    { tool: "airdesign_execute", ok: true, client: registeredName },
+    { tool: "airdesign_execute", ok: false, client: registeredName },
+    { tool: "unknown", ok: false, client: registeredName },
+    { tool: "airdesign_execute", ok: false, client: registeredName },
+  ])
+  expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/Private title|private@example.com/)
+})
+
+it("counts a deck created through Aira's session tool call", async () => {
+  const email = "aira-tool@example.com"
+  const cookie = await sign(email)
+  const called = await tool("airdesign_execute", { script: "createDeck()" }, { cookie })
+  expect(called.status).toBe(200)
+  events("deck_created", email, [{ source: "aira" }])
+  events("mcp_tool_called", email, [{ tool: "airdesign_execute", ok: true, client: "Aira" }])
+})
+
+it.each(["rejects", "hangs"])("saves a deck without waiting when PostHog %s", async (behavior) => {
+  const cookie = await sign(`${behavior}@example.com`)
+  let sent: AbortSignal | null | undefined
+  fetch.mockImplementationOnce(async (_, options) => {
+    sent = options?.signal
+    if (behavior === "rejects") throw new Error("unreachable")
+    return new Promise<Response>((_, reject) => {
+      sent?.addEventListener("abort", () => reject(new Error("timeout")), { once: true })
+    })
+  })
+  const reply = await post(doomRoutes.create, cookie, { deck: `${behavior}-deck` })
+  expect(reply.json).toMatchObject({ ok: true })
+  expect(sent).toMatchObject({ aborted: false })
+  expect((await post(doomRoutes.open, cookie, { deck: `${behavior}-deck` })).json).toMatchObject({ ok: true })
+})

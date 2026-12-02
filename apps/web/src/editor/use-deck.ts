@@ -38,6 +38,7 @@ export type Opening =
   | { readonly status: "ready"; readonly deck: DoomDeck; readonly id: string }
 
 export type OpenOptions = {
+  readonly source?: "aira"
   readonly remote?: DoomRemote
   readonly storage?: DoomStorage
   readonly mint?: () => string
@@ -59,11 +60,12 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
     const stop = new AbortController()
     const fresh = id === null
     const mint = latest.current.mint ?? crypto.randomUUID.bind(crypto)
-    const storage = latest.current.storage
+    const { storage, source } = latest.current
     const deck = id ?? mint()
     if (fresh) noteOpeningDeck(deck)
     const kept = {
       ...(storage === undefined ? {} : { storage }),
+      ...(source === undefined ? {} : { source }),
       measure: () => latest.current.measure?.() ?? null,
     }
     void (fresh ? createDoomDeck(remote, deck, kept) : openDoomDeck(remote, deck, kept)).then((opened) => {

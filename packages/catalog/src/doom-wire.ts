@@ -185,8 +185,13 @@ const screenshotsKept = decode((body, deck) =>
     : undefined,
 )
 
+const readDoomCreate = readInput(
+  z.strictObject({ deck: deckInput, source: z.enum(["web", "aira"]).optional() }),
+  inputRefusal,
+)
+
 export const doomRoutes = {
-  create: { path: "/doom/create", read: readCapture, result: opened },
+  create: { path: "/doom/create", read: readDoomCreate, result: opened },
   open: { path: "/doom/open", read: readDoomOpen, result: opened },
   edit: { path: "/doom/edit", read: readDoomEdit, result: landed },
   since: { path: "/doom/since", read: readDoomSince, result: caught },

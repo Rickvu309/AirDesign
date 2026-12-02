@@ -32,7 +32,7 @@ import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { deckListAnswers } from "./doom/deck-list.js"
-import { grantAgentName, readRegistration, registerClient } from "./oauth/clients.js"
+import { grantAgent, readRegistration, registerClient } from "./oauth/clients.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
@@ -53,6 +53,7 @@ import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oa
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
+import type { Track } from "./signals/signals.js"
 
 export type ApiOptions = {
   readonly session: Sql
@@ -78,6 +79,7 @@ export type ApiOptions = {
   readonly aira?: AiraSettings
   readonly closing?: Closing
   readonly forwardSecret?: string
+  readonly track?: Track
 }
 
 type ServedOptions = ApiOptions & {
@@ -86,6 +88,7 @@ type ServedOptions = ApiOptions & {
   readonly closing: Closing
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
+  readonly track: Track
 }
 
 type Context = {
@@ -210,7 +213,13 @@ async function signedIn({ options, req, res, body }: Visit): Promise<string | un
   return undefined
 }
 
-type Caller = { readonly email: string; readonly agentKey: string; readonly agentName: string }
+type Caller = {
+  readonly email: string
+  readonly agentKey: string
+  readonly agentName: string
+  readonly client: string
+  readonly source: "aira" | "mcp"
+}
 
 async function caller(visit: Visit): Promise<Caller | undefined> {
   const { options, now, req, res } = visit
@@ -218,7 +227,15 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
   if (authorization === undefined) {
     res.setHeader("www-authenticate", resourceChallenge(options))
     const email = await signedIn(visit)
-    return email === undefined ? undefined : { email, agentKey: agentKey("aira", email), agentName: airaName }
+    return email === undefined
+      ? undefined
+      : {
+          email,
+          agentKey: agentKey("aira", email),
+          agentName: airaName,
+          client: airaName,
+          source: "aira",
+        }
   }
   const secret = readBearer(authorization)
   const bearer = secret === undefined ? undefined : await bearerPrincipal(options.session, secret, now())
@@ -226,7 +243,8 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
     return {
       email: bearer.principal,
       agentKey: agentKey("grant", bearer.grant),
-      agentName: await grantAgentName(options.session, bearer.grant),
+      ...(await grantAgent(options.session, bearer.grant)),
+      source: "mcp",
     }
   }
   await visit.body()
@@ -270,12 +288,13 @@ async function codeRoute(visit: Visit): Promise<void> {
     sendJson(res, 400, parsed)
     return
   }
-  const token = await acceptCode(options.session, parsed.email, parsed.code)
-  if (token === undefined) {
+  const session = await acceptCode(options.session, parsed.email, parsed.code)
+  if (session === undefined) {
     sendJson(res, 401, { ok: false, refusal: "code" })
     return
   }
-  sendJson(res, 200, { ok: true }, await signedInCookies(options.session, options.cookieDomain, token))
+  if (session.created) options.track(session.email, { event: "signed_up", properties: {} })
+  sendJson(res, 200, { ok: true }, await signedInCookies(options.session, options.cookieDomain, session.token))
 }
 
 async function linkRoute({ options, query, res }: Visit): Promise<void> {
@@ -290,7 +309,8 @@ async function linkRoute({ options, query, res }: Visit): Promise<void> {
     redirect(res, expired)
     return
   }
-  redirect(res, "/", await signedInCookies(options.session, options.cookieDomain, session))
+  if (session.created) options.track(session.email, { event: "signed_up", properties: {} })
+  redirect(res, "/", await signedInCookies(options.session, options.cookieDomain, session.token))
 }
 
 function deckRoute<Read extends Reader>(
@@ -382,6 +402,8 @@ async function mcpRoute(visit: Visit): Promise<void> {
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
         screenshots: options.screenshots,
         screenshotWait: options.screenshotWait,
+        deckCreated: () =>
+          options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
       }),
       admit: (kind) => admitCaller(options.session, called.email, kind, at, called.agentKey),
     },
@@ -394,6 +416,8 @@ async function mcpRoute(visit: Visit): Promise<void> {
       hosts: options.hosts ?? localHosts,
       origins: originsOf(options),
       bodyCap: limits.body,
+      toolCalled: (tool, ok) =>
+        options.track(called.email, { event: "mcp_tool_called", properties: { tool, ok, client: called.client } }),
       fail: (error) => answerThrow(visit, name, error),
     },
     req,
@@ -517,6 +541,7 @@ export function createApi(given: ApiOptions): Server {
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
+    track: given.track ?? (() => undefined),
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

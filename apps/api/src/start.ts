@@ -10,6 +10,7 @@ import { readStartSettings } from "./platform/start-settings.js"
 import { drainOriginals } from "./doom/original.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
+import { createSignals } from "./signals/signals.js"
 
 const settings = readStartSettings(process.env)
 
@@ -35,6 +36,7 @@ const {
   r2,
   forwardSecret,
   aira,
+  signals,
   compareFontLayout,
 } = settings
 const session = openPool(sessionUrl, "api-session")
@@ -58,6 +60,7 @@ const server = createApi({
   ...(smokeToken === undefined ? {} : { smokeToken }),
   ...(forwardSecret === undefined ? {} : { forwardSecret }),
   aira: { ...aira, transport: anthropicTransport() },
+  track: createSignals({ ...signals, secret: aira.secret }),
   ...(compareFontLayout
     ? {
         recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),

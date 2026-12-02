@@ -51,6 +51,7 @@ export function oauthConsentRoutes({ signedIn, readJson, sendJson }: ConsentHttp
           { db: options.session, clients: options.clients, own: options.resource, now: now() },
           parsed,
           email,
+          options.track,
         )
         sendJson(res, answer.status, answer.body)
       },

@@ -1,5 +1,3 @@
-import { createHmac } from "node:crypto"
-
 import {
   airaBodyCap,
   airaWordBytes,
@@ -34,6 +32,7 @@ import { admit } from "../account/admit.js"
 import { lockedLog, writeLog } from "../account/caller-log.js"
 import { play, type AiraEvent, type Counts, type Played, type Reported } from "./aira-stream.js"
 import type { Sql } from "../platform/pool.js"
+import { accountId, type Track } from "../signals/signals.js"
 
 export const airaModel = "claude-sonnet-5-5"
 export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
@@ -44,6 +43,7 @@ export const airaTurnCap = airaBodyCap + airaScreenshotBytes + airaScreenshotCap
 export const staleTurn = 900_000
 
 const framing = 64
+const nanosPerCent = 10_000_000
 
 const airaRole =
   'You are Aira, the AI agent inside AirDesign. The person watches the deck change as you edit it. Answer plainly and briefly. Say when a fact should be checked. For long tasks, work in batches and check the current deck before repeating an edit. The deck records the work already done, even if older tool results are omitted. Give each execute call a summary, the few words the person sees for that step, such as "Add the pricing slide".'
@@ -104,6 +104,7 @@ export type AiraHost = {
   readonly now: () => number
   readonly mint: () => string
   readonly closing: Closing
+  readonly track?: Track
 }
 
 export type AiraAnswer = { readonly status: number; readonly body: unknown; readonly retryAfter?: number }
@@ -126,6 +127,7 @@ type Asked = {
   readonly user: string
   readonly id: string
   readonly input: number
+  readonly started: number
   readonly key: string
   readonly transport: Transport
   readonly call: ModelCall
@@ -138,10 +140,6 @@ type Reserved =
 
 const noUsage = { search: 0, searchOn: false, usOnly: false } as const
 
-export function accountId(secret: string, account: string): string {
-  return createHmac("sha256", secret).update(account).digest("hex")
-}
-
 function inputCeiling(system: string, messages: readonly ModelMessage[]): number {
   const screenshots = screenshotsIn(messages).length * screenshotTokenCeiling
   return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaWordBytes(messages) + screenshots + framing
@@ -151,6 +149,8 @@ function refuse(status: number, refusal: string, extra: Record<string, unknown> 
   return { status, body: { ok: false, refusal, ...extra } }
 }
 
+type ClosedTurn = { readonly ledger: Stored; readonly charged?: number }
+
 async function closeTurn(
   db: Sql,
   account: string,
@@ -159,16 +159,17 @@ async function closeTurn(
   outcome: "settled" | "dropped",
   counts: Counts,
   now: number,
-): Promise<Stored> {
+): Promise<ClosedTurn> {
   const command = outcome === "settled" ? "settle" : "stop"
   const result = applied(ledger, { command, id, ...counts, ...noUsage })
-  if (!result.accepted) return ledger
+  if (!result.accepted) return { ledger }
+  const charged = result.ledger.spent - ledger.spent
   await writeLedger(db, account, result.ledger)
   await db.query(
     `update session.aira_turn set outcome = $2, charged = $3, ended = $4 where id = $1 and outcome = 'open'`,
-    [id, outcome, result.ledger.spent - ledger.spent, new Date(now)],
+    [id, outcome, charged, new Date(now)],
   )
-  return result.ledger
+  return { ledger: result.ledger, charged }
 }
 
 async function dropStale(db: Sql, account: string, ledger: Stored, now: number): Promise<Stored> {
@@ -179,7 +180,7 @@ async function dropStale(db: Sql, account: string, ledger: Stored, now: number):
   )
   const row = found.rows[0]
   if (row === undefined || now - row.started.getTime() < staleTurn) return ledger
-  return closeTurn(db, account, ledger, ledger.open.turn, "dropped", unseenCounts(row.input, null), now)
+  return (await closeTurn(db, account, ledger, ledger.open.turn, "dropped", unseenCounts(row.input, null), now)).ledger
 }
 
 function unseenCounts(input: number, started: Reported | null): Counts {
@@ -247,24 +248,24 @@ export async function settleTurn(
   outcome: "settled" | "dropped",
   counts: Counts,
   now: number,
-): Promise<Stored> {
+): Promise<ClosedTurn> {
   return withAddress(db, account, async (client) => {
     const ledger = await readLedger(client, account, now)
     return closeTurn(client, account, ledger, id, outcome, counts, now)
   })
 }
 
-async function releaseTurn(db: Sql, account: string, id: string, now: number): Promise<Stored> {
+async function releaseTurn(db: Sql, account: string, id: string, now: number): Promise<ClosedTurn> {
   return withAddress(db, account, async (client) => {
     const ledger = await readLedger(client, account, now)
     const result = applied(ledger, { command: "release", id })
-    if (!result.accepted) return ledger
+    if (!result.accepted) return { ledger }
     await writeLedger(client, account, result.ledger)
     await client.query(
       "update session.aira_turn set outcome = 'released', charged = 0, ended = $2 where id = $1 and outcome = 'open'",
       [id, new Date(now)],
     )
-    return result.ledger
+    return { ledger: result.ledger, charged: 0 }
   })
 }
 
@@ -297,14 +298,25 @@ async function* answered(
         ? { kind: "dropped", started: null }
         : { kind: "released" }
     const ended = host.now()
-    let ledger: Stored
-    if (played.kind === "settled") ledger = await settleTurn(host.db, account, id, "settled", played.counts, ended)
+    let closed: ClosedTurn
+    if (played.kind === "settled") closed = await settleTurn(host.db, account, id, "settled", played.counts, ended)
     else if (played.kind === "dropped")
-      ledger = await settleTurn(host.db, account, id, "dropped", unseenCounts(input, played.started), ended)
-    else ledger = await releaseTurn(host.db, account, id, ended)
+      closed = await settleTurn(host.db, account, id, "dropped", unseenCounts(input, played.started), ended)
+    else closed = await releaseTurn(host.db, account, id, ended)
     const outcome = played.kind === "dropped" && signal.aborted ? "stopped" : played.kind
     log(`aira turn ${id} account ${asked.user} request ${opened.request ?? "none"} outcome ${outcome}`)
-    const usage = weekUsage(ledger)
+    if (closed.charged !== undefined) {
+      host.track?.(account, {
+        event: "aira_turn_completed",
+        properties: {
+          outcome,
+          cost_cents: closed.charged / nanosPerCent,
+          latency_ms: Math.max(0, ended - asked.started),
+          model: asked.call.model,
+        },
+      })
+    }
+    const usage = weekUsage(closed.ledger)
     if (played.kind === "settled") {
       yield { type: "end", ok: true, stop: played.stop, content: played.content, usage }
       return
@@ -357,22 +369,25 @@ async function admitted(
   parsed: { readonly deck: string; readonly messages: readonly ModelMessage[] },
   followed: Followed,
 ): Promise<AiraAnswer | AiraStream> {
-  const now = host.now()
+  let started = host.now()
   const id = host.mint()
   const system = airaSystem(parsed.deck)
   const input = inputCeiling(system, parsed.messages)
-  let reserved = await reserveTurn(host.db, account, id, input, now)
+  let reserved = await reserveTurn(host.db, account, id, input, started)
   if (!reserved.ok && reserved.refusal === "open") {
     await host.closing.closed(account, followed)
-    reserved = await reserveTurn(host.db, account, id, input, host.now())
+    started = host.now()
+    reserved = await reserveTurn(host.db, account, id, input, started)
   }
   if (!reserved.ok && reserved.refusal === "rate") {
     return { ...refuse(429, "rate", { text: reserved.text }), retryAfter: reserved.retryAfter }
   }
-  if (!reserved.ok)
+  if (!reserved.ok) {
+    if (reserved.refusal === "allowance") host.track?.(account, { event: "aira_limit_reached", properties: {} })
     return refuse(reserved.refusal === "open" ? 409 : 402, reserved.refusal, {
       usage: weekUsage(reserved.ledger),
     })
+  }
   const user = accountId(settings.secret, account)
   const call: ModelCall = {
     model: settings.model ?? airaModel,
@@ -383,6 +398,6 @@ async function admitted(
     metadata: { user_id: user },
     output_config: { effort: settings.effort ?? airaEffort },
   }
-  const asked = { account, user, id, input, key: settings.key, transport: settings.transport, call }
+  const asked = { account, user, id, input, started, key: settings.key, transport: settings.transport, call }
   return { status: 200, lines: answered(host, asked, settings.log ?? writeLine, followed) }
 }

@@ -80,11 +80,12 @@ export async function setAutoReset(
 
 export function joinCreditsWaitlist(db: Sql, email: string) {
   return withAddress(db, email, async (client) => {
-    await client.query(
+    const joined = await client.query(
       `insert into session.credits(email,waitlisted) values ($1,true)
-      on conflict(email) do update set waitlisted=true where not credits.waitlisted`,
+      on conflict(email) do update set waitlisted=true where not credits.waitlisted
+      returning waitlisted`,
       [email],
     )
-    return readCredits(client, email)
+    return { result: await readCredits(client, email), joined: joined.rows.length > 0 }
   })
 }

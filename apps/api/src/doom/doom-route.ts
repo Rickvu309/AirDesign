@@ -8,9 +8,15 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { createDoom, editDoom, openDoom, runDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { mediaBytes } from "./media.js"
+import type { Track } from "../signals/signals.js"
 
 type DoomVisit = {
-  readonly options: { readonly deck: Sql; readonly listen: DeckListen; readonly screenshots: DeckScreenshots }
+  readonly options: {
+    readonly deck: Sql
+    readonly listen: DeckListen
+    readonly screenshots: DeckScreenshots
+    readonly track: Track
+  }
   readonly res: ServerResponse
   readonly body: () => Promise<Buffer | undefined>
 }
@@ -162,7 +168,9 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
   }
   return [
     route(doomRoutes.create.path, doomRoutes.create.read, (visit, parsed, email) =>
-      createDoom(visit.options.deck, parsed, email),
+      createDoom(visit.options.deck, parsed, email, {}, () =>
+        visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
+      ),
     ),
     route(doomRoutes.open.path, doomRoutes.open.read, (visit, parsed, email) =>
       openDoom(visit.options.deck, parsed, email),
