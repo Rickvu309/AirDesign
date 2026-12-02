@@ -1,575 +1,743 @@
 {
   "block": "feature-matrix",
   "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
-  "checklist": "sha256:d7b47635ece04fb58535d86d87df72c53d08956b80c87095f42af1029a3b4782",
+  "checklist": "sha256:f7f64b62c5cbd398bf0adb1a59aff1c2c0d1b678efad269b5a4b7f7633e2c610",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Ledger, Atlas, Beacon, Corvus and Meridian are bold column heads; eight feature names (Offline editing to Public API) each appear once at the left of their row."
+        "evidence": "Ledger, Atlas, Beacon, Corvus, Meridian are column heads; each feature named once at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five product columns, well under eight."
+        "evidence": "Five product columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "All 40 cells hold a filled, half or hollow circle, and the single unknown (Corvus, Data residency in the EU) holds a dash; no cell is empty."
+        "evidence": "All 40 cells carry a filled, half, empty or dash mark; one dash is Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "One key above the table reads Has (filled), Partly (half), Lacks (hollow), Not known (dash)."
+        "evidence": "Key row above the table names Has, Partly, Lacks, Not known"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Filled, half-filled, hollow circle and dash are different shapes in one blue, so they differ without colour."
+        "evidence": "Full, half and empty circles differ by shape, all one blue"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "A dark rule under the header and a grey hairline between every row carry the eye from each feature name across the five columns."
+        "evidence": "Thin rules separate each feature row"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Only eight features, so no grouping is needed."
+        "answer": "n/a",
+        "evidence": "Only eight features, under the ten threshold"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Ledger alone sits on a pale grey-blue band; the other four columns are plain."
+        "evidence": "Only the Ledger column has a grey band"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Product names head the columns and feature names sit at row ends, so each label points to one thing."
+        "evidence": "Product heads and feature names are explicit"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key words Has, Partly, Lacks, Not known are plain and the feature names are everyday terms; there is no other exhibit text to disagree."
+        "evidence": "Plain terms such as Single sign-on, Audit trail"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels run horizontally; no rotated headers."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest name, Data residency in the EU, fits on one line with its meaning intact."
+        "evidence": "Longest label 'Data residency in the EU' fits on one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this block; the feature labels all start at the same left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Every label is set in a humanist sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only EU and API appear, both standard terms; sign-on is spelled out and nothing is shortened to fit."
+        "evidence": "Only common EU and API, nothing invented to fit"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black feature names and headers on white, and slate-grey Feature and key text on white, all read clearly above 4.5:1."
+        "evidence": "Near-black feature names and dark heads on white"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Symbols cannot be labelled directly, so one compact key is needed"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits free, no enclosing box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry on one line in a single row"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key pairs each mark shape with a word"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Slate key text on white above 4.5:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells, only marks, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numeric cells"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The feature-name text cells are all left-aligned on one edge at the left."
+        "evidence": "Feature names share a left edge"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and row height only; there are no empty spacer rows or columns."
+        "evidence": "Rows spaced by rules, no empty spacer rows or columns"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The one unknown cell, Corvus on Data residency in the EU, shows a long dash that matches the Not known key."
+        "evidence": "Not known is marked with a dash in Corvus data residency"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell marks are saturated blue on white or the pale band, and the dash is dark on white; all clearly readable."
+        "evidence": "Blue marks and dark text on white or pale grey pass"
       }
     },
     "consulting": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Five bold product names head the columns and eight feature names are each written once at the left of their rows."
+        "evidence": "Five named product columns, features at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five columns, within the limit of eight."
+        "evidence": "Five columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "Every cell carries a filled, half or hollow circle, with one dash for Corvus on Data residency in the EU; no blank cells."
+        "evidence": "Every cell marked; a dash for Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "A single key line above the table defines Has, Partly, Lacks and Not known."
+        "evidence": "Key above table"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Has, Partly and Lacks differ by fill: solid, half, outline, all in the same bright blue."
+        "evidence": "Shape differs: full, half, empty circle"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "A heavy rule under the header and light grey rules between all rows guide the eye across the wide gap to each product."
+        "evidence": "Hairline rules between rows"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Eight features, under the ten that would need headings."
+        "answer": "n/a",
+        "evidence": "Eight features only"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only Ledger sits on a light grey band; the other columns have no fill."
+        "evidence": "Only Ledger column is shaded"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column heads name products and left-edge labels name features, with no ambiguous text."
+        "evidence": "Clear heads and feature names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words throughout (Has, Partly, Lacks, Not known, Single sign-on); no second set of terms in the exhibit."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Data residency in the EU is the longest and sits on one line without cutting."
+        "evidence": "Fits on one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars here; feature labels share one left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are in a sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EU and API are standard and nothing was shortened to fit."
+        "evidence": "EU and API only, common"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names on white and mid-grey Feature and key text on white stay well above 4.5:1."
+        "evidence": "Black on white"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key needed for symbols"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box around key"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "One line, intact entries"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and word per entry"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Grey key text on white about 5:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells; marks only."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Feature names are left-aligned in the first column."
+        "evidence": "Feature names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and row height separate rows; no blank spacer rows or columns."
+        "evidence": "No empty spacer rows"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The single missing value is a long dash in the Corvus cell, matching the key."
+        "evidence": "Not known shown as a dash"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Bright blue marks and the dark dash sit on white or light grey with clear contrast."
+        "evidence": "Bright blue marks and black text on white or grey"
       }
     },
     "editorial": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Ledger to Meridian are bold column heads on a cream page, with each of the eight features named once at the left."
+        "evidence": "Five product columns, features at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five columns, under eight."
+        "evidence": "Five columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "All cells hold a rust-coloured filled, half or hollow circle; Corvus on Data residency in the EU holds a dash for not known; none are empty."
+        "evidence": "All cells marked; one dash for Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "One key above the table gives Has, Partly, Lacks and Not known with their marks."
+        "evidence": "Key above table"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Solid, half and outline circles all use one rust colour, so the shapes carry the meaning."
+        "evidence": "Full, half, empty circles in one rust colour"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "Black header rule and thin warm-grey hairlines between rows tie each feature to its marks."
+        "evidence": "Rules between rows"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Only eight features, so no group headings are required."
+        "answer": "n/a",
+        "evidence": "Eight features only"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only Ledger has a beige band; the rest sit on the plain cream page."
+        "evidence": "Only Ledger has a beige band"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label clearly names a product or a feature."
+        "evidence": "Clear names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key and row labels use plain everyday terms with no conflicting wording."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest label, Data residency in the EU, stays whole on one line."
+        "evidence": "Fits on one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the row labels share a left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is in a grotesque sans serif, not a serif face."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EU and API are standard terms; no new abbreviation appears."
+        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names on cream and a darker warm-grey for Feature and the key stay readable above 4.5:1."
+        "evidence": "Dark text on cream"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Symbols need a key"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "One line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and word"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey key text on cream around 4.8:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Feature-name cells are left-aligned."
+        "evidence": "Feature names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns; hairlines and row height do the spacing."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The unknown Corvus cell shows a long dash that the key names Not known."
+        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Rust marks and the dark dash on cream or beige band have solid contrast."
+        "evidence": "Rust marks and dark text on cream"
       }
     },
     "midnight": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "White bold product names head five columns on navy; eight feature names sit once each at the left of their rows."
+        "evidence": "Five product columns, features at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five product columns."
+        "evidence": "Five columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "Every cell is a filled, half or outlined circle, with one dash for Corvus on Data residency in the EU; nothing blank."
+        "evidence": "All cells marked; dash for Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "One key above the table maps Has, Partly, Lacks and Not known to their marks."
+        "evidence": "Key above table"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Filled, half and outline circles are different shapes in one periwinkle colour."
+        "evidence": "Shapes differ: full, half, empty"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "A white header rule and faint grey hairlines between each row are visible against the navy and guide the eye across."
+        "evidence": "Hairlines between rows"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Eight features, below the ten threshold."
+        "answer": "n/a",
+        "evidence": "Eight features only"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only Ledger has a slightly lighter navy rounded band; the other columns match the background."
+        "evidence": "Ledger column alone has a lighter navy band"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Product and feature labels each name one clear thing."
+        "evidence": "Clear names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms in key and rows, consistent with each other."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Data residency in the EU fits unabridged on one line."
+        "evidence": "Fits one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the labels share a left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels use a sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the standard EU and API appear; none invented."
+        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White names on dark navy are strong, and the lighter grey Feature and key text on navy still reads comfortably above 4.5:1."
+        "evidence": "White text on near-black navy"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Symbols need a key"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "One line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and word"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue key text on navy well above 4.5:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Feature-name cells are left-aligned at one edge."
+        "evidence": "Feature names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns; spacing comes from row height and hairlines."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The one unknown cell is a white long dash matching the Not known key."
+        "evidence": "White dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Light blue marks and the white dash on dark navy (and the slightly lighter Ledger band) have strong contrast."
+        "evidence": "Light blue marks on dark navy"
       }
     },
     "neutral": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Five bold product heads over columns and eight feature names, each written once at the left of its row."
+        "evidence": "Five product columns, features at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five columns, within eight."
+        "evidence": "Five columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "All cells are marked with a filled, half or hollow circle, and Corvus on Data residency in the EU has a dash; no empty cells."
+        "evidence": "All cells marked; dash for Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "A single key above the table lists Has, Partly, Lacks and Not known."
+        "evidence": "Key above table"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Solid, half and outline shapes in one royal blue are distinguishable without colour."
+        "evidence": "Shapes differ"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "A dark header rule and light grey row hairlines run across all columns."
+        "evidence": "Rules between rows"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Eight features, so grouping is not required."
+        "answer": "n/a",
+        "evidence": "Eight features only"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only Ledger has a pale grey rounded band; no other column is set apart."
+        "evidence": "Only Ledger shaded"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels plainly name a product (column head) or a feature (row start)."
+        "evidence": "Clear names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Has, Partly, Lacks, Not known and plain feature names; no conflicting terms."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longest label Data residency in the EU is complete on one line."
+        "evidence": "Fits one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels share a left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Set in a clean sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EU and API are standard; nothing coined to fit."
+        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on white and grey Feature and key text on white give contrast above 4.5:1."
+        "evidence": "Black on white"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Symbols need a key"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "One line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and word"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Grey key text on white above 4.5:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells; the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Feature names are left-aligned."
+        "evidence": "Feature names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No blank spacer rows or columns; only row spacing and rules."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The missing Corvus value is a long dash and the key names it Not known."
+        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Royal blue marks and dark dash on white or pale grey are clearly readable."
+        "evidence": "Blue marks on white or pale grey"
       }
     },
     "technical": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Ledger, Atlas, Beacon, Corvus, Meridian head five columns, and eight feature names are written once at the left of their rows."
+        "evidence": "Five product columns, features at left"
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Five product columns."
+        "evidence": "Five columns"
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "Every cell has a navy filled, half or hollow circle; Corvus on Data residency in the EU shows a dash; none blank."
+        "evidence": "All cells marked; dash for Not known"
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "One key above the table defines the four marks."
+        "evidence": "Key above table"
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Fill, half-fill and outline are different shapes in one navy colour."
+        "evidence": "Shapes differ"
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "Dark header rule and thin grey row rules across the full width link each feature to its marks."
+        "evidence": "Rules between rows"
       },
       "fm-feature-groups": {
-        "answer": "yes",
-        "evidence": "Eight features, no headings needed."
+        "answer": "n/a",
+        "evidence": "Eight features only"
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only Ledger sits on a pale blue rounded band; others plain."
+        "evidence": "Only Ledger shaded"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Product and feature labels are unambiguous."
+        "evidence": "Clear names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words in the key and rows; consistent."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Data residency in the EU is shown in full on one line."
+        "evidence": "Fits one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels share a left edge."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are in a sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EU and API are standard, no new abbreviations."
+        "evidence": "EU and API only"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black and slate-grey text on a near-white page give contrast comfortably above 4.5:1."
+        "evidence": "Near-black on near-white"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Symbols need a key"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "One line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and word"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Slate key text on near-white above 4.5:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Feature names are left-aligned."
+        "evidence": "Feature names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The unknown cell is a long dash matching the key's Not known."
+        "evidence": "Dash marks Not known"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy marks and dash on near-white or pale blue band have strong contrast."
+        "evidence": "Dark blue marks on near-white"
       }
     }
   }

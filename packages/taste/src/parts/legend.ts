@@ -227,7 +227,7 @@ export const legend = definePart({
     total: text(""),
     sampleSize: choice(["square", "diagram", "message", "cell", "native", "proportional"], "square"),
     heading: text(""),
-    spacing: choice(["standard", "chart"], "standard"),
+    spacing: choice(["standard", "chart", "answer", "rating"], "standard"),
     emphasis,
   },
   variants: emphases,
@@ -250,6 +250,8 @@ export const legend = definePart({
     cell: "{part.legend.cell}",
     proportionalGap: "{part.legend.proportionalGap}",
     proportionalPad: "{part.legend.proportionalPad}",
+    answer: { gap: "{part.legend.answer.gap}", near: "{part.legend.near}", foot: "{part.legend.key.foot}" },
+    rating: { gap: "{part.legend.rating.gap}", near: "{part.legend.rating.near}", foot: "{part.legend.key.foot}" },
   },
   build: (
     {
@@ -284,6 +286,8 @@ export const legend = definePart({
       proportional,
       proportionalGap,
       proportionalPad,
+      answer,
+      rating,
     },
     kit,
   ): LayoutFrame | PartNode => {
@@ -326,27 +330,31 @@ export const legend = definePart({
       }
       return sampleOf(entry, name, place, kit, messages)
     }
+    const compact = spacing === "rating" ? rating : spacing === "answer" ? answer : undefined
     return {
       type: "frame",
       name,
       props: {
         layout:
           flow === "row"
-            ? {
-                mode: "row",
-                gap: messages ? message.gap : spacing === "chart" ? chartGap : gap,
-                padding: flat,
-                align: "center-left",
-                ...(messages ? {} : { wrap: true }),
-              }
+            ? compact === undefined
+              ? {
+                  mode: "row",
+                  gap: messages ? message.gap : spacing === "chart" ? chartGap : gap,
+                  padding: flat,
+                  align: "center-left",
+                  ...(messages ? {} : { wrap: true }),
+                }
+              : { mode: "row", gap: compact.gap, padding: { ...flat, b: compact.foot }, align: "center-left" }
             : { mode: "column", gap: columnGap, padding: flat, align: "top-left" },
       },
       children: [
         ...(heading === "" ? [] : [kit.part("header", { name: "Measure", text: heading, size: "smaller" })]),
-        ...entries.map((entry) => {
+        ...entries.map((entry, index) => {
           const { words: text } = entry
           if (entry.part === "text") return kit.part("label", { name: `${name}: ${entry.key}`, text, size: "caption" })
-          const labelName = entry.label ?? (messages ? `Key label: ${text}` : `${name}: ${text}`)
+          const labelName =
+            entry.label ?? (compact !== undefined ? "Words" : messages ? `Key label: ${text}` : `${name}: ${text}`)
           const diameter = sampleSize === "proportional" ? entry.diameter : undefined
           const sized = diameter !== undefined
           const label = kit.part("label", {
@@ -358,7 +366,17 @@ export const legend = definePart({
           })
           return {
             type: "frame",
-            name: entry.key ?? (sized ? `Size: ${text}` : messages ? `Key: ${text}` : `${name}: ${text} entry`),
+            name:
+              entry.key ??
+              (sized
+                ? `Size: ${text}`
+                : messages
+                  ? `Key: ${text}`
+                  : spacing === "rating"
+                    ? `${name} ${String(index + 1)}`
+                    : spacing === "answer"
+                      ? `${name}: ${text}`
+                      : `${name}: ${text} entry`),
             props: {
               ...(sized
                 ? {
@@ -368,13 +386,17 @@ export const legend = definePart({
                 : { sizing: { w: "hug", h: "hug" } }),
               layout: {
                 mode: "row",
-                gap: sized ? proportionalGap : messages ? message.near : near,
+                gap: sized ? proportionalGap : messages ? message.near : (compact?.near ?? near),
                 padding: flat,
                 align: "center-left",
               },
             },
             children: [
-              ...marksOf(entry, entry.sample ?? (messages ? `Swatch: ${text}` : `${name}: ${text} swatch`)),
+              ...marksOf(
+                entry,
+                entry.sample ??
+                  (compact !== undefined ? "Mark" : messages ? `Swatch: ${text}` : `${name}: ${text} swatch`),
+              ),
               label,
             ],
           } satisfies LayoutFrame

@@ -1,527 +1,335 @@
 {
   "block": "maturity-assessment",
   "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
-  "checklist": "sha256:8707d29a3877c3a313d0ce21da1827331933c7b9e77c3606d4a540a804e73e40",
+  "checklist": "sha256:16c9f3851ab711d6242b80ba1a2004ef922d570b4217b2665f7f0ff0aefa4db7",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Current and Target share each area row, including level 1 and level 4 in Release checks, and the coincident row has Both."
+        "evidence": "Release checks marks 1 and 4 on one row."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "A single header names the five columns from 1 Ad hoc to 5 Adaptive in order for all seven rows."
+        "evidence": "One header names stages 1 to 5."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "The tags spell out Current and Target, and Service ownership shows Both, defined in the footer."
+        "evidence": "Badges say Current, Target or Both."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "The numbers identify named level columns and the cells contain tags without computed differences."
+        "evidence": "Marks occupy ordered stages without arithmetic gaps."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The header names Platform operations maturity model, and the footer gives Q3 2026 assessment and Q1 2027 targets."
+        "evidence": "Platform operations maturity model and Q3 2026 are stated."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each tag falls in one named area row and under one numbered level heading."
+        "evidence": "Row and stage headings locate every badge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline repeats Release checks from the first row, and the footer defines Both using current and target."
+        "evidence": "The footer defines Both as current and target."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The row names, column names and status words all have horizontal text."
+        "evidence": "Stage and area labels run left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each category, including Service ownership and Service monitoring, fits intact on one line."
+        "answer": "n/a",
+        "evidence": "Area names fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rows are divided by hairlines and use cell tags, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category labels on the left use sans-serif type."
+        "answer": "n/a",
+        "evidence": "No UK government context appears."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Area and ladder names use full words, with conventional quarter notation confined to the footnote."
+        "evidence": "Stages use full words and quarters use standard notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy category text and dark slate model heading and footnote are visible on the near-white page."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Every tag contains just one short word, Current, Target or Both."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each rounded rectangle holds its entire word on one baseline."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current marks the existing level, Target marks the intended level, and Both describes coincidence as defined below."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The three tag words each start with one uppercase letter and continue in lowercase."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The tag words identify their roles independently of grey or blue fill, with Both spelled out in the footer."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag text aligns vertically with its area label, as seen across the Service monitoring row."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Repeated Current rectangles are pale gray and repeated Target rectangles are deep blue."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Current is dark slate on very light gray, and Target and Both are white on strong blue."
+        "evidence": "Dark text sits on white and white Target text sits on blue."
       }
     },
     "consulting": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Incident response shows its existing and intended levels together on one row, as do the other areas, with Both for the tie."
+        "evidence": "Recovery drills shows Current at 2 and Target at 4."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "The rows share one left-to-right header of numbered stages from Ad hoc through Adaptive."
+        "evidence": "Ad hoc through Adaptive are named once."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Current and Target are written inside separate tags, with the coincident case marked Both and explained below."
+        "evidence": "Service ownership says Both for its shared stage."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "The five columns are named ranks, and there are no values or bars quantifying the difference between ranks."
+        "evidence": "Badges occupy named levels without a numeric gap."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Platform operations maturity model appears above the row labels and the caption lists the Q3 2026 and Q1 2027 periods."
+        "evidence": "The model is named and the assessment dated Q3 2026."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "For instance, the Target tag in Service monitoring lines up with that area on the left and the Adaptive heading above."
+        "evidence": "Incident response aligns with Standardized and Monitored."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks is spelled the same in the title and first row, and Both is explained using the tag terms."
+        "evidence": "Release checks appears unchanged in heading and row."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Levels and row categories have horizontal baselines, including both lines of the model heading."
+        "evidence": "Headings and badge captions run horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the wider area names, such as Service monitoring, are shown in full at the left."
+        "answer": "n/a",
+        "evidence": "Full area names fit."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The table uses slim row separators and small cell tags, with no horizontal data bars."
+        "answer": "n/a",
+        "evidence": "The table uses badges without bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold area names use sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "There is no UK government chart context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All stage and area names are fully written, and only standard quarter shorthand appears in the footer."
+        "evidence": "Only familiar quarter notation is shortened."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy row and column labels and dark gray footer read clearly against white."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Current is the longest tag word at seven letters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each gray or vivid blue tag displays one unbroken line of text."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The words describe whether a level is current, targeted, or both."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both each have an initial capital and lowercase remaining letters."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The labels inside the boxes explicitly name the statuses, and the caption defines Both."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The blue and gray boxes sit at matching vertical centers beside each row's bold label."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Every Target tag uses vivid blue and every Current tag uses light gray."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text is distinct on the saturated blue boxes and dark gray lettering is distinct on the light gray boxes."
+        "evidence": "Near-black sits on white and white sits on vivid blue."
       }
     },
     "editorial": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "The visible pairs are read across individual rows, such as Recovery drills at Repeatable and Monitored, with a single Both for Service ownership."
+        "evidence": "Access reviews has both stages on one row."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "Ad hoc, Repeatable, Standardized, Monitored and Adaptive are written once above the shared columns in order."
+        "evidence": "Ad hoc to Adaptive form a shared header."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "The cream Current and rust Target boxes are differentiated by words, and the rust box at Service ownership specifically reads Both."
+        "evidence": "The rust Both badge explicitly marks the coincidence."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Named stages carry rank numbers and status tags, with no measured delta printed between levels."
+        "evidence": "The marks show stages without arithmetic differences."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The brown-gray model header spells out Platform operations maturity model and the note dates assessment to Q3 2026 and targets to Q1 2027."
+        "evidence": "The named model and Q3 2026 appear in header and footer."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The table places each tag at the intersection of a labeled row and a labeled stage column."
+        "evidence": "Recovery drills has identifiable badges at 2 and 4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The top line and first row both say Release checks, and the footer explains Both in terms of current and target."
+        "evidence": "Current and Target recur in the footer definition."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The category and stage words read left to right across the cream slide."
+        "evidence": "Stage names and badges read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Capacity planning and the other area labels fit without cutting their wording."
+        "answer": "n/a",
+        "evidence": "Capacity planning and the other names fit."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rust rectangles contain status words in table cells and encode no length as bars."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold category names use sans-serif strokes, including the wide Service ownership label."
+        "answer": "n/a",
+        "evidence": "No UK government context is visible."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The model, statuses and categories are written out, with Q3 and Q1 used as ordinary date notation."
+        "evidence": "Stage terms use full words."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark brown and near-black headings, category labels and footnote stand out on cream."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The square-edged tags each use one compact word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both each sit on a single line within their rectangle."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The tag language identifies the present or intended state and explicitly marks the shared state as Both."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The cream and rust tags use initial capitals followed by lowercase letters."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The words distinguish Current from Target and distinguish Both from Target even where the two use the same rust fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "For example, the Current and Target boxes on Access reviews are vertically centered with the left row label."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "The repeated Current fill stays pale beige and the repeated Target fill stays rust."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown on pale beige and white on deep rust separate the tag lettering from its immediate fills."
+        "evidence": "Dark labels sit on cream and white on rust."
       }
     },
     "midnight": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Access reviews shows Current at level 2 and Target at level 3 on one row, and the shared level in Service ownership appears as Both."
+        "evidence": "Service monitoring shows Current at 4 and Target at 5."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "The same five named stages sit above every row, beginning with 1 Ad hoc and ending with 5 Adaptive."
+        "evidence": "Every row uses the header from Ad hoc to Adaptive."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "The pills say Current and Target outright, with Both marking the coincident pair and explained at the bottom."
+        "evidence": "Pills say Current, Target or Both."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Discrete level columns use numbers as ranks, with no measured magnitudes assigned to the gaps."
+        "evidence": "Stages are ordinal columns with no delta measure."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "The heading names the Platform operations maturity model and the bottom line identifies the assessment and target quarters."
+        "evidence": "Platform operations maturity model and Q3 2026 are given."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The lone Both pill aligns with Service ownership at left and Standardized above."
+        "evidence": "Access reviews aligns with its two pills."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks in the blue headline is the exact area name in the first row, and the note uses the full tag words."
+        "evidence": "The footer uses Current and Target to define Both."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white stage and area labels and the status text all read horizontally."
+        "evidence": "All names and pills are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The seven area names fit on single lines without clipped letters."
+        "answer": "n/a",
+        "evidence": "Even Service monitoring fits in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The pill tags occupy individual cells, and the thin horizontal rules divide rows without representing amounts."
+        "answer": "n/a",
+        "evidence": "Stage cells contain pills without bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white area labels, such as Incident response, use sans serif."
+        "answer": "n/a",
+        "evidence": "There is no UK government context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The scale and areas use complete words, and the footer uses ordinary Q3 and Q1 calendar shorthand."
+        "evidence": "Stages are spelled out and quarter notation is standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and pale slate headings and the light blue title stand out against the deep navy background."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The three pill labels have four to seven letters apiece."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each status word is displayed horizontally inside a single pill without wrapping."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both describe how each marked stage relates to the assessment and goal."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The case is consistent across all tag words, with only their initial letter capitalized."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Each pill labels its state in text, and the visible note defines Both as current and target."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The two pills in the Incident response row sit at the same height as the center of the row label."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "All of the Current pills use dark slate fill and all of the Target pills use bright blue fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Current uses light slate text on a dark slate pill, while Target and Both use dark lettering on light blue."
+        "evidence": "Light slate and white sit on navy and blue pills use dark text."
       }
     },
     "neutral": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Current and Target sit across from the same area name in each row, with Both in the shared Service ownership cell."
+        "evidence": "Incident response has pills at 3 and 4 on one row."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "The table header names five ordered levels once, from Ad hoc at the left to Adaptive at the right."
+        "evidence": "One ordered five-stage header covers all rows."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Status words inside the pills differentiate Current, Target and the coincident Both, which the footer defines."
+        "evidence": "Both indicates the coincident stage and is decoded below."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Numbered stages are named column categories, and only stage membership is shown with pills."
+        "evidence": "Named levels appear without arithmetic gaps."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Platform operations maturity model is named in the header, and Q3 2026 assessment and Q1 2027 targets appear at the foot."
+        "evidence": "The header names the model and the footer gives Q3 2026."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two Service monitoring pills, for example, align with that row and the Monitored and Adaptive headings."
+        "evidence": "Each pill intersects a named row and column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks matches across headline and table, and the footer explains Both with the same current and target terms used in the pills."
+        "evidence": "Release checks is identical in headline and row."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All area, stage and status labels have straight horizontal baselines."
+        "evidence": "Stage and row labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Service ownership, Capacity planning and the other area names are shown in full."
+        "answer": "n/a",
+        "evidence": "Area names fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The visible horizontal rules separate table rows, and the level marks are pill tags."
+        "answer": "n/a",
+        "evidence": "There are status pills and no bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The left-hand categories use sans-serif letters."
+        "answer": "n/a",
+        "evidence": "No government chart context appears."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All area, level and status labels are spelled out, and Q3 and Q1 occur as standard quarter labels in the note."
+        "evidence": "The labels use full stage names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The black stage and area labels and dark gray supporting text have strong separation from the near-white canvas."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Each pill uses a single short word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each Current, Target and Both appears on one line inside its pill."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The words describe a present level, a desired level or a level serving both roles."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both are rendered with ordinary initial capitals."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The printed statuses are distinct even where Target and Both share a blue fill, and the footer explains Both."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The two Capacity planning pills are vertically aligned with each other and the area label."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Blue fill stays consistent across Target pills, and light gray fill stays consistent across Current pills."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray Current lettering separates from its pale gray fill, and white Target and Both text separates from saturated blue."
+        "evidence": "Dark text sits on white and blue pills carry white letters."
       }
     },
     "technical": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Service monitoring shows Current under Monitored and Target under Adaptive in the same row, and Service ownership uses Both for coincidence."
+        "evidence": "Capacity planning marks 2 and 3 on one row."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One top header gives every row the same ordered 1–5 ladder with named levels."
+        "evidence": "Five named stages appear once in order."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "The gray and dark blue tags use explicit words, and a footnote defines the Both tag where levels match."
+        "evidence": "Service ownership carries a written Both label."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "The numbers sit above named stages, and the marks report discrete statuses without a calculated difference."
+        "evidence": "Named stages are used without a numeric gap column."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Platform operations maturity model is printed at top left, and the note specifies the Q3 2026 assessment and Q1 2027 targets."
+        "evidence": "The model name and Q3 2026 assessment are printed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each box aligns with an area label and a single level column, including the Recovery drills pair under Repeatable and Monitored."
+        "evidence": "Position ties each badge to an area and stage."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Release checks is identical in the title and row heading, and the footer uses current and target to explain Both."
+        "evidence": "The note expands Both as current and target."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The stage headings and all row and tag text are horizontal."
+        "evidence": "Every heading and badge is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The rows use short complete names, including Incident response and Service ownership."
+        "answer": "n/a",
+        "evidence": "Service ownership and other names fit."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The row separators are thin lines and the values are shown as tags in cells."
+        "answer": "n/a",
+        "evidence": "The table has no bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category lettering is visibly sans serif."
+        "answer": "n/a",
+        "evidence": "No UK government context is shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The technical slide writes out the model, categories, levels and statuses, with only conventional quarter shorthand in the date note."
+        "evidence": "Stage names are written out and Q3 and Q1 are standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy labels and the dark slate period note contrast with the pale blue-gray page."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both are each fewer than eight letters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All three label types fit unwrapped inside the small rounded rectangles."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The status words describe current, targeted and coincident levels in the matrix."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The labels use capital initials with lowercase letters after them."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Current, Target and Both are readable directly in the boxes, with Both explicitly expanded in the footer."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The Recovery drills row name and its two tag labels are centered on the same horizontal row."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Repeated Target rectangles keep the same dark blue and repeated Current rectangles keep the same pale blue-gray."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate Current lettering sits on a pale fill, while white lettering sits on the dark blue Target and Both fills."
+        "evidence": "Navy sits on pale grey and white on dark blue."
       }
     }
   }

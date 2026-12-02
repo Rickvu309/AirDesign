@@ -2,6 +2,18 @@ import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
 import { samplePictures } from "./sample-pictures.js"
 
+export const nearbyOfferings = {
+  focal: "Hazel",
+  items: [
+    ["Alder", 900, 38],
+    ["Birch", 1150, 51],
+    ["Elm", 1675, 61],
+    ["Hazel", 2025, 88],
+    ["Willow", 2200, 72],
+    ["Rowan", 2380, 97],
+  ],
+}
+
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   line: {
     title: "Pilot stores ended week 8 ahead of control by 1.2 percentage points",
@@ -38,6 +50,10 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     title: "14% of claims take 12 weeks or more to pay",
     source: "AirDesign, home insurance claim payment times, FY26 (illustrative)",
   },
+  "benchmark-table": { title: "North East has the most GP visits per person" },
+  comparison: { title: "Building saves $2.7M over three years" },
+  "scenario-comparison": { title: "2028 operating profit ranges from $31m to $62m" },
+  "two-by-two": { title: "Invest in the Nordics and Benelux" },
   "annotated-picture": {
     picture: samplePictures["perseverance-three-forks.jpg"],
     aspect: 1440 / 1354,
@@ -258,6 +274,9 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
   "picture-with-caption": { picture: samplePictures["rotterdam-ship-at-night.jpg"] },
   persona: { picture: samplePictures["warehouse-dispatcher.jpg"] },
+  "positioning-map": {
+    source: "U.S. EPA and DOE, 2025 Fuel Economy Guide data",
+  },
   profile: { picture: samplePictures["artemis-ii-koch.jpg"] },
   video: {
     poster: samplePictures["artemis-ii-clip.jpg"],
@@ -288,6 +307,21 @@ const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>
       { name: "Release report", how: "Send signed results to site leads" },
     ],
     focus: "Run tests",
+  },
+  "comparison/versus": {
+    title: "Shared dispatch would assign jobs as calls arrive",
+    options: [
+      {
+        heading: "Current · Branch dispatch",
+        points: "Branches assign jobs overnight\nEach branch uses its own queue\nUrgent calls wait for a planner",
+      },
+      {
+        heading: "Proposed · Shared dispatch",
+        points:
+          "One team assigns jobs as calls arrive\nAll branches use a shared queue\nUrgent calls go to the next free crew",
+      },
+    ],
+    focus: "Proposed · Shared dispatch",
   },
   "list/number": {
     heading: "Top complaints by share of customer interviews",

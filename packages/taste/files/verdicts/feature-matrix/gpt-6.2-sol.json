@@ -1,0 +1,744 @@
+{
+  "block": "feature-matrix",
+  "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
+  "checklist": "sha256:f7f64b62c5cbd398bf0adb1a59aff1c2c0d1b678efad269b5a4b7f7633e2c610",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "Five named product columns align with feature names on the left."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "Ledger through Meridian make five products."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "All 40 cells carry circles or a dash, including Corvus's unknown EU residency."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "The key above defines all four marks."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Solid, half and hollow circles distinguish the three states."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Fine horizontal rules run across every feature row."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "There are eight features."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "Only Ledger has a blue-gray column band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each centered column name sits above its status marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key uses ordinary terms Has, Partly, Lacks and Not known."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels and key text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Data residency in the EU fits at full length."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The grid compares software without UK government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "EU and API are conventional feature abbreviations in this product grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headings and row names contrast with white and pale blue-gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key names meanings which the circle fills alone would not state."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Five products form a matrix, with no single-series IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The circles are standalone marks, with no stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits directly on white without a border."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The key is not identified as ONS style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each key circle fill and the dash match the marks' shapes and fill patterns."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray key text stands out on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The cells show categories without numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a product matrix without IBCS text columns."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no comparable numeric entries."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine rules divide the real rows with no empty spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The dash is a keyed Not known status without Urban Institute styling."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and blue or dark marks contrast on the light cells."
+      }
+    },
+    "consulting": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "Ledger, Atlas, Beacon, Corvus and Meridian head separate columns and each feature heads its row."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "There are five product columns."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "The table contains a mark in every product cell, including the Corvus dash."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "The four-state key is above the grid."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The three different fill extents distinguish presence states without hue."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Horizontal rules separate all consecutive features."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Only eight feature rows are shown."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "Ledger alone has a gray vertical band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The row labels start next to their matching mark rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend labels availability with plain words such as Lacks."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headers, row names and key words are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The longest feature name fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars accompany the feature names."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The comparison gives no government chart context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The product table uses familiar terminology including EU and API."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy row text and headers contrast with white or gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed to translate full, partial and hollow dots and the dash."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "This is a multi-product feature grid."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The marks are not segments in a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Nothing encloses the four symbols and labels."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The unboxed status key gives no ONS context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid, half, outline and dash patterns match between key and grid."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray key labels contrast on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No number appears inside a cell."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS text table styling is indicated."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Availability marks have no numeric precision."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal values are printed."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin lines and padding separate rows without spacer cells."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The only unknown is a defined status, with no Urban Institute context."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Blue marks and deep navy text contrast with white and gray."
+      }
+    },
+    "editorial": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "Each of five named products tops its mark column, with one left label per row."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "The grid contains five products."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "Every cream cell holds a circle or keyed dash."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "Has, Partly, Lacks and Not known identify the four marks once above the matrix."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Rust circles are solid, half filled or hollow."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Each row is separated by a fine horizontal line."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Eight features fit as one list."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "A darker cream band spans only Ledger."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The feature names align with the row of availability marks they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key spells out the availability terms in plain language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Product and feature names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All feature labels fit without abbreviation for length."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The table shows circles and a dash, with no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No government chart context is visible."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Public API and EU residency are conventional technical names in a product table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels contrast with cream and off-white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The compact key decodes marks not labelled in the individual cells."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Five products are compared and no one-series chart appears."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There are no stacked marks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits on the canvas without a box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The cream product matrix has no ONS designation."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The shape and filled fraction reproduce the grid's availability marks."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Brown legend text is dark on off-white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The cells contain availability statuses without numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS text column."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numeric table entries are present."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal values are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row lines and consistent spacing divide the entries without spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Corvus's unknown status is explicitly keyed, without Urban Institute context."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Rust indicators and dark row text show clearly on cream."
+      }
+    },
+    "midnight": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "The five white product headers label separate mark columns and feature names are at left."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "There are five product columns across the navy grid."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "All cells are marked, with a white dash for Corvus's unknown EU residency."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "The four availability symbols are decoded above the table."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The difference between solid, half-filled and open is visible without hue."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Faint rules and regular gaps keep each feature row traceable."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "There are eight features, below the grouping threshold."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "A rounded navy fill singles out Ledger."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Product names are centered over their marks and feature labels align left on the same rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Has, Partly, Lacks and Not known are plain, explicit status labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All the white and blue-gray labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even Data residency in the EU stays on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the table."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The navy product comparison has no UK government cues."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels use standard product terms and familiar EU and API initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white labels and muted blue-gray Feature heading contrast with the navy background."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed because the fills are not spelled out in each cell."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The display has multiple products and no IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The marks are individual circles, not a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is unenclosed on the dark background."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style key context."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Repeating the solid, half, open and dash marks connects the key to the data."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-gray key text contrasts against navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No numeric entries are displayed."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS table convention is identified."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The cells contain only availability marks."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimal numbers."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Horizontal rules divide data rows without blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The keyed Not known dash is in a software matrix with no Urban Institute context."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text, blue marks and the white dash stand out on navy."
+      }
+    },
+    "neutral": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "Each product heads one column and feature names occupy the first column."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "Five products are listed."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "Every product-feature pair has a circle or keyed dash."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "A four-symbol key defines the marks above the matrix."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Full, half and open circles distinguish Has, Partly and Lacks."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Thin rules lead across all product columns."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "Only eight features are listed."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "Ledger alone has a pale gray band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row name and centered product heading points to a set of marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key names statuses in ordinary words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the grid and key is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No feature name is unusually long or clipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The data are circular marks without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart attribution."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "EU and API appear as familiar initialisms in a feature comparison."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and muted headers contrast with white and light gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key explains four symbols that otherwise have no labels in their cells."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The table compares several products, with no single-series IBCS plot."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack chart or segments appear."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four entries sit freely above the table."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "The product matrix has no ONS styling cue."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Filled amounts and a distinct dash let readers match legend and cells."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray legend text stands out on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The table has no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS table context."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No figures require comparable precision."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals are printed."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine horizontal rules and padding separate the populated rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The marked dash means Not known, without Urban Institute styling."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Blue marks and near-black names stand out on pale cells."
+      }
+    },
+    "technical": {
+      "fm-products-as-columns": {
+        "answer": "yes",
+        "evidence": "Five centered product names label columns and each feature has one left label."
+      },
+      "fm-column-limit": {
+        "answer": "yes",
+        "evidence": "The matrix compares five products."
+      },
+      "fm-every-cell-answered": {
+        "answer": "yes",
+        "evidence": "A circle or dash appears in every one of the 40 product cells."
+      },
+      "fm-mark-key": {
+        "answer": "yes",
+        "evidence": "The key above the table defines Has, Partly, Lacks and Not known."
+      },
+      "fm-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The filled fraction distinguishes the three circle states."
+      },
+      "fm-rows-traceable": {
+        "answer": "yes",
+        "evidence": "Gray rules and gaps keep feature rows separate through Meridian."
+      },
+      "fm-feature-groups": {
+        "answer": "n/a",
+        "evidence": "There are eight feature rows."
+      },
+      "fm-one-focus-column": {
+        "answer": "yes",
+        "evidence": "Ledger is the sole product with a blue-gray background band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Columns and rows clearly align the marks with their product and feature."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The status key uses full words, including Not known."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names and key are all set upright on horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The feature names fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The grid has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This software comparison does not identify a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The product labels use conventional EU and API initialisms and plain feature names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy labels contrast with the pale blue-gray slide and band."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed to define the three circle variants and dash."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "The comparison has multiple products and no standalone IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "None of the marks form a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is on the bare slide background."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "There is no ONS context for the status key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape and fill extent are the same in the key and grid."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Slate key labels are distinct on the pale background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Cells use symbols, with no numbers to align."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "This product matrix is not set out as an IBCS text table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The marks have no numerical precision."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals appear in the matrix."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules divide feature rows without a blank spacer row."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The one dash explicitly identifies an unknown and no Urban Institute context is indicated."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy marks and text have strong contrast on the pale fills."
+      }
+    }
+  }
+}

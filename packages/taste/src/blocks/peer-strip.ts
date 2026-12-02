@@ -144,31 +144,13 @@ export const peerStrip = defineBlock({
       kit.part("label", { name: "Finding", text: title, emphasis: "emphasised" }),
       kit.part("label", { name: "Metric", text: metric, size: "small" }),
       scaleTrack(kit, { min, max }, spread ? "{layout.region.peerTrack.spread.h}" : "{layout.region.peerTrack.h}", [
-        ...values.map((value) =>
-          kit.part(
-            "point",
-            {
-              name: markName(value),
-              emphasis: value === focalValue ? "emphasised" : "muted",
-            },
-            {
-              ...(value === focalValue
-                ? {
-                    box: {
-                      x: 0,
-                      y: 0,
-                      w: "{sizing.peerFocus}",
-                      h: "{sizing.peerFocus}",
-                      rotation: 0,
-                      flipH: false,
-                      flipV: false,
-                    },
-                  }
-                : {}),
-              plot: { x: value, y: trackCentre },
-            },
-          ),
-        ),
+        ...values.map((value) => {
+          const at = { plot: { x: value, y: trackCentre } }
+          const name = markName(value)
+          return value === focalValue
+            ? kit.part("highlight", { name, treatment: "point" }, at)
+            : kit.part("point", { name, emphasis: "muted" }, at)
+        }),
         ...benchmarkMark,
         ...labels,
       ]),

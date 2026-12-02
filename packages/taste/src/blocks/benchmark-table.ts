@@ -1,5 +1,6 @@
 import { BlockPropertyError, gridMost, items, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
 
@@ -24,6 +25,7 @@ export const benchmarkTable = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.benchmarkTable.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     rows: list(
       list(text(""), [], gridMost.columns),
       [
@@ -50,9 +52,11 @@ export const benchmarkTable = defineBlock({
     focus: text("North East", 'the item the title is about, from the first column, or "" for none'),
   },
   variants: [],
-  build: ({ rows, standards, focus }, kit) => {
+  build: ({ title, rows, standards, focus }, kit) => {
     const block = "benchmark-table"
-    const { header, body, names, rowNames } = readTable(block, rows, [], [], ["Header"])
+    const heading = title.trim()
+    const reserved = heading === "" ? ["Header"] : ["Header", "Title"]
+    const { header, body, names, rowNames } = readTable(block, rows, [], [], reserved)
     const measures = header.length - 1
     if (measures < 1 || measures > rules.mostMeasures)
       throw new BlockPropertyError(
@@ -199,10 +203,11 @@ export const benchmarkTable = defineBlock({
               layout: { mode: "row", gap: 0, padding: { t: band, r: 0, b: band, l: gutter }, align: "center-right" },
             },
             children: [
-              kit.part("cell", {
+              kit.part("value-label", {
                 name: "Value",
+                table: "body",
                 text: value === undefined ? "n/a" : (row[measure + 1] ?? "").trim(),
-                align: "end",
+                align: "right",
                 emphasis: lit ? "default" : "muted",
               }),
             ],
@@ -238,7 +243,10 @@ export const benchmarkTable = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },
-      children: ruledRows(kit, { header: heads, body: body.map(item), rowNames, total: false, grid }),
+      children: [
+        ...(heading === "" ? [] : [kit.part("header", { name: "Title", text: heading, size: "small" })]),
+        ...ruledRows(kit, { header: heads, body: body.map(item), rowNames, total: false, grid }),
+      ],
     }
   },
   advice: "Keep the items the message needs and sum the rest in one Other row placed last.",

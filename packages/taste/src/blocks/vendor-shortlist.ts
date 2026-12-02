@@ -144,7 +144,7 @@ export const vendorShortlist = defineBlock({
         ...(entries.some(({ status }) => status !== "")
           ? [
               row("Result", ({ status }) =>
-                status === "" ? [] : [kit.part("label", { name: "Result", text: status, size: "small" })],
+                status === "" ? [] : [kit.part("tag", { name: "Result", text: status, appearance: "label" })],
               ),
             ]
           : []),

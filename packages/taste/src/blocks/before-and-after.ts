@@ -73,7 +73,9 @@ function changeOf(kit: Kit, aspect: string, change: string): Child {
       "aspects",
       `before-and-after: the change "${words}" needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
     )
-  return besideOf(`${aspect} change`, "change", [kit.part("cell", { name: "Amount", text: words, align: "end" })])
+  return besideOf(`${aspect} change`, "change", [
+    kit.part("delta", { name: "Amount", wording: words, align: "right", treatment: "table" }),
+  ])
 }
 
 function panelOf(kit: Kit, name: string, state: State, content: readonly Child[]): Child {

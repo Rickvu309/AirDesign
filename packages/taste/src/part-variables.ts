@@ -14,6 +14,7 @@ import branch from "../files/variables/by-part/branch.json" with { type: "json" 
 import bubble from "../files/variables/by-part/bubble.json" with { type: "json" }
 import callout from "../files/variables/by-part/callout.json" with { type: "json" }
 import card from "../files/variables/by-part/card.json" with { type: "json" }
+import cell from "../files/variables/by-part/cell.json" with { type: "json" }
 import chevron from "../files/variables/by-part/chevron.json" with { type: "json" }
 import codeMark from "../files/variables/by-part/code-mark.json" with { type: "json" }
 import codeSnippet from "../files/variables/by-part/code-snippet.json" with { type: "json" }
@@ -105,6 +106,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   bubble,
   callout,
   card,
+  cell,
   chevron,
   "code-mark": codeMark,
   "code-snippet": codeSnippet,

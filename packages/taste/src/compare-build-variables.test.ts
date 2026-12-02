@@ -3,6 +3,8 @@ import { expect, it, vi } from "vitest"
 
 import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, styles, variablesOf } from "./index.js"
 
+import { nearbyOfferings } from "./testing/samples.js"
+
 vi.mock("../files/styles/technical.json", async (original) => {
   const { default: technical } = await original<{ default: typeof import("../files/styles/technical.json") }>()
   return {
@@ -39,7 +41,11 @@ const by: doom.LandBy = {
 }
 
 const place = (name: string, theme: doom.Theme) =>
-  doom.doomFromTree({ theme, size, slides: [{ children: [block(name, {}, { theme, size })] }] })
+  doom.doomFromTree({
+    theme,
+    size,
+    slides: [{ children: [block(name, name === "positioning-map" ? nearbyOfferings : {}, { theme, size })] }],
+  })
 
 function geometryOf(fold: doom.Doom) {
   const visit = (node: doom.Node): unknown => ({

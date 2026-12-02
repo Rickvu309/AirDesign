@@ -52,14 +52,31 @@ export const cell = definePart({
     name: text("Cell"),
     text: text(""),
     emphasis,
-    role: choice([...cellRoles, "calendar"], "body"),
+    role: choice([...cellRoles, "calendar", "quadrant", "grid-slot"], "body"),
     align: choice(["start", "end"], "start"),
     weight: choice(cellWeights, "regular"),
   },
   variants: emphases,
-  settings,
-  build: (props, _settings, children, kit) =>
-    props.role === "calendar"
-      ? kit.part("card", { name: props.name, emphasis: props.emphasis }, { children })
-      : cellText({ ...props, role: props.role }),
+  settings: {
+    ...settings,
+    quadrant: { fill: { var: "background2" }, outline: { var: "accent1" }, weight: "{part.cell.quadrant.weight}" },
+  },
+  build: ({ name, text, emphasis, role, align, weight }, { quadrant }, content, kit) => {
+    if (role === "calendar") return kit.part("card", { name, emphasis }, { children: content })
+    if (role === "grid-slot") return { type: "frame", name, children: content }
+    if (role === "quadrant") {
+      const { fill, outline, weight } = quadrant
+      return {
+        type: "frame",
+        name,
+        props: {
+          fills: [{ kind: "solid", color: fill }],
+          strokes: emphasis === "emphasised" ? [{ kind: "solid", color: outline }] : [],
+          stroke: { weight, align: "inside", dash: "solid" },
+        },
+        children: content,
+      }
+    }
+    return cellText({ name, text, emphasis, role, align, weight })
+  },
 })

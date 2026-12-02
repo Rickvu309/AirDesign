@@ -5,7 +5,7 @@ import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
-import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
 
 const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const
@@ -170,28 +170,21 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
     row.map((said, column) =>
       holder(column, "body", column === 0 ? [kit.part("cell", { name: "Name", text: said })] : [markOf(said)]),
     )
-  const legend: Child = {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: gutter, padding: { t: 0, r: 0, b: "{space.200}", l: 0 }, align: "center-left" },
+  const legend = kit.part(
+    "legend",
+    {
+      entries: words.map((said, at) => ({
+        words: said,
+        labelEmphasis: "muted",
+        ...(scale === "lights"
+          ? { part: "status-mark", props: { state: lightScale[at] } }
+          : { part: "rating", props: { level: ratingLevels - at, size: "small" } }),
+      })),
+      sampleSize: "native",
+      spacing: "rating",
     },
-    children: words.map((said, at) => ({
-      type: "frame",
-      name: `Key ${String(at + 1)}`,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: band, padding: none, align: "center-left" },
-      },
-      children: [
-        scale === "lights"
-          ? kit.part("status-mark", { name: "Mark", state: lightScale[at] })
-          : kit.part("rating", { name: "Mark", level: ratingLevels - at, size: "small" }),
-        kit.part("label", { name: "Words", text: said, size: "caption", fit: "hug", emphasis: "muted" }),
-      ],
-    })),
-  }
+    { sizing: { w: "fill", h: "hug" } },
+  )
   const grid = gridOf([{ fr: 1 }, ...header.slice(1).map(() => "hug" as const)], 0, underRule)
   return {
     type: "frame",

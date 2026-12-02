@@ -11,11 +11,14 @@ export const differenceArrow = definePart({
     from: text(""),
     to: text(""),
     direction: choice(directions, "right"),
+    treatment: choice(["arrow", "span"], "arrow"),
+    tone: choice(["positive", "negative"], "positive"),
     label: filled("8 pp"),
     emphasis,
   },
   variants: emphases,
   settings: {
+    span: { positive: "positive", negative: "negative" },
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
     weights: {
       default: "{part.difference-arrow.weight.default}",
@@ -26,5 +29,17 @@ export const differenceArrow = definePart({
     route: "straight",
     gap: "{part.difference-arrow.gap}",
   },
-  build: (props, look) => lineLayer({ ...props, heads: "both", ends: "clear" }, look),
+  build: ({ treatment, tone, ...props }, look) =>
+    treatment === "span"
+      ? {
+          type: "shape",
+          name: props.name,
+          props: {
+            geometry: { kind: "rect" },
+            sizing: { w: "fixed", h: "fill" },
+            radius: 0,
+            fills: [{ kind: "solid", color: { var: look.span[tone] } }],
+          },
+        }
+      : lineLayer({ ...props, heads: "both", ends: "clear" }, look),
 })

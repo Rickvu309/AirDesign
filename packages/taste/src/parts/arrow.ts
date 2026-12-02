@@ -17,6 +17,7 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
+    treatment: choice(["connector", "axis-head"], "connector"),
     heads: choice(["none", "one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
@@ -29,6 +30,11 @@ export const arrow = definePart({
   },
   variants: emphases,
   settings: {
+    axisHead: {
+      size: "{part.arrow.axis-head.size}",
+      color: { var: "text2" },
+      path: { up: "M0 1 L0.5 0 L1 1 Z", right: "M0 0 L1 0.5 L0 1 Z" },
+    },
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
     weights: {
       default: "{part.arrow.weight.default}",
@@ -40,25 +46,43 @@ export const arrow = definePart({
     stemWeight: "{part.arrow.weight.stem}",
     landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
   },
-  build: ({ message, external, route, heads, labelPosition, ...props }, { stemWeight, ...look }, _content, kit) =>
-    route === "curve"
-      ? kit.part("cycle-arc", { ...props, labelPosition })
-      : lineLayer(
-          { ...props, heads: heads === "both" ? "both" : "one" },
-          {
-            ...look,
-            route,
-            ...(heads === "none" ? { weights: { ...look.weights, default: stemWeight } } : {}),
-            ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
-            head:
-              external === "end"
-                ? "circle"
-                : message === "signal" || message === "reply"
-                  ? "arrow"
-                  : heads === "none"
-                    ? "none"
-                    : look.head,
-            ...(external === "start" ? { tail: "circle" } : {}),
-          },
-        ),
+  build: (
+    { message, external, route, heads, labelPosition, treatment, ...props },
+    { axisHead, stemWeight, ...look },
+    _content,
+    kit,
+  ) => {
+    if (treatment === "axis-head") {
+      const { size, path, color } = axisHead
+      return {
+        type: "shape",
+        name: props.name,
+        props: {
+          geometry: { kind: "path", d: props.direction === "up" ? path.up : path.right },
+          box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fixed", h: "fixed" },
+          fills: [{ kind: "solid", color }],
+        },
+      }
+    }
+    if (route === "curve") return kit.part("cycle-arc", { ...props, labelPosition })
+    return lineLayer(
+      { ...props, heads: heads === "both" ? "both" : "one" },
+      {
+        ...look,
+        route,
+        ...(heads === "none" ? { weights: { ...look.weights, default: stemWeight } } : {}),
+        ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
+        head:
+          external === "end"
+            ? "circle"
+            : message === "signal" || message === "reply"
+              ? "arrow"
+              : heads === "none"
+                ? "none"
+                : look.head,
+        ...(external === "start" ? { tail: "circle" } : {}),
+      },
+    )
+  },
 })

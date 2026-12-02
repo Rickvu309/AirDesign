@@ -27,6 +27,22 @@ export function quieterSide(
 }
 
 export function measuresPlot(xs: Ticks, ys: Ticks, marks: () => readonly Child[], kit: Kit): LayoutFrame {
+  return measurePlot(xs, ys, [
+    kit.part("value-axis", { ticks: axisTicks(ys), emphasis: "muted" }),
+    kit.part("value-axis", {
+      side: "bottom",
+      at: ys.low,
+      ticks: axisTicks(xs).map((tick, i) => ({ ...tick, name: `Across tick ${String(i + 1)}` })),
+      emphasis: "muted",
+      baseline: "default",
+      baselineName: "Zero across",
+    }),
+    kit.part("value-axis", { side: "left", at: xs.low, ticks: [], baseline: "default", baselineName: "Zero up" }),
+    ...marks(),
+  ])
+}
+
+export function measurePlot(xs: Ticks, ys: Ticks, children: readonly Child[]): LayoutFrame {
   return {
     type: "frame",
     name: "Plot",
@@ -39,19 +55,7 @@ export function measuresPlot(xs: Ticks, ys: Ticks, marks: () => readonly Child[]
         padding: none,
       },
     },
-    children: [
-      kit.part("value-axis", { ticks: axisTicks(ys), emphasis: "muted" }),
-      kit.part("value-axis", {
-        side: "bottom",
-        at: ys.low,
-        ticks: axisTicks(xs).map((tick, i) => ({ ...tick, name: `Across tick ${String(i + 1)}` })),
-        emphasis: "muted",
-        baseline: "default",
-        baselineName: "Zero across",
-      }),
-      kit.part("value-axis", { side: "left", at: xs.low, ticks: [], baseline: "default", baselineName: "Zero up" }),
-      ...marks(),
-    ],
+    children,
   }
 }
 

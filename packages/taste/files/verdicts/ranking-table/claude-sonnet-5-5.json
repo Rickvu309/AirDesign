@@ -1,575 +1,743 @@
 {
   "block": "ranking-table",
   "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:8582377bd62e5bbe47eeae16adeab5414a54fe47a0b63989db1b9b661c967cfe",
+  "checklist": "sha256:94b7585512caee01569d85c4d12268f9ce0bd4ae913b4a57fba91e5f97492350",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "Net sales fall from 48.2 at rank 1 to 27.1 at rank 8, first place at the top, by the measure named in the header."
+        "evidence": "Rows run 1 to 8 with net sales falling 48.2 to 27.1"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Each row opens with a bold rank number, 1 to 8, in its own Rank column."
+        "evidence": "Bold rank numeral in its own first column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Every row prints its sales (48.2 down to 27.1) under 'Net sales 2025, £M'."
+        "evidence": "Every row prints net sales in the £M unit named by the header"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Changes use up, down and right triangles plus a number of places (▲2, ▼2, ▲1), readable without colour."
+        "evidence": "Up, down and right triangles with a number of places"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The column heading 'Places since 2024' names what the change is measured against."
+        "evidence": "Column heading reads Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Manchester Arndale and Cardiff Queen Street show a right-pointing triangle and 0 rather than an empty cell."
+        "evidence": "Manchester and Cardiff show a right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot shows the word 'New' in bold in the change column instead of a number of places."
+        "evidence": "Bristol Cabot shows New instead of a change"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "The header names net sales in £M, a reported figure and not a survey estimate, so no rank range is called for."
+        "answer": "n/a",
+        "evidence": "Net sales is a reported figure, not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Store names stand in their own column beside the rank and the figures."
+        "evidence": "Store names identify each row"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use plain terms: Rank, Store, Net sales 2025, Places since 2024."
+        "evidence": "Plain terms like Store, Rank, Net sales"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All headings and labels are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest store name, 'Cardiff Queen Street', fits on one line."
+        "evidence": "Longest store name fits on one line"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars in this table."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is the standard form for millions of pounds and nothing else is abbreviated."
+        "evidence": "Only the £M unit; no invented abbreviation"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey headings (76,98,114) on white measured about 6.4:1; dark store names about 14.4:1."
+        "evidence": "Dark text on white, slate headers about 7:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The sales figures 48.2 to 27.1 share a right edge, with decimal points in line."
+        "evidence": "Net sales figures share one right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names are flush left."
+        "evidence": "Store names left-aligned"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All sales values carry one decimal place, including 36.0."
+        "evidence": "All net sales have one decimal place"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No value below one appears."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are split by hairlines with no blank spacer rows or columns."
+        "evidence": "Rows use rules, no empty spacer rows or columns"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No value is missing; 'New' is a status, not a gap."
+        "answer": "n/a",
+        "evidence": "No missing values; New is a status"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black figures on white measured about 14.4:1."
+        "evidence": "Near-black cell text on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks, only rank-change arrows in cells"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative numbers shown"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values like 48.2 have three digits"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on white"
       }
     },
     "consulting": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "Rank 1 Leeds Briggate at 48.2 sits first and sales descend to 27.1 at rank 8."
+        "evidence": "Rank 1 to 8 with sales falling"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "A bold rank number begins every row in a separate left column."
+        "evidence": "Bold rank column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each row shows its sales figure in the column headed 'Net sales 2025, £M'."
+        "evidence": "Net sales in £M on every row"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Up, down and sideways triangles with a places count carry direction; colour plays no part."
+        "evidence": "Triangles with place counts"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "'Places since 2024' names the comparison year."
+        "evidence": "Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Rows 2 and 7 carry a right triangle and 0, so no change is a mark and not a blank."
+        "evidence": "Right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot reads 'New' in bold in place of a change."
+        "evidence": "Bristol Cabot marked New"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "The measure is reported net sales in £M, not an estimate, so no uncertainty range is needed."
+        "answer": "n/a",
+        "evidence": "Not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each store name appears in its own column with its rank and sales alongside."
+        "evidence": "Store names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings are plain: Rank, Store, Net sales 2025, Places since 2024."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No store name is long enough to need shortening."
+        "evidence": "Names fit"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is a standard unit form."
+        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey headings (101,101,101) on white measured about 5.8:1; body text about 17.4:1."
+        "evidence": "Black on white, grey headers about 5.7:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Sales figures right-align on one edge with decimal points stacked."
+        "evidence": "Common right edge for figures"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names start at one left edge."
+        "evidence": "Left-aligned names"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Every sales figure has exactly one decimal place."
+        "evidence": "One decimal throughout"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals under one."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No blank spacer rows or columns; only rules divide rows."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells; 'New' is a status label."
+        "answer": "n/a",
+        "evidence": "No missing values"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black figures on white about 17.4:1."
+        "evidence": "Black on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white"
       }
     },
     "editorial": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "On cream, rank 1 (48.2) is at the top and rank 8 (27.1) at the bottom, in falling order of net sales."
+        "evidence": "Rank 1 to 8 with sales falling"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Rows 1 to 8 each start with a bold rank number in a column of its own."
+        "evidence": "Bold rank column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Every row prints its value in £M under the sales header."
+        "evidence": "Net sales in £M on each row"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Larger black triangles pointing up, down or right and the number of places show change without colour."
+        "evidence": "Triangles with place counts"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The heading 'Places since 2024' gives the base year."
+        "evidence": "Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Manchester Arndale and Cardiff Queen Street carry a right triangle and 0."
+        "evidence": "Right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot is marked 'New' in place of a places figure."
+        "evidence": "New against Bristol Cabot"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "Net sales in £M are reported figures, not estimates, so the rule does not call for rank ranges."
+        "answer": "n/a",
+        "evidence": "Not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Store names are in their own labelled column next to rank and value."
+        "evidence": "Store names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain headings: Rank, Store, Net sales 2025, £M, Places since 2024."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Store names fit on one line without cutting."
+        "evidence": "Names fit"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is a standard unit shorthand, not invented."
+        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm grey headings (107,93,82) on cream measured about 6.0:1; body text about 15.4:1."
+        "evidence": "Dark text on cream, brown-grey headers around 5:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Net sales figures share a right edge at the column's end."
+        "evidence": "Common right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names are left-aligned."
+        "evidence": "Left-aligned names"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All sales values show one decimal, e.g. 36.0 and 45.9."
+        "evidence": "One decimal throughout"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules only; no spacer rows or columns."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values appear."
+        "answer": "n/a",
+        "evidence": "No missing values"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black figures on cream measured about 15.4:1."
+        "evidence": "Near-black on cream"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream"
       }
     },
     "midnight": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "On navy, ranks run 1 to 8 downward as sales fall from 48.2 to 27.1."
+        "evidence": "Rank 1 to 8 with sales falling"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "A bold white rank number opens each row in its own column."
+        "evidence": "Bold rank column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each row gives its sales figure under 'Net sales 2025, £M'."
+        "evidence": "Net sales in £M each row"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "White triangles (up, down, right) with a places count show direction without colour."
+        "evidence": "White triangles with counts"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "'Places since 2024' names the base."
+        "evidence": "Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Rows 2 and 7 show a right triangle with 0."
+        "evidence": "Right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot shows 'New' instead of a change."
+        "evidence": "New against Bristol Cabot"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "Reported net sales are not an estimate, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Store column sits between rank and figures, naming each row's subject."
+        "evidence": "Store names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use plain terms."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Store names fit on one line."
+        "evidence": "Names fit"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is standard."
+        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey headings (154,166,186) on navy measured about 7.4:1; white body text about 16.7:1."
+        "evidence": "White text and grey-blue headers on dark navy"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Sales numbers are right-aligned on one edge."
+        "evidence": "Common right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names are left-aligned."
+        "evidence": "Left-aligned names"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "One decimal on every sales value."
+        "evidence": "One decimal throughout"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values below one."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No empty spacer rows or columns."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
+        "answer": "n/a",
+        "evidence": "No missing values"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-white text on navy about 16.7:1."
+        "evidence": "White on dark navy"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy"
       }
     },
     "neutral": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "Leeds Briggate (48.2) is first at the top and Edinburgh Princes (27.1) eighth at the bottom, in descending sales."
+        "evidence": "Rank 1 to 8 with sales falling"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "Every row starts with a bold rank number in its own column."
+        "evidence": "Bold rank column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Each row prints sales in £M in the column the header names."
+        "evidence": "Net sales in £M each row"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Black triangles for up, down and level plus a number of places carry direction without colour."
+        "evidence": "Triangles with counts"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "The column head 'Places since 2024' gives the comparison year."
+        "evidence": "Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Level rows show a right triangle and a 0."
+        "evidence": "Right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot is marked 'New' rather than given a change."
+        "evidence": "New against Bristol Cabot"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "The header names reported net sales, not an estimate, so no range is required."
+        "answer": "n/a",
+        "evidence": "Not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each store name sits in a labelled Store column."
+        "evidence": "Store names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings are plain, short terms."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No label needs shortening."
+        "evidence": "Names fit"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The table has no bars."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is a standard unit form."
+        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey headings (95,100,107) on white measured about 6.0:1; body about 17.6:1."
+        "evidence": "Black on white, grey headers above 4.5:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Sales figures share a right edge, with decimal points stacked."
+        "evidence": "Common right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names are flush left."
+        "evidence": "Left-aligned names"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Every value has one decimal place."
+        "evidence": "One decimal throughout"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No values below one."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Only hairlines between rows; no spacer rows or columns."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "answer": "n/a",
+        "evidence": "No missing values"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black figures on white about 17.6:1."
+        "evidence": "Black on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white"
       }
     },
     "technical": {
       "rt-rank-order": {
         "answer": "yes",
-        "evidence": "Ranks 1 to 8 run down the page as sales drop from 48.2 to 27.1."
+        "evidence": "Rank 1 to 8 with sales falling"
       },
       "rt-rank-number": {
         "answer": "yes",
-        "evidence": "A bold rank number leads every row in a column of its own."
+        "evidence": "Bold rank column"
       },
       "rt-value-shown": {
         "answer": "yes",
-        "evidence": "Every row has its net sales figure in £M."
+        "evidence": "Net sales in £M each row"
       },
       "rt-change-direction": {
         "answer": "yes",
-        "evidence": "Dark triangles pointing up, down or right with a places count read without colour."
+        "evidence": "Triangles with counts"
       },
       "rt-change-base": {
         "answer": "yes",
-        "evidence": "'Places since 2024' names what the change is measured against."
+        "evidence": "Places since 2024"
       },
       "rt-no-change-marked": {
         "answer": "yes",
-        "evidence": "Rows 2 and 7 show a right triangle and a 0, not an empty cell."
+        "evidence": "Right triangle and 0"
       },
       "rt-new-entry": {
         "answer": "yes",
-        "evidence": "Bristol Cabot shows a bold 'New' instead of a change."
+        "evidence": "New against Bristol Cabot"
       },
       "rt-uncertainty": {
-        "answer": "yes",
-        "evidence": "The header names reported net sales, not an estimate or index, so no rank range is needed."
+        "answer": "n/a",
+        "evidence": "Not an estimate"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Store column names the subject of every row."
+        "evidence": "Store names"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings are plain: Rank, Store, Net sales 2025, £M, Places since 2024."
+        "evidence": "Plain terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal"
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All store names fit on one line."
+        "evidence": "Names fit"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text is sans serif."
+        "evidence": "Sans serif"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'£M' is standard shorthand."
+        "evidence": "Only £M"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate headings (70,85,110) on near-white measured about 7.2:1; body about 15.9:1."
+        "evidence": "Near-black on near-white, slate headers above 7:1"
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Sales figures end on one right edge."
+        "evidence": "Common right edge"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Store names are left-aligned."
+        "evidence": "Left-aligned names"
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "All sales figures carry one decimal place."
+        "evidence": "One decimal throughout"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
+        "answer": "n/a",
+        "evidence": "No decimal below one"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "No blank spacer rows or columns; hairlines divide rows."
+        "evidence": "No spacer rows"
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells in the table."
+        "answer": "n/a",
+        "evidence": "No missing values"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy figures on near-white about 15.9:1."
+        "evidence": "Near-black on near-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on near-white"
       }
     }
   }

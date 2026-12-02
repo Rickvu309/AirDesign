@@ -5,7 +5,9 @@ function tableOf(layers: readonly Layer[]) {
   const root = layers.find(({ parent }) => parent === undefined)
   const under = (parent: Layer) => layers.filter((layer) => layer.parent === parent.id)
   const rows = layers
-    .filter((layer) => root !== undefined && layer.parent === root.id && layer.name !== "Header")
+    .filter(
+      (layer) => root !== undefined && layer.parent === root.id && layer.name !== "Header" && layer.name !== "Title",
+    )
     .toSorted((top, next) => top.box.y - next.box.y)
   const plots = rows.flatMap((row) => under(row).filter((cell) => under(cell).some(({ name }) => name === "Standard")))
   const columns = [...new Set(plots.map(({ name }) => name))].map((name) =>

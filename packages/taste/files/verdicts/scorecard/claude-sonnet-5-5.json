@@ -1,551 +1,719 @@
 {
   "block": "scorecard",
-  "definition": "sha256:418df545f310c64e08dceef07458748fc7c371aba85db37a4a0d274e8724b1ff",
-  "checklist": "sha256:82ec7e45d96f752a3a38d7160009e367a0537cc19d4200ba874094678422056d",
+  "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+  "checklist": "sha256:a51760c0e813507b0f48fcbe9de83cb90ccd845465177174eafe05e6ed827cd9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All 21 cells carry a mark except Store format trial's Strategic fit, which says 'Not assessed'."
+        "evidence": "All 7 initiatives carry a ball in Value, Ease of delivery and Strategic fit; Store format trial's missing fit reads 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Ratings are read from fill level (full, three-quarter, half, quarter, empty), all in one blue."
+        "evidence": "Ratings differ by how much of the ball is filled, all in one blue"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same five-step circle fill family is used in all three rating columns."
+        "evidence": "Same five-step filled-ball family and direction in all three columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows run from Dynamic pricing (very high) down to Store format trial (moderate/low), ordered by rating."
+        "evidence": "Rows run from Dynamic pricing (very high, high, very high) down to Store format trial, falling overall"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No row bands or shaded cells; only thin divider lines."
+        "answer": "n/a",
+        "evidence": "No shaded bands or cells; rows are separated by thin rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A key above the table maps each circle to Very high, High, Moderate, Low, Very low."
+        "evidence": "One key above the table: Very high, High, Moderate, Low, Very low with matching balls"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Circles in each column are the same size and centred on one vertical line."
+        "evidence": "Balls are the same size and centred at x 820, 1020 and 1220 in their columns"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Only seven initiatives, below the ten-item threshold, so no groups are needed."
+        "answer": "n/a",
+        "evidence": "Only seven items, under the grouping threshold"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels like 'Warehouse automation' and column heads Value, Ease of delivery, Strategic fit are clear."
+        "evidence": "Initiative names and Value, Ease of delivery, Strategic fit headings name rows and columns"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms are used; the key words match the ratings."
+        "evidence": "Key words Very high to Very low are used plainly and consistently"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and headers are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is overly long; 'Supplier consolidation' fits on one line."
+        "answer": "n/a",
+        "evidence": "Longest name 'Supplier consolidation' is not shortened and fits"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; row labels are left-aligned together."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are set in a sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are used."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate-grey headers and near-black labels on white meet 4.5:1."
+        "evidence": "Measured: names 14.4:1, grey headings 6.4:1"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The balls cannot name their own levels, so a key is needed"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries match by fill level of the ball and its word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 6.4:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells; ratings are symbols centred in their columns."
+        "answer": "n/a",
+        "evidence": "Cells hold marks, no numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names are left-aligned."
+        "evidence": "Initiative names are left-aligned at x 120"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers appear in the cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by thin rules; no empty spacer rows or columns."
+        "evidence": "Rows separated by thin rules, no empty spacer rows or columns"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Blue circles and the grey 'Not assessed' text on white have enough contrast."
+        "evidence": "Measured: balls 6.4:1, 'Not assessed' 6.4:1"
       }
     },
     "consulting": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every cell has a circle except Store format trial's Strategic fit, marked 'Not assessed'."
+        "evidence": "Every cell has a ball except Store format trial's fit, marked 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Fill level of the circle carries the rating, in one bright blue."
+        "evidence": "Ratings differ by fill level in a single blue"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "One five-level circle family is used in every column."
+        "evidence": "One five-step ball family in all columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Initiatives descend from the strongest ratings (Dynamic pricing) to the weakest (Store format trial)."
+        "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No shaded bands or cells, only hairline dividers."
+        "answer": "n/a",
+        "evidence": "No shading, rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The key above the table spells out the five fill levels."
+        "evidence": "Key above the table names the five levels"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Marks in each column are the same size on one centre line."
+        "evidence": "Equal-size balls centred on x 820, 1020, 1220"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Seven rows, below ten, so grouping is not needed."
+        "answer": "n/a",
+        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names and column heads are unambiguous."
+        "evidence": "Row names and column headings clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording is used in labels and key."
+        "evidence": "Consistent rating words"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels that need shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels share a left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations at all."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey headers and black labels on white exceed 4.5:1."
+        "evidence": "Measured: names 17.4:1, headings 5.8:1"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Balls need a key to name the levels"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill level and word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 5.8:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Text cells in the Initiative column are left-aligned."
+        "evidence": "Names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules separate rows; no empty spacer rows."
+        "evidence": "Thin rules, no spacer rows"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Blue marks and grey 'Not assessed' on white read clearly."
+        "evidence": "Measured: balls 5.7:1, 'Not assessed' 5.8:1"
       }
     },
     "editorial": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All cells have a rust-coloured mark except one that says 'Not assessed'."
+        "evidence": "Every cell has a ball except Store format trial's fit, marked 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Ratings are shown by how much of the circle is filled, in a single rust hue."
+        "evidence": "Ratings differ by fill level in a single rust colour"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same five circle fills are used in all three columns."
+        "evidence": "One five-step ball family in all columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows are sorted from highest to lowest overall rating."
+        "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No shading; the cream background is uniform with thin rules."
+        "answer": "n/a",
+        "evidence": "No shading, rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A legend above the table names Very high to Very low with their circles."
+        "evidence": "Key above the table names the five levels"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Circles share one size and a vertical centre per column."
+        "evidence": "Equal-size balls centred on x 820, 1020, 1220"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Seven items, so no grouping is required."
+        "answer": "n/a",
+        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row and column label names its target clearly."
+        "evidence": "Row names and column headings clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words consistent with the key."
+        "evidence": "Consistent rating words"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text runs horizontally."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long enough to need shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels left-aligned."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are sans serif."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations used."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey headers and dark labels on cream clear 4.5:1."
+        "evidence": "Measured: names 15.4:1, headings 6.0:1 on cream"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Balls need a key to name the levels"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill level and word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 6.0:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names are left-aligned."
+        "evidence": "Names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Only hairline rules between rows; no empty spacer rows."
+        "evidence": "Thin rules, no spacer rows"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Rust marks and grey 'Not assessed' on cream are legible."
+        "evidence": "Measured: rust balls 5.3:1, 'Not assessed' 6.0:1"
       }
     },
     "midnight": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every cell has a light-blue circle except one marked 'Not assessed'."
+        "evidence": "Every cell has a ball except Store format trial's fit, marked 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Ratings come from circle fill level, in one blue hue."
+        "evidence": "Ratings differ by fill level in a single light blue"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "One five-level circle family across all columns."
+        "evidence": "One five-step ball family in all columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows run from strongest to weakest ratings."
+        "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No shaded rows or cells; dark background with thin dividers."
+        "answer": "n/a",
+        "evidence": "No shading, rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A key above the table maps circles to Very high through Very low."
+        "evidence": "Key above the table names the five levels"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Marks are equal in size and centred per column."
+        "evidence": "Equal-size balls centred on x 820, 1020, 1220"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Seven rows, under ten, so no groups needed."
+        "answer": "n/a",
+        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row and column names are clear."
+        "evidence": "Row names and column headings clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording that matches the key."
+        "evidence": "Consistent rating words"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is overlong."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels left-aligned."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif text."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey headers and white labels on dark navy clear 4.5:1."
+        "evidence": "Measured: names 16.7:1, headings 7.4:1 on navy"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Balls need a key to name the levels"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill level and word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 7.4:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names left-aligned."
+        "evidence": "Names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules separate rows; no empty spacer rows."
+        "evidence": "Thin rules, no spacer rows"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Light blue marks and grey 'Not assessed' on dark navy read clearly."
+        "evidence": "Measured: balls 6.7:1, 'Not assessed' 7.4:1"
       }
     },
     "neutral": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every cell has a blue circle, except Store format trial's Strategic fit, which reads 'Not assessed'."
+        "evidence": "Every cell has a ball except Store format trial's fit, marked 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Fill level of each circle carries the rating, in a single blue."
+        "evidence": "Ratings differ by fill level in a single blue"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same five-step circle scale appears in all three columns."
+        "evidence": "One five-step ball family in all columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows descend from Dynamic pricing to Store format trial by rating."
+        "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No shading; only hairline row dividers."
+        "answer": "n/a",
+        "evidence": "No shading, rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The legend above the table spells out each of the five levels."
+        "evidence": "Key above the table names the five levels"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Circles are one size and centred in each column."
+        "evidence": "Equal-size balls centred on x 820, 1020, 1220"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Only seven items, so grouping is not needed."
+        "answer": "n/a",
+        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names and column headers clearly name what they label."
+        "evidence": "Row names and column headings clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words used throughout."
+        "evidence": "Consistent rating words"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label needs shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels left-aligned."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif throughout."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey headers and black labels on white exceed 4.5:1."
+        "evidence": "Measured: names 17.6:1, headings 6.0:1"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Balls need a key to name the levels"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill level and word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 6.0:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names left-aligned."
+        "evidence": "Names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows divided by hairlines; no empty spacers."
+        "evidence": "Thin rules, no spacer rows"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Blue marks and grey 'Not assessed' on white are legible."
+        "evidence": "Measured: balls 5.9:1, 'Not assessed' 6.0:1"
       }
     },
     "technical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All cells carry a navy circle except one labelled 'Not assessed'."
+        "evidence": "Every cell has a ball except Store format trial's fit, marked 'Not assessed'"
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Circle fill level conveys the rating; hue is constant."
+        "evidence": "Ratings differ by fill level in a single navy"
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "One five-level circle family in every column."
+        "evidence": "One five-step ball family in all columns"
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows are ordered from highest to lowest ratings."
+        "evidence": "Rows fall from Dynamic pricing to Store format trial"
       },
       "scorecard-shading-not-the-message": {
-        "answer": "yes",
-        "evidence": "No shaded bands or cells."
+        "answer": "n/a",
+        "evidence": "No shading, rules only"
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A legend above the table maps circles to Very high through Very low."
+        "evidence": "Key above the table names the five levels"
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Marks are the same size and centred in each column."
+        "evidence": "Equal-size balls centred on x 820, 1020, 1220"
       },
       "scorecard-grouped-items": {
-        "answer": "yes",
-        "evidence": "Seven rows, fewer than ten, so no groups needed."
+        "answer": "n/a",
+        "evidence": "Seven items only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row and column labels are clear."
+        "evidence": "Row names and column headings clear"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms that match the key."
+        "evidence": "Consistent rating words"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label too long."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; labels left-aligned."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif typeface."
+        "evidence": "Sans serif throughout"
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "No abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate headers and dark labels on near-white clear 4.5:1."
+        "evidence": "Measured: names 15.9:1, headings 7.2:1"
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Balls need a key to name the levels"
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not a data-series chart"
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks"
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box"
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each entry on one line"
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill level and word, not colour"
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Measured: key text 7.2:1"
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names left-aligned."
+        "evidence": "Names left-aligned"
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "No numbers"
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "No decimals"
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules only; no spacer rows."
+        "evidence": "Thin rules, no spacer rows"
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy marks and grey 'Not assessed' on near-white are legible."
+        "evidence": "Measured: balls 7.5:1, 'Not assessed' 7.2:1"
       }
     }
   }

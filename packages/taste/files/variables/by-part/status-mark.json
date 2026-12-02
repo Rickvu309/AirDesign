@@ -18,5 +18,10 @@
   "part.status-mark.step.number": "{part.step-indicator.number}",
   "part.status-mark.step.tick": "{part.step-indicator.tick}",
   "part.status-mark.step.weight": "{part.step-indicator.weight}",
-  "part.status-mark.step.radius": "{part.step-indicator.radius}"
+  "part.status-mark.step.radius": "{part.step-indicator.radius}",
+  "part.status-mark.rating.regular": "{part.rating.size.regular}",
+  "part.status-mark.rating.small": "{part.rating.size.small}",
+  "part.status-mark.rating.weight": "{part.rating.weight}",
+  "part.status-mark.rating.ink": "{part.rating.ink}",
+  "part.status-mark.rating.faded": "{part.rating.faded}"
 }

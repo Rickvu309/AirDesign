@@ -22,7 +22,6 @@ const unbuilt = [
   ["bar", "stacked"],
   ["column", "grouped"],
   ["stacked-column", "100%"],
-  ["comparison", "versus"],
 ]
 
 it("declares every planned variant outside the shrinking list of unbuilt variants", () => {

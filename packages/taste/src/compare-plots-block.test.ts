@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
 import { layersOf } from "./testing/layers.js"
+import { nearbyOfferings, sampleOf } from "./testing/samples.js"
 
 const { size } = formats[0]!
 const { theme } = styles[0]!
@@ -24,6 +25,16 @@ function words(name: string, props: object) {
   )
 }
 
+it.each([
+  ["benchmark-table", undefined, "North East has the most GP visits per person"],
+  ["comparison", undefined, "Building saves $2.7M over three years"],
+  ["comparison", "versus", "Shared dispatch would assign jobs as calls arrive"],
+  ["scenario-comparison", undefined, "2028 operating profit ranges from $31m to $62m"],
+  ["two-by-two", undefined, "Invest in the Nordics and Benelux"],
+])("shows the finding on the %s judged sample (%s)", (name, variant, title) => {
+  expect(words(name, sampleOf(name, variant)).get("Title")).toBe(title)
+})
+
 describe("positioning map", () => {
   it("sends two players to head to head and larger sets to a comparison", () => {
     expect(() =>
@@ -39,7 +50,7 @@ describe("positioning map", () => {
   })
 
   it("uses the linked marker's ink for the exact location when its number needs a leader", () => {
-    const deck = deckWith("positioning-map", { focal: "Hazel" })
+    const deck = deckWith("positioning-map", nearbyOfferings)
     const fillsOf = (name: string) =>
       doom.propOf(
         [...deck.nodes.values()].find((node) => doom.propOf(node, "name") === name),
@@ -62,7 +73,7 @@ describe("positioning map", () => {
       ["E", null, 4],
     ]
     const labels = words("positioning-map", { focal: "A", items })
-    expect(labels.get("Player: A")).toBe("1  A (focal)")
+    expect(labels.get("Player: A")).toBe("1  A")
     expect(labels.get("Player: B")).toBe("1  B")
     expect(labels.get("Marker: B")).toBeUndefined()
     expect(labels.get("Unplotted")).toContain("E")

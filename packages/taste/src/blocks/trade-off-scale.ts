@@ -101,12 +101,11 @@ export const tradeOffScale = defineBlock<typeof props>({
               },
               children: Array.from({ length: count }, (_, index) =>
                 kit.part(
-                  "label",
+                  "marker-number",
                   {
                     name: `Number: ${String(index + 1)}`,
-                    text: String(index + 1),
-                    size: "caption",
-                    fit: "hug",
+                    number: index + 1,
+                    treatment: "axis",
                   },
                   { plot: { x: at(index), y: trackCentre } },
                 ),

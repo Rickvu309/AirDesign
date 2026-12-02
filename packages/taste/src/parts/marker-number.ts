@@ -9,19 +9,25 @@ export const markerNumber = definePart({
   props: {
     name: text("Marker"),
     number: whole(1, 99),
+    treatment: choice(["badge", "axis", "rank"], "badge"),
     letter: choice(["", ..."ABCDEFabcdRL"], ""),
     size: choice(["regular", "large"], "regular"),
     emphasis,
   },
   variants: emphases,
   settings: {
+    plain: {
+      axis: { style: "caption", hug: true },
+      rank: { style: "body2", bold: true, fill: true, alignV: "top" },
+    },
     sizes: { regular: "{part.marker-number.size}", large: "{part.marker-number.size.large}" },
     numbers: { regular: { style: "label" }, large: { style: "body2", bold: true } },
     radius: "{part.marker-number.radius}",
     fills: { default: "text", emphasised: "accent1", muted: "background2" },
     inks: { default: "background", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, number, letter, size, emphasis }, { sizes, numbers, radius, fills, inks }) => {
+  build: ({ name, number, letter, size, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
+    if (treatment !== "badge") return textLayer({ name, text: letter || String(number), emphasis }, plain[treatment])
     const side = sizes[size]
     const layer = textLayer(
       { name, text: letter || String(number), emphasis: "default", align: "center" },

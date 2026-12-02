@@ -1,18 +1,9 @@
 import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { targetRows } from "../target-rows-property.js"
-import {
-  acrossLabels,
-  chartFrame,
-  digitsOf,
-  shown,
-  subtitleMeaning,
-  suffixMeaning,
-  swatchKey,
-  titleMeaning,
-} from "./chart.js"
+import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 6, baseRows: 2 })
@@ -27,17 +18,18 @@ const flat = { t: 0, r: 0, b: 0, l: 0 }
 const missing = "x"
 const series = ["Current", "Target"] as const
 
-function legend(kit: Kit): LayoutFrame {
-  const key = swatchKey(
-    series.map((name) => ({
-      key: name,
-      name: `Legend: ${name}`,
-      words: name,
-      swatch: name === "Current" ? { emphasis: "emphasised" } : { emphasis: "muted", shade: "light" },
-    })),
-    kit,
+function legend(kit: Kit): Child {
+  return kit.part(
+    "legend",
+    {
+      entries: series.map((name) => ({
+        part: "segment",
+        words: name,
+        props: name === "Current" ? { emphasis: "emphasised" } : { emphasis: "muted", shade: "light" },
+      })),
+    },
+    { sizing: { w: "hug", h: "hug" } },
   )
-  return { ...key, props: { ...key.props, sizing: { w: "hug", h: "hug" } } }
 }
 
 export const gapAnalysis = defineBlock({
@@ -130,8 +122,8 @@ export const gapAnalysis = defineBlock({
           ? []
           : [
               kit.part(
-                "bar",
-                { name: `Difference: ${key}`, tone: ahead ? "positive" : "negative" },
+                "difference-arrow",
+                { name: `Difference: ${key}`, treatment: "span", tone: ahead ? "positive" : "negative" },
                 {
                   plot: {
                     x: [current, target],
@@ -206,8 +198,20 @@ export const gapAnalysis = defineBlock({
               },
             },
             children: [
-              kit.part("reference-line", { name: "Zero line", orientation: "vertical" }, { plot: { x: 0 } }),
-              ...acrossLabels(ticks, 0, kit),
+              kit.part("value-axis", {
+                name: "Zero",
+                side: "left",
+                at: 0,
+                ticks: [],
+                baseline: "default",
+              }),
+              kit.part("value-axis", {
+                name: "Across",
+                side: "bottom",
+                at: 0,
+                ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i] ?? null })),
+                emphasis: "muted",
+              }),
               ...marks,
             ],
           },

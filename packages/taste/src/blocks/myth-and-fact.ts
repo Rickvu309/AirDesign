@@ -86,6 +86,7 @@ export const mythAndFact = defineBlock({
         layout: stacked,
       },
       children: ruledRows(kit, {
+        headingRule: "rule",
         header: sides.map((side) => kit.part("label", { name: side, text: side, size: "small" })),
         body: pairs.map(({ myth, fact, reason }) => [
           kit.part("cell", { name: sides[0], text: myth.trim() }),

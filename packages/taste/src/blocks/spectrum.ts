@@ -4,7 +4,6 @@ import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 7 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const thick = "{sizing.marker}"
 
 export const spectrum = defineBlock({
   name: "spectrum",
@@ -56,15 +55,7 @@ export const spectrum = defineBlock({
       },
       children: [kit.part("label", { name: "Words", text: words, size: "small", align, fit: "hug" })],
     })
-    const band = kit.part(
-      "bar",
-      { name: "Band", emphasis: "muted", orientation: "horizontal" },
-      {
-        cell: { row: 1, col: 0, colSpan: count },
-        box: { x: 0, y: 0, w: 0, h: thick, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fill", h: "fixed" },
-      },
-    )
+    const band = kit.part("track", { name: "Band", treatment: "band" }, { cell: { row: 1, col: 0, colSpan: count } })
     const lit = (at: number) => wanted !== "" && positions[at]!.name.trim() === wanted
     const pins = positions.map((_, at): Child => ({
       type: "frame",
@@ -74,7 +65,7 @@ export const spectrum = defineBlock({
         sizing: { w: "fill", h: "fill" },
         layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
       },
-      children: [kit.part("milestone", { name: "Point", state: "done", emphasis: lit(at) ? "emphasised" : "default" })],
+      children: [kit.part("point", { name: "Point", treatment: "pin", emphasis: lit(at) ? "emphasised" : "default" })],
     }))
     const words = positions.map(({ name, caption }, at): Child => ({
       type: "frame",
@@ -99,7 +90,15 @@ export const spectrum = defineBlock({
         }),
         ...(caption.trim() === ""
           ? []
-          : [kit.part("label", { name: "Caption", text: caption.trim(), size: "caption", align: "center" })]),
+          : [
+              kit.part("caption", {
+                name: "Caption",
+                text: caption.trim(),
+                size: "compact",
+                ink: "inherit",
+                align: "center",
+              }),
+            ]),
         ...(lit(at) ? [kit.part("tag", { name: "Current", text: "Current", emphasis: "emphasised" })] : []),
       ],
     }))

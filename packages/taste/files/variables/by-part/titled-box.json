@@ -15,5 +15,7 @@
   "part.titled-box.panel.weight": "{part.panel.weight}",
   "part.titled-box.radius": "{radius.card}",
   "part.titled-box.strip": "{space.150}",
-  "part.titled-box.weight": "{stroke.thin}"
+  "part.titled-box.weight": "{stroke.thin}",
+  "part.titled-box.ruled.gap": "{space.250}",
+  "part.titled-box.ruled.inset": "{space.400}"
 }

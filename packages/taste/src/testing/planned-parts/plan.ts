@@ -169,7 +169,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   pie: ["header", "slice", "label", "value-label", "leader-line", "legend", "source-line"],
   pipeline: ["node", "flow-arrow", "label", "icon-badge", "tag"],
   "plan-table": ["header-row", "row", "cell", "label", "status-mark", "tag"],
-  "positioning-map": ["axis", "point", "logo", "label", "leader-line"],
+  "positioning-map": ["axis", "point", "logo", "label", "leader-line", "source-line"],
   "press-mentions": ["logo-tile", "quote", "label"],
   principles: ["marker-number", "header", "caption", "rule"],
   "priority-buckets": ["titled-box", "list-item", "tag"],

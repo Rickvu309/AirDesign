@@ -9,7 +9,8 @@ import { kitFor, parts } from "./parts/index.js"
 import { movesInFamilyPr } from "./testing/planned-parts/debt.js"
 import { planDeviations } from "./testing/planned-parts/deviations.js"
 import { plannedParts } from "./testing/planned-parts/plan.js"
-import { sampleOf } from "./testing/samples.js"
+import { samplePictures } from "./testing/sample-pictures.js"
+import { nearbyOfferings, sampleOf } from "./testing/samples.js"
 
 const builtAs: Readonly<Record<string, readonly string[]>> = {
   axis: ["axis", "value-axis"],
@@ -41,6 +42,7 @@ const optionalParts: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   "worked-example": { errorStep: "5y + 2 = 3y + 2 + 8" },
 }
 
+const logo = samplePictures["logo-react.png"]
 const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
   area: [
     {
@@ -50,6 +52,9 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
     },
   ],
   bubble: [{ named: ["Training"] }],
+  "competitor-grid": [{ logos: [{ company: "Ours", picture: logo }] }],
+  "head-to-head": [{ focus: "On-time deliveries (%, higher)", leftLogo: logo }],
+  "positioning-map": [nearbyOfferings],
   "resource-plan": [{ bars: "show" }],
   "stat-strip": [
     {
@@ -57,6 +62,27 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
         { figure: "12", label: "Hubs", icon: "map-pin" },
         { figure: "4", label: "Regions", icon: "map" },
         { figure: "8", label: "Markets", icon: "globe" },
+      ],
+    },
+  ],
+  scorecard: [
+    {
+      scale: "lights",
+      rows: [
+        ["Initiative", "Status"],
+        ["Pilot", "+"],
+        ["Launch", "!"],
+        ["Handoff", "−"],
+      ],
+    },
+  ],
+  "test-result": [{ controlPicture: logo, sampleRatioMismatch: "yes" }],
+  "trade-off-scale": [{ labels: "numbered" }],
+  "vendor-shortlist": [
+    {
+      vendors: [
+        { name: "First", logo, score: "4" },
+        { name: "Second", score: "3" },
       ],
     },
   ],
