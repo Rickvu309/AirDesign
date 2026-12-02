@@ -20,6 +20,7 @@ import { riskRegister } from "../risk-register.js"
 import { roadmap } from "../roadmap.js"
 import { rolloutMap } from "../rollout-map.js"
 import { timeline } from "../timeline.js"
+import { useOfFunds } from "../use-of-funds.js"
 import { workstreams } from "../workstreams.js"
 
 export const plan = {
@@ -45,5 +46,6 @@ export const plan = {
   roadmap,
   "rollout-map": rolloutMap,
   timeline,
+  "use-of-funds": useOfFunds,
   workstreams,
 }

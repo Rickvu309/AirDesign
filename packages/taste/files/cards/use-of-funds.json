@@ -1,0 +1,125 @@
+{
+  "name": "use-of-funds",
+  "kind": "block",
+  "layout": "plot",
+  "job": "State the amount being raised and show how it will be allocated across specific uses.",
+  "references": [
+    {
+      "title": "Grow With Jane, public Form C pitch deck, Use of Funds",
+      "url": "https://www.sec.gov/Archives/edgar/data/1799600/000179960020000004/formc.pdf",
+      "what was measured": "Pie diameter and allocation content span, from the first pie label to the right edge of the accompanying use descriptions. Page turned to its landscape reading orientation. Measured 143.5 / 671 pt on the PDF page (21.4%).",
+      "page": 107
+    },
+    {
+      "title": "Space Gravity, Inc. (Glydsphere), public Form C/A, Use of Proceeds",
+      "url": "https://www.sec.gov/Archives/edgar/data/2021824/000202182424000005/formca_gs.pdf",
+      "what was measured": "Minimum-case pie diameter and width of the complete allocation display, including the second case and descriptions. Measured 136 / 541.5 pt on the PDF page (25.1%).",
+      "page": 28
+    },
+    {
+      "title": "Asprodental Inc., public Form C pitch deck, Use of Funds",
+      "url": "https://www.sec.gov/Archives/edgar/data/1778256/000166919119000367/pitchdeck.pdf",
+      "what was measured": "Donut with the $1M raise in its centre, beside five share badges with named uses and descriptions. Donut diameter over the span from the legend's left edge to the right edge of the longest description. Measured 200 / 529 pt on the 720 × 405 slide (37.8%).",
+      "page": 12
+    },
+    {
+      "title": "College Coaching Network Inc., public Form C pitch deck, Use of Funds",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786855/000166919120000051/pitchdeck.pdf",
+      "what was measured": "Donut with the $107K seed raise in its centre, beside four named uses with shares and descriptions. Donut diameter over the span from the donut's left edge to the right edge of the longest use label. Measured 604 / 1583 px on the 1920 × 1080 slide (38.2%).",
+      "page": 14
+    }
+  ],
+  "rules": [
+    {
+      "id": "use-of-funds-amount",
+      "rule": "Does the block state how much money is being raised, as an amount with its currency?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "Slide 11, What we need: “$1.5m” and the note “Tell the investor how much money you need, and what it gets you”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-of-funds-purpose",
+      "rule": "Do the use labels or their descriptions say what the money will be used for, in enough detail to tell the uses apart?",
+      "source": {
+        "id": "W4-QUAN-RULECFR",
+        "section": "§ 227.201(i) and Instruction to paragraph (i): “a reasonably detailed description of any intended use of proceeds”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-of-funds-ask-only",
+      "rule": "Does the block leave out valuation, cap and other fundraising terms?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "Slide 11, What we need, speaker note: “It does not include your valuation, cap, or other fundraising terms”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-of-funds-scope",
+      "rule": "If a minimum and maximum ask fund different allocations, does the figure identify which raise each allocation belongs to?",
+      "source": {
+        "id": "W4-QUAN-RULECFR",
+        "section": "§ 227.201(h) and Instruction to paragraph (i): the intended use of proceeds above the target “with similar specificity”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "use-of-funds-whole",
+      "rule": "Do the displayed uses account for the named amount, with any unallocated portion or excluded fees explicit?",
+      "source": {
+        "id": "W4-QUAN-UF8",
+        "section": "Use of Proceeds: gross, intermediary and escrow fees, and net proceeds for each offering amount; convention, no published rule"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "use-of-funds-readable",
+      "rule": "Can every displayed amount or share be matched to its use without relying on hue alone?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "WCAG 2.2, 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1040 × 505 px for four uses and one ask. Reserve 340 px for the pie, 620 px for the category and amount list and 80 px for spacing and edges. A list line is a 24 px swatch, 12 px gap, “Customer implementation” (340 px in Geist at 28 px), 24 px gap and “$420,000 (35%)” (212 px): 612 px, inside 620. Reserve 100 px for the ask, 345 px for the plot or list and 60 px for scope and note. The pie is 340 / 960 = 35% of the allocation width, inside the measured 21-39%. Below this box, ask for more room."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show the ask and both named uses with the supplied amounts or shares. Two uses may use a two-part pie or a concise list."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to six uses at 60 px per line, plus the ask and scope within 680 px. Charge a wrapped line another 34 px. Use a list of amounts when slices become too small to distinguish."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a category over two lines in the list. Keep the associated allocation on its first line and use the supplied scope in the heading."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Show a named, explicitly unallocated remainder only when the denominator and other figures establish it. If the allocation is unknown, show the confirmed funding uses as a qualitative list and do not draw a complete share chart."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse an allocation with mixed currencies, negative uses, a missing denominator or a total that fails to reconcile beyond disclosed rounding. Clarify scope and fees, reconcile the amount, or split the raise scenarios into separately titled blocks. For an amount with no allocation, use the block “the ask”."
+    }
+  ],
+  "measures": [
+    {
+      "id": "use-of-funds-pie-span",
+      "what": "Pie diameter as a share of the allocation content width",
+      "how": "Divide the first pie’s diameter before any slice offset by the width spanned by all allocation marks, values and descriptions in the block. Exclude the title, ask and slide branding. Measure only layouts with a pie.",
+      "min": 21,
+      "max": 39,
+      "unit": "%",
+      "basis": "Measured, no published source. Four public offering pages: two pies beside text (21.4%, 25.1%) and two donuts with the raise in the centre (37.8%, 38.2%); bounds rounded outward. Ratios are invariant under proportional fitting inside 1920 × 1080. The pie is smaller when long descriptions or a second scenario share the width. A Crateful deck was dropped because its back cover is marked “March 2018 | Confidential”."
+    }
+  ]
+}

@@ -40,6 +40,7 @@ export const plan: Readonly<Record<string, Readonly<Record<string, unknown>>>> =
     ],
     focus: "Open",
   },
+  "use-of-funds": { heading: "Pilot plants account for half of the raise" },
   workstreams: {
     work: [
       { team: "Store team", work: "Sign leases", start: "2027-03", end: "2027-05" },
