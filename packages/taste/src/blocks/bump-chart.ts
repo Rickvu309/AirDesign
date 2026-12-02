@@ -13,6 +13,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
 const column = blockRules({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
@@ -121,10 +122,11 @@ export const bumpChart = defineBlock({
     ),
     focus: names(["App"], { min: 0, max: rules.lit }, "names of the items the title is about, drawn in colour"),
     note: text("", 'text under the chart, such as "Chat: not offered before 2022"'),
+    source: sourceProperty,
   },
   variants: [],
   advice: "Cut to the top ranks the message needs.",
-  build: ({ title, subtitle, periods, rows: given, focus, note }, kit) => {
+  build: ({ source, title, subtitle, periods, rows: given, focus, note }, kit) => {
     const items = readRows(periods, given, focus)
     const keys = keysOf(items.map(([name]) => name))
     const places = periods.map((_, period) => placesIn(items, period))
@@ -190,7 +192,7 @@ export const bumpChart = defineBlock({
     return chartFrame(
       "Bump chart",
       "{layout.region.stack.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

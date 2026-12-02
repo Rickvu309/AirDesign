@@ -1,9 +1,4 @@
 {
-  "packages/taste/files/kit/cover.json": 1,
-  "packages/taste/files/kit/numbered-callout.json": 1,
-  "packages/taste/files/kit/section-tracker.json": 1,
-  "packages/taste/files/kit/source-line.json": 1,
-  "packages/taste/files/kit/title-block.json": 1,
   "packages/taste/src/blocks/agenda.ts": 1,
   "packages/taste/src/blocks/annotated-picture.ts": 7,
   "packages/taste/src/blocks/api-example.ts": 2,

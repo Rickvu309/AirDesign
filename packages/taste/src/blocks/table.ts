@@ -15,6 +15,7 @@ import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
 const tableProps = (
@@ -162,7 +163,12 @@ export function ruledGrid(kit: Kit, name: string, columns: readonly Column[], ro
   })
 }
 
-function tableFrame(block: string, root: string, { rows, widths, focus }: TableProps, kit: Kit): LayoutFrame {
+function tableFrame(
+  block: string,
+  root: string,
+  { rows, widths, focus, source }: TableProps & { readonly source: string },
+  kit: Kit,
+): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, widths)
   const bodyOf = (column: number) => body.map((row) => row[column] ?? "")
   const aligns = header.map((_, column) => (column > 0 && numberColumn(bodyOf(column)) ? "end" : "start"))
@@ -204,15 +210,18 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
     type: "frame",
     name: root,
     props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
-    children: ruledRows(kit, {
-      header: cellsOf(header, "head", () => false, false),
-      body: body.map((row, at) =>
-        cellsOf(row, "body", (column) => column === 0 || (total && at === last), at === focusRow),
-      ),
-      rowNames,
-      total,
-      grid,
-    }),
+    children: [
+      ...ruledRows(kit, {
+        header: cellsOf(header, "head", () => false, false),
+        body: body.map((row, at) =>
+          cellsOf(row, "body", (column) => column === 0 || (total && at === last), at === focusRow),
+        ),
+        rowNames,
+        total,
+        grid,
+      }),
+      ...sourceLine(kit, source),
+    ],
   }
 }
 
@@ -422,7 +431,7 @@ export function tableBlock(definition: {
     guidance: definition.guidance,
     layout: "grid",
     minimum: definition.minimum,
-    props: tableProps(definition.rows),
+    props: { ...tableProps(definition.rows), source: sourceProperty },
     variants: [],
     build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
     advice: "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",

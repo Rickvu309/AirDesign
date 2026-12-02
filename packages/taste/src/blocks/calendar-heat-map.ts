@@ -7,6 +7,7 @@ import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { heatScale, type HeatScale } from "./heat-scale.js"
 import { none, stacked } from "./table.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   days: fixedFacts.daysPerWeek,
@@ -205,11 +206,12 @@ export const calendarHeatMap = defineBlock({
       { min: 1, max: rules.strips },
       `a list of one or two [year, daily values] strips. ${advice}`,
     ),
+    source: sourceProperty,
   },
   variants: [],
   forms: ["regular", "compact"],
   advice,
-  build: ({ title, subtitle, unit, years }, kit, form) => {
+  build: ({ source, title, subtitle, unit, years }, kit, form) => {
     const strips = years
       .toSorted(([a], [b]) => a.localeCompare(b))
       .map(([year, values]) => {
@@ -270,6 +272,7 @@ export const calendarHeatMap = defineBlock({
             kit.part("label", { name: "No record", text: "No record", size: "caption", fit: "hug", emphasis: "muted" }),
           ],
         },
+        ...sourceLine(kit, source),
       ],
     }
   },

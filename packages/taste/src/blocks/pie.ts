@@ -5,6 +5,7 @@ import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { donutCentre } from "./donut-centre.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ most: 5 }),
@@ -66,9 +67,10 @@ export const pie = defineBlock({
     order: partOrder,
     variant: choice(["donut", "pie"], "donut"),
     whole: text("**$240M**\nrevenue", 'text in the donut\'s centre naming the whole, such as its total, or ""'),
+    source: sourceProperty,
   },
   variants: ["donut", "pie"],
-  build: ({ title, subtitle, parts: given, focus, order, variant, whole: centre }, kit) => {
+  build: ({ source, title, subtitle, parts: given, focus, order, variant, whole: centre }, kit) => {
     focusIn(
       "pie",
       focus,
@@ -144,7 +146,7 @@ export const pie = defineBlock({
     return chartFrame(
       "Pie chart",
       "{layout.region.pie.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

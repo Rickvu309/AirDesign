@@ -13,6 +13,7 @@ import {
   valueTicks,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 }),
@@ -69,9 +70,10 @@ export const controlChart = defineBlock({
       "the process change and its start for every recalculated phase, or empty for a single phase",
     ),
     note: text("", "reason for a missing observation"),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, samples, limits, suffix, method, change, note }, kit) => {
+  build: ({ source, title, subtitle, samples, limits, suffix, method, change, note }, kit) => {
     if (samples.length < 2 || samples.length > rules.most)
       throw new BlockPropertyError(
         "samples",
@@ -189,7 +191,7 @@ export const controlChart = defineBlock({
     return chartFrame(
       "Control chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

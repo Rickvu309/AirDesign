@@ -109,6 +109,7 @@
   "sizing.lane": 176,
   "sizing.accent.w": 96,
   "sizing.accent.h": 8,
+  "sizing.cover.h": 368,
   "radius.none": 0,
   "radius.small": 4,
   "radius.medium": 8,

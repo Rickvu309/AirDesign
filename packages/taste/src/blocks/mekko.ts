@@ -13,6 +13,7 @@ import {
   valueLabels,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ fewest: 2, groups: 6, parts: 4, ordered: 5 }),
@@ -55,10 +56,11 @@ export const mekko = defineBlock({
     components: names(["Home goods", "Apparel", "Electronics"], { min: rules.fewest, max: 64 }),
     scale: choice(["categories", "ordered"], "categories"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice,
-  build: ({ title, subtitle, groups, components, scale, suffix }, kit) => {
+  build: ({ source, title, subtitle, groups, components, scale, suffix }, kit) => {
     if (groups.length > rules.groups) throw new BlockPropertyError("groups", `mekko: use at most six groups. ${advice}`)
     const most = scale === "ordered" ? rules.ordered : rules.parts
     if (components.length > most)
@@ -189,7 +191,7 @@ export const mekko = defineBlock({
         ),
       ],
     } satisfies LayoutFrame
-    const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle }, plot, kit, "", key)
+    const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, "", key)
     const box = frame.props?.box
     if (typeof box !== "object") throw new Error("mekko: the chart frame needs a box")
     return { ...frame, props: { ...frame.props, box: { ...box, h: "{sizing.mekko.h}" } } }

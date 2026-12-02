@@ -2,6 +2,7 @@ import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../blo
 import type { LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
+import { sourceLine } from "./source-line.js"
 
 export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
 export const titleMeaning = 'text in bold stating the finding, or "" if the slide title already does'
@@ -178,10 +179,16 @@ export function chartHeader(header: { readonly title: string; readonly subtitle:
   }
 }
 
+export type ExhibitText = {
+  readonly title: string
+  readonly subtitle: string
+  readonly source?: string
+}
+
 export function chartFrame(
   name: string,
   width: `{${string}}`,
-  header: { readonly title: string; readonly subtitle: string },
+  exhibit: ExhibitText,
   plot: LayoutFrame,
   kit: Kit,
   note = "",
@@ -204,10 +211,11 @@ export function chartFrame(
       layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
     children: [
-      chartHeader(header, kit),
+      chartHeader(exhibit, kit),
       ...(key === undefined ? [] : [key]),
       plot,
       ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
+      ...sourceLine(kit, exhibit.source),
     ],
   }
 }

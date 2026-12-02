@@ -2,7 +2,7 @@ import { BlockPropertyError, blockRules, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { chartFrame, valueLabels } from "./chart.js"
+import { chartFrame, type ExhibitText, valueLabels } from "./chart.js"
 
 const half = 1 / 2
 const rules = blockRules({ axisLimit: 1e15, ...counts({ labelledTicks: 4 }) })
@@ -86,14 +86,8 @@ export function groupPlot(
   }
 }
 
-export function groupChart(
-  name: string,
-  header: Parameters<typeof chartFrame>[2],
-  plot: LayoutFrame,
-  note: string,
-  kit: Kit,
-): LayoutFrame {
-  const frame = chartFrame(name, "{layout.region.body.w}", header, plot, kit, note)
+export function groupChart(name: string, exhibit: ExhibitText, plot: LayoutFrame, note: string, kit: Kit): LayoutFrame {
+  const frame = chartFrame(name, "{layout.region.body.w}", exhibit, plot, kit, note)
   return {
     ...frame,
     props: {

@@ -5,6 +5,7 @@ import { niceTicks } from "../nice-ticks.js"
 import { digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { measuresChart, measuresPlot, type Placed } from "./two-measures.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ least: 3, most: 500, named: 12 }),
@@ -53,9 +54,10 @@ export const bubble = defineBlock({
       "",
       'text under the chart naming items left off or drawn hollow for a missing measure, such as "Training: revenue not yet reported"; needed when a value is null',
     ),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, across, up, size, items, named, note }, kit) => {
+  build: ({ source, title, subtitle, across, up, size, items, named, note }, kit) => {
     const unknown = named.find((name) => !items.some(([each]) => each === name))
     if (unknown !== undefined)
       throw new BlockPropertyError("named", `bubble: named lists ${JSON.stringify(unknown)}, which is not an item`)
@@ -140,10 +142,18 @@ export const bubble = defineBlock({
       size: "caption",
       align: "right",
     })
-    return measuresChart("Bubble chart", "{layout.region.bubble.w}", { title, subtitle }, { across, up }, plot, kit, {
-      key,
-      note,
-    })
+    return measuresChart(
+      "Bubble chart",
+      "{layout.region.bubble.w}",
+      { title, subtitle, source },
+      { across, up },
+      plot,
+      kit,
+      {
+        key,
+        note,
+      },
+    )
   },
   advice: "Name fewer items, or move the third measure into the labels with the scatter block.",
 })

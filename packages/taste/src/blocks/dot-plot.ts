@@ -14,6 +14,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ most: 35 }), joinFrom: 0.06 })
 const orders = ["value", "gap", "given"] as const
@@ -110,10 +111,11 @@ export const dotPlot = defineBlock({
       "",
       'text under the chart saying why a value is missing, such as "Spain: no FY21 figure"; needed when a value is null',
     ),
+    source: sourceProperty,
   },
   variants: [],
   forms: ["regular", "compact"],
-  build: ({ title, subtitle, dots, rows: given, join, order, focus, suffix, note }, kit, form) => {
+  build: ({ source, title, subtitle, dots, rows: given, join, order, focus, suffix, note }, kit, form) => {
     if (given.some(([, values]) => values.length !== dots.length))
       throw new BlockPropertyError("rows", `dot plot: give each row ${String(dots.length)} values, one per dot`)
     if (given.some(([, values]) => values.every((value) => value === null)))
@@ -261,6 +263,7 @@ export const dotPlot = defineBlock({
           ],
         },
         ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
+        ...sourceLine(kit, source),
       ],
     } satisfies LayoutFrame
   },

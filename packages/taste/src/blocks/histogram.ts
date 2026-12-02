@@ -5,6 +5,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = {
   ...counts({ fewest: 5, most: 30, listed: 60, everyEdge: 12, everySecondEdge: 24, fifth: 5 }),
@@ -164,9 +165,10 @@ export const histogram = defineBlock({
       "text naming the measure the bins cut and its unit, printed once under the bin edges",
     ),
     suffix: text("%", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, from, width, counts, open, focus, measure, suffix }, kit) => {
+  build: ({ source, title, subtitle, from, width, counts, open, focus, measure, suffix }, kit) => {
     if (counts.length < rules.fewest)
       throw new BlockPropertyError(
         "counts",
@@ -182,7 +184,7 @@ export const histogram = defineBlock({
     return chartFrame(
       "Histogram",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Chart",

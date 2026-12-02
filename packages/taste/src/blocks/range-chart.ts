@@ -13,6 +13,7 @@ import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, endpoints: 2 })
 const minimum = blockRules({ w: 1128, h: 464 })
@@ -77,10 +78,11 @@ export const rangeChart = defineBlock({
     benchmark: reference(46, "the reference value in the same unit as the endpoints"),
     benchmarkLabel: filled("Current share price", "the name of the reference value"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice,
-  build: ({ title, subtitle, standalone, takeover, benchmark, benchmarkLabel, suffix }, kit) => {
+  build: ({ source, title, subtitle, standalone, takeover, benchmark, benchmarkLabel, suffix }, kit) => {
     if (benchmark === null)
       throw new BlockPropertyError("benchmark", "range-chart: supply the named reference before drawing the chart.")
     const rows = methodsOf(standalone, takeover)
@@ -121,6 +123,6 @@ export const rangeChart = defineBlock({
       },
       kit,
     )
-    return intervalFrame("Range chart", "{layout.region.stack.w}", { title, subtitle }, plot, kit)
+    return intervalFrame("Range chart", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit)
   },
 })

@@ -2,7 +2,7 @@ import { BlockPropertyError, blockRules } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { chartFrame, shown } from "./chart.js"
+import { chartFrame, type ExhibitText, shown } from "./chart.js"
 
 type Variable = `{${string}}`
 type Row = { readonly key: string; readonly name: string; readonly basis?: string | undefined }
@@ -193,12 +193,12 @@ export function unavailable(kit: Kit, key: string, x: number, y: number) {
 export function intervalFrame(
   name: string,
   width: Variable,
-  header: { readonly title: string; readonly subtitle: string },
+  exhibit: ExhibitText,
   rows: LayoutFrame,
   kit: Kit,
   key?: LayoutFrame,
 ): LayoutFrame {
-  const frame = chartFrame(name, width, header, rows, kit, "", key)
+  const frame = chartFrame(name, width, exhibit, rows, kit, "", key)
   return {
     ...frame,
     props: {

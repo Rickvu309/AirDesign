@@ -4,6 +4,7 @@ import type { Kit } from "../parts/define-part.js"
 import { type TargetRow, targetRows } from "../target-rows-property.js"
 import { chartFrame, digitsOf, focusMeaning, lit, shown, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ fewest: 2, most: 25 }), reach: 0.45 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -108,9 +109,10 @@ export const targetAgainstActual = defineBlock({
     focus: text("South", focusMeaning),
     order: choice(orders, "gap"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, rows: given, actual, target, focus, order, suffix }, kit) => {
+  build: ({ source, title, subtitle, rows: given, actual, target, focus, order, suffix }, kit) => {
     refused(given)
     const rows = ordered(given, order)
     const light = lit(
@@ -171,7 +173,7 @@ export const targetAgainstActual = defineBlock({
     return chartFrame(
       "Target against actual",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Chart",

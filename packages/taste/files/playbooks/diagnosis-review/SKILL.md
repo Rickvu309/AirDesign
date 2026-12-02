@@ -19,7 +19,7 @@ Options, chosen by what the slide must prove. Copy them from `kit`; each recipe 
 - Cause and effect: the `line` block from the kit skill, the treated group in the accent against a matched control in gray, the intervention marked.
 - Causes laid out: the `issue-tree` block from the kit skill, left to right, the path pursued in the accent and the rest in gray. Causes still open, with the analysis that will test each and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
 - Segments ranked: the `bar` block from the kit skill. Entities with their metrics: the `table` block, grouped by segment, the row the title names as its `focus`.
-- Takeaways tied to one exhibit: `kit/numbered-callout`. Sections: `kit/section-tracker`. Sources: `kit/source-line`.
+- Use `callout-box` for a takeaway beside an exhibit. Credit the dataset in the exhibit’s `source` property when available.
 
 ## Pause 1: Setup
 

@@ -1,6 +1,7 @@
 import { BlockPropertyError, blockRules, row, rows, text, keysOf } from "../block-props.js"
 import { chartFrame, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
 const rules = blockRules({ roomBelowZero: 0.1 })
@@ -38,9 +39,10 @@ export const waterfall = defineBlock({
     ]),
     end: text("Sep 26", "the ending total's name; its value is the start plus every step"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, start, steps, end, suffix }, kit) => {
+  build: ({ source, title, subtitle, start, steps, end, suffix }, kit) => {
     if (steps.some(([, value]) => value === null))
       throw new BlockPropertyError("steps", "waterfall: give every step a number")
     const names = [start[0], ...steps.map(([name]) => name), end]
@@ -65,7 +67,7 @@ export const waterfall = defineBlock({
     return chartFrame(
       "Waterfall chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

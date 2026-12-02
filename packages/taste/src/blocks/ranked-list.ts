@@ -13,6 +13,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ most: 11 }), valueRoom: 0.12 })
 const orders = ["most first", "least first"] as const
@@ -161,9 +162,10 @@ export const rankedList = defineBlock({
     focus: text("London", focusMeaning),
     order: choice(orders, "most first"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, rows: given, focus, order, suffix }, kit) => {
+  build: ({ source, title, subtitle, rows: given, focus, order, suffix }, kit) => {
     const negative = given.find(([, value]) => value !== null && value < 0)
     if (negative !== undefined)
       throw new BlockPropertyError(
@@ -222,6 +224,7 @@ export const rankedList = defineBlock({
             ]
           }),
         },
+        ...sourceLine(kit, source),
       ],
     } satisfies LayoutFrame
   },

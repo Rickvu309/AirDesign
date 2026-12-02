@@ -2,6 +2,7 @@ import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../
 import { shades } from "../parts/segment.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
 const rules = blockRules({ labelledShare: 0.07 })
@@ -29,9 +30,10 @@ export const stackedColumn = defineBlock({
     ),
     focus: text("Cloud", "the part the title is about, drawn on the zero line in the accent"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, periods, parts: given, focus, suffix }, kit) => {
+  build: ({ source, title, subtitle, periods, parts: given, focus, suffix }, kit) => {
     if (
       given.some(
         ([, values]) => values.length !== periods.length || values.some((value) => value === null || value < 0),
@@ -61,7 +63,7 @@ export const stackedColumn = defineBlock({
     return chartFrame(
       "Stacked column chart",
       "{layout.region.stack.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

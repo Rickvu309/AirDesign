@@ -12,6 +12,7 @@ import {
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { orderedStrips } from "./ordered-strips.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ fewest: 4, most: 15 }), smallest: 0.03, aspect: 2.5, gapShare: 0.004 })
 const inset = { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" } as const
@@ -71,10 +72,11 @@ export const treemap = defineBlock({
     focus: text("Clothing", focusMeaning),
     suffix: text("", suffixMeaning),
     note: text("", noteMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice: "Keep the largest parts and merge the rest into one part named Other.",
-  build: ({ title, subtitle, rows: given, focus, suffix, note }, kit) => {
+  build: ({ source, title, subtitle, rows: given, focus, suffix, note }, kit) => {
     const parts = readParts(given, note)
     const light = lit("treemap", given, focus)
     const digits = digitsOf(parts.map(([, value]) => value))
@@ -90,7 +92,7 @@ export const treemap = defineBlock({
     return chartFrame(
       "Treemap",
       "{layout.region.stack.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

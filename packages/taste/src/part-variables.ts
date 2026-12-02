@@ -70,6 +70,7 @@ import slice from "../files/variables/by-part/slice.json" with { type: "json" }
 import sparkline from "../files/variables/by-part/sparkline.json" with { type: "json" }
 import spokeAxis from "../files/variables/by-part/spoke-axis.json" with { type: "json" }
 import statusMark from "../files/variables/by-part/status-mark.json" with { type: "json" }
+import sourceLine from "../files/variables/by-part/source-line.json" with { type: "json" }
 import stepIndicator from "../files/variables/by-part/step-indicator.json" with { type: "json" }
 import stepLine from "../files/variables/by-part/step-line.json" with { type: "json" }
 import swatch from "../files/variables/by-part/swatch.json" with { type: "json" }
@@ -159,6 +160,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   sparkline,
   "spoke-axis": spokeAxis,
   "status-mark": statusMark,
+  "source-line": sourceLine,
   "step-indicator": stepIndicator,
   "step-line": stepLine,
   swatch,

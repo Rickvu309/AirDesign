@@ -113,7 +113,7 @@ describe("guides", () => {
         expect(file.digest).toBe(sha256(file.bytes))
       }
     }
-    expect(guide("kit")?.files.map((file) => file.path)).toContain("title-block.json")
+    expect(guide("kit")?.files.map((file) => file.path)).toContain("cover.json")
   })
 
   it("holds no share circle and no standalone avoid or review guide", () => {

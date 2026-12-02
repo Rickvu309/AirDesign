@@ -16,6 +16,7 @@ import { rampFill, rampSteps } from "../ramps.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 }), coverage: 90 })
 const bandRamp = (count: number, index: number) => rampFill("sequential", rampSteps[count - index - 1]!)
@@ -125,9 +126,10 @@ export const fanChart = defineBlock({
     ),
     central: choice(["show", "hide"], "show"),
     note: text("", "forecast assumptions or the reason for any missing observation or bound"),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, periods, horizons, history, projection, bands, central, note }, kit) => {
+  build: ({ source, title, subtitle, periods, horizons, history, projection, bands, central, note }, kit) => {
     const [, observed] = history[0]!
     const [statistic, forecast] = projection[0]!
     const origin = observed.at(-1)
@@ -276,7 +278,7 @@ export const fanChart = defineBlock({
     return chartFrame(
       "Fan chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       figure,
       kit,
       [centreNote, "Outcomes can fall outside the 90% band", note].filter((line) => line !== "").join(" · "),

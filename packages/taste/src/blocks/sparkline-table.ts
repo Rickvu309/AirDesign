@@ -5,6 +5,7 @@ import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { attentionKey, type History, readHistories } from "./measure-history.js"
 import { type RuledRow, ruledGrid, stacked } from "./table.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 3, most: 18 })
 const atLeast = "≥ "
@@ -195,11 +196,12 @@ export const sparklineTable = defineBlock({
       ],
       true,
     ),
+    source: sourceProperty,
   },
   variants: [],
   advice:
     "Keep the measures that need attention and move the rest to a backup slide with the same columns, or split the measures into two tables side by side.",
-  build: ({ periods, measures: given }, kit) => {
+  build: ({ source, periods, measures: given }, kit) => {
     if (given.length < rules.fewest)
       throw new BlockPropertyError(
         "measures",
@@ -291,6 +293,7 @@ export const sparklineTable = defineBlock({
           `Trend lines run from ${periods[0]!} to ${periods.at(-1)!}, each on its own scale.`,
           kit,
         ),
+        ...sourceLine(kit, source),
       ],
     }
     return table

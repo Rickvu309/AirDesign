@@ -3,6 +3,7 @@ import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ fewest: 3, most: 20 }), valueRoom: 0.15 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -124,10 +125,11 @@ export const butterfly = defineBlock({
     ),
     suffix: text("%", suffixMeaning),
     note: text("", noteMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice: "Merge the categories into wider equal bands, or keep the ones the message needs.",
-  build: ({ title, subtitle, groups, rows: given, suffix, note }, kit) => {
+  build: ({ source, title, subtitle, groups, rows: given, suffix, note }, kit) => {
     const shownRows = readRows(groups, given)
     const values = shownRows.flatMap(([, pair]) => pair.flatMap((value) => (value === null ? [] : [value])))
     const digits = digitsOf(values)
@@ -142,7 +144,7 @@ export const butterfly = defineBlock({
     return chartFrame(
       "Butterfly",
       "{layout.region.stack.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",
