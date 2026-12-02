@@ -1,5 +1,11 @@
 ---
 import AirdesignMark from "../../site/airdesign-mark.astro";
+
+const tabs = [
+  { id: "product", label: "Product" },
+  { id: "agents", label: "Agents" },
+  { id: "pricing", label: "Pricing" },
+];
 ---
 
 <header class="edge-inline pointer-events-none fixed inset-x-0 top-[max(1.25rem,env(safe-area-inset-top,0px))] z-50 flex justify-center">
@@ -11,9 +17,9 @@ import AirdesignMark from "../../site/airdesign-mark.astro";
     <div class="hidden h-5 w-px bg-[var(--navy-12)] md:block"></div>
     <div class="nav-tabs relative hidden items-center gap-0.5 rounded-full bg-[var(--navy-4)] p-1 shadow-[inset_0px_1px_2px_var(--navy-6)] md:flex" data-nav-tabs>
       <span class="nav-tab-pill" data-nav-pill aria-hidden="true"></span>
-      <a href="#product" class="nav-tab" data-nav-tab data-active aria-current="location">Product</a>
-      <a href="#agents" class="nav-tab" data-nav-tab>Agents</a>
-      <a href="#pricing" class="nav-tab" data-nav-tab>Pricing</a>
+      {tabs.map(({ id, label }, index) => (
+        <a href={`#${id}`} class="nav-tab" data-nav-tab data-label={label} data-active={index === 0 ? "" : undefined} aria-current={index === 0 ? "location" : undefined}>{label}</a>
+      ))}
     </div>
     <div class="flex items-center gap-2 pl-1 sm:gap-4">
       <a href="/sign-in" class="touch-target pressable px-1 text-[length:var(--type-body)] font-medium whitespace-nowrap">Sign in</a>

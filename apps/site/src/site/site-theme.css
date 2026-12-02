@@ -4,8 +4,33 @@
 @import "@fontsource-variable/newsreader";
 @import "@airdesign/theme/tokens.css";
 
-:root {
-  --font-sans: "Geist Variable", Arial, system-ui, sans-serif;
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 104.755%;
+  ascent-override: 95.938%;
+  descent-override: 28.161%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 105.477%;
+  ascent-override: 69.683%;
+  descent-override: 25.124%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader Fallback", Georgia, serif;
 }
 
 @custom-variant hover {
@@ -173,18 +198,27 @@
   .nav-tab {
     position: relative;
     z-index: 1;
-    display: flex;
+    display: grid;
+    grid-template-rows: 1fr 0;
     height: 32px;
     align-items: center;
     justify-content: center;
+    justify-items: center;
     border-radius: 9999px;
     padding-inline: 16px;
     color: var(--muted-foreground);
     font-size: 14px;
-    font-weight: 500;
     transition:
       color 150ms ease,
       transform var(--transition-micro);
+  }
+
+  .nav-tab::after {
+    content: attr(data-label);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 500;
   }
 
   .nav-tab[data-active] {
@@ -193,6 +227,7 @@
     box-shadow:
       0 1px 3px var(--navy-12),
       0 0 0 1px var(--navy-5);
+    font-weight: 500;
   }
 
   .nav-tabs[data-pill-ready] .nav-tab[data-active] {

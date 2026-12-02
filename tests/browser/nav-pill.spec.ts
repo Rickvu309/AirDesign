@@ -36,3 +36,29 @@ test("the nav pill moves for as long as the panel token says", async ({ page }) 
   const durations = await page.evaluate(() => Reflect.get(window, "pillDurations") as number[])
   expect(new Set(durations)).toEqual(new Set([500]))
 })
+
+test("desktop nav tabs keep their widths as the active tab changes with and without motion", async ({ page }) => {
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto(site.origin)
+    await page.evaluate(() => document.fonts.ready)
+    const tabs = page.locator("[data-nav-tabs]")
+    const links = tabs.getByRole("link")
+    const product = tabs.locator('a[href="#product"]')
+    const agents = tabs.locator('a[href="#agents"]')
+    const widths = () => links.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().width))
+
+    if (reducedMotion === "no-preference") await expect(tabs).toHaveAttribute("data-pill-ready", "")
+    await expect(product).toHaveAttribute("aria-current", "location")
+    await expect(product).toHaveCSS("font-weight", "500")
+    await expect(agents).toHaveCSS("font-weight", "400")
+    const initial = await widths()
+    expect(initial).toHaveLength(3)
+
+    await agents.click()
+    await expect(agents).toHaveAttribute("aria-current", "location")
+    await expect(product).toHaveCSS("font-weight", "400")
+    await expect(agents).toHaveCSS("font-weight", "500")
+    expect(await widths(), reducedMotion).toEqual(initial)
+  }
+})
