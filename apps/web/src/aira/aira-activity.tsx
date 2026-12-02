@@ -46,7 +46,7 @@ export function AiraActivity({ phase, slow }: { readonly phase: Activity; readon
   return (
     <div className="flex flex-col gap-1" data-aira-activity={phase}>
       <div className="flex min-h-6 flex-wrap items-center gap-x-2 text-xs text-quiet">
-        <span className="aira-activity-icon relative flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <span className="aira-activity-icon relative flex size-6 shrink-0 items-center justify-center text-primary">
           {phase === "stopped" ? <EditorIcon name="x" size={12} /> : <SparkIcon size={14} />}
         </span>
         <span className="aira-activity-phase flex min-h-6 items-center" key={phase}>

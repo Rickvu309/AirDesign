@@ -147,6 +147,7 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
   await expect(side.getByText("I will add", { exact: true })).toBeVisible()
   await expect(reply.getByText(airaCopy.writing, { exact: true })).toBeVisible()
   const icon = reply.locator(".aira-activity-icon")
+  await expect(icon).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
   const halo = () => icon.evaluate((element) => getComputedStyle(element, "::before").animationName)
   await expect.poll(halo).toBe("aira-halo")
   await page.emulateMedia({ reducedMotion: "reduce" })
