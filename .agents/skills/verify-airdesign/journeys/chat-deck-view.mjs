@@ -297,6 +297,7 @@ export default async function drive(kit) {
       `Open in AirDesign sent ui/open-link with ${origin}/s/${deck}; the view sized its frame ${String(sizes.length)} times, last to ${String(sizes.at(-1).height)} px.`,
     )
 
+    await page.setViewportSize({ width: 1520, height: 900 })
     await view.getByRole("button", { name: deckViewCopy.fullscreen, exact: true }).click()
     await expect(view.locator('[data-deck-view-look="grid"]')).toBeVisible()
     await followEditedSlide({

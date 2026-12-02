@@ -43,6 +43,7 @@ export type DoomView = {
   readonly deck: DeckId
   view(): doom.Doom
   server(): doom.Doom
+  caught(): doom.Rev
   follow(signal: AbortSignal): Promise<Followed>
   reportScreenshots(rev: number, screenshots: SlideScreenshots): Promise<DoomScreenshotsKept>
   screenshotsWanted(): boolean
@@ -54,7 +55,6 @@ export type DoomDeck = DoomView & {
   notices(): readonly Notice[]
   clearNotices(): void
   status(): DeckStatus
-  caught(): doom.Rev
   mint(): doom.NodeId
   push(
     writes: readonly doom.Write[],

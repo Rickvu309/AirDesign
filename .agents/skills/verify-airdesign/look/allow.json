@@ -34,5 +34,11 @@
     "detector": "overflowing-text",
     "selector": "[data-grid-view] header",
     "reason": "Grid slides scroll on under the floating header, as in Figma Slides, so a slide number can pass beneath a header island, which paints above it."
+  },
+  {
+    "page": "deck-view",
+    "detector": "invisible-control",
+    "selector": "[data-view-thumb]",
+    "reason": "The transparent thumbnail button sits over its painted slide preview. The detector skips the preview because it lets pointer events reach the button."
   }
 ]

@@ -56,7 +56,11 @@ beforeEach(async () => {
     setPointerCapture: { value: () => undefined },
   })
   Object.defineProperty(browser, "matchMedia", {
-    value: (query: string) => ({ matches: reduced && query.includes("reduce") }),
+    value: (query: string) => ({
+      matches: reduced && query.includes("reduce"),
+      addEventListener() {},
+      removeEventListener() {},
+    }),
   })
   reduced = false
   animate.mockClear()
@@ -224,7 +228,7 @@ it("backs out with Escape: the pick, then the slide, then fullscreen", async () 
   await key("Escape")
   expect(host.querySelector("[data-view-slide]")).toBeNull()
   expect(tile(0).getAttribute("aria-current")).toBe("true")
-  expect(animate.mock.contexts.at(-1)).toBe(tile(0).querySelector("[data-slide-card]"))
+  expect(animate.mock.contexts.at(-1)).toBe(tile(0).nextElementSibling)
   expect(requestDisplayMode).not.toHaveBeenCalled()
   await key("Escape")
   expect(requestDisplayMode).toHaveBeenCalledExactlyOnceWith("inline")

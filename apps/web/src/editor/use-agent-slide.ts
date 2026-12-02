@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { useEffect, useRef, useState } from "react"
-import { agentSlide } from "./agent-arrivals"
+import { agentSlide } from "@/editing/agent-arrivals"
 
 export function useAgentSlide(
   view: doom.Doom,

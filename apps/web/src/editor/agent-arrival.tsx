@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import { useLayoutEffect, useRef, type RefObject } from "react"
-import { agentArrivals, agentSlide, agentSlides } from "./agent-arrivals"
-import { playArrival, reducedMotion, type Playing } from "./trace-spark"
+import { agentArrivals, agentSlide, agentSlides } from "@/editing/agent-arrivals"
+import { playArrival, reducedMotion, type Playing } from "@/editing/trace-spark"
 
 const idOf = (element: HTMLElement) => element.dataset.node as doom.NodeId
 

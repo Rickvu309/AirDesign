@@ -10,6 +10,7 @@ import {
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
+  type RefObject,
 } from "react"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -126,6 +127,7 @@ function Rule() {
 }
 
 export function DeckStage({
+  root,
   view,
   id,
   name,
@@ -139,6 +141,7 @@ export function DeckStage({
   insets,
   exitFullscreen,
 }: {
+  readonly root: RefObject<HTMLDivElement | null>
   readonly view: doom.Doom
   readonly id: string
   readonly name: string
@@ -177,7 +180,7 @@ export function DeckStage({
   const grid = look === "grid"
   const laidOut = room !== null
 
-  const currentTile = () => stage.current?.querySelector('[data-view-tile][aria-current="true"] [data-slide-card]')
+  const currentTile = () => stage.current?.querySelector('[data-view-tile][aria-current="true"] + [data-slide-card]')
   const shownSlide = () => stage.current?.querySelector("[data-view-slide]")
 
   const showLook = (next: Look, from: Element | null | undefined) => {
@@ -330,23 +333,24 @@ export function DeckStage({
         style={{ height: previewHeight + 4, transform: `translateX(${String(at * (previewWidth + previewGap))}px)` }}
       />
       {slides.map((each, index) => (
-        <Button
-          key={each}
-          variant="slide-card"
-          size="bare"
-          aria-current={index === at ? "true" : undefined}
-          tabIndex={index === at ? 0 : -1}
-          aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
-          onClick={() => glide(index)}
-          data-view-thumb={each}
-        >
+        <div key={each} className="relative flex-none">
+          <Button
+            variant="slide-card"
+            size="bare"
+            className="absolute inset-0"
+            aria-current={index === at ? "true" : undefined}
+            tabIndex={index === at ? 0 : -1}
+            aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
+            onClick={() => glide(index)}
+            data-view-thumb={each}
+          />
           <Filmstrip
             className="block overflow-hidden bg-white"
             width={previewWidth}
             height={previewHeight}
             paint={() => <DoomSlide doom={view} slide={each} width={previewWidth} assetUrl={assetUrl} />}
           />
-        </Button>
+        </div>
       ))}
     </nav>
   )
@@ -374,6 +378,7 @@ export function DeckStage({
 
   return (
     <div
+      ref={root}
       className="deck-view deck-view-stage flex h-dvh"
       data-deck-view-ready={id}
       data-deck-view-look={look}

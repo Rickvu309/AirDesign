@@ -104,14 +104,14 @@ const Card = memo(function Card({
         aria-keyshortcuts={deckViewCopy.keys.open}
         data-view-tile={card.id}
         data-index={card.index}
-      >
-        <span className="deck-view-lift" data-slide-card>
-          <span className="deck-view-clip">
-            {painted ? <DoomSlide doom={view} slide={card.id} width={card.width} assetUrl={assetUrl} /> : null}
-          </span>
-          <span aria-hidden="true" className="deck-view-frame" data-grid-overlay />
-        </span>
-      </Button>
+      />
+      <div aria-hidden="true" className="deck-view-lift pointer-events-none" data-slide-card>
+        <div className="deck-view-clip" data-view-paint={card.id}>
+          {painted ? <DoomSlide doom={view} slide={card.id} width={card.width} assetUrl={assetUrl} /> : null}
+          <span key={`${String(card.width)}:${String(card.height)}`} className="absolute inset-0" data-view-arrival />
+        </div>
+        <span className="deck-view-frame" data-grid-overlay />
+      </div>
       <span aria-hidden="true" className="deck-view-label" data-grid-overlay>
         <span className="deck-view-number">{number}</span>
       </span>
@@ -421,7 +421,7 @@ export function DeckCanvas({
       data-deck-canvas
       onClick={(event) => {
         const tile = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-view-tile]") : null
-        if (tile !== null) onOpen(Number(tile.dataset.index), tile.querySelector("[data-slide-card]"))
+        if (tile !== null) onOpen(Number(tile.dataset.index), tile.nextElementSibling)
       }}
       onFocus={(event) => {
         const index = event.target instanceof HTMLElement ? Number(event.target.dataset.index) : Number.NaN

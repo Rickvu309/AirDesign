@@ -6,6 +6,7 @@ dependencies:
   - apps/web/src/copy
   - apps/web/src/lib
 public:
+  - agent-arrivals.ts
   - canvas-zoom.ts
   - grid-camera.ts
   - grid-layout.ts
@@ -17,5 +18,6 @@ public:
   - slide-layout.ts
   - slide-screenshot-report.ts
   - slide-screenshots.ts
+  - trace-spark.ts
   - use-asset-urls.ts
   - use-slide-screenshots.ts
