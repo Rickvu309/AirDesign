@@ -13,6 +13,7 @@ const slide = "s:256"
 const plan = (id: string, input: Record<string, unknown>) => ({ lines: [ended([call(id, "airdesign_plan", input)])] })
 const check = (id: string, key = "s1") => plan(id, { check: key, slide })
 const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
+const earlyFinishes = [finished, finished, finished]
 const jpeg = "/9j/4AAQSkZJRgABAQ=="
 
 function checked(problems: readonly { code: string; note: string }[]) {
@@ -31,7 +32,7 @@ describe("Aira's Run", () => {
         check("first"),
         check("second"),
         plan("leave", { leave: "s3", reason: "No forecast" }),
-        finished,
+        ...earlyFinishes,
       ],
       [checked([problem]), checked([])],
     )
@@ -41,11 +42,23 @@ describe("Aira's Run", () => {
     expect(states).toContainEqual(["checking", "planned", "planned"])
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
       { key: "s1", slide, state: "done", attempts: 1, looked: true, problems: [] },
-      { key: "s2", state: "planned", attempts: 0, looked: false },
+      { key: "s2", state: "left", reason: "not finished", attempts: 0, looked: false },
       { key: "s3", state: "left", reason: "No forecast", looked: false },
     ])
     expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.problems?.includes(problem.note))).toBe(true)
     expect(link.toolsSent()).toEqual([edit, edit])
+    expect(done.exchanges[0]?.end).toBe("done")
+    expect(
+      link
+        .turnsSent()
+        .slice(-2)
+        .map((messages) => messages.at(-1)),
+    ).toEqual(
+      Array.from({ length: 2 }, () => ({
+        role: "user",
+        content: "Row s2 is not checked. Check it, or leave it with a reason.",
+      })),
+    )
     expect(link.sent.find((sent) => sent.path === "/mcp")?.body).toMatchObject({
       params: {
         arguments: {
@@ -77,7 +90,7 @@ describe("Aira's Run", () => {
         plan("revise", { brief, rows: revised }),
         plan("move", { brief, rows: [...revised].reverse() }),
         plan("undo-check", { leave: "s1", reason: "Changed my mind" }),
-        finished,
+        ...earlyFinishes,
       ],
       [checked([])],
     )
@@ -85,7 +98,7 @@ describe("Aira's Run", () => {
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
       { key: "s1", slide, state: "done", looked: true },
       { key: "s3", title: "The forecast is missing", state: "left", reason: "No forecast" },
-      { key: "s2", state: "planned" },
+      { key: "s2", state: "left", reason: "not finished" },
     ])
     for (const [index, id] of [
       [5, "move"],
@@ -105,7 +118,7 @@ describe("Aira's Run", () => {
     },
   ])("handles missing screenshots and measurements with $fields", async ({ fields, state, attempts }) => {
     const link = scripted(
-      [plan("plan", { brief, rows }), check("check"), finished],
+      [plan("plan", { brief, rows }), check("check"), finished, { status: 502, body: {} }],
       [{ structuredContent: { ok: true, result: { id: slide, kind: "slide", problems: [] }, ...fields } }],
     )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
@@ -115,7 +128,7 @@ describe("Aira's Run", () => {
   it("keeps a row checking if the screenshot does not fit in the model turn", async () => {
     const answer = checked([])
     const link = scripted(
-      [plan("plan", { brief, rows }), check("check"), finished],
+      [plan("plan", { brief, rows }), check("check"), finished, { status: 502, body: {} }],
       [{ ...answer, content: [{ type: "image", data: "a".repeat(730_004), mimeType: "image/jpeg" }] }],
     )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
@@ -167,5 +180,84 @@ describe("Aira's Run", () => {
     expect(done.exchanges[0]).toMatchObject({ end: "connection-lost", steps: [] })
     expect(done.exchanges[0]).not.toHaveProperty("run")
     expect(link.toolsSent()).toEqual([])
+  })
+
+  it("tells Aira to fix or leave a row on its third failed check", async () => {
+    const problem = { code: "off-slide", note: "Move the title onto the slide." }
+    const link = scripted(
+      [
+        plan("plan", { brief, rows: rows.slice(0, 1) }),
+        check("one"),
+        check("two"),
+        check("three"),
+        check("fixed"),
+        finished,
+      ],
+      [checked([problem]), checked([problem]), checked([problem]), checked([])],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    expect(link.turnsSent()[4]?.at(-1)).toMatchObject({
+      content: [
+        {
+          content: [
+            { text: expect.stringContaining("Fix the row before checking again, or leave it with a reason.") },
+            { type: "image" },
+          ],
+        },
+      ],
+    })
+    expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "done", attempts: 3 })
+  })
+
+  it("sends a single fresh review and requires flagged rows to be checked again", async () => {
+    const lines = [ended([{ type: "text", text: '{"s1":["Make revenue the focal point."]}' }])]
+    const link = scripted(
+      [plan("plan", { brief, rows: rows.slice(0, 1) }), check("first"), finished, { lines }, check("fixed"), finished],
+      [checked([]), checked([])],
+    )
+    const { done, shown } = await asking(airaChat(deck), "Build the board update", link, {
+      captureReview: async () => [jpeg],
+    })
+    const review = link.sent.filter(({ body }) => "review" in body)
+    expect(review).toHaveLength(1)
+    expect(review[0]?.body).toEqual({
+      deck,
+      ask: expect.any(String),
+      review: {
+        brief,
+        rows: [{ key: "s1", title: rows[0]?.title }],
+        batches: [
+          { keys: ["s1"], image: { type: "image", source: { type: "base64", media_type: "image/jpeg", data: jpeg } } },
+        ],
+      },
+    })
+    expect(link.turnsSent()[4]?.at(-1)).toMatchObject({
+      role: "user",
+      content: expect.stringContaining("s1: Make revenue the focal point."),
+    })
+    expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.state === "checking")).toBe(true)
+    expect(done.exchanges[0]).toMatchObject({
+      end: "done",
+      steps: expect.arrayContaining([{ kind: "review", state: "done", fixes: 1 }]),
+      run: { rows: [{ key: "s1", state: "done", looked: true }] },
+    })
+  })
+
+  it("finishes immediately when the reviewer finds nothing", async () => {
+    const link = scripted(
+      [
+        plan("plan", { brief, rows: rows.slice(0, 1) }),
+        check("checked"),
+        finished,
+        { lines: [ended([{ type: "text", text: "{}" }])] },
+      ],
+      [checked([])],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link, { captureReview: async () => [jpeg] })
+    expect(link.turnsSent()).toHaveLength(4)
+    expect(done.exchanges[0]).toMatchObject({
+      end: "done",
+      steps: expect.arrayContaining([{ kind: "review", state: "done", fixes: 0 }]),
+    })
   })
 })

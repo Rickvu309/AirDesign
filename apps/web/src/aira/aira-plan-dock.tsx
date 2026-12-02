@@ -24,7 +24,7 @@ export function AiraPlanDock({ run }: { readonly run: Run }) {
         aria-label={airaCopy.plan}
         className="max-h-[min(10rem,25dvh)] overflow-y-auto overscroll-contain px-2 pb-1 text-xs"
       >
-        {run.rows.map(({ key, title, state }) => {
+        {run.rows.map(({ key, title, state, reason }) => {
           const icon = mark[state]
           return (
             <li
@@ -45,7 +45,12 @@ export function AiraPlanDock({ run }: { readonly run: Run }) {
                   <EditorIcon name={icon} size={13} />
                 )}
               </span>
-              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{title}</span>
+              <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                <span>{title}</span>
+                {state === "left" && reason !== undefined && (
+                  <p className="text-muted-foreground">{airaCopy.rowLeftReason(reason)}</p>
+                )}
+              </div>
               <span className="shrink-0 text-muted-foreground">{airaCopy.rowState[state]}</span>
             </li>
           )

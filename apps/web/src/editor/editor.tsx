@@ -452,6 +452,7 @@ function Editing({
               view={view}
               target={aira.target}
               hasSlides={aira.hasSlides}
+              assetUrl={assets.assetUrl}
               onWorking={setAiraWorking}
               {...(start.aira === undefined ? {} : { start: start.aira })}
             />

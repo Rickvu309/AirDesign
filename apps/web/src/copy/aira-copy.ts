@@ -114,6 +114,9 @@ export function airaChatsKeptOf(count: number): string {
   return `This device keeps your last ${new Intl.NumberFormat("en").format(count)} chats.`
 }
 
+const englishNumber = new Intl.NumberFormat("en")
+const englishPlural = new Intl.PluralRules("en")
+
 export const airaCopy = {
   plan: "Plan",
   rowsDone: (done: number, total: number) => `${String(done)} of ${String(total)} done`,
@@ -135,6 +138,14 @@ export const airaCopy = {
     deck: ["Review the flow of this deck", "Unify the slide design", "Draft presenter notes"],
     selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
   },
+  rowLeftReason: (reason: string) => (reason === "not finished" ? "Not finished" : reason),
+  reviewingSlides: (count: number) =>
+    englishPlural.select(count) === "one" ? "Reviewing 1 slide" : `Reviewing ${englishNumber.format(count)} slides`,
+  reviewFixes: (count: number) =>
+    englishPlural.select(count) === "one" ? "1 fix" : `${englishNumber.format(count)} fixes`,
+  reviewClear: "Slides reviewed",
+  reviewUnavailable: "Unable to review slides",
+  reviewStopped: "Review stopped",
   askAira: "Ask Aira",
   send: "Send",
   attachFiles: "Attach files",

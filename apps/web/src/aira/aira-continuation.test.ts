@@ -84,7 +84,7 @@ describe("long Aira requests", () => {
       [
         { lines: [ended([plan])] },
         ...calls.map((each) => ({ lines: [ended([each])] })),
-        { lines: [ended([{ type: "text", text: "Done" }])] },
+        ...Array.from({ length: 3 }, () => ({ lines: [ended([{ type: "text", text: "Done" }])] })),
       ],
       calls.map(() => ({ text: result })),
     )
@@ -105,7 +105,9 @@ describe("long Aira requests", () => {
       outline: expect.stringContaining("The results use consistent units"),
       progress: expect.stringContaining("Unlisted rows are planned"),
     })
-    expect(last?.at(-1)).toMatchObject({ content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }] })
+    expect(link.turnsSent().at(-3)?.at(-1)).toMatchObject({
+      content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }],
+    })
   })
 
   it("carries a correction forward with an ask that already fills its text limit", async () => {

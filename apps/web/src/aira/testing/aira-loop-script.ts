@@ -104,7 +104,7 @@ export async function asking(
   chat: AiraChat,
   text: string,
   link: ReturnType<typeof scripted>,
-  more: { readonly stopOn?: (chat: AiraChat) => boolean; readonly added?: AskOptions["added"] } = {},
+  more: Pick<AskOptions, "added" | "captureReview"> & { readonly stopOn?: (chat: AiraChat) => boolean } = {},
 ) {
   const stopping = new AbortController()
   const shown: AiraChat[] = []
@@ -112,6 +112,7 @@ export async function asking(
     signal: stopping.signal,
     fetch: link.send,
     ...(more.added === undefined ? {} : { added: more.added }),
+    ...(more.captureReview === undefined ? {} : { captureReview: more.captureReview }),
     show: (next) => {
       shown.push(next)
       if (more.stopOn?.(next) === true) stopping.abort()

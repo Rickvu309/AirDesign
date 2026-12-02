@@ -131,6 +131,23 @@ function PieceView({
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
+  if (piece.kind === "review") {
+    const text =
+      piece.state === "working"
+        ? airaCopy.reviewingSlides(piece.slides)
+        : piece.state === "done"
+          ? piece.fixes === 0
+            ? airaCopy.reviewClear
+            : airaCopy.reviewFixes(piece.fixes)
+          : piece.state === "stopped"
+            ? airaCopy.reviewStopped
+            : airaCopy.reviewUnavailable
+    return (
+      <ChainOfThoughtLine data-aira-review={piece.state} status={statusOf[piece.state]}>
+        {text}
+      </ChainOfThoughtLine>
+    )
+  }
   return <MessageResponse>{piece.text}</MessageResponse>
 }
 
@@ -490,8 +507,9 @@ export function ExchangeView({
   const ending = endingOf(exchange, resets, onUndo, onRetry, onNewChat)
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
+  const reviewLatest = steps.at(-1)?.kind === "review"
   const activity =
-    (exchange.end === "working" && !waiting) || exchange.end === "stopped" ? (
+    (exchange.end === "working" && !waiting && !reviewLatest) || exchange.end === "stopped" ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null)) {

@@ -37,6 +37,14 @@ const runRow = row
   })
   .readonly()
 const run = z.strictObject({ brief: brief.readonly(), rows: rows(runRow) }).readonly()
+const reviewPlan = z.strictObject({
+  brief: brief.readonly(),
+  rows: z
+    .array(row.pick({ key: true, title: true }))
+    .min(1)
+    .max(40)
+    .readonly(),
+})
 const plan = z.strictObject({ brief, rows: rows(row) })
 const check = z.strictObject({ check: key, slide })
 const leave = z.strictObject({ leave: key, reason })
@@ -63,4 +71,13 @@ export function readAiraPlan(raw: unknown) {
 
 export function readAiraRun(raw: unknown): Run | undefined {
   return run.safeParse(raw).data
+}
+
+export type ReviewPlan = z.infer<typeof reviewPlan>
+
+export function readReviewPlan(raw: unknown): ReviewPlan | undefined {
+  const parsed = reviewPlan.safeParse(raw).data
+  return parsed !== undefined && new Set(parsed.rows.map(({ key }) => key)).size === parsed.rows.length
+    ? parsed
+    : undefined
 }

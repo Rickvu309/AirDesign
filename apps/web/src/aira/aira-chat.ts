@@ -6,6 +6,11 @@ import type { WeekUsage } from "@/aira/aira-wire"
 
 export type ToolState = "working" | "done" | "refused" | "stopped"
 
+type ReviewStep =
+  | { readonly kind: "review"; readonly state: "working"; readonly slides: number }
+  | { readonly kind: "review"; readonly state: "done"; readonly fixes: number }
+  | { readonly kind: "review"; readonly state: "refused" | "stopped" }
+
 export type AiraStep =
   | { readonly kind: "text"; readonly text: string }
   | ({ readonly kind: "added" } & AiraRequest)
@@ -22,6 +27,7 @@ export type AiraStep =
       readonly fontIssue?: FontIssue
     }
   | { readonly kind: "retry" }
+  | ReviewStep
 
 export type AiraEnd =
   | "working"
@@ -46,6 +52,7 @@ export type AiraExchange = {
   readonly files?: readonly AttachmentDetails[]
   readonly steps: readonly AiraStep[]
   readonly run?: Run
+  readonly continuations?: number
   readonly end: AiraEnd
   readonly runs: readonly string[]
   readonly undoRefused?: true
