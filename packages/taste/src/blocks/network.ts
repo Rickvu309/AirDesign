@@ -1,4 +1,5 @@
 import { BlockPropertyError, filled, keysOf } from "../block-props.js"
+import type { LayoutFrame } from "../block-tree.js"
 
 export const rankNames = ["1", "2", "3", "4"] as const
 export const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -48,4 +49,21 @@ export function networkRules(block: string, advice: string) {
   }
 
   return { refuse, named, joined, ranked }
+}
+
+export function gridTrack(
+  name: string,
+  cell: { readonly row: number; readonly col: number },
+  size: { readonly w: 0 | `{${string}}`; readonly h: 0 | `{${string}}` },
+): LayoutFrame {
+  return {
+    type: "frame",
+    name,
+    props: {
+      cell,
+      box: { x: 0, y: 0, ...size, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "fixed" },
+    },
+    children: [],
+  }
 }

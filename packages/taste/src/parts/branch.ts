@@ -1,6 +1,10 @@
+import { isCardinality, lineArrowheads } from "@airdesign/doom"
+
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { directions, lineLayer } from "./line-layer.js"
+
+const ends = ["none", ...lineArrowheads.filter(isCardinality)] as const
 
 export const branch = definePart({
   name: "branch",
@@ -13,16 +17,27 @@ export const branch = definePart({
     direction: choice(directions, "right"),
     emphasis,
     label: text(""),
+    dash: choice(["solid", "dash"], "solid"),
+    weight: choice(["default", "cardinality"], "default"),
+    fromCardinality: choice(ends, "none"),
+    toCardinality: choice(ends, "none"),
   },
   variants: emphases,
   settings: {
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
+    cardinalityWeight: "{part.branch.weight.cardinality}",
     weights: {
       default: "{part.branch.weight.default}",
       emphasised: "{part.branch.weight.emphasised}",
       muted: "{part.branch.weight.muted}",
     },
-    head: "none",
   },
-  build: lineLayer,
+  build: ({ dash, weight, fromCardinality, toCardinality, ...props }, { cardinalityWeight, ...look }) =>
+    lineLayer(props, {
+      ...look,
+      ...(weight === "cardinality" ? { weights: { ...look.weights, default: cardinalityWeight } } : {}),
+      dash,
+      tail: fromCardinality,
+      head: toCardinality,
+    }),
 })

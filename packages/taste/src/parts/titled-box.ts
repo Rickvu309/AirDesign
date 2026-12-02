@@ -12,16 +12,21 @@ export const titledBox = definePart({
     name: text("Box"),
     title: filled("Financial impact"),
     emphasis,
-    size: choice(["regular", "small"], "regular"),
-    spacing: choice(["regular", "compact"], "regular"),
+    size: choice(["regular", "small", "caption"], "regular"),
+    spacing: choice(["regular", "compact", "fields"], "regular"),
   },
   variants: emphases,
   settings: {
-    styles: { regular: "body", small: "body2" },
+    styles: { regular: "body", small: "body2", caption: "caption" },
     radius: "{part.titled-box.radius}",
     weight: "{part.titled-box.weight}",
     spacing: {
       regular: { inset: "{part.titled-box.inset}", strip: "{part.titled-box.strip}", gap: "{part.titled-box.gap}" },
+      fields: {
+        inset: "{part.titled-box.fields.inset}",
+        strip: "{part.titled-box.fields.strip}",
+        gap: "{part.titled-box.fields.gap}",
+      },
       compact: {
         inset: "{part.titled-box.compact.inset}",
         strip: "{part.titled-box.compact.strip}",
@@ -33,12 +38,13 @@ export const titledBox = definePart({
       emphasised: { var: "accent1" },
       muted: "{part.titled-box.outline}",
     },
+    fieldOutline: { var: "text2" },
     strips: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
   build: (
     { name, title, emphasis, size, spacing },
-    { styles, radius, weight, spacing: spaces, outlines, strips, inks },
+    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks },
     content,
   ) => {
     const { inset, strip, gap } = spaces[spacing]
@@ -54,7 +60,9 @@ export const titledBox = definePart({
       props: {
         sizing: { w: "fill", h: "hug" },
         radius,
-        strokes: [{ kind: "solid", color: outlines[emphasis] }],
+        strokes: [
+          { kind: "solid", color: spacing === "fields" && emphasis === "default" ? fieldOutline : outlines[emphasis] },
+        ],
         stroke: { weight, align: "inside", dash: "solid" },
         layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },

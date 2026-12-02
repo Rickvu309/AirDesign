@@ -8,6 +8,7 @@ import { cycle } from "../cycle.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
+import { entityRelationship } from "../entity-relationship.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
 import { flowchart } from "../flowchart.js"
@@ -48,6 +49,7 @@ export const explain = [
   decisionTree,
   dependencyMap,
   driverEquation,
+  entityRelationship,
   fishbone,
   fiveForces,
   flowchart,

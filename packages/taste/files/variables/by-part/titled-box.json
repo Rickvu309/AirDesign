@@ -7,5 +7,8 @@
   "part.titled-box.gap": "{gap.related}",
   "part.titled-box.compact.inset": "{space.200}",
   "part.titled-box.compact.strip": "{space.100}",
-  "part.titled-box.compact.gap": "{space.100}"
+  "part.titled-box.compact.gap": "{space.100}",
+  "part.titled-box.fields.gap": "{space.025}",
+  "part.titled-box.fields.inset": "{space.075}",
+  "part.titled-box.fields.strip": "{space.050}"
 }
