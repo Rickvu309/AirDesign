@@ -57,6 +57,7 @@ import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import type { Track } from "./signals/signals.js"
+import { exportRoute } from "./deck-export-route.js"
 
 export type ApiOptions = {
   readonly session: Sql
@@ -452,6 +453,7 @@ export const routes: readonly Route[] = [
   { method: "POST", path: signInRoutes.code.path, serve: codeRoute },
   { method: "GET", path: signInRoutes.link.path, serve: linkRoute },
   ...answeredDeckRoutes(deckAnswers, deckRoute),
+  exportRoute({ signedIn, readJson, sendJson }),
   ...doomRouteList(deckHttp),
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]

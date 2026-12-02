@@ -35,6 +35,7 @@ export { webImage } from "./image-address.js"
 export { storableText } from "./storable-text.js"
 export {
   deckRoutes,
+  deckExportRoute,
   deckPaths,
   oauthRoutes,
   oauthPaths,

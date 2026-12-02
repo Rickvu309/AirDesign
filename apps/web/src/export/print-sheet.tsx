@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { deckExportRoute } from "@airdesign/catalog"
 import { prepareDoomFonts, SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
@@ -195,8 +196,13 @@ export function PrintSheet({
     const after = () => {
       restore()
       calls.current.onPrinted()
+      void fetch(deckExportRoute.path, {
+        method: deckExportRoute.method,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slides: slides.length }),
+        keepalive: true,
+      }).catch(() => undefined)
     }
-    window.addEventListener("afterprint", after, { once: true })
     void (async () => {
       await decoded(calls.current.urls)
       await nextFrame()
@@ -206,6 +212,7 @@ export function PrintSheet({
         if (!live || !calls.current.onReady()) return
         title = document.title
         document.title = exportBaseName(calls.current.name)
+        window.addEventListener("afterprint", after, { once: true })
         window.print()
       },
       () => {
@@ -217,7 +224,7 @@ export function PrintSheet({
       restore()
       window.removeEventListener("afterprint", after)
     }
-  }, [links])
+  }, [links, slides.length])
 
   return createPortal(
     <div ref={sheet} data-print-sheet="" aria-hidden="true" inert>

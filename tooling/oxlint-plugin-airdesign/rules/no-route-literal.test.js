@@ -33,7 +33,7 @@ if (JSON.stringify(catalogPaths) !== JSON.stringify([...routePaths].sort())) {
 }
 
 const rule = { "airdesign/no-route-literal": "error" }
-const message = "Take an API path from deckRoutes, signInRoutes or oauthRoutes"
+const message = "Take an API path from @airdesign/catalog"
 const source = "apps/web/src/decks/home.tsx"
 
 for (const route of catalogPaths) {

@@ -1,3 +1,5 @@
+import { deckExportRoute } from "@airdesign/catalog"
+
 function landed(fields: Record<string, unknown>) {
   return [{ shape: "json" as const, answers: 200, says: '"ok":true', fields }]
 }
@@ -5,6 +7,7 @@ function landed(fields: Record<string, unknown>) {
 export function deckListFuzzGood(deck: string) {
   return {
     "POST /decks/list": landed({}),
+    [`${deckExportRoute.method} ${deckExportRoute.path}`]: landed({ slides: 1 }),
     "POST /decks/star": landed({ deck, starred: true }),
     "POST /decks/trash": landed({ deck }),
     "POST /decks/restore": landed({ deck }),
