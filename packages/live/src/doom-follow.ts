@@ -12,12 +12,24 @@ type Following = {
   readonly apply: (edits: readonly unknown[]) => boolean
   readonly tell: () => void
   readonly send?: () => void
-  readonly pause?: ((ms: number) => Promise<void>) | undefined
+  readonly pause?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined
 }
 
 const retryMilliseconds = 2_000
 
-const waitFor = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+const maxRetryMilliseconds = 30_000
+
+const waitFor = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    if (signal?.aborted) return resolve()
+    const finish = () => {
+      clearTimeout(timer)
+      signal?.removeEventListener("abort", finish)
+      resolve()
+    }
+    const timer = setTimeout(finish, ms)
+    signal?.addEventListener("abort", finish, { once: true })
+  })
 
 export function followDoom({ deck, remote, revision, leave, resync, apply, tell, send, pause = waitFor }: Following) {
   let held: AbortController | undefined
@@ -36,6 +48,11 @@ export function followDoom({ deck, remote, revision, leave, resync, apply, tell,
 
   async function follow(signal: AbortSignal): Promise<Followed> {
     let wait = false
+    let retry = retryMilliseconds
+    const backoff = async () => {
+      await pause(retry, signal)
+      retry = Math.min(retry * 2, maxRetryMilliseconds)
+    }
     while (!signal.aborted) {
       const request = new AbortController()
       held = request
@@ -52,11 +69,16 @@ export function followDoom({ deck, remote, revision, leave, resync, apply, tell,
         )
         if (signal.aborted) return "stopped"
         if (!answer.ok && answer.refusal === "deck") return await leave()
-        if (!answer.ok && answer.refusal === "cursor" && (await resync())) continue
-        if (!answer.ok || (!apply(answer.edits) && !(await resync()))) {
-          await pause(retryMilliseconds)
+        if (!answer.ok) {
+          if (answer.refusal === "cursor") await resync()
+          await backoff()
           continue
         }
+        if (!apply(answer.edits) && !(await resync())) {
+          await backoff()
+          continue
+        }
+        retry = retryMilliseconds
         if (!wait) caught = doom.rev(Math.max(revision(), answer.rev))
         wait = true
         if (answer.screenshots === true) {
@@ -68,7 +90,7 @@ export function followDoom({ deck, remote, revision, leave, resync, apply, tell,
         if (signal.aborted) return "stopped"
         if (request.signal.reason === selectionChanged) continue
         wait = false
-        await pause(retryMilliseconds)
+        await backoff()
       }
     }
     return "stopped"

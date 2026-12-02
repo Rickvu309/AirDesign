@@ -140,11 +140,22 @@ export default async function drive(kit) {
   const sandboxOrigin = `http://localhost:${String(await listen(sandbox))}`
   const viewCalls = []
   const relayed = []
+  const retryAttempts = []
   const closing = new AbortController()
   const host = createServer(async (request, response) => {
     if (request.method === "POST" && request.url === "/tools-call") {
       const params = await body(request)
       viewCalls.push(params.name)
+      if (params.name === "airdesign_view_since" && retryAttempts.length < 4) {
+        retryAttempts.push(Date.now())
+        if (retryAttempts.length < 4)
+          return void response.writeHead(200, { "content-type": "application/json" }).end(
+            JSON.stringify({
+              jsonrpc: "2.0",
+              result: { content: [], structuredContent: { ok: false, refusal: "server" }, isError: true },
+            }),
+          )
+      }
       const relay = { name: params.name, endedByHost: false }
       relayed.push(relay)
       const ended = new AbortController()
@@ -210,6 +221,12 @@ export default async function drive(kit) {
     note(
       `A chat host at ${hostOrigin} framed the shell from resources/read, served by ${sandboxOrigin} under ${policy}; the view offered inline and fullscreen, and execute createDeck showed the new deck ${deck}.`,
     )
+
+    await expect.poll(() => retryAttempts.length, { timeout: 20_000 }).toBe(4)
+    const retryGaps = retryAttempts.slice(1).map((time, index) => time - retryAttempts[index])
+    for (const [index, minimum] of [2_000, 4_000, 8_000].entries())
+      expect(retryGaps[index]).toBeGreaterThanOrEqual(minimum)
+    note(`Three injected MCP tool errors backed off before recovery, with gaps of ${retryGaps.join(", ")} ms.`)
 
     const slide = await view.locator("[data-view-slide]").getAttribute("data-view-slide")
     const built = await execute(agent, { deck, script: slideScript(slide) })
