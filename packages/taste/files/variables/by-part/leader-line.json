@@ -5,5 +5,6 @@
   "part.leader-line.photo.weight": "{stroke.regular}",
   "part.leader-line.photo.cap": 1.5,
   "part.leader-line.photo.haloCap": 3,
-  "part.leader-line.photo.haloWeight": 6
+  "part.leader-line.photo.haloWeight": 6,
+  "part.leader-line.photo.arrowHaloWeight": 4
 }

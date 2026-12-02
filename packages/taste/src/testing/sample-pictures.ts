@@ -1,6 +1,10 @@
 export const sampleHost = "images.verify.test"
 
 export const samplePictures = {
+  "orbital-oblique.png": "f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a637d8",
+  "orbital-axial.png": "e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802eb108",
+  "coastal-canopy.png": "4b4d9f35db2c3141e075041b460a7aa61c1fdf1d9c63684f0438f8a02042738e",
+  "coastal-temperature.png": "bcd1ac5dda2e9db2f1d0f420df74379e978f247cf1b4ef8fdcc7a8059de0308b",
   "rotterdam-ship-at-night.jpg": "8c70d2ffe20c8acb9f0b9ec5c89769e8b4218ad4daa7bf1958a753ca85d33abf",
   "hamburg-terminal-at-night.jpg": "60c3df6cab2a8821d3433c6e66945f3e8c207a373410a3ccba292826a4763119",
   "koper-container-ship.jpg": "320a548440c65ba05d229f4cfcf81e9a3c6ab0cbeba9365c620fd46bef003518",

@@ -196,5 +196,33 @@
     "source": "https://commons.wikimedia.org/wiki/File:2016_in_Zeebrugge_terminal_tractor_with_semi-trailer.jpg",
     "author": "Spielvogel / Wikimedia Commons (resized)",
     "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "file": "coastal-temperature.png",
+    "source": "https://doi.org/10.1371/journal.pone.0350611.g002",
+    "author": "Deirdre M. O’Shea et al.",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "changes": "map cropped from panel A and legend typeset again"
+  },
+  {
+    "file": "coastal-canopy.png",
+    "source": "https://doi.org/10.1371/journal.pone.0350611.g002",
+    "author": "Deirdre M. O’Shea et al.",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "changes": "map cropped from panel B and legend typeset again"
+  },
+  {
+    "file": "orbital-oblique.png",
+    "source": "https://doi.org/10.1371/journal.pone.0119589.g001",
+    "author": "Victor Bong-Hang Shyu et al.",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "changes": "Fig. 1A cropped to remove orientation text and logos, burnt-in arrows removed to place editable arrows on the retained landmarks"
+  },
+  {
+    "file": "orbital-axial.png",
+    "source": "https://doi.org/10.1371/journal.pone.0119589.g001",
+    "author": "Victor Bong-Hang Shyu et al.",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "changes": "Fig. 1C cropped and resampled, burnt-in arrows removed to place editable arrows on the retained landmarks, original 517 px scale bar removed and redrawn from the published 30 mm label"
   }
 ]

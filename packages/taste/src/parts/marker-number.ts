@@ -6,7 +6,13 @@ export const markerNumber = definePart({
   name: "marker-number",
   group: "annotation",
   tier: "simple",
-  props: { name: text("Marker"), number: whole(1, 99), size: choice(["regular", "large"], "regular"), emphasis },
+  props: {
+    name: text("Marker"),
+    number: whole(1, 99),
+    letter: choice(["", ..."ABCDEFabcdRL"], ""),
+    size: choice(["regular", "large"], "regular"),
+    emphasis,
+  },
   variants: emphases,
   settings: {
     sizes: { regular: "{part.marker-number.size}", large: "{part.marker-number.size.large}" },
@@ -15,10 +21,10 @@ export const markerNumber = definePart({
     fills: { default: "text", emphasised: "accent1", muted: "background2" },
     inks: { default: "background", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, number, size, emphasis }, { sizes, numbers, radius, fills, inks }) => {
+  build: ({ name, number, letter, size, emphasis }, { sizes, numbers, radius, fills, inks }) => {
     const side = sizes[size]
     const layer = textLayer(
-      { name, text: String(number), emphasis: "default", align: "center" },
+      { name, text: letter || String(number), emphasis: "default", align: "center" },
       { ...numbers[size], color: { var: inks[emphasis] }, figures: "tabular", alignV: "center" },
     )
     const { props } = layer

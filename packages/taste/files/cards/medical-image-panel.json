@@ -1,0 +1,134 @@
+{
+  "name": "medical-image-panel",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show related clinical images and point out the finding with panel labels, a shared caption and calibrated spatial scale where size matters.",
+  "references": [
+    {
+      "title": "Diagnostic error and bias in the department of radiology, Insights into Imaging, Fig 1",
+      "url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-023-01521-7/MediaObjects/13244_2023_1521_Fig1_HTML.png",
+      "what was measured": "Measured imaging-only top row. At 685 px total width, vertical panel boundaries are around x=0, 212, 473 and 685 px. Narrowest of the three widths is about 212 px, widest about 261 px, balance ≈81%. The CT arrow is identified in the caption.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Diagnostic error and bias in the department of radiology, Insights into Imaging, Fig 8",
+      "url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-023-01521-7/MediaObjects/13244_2023_1521_Fig8_HTML.png",
+      "what was measured": "Measured sagittal views in the single image row. At 685 px total width, panel breaks are x≈229 and 442 px. Widths about 229, 213 and 243 px, balance ≈87.7%.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Errors, discrepancies and underlying bias in radiology, Insights into Imaging, Fig 3",
+      "url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-021-00986-8/MediaObjects/13244_2021_986_Fig3_HTML.jpg",
+      "what was measured": "Measured comparison views a and b at the top of the figure. The cropped image row spans x≈111–592 px, with the shared seam around x=329 px. Widths about 218 and 263 px, balance ≈82.9%.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "3D-Assisted Quantitative Assessment of Orbital Volume, PLOS One, Fig 1",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0119589.g001",
+      "what was measured": "Panels A and B have image widths of about 1744 px each, x≈10–1753 and x≈1767–3510 in the 3524 px original, balance ≈100%. Panel C contains an in-plane white bar and the article specifies its 3 cm length.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "medical-image-panel-finding",
+      "rule": "Can the shared caption be understood without the rest of the deck: what the images show and what finding connects them?",
+      "source": {
+        "id": "W4-EFS-EURORAD-CAPTIONS",
+        "section": "Figure captions, p. 12, opening paragraph and Dos (\"Explain the entire figure in the caption\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-views",
+      "rule": "Does the caption give each image's modality and plane, and the sequence or contrast phase where it applies?",
+      "source": {
+        "id": "W4R-D-RSNA-LEGENDS",
+        "section": "Guidelines for still images, CT Images Format and MR Images Format, p. 1"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-caption-map",
+      "rule": "Is each image marked with its own letter, and does the caption refer to each image by that same letter?",
+      "source": {
+        "id": "W4-EFS-EURORAD-CAPTIONS",
+        "section": "Figure captions, p. 12, Dos (panels \"marked with a lowercase letter\" and addressed \"using the same lowercase letters\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-marks",
+      "rule": "Are the arrows, arrowheads or other marks clearly visible against the image, and does the caption say what each kind of mark points to?",
+      "source": {
+        "id": "W4-EFS-EURORAD-CAPTIONS",
+        "section": "Figure captions, p. 12, Dos (\"Address and explain any symbols/visual aids\"; \"clearly visible and of appropriate size\") and Example 2"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-scale",
+      "rule": "Where the reader must judge size, does a clearly visible scale bar carry its length on or beside the image?",
+      "source": {
+        "id": "W4-EFS-PLOS-IMAGE-SCALE",
+        "section": "2. Include a clearly labeled scale bar (\"Scale bars and labels should be clearly visible\"; \"Annotate scale bar dimensions on the image\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-laterality",
+      "rule": "Where the side of the body matters to the finding, can the reader tell right from left, from a side marker on the image or from the caption?",
+      "source": {
+        "id": "W4R-D-RSNA-LEGENDS",
+        "section": "Mammography Images Format (\"Include laterality\"), p. 3; movie clips (\"indicate which breast (right or left) is shown\"), p. 4"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "medical-image-panel-identifiers",
+      "rule": "Are the images free of patient identifiers, institution names and equipment vendor logos?",
+      "source": {
+        "id": "W4R-D-RSNA-CASES",
+        "section": "Images/Videos – Attaching/Uploading, p. 3 (\"should not include any identifying information regarding the patient, submitting institution, and equipment vendors\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1000 × 510 px (estimate)",
+      "expected": "Two images in two 474 px slots with a 24 px gutter and 28 px insets, images up to 374 px tall. The shared caption at 24 px gets two lines (60 px) at 944 px: the RSNA-style caption Sagittal T1-weighted (a) and T2-weighted fat-suppressed (b) MRI of the lumbar spine show linear low signal under the endplates (arrows). measures 1526 px in Geist. Height 28 + 374 + 16 + 60 + 28 = 506 px. Fit the whole stated field of view inside each slot. Refuse a smaller box and name the 1000 × 510 px minimum; with one image use annotated picture instead."
+    },
+    {
+      "case": "Two images",
+      "expected": "Pair the related views, letter them a and b, and state in the caption how they differ (plane, sequence or phase). Keep the anatomy needed for the comparison. Use the target journal's letter case when one is supplied."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Four views: one row of four 388 px slots on 16:9 (1680 − 56 insets − 72 gutters, ÷ 4), or two rows of 262 px images. Three in a row on 4:3 (380 px slots). Five or more: split into two slides that repeat the finding in each caption."
+    },
+    {
+      "case": "Long modality or finding labels",
+      "expected": "Keep only the letter on the image. Put the full plane, sequence and phase in that letter's caption entry, and break the caption by letter if it runs past two lines."
+    },
+    {
+      "case": "Missing calibration or metadata",
+      "expected": "A physical scale bar needs trustworthy in-plane calibration, corrected for the crop and the display scaling. DICOM PS3.3 C.7.6.2 defines Pixel Spacing as the physical distance in the patient between pixel centres, in mm. Jambor et al. note that clinical software may not offer scale bars. When size is the point, refuse and ask for calibrated pixel spacing; otherwise show the image with the size stated in the caption, or say that the scale is unavailable. Ask for any missing plane, sequence or side that the reading depends on."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse images that carry patient, institution or vendor identifiers, images without permission to reuse, and more views than fit the placed box. Remove the identifiers first, or split across slides with the finding repeated in each caption, or use a calibrated source image when physical size is the point."
+    }
+  ],
+  "measures": [
+    {
+      "id": "medical-image-panel-matched-widths",
+      "what": "Width balance within a row of comparable clinical views",
+      "how": "Within each row of two or more comparable views, divide the smallest displayed image-box width by the largest. Exclude non-image columns, gaps, scale legends and full-row overview images. Report the median percent across qualifying rows.",
+      "min": 81,
+      "max": 100,
+      "unit": "%",
+      "basis": "Measured, no published source. One comparable row in each of four CC BY 4.0 figures, rechecked: 212/261 = 81%, 213/243 = 87.7%, 218/263 = 82.9%, 1744/1744 = 100%. This is a display balance measure, independent of clinical scale."
+    }
+  ]
+}
