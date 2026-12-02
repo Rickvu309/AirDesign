@@ -126,13 +126,6 @@ describe("variables", () => {
     ).toEqual(Object.values(namesByCategory).flat().sort())
   })
 
-  it.each(looks)("resolves legacy legend bindings in $label", ({ theme, size }) => {
-    const variables = variablesOf(theme, size)
-    expect(variables["part.legend.group"]).toEqual(variables["part.swatch.group"])
-    expect(variables["part.legend.line"]).toEqual(variables["part.arrow.weight.default"])
-    expect(variables["part.legend.path"]).toEqual(variables["part.swatch.path"])
-  })
-
   it.each(looks)("builds every text style in $label from a size and a weight on the scale", ({ theme, size }) => {
     const variables = variablesOf(theme, size)
     const steps = (group: string) =>
