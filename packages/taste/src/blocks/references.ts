@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, keysOf, list, text, whole, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, list, text, whole, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const limits = counts({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
@@ -12,7 +12,7 @@ export const references = defineBlock({
   guidance:
     "List works in the order they are first cited. Match the Arabic numbers used in the deck. Use a consistent citation format for each source type and give enough detail to find each work. For journal articles give authors, title, journal, date, volume and pages or article number. Start a continuation at its first citation number. Flag an unidentified work for confirmation.",
   layout: "sequence",
-  minimum: blockRules({ w: 920, h: 240 }),
+  minimum: { w: "{sizing.references.minimum.w}", h: "{sizing.references.minimum.h}" },
   props: {
     startAt: whole(1, limits.lastNumber),
     entries: list(

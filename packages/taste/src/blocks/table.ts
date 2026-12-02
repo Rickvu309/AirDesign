@@ -197,7 +197,7 @@ const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, fl
 
 type Space = 0 | `{${string}}`
 type Padding = { readonly t: Space; readonly r: Space; readonly b: Space; readonly l: Space }
-export type Column = { readonly fr: number } | "hug"
+export type Column = { readonly fr: number | `{${string}}` } | "hug"
 
 export const gridOf =
   (columns: readonly Column[], gap: Space, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>

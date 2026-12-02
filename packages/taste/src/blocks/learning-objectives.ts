@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 6, inputLimit: 20 })
@@ -12,7 +12,7 @@ export const learningObjectives = defineBlock({
   guidance:
     "Name the learners and when they will achieve the outcomes in the heading. Start each objective with an observable action verb. State the tool or conditions and how well learners must perform when those details matter. Give two to six distinct objectives in the same grammatical form, up to two lines each.",
   layout: "sequence",
-  minimum: blockRules({ w: 850, h: 360 }),
+  minimum: { w: "{sizing.learningObjectives.minimum.w}", h: "{sizing.learningObjectives.minimum.h}" },
   advice:
     "Rewrite the objectives as short learner actions or give the next lesson or phase a separate slide. Use agenda for session topics.",
   props: {

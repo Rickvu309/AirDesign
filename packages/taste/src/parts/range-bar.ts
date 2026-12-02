@@ -1,4 +1,5 @@
-import { blockRules, choice, emphasis, emphases, text } from "../block-props.js"
+import settings from "../../files/variables/by-part/range-bar.json" with { type: "json" }
+import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
 export const rangeBar = definePart({
@@ -22,7 +23,7 @@ export const rangeBar = definePart({
       muted: { color: "text", opacity: "{part.range-bar.tint.muted}" },
     },
     behind: "background",
-    fade: blockRules({ from: 0.5 }).from,
+    fade: settings["part.range-bar.fade.start"],
   },
   build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }) => ({
     type: "frame",

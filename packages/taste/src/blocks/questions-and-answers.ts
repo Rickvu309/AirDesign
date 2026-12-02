@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 5 }), answerWords: 30, questions: 1, answers: 2 })
+const rules = counts({ fewest: 2, most: 5, answerWords: 30 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Pair = Item<"question" | "answer">
@@ -39,7 +39,7 @@ export const questionsAndAnswers = defineBlock({
   guidance:
     'Give two to five questions on one topic, each in the audience\'s own words, with its answer beside it. Open each answer with the answer itself, such as yes, no, a number or a short claim, then at most one reason, in two lines or fewer. Name the topic, or leave topic "" where the slide title names it. An open question belongs in the question block or decisions-needed; ideas written as made-up questions belong in text-columns or a list.',
   layout: "grid",
-  minimum: blockRules({ w: 800 }),
+  minimum: { w: "{sizing.questionsAndAnswers.minimum.w}" },
   props: {
     topic: text(
       "Moving support to Porto: what the team will ask",
@@ -114,7 +114,10 @@ export const questionsAndAnswers = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: {
               mode: "grid",
-              columns: [{ fr: rules.questions }, { fr: rules.answers }],
+              columns: [
+                { fr: "{layout.region.questionsAndAnswers.questionShare}" },
+                { fr: "{layout.region.questionsAndAnswers.answerShare}" },
+              ],
               rows: questions.map(() => "hug" as const),
               gap: "{gap.section}",
               padding: flat,

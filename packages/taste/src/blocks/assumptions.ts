@@ -1,13 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { ratedRows } from "./rated-rows.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 2, most: 8, words: 20 }),
-  claimShare: 0.6,
-  valueShare: 0.17,
-  levelShare: 0.23,
-})
+const rules = counts({ fewest: 2, most: 8, words: 20 })
 const levels = ["High", "Medium", "Low"] as const
 
 type Assumption = Item<"assumption" | "value" | "confidence">
@@ -48,7 +43,7 @@ export const assumptions = defineBlock({
   guidance:
     'Give two to eight assumptions, each one short statement of what is taken as true, its value with the unit where it is a number, and a confidence of High, Medium or Low. Leave a value "" where the assumption has no number. Say what each level means in key, and who set the assumptions and from what in basis.',
   layout: "grid",
-  minimum: blockRules({ w: 1000 }),
+  minimum: { w: "{sizing.assumptions.minimum.w}" },
   props: {
     assumptions: items(
       ["assumption", "value", "confidence"],
@@ -75,7 +70,11 @@ export const assumptions = defineBlock({
     ratedRows(kit, {
       root: "Assumptions",
       heads: ["Assumption", "Value", "Confidence"],
-      columns: [{ fr: rules.claimShare }, { fr: rules.valueShare }, { fr: rules.levelShare }],
+      columns: [
+        { fr: "{layout.region.assumptions.claimShare}" },
+        { fr: "{layout.region.assumptions.valueShare}" },
+        { fr: "{layout.region.assumptions.levelShare}" },
+      ],
       rows: checked(given).map(({ assumption, value, confidence }, at) => ({
         claim: assumption,
         detail: value,

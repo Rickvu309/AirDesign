@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 6, quoteWords: 33 }), names: 2, quotes: 5 })
+const rules = counts({ fewest: 2, most: 6, quoteWords: 33 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Theme = Item<"theme" | "quote" | "by", "raised">
@@ -42,7 +42,7 @@ export const themes = defineBlock({
   guidance:
     "Give three or four themes, six at most, the most often raised first. Name each theme as a finding about what people believe, do or need, never a topic. Back each with a quote of about thirty words or fewer, edited to the passage that makes the point and attributed to a role or group, and with how many raised it, such as 9 of 18 managers. A theme with no quote shows the count alone.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.themes.minimum.w}" },
   props: {
     themes: items(
       ["theme", "quote", "by"],
@@ -123,7 +123,7 @@ export const themes = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "grid",
-          columns: [{ fr: rules.names }, { fr: rules.quotes }],
+          columns: [{ fr: "{layout.region.themes.nameShare}" }, { fr: "{layout.region.themes.quoteShare}" }],
           rows: given.map(() => "hug" as const),
           gap: "{gap.section}",
           padding: flat,

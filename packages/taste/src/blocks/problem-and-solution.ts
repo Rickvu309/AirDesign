@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -82,7 +82,7 @@ export const problemAndSolution = defineBlock({
   guidance:
     "Give each problem with specifics (who, how much, how often) and the solution that answers it, one pair a row. Use arrow for a move from today to the answer, none for findings set against recommendations.",
   layout: "grid",
-  minimum: blockRules({ w: 1160 }),
+  minimum: { w: "{sizing.problemAndSolution.minimum.w}" },
   props: {
     problem: filled("The problem"),
     solution: filled("Our solution"),

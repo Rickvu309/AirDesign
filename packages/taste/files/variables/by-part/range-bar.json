@@ -1,4 +1,5 @@
 {
+  "part.range-bar.fade.start": 0.5,
   "part.range-bar.gap": "{space.050}",
   "part.range-bar.radius": "{radius.small}",
   "part.range-bar.tint": "{opacity.300}",

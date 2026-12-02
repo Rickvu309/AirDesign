@@ -1,8 +1,7 @@
-import { blockRules, choice, emphasis, emphases, fraction, text } from "../block-props.js"
+import settings from "../../files/variables/by-part/target-mark.json" with { type: "json" }
+import { choice, emphasis, emphases, fraction, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { pointOn } from "./slice.js"
-
-const rules = blockRules({ reach: 0.06 })
 
 export const targetMark = definePart({
   name: "target-mark",
@@ -19,9 +18,10 @@ export const targetMark = definePart({
   settings: {
     weight: "{part.target-mark.weight}",
     halo: "{part.target-mark.halo}",
+    reach: settings["part.target-mark.radial.reach"],
     colors: { mark: "text", halo: "background" },
   },
-  build: ({ name, orientation, at, hole }, { weight, halo, colors }) =>
+  build: ({ name, orientation, at, hole }, { weight, halo, reach, colors }) =>
     orientation === "radial"
       ? {
           type: "shape",
@@ -29,7 +29,7 @@ export const targetMark = definePart({
           props: {
             geometry: {
               kind: "path",
-              d: `M${pointOn("half", at, hole - rules.reach)} L${pointOn("half", at, 1 + rules.reach)}`,
+              d: `M${pointOn("half", at, hole - reach)} L${pointOn("half", at, 1 + reach)}`,
             },
             sizing: { w: "fill", h: "fill" },
             fills: [],

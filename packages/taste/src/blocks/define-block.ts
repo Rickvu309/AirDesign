@@ -4,7 +4,8 @@ import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from 
 import type { Kit } from "../parts/define-part.js"
 import type { Need } from "./needs.js"
 
-export type Minimum = { readonly w: number; readonly h?: number }
+type Measure = number | `{${string}}`
+export type Minimum = { readonly w: Measure; readonly h?: Measure }
 export type Room = Partial<Pick<Props["box"], "w" | "h">>
 export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly variables: Variables }
 

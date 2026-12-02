@@ -1,4 +1,4 @@
-import { blockRules, text } from "../block-props.js"
+import { text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const statement = defineBlock({
@@ -7,7 +7,7 @@ export const statement = defineBlock({
   purpose: "Feature one message.",
   guidance: "Leave the lead or support empty to drop it.",
   layout: "sequence",
-  minimum: blockRules({ w: 664 }),
+  minimum: { w: "{sizing.statement.minimum.w}" },
   props: {
     kicker: text("The ask"),
     statement: text("We need $14M to open 40 stores in Benelux by the end of Q3 2027"),

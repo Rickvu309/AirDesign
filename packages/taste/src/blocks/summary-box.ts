@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
 
@@ -12,7 +12,7 @@ export const summaryBox = defineBlock({
   guidance:
     "Give a heading that states the main finding. Use two to five short points of up to 20 words each. Give the context, the evidence for the finding, and the action or decision sought. Combine context and evidence when there are two points. Put extended evidence on a separate slide.",
   layout: "grid",
-  minimum: blockRules({ w: 920, h: 380 }),
+  minimum: { w: "{sizing.summaryBox.minimum.w}", h: "{sizing.summaryBox.minimum.h}" },
   props: {
     title: filled("Approvals delay stock transfers"),
     points: list(

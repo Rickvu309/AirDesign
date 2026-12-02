@@ -1,13 +1,10 @@
-import { BlockPropertyError, blockRules, choice, filled, items, keysOf, type Item, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
-import { gridOf, none, ruledRows, shared } from "./table.js"
+import { gridOf, none, ruledRows } from "./table.js"
 
-const limit = blockRules({
-  ...counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 }),
-  termShare: 0.26,
-})
+const limit = counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 })
 const split = "Split longer lists alphabetically across glossary blocks."
 const refuse = (note: string): never => {
   throw new BlockPropertyError("entries", `glossary: ${note} ${split}`)
@@ -36,12 +33,16 @@ function columnOf(
   keys: readonly string[],
   terse: boolean,
 ): LayoutFrame {
-  const grid = gridOf(shared([limit.termShare, 1 - limit.termShare]), "{gap.related}", (kind) => ({
-    t: kind === "head" ? 0 : terse ? "{space.100}" : "{space.200}",
-    b: terse ? "{space.100}" : "{space.150}",
-    l: 0,
-    r: 0,
-  }))
+  const grid = gridOf(
+    [{ fr: "{layout.region.glossary.termShare}" }, { fr: "{layout.region.glossary.meaningShare}" }],
+    "{gap.related}",
+    (kind) => ({
+      t: kind === "head" ? 0 : terse ? "{space.100}" : "{space.200}",
+      b: terse ? "{space.100}" : "{space.150}",
+      l: 0,
+      r: 0,
+    }),
+  )
   return {
     type: "frame",
     name,
@@ -76,7 +77,7 @@ export const glossary = defineBlock({
   guidance:
     "Give each preferred term and its meaning. The entries sort alphabetically. Include an abbreviation’s expansion in its meaning, and distinguish multiple senses in their term labels. Leave an unapproved meaning empty to mark it pending. The list fits eight short entries or six two-line entries. Use abbreviations for up to sixteen short expansions in two columns, or definition for a single term.",
   layout: "grid",
-  minimum: blockRules({ w: 1216, h: 380 }),
+  minimum: { w: "{sizing.glossary.minimum.w}", h: "{sizing.glossary.minimum.h}" },
   props: {
     title: filled("Delivery terms used in this review"),
     entries: items(

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, list as listOf, text, counts as itemCounts } from "../block-props.js"
+import { BlockPropertyError, choice, list as listOf, text, counts as itemCounts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const counts = itemCounts({ fewest: 2, most: 7 })
@@ -29,7 +29,7 @@ export const list = defineBlock({
   guidance:
     "Two to seven items of similar length that start with different words, under a heading that introduces them. Number them when the order or a stated count is part of the claim. A long item leads with **bold words**. An item's next lines are its sub-points, one level deep.",
   layout: "sequence",
-  minimum: blockRules({ w: 640 }),
+  minimum: { w: "{sizing.list.minimum.w}" },
   props: {
     heading: text("Customers named five frictions in 42 interviews"),
     items: listOf(

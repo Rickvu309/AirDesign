@@ -13,30 +13,43 @@ import {
   measureWith,
   propOf,
   resolveSlide,
+  resolveVariables,
 } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, type Schema, type Swap } from "../block-props.js"
+import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
-import { variablesOf } from "../variables.js"
+import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
-import type { Laid, Room } from "./define-block.js"
+import type { Laid, Minimum, Room } from "./define-block.js"
 import { type Need, needs } from "./needs.js"
 
 const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
 )
 
-export function blocks() {
+const defaults = resolveVariables([baseVariables]).variables
+
+function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
+  const pixels = (value: Minimum["w"]) => {
+    if (typeof value === "number") return value
+    const named = variables[value.slice(1, -1)]
+    if (typeof named !== "number") throw new Error(`Minimum box ${value} needs a number`)
+    return named
+  }
+  return { w: pixels(w), ...(h === undefined ? {} : { h: pixels(h) }) }
+}
+
+export function blocks(variables: Variables = defaults) {
   return definitions.map(({ name, need, purpose, layout, fills, minimum, minimumOf, forms, props, variants }) => ({
     name,
     need,
     purpose,
     layout,
     ...(fills === undefined ? {} : { fills }),
-    minimum,
-    forms: forms.map((form) => ({ form, minimum: minimumOf(form) })),
+    minimum: resolvedMinimum(minimum, variables),
+    forms: forms.map((form) => ({ form, minimum: resolvedMinimum(minimumOf(form), variables) })),
     props: Object.fromEntries(
       Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
     ),
@@ -53,7 +66,7 @@ export function blockGuide(name: string) {
   const sizing = typeof rawSizing === "object" ? rawSizing : undefined
   const measure = (value: number | string | undefined) =>
     typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
-  const { w: least, h: lowest } = definition.minimum
+  const { w: least, h: lowest } = resolvedMinimum(definition.minimum, defaults)
   const minimum = `Width ${String(least)} px${lowest === undefined ? "" : `, height ${String(lowest)} px`}.`
   const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
   const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
@@ -232,12 +245,12 @@ function drawing(definition: Definition, raw: unknown, deck: Deck) {
   return (form: string): TreeNode => {
     const { frame, props } = definition.build(raw, kit, form)
     const advice = definition.bodyWidthAdvice
-    const sizing = frame.props?.sizing
-    if (advice !== undefined && typeof sizing === "object" && typeof sizing.minW === "number") {
+    const tree = resolvedTree(definition.name, frame, deck)
+    const sizing = (tree.props as Settable).sizing
+    if (advice !== undefined && sizing?.minW !== undefined) {
       const width = Number(variablesOf(deck.theme, deck.size)["layout.region.body.w"])
       if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
     }
-    const tree = resolvedTree(definition.name, frame, deck)
     const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
     return { ...tree, props: { ...(tree.props as Settable), origin } }
   }
@@ -246,7 +259,6 @@ function drawing(definition: Definition, raw: unknown, deck: Deck) {
 type Measured = Laid & { readonly fault: string | undefined }
 type Choice = { readonly tree: TreeNode; readonly laid?: Measured }
 
-const search = blockRules({ widthStep: 8 })
 const px = (value: number) => `${String(Math.ceil(value))} px`
 
 function layerName(fold: Doom, id: NodeId): string {
@@ -333,14 +345,15 @@ function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode,
   }
 }
 
-function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number, widest: number) {
+function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number, widest: number, step: number) {
   const fits = (w: number) => {
     const { laid } = choose({ ...room, w })
     return laid !== undefined && laid.fault === undefined
   }
   if (from >= widest || !fits(widest)) return undefined
   let [short, enough] = [from, widest]
-  while (enough - short > search.widthStep) {
+  const stopAt = Math.max(1, step)
+  while (enough - short > stopAt) {
     const middle = Math.round((short + enough) / 2)
     if (fits(middle)) enough = middle
     else short = middle
@@ -352,7 +365,8 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
   const choose = chooser(definition, draw, deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
-  if ((room.w ?? Infinity) < width && width > definition.minimum.w)
+  const variables = variablesOf(deck.theme, deck.size)
+  if ((room.w ?? Infinity) < width && width > resolvedMinimum(definition.minimum, variables).w)
     throw new BlockPropertyError(
       "box.w",
       `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
@@ -367,7 +381,7 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
     )
   if (laid.fault !== undefined) {
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
-    const wider = widthThatFits(choose, room, at, limitOf(definition.fills, laid.variables).w)
+    const wider = widthThatFits(choose, room, at, limit.w, Number(variables["sizing.blockFit.widthStep"]))
     const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
       ? "Use shorter text or fewer items"
       : "Use shorter text"

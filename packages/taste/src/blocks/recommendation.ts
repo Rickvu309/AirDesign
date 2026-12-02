@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, list, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -55,7 +55,10 @@ export const recommendation = defineBlock({
   guidance:
     "Say what to do in one sentence of 6 to 20 words, then two to four reasons that each support it. Add a short status, such as Decision needed by 14 March, only when a date or owner matters.",
   layout: "sequence",
-  minimum: { beside: blockRules({ w: 1248 }), beneath: blockRules({ w: 960 }) },
+  minimum: {
+    beside: { w: "{sizing.recommendation.minimum.beside.w}" },
+    beneath: { w: "{sizing.recommendation.minimum.beneath.w}" },
+  },
   props: {
     title: filled("Recommendation"),
     statement: text("Consolidate our three regional warehouses into one Midlands hub by mid-2027"),
