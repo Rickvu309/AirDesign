@@ -7,8 +7,16 @@ export const stepLine = definePart({
   tier: "simple",
   props: { name: text("Step line"), emphasis },
   variants: emphases,
-  settings: { weight: "{part.step-line.weight}", color: "text", faded: "{part.step-line.faded}" },
-  build: ({ name }, { weight, color, faded }) => ({
+  settings: {
+    weight: "{part.step-line.weight}",
+    colors: { default: { var: "text" }, emphasised: "{part.step-line.color.emphasised}", muted: { var: "text" } },
+    opacities: {
+      default: "{part.step-line.faded}",
+      emphasised: "{part.step-line.opacity.emphasised}",
+      muted: "{part.step-line.faded.muted}",
+    },
+  },
+  build: ({ name, emphasis }, { weight, colors, opacities }) => ({
     type: "shape",
     name,
     props: {
@@ -16,8 +24,8 @@ export const stepLine = definePart({
       box: { x: 0, y: 0, w: weight, h: weight, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fill", h: "fixed" },
       radius: 0,
-      fills: [{ kind: "solid", color: { var: color } }],
-      opacity: faded,
+      fills: [{ kind: "solid", color: colors[emphasis] }],
+      opacity: opacities[emphasis],
     },
   }),
 })

@@ -1,4 +1,7 @@
 {
   "part.step-line.weight": "{sizing.rule}",
-  "part.step-line.faded": "{opacity.400}"
+  "part.step-line.faded": "{opacity.400}",
+  "part.step-line.faded.muted": "{opacity.200}",
+  "part.step-line.color.emphasised": "{color.series.1}",
+  "part.step-line.opacity.emphasised": 1
 }
