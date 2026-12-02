@@ -2,7 +2,7 @@ import { propOf, strokeDash } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
-import { bottom, centre, drawn, middle, right } from "./testing/drawn-chart.js"
+import { bottom, centre, drawn, middle, right, type Box } from "./testing/drawn-chart.js"
 import { layersOf } from "./testing/layers.js"
 import { refusal } from "./testing/refusal.js"
 
@@ -68,8 +68,16 @@ describe("sankey", () => {
 })
 
 describe("radar", () => {
-  it("uses the line key when profile names crowd the spoke labels", () => {
-    const chart = drawn("radar", {})
+  it("uses the line key when the only separated segments crowd the spoke labels", () => {
+    const chart = drawn("radar", {
+      title: "Scores",
+      subtitle: "",
+      criteria: ["A", "B", "C", "D", "E", "F"],
+      profiles: [
+        ["North", [null, null, null, null, 100, 100]],
+        ["South", [64, 64, 64, 64, 64, 64]],
+      ],
+    })
     expect(chart.has("Key")).toBe(true)
     expect(chart.text("Key: North").chars).toBe("North")
     expect(chart.text("Key: South").chars).toBe("South")
@@ -87,6 +95,57 @@ describe("radar", () => {
     expect(chart.has("Series: South")).toBe(false)
     expect(chart.has("Leader: North")).toBe(false)
     expect(chart.has("Leader: South")).toBe(false)
+  })
+
+  it.each(styles.map(({ id }) => id))("names both profiles beside the clearest segment in %s", (style) => {
+    const chart = drawn("radar", {}, style)
+    const criteria = ["Appointment access", "Intake", "Assessment", "Follow-up", "Referral closure", "Discharge"]
+    const distanceToBox = (x: number, y: number, box: Box) =>
+      Math.hypot(Math.max(0, box.x - x, x - right(box)), Math.max(0, box.y - y, y - bottom(box)))
+    const distanceToLine = (from: Box, to: Box, label: Box) =>
+      Math.min(
+        ...Array.from({ length: 101 }, (_, sample) =>
+          distanceToBox(
+            centre(from) + ((centre(to) - centre(from)) * sample) / 100,
+            middle(from) + ((middle(to) - middle(from)) * sample) / 100,
+            label,
+          ),
+        ),
+      )
+    expect(chart.has("Key")).toBe(false)
+    for (const [name, other, direction] of [
+      ["North", "South", 1],
+      ["South", "North", -1],
+    ] as const) {
+      const label = chart.at(`Series: ${name}`)
+      expect(chart.text(`Series: ${name}`).chars).toBe(name)
+      expect(chart.has(`Leader: ${name}`)).toBe(false)
+      const start = chart.at(`Point: ${name} Follow-up`)
+      const end = chart.at(`Point: ${name} Referral closure`)
+      const x = (centre(start) + centre(end)) / 2
+      const y = (middle(start) + middle(end)) / 2
+      const across = middle(end) - middle(start)
+      const down = centre(start) - centre(end)
+      expect(direction * ((centre(label) - x) * across + (middle(label) - y) * down)).toBeGreaterThan(0)
+      expect(distanceToLine(start, end, label)).toBeLessThan(label.h)
+      for (const [at, criterion] of criteria.entries()) {
+        const spokeName = `Criterion: ${criterion} label`
+        const outer = chart.at(spokeName)
+        const padding = chart.text(spokeName).padding
+        const spoke = {
+          x: outer.x + (padding?.l ?? 0),
+          y: outer.y + (padding?.t ?? 0),
+          w: outer.w - (padding?.l ?? 0) - (padding?.r ?? 0),
+          h: outer.h - (padding?.t ?? 0) - (padding?.b ?? 0),
+        }
+        const dx = Math.max(0, spoke.x - right(label), label.x - right(spoke))
+        const dy = Math.max(0, spoke.y - bottom(label), label.y - bottom(spoke))
+        expect(Math.hypot(dx, dy), criterion).toBeGreaterThanOrEqual(2 * Math.max(label.h, spoke.h))
+        const from = chart.at(`Point: ${other} ${criterion}`)
+        const to = chart.at(`Point: ${other} ${criteria[(at + 1) % criteria.length]!}`)
+        expect(distanceToLine(from, to, label), `${other} segment from ${criterion}`).toBeGreaterThanOrEqual(label.h)
+      }
+    }
   })
 
   it("keeps a direct name near its outermost point when the spoke labels are clear", () => {
