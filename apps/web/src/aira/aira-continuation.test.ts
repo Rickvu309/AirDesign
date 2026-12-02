@@ -115,7 +115,12 @@ describe("long Aira requests", () => {
       calls.map(() => ({ text: "x".repeat(30_000) })),
     )
     const added = [correction]
-    await asking(airaChat(deck), asked, link, { added: () => added.shift() })
+    await asking(airaChat(deck), asked, link, {
+      added: () => {
+        const text = added.shift()
+        return text === undefined ? undefined : { text }
+      },
+    })
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toEqual({ role: "user", content: asked })
     expect(last).toContainEqual({

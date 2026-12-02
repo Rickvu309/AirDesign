@@ -1,3 +1,6 @@
+import { airaTextCap } from "@airdesign/catalog"
+import { AiraTargetChip } from "@/aira/aira-target-chip"
+import type { AiraTarget } from "@/aira/aira-target"
 import { useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react"
 import { Paperclip } from "lucide-react"
 import { PromptInput, PromptInputButton, PromptInputTextarea } from "@/components/ai-elements/prompt-input"
@@ -13,6 +16,9 @@ const buttonRing = "outline-hidden"
 
 export function AiraComposer({
   plan,
+  target,
+  onRemoveTarget,
+  answering,
   draft,
   working,
   blocked,
@@ -29,6 +35,9 @@ export function AiraComposer({
   onFocusChange,
 }: {
   plan: ReactNode
+  target: AiraTarget | undefined
+  onRemoveTarget: () => void
+  answering: boolean
   draft: string
   working: boolean
   blocked: string | undefined
@@ -46,7 +55,7 @@ export function AiraComposer({
 }) {
   const picker = useRef<HTMLInputElement>(null)
   const waiting = blocked !== undefined
-  const hint = blocked ?? (working ? airaCopy.addToRequest : airaCopy.askAira)
+  const hint = blocked ?? (answering ? airaCopy.answerAira : working ? airaCopy.addToRequest : airaCopy.askAira)
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (composing(event) || event.key !== "Enter" || event.shiftKey) return
     event.preventDefault()
@@ -78,6 +87,11 @@ export function AiraComposer({
             {airaCopy.readingFiles}
           </div>
         ) : null}
+        {target === undefined || answering ? null : (
+          <div className="px-3 pt-2">
+            <AiraTargetChip target={target} onRemove={onRemoveTarget} />
+          </div>
+        )}
         <div
           className={cn("flex min-h-12 cursor-text items-end gap-2 py-2 pr-2 pl-3", waiting && "cursor-not-allowed")}
           onClick={() => field.current?.focus()}
@@ -86,6 +100,7 @@ export function AiraComposer({
             ref={field}
             aria-label={hint}
             placeholder={hint}
+            maxLength={airaTextCap}
             value={draft}
             disabled={waiting}
             data-focus-edge
@@ -130,7 +145,8 @@ export function AiraComposer({
               >
                 <span className="block size-2.5 rounded-xs bg-white" />
               </PromptInputButton>
-            ) : (
+            ) : null}
+            {!working || answering ? (
               <PromptInputButton
                 type="submit"
                 className={cn(
@@ -138,12 +154,12 @@ export function AiraComposer({
                   surfaceShadow,
                   buttonRing,
                 )}
-                aria-label={airaCopy.send}
-                disabled={waiting || reading || (draft.trim() === "" && files.length === 0)}
+                aria-label={answering ? airaCopy.answer : airaCopy.send}
+                disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
               >
                 <EditorIcon name="up" size={16} />
               </PromptInputButton>
-            )}
+            ) : null}
           </span>
         </div>
       </PromptInput>

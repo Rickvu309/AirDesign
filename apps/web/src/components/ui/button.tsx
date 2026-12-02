@@ -31,6 +31,7 @@ const buttonVariants = cva(
         "ghost-line":
           "text-muted-foreground hover:bg-line hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         ghost,
+        "panel-choice": "rounded-[var(--shape-control)] bg-line/60 hover:bg-line",
         stage: cn(
           ghost,
           "text-[var(--white-80)] hover:bg-[var(--stage-hover)] hover:text-[var(--background)] active:translate-y-0",
@@ -61,6 +62,8 @@ const buttonVariants = cva(
         segment: "h-7 rounded-[calc(var(--shape-control)-2px)] px-0 text-[length:var(--type-dense)] leading-ui-tight",
         dense:
           "h-8 gap-1.5 px-3 text-[length:var(--type-dense)] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        "wrap-dense":
+          "h-auto min-h-8 px-2.5 py-1.5 text-left text-[length:var(--type-dense)] leading-snug break-words whitespace-normal active:translate-y-0",
         "dense-dialog":
           "h-9 gap-1.5 px-3 text-[length:var(--type-dense)] leading-ui-tight has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",

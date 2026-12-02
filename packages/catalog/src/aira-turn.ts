@@ -1,5 +1,6 @@
 import { bytesOf } from "@airdesign/doom"
 import { airaPlanTool } from "./aira-plan.js"
+import { airaAskTool } from "./aira-ask.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
@@ -10,6 +11,7 @@ export const airaTextCap = 8000
 export const airaFileCap = 5
 export const airaSourceBytes = 100_000
 export const airaFilenameCap = 160
+export const airaTargetPrefix = "Selected edit target (stable IDs): "
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10
 export const airaScreenshotBytes = 730_000
@@ -96,6 +98,7 @@ export const airaTools: readonly ModelTool[] = [
     input_schema: inlinedSchema(toolInputSchema(tool.op)),
   })),
   airaPlanTool,
+  airaAskTool,
 ]
 
 const toolNames: ReadonlySet<string> = new Set(airaTools.map((tool) => tool.name))
@@ -227,10 +230,12 @@ export function withoutScreenshots(answer: ToolAnswer): ToolAnswer {
   return { ...answer, content }
 }
 
-function added(raw: unknown): TextBlock | undefined {
+function added(raw: unknown, target: boolean): TextBlock | undefined {
   const block = fieldsOf(raw)
-  if (block?.type !== "text" || !named(block, ["type", "text"]) || !personText(block.text)) return undefined
-  return { type: "text", text: block.text }
+  if (block?.type !== "text" || !named(block, ["type", "text"]) || typeof block.text !== "string") return undefined
+  const text = block.text
+  if (target ? !text.startsWith(airaTargetPrefix) || text.length > airaBodyCap : !personText(text)) return undefined
+  return { type: "text", text }
 }
 
 function sourceBlock(raw: unknown): SourceBlock | undefined {
@@ -259,7 +264,7 @@ function asked(raw: unknown, calls: readonly string[], screenshots: boolean): Mo
   if (
     !Array.isArray(content) ||
     content.length < Math.max(1, calls.length) ||
-    content.length > calls.length + airaFileCap + 1
+    content.length > calls.length + airaFileCap + 2
   ) {
     return undefined
   }
@@ -270,12 +275,23 @@ function asked(raw: unknown, calls: readonly string[], screenshots: boolean): Mo
   const bytes = shown.reduce((total, { source }) => total + source.data.length, 0)
   if (shown.length > airaScreenshotCap || bytes > airaScreenshotBytes) return undefined
   const rest = content.slice(calls.length)
-  const more = added(rest.at(-1))
-  const sources = (more === undefined ? rest : rest.slice(0, -1)).map(sourceBlock)
-  if (calls.length === 0 && sources.length === 0) return undefined
+  const trailing = fieldsOf(rest.at(-1))?.text
+  const targetOnly =
+    typeof trailing === "string" &&
+    trailing.startsWith(airaTargetPrefix) &&
+    rest.length > 1 &&
+    fieldsOf(rest.at(-2))?.type !== "text"
+  const more = targetOnly ? undefined : added(rest.at(-1), false)
+  const beforeText = more === undefined ? rest : rest.slice(0, -1)
+  const target = added(beforeText.at(-1), true)
+  const sources = (target === undefined ? beforeText : beforeText.slice(0, -1)).map(sourceBlock)
+  if (calls.length === 0 && sources.length === 0 && (target === undefined || more === undefined)) return undefined
   if (sources.length > airaFileCap || !sources.every((source) => source !== undefined)) return undefined
   if (sourceBytes(sources) > airaSourceBytes) return undefined
-  return { role: "user", content: more === undefined ? [...blocks, ...sources] : [...blocks, ...sources, more] }
+  return {
+    role: "user",
+    content: [...blocks, ...sources, ...(target === undefined ? [] : [target]), ...(more === undefined ? [] : [more])],
+  }
 }
 
 function replied(raw: unknown): (ModelMessage & { readonly role: "assistant" }) | undefined {

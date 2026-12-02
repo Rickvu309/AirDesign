@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { airaMessageCap, airaTextCap, airaTools, readStop, readTurn } from "./aira-turn.js"
 import { airaPlanTool, readAiraPlan } from "./aira-plan.js"
+import { airaAskTool } from "./aira-ask.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 
@@ -50,6 +51,7 @@ describe("Aira's tools", () => {
         input_schema: inlinedSchema(toolInputSchema(tool.op)),
       })),
       airaPlanTool,
+      airaAskTool,
     ])
     expect(JSON.stringify(airaTools)).not.toMatch(/"\$ref"|"\$defs"/)
     expect(airaTools.map((tool) => tool.name)).toEqual([
@@ -61,6 +63,7 @@ describe("Aira's tools", () => {
       "airdesign_stop_run",
       "airdesign_undo_run",
       "airdesign_plan",
+      "airdesign_ask",
     ])
   })
 
@@ -102,6 +105,17 @@ describe("readTurn", () => {
 
   it("reads the person's text as the first turn of a run", () => {
     expect(readTurn({ deck, messages: [ask] })).toEqual({ ok: true, deck, messages: [ask] })
+  })
+
+  it("keeps a full request and the IDs of a large selection", () => {
+    const layers = Array.from({ length: 5_000 }, (_, index) => `bbbbbbbbbbbbbbbb:${String(100_000_000_000 + index)}`)
+    const target = `Selected edit target (stable IDs): ${JSON.stringify({ slides: ["s:3"], layers })}`
+    const content = [
+      { type: "text", text: target },
+      { type: "text", text: "x".repeat(airaTextCap) },
+    ]
+    expect(readTurn({ deck, messages: [{ role: "user", content }] }).ok).toBe(true)
+    refused([{ role: "user", content: [{ type: "text", text: "x".repeat(airaTextCap + 1) }, content[1]] }])
   })
 
   it("reads a run of tool calls, their results, thinking, and the person's next request as sent", () => {

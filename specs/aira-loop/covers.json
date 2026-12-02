@@ -3,25 +3,21 @@
   "covers": [
     {
       "file": "apps/web/src/aira/aira-loop.ts",
-      "names": [
-        "askAira",
-        "retryAira",
-        "converse",
-        "callTool",
-        "stopAsk",
-        "continues",
-        "landedIn",
-        "closeRuns",
-        "changes"
-      ],
-      "digest": "935098c3e79b",
-      "blob": "09715b5630d5cebfc51f15c3f9f58b8b77c8489f"
+      "names": ["askAira", "retryAira", "converse", "stopAsk", "continues", "landedIn"],
+      "digest": "ed0088199ad8",
+      "blob": "b1801b709c4f62e0246cd792acd32c927b8ec6d2"
+    },
+    {
+      "file": "apps/web/src/aira/aira-tool-call.ts",
+      "names": ["callTool", "closeRuns", "changes"],
+      "digest": "dfb31f26339b",
+      "blob": "3f5b4ba839c7dc8772d2a14bb489a0b924c8ac2d"
     },
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "2887446f3f2c",
-      "blob": "26cc56ef5fdf3c70260c320f1f6d27d39b662c6f"
+      "digest": "96f9af773195",
+      "blob": "faa11facd64a61159d5ddfc58f22582f552236bb"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",

@@ -7,6 +7,7 @@ dependencies:
 public:
   - aira-loop.ts
   - aira-panel.tsx
+  - aira-target.ts
   - aira-undo.ts
   - aira-usage.ts
   - usage-load.ts

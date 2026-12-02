@@ -13,7 +13,8 @@ import { type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
-import { Asked } from "@/aira/aira-asked"
+import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
+import { targetKey, type AiraRequest, type AiraTarget } from "@/aira/aira-target"
 import { ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { AiraWelcome } from "@/aira/aira-welcome"
@@ -30,6 +31,8 @@ export type AiraStart = {
   readonly draft?: string
   readonly files?: readonly Attachment[]
   readonly request?: string
+  readonly queued?: readonly QueuedRequest[]
+  readonly target?: AiraTarget
   readonly usage?: () => Promise<UsageLoad>
 }
 
@@ -49,6 +52,8 @@ export function AiraPanel({
   start = {},
   undoneRun = () => undefined,
   onWorking,
+  target: selected,
+  hasSlides = false,
 }: {
   deck: string
   hidden: boolean
@@ -62,6 +67,8 @@ export function AiraPanel({
   start?: AiraStart
   undoneRun?: (run: string) => boolean | undefined
   onWorking?: (working: boolean) => void
+  target?: AiraTarget | undefined
+  hasSlides?: boolean
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(start.draft ?? "")
@@ -71,13 +78,20 @@ export function AiraPanel({
   const [dropping, setDropping] = useState(false)
   const readingFiles = useRef<ReturnType<typeof readAttachments> | null>(null)
   const dragDepth = useRef(0)
-  const [queued, setQueued] = useState<readonly string[]>([])
+  const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
+  const selection = selected ?? start.target
+  const selectedKey = selection === undefined ? undefined : targetKey(selection)
+  const [dismissal, setDismissal] = useState({ key: selectedKey, dismissed: false })
+  if (dismissal.key !== selectedKey) setDismissal({ key: selectedKey, dismissed: false })
+  const target = dismissal.key === selectedKey && dismissal.dismissed ? undefined : selection
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
   const [slow, setSlow] = useState(false)
   const [activity, setActivity] = useState<ReplyActivity>()
   const latest = useRef(chat)
-  const waiting = useRef<string[]>([])
+  const waiting = useRef<readonly QueuedRequest[]>(start.queued ?? [])
+  const queueId = useRef(start.queued?.length ?? 0)
+  const answerer = useRef<{ id: string; resolve: (text: string) => void } | undefined>(undefined)
   const stopper = useRef<AbortController | null>(null)
   const finishing = useRef<Promise<AiraChat | undefined>>(Promise.resolve(undefined))
   const field = useRef<HTMLTextAreaElement>(null)
@@ -89,6 +103,8 @@ export function AiraPanel({
   const latestExchange = last === undefined ? undefined : settledByRuns(last, undoneRun)
   const working = last?.end === "working"
   const busy = working || settling || undoing
+  const lastStep = last?.steps.at(-1)
+  const answering = working && lastStep?.kind === "question" && lastStep.answer === undefined
   useEffect(() => {
     onWorking?.(working)
   }, [working, onWorking])
@@ -151,10 +167,31 @@ export function AiraPanel({
     history.remember(next)
   }
 
-  function takeQueued(): string | undefined {
-    const text = waiting.current.splice(0).join("\n")
-    setQueued([])
-    return text === "" ? undefined : text
+  function showQueue(next: readonly QueuedRequest[]) {
+    waiting.current = next
+    setQueued(next)
+  }
+
+  function takeQueued(id = waiting.current[0]?.id): QueuedRequest | undefined {
+    const request = waiting.current.find((item) => item.id === id)
+    if (request !== undefined) showQueue(waiting.current.filter((item) => item.id !== id))
+    return request
+  }
+
+  function sendQueued(id?: number) {
+    const request = takeQueued(id)
+    if (request === undefined) return
+    toLatest()
+    void run((chat, options) => askAira(chat, request.text, { ...options, target: request.target, pickedUp: true }))
+  }
+
+  function answer(id: string, text: string) {
+    const pending = answerer.current
+    if (pending?.id !== id) return false
+    answerer.current = undefined
+    pending.resolve(text)
+    field.current?.focus()
+    return true
   }
 
   async function run(start: (chat: AiraChat, options: AskOptions) => Promise<AiraChat>) {
@@ -177,6 +214,9 @@ export function AiraPanel({
           setActivity((previous) => airaActivityAfter(previous, { type: "running", id, name }))
       },
       added: takeQueued,
+      question: (id, resolve) => {
+        answerer.current = { id, resolve }
+      },
       after: finishing.current,
       ...(opened === undefined ? {} : { opened: opened() }),
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
@@ -186,6 +226,7 @@ export function AiraPanel({
     if (done.exchanges.at(-1)?.end === "stopped") refreshUsage()
     if (stopper.current !== controller) return
     stopper.current = null
+    answerer.current = undefined
     setSettling(false)
     shown(done)
     const end = done.exchanges.at(-1)?.end
@@ -193,23 +234,23 @@ export function AiraPanel({
       window.location.assign(signInAddress(window.location))
       return
     }
-    const left = takeQueued()
-    if (left === undefined) return
-    if (end === "done") void run((chat, options) => askAira(chat, left, options))
-    else setDraft((now) => (now === "" ? left : `${left}\n${now}`))
+    if (end === "done") sendQueued()
   }
 
-  function ask(said: string, sources: readonly Attachment[] = []) {
+  function ask(said: string, target?: AiraTarget, sources: readonly Attachment[] = []) {
     const text = said.trim()
     if ((text === "" && sources.length === 0) || blocked !== undefined || undoing) return false
     toLatest()
-    if (!working) {
-      void run((chat, options) => askAira(chat, text, options, sources))
+    const question = answerer.current
+    if (question !== undefined && stopper.current?.signal.aborted !== true)
+      return text !== "" && sources.length === 0 && answer(question.id, text)
+    if (latest.current.exchanges.at(-1)?.end !== "working") {
+      void run((chat, options) => askAira(chat, text, { ...options, target }, sources))
       return true
     }
     if (sources.length > 0) return false
-    waiting.current.push(text)
-    setQueued([...waiting.current])
+    const request: AiraRequest = { text, target }
+    showQueue([...waiting.current, { id: ++queueId.current, ...request }])
     return true
   }
 
@@ -247,7 +288,7 @@ export function AiraPanel({
   }
 
   function send() {
-    if (readingFiles.current === null && ask(draft, files)) {
+    if (readingFiles.current === null && ask(draft, target, files)) {
       setDraft("")
       clearFiles()
     }
@@ -296,8 +337,7 @@ export function AiraPanel({
   function newChat() {
     clearFiles()
     setActivity(undefined)
-    waiting.current = []
-    setQueued([])
+    showQueue([])
     history.start()
     display({ ...airaChat(deck), usage: latest.current.usage })
   }
@@ -312,8 +352,7 @@ export function AiraPanel({
     const picked = history.pick(id)
     if (picked === undefined) return
     setActivity(undefined)
-    waiting.current = []
-    setQueued([])
+    showQueue([])
     setDraft("")
     clearFiles()
     shown({ ...picked, usage: latest.current.usage })
@@ -405,7 +444,14 @@ export function AiraPanel({
         </span>
       </div>
       {empty ? (
-        <AiraWelcome notOffered={notOffered} />
+        <AiraWelcome
+          notOffered={notOffered}
+          context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
+          onStarter={(text) => {
+            setDraft(text)
+            field.current?.focus()
+          }}
+        />
       ) : (
         <div className="relative flex min-h-0 flex-1 flex-col">
           <Conversation
@@ -414,7 +460,7 @@ export function AiraPanel({
             tabIndex={0}
             aria-label={productCopy.agentName}
             aria-relevant="additions"
-            aria-busy={working}
+            aria-busy={working && !answering}
             className="overflow-y-auto outline-hidden"
           >
             <ConversationContent ref={content} className="pb-4">
@@ -428,6 +474,7 @@ export function AiraPanel({
                   slow={slow && index === chat.exchanges.length - 1}
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
+                  onAnswer={answering && index === chat.exchanges.length - 1 ? answer : undefined}
                   onRetry={
                     index === chat.exchanges.length - 1 && retryable(exchange) && !busy && blocked === undefined
                       ? retry
@@ -435,20 +482,28 @@ export function AiraPanel({
                   }
                 />
               ))}
-              {queued.map((text, index) => (
-                <Asked key={index} text={text} />
-              ))}
             </ConversationContent>
           </Conversation>
           <ConversationScrollButton label={airaCopy.latest} shown={away} onClick={toLatest} />
         </div>
       )}
       <div role="status" className="sr-only">
-        {activity === undefined
+        {activity === undefined || answering
           ? ""
           : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
+      <AiraQueue
+        queued={queued}
+        onRemove={takeQueued}
+        onSend={busy || blocked !== undefined ? undefined : sendQueued}
+      />
       <AiraComposer
+        target={target}
+        onRemoveTarget={() => {
+          setDismissal({ key: selectedKey, dismissed: true })
+          field.current?.focus()
+        }}
+        answering={answering}
         plan={
           latestExchange?.run === undefined || latestExchange.end === "undone" ? null : (
             <AiraPlanDock key={`${history.openId}-${String(chat.exchanges.length)}`} run={latestExchange.run} />

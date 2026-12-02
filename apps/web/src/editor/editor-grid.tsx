@@ -91,6 +91,7 @@ export function EditorGrid({
   bar,
   assetUrl,
   onShown,
+  onSlidePicks,
   onCommands,
   selection,
   onSelection,
@@ -111,6 +112,7 @@ export function EditorGrid({
   readonly bar: ReactNode
   readonly assetUrl: (asset: string) => string | undefined
   readonly onShown: (shown: GridShownZoom) => void
+  readonly onSlidePicks: (ids: readonly doom.NodeId[]) => void
   readonly onCommands: (commands: GridCommands | null) => void
   readonly selection: readonly doom.NodeId[]
   readonly onSelection: (next: Selection) => void
@@ -145,6 +147,12 @@ export function EditorGrid({
   const [state, dispatch] = useReducer(gridStep, start, (begin) => opened(begin, order, current))
   const picked = prunedPick(gridPick(state), order)
   const ringed = gridRinged(state, order, current)
+  const ringedKey = ringed.join(",")
+  const slideIds = strip.slideIds
+  useLayoutEffect(() => {
+    const indices = ringedKey === "" ? [] : ringedKey.split(",").map(Number)
+    onSlidePicks(indices.flatMap((index) => slideIds[index] ?? []))
+  }, [ringedKey, slideIds, onSlidePicks])
   const list = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const ghost = useRef<HTMLDivElement>(null)
