@@ -1,0 +1,576 @@
+{
+  "block": "themes",
+  "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+  "checklist": "sha256:512dd951d9b6f65750e7c885827dc6f9528df45c6e2ff7c5ab0a71bee7f64064",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The three heads state a rota need, a swap behavior and a preference for local forecasts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each finding has one direct quote from a store manager in the right column."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The quotes name the role Store manager with Lyon, Lille or Nantes."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is under 30 words, including the Christmas staffing example."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "The quotations sit behind a vertical rule in a separate column and have quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "All three rows repeat finding over count at left and quote over attribution at right, with common column edges."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The rows show 12, 9 and 7 out of 18 managers."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "Counts and roles appear as plain text without tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "There are no badges to check for wrapping."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "None of the findings includes a status tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag appears."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There is no tag fill or encoded category."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is no Carbon-style group of tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag is visible."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The counts are unboxed lines and there is no tag text."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is an interview synthesis without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There are findings in text rows, with no general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The respondent counts are attached to themes without a statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram in the exhibit."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The themes are interview findings outside IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold theme heads are dark navy against white."
+      }
+    },
+    "consulting": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Each bold head says what managers need or trust, or how staff actually swap shifts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "The rota, WhatsApp and forecast rows each contain a quoted first-person account."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "All three quotes identify a store manager and city without a private name."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The Lyon and Lille quotes are each roughly two dozen words and the Nantes quote is under 30."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "The right column uses both opening and closing quotes and a gray vertical rule."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The same two-column widths, stacking and dividers recur in all three rows."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The count below each headline shows at least seven of the 18 managers."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The slide has plain text counts and attributions without tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag is rendered."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The block has no status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK tag is shown."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No status or category is encoded in a tag."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tags accompany the quotes."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There are no repeated status tags."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There is no tag foreground or fill to assess."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The qualitative rows are not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The exhibit has individual finding statements without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no title for an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart and subtitle are present."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The quote rows are outside a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS exhibit title in the manager interview block."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold finding text stands out against the white canvas."
+      }
+    },
+    "editorial": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The headings express the two-week rota need, swaps outside the app and distrust of system forecasts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Every heading is paired with one manager's quoted account."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The lines below the quotes name Store manager and the cities Lyon, Lille and Nantes."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The three excerpts are two lines each and stay below about 30 words apiece."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Each quotation starts beyond a brown rule at the same horizontal edge and appears in quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Every row aligns the finding and count at left with quote and attribution at right."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The findings carry counts of 12 of 18, 9 of 18 and 7 of 18 managers."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "There are no tags in the cream exhibit."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The counts are ordinary text lines and there is no tag."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The theme rows carry no status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "The text rows have no category or status tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tag group appears alongside the findings."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status tag to compare."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There is no tag text in the exhibit."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart in the interview synthesis."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The statements are paired with quotes rather than a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The theme headings are outside an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart title is visible."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart subtitle appears over the theme rows."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The rows describe interviews without a titled IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headings are nearly black against the cream canvas."
+      }
+    },
+    "midnight": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The white heads say what managers need and trust and how staff swap."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each row has a direct quotation in the right column."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote is credited to a Store manager in a named city."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quotation is a brief passage under 30 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Light vertical rules and quotation marks distinguish the quote column."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The same left and right edges repeat across three rows with finding, count, quote and role."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The slate lines give multiple respondents for each theme, specifically 12, 9 and 7."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The counts sit in plain text without a badge."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "There are no tags on the dark exhibit."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status is shown as a tag."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK-style status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There are no tagged categories or statuses."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tags are used."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag repeats across the three rows."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The findings use unboxed text throughout."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit has quotes and counts without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The three written findings do not accompany a chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart with a subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The findings appear outside any C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no title for an IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The theme heads are white against the dark navy canvas."
+      }
+    },
+    "neutral": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The left sides state concrete findings about timing, swap behavior and forecasting trust."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "A first-person store manager quote accompanies each finding."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Every attribution gives Store manager with a city and no personal name."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote illustrates one incident or habit in fewer than 30 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "The quotation marks and gray rules distinguish the right-hand excerpts."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Each row repeats the same two-column arrangement and ordering."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The three counts are 12, 9 and 7 out of 18 managers, respectively."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tag labels are present."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "The counts and attributions are unboxed text."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The interview themes have no status badges."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK-style status tag in the block."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tag encodes a category or status."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The columns have no Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There are no repeated status tags to compare."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no badge text."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit displays themes and quotes without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The written findings have no chart attached."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heads belong to interview themes outside an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart title appears."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The exhibit has respondent counts without a statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headings describe managers' experiences without IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black theme headings stand out on white."
+      }
+    },
+    "technical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Each theme states what people need, do or trust in scheduling."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "All three rows provide direct speech in the right column."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Lyon, Lille and Nantes quotes each identify the speaker as a store manager."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The longest quote is the Christmas staffing account at about 30 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Blue rules separate the quote column and every excerpt has quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The three rows share columns and repeat the same heading, count, quote and attribution placement."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Each count under its heading reports support from more than one manager."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "The blue counts are plain text without tags."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag is present to wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The themes use no status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag appears."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There are no tags encoding statuses or categories."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is no visible Carbon-style tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status badge."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "There are no tag fills or text."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The findings and quotes are text without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The rows state interview findings outside a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart headline is shown."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title appears."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The interview rows do not form a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy findings contrast strongly with the pale blue canvas."
+      }
+    }
+  }
+}

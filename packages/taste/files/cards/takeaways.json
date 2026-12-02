@@ -103,7 +103,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 960 × 540 px: three rows of a lead and a support line at the part's type size (Intuit Investor Day 2023 p. 68, rows 176 px tall). A smaller box is refused with the minimum named."
+      "expected": "The minimum width is 1,000 px. Height grows with the points and their support and must fit the slide body."
     },
     {
       "case": "Three points and nine points",

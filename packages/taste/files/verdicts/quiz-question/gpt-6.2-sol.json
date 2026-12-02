@@ -1,7 +1,7 @@
 {
   "block": "quiz-question",
   "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
-  "checklist": "sha256:9383f691e57903df56a31f10864dab9033dc5ba8f8bd6609e80a36956aeddf64",
+  "checklist": "sha256:fb0faccfe69f382c00e14c2c561daa2126692587b167bebdc1646321a590bc94",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -11,589 +11,589 @@
     "clinical": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "The stem supplies the 20% discount and the $80 sale price, then asks for the original price."
+        "evidence": "The stem supplies the $80 sale price and 20% discount and asks for the original price."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "Four options appear, labeled A through D."
+        "evidence": "Four choices are marked A through D."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "Each option is a price and none refers to any other option."
+        "evidence": "Each option is a standalone dollar amount, from $64 through $120."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Each dollar amount is a direct answer to What was its original price?"
+        "evidence": "Each amount directly answers “What was its original price?”"
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "The prices increase from $64 to $96 to $100 to $120."
+        "evidence": "The amounts increase from $64 to $96 to $100 to $120."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The prompt asks for the original price with no NOT or EXCEPT wording."
+        "answer": "n/a",
+        "evidence": "The discount problem contains no negative instruction."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "All four options are similarly short and use the same weight, color and treatment."
+        "evidence": "Four short dollar amounts share one size, color and weight."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "A, B, C and D occupy four stacked rows."
+        "evidence": "A, B, C and D are on separate lines."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold question heads four choices and there is no statistical chart."
+        "answer": "n/a",
+        "evidence": "This slide shows a quiz stem and choices without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The large text is a price question, and there is no finding-led chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart appears below the problem."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-line heading is a quiz stem and there is no ONS chart."
+        "answer": "n/a",
+        "evidence": "The problem does not title an ONS exhibit."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS chart title appears above the four prices."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart on this slide."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The quiz stem gives a discount scenario with no accompanying chart subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart or subtitle is visible."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows a question and choices with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram in the exercise."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The dollar figures are candidate answers to a jacket question and there is no IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "The dollar figures are quiz choices, with no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark stem sits directly on almost white."
+        "evidence": "The dark bold question has clear contrast on white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each letter sits on the same row as the dollar amount it identifies."
+        "evidence": "Every option has the same currency-symbol-and-number form."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The stem asks for a price in a dollar scenario and the options use dollar amounts."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "A–D identify candidate answers, with no steps or priority ranks."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All four option IDs read horizontally and there is no chart."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The options are deliberately sorted by dollar value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The only IDs are A through D, with no long chart categories."
+        "evidence": "The original-price question introduces the four choices above A."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The choice labels sit beside prices, with no bars shown."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The answer choices are lettered, with no GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The choice letters are sans serif, and there is no UK government chart."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are four lettered options and no bullet items."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "A–D are option IDs and the slide shows no abbreviated technical terms."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Letters mark each choice, with no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark blue-gray IDs and near-black amounts stand out on almost white."
+        "evidence": "Dark dollar amounts and blue-gray letters are readable against white."
       }
     },
     "consulting": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "The serif stem states $80 after a 20% discount and asks one question about the original price."
+        "evidence": "The serif stem gives both inputs and asks for one original price before any choices."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "There are four separate response rows, A, B, C and D."
+        "evidence": "There are four candidate prices under the question."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "The four choices are standalone dollar values."
+        "evidence": "A–D each name their own dollar amount without referencing another choice."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "All choices have the same dollar-amount form and fit the original-price question."
+        "evidence": "All four prices are grammatically equivalent replies to the price question."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "$64, $96, $100 and $120 are arranged from smallest to largest."
+        "evidence": "$64, $96, $100 and $120 are listed in ascending order."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The question is affirmative and contains no exception word."
+        "answer": "n/a",
+        "evidence": "The stem asks directly for the original price and uses no NOT or EXCEPT."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "The four short prices are set alike and the $100 row has the same treatment as the others."
+        "evidence": "The answer rows use the same upright sans serif and none is highlighted."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "The four lettered responses are stacked below the serif question."
+        "evidence": "The A–D markers all align in a column beside one price per row."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The serif text is a question above four answers and the slide contains no statistical chart."
+        "answer": "n/a",
+        "evidence": "The serif text is a problem stem with no chart beneath it."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading asks for a price, with no chart carrying a finding."
+        "answer": "n/a",
+        "evidence": "The slide contains no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The serif stem heads a multiple-choice exercise, and there is no ONS chart."
+        "answer": "n/a",
+        "evidence": "This does not show an ONS chart title."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The only heading is the quiz problem. No ONS title appears."
+        "answer": "n/a",
+        "evidence": "The headline is a quiz prompt unrelated to an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The stem is followed by A through D with no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "There is no statistical chart with a subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The question and prices make up the slide and no system diagram is shown."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram alongside the prices."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The jacket scenario accompanies four options, with no IBCS report."
+        "answer": "n/a",
+        "evidence": "No IBCS reporting exhibit appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black serif prompt is printed on white."
+        "evidence": "The deep navy serif prompt stands out against white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "A., B., C. and D. are each placed directly beside the price they name."
+        "evidence": "Each choice is a short currency amount matching the other choices."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The values keep the same dollar notation used in the $80 scenario."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The candidate prices are alternatives, with no priority ranks or steps."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The four IDs read left to right beside their prices and no chart is present."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The candidate prices follow ascending amount."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Only one-letter choice IDs appear, with no chart category names."
+        "evidence": "The two-line question supplies the lead-in to the lettered list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide has option rows and no horizontal bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The list uses A through D rather than GOV.UK-style bullets."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The A–D markers are sans serif and no UK government chart is displayed."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The candidates are lettered, with no bullet items."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The letters enumerate options and there is no technical figure."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Letter markers identify each choice without icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The muted gray letters and dark dollar amounts contrast with white."
+        "evidence": "Gray letters and navy prices contrast against the white field."
       }
     },
     "editorial": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "The top text gives both input figures and asks only for the original price."
+        "evidence": "The top question states the discount and actual price once and requests just the starting price."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "Four price alternatives appear on separate lines."
+        "evidence": "The cream slide shows four dollar choices."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "Every listed choice is a concrete dollar amount."
+        "evidence": "$64, $96, $100 and $120 are separate answers."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Each candidate has the same grammatical form as an answer to the original-price question."
+        "evidence": "Every choice supplies the dollar amount the question calls for."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "The vertical sequence increases through $64, $96, $100 and $120."
+        "evidence": "The prices run smallest at A to largest at D."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The stem asks What was its original price? with no negation."
+        "answer": "n/a",
+        "evidence": "The jacket question contains no negation such as NOT or EXCEPT."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "All four values are one short amount in the same size, color and weight, with repeating marker styling."
+        "evidence": "All answers have matching weight and short two- or three-digit amounts."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "The prices are set one per line from A to D."
+        "evidence": "The four prices appear one beneath another below the serif question."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The cream slide shows a serif prompt above simple options and no statistical chart."
+        "answer": "n/a",
+        "evidence": "There is no statistical chart on the cream slide."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The prompt poses a calculation and there is no finding-led exhibit."
+        "answer": "n/a",
+        "evidence": "The bold prompt is an exercise rather than a chart finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-line text is a quiz question and no ONS chart appears."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart title is shown."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The workshop-style question heads the options with no ONS chart title."
+        "answer": "n/a",
+        "evidence": "The slide contains no ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The discount percentage occurs in the problem text and there is no chart subtitle."
+        "answer": "n/a",
+        "evidence": "The monetary example is a quiz, with no statistical chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows a price question with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram to identify."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The monetary figures represent jacket prices, and there is no IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit accompanies the price options."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif question sits against pale cream."
+        "evidence": "The near-black serif question is clearly legible against cream."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each muted letter is horizontally paired with a single black price."
+        "evidence": "The four list entries are parallel dollar-amount fragments."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The four price labels use the same dollar symbol as the $80 figure in the stem."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The amounts are alternative selections identified by letters, with no steps or priority ranks."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The option rows read horizontally and there are no chart labels."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The amount determines the visible order of the options."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The slide uses short answer IDs and has no chart categories."
+        "evidence": "The question ending in “original price?” introduces the answers."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "A–D sit beside prices with no horizontal chart bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The lettered exercise does not use GOV.UK bullets."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The sans-serif option IDs belong to a quiz with no UK government chart."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items are shown in the choices."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slide only uses A–D as choice IDs and shows no technical figure."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Rows start with A–D letters rather than pictograms."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The medium-dark warm gray letters and dark amounts have a pale cream background."
+        "evidence": "Dark prices and dark brown-gray letters remain distinct on cream."
       }
     },
     "midnight": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Before the choices, the stem gives the 20% reduction and the $80 final price and asks for one original price."
+        "evidence": "The white question gives $80 after a 20% discount, enough to calculate the original price."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "The white amounts form four options labeled A to D."
+        "evidence": "Four candidate prices are displayed in the dark panel."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "Each option is a distinct price and can be read independently of the others."
+        "evidence": "Each candidate displays an individual amount and no aggregate option appears."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Each short dollar value works as an answer to the question about the jacket's price."
+        "evidence": "All four options fit the request for an original price in the same way."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "The choices ascend numerically from $64 at A to $120 at D."
+        "evidence": "A through D give $64, $96, $100 and $120 in increasing order."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The prompt contains no negative or exception term."
+        "answer": "n/a",
+        "evidence": "The visible prompt uses no negative wording."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Each choice uses the same bright price text and muted ID, and the values are similar in width."
+        "evidence": "All four prices are light, regular-weight and similarly short, including $100."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "A through D are stacked below the two-line stem."
+        "evidence": "The four light answer amounts stack one per line."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The large white text is a quiz prompt and no statistical chart is present."
+        "answer": "n/a",
+        "evidence": "There is no statistical chart on the dark slide."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide has a price problem with four responses and no chart finding."
+        "answer": "n/a",
+        "evidence": "The jacket exercise has no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The dark slide uses a quiz stem and contains no ONS chart."
+        "answer": "n/a",
+        "evidence": "The bold question is unrelated to an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is only a question above the options, with no ONS chart title."
+        "answer": "n/a",
+        "evidence": "No ONS chart title is present."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle between the quiz stem and its choices."
+        "answer": "n/a",
+        "evidence": "No general-audience chart subtitle appears."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains question text and option rows with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "No C4 diagram appears in the quiz."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The four dollar values answer a jacket-price question and no IBCS exhibit appears."
+        "answer": "n/a",
+        "evidence": "The four prices belong to an exercise with no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-white stem has a deep navy background."
+        "evidence": "The white stem separates strongly from the dark navy canvas."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "A., B., C. and D. each sit directly beside their corresponding price."
+        "evidence": "The four rows consist of equivalent dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The options use the dollar format established by $80 in the question."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The A–D choices are candidates rather than sequential instructions or ranked results."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All option IDs and prices are set on horizontal baselines, with no chart."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The answer amounts are arranged in increasing numerical order."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The only IDs are single letters and no chart category labels appear."
+        "evidence": "The larger question immediately above the list supplies its context."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rows contain text with no chart bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The dark slide uses lettered responses with no GOV.UK bullet list."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The letters are sans serif and the slide is a quiz with no UK government chart."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "All rows carry letters instead of bullets."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "A–D are simple choice IDs and there is no technical figure."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No pictograms appear beside the answer rows."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The light blue-gray IDs and near-white prices stand against deep navy."
+        "evidence": "The white amounts and light slate letters remain clearly visible on dark navy."
       }
     },
     "neutral": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "The stem contains both the discount and sale price and explicitly asks for the original price."
+        "evidence": "The question gives the sale price and percent and asks one solvable question before A."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "The answer list contains four lettered choices."
+        "evidence": "A, B, C and D give four choices."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "All four choices are prices that stand on their own."
+        "evidence": "Only four distinct price values appear in the answer set."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Each choice is a dollar amount that directly answers the original-price question."
+        "evidence": "Each price can answer the final clause about the original price."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "The four prices appear in ascending order from $64 to $120."
+        "evidence": "Values rise from $64 at the top to $120 at the bottom."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The question asks what the price was with no NOT or EXCEPT condition."
+        "answer": "n/a",
+        "evidence": "The stem is an affirmative price calculation with no negative instruction."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "All prices use matching emphasis and take two or three digits, with no highlight on C."
+        "evidence": "All choices are equally sized regular-weight amounts, with the same letter styling."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "One choice appears on each of four consecutive lines."
+        "evidence": "A–D descend in a single vertical column."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title is a math question above options, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "Only a problem and four answers are present, without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide asks learners to calculate an answer and contains no finding-led chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart is visible."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The two-line quiz heading is paired with options and no ONS exhibit."
+        "answer": "n/a",
+        "evidence": "There is no ONS headline to count."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The slide has a question heading with no ONS chart title."
+        "answer": "n/a",
+        "evidence": "The prompt stands alone and does not title an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The discount figure belongs to the stem, and there is no chart subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart with a subtitle accompanies the question."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide consists of the question and four prices, with no diagram."
+        "answer": "n/a",
+        "evidence": "The exercise includes no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The price scenario is a quiz and there is no IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "There is no IBCS reporting exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large dark question is on an almost white field."
+        "evidence": "The near-black question contrasts strongly with white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each letter and its price share a distinct row."
+        "evidence": "Each candidate uses the same brief format of a dollar sign followed by digits."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The responses use the same dollar notation as the stem and add no extra price terminology."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The letters identify responses without indicating procedural order or rank."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The choice text lies on horizontal baselines and the slide has no chart."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The prices have a visible ascending order."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The only labels are A through D alongside short prices."
+        "evidence": "The bold question leads directly into the four-option list."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars beside the four option IDs."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The four choices are lettered and lack GOV.UK bullet styling."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The gray option letters are sans serif and no UK government chart appears."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The response markers are letters rather than bullets."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "A–D enumerate answers and no technical figure is on the slide."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The options have alphabetic labels and no icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark gray letters and near-black prices contrast with the near-white field."
+        "evidence": "The prices are black and the letters dark gray against the white field."
       }
     },
     "technical": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "The stem supplies 20% and $80 up front and poses a single original-price question."
+        "evidence": "The two-line stem puts the $80 and 20% in the problem once and asks for the original price."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
-        "evidence": "The four responses appear under the prompt as A, B, C and D."
+        "evidence": "Four distinct options have A–D markers."
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "The response text is exclusively four standalone dollar amounts."
+        "evidence": "Each option displays one numeric price, with neither all nor none as a choice."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Every response is a price and fits the same original-price question."
+        "evidence": "All options have the same currency form suitable for a price answer."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "The list moves numerically from $64 to $96 to $100 to $120."
+        "evidence": "The four displayed values are sorted $64, $96, $100, $120."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "The stem uses a positive question and no negation."
+        "answer": "n/a",
+        "evidence": "There is no negative qualifier in the displayed question."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Each amount is short and set in the same dark weight, with no answer-specific indicator."
+        "evidence": "Every candidate is in matching navy regular type with no special emphasis."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "A to D are aligned in four rows with even vertical spacing."
+        "evidence": "Choices use four separate, equally spaced rows."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The slide has a bold quiz stem and an answer list, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "The pale slide contains no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The two-line header is a calculation prompt with no exhibit showing a finding."
+        "answer": "n/a",
+        "evidence": "There is no finding-led exhibit accompanying the stem."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart is shown under the quiz stem."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style headline."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The prompt is the only heading and there is no ONS chart title."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears behind or below the question."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide moves directly from the jacket problem to the option list, with no chart subtitle."
+        "answer": "n/a",
+        "evidence": "The image has no chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The pale blue-gray slide contains prose and prices and no C4 diagram."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram in the question block."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The $80 and the choice values are part of a math problem and no IBCS exhibit appears."
+        "answer": "n/a",
+        "evidence": "No IBCS chart or table is shown."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The stem is dark navy on a pale blue-gray ground."
+        "evidence": "The dark navy prompt contrasts strongly with the pale blue-gray background."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each muted A–D marker has one amount immediately to its right."
+        "evidence": "Each A–D entry is a currency amount with no additional clauses."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Each option uses dollars, the currency notation shown in the question."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The choices are alternate outcomes, with no steps or priority ranks."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The choice letter and value on each row read horizontally and there is no chart."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The precise values are shown in numerical order."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The letters A–D are brief option IDs and no chart categories are present."
+        "evidence": "The prompt about the jacket appears above A and introduces all four choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The picture shows four plain response rows with no horizontal bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The list is a lettered quiz rather than a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The choice letters use sans-serif forms and do not belong to a UK government chart."
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The choices have A–D markers, with no bullet items."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only letters used as labels are option IDs, with no technical figure present."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The row markers are letters only."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Blue-gray IDs and dark navy amounts contrast with the very pale blue-gray backdrop."
+        "evidence": "Dark navy values and dark slate letters stand out from the light blue-gray field."
       }
     }
   }

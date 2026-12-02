@@ -51,7 +51,7 @@ function checked(principles: readonly Principle[]): readonly Principle[] {
 function meaningOf(kit: Kit, key: string, explanation: string, marker: ListMarker): Child {
   const lines = linesOf(explanation)
   return lines.length === 1
-    ? kit.part("note", { name: `Explanation: ${key}`, text: lines[0]! })
+    ? kit.part("caption", { name: `Explanation: ${key}`, text: lines[0]!, ink: "inherit", lastWords: "together" })
     : kit.part("list-item", { name: `Explanation: ${key}`, text: lines.join("\n"), size: "small", marker })
 }
 

@@ -174,6 +174,16 @@ describe("container parts", () => {
     expect(() => checkLayout(held)).not.toThrow()
   })
 
+  it("draws the titled box's own title when there is no first child to promote", () => {
+    const box = kit.part("titled-box", { title: "Financial impact", titleMode: "first-child" })
+    expect(box.children?.[0]).toMatchObject({
+      type: "shape",
+      name: "Box title",
+      props: { text: { chars: "Financial impact" } },
+    })
+    expect(box.children?.[1]?.children).toEqual([])
+  })
+
   it.each([
     { part: "picture-mask", frame: { treatment: "backdrop" }, shape: { treatment: "mask" } },
     { part: "highlight", frame: { look: "code-line" }, shape: { look: "ring" } },
@@ -240,6 +250,7 @@ describe("part settings", () => {
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
     node: [{ treatment: "panel", emphasis: "emphasised" }],
+    takeaway: [{ marker: "bullet", support: "Pilot stores beat their sales forecast" }],
     "titled-box": [{ treatment: "panel", emphasis: "emphasised" }],
     legend: [
       { treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] },

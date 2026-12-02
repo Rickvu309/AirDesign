@@ -1,197 +1,25 @@
 {
   "block": "assumptions",
   "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
-  "checklist": "sha256:9552e814fc54289563bb610ac7ec60bcbf4eecef472b30985a29c11c5a9cde23",
+  "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "as-marked": {
         "answer": "yes",
-        "evidence": "The first column header reads 'Assumption', so the five rows are labelled as assumptions, not findings."
+        "evidence": "Table column headed 'Assumption' labels every row as an assumption."
       },
       "as-stated": {
         "answer": "yes",
-        "evidence": "Rows are plain statements such as 'Online orders grow at this year's rate' with values '25% a year', '€62', '€1.2–1.5M', '30%' carrying their units; the lease row has no number to give."
+        "evidence": "Rows are statements such as 'Delivery baskets keep their value' with values and units (€62, 25% a year, €1.2–1.5M, 30%); the lease row is non-numeric."
       },
       "as-confidence": {
         "answer": "yes",
-        "evidence": "Every row has a Confidence tag of High, Medium or Low, and the line under the table explains 'High, tested; Medium, partly tested; Low, untested'."
-      },
-      "as-confidence-few-levels": {
-        "answer": "yes",
-        "evidence": "Only three levels appear: High, Medium, Low."
-      },
-      "as-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Each confidence is a written word in a tag, and all tags share one pale grey fill, so colour carries nothing."
-      },
-      "as-basis": {
-        "answer": "yes",
-        "evidence": "A source line below the key reads 'Set by Finance from FY26 actuals and the Lyon pilot'."
-      },
-      "as-short": {
-        "answer": "yes",
-        "evidence": "The longest assumption, 'Shoppers move to delivery when a store shuts', is 8 words; all rows are one line."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Value column is right-aligned: '25% a year', '€62', '€1.2–1.5M' and '30%' all end at the same right edge near x=1397."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The assumption statements in the first column all start at the same left edge, x=120."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The two percentages, 25% and 30%, are whole numbers; the euro amounts are different quantities, not comparable figures."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one appears; the only decimals are 1.2 and 1.5 in the cost range."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are separated by thin hairline rules and padding; there are no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold statements and values on white, and darker slate header and key text on white, all read clearly well above 4.5:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Tag wording is a single word each: Medium, High, Low."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Every tag renders on one line with no wrapping."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The tags use descriptive adjectives (High, Medium, Low) for confidence."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Labels are capitalised only on the first letter: 'Medium', 'High', 'Low'."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning sits in the word on each tag; the fill is the same pale grey for all, so it is not needed."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Each tag is vertically centred on its row's statement and value text, e.g. Medium at y=369 beside text at y=368."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Both Medium tags and both Low tags have the identical light grey fill as the High tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold text on a very pale grey tag fill is high contrast, well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "as-marked": {
-        "answer": "yes",
-        "evidence": "The left column header is 'Assumption', which labels all five rows as assumptions."
-      },
-      "as-stated": {
-        "answer": "yes",
-        "evidence": "Each row states something taken as true, with units where numeric: '25% a year', '€62', '€1.2–1.5M', '30%'; 'Five leases end early without a penalty' has no number."
-      },
-      "as-confidence": {
-        "answer": "yes",
-        "evidence": "Each row has a High, Medium or Low tag and a key line below explains each level in words."
-      },
-      "as-confidence-few-levels": {
-        "answer": "yes",
-        "evidence": "The scale has three levels: High, Medium, Low."
-      },
-      "as-not-colour-alone": {
-        "answer": "yes",
-        "evidence": "Confidence is printed as a word on every tag; the tag fills are all the same grey."
-      },
-      "as-basis": {
-        "answer": "yes",
-        "evidence": "The last line says 'Set by Finance from FY26 actuals and the Lyon pilot'."
-      },
-      "as-short": {
-        "answer": "yes",
-        "evidence": "Every assumption is a single line of 5 to 8 words."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Values in the Value column share a right edge at about x=1397, including the header."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The text cells in the Assumption column are flush left at x=120."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The two percentage values are both whole numbers (25%, 30%); the euro figures are different measures."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "There is no decimal under one in the table; 1.2 and 1.5 are above one."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Only thin dividing rules and row padding separate rows; no blank spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black statements on white and mid-grey header and key text on white, which is about 5.7:1 or better."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Tags carry one word each: Medium, High, Low."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All tags sit on a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "The tag wording is a descriptive adjective: High, Medium, Low."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of each label is capitalised."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The level is readable from the word alone; all tags share one fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags are vertically centred with the row text, e.g. the Low tag at y=559 beside the row text at y=560."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Repeated Medium and Low tags have the same light grey fill as High."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold text on a pale grey tag is far above 4.5:1."
-      }
-    },
-    "editorial": {
-      "as-marked": {
-        "answer": "yes",
-        "evidence": "The column header 'Assumption' marks the rows as assumptions."
-      },
-      "as-stated": {
-        "answer": "yes",
-        "evidence": "Each row is a statement with its figure and unit where it has one: '25% a year', '€62', '€1.2–1.5M', '30%'; the lease row is a non-numeric statement."
-      },
-      "as-confidence": {
-        "answer": "yes",
-        "evidence": "Tags read Medium, High or Low, and the key 'Confidence: High, tested; Medium, partly tested; Low, untested' sits under the table."
+        "evidence": "Confidence column uses High/Medium/Low and a key line 'Confidence: High, tested; Medium, partly tested; Low, untested'."
       },
       "as-confidence-few-levels": {
         "answer": "yes",
@@ -199,85 +27,117 @@
       },
       "as-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Every tag has its level written in it; the beige fill is identical on all tags."
+        "evidence": "Each confidence is a printed word in a pale grey chip; no colour coding needed."
       },
       "as-basis": {
         "answer": "yes",
-        "evidence": "A source line reads 'Set by Finance from FY26 actuals and the Lyon pilot'."
+        "evidence": "Footer line 'Set by Finance from FY26 actuals and the Lyon pilot'."
       },
       "as-short": {
         "answer": "yes",
-        "evidence": "Each assumption is one line of at most 8 words."
+        "evidence": "Longest assumption is 'Shoppers move to delivery when a store shuts', 8 words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers Assumption, Value, Confidence clearly name what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headers and key use the same plain words (Confidence, High/Medium/Low) as the chips."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart on the slide, only a table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate header text and dark labels on white, well above 4.5:1."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Value column is right-aligned; '25% a year', '€62', '€1.2–1.5M', '30%' all end at x=1397."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The assumption text starts flush left at x=120 on every row."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The percentages 25% and 30% have the same precision; euro values are separate quantities."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one is shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules and padding separate rows; no empty spacer rows or columns."
+        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on cream, and a darker brown-grey header and key text on cream, read well above 4.5:1."
+        "evidence": "Dark bold text and value text on white, high contrast."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Each tag is one word."
+        "evidence": "Chips read Medium, High, Low: one word each."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "No tag wraps; each is a single line."
+        "evidence": "Every chip renders on a single line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The tags use adjectives for the level: High, Medium, Low."
+        "evidence": "High, Medium and Low are descriptive adjectives."
       },
       "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Labels are written as 'Medium', 'High', 'Low', first letter only capital."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style status tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The word on the tag gives the meaning; the beige fill does not vary."
+        "evidence": "Meaning is in the word; all chips share one pale grey fill."
       },
       "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags line up vertically with the row text, e.g. High at y=433 beside the statement at y=434."
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All five tags use the same beige fill, including the repeated Medium and Low."
+        "evidence": "Medium appears twice and Low twice, each with the same pale grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text on a light beige fill is high contrast."
+        "evidence": "Dark bold text on pale grey chip, well above 4.5:1."
       }
     },
-    "midnight": {
+    "consulting": {
       "as-marked": {
         "answer": "yes",
-        "evidence": "The first column header 'Assumption' labels every row as an assumption."
+        "evidence": "Column headed 'Assumption' labels the rows."
       },
       "as-stated": {
         "answer": "yes",
-        "evidence": "Rows are statements with figures and units where numeric ('25% a year', '€62', '€1.2–1.5M', '30%'); the lease row needs no number."
+        "evidence": "Each row is a claim with its value and unit (25% a year, €62, €1.2–1.5M, 30%); lease row has no number to state."
       },
       "as-confidence": {
         "answer": "yes",
-        "evidence": "Every row has a High, Medium or Low pill, and the key line under the table defines the three levels in words."
+        "evidence": "Confidence chips plus key line 'High, tested; Medium, partly tested; Low, untested'."
       },
       "as-confidence-few-levels": {
         "answer": "yes",
@@ -285,243 +145,575 @@
       },
       "as-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The level is spelled out in white text on every pill; the pill fill is the same navy on all."
+        "evidence": "Words in each chip; fills are all the same grey."
       },
       "as-basis": {
         "answer": "yes",
-        "evidence": "The bottom line says 'Set by Finance from FY26 actuals and the Lyon pilot'."
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot' under the table."
       },
       "as-short": {
         "answer": "yes",
-        "evidence": "Each assumption fits on one line and is under 10 words."
+        "evidence": "Each assumption is 5 to 8 words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers Assumption, Value, Confidence name their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same words used in header, chips and key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart on the slide."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey header and near-black labels on white, above 4.5:1."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The values share one right edge at about x=1397 in the Value column."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The statement cells are left-aligned at x=120."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The two percentages (25%, 30%) are both whole numbers; the euro amounts measure different things."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal under one is present."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin divider lines and padding separate rows; there are no blank spacer rows or columns."
+        "evidence": "Hairline-separated rows with no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White statements and values on dark navy, and light blue-grey header and caption text on the same navy, are high contrast (well over 4.5:1)."
+        "evidence": "Near-black cell text on white."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Each pill holds one word."
+        "evidence": "One-word chips."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "All pills show their label on a single line."
+        "evidence": "All chips single line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The pills use descriptive adjectives: High, Medium, Low."
+        "evidence": "Adjectives High, Medium, Low."
       },
       "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of each label is capital."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The word in each pill carries the meaning; fill is the same on all pills."
+        "evidence": "Status is in the word, not the fill."
       },
       "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills are centred on the row text line, e.g. Low at y=561 beside the statement at y=562."
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Both Medium pills and both Low pills have the same navy fill as the High pill."
+        "evidence": "Repeated Medium and Low chips share the same grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White bold text on a slightly lighter navy pill is far above 4.5:1."
+        "evidence": "Dark text on light grey chip."
+      }
+    },
+    "editorial": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "'Assumption' column header on a cream background."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "Statements with values and units (25% a year, €62, €1.2–1.5M, 30%); the lease row is non-numeric."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Chips with High/Medium/Low explained by the key line beneath the table."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Three levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each chip carries its word; fills are identical beige."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot'."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "All assumptions are under 10 words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers name what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms between header, chips and key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey header and dark text on cream, above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns; hairlines only."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word chips."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line chips."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium, Low are adjectives."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Word carries meaning; same beige fill throughout."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium chips and both Low chips are the same beige."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige chip."
+      }
+    },
+    "midnight": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "'Assumption' column header on the dark slide."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "Each row states a claim with value and unit; lease row non-numeric."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "High/Medium/Low chips and the key line 'High, tested; Medium, partly tested; Low, untested'."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Three levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Words in each chip; chip fills do not vary."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot'."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "All assumptions are short single lines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers name Assumption, Value, Confidence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue header and white labels on navy, well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word chips."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single-line chips."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Adjectives High, Medium, Low."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the word."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Medium and Low chips share the same dark-blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark blue chip."
       }
     },
     "neutral": {
       "as-marked": {
         "answer": "yes",
-        "evidence": "The left column header reads 'Assumption', labelling the rows as assumptions."
+        "evidence": "'Assumption' column header."
       },
       "as-stated": {
         "answer": "yes",
-        "evidence": "Each row states what is taken as true, with '25% a year', '€62', '€1.2–1.5M' and '30%' giving value and unit; the lease row has no figure."
+        "evidence": "Statements with values and units; lease row non-numeric."
       },
       "as-confidence": {
         "answer": "yes",
-        "evidence": "Each row carries a High, Medium or Low pill and a key line explains the three levels in words."
+        "evidence": "Chips plus key line explaining High, Medium, Low."
       },
       "as-confidence-few-levels": {
         "answer": "yes",
-        "evidence": "Only High, Medium and Low are used."
+        "evidence": "Three levels."
       },
       "as-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The word on each pill gives the level, and the pill fill is a single pale grey."
+        "evidence": "Words in each chip, one grey fill."
       },
       "as-basis": {
         "answer": "yes",
-        "evidence": "The line 'Set by Finance from FY26 actuals and the Lyon pilot' gives the basis."
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot'."
       },
       "as-short": {
         "answer": "yes",
-        "evidence": "No assumption runs past one line; the longest is 8 words."
+        "evidence": "Each assumption is under 10 words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers identify their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms across header, chip and key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header and black labels on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Value column ends at one right edge near x=1397 for every number."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Assumption text is flush left at x=120 on all rows."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The percentage figures 25% and 30% have equal precision; the euro figures are different measures."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one appears."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are divided by hairlines only; no empty spacer rows or columns."
+        "evidence": "No empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white and mid-grey header and key text on white pass at about 5.7:1 or better."
+        "evidence": "Black text on white."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Each tag is a single word."
+        "evidence": "One-word chips."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Tag labels do not wrap."
+        "evidence": "Single-line chips."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Tags use adjectives: High, Medium, Low."
+        "evidence": "Adjective wording."
       },
       "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Labels have a capital first letter only."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The level reads from the word alone; fill is uniform."
+        "evidence": "Word carries meaning."
       },
       "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills are vertically centred with the adjacent row text, e.g. Medium at y=494 beside the statement at y=494."
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All pills share the same pale grey fill, so repeats of Medium and Low match."
+        "evidence": "Repeated chips share the same pale grey."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on a pale grey pill is high contrast."
+        "evidence": "Black text on pale grey."
       }
     },
     "technical": {
       "as-marked": {
         "answer": "yes",
-        "evidence": "The column header 'Assumption' marks the table's rows as assumptions."
+        "evidence": "'Assumption' column header."
       },
       "as-stated": {
         "answer": "yes",
-        "evidence": "Each row is a statement with figures and units where numeric: '25% a year', '€62', '€1.2–1.5M', '30%'; the lease row is non-numeric."
+        "evidence": "Statements with values and units; lease row non-numeric."
       },
       "as-confidence": {
         "answer": "yes",
-        "evidence": "Every row has a Medium, High or Low tag, and the key 'High, tested; Medium, partly tested; Low, untested' explains the scale."
+        "evidence": "Chips plus key 'High, tested; Medium, partly tested; Low, untested'."
       },
       "as-confidence-few-levels": {
         "answer": "yes",
-        "evidence": "The scale has three levels: High, Medium, Low."
+        "evidence": "Three levels."
       },
       "as-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Each tag has the level written as a word, and fills are identical across tags."
+        "evidence": "Each chip has its word."
       },
       "as-basis": {
         "answer": "yes",
-        "evidence": "A line at the foot reads 'Set by Finance from FY26 actuals and the Lyon pilot'."
+        "evidence": "'Set by Finance from FY26 actuals and the Lyon pilot'."
       },
       "as-short": {
         "answer": "yes",
-        "evidence": "Every assumption is one line of at most 8 words."
+        "evidence": "Each assumption under 10 words."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers name their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue header and near-black labels on near-white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "All four values in the Value column end at the same right edge, about x=1397."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "The Assumption text cells are left-aligned at x=120."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "The percentages 25% and 30% share the same whole-number precision; euro values are separate measures."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal smaller than one is shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Only thin rules and padding separate rows; no empty spacer rows or columns exist."
+        "evidence": "No empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold statements on the pale background, and slate header and key text on it, are comfortably above 4.5:1."
+        "evidence": "Near-black text on near-white."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Each tag is one word."
+        "evidence": "One-word chips."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "All tag labels render on one line."
+        "evidence": "Single-line chips."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Tag wording is descriptive adjectives: High, Medium, Low."
+        "evidence": "Adjective wording."
       },
       "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of each label is capitalised."
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The word in each tag gives the level independent of its pale fill."
+        "evidence": "Word carries meaning."
       },
       "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags are centred on their row's text, e.g. High at y=428 beside the statement at y=427."
+        "answer": "n/a",
+        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Every tag has the same pale grey-blue fill, including the repeated Medium and Low."
+        "evidence": "Repeated chips share the same light grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text on a pale tag fill is high contrast."
+        "evidence": "Dark text on light grey."
       }
     }
   }

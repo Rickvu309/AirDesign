@@ -54,19 +54,22 @@ export const summaryBox = defineBlock({
       children: [
         kit.part(
           "titled-box",
-          { name: "Summary", title, size: "small" },
+          { name: "Summary", title, size: "small", titleMode: "first-child" },
           {
             sizing: { w: "fill", h: "hug", maxW: "{layout.region.summaryContent.w}" },
-            children: points.map((text, at) =>
-              kit.part("list-item", {
-                name: `Point: ${keys[at]!}`,
-                text,
-                size: "small",
-                lastWords: "together",
-                marker,
-                startAt: at + 1,
-              }),
-            ),
+            children: [
+              kit.part("header", { name: "Summary title", text: title, size: "smaller" }),
+              ...points.map((text, at) =>
+                kit.part("list-item", {
+                  name: `Point: ${keys[at]!}`,
+                  text,
+                  size: "small",
+                  lastWords: "together",
+                  marker,
+                  startAt: at + 1,
+                }),
+              ),
+            ],
           },
         ),
       ],

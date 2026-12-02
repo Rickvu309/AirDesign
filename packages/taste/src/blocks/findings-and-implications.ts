@@ -115,34 +115,37 @@ export const findingsAndImplications = defineBlock({
     })
     const rows = pairs.map(({ finding, implication }, at): Child => {
       const key = keys[at]!
-      return {
-        type: "frame",
-        name: `Pair: ${key}`,
-        props: { sizing: { w: "fill", h: "hug" }, layout: tracks },
-        children: [
-          {
-            type: "frame",
-            name: `Found: ${key}`,
-            props: {
-              cell: { row: 0, col: 0 },
-              sizing: { w: "fill", h: "fill" },
-              layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-            },
-            children: [kit.part("note", { name: `Finding: ${key}`, text: finding.trim() })],
-          },
-          kit.part(
-            "card",
-            { name: `Means: ${key}` },
+      return kit.part(
+        "row",
+        { name: `Pair: ${key}`, rule: "none" },
+        {
+          sizing: { w: "fill", h: "hug" },
+          layout: tracks,
+          children: [
             {
-              cell: { row: 0, col: 2 },
-              sizing: { w: "fill", h: "fill" },
-              layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
-              children: [meaningOf(kit, key, implication, marker)],
+              type: "frame",
+              name: `Found: ${key}`,
+              props: {
+                cell: { row: 0, col: 0 },
+                sizing: { w: "fill", h: "fill" },
+                layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
+              },
+              children: [kit.part("note", { name: `Finding: ${key}`, text: finding.trim() })],
             },
-          ),
-          kit.part("arrow", { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}`, ends: "clear" }),
-        ],
-      }
+            kit.part(
+              "card",
+              { name: `Means: ${key}` },
+              {
+                cell: { row: 0, col: 2 },
+                sizing: { w: "fill", h: "fill" },
+                layout: { mode: "column", gap: 0, padding: inside, align: "top-left" },
+                children: [meaningOf(kit, key, implication, marker)],
+              },
+            ),
+            kit.part("arrow", { name: `Leads to: ${key}`, from: `Found: ${key}`, to: `Means: ${key}`, ends: "clear" }),
+          ],
+        },
+      )
     })
     return {
       type: "frame",

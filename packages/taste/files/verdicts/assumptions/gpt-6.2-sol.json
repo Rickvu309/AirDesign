@@ -1,0 +1,720 @@
+{
+  "block": "assumptions",
+  "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+  "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "The first column is headed Assumption."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "The statements include 25% annual growth, €62, €1.2–1.5M, 30% and five leases."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "All five rows have a confidence word, defined in the tested, partly tested and untested key."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "The key names High, Medium and Low."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each pale badge spells out the level."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "Finance, FY26 actuals and the Lyon pilot are named below the key."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Every claim fits on one row, including the one about shoppers moving to delivery."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Assumption, Value and Confidence head their corresponding columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Confidence heading and badge words recur in the confidence key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a table without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a Finance assumptions table without a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail assumptions table without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The three slate column headings stand out on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The table shows retail planning assumptions, with no UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS reporting context on the assumptions table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There is no UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There is no UK government demonstration table or subunit decimal."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Five populated rows are separated by rules and padding, with three populated columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark row statements and numbers sit on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Medium, High and Low are single words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each of the five tags stays on a single baseline."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low describe confidence."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "These are internal confidence badges without GOV.UK status styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words distinguish the levels on the pale badges."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The slide gives no indication of a Carbon-style tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium badges have the same pale gray fill, as do the two Low badges."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black lettering stands out on the light gray fills."
+      }
+    },
+    "consulting": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Assumption appears directly above the claims."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "The Value column supplies the rate and amounts, and the last claim names five leases in the sentence."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Medium, High, Medium, Low and Low are present, with meanings spelled out below."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Tested, partly tested and untested correspond to three confidence levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The tags have legible confidence words over a shared gray fill."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "The bottom line attributes the assumptions to Finance using FY26 actuals and the Lyon pilot."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "The five plain claims each occupy a single line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Value sits above rates and amounts and Confidence sits above the tags."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bottom key uses Confidence and repeats High, Medium and Low as printed above."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit has table headings only."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories appear in the exhibit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The numbers sit in cells without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure appears in the assumptions block."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray headings are distinct on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "This is an internal Finance assumptions exhibit."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The columns are for assumptions, values and confidence, with no IBCS exhibit indicated."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The table has no UK government demonstration context."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The business inputs include no subunit decimals for a UK government table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules and cell padding divide the five assumption rows, without blank structural rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The row text and value figures are nearly black on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The longest tag text is the six-letter word Medium."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The text stays inside each badge on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The badges use descriptive levels of confidence."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "There is no GOV.UK status presentation in the confidence column."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are visible independently of the gray backgrounds."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The generic confidence badges are not identified as Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two Mediums share their gray fill and the two Lows share theirs."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The dark tag letters contrast strongly with the light gray badges."
+      }
+    },
+    "editorial": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "The left header explicitly labels the rows Assumption."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "For example, the hub fit-out statement has a euro range, and five leases is stated in its own row."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "A level appears in every row and all three labels are explained beneath the table."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "The key lists exactly High, Medium and Low."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each level is written on its beige tag."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "The last line names Finance, FY26 actuals and the Lyon pilot."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "The five bold assumptions are single short lines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The aligned headers identify the assumption text, numeric values and confidence words."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The column called Confidence has the same level words as the Confidence key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The block consists of a table and two notes."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The row names identify assumptions, with no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars beside the labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The retail planning table is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark warm-gray headers are clear on the pale cream background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The table is an assumptions exhibit for Finance."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no indication of an IBCS report table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal smaller than one or UK government demonstration appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The cream table separates entries with horizontal rules and padding."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black statements and euro figures stand out against cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each beige chip has a one-word confidence label."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All five confidence labels fit inside their rectangles without wrapping."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The badge words express High, Medium or Low confidence."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The confidence chips sit in an editorial table without GOV.UK status styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The identical beige fill still leaves all three levels distinguishable by text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style group is evident in the table."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Each occurrence of Medium uses the same beige fill, and so does each Low."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The dark badge lettering is distinct against the pale beige fill."
+      }
+    },
+    "midnight": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "Assumption captions the left column."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "The rows give 25% a year, €62, €1.2–1.5M and 30%, with five leases written in the final claim."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Each line has a pill, and the key defines all of the pill labels."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "The slate key specifies three levels, from High to Low."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The pills spell out the levels in white."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "The lower note names Finance and its FY26 actuals and Lyon pilot inputs."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Even the shopper migration statement stays on one short line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The three light headings align with the content they label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Confidence heading and pill wording agree with the bottom key."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart labels appear."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains assumptions in table rows, with no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The table does not contain horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart in the block."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is an assumptions table without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray headers stand out against the navy canvas."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The figures are business planning inputs without UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The visible table lists working assumptions without IBCS report framing."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No UK government demonstration table is present."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No subunit decimal or UK government demonstration table is shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Low-contrast dividers and padding separate consecutive populated rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The statements and numbers are white against near-black navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The dark pills each carry one concise confidence word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All of the white pill labels render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Each pill gives a descriptive level of confidence."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The dark rounded confidence pills are outside a GOV.UK status exhibit."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "White text spells out each level despite the shared dark fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No Carbon-style tag group is indicated."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Medium and Low pills keep the same slate fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The pill lettering is white against dark blue-gray."
+      }
+    },
+    "neutral": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "The first table header reads Assumption."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "Each row makes a concrete assumption, with rates, euro figures or a lease count visible."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Every row has a labeled badge and the key explains all three words."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "Only High, Medium and Low occur in the key."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The words in the gray pills distinguish each confidence rating."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "A line under the key states who set the assumptions and names two inputs."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "All five assumptions fit in one line each."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left header names assumptions, the middle one values, and the right one confidence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key repeats the exact heading Confidence and its three tag terms."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The only exhibit is a table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no labeled chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The value column has numbers without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart to label."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There is no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray heading text stands out against white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Finance's operational assumptions are outside a UK government demonstration."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS context accompanies the three-column assumptions table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No UK government demonstration table is visible."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The assumptions table has neither UK government context nor a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light rules and a steady row pitch provide separation without an empty row or column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black statements and dark values stand out on the white rows."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The badges use single words of three to six letters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All five pills contain a single line of type."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The labels describe testing confidence as High, Medium or Low."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "These are general confidence pills without GOV.UK status presentation."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Level names remain clear even across identical pill colors."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The block does not indicate a Carbon-style badge group."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Medium repeats in the same light gray, as does Low."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black pill lettering stands out on light gray."
+      }
+    },
+    "technical": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "The table calls its first column Assumption."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "The monetary and percentage assumptions carry units, and the final row gives a count of leases."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "The five badges draw from the same tested, partly tested and untested scale printed below."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are the three named levels."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each pale blue-gray badge contains the level in words."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "The source note names Finance, FY26 actuals and the Lyon pilot."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "The claims stay on single rows, including the five-leases statement."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The headers Assumption, Value and Confidence sit over the matching content."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Confidence key repeats the heading and the same three words as in the badges."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is a table without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The assumptions are row text without any chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear in the table."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The retail planning block has no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The block shows business input rows without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue-gray heading text stands out on the pale canvas."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The planning table has no UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The table is framed as assumptions and confidence without IBCS reporting context."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No UK government demonstration table is indicated."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There is no UK government table or displayed decimal value smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Consecutive data rows are separated by padding and thin rules."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy claim text and figures contrast with the near-white rows."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each light badge uses a single short label."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The narrowest badge still keeps Low on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The adjectives give the confidence status for each row."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "These are confidence chips without GOV.UK status context."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Medium, High and Low are spelled out over shared pale fills."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Nothing in the exhibit identifies a Carbon-style tag group."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two Mediums and two Lows keep matching pale blue-gray fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black words are distinct on the blue-gray badges."
+      }
+    }
+  }
+}

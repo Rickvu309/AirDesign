@@ -89,6 +89,24 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
   ],
 }
 
+const placementSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "callout-box": { icon: "triangle-alert" },
+  "message-with-support": {
+    supports: [
+      { heading: "Strong demand", body: "", icon: "shopping-basket" },
+      { heading: "Similar costs", body: "", icon: "coins" },
+      { heading: "Ready supply", body: "", icon: "truck" },
+    ],
+  },
+  "problem-and-solution": {
+    pairs: [
+      { problem: "Callers wait at peak hours", solution: "Offer callbacks at peak hours\nStaff the Monday queue" },
+    ],
+  },
+  question: { lead: "Section 2" },
+  recommendation: { status: "Decision due 14 May" },
+}
+
 function missingParts() {
   return definitions.flatMap((definition) => {
     const { name, forms } = definition
@@ -106,7 +124,7 @@ function missingParts() {
       ...definition.variants.map((variant) => sampleOf(name, variant)),
       ...(additionalInputs[name] ?? []).map((input) => ({ ...sample, ...input })),
     ]
-    const optional = optionalParts[name]
+    const optional = placementSamples[name] ?? optionalParts[name]
     if (optional !== undefined) examples.push({ ...sample, ...optional })
     for (const example of examples) for (const form of forms) visit(definition.build(example, kit, form).frame)
     return required

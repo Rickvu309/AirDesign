@@ -24,8 +24,8 @@ export const theAsk = defineBlock({
     uses: items(
       ["amount", "use"],
       [
-        { amount: "$8.4M", use: "Fit-out of 40 stores at $210K each" },
-        { amount: "$3.6M", use: "Stock and wages for three months" },
+        { amount: "$8.4M", use: "Fit out 40 stores at $210K each" },
+        { amount: "$3.6M", use: "Fund stock and wages for three months" },
         { amount: "$2.0M", use: "Launch marketing in three countries" },
       ],
       { min: 0, max: rules.most },
@@ -84,7 +84,7 @@ export const theAsk = defineBlock({
                     },
                     children: [
                       ...(priced === 0 ? [] : [kit.part("tag", { name: "Amount", text: amount })]),
-                      kit.part("caption", { name: "Pays for", text: use }),
+                      kit.part("list-item", { name: "Pays for", text: use, size: "small" }),
                     ],
                   },
                 ),

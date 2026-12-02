@@ -1,7 +1,13 @@
-import { BlockPropertyError, choice, items, keysOf, counts as itemCounts } from "../block-props.js"
+import { BlockPropertyError, itemOrder, items, keysOf, text, counts as itemCounts } from "../block-props.js"
+import type { ListMarker, Property } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const counts = itemCounts({ fewest: 3, withSupport: 5, most: 9, leadWords: 20 })
+const order = itemOrder()
+const marker: Property<ListMarker | "plain"> = {
+  ...order,
+  accepts: (value): value is ListMarker | "plain" => value === "plain" || order.accepts(value),
+}
 
 const wordsIn = (words: string) => words.split(/\s+/).filter((word) => word !== "").length
 
@@ -10,10 +16,11 @@ export const takeaways = defineBlock({
   need: "state",
   purpose: "Sum up a section.",
   guidance:
-    "Three to five points, most important first, each a conclusion its reader should keep in twenty words or fewer. A point's support holds the fact behind it; leave it empty to drop it. Six to nine points take leads only. Number the points only when the deck numbers its sections the same way.",
+    "Three to five points, each a conclusion its reader should keep in twenty words or fewer. A point's support holds the fact behind it; leave it empty to drop it. Six to nine points take leads only. Use bullets for independent points. Number ranked or sequential points and make the order clear. Give a title if the slide has no other heading.",
   layout: "sequence",
   minimum: { w: "{sizing.takeaways.minimum.w}" },
   props: {
+    title: text("", "heading for the takeaways, or empty if the slide already has one"),
     points: items(
       ["lead", "support"],
       [
@@ -26,8 +33,8 @@ export const takeaways = defineBlock({
           support: "Rents run 18% higher, but staff cost 9% less",
         },
         {
-          lead: "The market leaders leave online sales to us",
-          support: "The two chains that hold 61% of the market sell only in store",
+          lead: "The two market leaders sell only in stores",
+          support: "Together they account for 61% of the market",
         },
         {
           lead: "The stores pay back in 26 months, inside the 36-month limit",
@@ -36,10 +43,10 @@ export const takeaways = defineBlock({
       ],
       { min: 1, max: 20 },
     ),
-    marker: choice(["plain", "number"], "plain"),
+    marker,
   },
   variants: ["number"],
-  build: ({ points, marker }, kit) => {
+  build: ({ points, marker, title }, kit) => {
     if (points.length < counts.fewest || points.length > counts.most)
       throw new BlockPropertyError(
         "points",
@@ -65,25 +72,28 @@ export const takeaways = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
       },
-      children: points.map(({ lead, support }, at) =>
-        kit.part(
-          "rule",
-          { name: `Takeaway: ${keys[at]!}` },
-          {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
-            children: [
-              kit.part("takeaway", {
-                name: `Point: ${keys[at]!}`,
-                lead,
-                support: support.trim(),
-                marker: marker === "number" ? "number" : "none",
-                number: at + 1,
-              }),
-            ],
-          },
+      children: [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim(), size: "small" })]),
+        ...points.map(({ lead, support }, at) =>
+          kit.part(
+            "rule",
+            { name: `Takeaway: ${keys[at]!}` },
+            {
+              sizing: { w: "fill", h: "hug" },
+              layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
+              children: [
+                kit.part("takeaway", {
+                  name: `Point: ${keys[at]!}`,
+                  lead,
+                  support: support.trim(),
+                  marker: marker === "number" ? "number" : "bullet",
+                  number: at + 1,
+                }),
+              ],
+            },
+          ),
         ),
-      ),
+      ],
     }
   },
 })

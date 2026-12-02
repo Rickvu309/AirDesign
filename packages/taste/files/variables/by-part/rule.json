@@ -3,5 +3,7 @@
   "part.rule.total.weight": "{part.header-row.weight}",
   "part.rule.weight.default": "{stroke.thin}",
   "part.rule.weight.emphasised": "{stroke.heavy}",
-  "part.rule.weight.muted": "{stroke.thin}"
+  "part.rule.weight.muted": "{stroke.thin}",
+  "part.rule.table.weight": "{part.row.weight}",
+  "part.rule.table.color": "{part.row.color}"
 }

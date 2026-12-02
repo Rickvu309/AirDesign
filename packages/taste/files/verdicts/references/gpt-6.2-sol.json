@@ -1,335 +1,527 @@
 {
   "block": "references",
   "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
-  "checklist": "sha256:5fc50fbad4987e9b068372728b7433156415ba38ebd3a266bd02a14171c7fc29",
+  "checklist": "sha256:629f0be72f6da7ab77ffea41321b25aebebcf24d76c24d35fba1a6d9eb7e97d1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The left column runs in sequence from 1 through 7, with no citations outside the list."
+        "evidence": "The references run 1 through 7 without gaps and no in-text citations are shown."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "The slide contains numbered references only, with no in-text numbers that need matching."
+        "answer": "n/a",
+        "evidence": "Only the bibliography is visible, with no inline number to compare."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each work has an author and title plus a publication line with year, volume, issue, and pages, such as Knuth's Literate programming in Comput J, pages 97–111."
+        "evidence": "Each record names the author, paper, journal, year, volume, issue and page range."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "Each periodical article presents author and title first, then journal, year, volume, issue, and pages."
+        "evidence": "All journal entries put author and title on line one, then journal and publication locator on line two."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Numbers appear on the first lines only, and the unnumbered journal lines align under the author text with extra space before the next entry."
+        "evidence": "Each number marks a new first line and the continuation aligns under the author."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each number aligns with the opening line of one reference, and the References heading names the list."
+        "evidence": "Each number sits beside its own citation, with 1 beside the literate programming paper."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The References heading uses a plain term for the numbered bibliography, with no accompanying exhibit that uses a competing term."
+        "answer": "n/a",
+        "evidence": "The bibliography has no accompanying exhibit text for a label-to-prose comparison."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The reference numbers and text run horizontally, with no chart labels on the slide."
+        "answer": "n/a",
+        "evidence": "There are no chart labels in the reference list."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The slide lists articles and has no chart categories."
+        "answer": "n/a",
+        "evidence": "The list contains citations, with no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear beside the numbered bibliography."
+        "answer": "n/a",
+        "evidence": "No bars are present beside the numbered citations."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government chart or category label."
+        "answer": "n/a",
+        "evidence": "The slide shows no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Abbreviations like Comput J appear only in publication details and the slide shows no technical figure with abbreviated labels."
+        "answer": "n/a",
+        "evidence": "The journal abbreviations are citation fields, and no technical figure is shown."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark blue-gray numbers and darker reference text are clearly visible on white."
+        "evidence": "The blue-gray reference numerals and dark heading are easy to distinguish on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every same-level entry uses the same author–title and publication form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bibliography's sequence is explicitly marked 1–7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The references form a numbered citation sequence."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold “References” heading sits above source 1."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The slide uses numbered journal citations and no GOV.UK bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items in the bibliography."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Reference numbers serve as markers without icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and publication details and slate numbers remain readable on white."
       }
     },
     "consulting": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The entries are numbered 1–7 in ascending order, and no prose citations appear alongside them."
+        "evidence": "Seven consecutive left-gutter numbers begin at 1 and end at 7, with no citations displayed elsewhere on the slide."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "Only the reference-list numbers are present, so there is no in-slide citation to compare with an entry number."
+        "answer": "n/a",
+        "evidence": "There is no citing prose beside the seven numbered entries."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "The entries show an author, article title, and publication with a year and page locator, as in Hoare's Quicksort in Comput J, 1962, volume 5, issue 1."
+        "evidence": "The entries include author and paper title and a second line giving journal, date and page locator."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All seven items use the same periodical order of author, title, journal, year, volume, issue, and pages."
+        "evidence": "Quicksort and the six other journal articles follow the same author, title, journal, year and locator sequence."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "A separate left gutter marks each author line and the journal line continues beneath it without another number."
+        "evidence": "The hanging number and vertical gap distinguish every new article from the previous journal line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The word References names the list and each numeral sits beside its own author and title."
+        "evidence": "The numeral 2 sits on the line with Hoare's Quicksort, and each other number is paired the same way."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "References is the only heading naming the bibliography and no exhibit text uses another term for it."
+        "answer": "n/a",
+        "evidence": "No separate exhibit text accompanies the numbered references."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The list is horizontal text with no chart labels."
+        "answer": "n/a",
+        "evidence": "No chart is visible on the reference slide."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only publication titles and citation details are visible, with no chart category names."
+        "answer": "n/a",
+        "evidence": "No chart category names appear."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The left gutter contains reference numbers and no bars appear beside them."
+        "answer": "n/a",
+        "evidence": "The reference numbers do not sit beside any bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The slide contains a bibliography without a UK government chart."
+        "answer": "n/a",
+        "evidence": "The exhibit is a bibliography without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Journal abbreviations occur in the references, with no chart or technical figure labels."
+        "answer": "n/a",
+        "evidence": "“Comput J.” is a journal field in the citations, with no technical figure to label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black bibliography and dark gray numerals are legible against white."
+        "evidence": "The dark gray numbers and dark heading are distinct against white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each entry repeats the two-line bibliographic structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The source sequence has individual markers 1 through 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "This is an explicitly sequenced reference list."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "“References” appears in bold above the entries."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The entries are numbered citations rather than GOV.UK-style bullets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items appear."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The left margin uses numbers only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy references and dark gray numbering are clear on white."
       }
     },
     "editorial": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The first entry is numbered 1 and the final entry 7, with each intermediate number present and no corresponding citations elsewhere on the slide."
+        "evidence": "The visible list progresses consecutively from 1 to 7, and no in-text citations appear."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "There is no text outside the bibliography citing a work by number."
+        "answer": "n/a",
+        "evidence": "No citing text appears alongside the bibliography."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Every entry supplies an author, title, publication, and locator, including Lamport's Paxos made simple in ACM SIGACT News, volume 32, issue 4, pages 51–58."
+        "evidence": "Each source has its author and title followed by journal, year, volume, issue and pages."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "Each citation uses an author-title line followed by a journal line with year, volume, issue, and pages in the same order."
+        "evidence": "All seven journal records put author and title before the journal and locator, including the two ACM SIGACT entries."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "On the cream slide, each continuation aligns beneath the author line, while the next entry starts with a number after a larger vertical gap."
+        "evidence": "Numbers mark first lines and each unnumbered journal line is inset beneath its title."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Number 4 is aligned with Lamport and number 5 with Harel, with the same direct association throughout the list."
+        "evidence": "The left numerals sit at the starts of the articles they index, such as 3 beside Tukey's paper."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The plain heading References directly describes the content below it, and there is no separate exhibit text."
+        "answer": "n/a",
+        "evidence": "There is no separate body text citing the numbered entries."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All list text reads horizontally and there is no chart."
+        "answer": "n/a",
+        "evidence": "There are no chart labels on the cream slide."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longer text is article titles in a bibliography, and no chart category is shown."
+        "answer": "n/a",
+        "evidence": "The paper titles are bibliography fields rather than chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in the bibliography."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The cream slide shows only a reference list and no UK government chart."
+        "answer": "n/a",
+        "evidence": "There is no UK government chart in the cream reference exhibit."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slide shows standard-looking journal abbreviations in publication details, with no technical figure to label."
+        "answer": "n/a",
+        "evidence": "Abbreviated journal titles appear only inside references, with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The warm gray numeral column and near-black entry text stand out on the light cream field."
+        "evidence": "The dark brown-gray numbers have clear contrast against cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The entries share the same bibliographic syntax across both lines."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The cream list marks the sequence with consecutive Arabic numerals."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The bibliography presents an explicit numerical sequence."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold black “References” heading introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "These are journal citations in a numbered list, without GOV.UK bullets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The list has ordinal markers and no bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Only digits mark the items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bibliography copy and brown-gray numbering are visible against cream."
       }
     },
     "midnight": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The blue-gray numeral gutter reads 1 through 7 from top to bottom, and there are no other citation markers."
+        "evidence": "The blue-gray numbers count from 1 through 7 in order, with no accompanying citation markers elsewhere."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "The dark slide shows the bibliography alone, with no citation numbers in prose or figures."
+        "answer": "n/a",
+        "evidence": "The dark slide shows only the citations list, with no prose referring to an entry by number."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Every entry has two lines giving the author, work title, publication, and locator, such as Harel's On visual formalisms in Commun ACM, 31(5), pages 514–30."
+        "evidence": "All seven give an author, named article, journal and publication location down to pages."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All items consistently list author and article title first, followed by the periodical and its date, volume, issue, and pages."
+        "evidence": "Article records share an author and title line followed by journal, year, volume, issue and pagination."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "The pale number marks each start, and the continuation lines sit directly beneath their titles at the same inset."
+        "evidence": "The muted number signals each new source, and its following white line has no marker."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The heading sits above the bibliography, and each muted-blue numeral lines up with the work it identifies."
+        "evidence": "The numbers align to the first line of their papers, such as 4 for “Paxos made simple.”"
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The slide uses References for the bibliography and shows no exhibit with another term for it."
+        "answer": "n/a",
+        "evidence": "The slide has no accompanying prose using alternate terminology for the numbered works."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The list reads left to right on horizontal lines and there is no chart."
+        "answer": "n/a",
+        "evidence": "No statistical chart is shown."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The slide lists papers on navy without chart categories."
+        "answer": "n/a",
+        "evidence": "No category label appears apart from the bibliography."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The number gutter is beside citations, and there are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no bar marks beside the numbers."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No category labels for a UK government chart are visible."
+        "answer": "n/a",
+        "evidence": "No UK government chart accompanies the sources."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Publication abbreviations appear in citation lines and there is no technical figure."
+        "answer": "n/a",
+        "evidence": "There is no labeled technical figure on the dark canvas."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The pale blue-gray numbers and near-white text are clearly distinct from the deep navy background."
+        "evidence": "The light slate numerals and white heading stand out against navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each two-line entry uses the same author–title then publication pattern."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Light blue-gray digits 1–7 visibly give the reference sequence."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The references are explicitly sequential."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White “References” introduces the entries above number 1."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The dark exhibit uses numbered citations without a GOV.UK bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The source list has numeric markers only."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear in the reference gutter."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The white records and light slate numerals are clearly visible against dark navy."
       }
     },
     "neutral": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The numbered list starts with Knuth at 1 and ends with Hoare at 7 without gaps, with no citations visible outside the list."
+        "evidence": "The entries show consecutive numbers 1–7, and the slide has no inline citations."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No exhibit or prose cites the works by number alongside the reference entries."
+        "answer": "n/a",
+        "evidence": "No sentence on the slide refers to one of the papers by number."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each item identifies its author and title and shows a periodical plus a year, volume, issue, and page range, including the final Hoare item in Commun ACM, pages 39–45."
+        "evidence": "Every entry visibly includes the work, author, journal and year plus a volume, issue and page range."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "The two-line article format is consistent from the first Knuth entry to the final Hoare entry."
+        "evidence": "The two Computer Journal entries and the remaining journal articles put the same fields in the same order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "The numeral column marks the start of each entry, and each journal line is indented under the author and title with space before the next item."
+        "evidence": "A left-hand number and a gap precede each new author line, and continuation lines share the body inset."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "References heads the list, and the number beside each author line identifies that entry."
+        "evidence": "Number 5 is level with Harel's title, and the other numerals occupy the same first-line position."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The slide uses the plain term References above the list and contains no accompanying exhibit text."
+        "answer": "n/a",
+        "evidence": "The white slide includes no accompanying exhibit prose to match to the labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All visible text reads horizontally, and there are no chart labels."
+        "answer": "n/a",
+        "evidence": "The image shows no chart text."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The slide has article titles but no categories from a chart."
+        "answer": "n/a",
+        "evidence": "No chart categories appear."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn alongside the list."
+        "answer": "n/a",
+        "evidence": "No horizontal bars sit beside the list."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The reference list is the only content and there is no UK government chart."
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There is no technical figure, and abbreviations such as Commun ACM occur on journal lines."
+        "answer": "n/a",
+        "evidence": "Journal abbreviations are bibliographic data and there is no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray reference numbers and near-black lettering contrast with the white background."
+        "evidence": "Dark gray list numbers are readable against white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All records share the same two-part citation form and field order."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each source has a unique numeral in the consecutive 1–7 sequence."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is presented in citation-number order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The dark bold “References” title introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The bibliography is numbered and has no GOV.UK-style bullets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bulleted entries."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The items are identified with numerals only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray numbers and nearly black reference lines contrast against white."
       }
     },
     "technical": {
       "references-01": {
         "answer": "yes",
-        "evidence": "The left gutter shows 1, 2, 3, 4, 5, 6, and 7 in order, with only the bibliography visible."
+        "evidence": "The number column runs consecutively down the pale slide from 1 to 7 without visible in-text citations."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "The slide gives entry numbers without any corresponding in-text citations to match."
+        "answer": "n/a",
+        "evidence": "The only citation numbers are the bibliography's own markers."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each item has an author, title, publication, and issue or page locator, as seen in Tukey's The future of data analysis in Ann Math Stat, 33(1), pages 1–67."
+        "evidence": "Each paper line supplies author and title and the next line provides a journal and exact publication locator."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All seven citations follow the same author, title, journal, year, volume, issue, and pages sequence."
+        "evidence": "All entries follow the same journal citation sequence, from author and article through volume, issue and pages."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "In the compact list each blue-gray number marks the start, and its unnumbered journal line sits directly underneath before the next entry gap."
+        "evidence": "The second line stays aligned to the title text, and the next number marks a new record after a gap."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each gutter number lines up with exactly one opening citation line, and the References heading identifies the group."
+        "evidence": "Left-column numbers sit beside their papers, from 1 at Knuth through 7 at Hoare."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The list is plainly headed References, with no exhibit text naming it differently."
+        "answer": "n/a",
+        "evidence": "The bibliography is the only exhibit and has no accompanying prose that names its numbered sources."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The bibliography is arranged in horizontal text lines and there is no chart."
+        "answer": "n/a",
+        "evidence": "No chart labels appear on the pale slide."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The slide shows publications rather than chart category names."
+        "answer": "n/a",
+        "evidence": "The slide has no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bar chart is present on the slide."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart appears with the references."
+        "answer": "n/a",
+        "evidence": "The slide contains no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The short publication names are part of citations and no abbreviations label a technical figure."
+        "answer": "n/a",
+        "evidence": "The only abbreviations are in citations and there is no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate numbering and deeper navy text stand out on the pale blue-gray background."
+        "evidence": "Dark blue-gray numbers and the navy label separate clearly from light blue-gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every numbered record uses the same author–title and journal–locator form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Number markers 1 through 7 label the records in consecutive order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "These are sequenced bibliography entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold “References” heading appears above the first article."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "The reference list uses numbered entries rather than GOV.UK-style bullets."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The entries are numbered, so no bullet items are present."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The gutter displays digits, without pictograms."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy citations and dark slate numbers contrast with the light blue-gray field."
       }
     }
   }

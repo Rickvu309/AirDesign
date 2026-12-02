@@ -1,7 +1,7 @@
 {
   "block": "quiz-question",
   "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
-  "checklist": "sha256:9383f691e57903df56a31f10864dab9033dc5ba8f8bd6609e80a36956aeddf64",
+  "checklist": "sha256:fb0faccfe69f382c00e14c2c561daa2126692587b167bebdc1646321a590bc94",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -11,7 +11,105 @@
     "clinical": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Stem 'After a 20% discount, a jacket costs $80. What was its original price?' is answerable alone."
+        "evidence": "Stem 'After a 20% discount, a jacket costs $80. What was its original price?' is answerable before reading A to D."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices A. $64, B. $96, C. $100, D. $120."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all of the above' or 'none of the above' choice."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "Each choice is a dollar amount that completes 'What was its original price?'."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Choices run in ascending numeric order $64, $96, $100, $120."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "Stem has no NOT or EXCEPT."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "All four choices share the same weight, colour and near-equal length; none stands out."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Choices stacked one under another."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart; the slide is a quiz question."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold stem on white, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four items are bare dollar amounts."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Choices are not a sequence or ranking; the letters A to D only label answers."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Choices carry answer letters, not a bulleted-versus-ordered list question; order follows value."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The question stem directly above introduces the choices."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions after any choice."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons in the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark amounts on white and mid-grey letters on white, all above 4.5:1."
+      }
+    },
+    "consulting": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Serif stem states the full problem including the 20% discount and $80 price."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
@@ -19,97 +117,97 @@
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "No 'all/none of the above'."
+        "evidence": "No all/none of the above."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Each choice is a dollar amount answering 'what was its price'."
+        "evidence": "Each choice is a price answering 'What was its original price?'."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
         "evidence": "$64, $96, $100, $120 ascend."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "Stem has no negative."
+        "answer": "n/a",
+        "evidence": "No negative in the stem."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "All choices same weight, colour and length."
+        "evidence": "All choices identical in weight and colour, similar length."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "Choices stacked one under another."
+        "evidence": "Choices listed one under another."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; question text acts as title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart; stem is 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold stem on white."
+        "evidence": "Near-black serif stem on white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Letters A to D clearly mark each choice."
+        "evidence": "All items are dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letter labels, no terminology clash."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence or ranking; letters label answer choices."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lettered answer choices, ordered by value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "The stem sits directly above and introduces the choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Choice letters are sans serif."
+        "evidence": "No trailing punctuation on choices."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Grey letters and dark amounts on white, readable."
+        "evidence": "Dark text and grey letters on white, above 4.5:1."
       }
     },
-    "consulting": {
+    "editorial": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Stem states the whole discount problem."
+        "evidence": "Serif stem on cream is a complete problem."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
@@ -117,195 +215,97 @@
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "No 'all/none of the above'."
+        "evidence": "No all/none of the above."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "Every choice is a price fitting the stem."
+        "evidence": "Each choice is a price answering the stem."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
         "evidence": "Ascending $64 to $120."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "No negative in stem."
+        "answer": "n/a",
+        "evidence": "No negative in the stem."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Choices identical in weight and length."
-      },
-      "quiz-question-vertical": {
-        "answer": "yes",
-        "evidence": "Listed vertically."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; serif stem acts as title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "A to D mark each choice."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letters."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Letters are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None used."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey letters on white still above 4.5:1."
-      }
-    },
-    "editorial": {
-      "quiz-question-one-task": {
-        "answer": "yes",
-        "evidence": "Full problem in stem."
-      },
-      "quiz-question-answer-set": {
-        "answer": "yes",
-        "evidence": "Four choices."
-      },
-      "quiz-question-independent": {
-        "answer": "yes",
-        "evidence": "No 'all/none of the above'."
-      },
-      "quiz-question-grammar": {
-        "answer": "yes",
-        "evidence": "All choices are prices."
-      },
-      "quiz-question-choice-order": {
-        "answer": "yes",
-        "evidence": "Ascending numerical order."
-      },
-      "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "No negative."
-      },
-      "quiz-question-prompt-state": {
-        "answer": "yes",
-        "evidence": "Choices alike in style and length."
+        "evidence": "Equal weight, colour and length across A to D."
       },
       "quiz-question-vertical": {
         "answer": "yes",
         "evidence": "Stacked vertically."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; stem acts as title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on cream."
+        "evidence": "Near-black stem on cream."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Letters beside each choice."
+        "evidence": "All dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letters."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence or ranking; letters label choices."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lettered answer choices ordered by value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Stem introduces the choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Choice letters sans serif."
+        "evidence": "No trailing punctuation."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey letters on cream remain legible above 4.5:1."
+        "evidence": "Dark text and brown-grey letters on cream, above 4.5:1."
       }
     },
     "midnight": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Stem is self-contained."
+        "evidence": "White stem on navy states the whole problem."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
@@ -313,97 +313,97 @@
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "No 'all/none of the above'."
+        "evidence": "No all/none of the above."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "All choices are prices."
+        "evidence": "Each choice is a price answering the stem."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "Ascending."
+        "evidence": "Ascending $64, $96, $100, $120."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "No negative."
+        "answer": "n/a",
+        "evidence": "No negative in the stem."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Same weight and length for all."
+        "evidence": "All choices same white weight and similar length."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "Vertical list."
+        "evidence": "Stacked vertically."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; stem is title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White on dark navy."
+        "evidence": "White bold stem on dark navy."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Letters mark choices."
+        "evidence": "All dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letters."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence or ranking; letters label choices."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lettered answer choices ordered by value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Stem introduces the choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif letters."
+        "evidence": "No trailing punctuation."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Light grey letters on dark navy exceed 4.5:1."
+        "evidence": "White amounts and light grey letters on navy, above 4.5:1."
       }
     },
     "neutral": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Stem states whole problem."
+        "evidence": "Bold stem gives the discount, price and question."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
@@ -411,97 +411,97 @@
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "No 'all/none of the above'."
+        "evidence": "No all/none of the above."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "All prices."
+        "evidence": "Each choice is a price answering the stem."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "Ascending."
+        "evidence": "Ascending numeric order."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "No negative."
+        "answer": "n/a",
+        "evidence": "No negative in the stem."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Choices uniform."
+        "evidence": "Identical emphasis and near-equal length."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "Vertical list."
+        "evidence": "Stacked vertically."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; stem is title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black on white."
+        "evidence": "Near-black stem on white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Letters mark choices."
+        "evidence": "All dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letters."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence or ranking; letters label choices."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lettered answer choices ordered by value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Stem introduces the choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No trailing punctuation."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Grey letters on white above 4.5:1."
+        "evidence": "Dark text and grey letters on white."
       }
     },
     "technical": {
       "quiz-question-one-task": {
         "answer": "yes",
-        "evidence": "Stem is complete."
+        "evidence": "Stem is a complete problem before the choices."
       },
       "quiz-question-answer-set": {
         "answer": "yes",
@@ -509,91 +509,91 @@
       },
       "quiz-question-independent": {
         "answer": "yes",
-        "evidence": "No 'all/none of the above'."
+        "evidence": "No all/none of the above."
       },
       "quiz-question-grammar": {
         "answer": "yes",
-        "evidence": "All prices."
+        "evidence": "Each choice is a price answering the stem."
       },
       "quiz-question-choice-order": {
         "answer": "yes",
-        "evidence": "Ascending."
+        "evidence": "Ascending $64 to $120."
       },
       "quiz-question-negative": {
-        "answer": "yes",
-        "evidence": "No negative."
+        "answer": "n/a",
+        "evidence": "No negative in the stem."
       },
       "quiz-question-prompt-state": {
         "answer": "yes",
-        "evidence": "Uniform choices."
+        "evidence": "Equal emphasis and length."
       },
       "quiz-question-vertical": {
         "answer": "yes",
-        "evidence": "Vertical, tightly spaced."
+        "evidence": "Stacked vertically."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; stem is title."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "No finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on near-white."
+        "evidence": "Dark navy stem on off-white."
       },
-      "label-identifies-target": {
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Letters mark choices."
+        "evidence": "All dollar amounts."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain letters."
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not a sequence or ranking; letters label choices."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lettered answer choices ordered by value."
       },
-      "label-long-category": {
+      "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "No long names."
+        "evidence": "Stem introduces the choices."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars."
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
       },
-      "label-sans-serif": {
+      "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Sans serif."
+        "evidence": "No trailing punctuation."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
       },
-      "label-contrast": {
+      "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Slate letters on near-white above 4.5:1."
+        "evidence": "Dark text and slate letters on off-white."
       }
     }
   }

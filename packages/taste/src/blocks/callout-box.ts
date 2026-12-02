@@ -59,11 +59,11 @@ export const calloutBox = defineBlock({
         sizing: { w: "fill", h: "hug" },
         layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
       },
-      children: [kit.part("header", { name: "Kind", text: label.trim(), size: "smaller" }), said],
+      children: [kit.part("label", { name: "Kind", text: label.trim(), size: "subheading" }), said],
     }
     return kit.part(
-      "card",
-      { name: "Callout box" },
+      "titled-box",
+      { name: "Callout box", title: label, treatment: "inset" },
       {
         box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },

@@ -1,335 +1,527 @@
 {
   "block": "summary-box",
   "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
-  "checklist": "sha256:12760be6fb0279cfb13e74f352aff768e968608d3a5cb98c11ff937a896f2ff5",
+  "checklist": "sha256:92bbabf6f6a4e28f7b06e2a31e27fb2570cb262d6eeec0669a3c763995f1e9eb",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The box names depot-to-store transfers, the five-day wait and the manager sign-off delay."
+        "evidence": "The box names the transfer bottleneck and gives the five-day wait and sign-off count."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The shaded headline foregrounds approvals, and three bullets give the wait, sign-off evidence and proposed trial."
+        "evidence": "The lead names the problem and three short bullets give evidence and the proposed pilot."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "The header and three bullets contain the full summary without footnotes, drafting notes or slide references."
+        "evidence": "The box contains a heading and three short bullets without notes or cross-references."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "There are three bullets and each is a short sentence under 20 words."
+        "evidence": "The three listed points are complete sentences shorter than 20 words each."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The final bullet seeks approval to trial one approver per depot for two weeks."
+        "evidence": "The last bullet requests approval to trial one approver per depot for two weeks."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The summary is a text box without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The summary heading has no general-audience finding-led chart beneath it."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading belongs to a summary box without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The figures appear in bullets without a statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The box has no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS exhibit title in this operational summary."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark heading is strongly visible on a pale gray strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Stores now wait, Manager sign-off stalled and We need each open a subject-first declarative sentence."
+        "evidence": "Each bullet is a subject–verb declarative sentence."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The bullets give context, evidence and a request without laying out ranked options or procedural steps."
+        "answer": "n/a",
+        "evidence": "The bullets give context, evidence and a request without steps or rankings."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A plain dot marks each of the three summary points."
+        "evidence": "Each of the three entries has a round bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The heading Approvals delay stock transfers introduces the bullets below."
+        "evidence": "Approvals delay stock transfers introduces the points below."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet has one period ending its only sentence."
+        "answer": "n/a",
+        "evidence": "The operational summary is outside a GOV.UK-style exhibit."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Depot, transfers and weeks each end in a period."
+        "evidence": "All three bullets end with periods."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All list markers are the same small dot."
+        "answer": "n/a",
+        "evidence": "The box uses plain dots without icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text and bullets are conspicuous against the white box body."
+        "evidence": "The bullet bodies are dark navy on white."
       }
     },
     "consulting": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The title and list identify what is delayed, who waits, how long they wait and what causes the delay."
+        "evidence": "The box explains the transfer delay and quantifies how often sign-off caused it."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The title states the approvals problem, and two supporting facts lead directly to the request for a limited trial."
+        "evidence": "The heading names the finding and the final bullet gives the action after two concise facts."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "Only the headline and three short points are visible, with no footnotes or pointers to other slides."
+        "evidence": "The content ends at the pilot request, with no footnote or slide pointer."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "The box has three points, all fewer than 20 words."
+        "evidence": "Three points appear and even the approval request is under 20 words."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The last point specifies the decision sought, approval for one approver per depot for two weeks."
+        "evidence": "The audience is asked to approve one approver per depot for a two-week trial."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The block has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The finding leads a summary box without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The box heading is outside an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide contains no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The heading is for an operational summary without an IBCS report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy heading contrasts with the light gray strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All three bullets are complete statements that begin with a subject and then give its action."
+        "evidence": "The bullets each state a complete sentence beginning with a subject."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The items report a wait, its cause and a request, with no numbered steps or ranking implied."
+        "answer": "n/a",
+        "evidence": "The points are supporting facts and an approval request without an indicated sequence or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All three points are introduced by dots."
+        "evidence": "All three entries are set off by round bullet marks."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The light gray heading band names the transfer problem addressed in the list."
+        "evidence": "The heading about approvals supplies the subject for the list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet wraps once but contains exactly one sentence."
+        "answer": "n/a",
+        "evidence": "The boxed business summary is not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each list item closes with a full stop."
+        "evidence": "Each of the three entries ends in a period."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The three bullets use matching dark dots."
+        "answer": "n/a",
+        "evidence": "The list uses ordinary bullet dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark list text and markers stand out against the white interior."
+        "evidence": "The dark text is distinct on the white box body."
       }
     },
     "editorial": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The box supplies the depot-to-store context, a wait of five days and the number of late transfers stalled by sign-off."
+        "evidence": "The heading and two facts identify delays in depot stock transfers and explain the role of manager sign-off."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The beige title band gives the main finding, and the short list supports it and states the trial request."
+        "evidence": "A bold finding heads the box and the request follows just two bullets of supporting evidence."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "No drafting detail, footnote marker or cross-reference interrupts the three summary bullets."
+        "evidence": "No drafting detail, footnotes or cross-references appear in the box."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "There are three points, each a single sentence of under 20 words."
+        "evidence": "The box holds three bullets of fewer than 20 words each."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The final point asks for approval for a two-week trial of one approver per depot."
+        "evidence": "The last point spells out the requested two-week trial of one approver per depot."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide shows a summary without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "There is no finding-led chart in the box."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading is outside an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title appears."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No general-audience statistical chart or subtitle appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The box is a transfer-delay summary without an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold heading stands out on the beige bar."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each point is a declarative sentence with an explicit subject before the verb."
+        "evidence": "All three entries use complete declarative sentences."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The points explain the problem and its proposed response without presenting a ranked list or process."
+        "answer": "n/a",
+        "evidence": "The facts and proposed pilot do not form steps or ranked entries."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The three points use round bullets, with no ordinal markings."
+        "evidence": "Each item starts with a solid round dot."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold title in the beige band sets up the transfer-delay bullets."
+        "evidence": "The beige heading introduces the points about stock-transfer approvals."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each entry is a single punctuated sentence even where it wraps."
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style list is shown in the cream summary."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All three entries end in periods, after depot, transfers and weeks."
+        "evidence": "Periods close each bullet."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "There is one consistent black dot style for all three points."
+        "answer": "n/a",
+        "evidence": "There are bullet markers and no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark bullets and words stand out clearly against the warm off-white body."
+        "evidence": "The bullet text is nearly black against pale cream."
       }
     },
     "midnight": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The title and white text identify delayed stock transfers from the depot to stores, the wait and the sign-off bottleneck."
+        "evidence": "The heading names the bottleneck and the box gives the wait and the manager sign-off evidence."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The bold headline states the cause and the body gives just the delay, evidence and recommended trial."
+        "evidence": "The main finding heads the box and the last bullet gives the pilot request after two short factual bullets."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "There are no note markers, drafting annotations or references outside the box."
+        "evidence": "Only the finding and three bullets appear within the border."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "The dark card contains three short bullets of under 20 words each."
+        "evidence": "There are three short points, all below about 20 words."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The last line of the list completes the specific approval request for a two-week trial."
+        "evidence": "The audience is asked to approve a two-week trial with one approver per depot."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a text summary without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The finding is stated in the heading without a chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart accompanies the heading."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart title in the box."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The bullet statistics are outside a chart and subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This is a stock-transfer summary without an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white heading contrasts strongly with its dark blue strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Stores, Manager sign-off and We are the explicit subjects of three declarative statements."
+        "evidence": "All three bullets are complete subject–verb statements."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The three items give findings and a proposed decision without designating steps or priorities."
+        "answer": "n/a",
+        "evidence": "The bullets are two facts and a request without sequence or ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each item has a plain white dot marker."
+        "evidence": "A white bullet dot marks each point."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Approvals delay stock transfers sits immediately above the bullets in the darker blue card header."
+        "evidence": "The first line explains that approvals delay stock transfers."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item has a single sentence ending on its second printed line."
+        "answer": "n/a",
+        "evidence": "The dark summary panel is not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The entries end in full stops without any hanging punctuation or conjunctions."
+        "evidence": "The bullet endings are depot, transfers and weeks, each with a period."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "No marker changes shape or color across the three entries."
+        "answer": "n/a",
+        "evidence": "No icons lead the three entries."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The white text and dots stand out strongly on the deep navy body."
+        "evidence": "White body text stands out against navy."
       }
     },
     "neutral": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The card states the transfer route, the current five-day wait and the evidence linking late transfers to sign-off."
+        "evidence": "The box gives the problem, how long stores wait and the role of manager sign-off."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The title states the issue, the bullets give two directly related facts and the last bullet states the trial."
+        "evidence": "The finding is emphasized above the short evidence and request for a targeted trial."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "The short box has no references, footnotes or detailed draft language."
+        "evidence": "The box has no footnotes, detailed drafting or deck references."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "Three bullets are visible, and none exceeds 20 words."
+        "evidence": "Three bullets appear and each has fewer than 20 words."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The decision is to approve one approver per depot as a two-week trial."
+        "evidence": "The approval requested is for a two-week trial at one approver per depot."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The box has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The heading precedes bullets and no finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart headline appears."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The summary heading is outside an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram in the summary."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "There is no titled IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black heading stands out against the light gray header."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The entries all use subject-led complete sentences, starting Stores, Manager sign-off and We."
+        "evidence": "Stores now wait, manager sign-off stalled, and we need each start a complete statement."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The three entries express context, cause and the request without assigning rank or step numbers."
+        "answer": "n/a",
+        "evidence": "The bullets report facts and a request without numberable steps or rankings."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dots mark the three summary statements."
+        "evidence": "Three ordinary dots distinguish the three entries."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The gray title band introduces the shared subject of the three bullets."
+        "evidence": "Approvals delay stock transfers appears in the strip above the list."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "The text for each dot contains one full sentence."
+        "answer": "n/a",
+        "evidence": "The rounded box is a stock-transfer summary without GOV.UK-style treatment."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Every bullet ends in a period after its last word."
+        "evidence": "All items terminate with a full stop."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The bullets are consistently marked with matching circles."
+        "answer": "n/a",
+        "evidence": "The list uses round bullets without icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black copy is clearly visible against the white fill."
+        "evidence": "The body lettering is black against white."
       }
     },
     "technical": {
       "summary-box-01": {
         "answer": "yes",
-        "evidence": "The card supplies who waits, what they wait for, a delay of five days and the sign-off evidence."
+        "evidence": "The finding has enough context in the five-day store wait and the 18 of 25 delays from sign-off."
       },
       "summary-box-02": {
         "answer": "yes",
-        "evidence": "The title highlights the cause, and the list keeps to the delay, sign-off count and proposed trial."
+        "evidence": "The header leads with the bottleneck and the body gives two concise facts and the decision sought."
       },
       "summary-box-03": {
         "answer": "yes",
-        "evidence": "The box presents only the summary text, with no footnotes, references or draft detail."
+        "evidence": "The box uses three short statements without notes or references elsewhere."
       },
       "summary-box-04": {
         "answer": "yes",
-        "evidence": "The three wrapped points are each shorter than 20 words."
+        "evidence": "The three bullet sentences all fit under 20 words."
       },
       "summary-box-05": {
         "answer": "yes",
-        "evidence": "The last bullet explicitly requests approval for one approver per depot for two weeks."
+        "evidence": "The last bullet asks for one approver per depot for a two-week trial."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart is shown."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The finding heads a text-only box."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The operational summary has no IBCS exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy heading is distinct on the light blue-gray strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All three bullets use the same basic subject-verb statement structure."
+        "evidence": "All three points use declarative sentence structure."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The list gives evidence and an action request without a ranked or procedural sequence."
+        "answer": "n/a",
+        "evidence": "The summary bullets are not steps or ranked items."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A small dot appears to the left of every summary item."
+        "evidence": "Each line of evidence or request begins with a simple bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The pale blue header names the approvals issue explained below."
+        "evidence": "The box header names the issue covered by the bullets."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item has one complete sentence across two lines."
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style bullet list is shown."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The three item endings use periods."
+        "evidence": "The three sentences all end in periods."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All entries use the same small navy dot."
+        "answer": "n/a",
+        "evidence": "The list markers are dots without pictorial symbols."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The navy list copy has strong visible contrast against the very pale blue body."
+        "evidence": "The bullet text is dark navy against pale blue-white."
       }
     }
   }

@@ -103,16 +103,15 @@ export const situationComplicationResolution = defineBlock({
     const keys = keysOf(parts.map(({ property }) => property[0]!.toUpperCase() + property.slice(1)))
     const boxes = parts.map(({ label, words, lead }, at): Child => {
       const key = keys[at]!
-      const named = kit.part("header", {
-        name: `Label: ${key}`,
-        text: label.trim(),
-        size: "smaller",
-        lastWords: "together",
-      })
+      const title = { name: `Label: ${key}`, text: label.trim(), lastWords: "together" }
+      const named =
+        form === "across"
+          ? kit.part("header", { ...title, size: "smaller" })
+          : kit.part("label", { ...title, size: "subheading" })
       const said = wordsOf(kit, key, words, marker)
       return kit.part(
-        "card",
-        { name: `Part: ${key}`, emphasis: lead ? "emphasised" : "default" },
+        "titled-box",
+        { name: `Part: ${key}`, title: label, treatment: "inset", emphasis: lead ? "emphasised" : "default" },
         form === "across"
           ? {
               cell: { row: 0, col: at * 2 },

@@ -1,335 +1,527 @@
 {
   "block": "references",
   "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
-  "checklist": "sha256:5fc50fbad4987e9b068372728b7433156415ba38ebd3a266bd02a14171c7fc29",
+  "checklist": "sha256:629f0be72f6da7ab77ffea41321b25aebebcf24d76c24d35fba1a6d9eb7e97d1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Entries are numbered 1. to 7. in unbroken sequence."
+        "evidence": "Entries are numbered 1 to 7 in consecutive order; no citations are visible to check first-citation order against."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No in-slide citations are shown alongside the list, so no mismatch can be seen."
+        "answer": "n/a",
+        "evidence": "No citations appear on the slide to match the reference numbers with."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each entry has authors (e.g. 'Knuth DE.'), title, journal abbreviation, year;volume(issue):pages."
+        "evidence": "Each entry gives author, title, journal, year, volume(issue) and pages, e.g. 'Knuth DE. Literate programming. Comput J. 1984;27(2):97-111.'."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All seven are journal articles in the same order: author, title, journal, year;vol(issue):pages."
+        "evidence": "All seven are journal articles in the same field order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Each entry starts with a grey number and the continuation line is indented under the text, with space between entries."
+        "evidence": "Each entry has a grey number and a hanging indent with the second line aligned under the text, with extra gap between entries."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels on this slide; the 'References' heading clearly names the list."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No chart exhibit labels present."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart categories shown."
+        "answer": "n/a",
+        "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on the slide."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; journal abbreviations are standard (Comput J, Commun ACM)."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Dark text on white; the grey numbers are still clearly legible on white."
+        "evidence": "All entries follow the same Author. Title. Journal. Year;vol(issue):pages. pattern."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1. to 7. show the order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The references are numbered and sequence matters, so bullets do not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold 'References' heading introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops, no trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and slate numbers on white, above 4.5:1."
       }
     },
     "consulting": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Numbers run 1. through 7. in order."
+        "evidence": "Numbers run 1 to 7 consecutively; no visible citations to compare."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No citations in the slide body to compare against."
+        "answer": "n/a",
+        "evidence": "No citations shown on the slide."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Every entry gives author, title, journal, year, volume, issue and pages."
+        "evidence": "Author, title, journal, year, volume(issue) and pages given for every entry."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All entries follow the same journal-article field order."
+        "evidence": "All journal articles with the same field order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Grey numbers hang at the left, continuation lines are indented, and gaps separate entries."
+        "evidence": "Grey hanging numbers and indented second lines with spacing between entries."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; 'References' heading names the list."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels to compare."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; journal abbreviations are conventional."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Near-black text and mid-grey numbers on white are readable."
+        "evidence": "Identical entry structure throughout."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Numbered references, order matters."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'References' heading above the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and mid-grey numbers on white, above 4.5:1."
       }
     },
     "editorial": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Entries run 1. to 7. consecutively."
+        "evidence": "1 to 7 in order on cream; no citations visible."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No on-slide citations shown to cross-check."
+        "answer": "n/a",
+        "evidence": "No citations shown on the slide."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each entry names author, title, journal, year, volume(issue) and page range."
+        "evidence": "Author, title, journal, year, volume(issue), pages in each entry."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "Seven journal references share one field order and punctuation."
+        "evidence": "All journal articles in the same field order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Numbers hang left in grey and second lines are indented, with space between entries on the cream slide."
+        "evidence": "Hanging numbers with indented continuation lines and gaps between entries."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; heading 'References' is clear."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels present."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; abbreviations are standard journal titles."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Dark text on cream; the grey-brown numbers remain readable."
+        "evidence": "Same pattern in every entry."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Numbered references."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'References' heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and brown-grey numbers on cream, above 4.5:1."
       }
     },
     "midnight": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Numbers 1. through 7. appear in unbroken order."
+        "evidence": "1 to 7 consecutive; no citations visible."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No citations elsewhere on the slide to compare."
+        "answer": "n/a",
+        "evidence": "No citations shown on the slide."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each entry carries author, title, journal, year, volume(issue):pages."
+        "evidence": "Author, title, journal, year and pages in each entry."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All seven use the same journal-article format and order."
+        "evidence": "All journal articles with consistent order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Grey-blue numbers hang left, continuation lines are indented, and entries are spaced apart."
+        "evidence": "Numbers hang left with indented second lines and spacing between entries."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; 'References' heading names the content."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels to compare."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; abbreviations are standard journal names."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "White text and light grey-blue numbers on dark navy are readable."
+        "evidence": "Same pattern in every entry."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Numbered references."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'References' heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text and muted blue-grey numbers on dark navy, above 4.5:1."
       }
     },
     "neutral": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Numbered 1. to 7. in sequence."
+        "evidence": "1 to 7 in order; no citations visible."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No in-slide citation numbers to compare."
+        "answer": "n/a",
+        "evidence": "No citations shown on the slide."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Author, title, journal, year, volume, issue and pages are present in each entry."
+        "evidence": "Author, title, journal, year, volume(issue) and pages are all present."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All entries share the same journal-article field order."
+        "evidence": "All journal articles in one consistent format."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Grey numerals hang at left, second lines indented, gaps between entries."
+        "evidence": "Hanging grey numbers and indented continuation lines."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; 'References' heading is clear."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels present."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; journal abbreviations are conventional."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Near-black text and mid-grey numbers on white are readable."
+        "evidence": "Same pattern in every entry."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Numbered references."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'References' heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and mid-grey numbers on white."
       }
     },
     "technical": {
       "references-01": {
         "answer": "yes",
-        "evidence": "Entries run 1. to 7. consecutively."
+        "evidence": "1 to 7 consecutive; no citations visible."
       },
       "references-02": {
-        "answer": "yes",
-        "evidence": "No on-slide citations to cross-check."
+        "answer": "n/a",
+        "evidence": "No citations shown on the slide."
       },
       "references-03": {
         "answer": "yes",
-        "evidence": "Each entry has author, title, journal, year;volume(issue):pages."
+        "evidence": "Each entry has author, title, journal, year, volume(issue) and pages."
       },
       "references-04": {
         "answer": "yes",
-        "evidence": "All seven journal references follow one field order."
+        "evidence": "All journal articles in one field order."
       },
       "references-05": {
         "answer": "yes",
-        "evidence": "Slate-blue numbers hang left, continuation lines indented, tight but distinct gaps between entries."
+        "evidence": "Slate numbers hang left, continuation lines are indented under the text."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "No chart labels; 'References' heading names the list."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit labels to compare."
+        "answer": "n/a",
+        "evidence": "No chart labels."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
+        "answer": "n/a",
+        "evidence": "No chart."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No figure labels; abbreviations are standard journal titles."
+        "answer": "n/a",
+        "evidence": "No technical figure."
       },
       "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No chart labels."
+      },
+      "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Dark text and slate numbers on near-white are readable."
+        "evidence": "Same pattern in every entry."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Numbered references."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'References' heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Entries end with full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and slate numbers on off-white, above 4.5:1."
       }
     }
   }

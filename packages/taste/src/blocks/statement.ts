@@ -25,7 +25,7 @@ export const statement = defineBlock({
     children: [
       ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker })]),
       kit.part("header", { name: "Statement", text: statement, size: "large" }),
-      ...(support === "" ? [] : [kit.part("label", { name: "Support", text: support, emphasis: "muted" })]),
+      ...(support === "" ? [] : [kit.part("caption", { name: "Support", text: support, size: "body" })]),
     ],
   }),
 })

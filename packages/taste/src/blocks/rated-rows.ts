@@ -1,30 +1,39 @@
 import { keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
+import type { states } from "../parts/status-mark.js"
 import type { Kit } from "../parts/define-part.js"
 import { type Column, gridOf, ruledRows, stacked, underRule } from "./table.js"
 
 const gutter = "{space.200}"
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 
-export type RatedRow = { readonly claim: string; readonly detail: string; readonly rating: string }
+export type RatedRow = {
+  readonly claim: string
+  readonly detail: string
+  readonly rating: string
+  readonly mark?: (typeof states)[number]
+}
 export type Heads = readonly [claim: string, detail: string, rating: string]
 
 const padding = (col: number, kind: "head" | "body") =>
   ({ t: kind === "head" ? gutter : "{space.150}", r: gutter, b: "{space.150}", l: col === 0 ? 0 : gutter }) as const
 
-function holder(name: string, col: number, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
+function holder(name: string, col: number, kind: "head" | "body" | "marked", children: readonly Child[]): LayoutFrame {
   return {
     type: "frame",
     name,
     props: {
       cell: { row: 0, col },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "column",
-        gap: 0,
-        padding: padding(col, kind),
-        align: kind === "head" ? "bottom-left" : "top-left",
-      },
+      layout:
+        kind === "marked"
+          ? { mode: "row", gap: "{space.100}", padding: padding(col, "body"), align: "center-left" }
+          : {
+              mode: "column",
+              gap: 0,
+              padding: padding(col, kind),
+              align: kind === "head" ? "bottom-left" : "top-left",
+            },
     },
     children,
   }
@@ -59,10 +68,15 @@ export function ratedRows(
     children: ruledRows(kit, {
       header: names.map((head, col) =>
         holder(`Head: ${head}`, col, "head", [
-          kit.part("cell", { name: "Name", text: head, role: "head", align: col === 1 ? detailAlign : "start" }),
+          kit.part("label", {
+            name: "Name",
+            text: head,
+            treatment: "table heading",
+            align: col === 1 && detailAlign === "end" ? "right" : "left",
+          }),
         ]),
       ),
-      body: rows.map(({ claim, detail, rating }, at) => [
+      body: rows.map(({ claim, detail, rating, mark }, at) => [
         holder(`${role}: ${keys[at]!}`, 0, "body", [
           kit.part("cell", { name: "Words", text: claim.trim(), weight: "bold" }),
         ]),
@@ -72,7 +86,10 @@ export function ratedRows(
           "body",
           detail.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: detail.trim(), align: detailAlign })],
         ),
-        holder(`Rating: ${keys[at]!}`, 2, "body", [kit.part("tag", { name: "Rated", text: rating })]),
+        holder(`Rating: ${keys[at]!}`, 2, mark === undefined ? "body" : "marked", [
+          ...(mark === undefined ? [] : [kit.part("status-mark", { name: "Mark", state: mark })]),
+          kit.part("tag", { name: "Rated", text: rating }),
+        ]),
       ]),
       rowNames: keys.map((key) => `Row: ${key}`),
       total: false,

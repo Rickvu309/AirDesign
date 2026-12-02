@@ -1,388 +1,388 @@
 {
   "block": "glossary",
-  "definition": "sha256:9b21561336889790c54f9725bd5ddf5ed17a4838514d331c0adef1b63f4a2711",
+  "definition": "sha256:691dfcf56061ba4961dcb54685753eedecc8e88253f1aff9bfee4178cf8bde91",
   "checklist": "sha256:2bd84c1adae92fb8ddb393850ce7eedfbb46c1c9510464a8d5f9254f18437d73",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Eight rows each pair a bold term (Arrival scan, Booking window, ...) with its own one-line definition in the next column."
+        "evidence": "Eight rows each pair a bold term (Arrival scan, Grace period...) with its own one-line definition."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonyms or related terms listed; Missed slot refers to 'window and grace period', which are themselves entries, so relationships are clear."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms are included."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Terms run Arrival scan, Booking window, Cutoff time, Delivery exception, ETA, Grace period, Handoff, Missed slot, alphabetical across the whole list."
+        "evidence": "Terms run alphabetically Arrival scan, Booking window, Cutoff time, Delivery exception, ETA, Grace period, Handoff, Missed slot."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "The acronym row 'ETA' is defined as 'Estimated time of arrival at the destination', giving the expansion."
+        "evidence": "ETA is expanded as 'Estimated time of arrival at the destination.'."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "Each term appears once with one meaning; no term is split across senses."
+        "evidence": "Each term has its own entry; no term carries two meanings."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Delivery terms used in this review' sits above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; the title describes the list's content."
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' leads the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart or subtitle."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark slate title on white; strong contrast."
+        "evidence": "Near-black bold title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells in the table."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table; no numeric cells."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Term and definition cells are all left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals shown."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by thin rules with no empty spacer rows or columns."
+        "evidence": "Hairline row rules and padding, no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values; every definition is filled."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; the slate-blue 'Term' and 'Definition' column heads are still above 4.5:1."
+        "evidence": "Dark text on white; slate 'Term' and 'Definition' headers above 4.5:1."
       }
     },
     "consulting": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Each of the eight bold terms has its own one-line definition beside it."
+        "evidence": "Each of eight bold terms has its own definition in the next column."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonyms listed; related terms 'window' and 'grace period' used in Missed slot are separate entries."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms shown."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Terms are in alphabetical order from Arrival scan down to Missed slot."
+        "evidence": "Alphabetical from Arrival scan to Missed slot."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "'ETA' is expanded in its definition as 'Estimated time of arrival at the destination'."
+        "evidence": "ETA entry reads 'Estimated time of arrival at the destination.'."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "No term repeats; each has one meaning."
+        "evidence": "One entry per term, no multi-sense terms."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title 'Delivery terms used in this review' above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on white, strong contrast."
+        "evidence": "Near-black bold title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "All term and definition cells are left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Only hairline rules between rows; no blank spacer rows or columns."
+        "evidence": "Row rules only, no spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black cell text on white; the grey column heads are above 4.5:1."
+        "evidence": "Dark text on white; grey headers above 4.5:1."
       }
     },
     "editorial": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Eight bold terms on cream, each with a separate one-line definition."
+        "evidence": "Bold terms each paired with a one-line definition."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonym list; Missed slot points to window and grace period, which have their own rows."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Alphabetical from Arrival scan through ETA to Missed slot."
+        "evidence": "Alphabetical Arrival scan through Missed slot."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "ETA row reads 'Estimated time of arrival at the destination'."
+        "evidence": "ETA is expanded to 'Estimated time of arrival at the destination.'."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "Each term appears once with a single meaning."
+        "evidence": "Each term has a single entry."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Delivery terms used in this review' above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' leads."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on cream, strong contrast."
+        "evidence": "Near-black title on cream."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Term and definition text is left-aligned in both columns."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairlines separate rows; no empty spacer rows or columns."
+        "evidence": "Row rules, no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream; the brown 'Term' and 'Definition' heads are above 4.5:1."
+        "evidence": "Near-black text on cream; brown-grey headers still above 4.5:1."
       }
     },
     "midnight": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Eight white bold terms each with its own definition beside it on dark navy."
+        "evidence": "White bold terms paired with lighter definitions."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonyms present; Missed slot refers to window and grace period, which have entries."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Rows run alphabetically from Arrival scan to Missed slot."
+        "evidence": "Alphabetical Arrival scan to Missed slot."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "'ETA' is expanded to 'Estimated time of arrival at the destination'."
+        "evidence": "ETA expanded in its definition."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "Each term has one row and one meaning."
+        "evidence": "One entry per term."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title 'Delivery terms used in this review' above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on dark navy, very high contrast."
+        "evidence": "White title on dark navy."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "All cell text is left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules between rows, no blank spacer rows or columns."
+        "evidence": "Row rules, no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy; the grey-blue column heads are light enough to stay above 4.5:1."
+        "evidence": "White text on dark navy; blue-grey headers still above 4.5:1."
       }
     },
     "neutral": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Eight bold terms each paired with its own definition in the right column."
+        "evidence": "Each bold term has its own definition."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonyms listed; related words in Missed slot (window, grace period) have their own rows."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Terms are alphabetical from Arrival scan to Missed slot."
+        "evidence": "Alphabetical order throughout."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "ETA is defined as 'Estimated time of arrival at the destination'."
+        "evidence": "ETA entry gives 'Estimated time of arrival at the destination.'."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "No term repeats with different meanings."
+        "evidence": "One entry per term."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Delivery terms used in this review' above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' opens the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
@@ -390,114 +390,114 @@
         "evidence": "Near-black title on white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells in both columns are left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Hairline rules only; no empty spacer rows or columns."
+        "evidence": "Row rules, no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white; grey column heads above 4.5:1."
+        "evidence": "Dark text on white; grey headers above 4.5:1."
       }
     },
     "technical": {
       "glossary-01": {
         "answer": "yes",
-        "evidence": "Eight bold terms each with its own definition in the second column."
+        "evidence": "Bold terms each paired with a definition."
       },
       "glossary-02": {
-        "answer": "yes",
-        "evidence": "No synonyms listed; Missed slot's references (window, grace period) are separate entries."
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms."
       },
       "glossary-03": {
         "answer": "yes",
-        "evidence": "Alphabetical order from Arrival scan to Missed slot."
+        "evidence": "Alphabetical Arrival scan to Missed slot."
       },
       "glossary-04": {
         "answer": "yes",
-        "evidence": "ETA row expands to 'Estimated time of arrival at the destination'."
+        "evidence": "ETA expanded in its entry."
       },
       "glossary-05": {
         "answer": "yes",
-        "evidence": "Each term appears once with a single meaning."
+        "evidence": "One entry per term."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Delivery terms used in this review' above the table."
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Delivery terms' leads."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical data."
+        "answer": "n/a",
+        "evidence": "No statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on near-white."
+        "evidence": "Dark navy title on off-white."
       },
       "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "All text cells are left-aligned."
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
       },
       "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals."
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row rules only; no blank spacer rows or columns."
+        "evidence": "Row rules, no empty spacer rows or columns."
       },
       "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white; the slate-blue column heads are above 4.5:1."
+        "evidence": "Dark text on off-white; slate headers above 4.5:1."
       }
     }
   }

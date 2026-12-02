@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } 
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
-import { gridOf, none, ruledRows } from "./table.js"
+import { gridOf, none, ruledHeading, tableRow } from "./table.js"
 
 const limit = counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 })
 const split = "Split longer lists alphabetically across glossary blocks."
@@ -50,23 +50,31 @@ function columnOf(
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
     },
-    children: ruledRows(kit, {
-      grid,
-      total: false,
-      rowNames: keys.map((key) => `Entry: ${key}`),
-      header: [
-        kit.part("cell", { name: "Term heading", text: "Term", role: "head" }),
-        kit.part("cell", { name: "Definition heading", text: terse ? "Expansion" : "Definition", role: "head" }),
-      ],
-      body: entries.map(({ term, meaning }) => [
-        kit.part("cell", { name: "Term", text: term, weight: "bold" }),
-        kit.part("cell", {
-          name: "Meaning",
-          text: meaning || "Pending definition",
-          emphasis: meaning === "" ? "muted" : "default",
-        }),
-      ]),
-    }),
+    children: [
+      ruledHeading(
+        kit,
+        "Header",
+        [
+          kit.part("cell", { name: "Term heading", text: "Term", role: "head" }),
+          kit.part("cell", { name: "Definition heading", text: terse ? "Expansion" : "Definition", role: "head" }),
+        ],
+        grid("head"),
+      ),
+      ...entries.map(({ term, meaning }, index) => {
+        const name = `Entry: ${keys[index]!}`
+        const last = index === entries.length - 1
+        return tableRow(
+          kit,
+          name,
+          [
+            kit.part("cell", { name: "Term", text: term, weight: "bold" }),
+            kit.part("definition", { name: "Meaning", meaning, presentation: "table-cell" }),
+          ],
+          grid(last ? "last" : "body"),
+          last ? "space" : "table-divider",
+        )
+      }),
+    ],
   }
 }
 

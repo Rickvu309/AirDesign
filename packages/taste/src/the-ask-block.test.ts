@@ -56,7 +56,7 @@ describe("the ask", () => {
     const drawing = drawn({}, id)
     expect(drawing.size(figure)!).toBeGreaterThan(drawing.size(ask)!)
     expect(drawing.size(ask)!).toBeGreaterThan(
-      drawing.size("The ask/Uses/Use: Fit-out of 40 stores at $210K each/Pays for")!,
+      drawing.size("The ask/Uses/Use: Fit out 40 stores at $210K each/Pays for")!,
     )
     expect(drawing.box(ask).y).toBeGreaterThan(drawing.box(figure).y)
     expect(drawing.box("The ask/Uses").y).toBeGreaterThan(drawing.box(ask).y + drawing.box(ask).h)

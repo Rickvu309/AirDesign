@@ -17,5 +17,6 @@
   "part.titled-box.strip": "{space.150}",
   "part.titled-box.weight": "{stroke.thin}",
   "part.titled-box.ruled.gap": "{space.250}",
-  "part.titled-box.ruled.inset": "{space.400}"
+  "part.titled-box.ruled.inset": "{space.400}",
+  "part.titled-box.inset.weight": "{part.card.weight}"
 }

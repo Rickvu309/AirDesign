@@ -1,3 +1,4 @@
 {
-  "part.list-item.spaceAfter": "{gap.related}"
+  "part.list-item.spaceAfter": "{gap.related}",
+  "part.list-item.choice.size": "{part.label.minor}"
 }
