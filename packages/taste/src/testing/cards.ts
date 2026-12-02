@@ -181,14 +181,14 @@ export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards
   return [...(all.get(name)?.rules ?? []).map(({ id, rule }) => ({ card: name, id, rule })), ...held]
 }
 
-export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
+export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards(), format = ownCode.format): Sheet {
   const rules = checklistOf(name, all)
   const companion = companionOf(name)
   return {
     block: name,
-    format: ownCode.format.name,
+    format: format.name,
     styles: ownCode.styles.map(({ id }) => id),
-    definition: digest(drawingsOf(name)),
+    definition: digest(drawingsOf(name, { ...ownCode, format })),
     checklist: digest(rules),
     rules,
     props: addressed(sampleOf(name)),

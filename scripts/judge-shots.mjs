@@ -3,8 +3,6 @@ import path from "node:path"
 
 import { packageBuild } from "./package-build.mjs"
 
-const slideSize = { width: 1920, height: 1080 }
-
 const picturesOn = (doom, fold, slide) =>
   doom
     .descendantsOf(fold, slide)
@@ -52,6 +50,9 @@ const placing = ({ block, props, whole, companion }) =>
 export default async function drive(kit) {
   const { signIn, page, note, expect, repo, post, doomRoutes } = kit
   const { blocks, format, styles, out } = JSON.parse(process.env.JUDGE_SHOTS)
+  const taste = await packageBuild(repo, "@airdesign/taste")
+  const { size } = taste.formats.find(({ name }) => name === format)
+  const slideSize = { width: size.w, height: size.h }
   const { connectOutsideAgent } = await import(`${repo}/.agents/skills/verify-airdesign/journeys/aira-panel.mjs`)
   const doom = await packageBuild(repo, "@airdesign/doom")
   mkdirSync(out, { recursive: true })

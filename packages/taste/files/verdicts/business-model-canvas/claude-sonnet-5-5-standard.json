@@ -1,0 +1,553 @@
+{
+  "block": "business-model-canvas",
+  "format": "standard",
+  "definition": "sha256:e9e89d28f2dbfea771ad7d23b5401ccc0482e6121c85428a375e1c042d27e820",
+  "checklist": "sha256:7856b917aba7444830bce81f3f4f70e09efc5d81f7ddd2c474c304d60df421bb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine headed cells once each; Value Propositions boxed centre, partners/activities/resources left, relationships/channels/segments right, cost and revenue across the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and Less downtime sit beside Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels (Direct sales, HR referrals) is separate from Customer Relationships (Account manager, Service reminders)."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections), Key Partners (Parts dealers, Bike shops) are distinct cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are two headed cells side by side in the bottom row."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One bike servicing model, entries of two to three words, no empty cells so nothing to mark."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Employers pay for on-site bike servicing' above the grid; it is a canvas not a statistical chart, title is still identifiable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; the headline is a clear claim matching the canvas content (employers pay), so it does not break the rule."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is six words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Headline starts with 'Employers pay', the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is shown, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cell heading names the entries beneath it; the boxed Value Propositions is easy to tie to its text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headings use standard canvas terms and entries use plain words like Repairs and Vans; no conflicting terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headings and text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No very long category name; Customer Relationships wraps to two lines without loss."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only abbreviation is HR in HR referrals, a common established term; not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey cells, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine named cells once each in the standard layout with Value Propositions outlined in blue at centre and Cost/Revenue along the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries Repairs at work and Less downtime pair with Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Customer Relationships and Channels are separate cells with different entries."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Partners, Activities and Resources are three separate cells with fitting entries."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure left, Revenue Streams right, each headed and filled."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "Single business, short entries, all cells filled."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Employers pay for on-site bike servicing' sits above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the headline states a clear claim consistent with the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Employers pay', the key point."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle present, rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy title on white, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits directly over its own entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms across headings and entries."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names needing shortening; Customer Relationships wraps cleanly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in this canvas, does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HR, a familiar abbreviation; no invented ones."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cells, well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine beige cells named once each; orange-outlined Value Propositions centre, correct left, right and bottom placement."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and Less downtime match Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels (Direct sales, HR referrals) distinct from Customer Relationships (Account manager, Service reminders)."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners cells are separate with matching entries."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are two headed cells across the bottom."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model, few-word entries, nothing empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the grid reads 'Employers pay for on-site bike servicing'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; headline is a clear claim consistent with the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point 'Employers pay' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on off-white background, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is directly above the entries it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent wording in headings and entries."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No overly long category; Customer Relationships wraps to two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HR appears, a common term; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige cells, well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Dark slide with nine rounded named cells once each; blue-outlined Value Propositions centre, correct sides and bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and Less downtime linked to Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Customer Relationships and Channels are separate cells with distinct content."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Key Partners, Key Activities and Key Resources are separate left cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are separately headed in the bottom row."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One bike servicing business, short entries, nothing left empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Employers pay for on-site bike servicing' above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; headline is a clear claim matching the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Employers pay'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black navy, very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings sit directly over their entries in each cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No very long category names; wraps cleanly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HR appears; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark navy cells, well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine named cells once each; Value Propositions boxed centre, partners/activities/resources left, relationships/channels/segments right, cost and revenue bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries sit next to named segments Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels (Direct sales, HR referrals) differs from Customer Relationships (Account manager, Service reminders)."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners cells hold distinct fitting entries."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Revenue Streams (Annual contracts, Parts sales) clearly apart from Cost Structure (Wages, Van leases, Spare parts)."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "Single model, short entries, all cells filled."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Employers pay for on-site bike servicing' above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; headline is a clear claim consistent with the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information 'Employers pay' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is directly over the entries it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No very long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HR, a common term; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on very light grey cells, well above 4.5:1."
+      }
+    },
+    "technical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine headed cells once each with Value Propositions outlined centre and standard left, right and bottom placement."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Repairs at work and Less downtime address Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Customer Relationships and Channels are separate cells with different entries."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Key Partners, Key Activities and Key Resources are three separate cells with matching entries."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are distinct headed cells across the bottom."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One business, few-word entries, no empty areas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Employers pay for on-site bike servicing' above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; headline is a clear claim consistent with the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Employers pay'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits directly over its own entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent wording in headings and entries."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No very long category names; Customer Relationships wraps cleanly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HR appears, a common term; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale blue-grey cells, well above 4.5:1."
+      }
+    }
+  }
+}

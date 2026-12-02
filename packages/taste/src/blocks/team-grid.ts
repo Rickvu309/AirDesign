@@ -73,7 +73,7 @@ export const teamGrid = defineBlock({
   purpose: "Introduce the people behind the work as equal photos, each with the name and role beneath.",
   guidance: `Give two to ${String(teamRules.most)} people, the lead first, then one order the audience can see (seniority, or the order of the work). Give each a role that says what they do on this work, and an optional detail that says why they suit it ("Former chief of the astronaut office"), every detail in the same form. Give picture for a real photo of that person; a person without one shows initials, so give photos for all or for none. Up to five people sit in one row, six to ten in two. One person goes in profile; more than ten in a table.`,
   layout: "grid",
-  minimum: blockRules({ w: 960 }),
+  minimum: blockRules({ w: 992 }),
   props: {
     title: text("Four astronauts flew Artemis II around the Moon", titleMeaning),
     people: records(

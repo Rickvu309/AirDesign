@@ -4,6 +4,7 @@ import type { Sheet } from "./cards.js"
 export type Answer = { readonly answer: "yes" | "no"; readonly evidence: string }
 export type Verdict = {
   readonly block: string
+  readonly format?: string
   readonly definition: string
   readonly checklist: string
   readonly judge: { readonly vendor: string; readonly model: string }
@@ -31,10 +32,11 @@ const vendorsOf = (verdicts: readonly Verdict[]) => new Set(verdicts.map(({ judg
 const named = (verdicts: readonly Verdict[]) => verdicts.map(({ judge }) => judge.model).join(", ")
 
 export function standing(sheet: Sheet, filed: readonly Filed[]): readonly string[] {
-  const stale = filed.filter(
+  const matching = filed.filter(({ verdict }) => (verdict.format ?? "wide") === sheet.format)
+  const stale = matching.filter(
     ({ verdict }) => verdict.definition !== sheet.definition || verdict.checklist !== sheet.checklist,
   )
-  const current = filed.filter((each) => !stale.includes(each)).map(({ verdict }) => verdict)
+  const current = matching.filter((each) => !stale.includes(each)).map(({ verdict }) => verdict)
   const problems = stale.map(
     ({ file, verdict }) =>
       `${file} is stale: the block's drawing or its checklist changed after ${verdict.judge.model} judged it. Judge it again and replace the file.`,

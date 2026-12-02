@@ -111,7 +111,9 @@ export const businessModelCanvas = defineBlock({
               sizing: fill,
               layout: {
                 mode: "grid",
-                columns: Object.values(bays).map(() => share),
+                columns: Object.values(bays).map((bay) =>
+                  bay === bays.customers ? { fr: "{sizing.business-model-canvas.customer-share}" } : share,
+                ),
                 rows: [share, share],
                 gap,
                 padding: flat,

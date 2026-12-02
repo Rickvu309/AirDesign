@@ -12,7 +12,7 @@ const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airde
 const shots = path.join(repo, "scripts/judge-shots.mjs")
 const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
-  node scripts/judge-blocks.mjs render <folder> [block ...]
+  node scripts/judge-blocks.mjs render <folder> [block ...] [--format <wide|standard>]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
   node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model>
@@ -23,7 +23,7 @@ const usage = `usage:
       the commit that wrote its answers: the same drawing takes today's definition, a changed one is listed stale.
       --judged-at names the code judged for verdicts written on commits not on origin/main, such as the
       branch tip before a rebase
-  node scripts/judge-blocks.mjs drawings <checkout> [block ...]
+  node scripts/judge-blocks.mjs drawings <checkout> [block ...] [--format <wide|standard>]
       prints each block's laid-out drawing in every style from the build in <checkout>, as restamp reads it`
 
 const stop = (message) => {
@@ -85,7 +85,7 @@ ${sheets
 
 You check slide images against yes-or-no rules. This folder holds:
 
-- \`images/\`, each a 1920 by 1080 slide that shows one block in one style, named \`<block>-<style>.png\`;
+- \`images/\`, each a ${sheets[0].format === "standard" ? "1440" : "1920"} by 1080 slide that shows one block in one style, named \`<block>-<style>.png\`;
 - \`images.json\`, which names the block each image shows.
 ${sheets.some(({ companion }) => companion !== undefined) ? `\nSome slides also show content above the block, such as a chart above a callout box, because the block qualifies it. Judge only the block \`images.json\` names, and use the content above only for rules about where the block sits.\n` : ""}
 Read only this file, \`images.json\` and the images.
@@ -118,7 +118,13 @@ Write one JSON object, keyed by image and then by rule id, to the file you were 
 Every answer is exactly \`"yes"\` or \`"no"\`, lower case.
 `
 
-async function render(folder, names) {
+function formatOf(formats, name) {
+  const format = formats.find((format) => format.name === name)
+  if (format === undefined) throw new Error(`Unknown slide format ${name}`)
+  return format
+}
+
+async function render(folder, names, formatName) {
   let rendered
   await commitFolder(folder, async (partial) => {
     const images = path.join(partial, "images")
@@ -127,7 +133,10 @@ async function render(folder, names) {
     try {
       const taste = await packageBuild(repo, "@airdesign/taste")
       const { sheetOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
-      const sheets = (names.length > 0 ? names : taste.blocks().map(({ name }) => name)).map((name) => sheetOf(name))
+      const size = formatOf(taste.formats, formatName)
+      const sheets = (names.length > 0 ? names : taste.blocks().map(({ name }) => name)).map((name) =>
+        sheetOf(name, undefined, size),
+      )
       const { format, styles } = sheets[0]
       const env = {
         ...process.env,
@@ -193,9 +202,11 @@ function record(folder, answersFile, { vendor, model }) {
   )
   if (gaps.length > 0) return stop(`Cannot record answers:\n${gaps.join("\n")}`)
   const date = new Date().toISOString().slice(0, 10)
-  for (const { block, definition, checklist, styles, rules } of sheets) {
+  for (const { block, format = "wide", definition, checklist, styles, rules } of sheets) {
+    if (format !== "wide" && format !== "standard") throw new Error(`Unknown slide format ${format}`)
     const verdict = {
       block,
+      ...(format === "wide" ? {} : { format }),
       definition,
       checklist,
       judge: { vendor, model },
@@ -211,7 +222,7 @@ function record(folder, answersFile, { vendor, model }) {
       repo,
       "packages/taste/files/verdicts",
       block,
-      `${model.replaceAll(/[^a-z0-9.-]/gi, "-")}.json`,
+      `${model.replaceAll(/[^a-z0-9.-]/gi, "-")}${format === "wide" ? "" : `-${format}`}.json`,
     )
     mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, `${JSON.stringify(verdict, null, 2)}\n`)
@@ -261,7 +272,7 @@ export const restamped = ({ verdict, filed, then, now }) =>
       ? { stale: firstDifference(then.drawings, now.drawings) ?? "its drawing changed" }
       : { verdict: { ...verdict, definition: now.definition } }
 
-async function drawings(checkout, names) {
+async function drawings(checkout, names, formatName) {
   const { digest, drawingsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
   const { block, styles, formats } = await packageBuild(checkout, "@airdesign/taste")
   const doom = await packageBuild(checkout, "@airdesign/doom")
@@ -269,10 +280,18 @@ async function drawings(checkout, names) {
   const { sampleOf } = await packageBuild(checkout, "@airdesign/taste", "testing/samples.js").catch(() => ({
     sampleOf: () => ({}),
   }))
-  const code = { block, sampleOf, styles, format: formats[0], doom }
+  const format = formatOf(formats, formatName)
+  const code = { block, sampleOf, styles, format, doom }
   const drawn = names.map((name) => {
     const each = drawingsOf(name, code)
-    return [name, { own: sheetOf(name).definition, definition: digest(each), drawings: Object.fromEntries(each) }]
+    return [
+      name,
+      {
+        own: sheetOf(name, undefined, format).definition,
+        definition: digest(each),
+        drawings: Object.fromEntries(each),
+      },
+    ]
   })
   process.stdout.write(JSON.stringify(Object.fromEntries(drawn)))
 }
@@ -288,14 +307,16 @@ const onMain = (commit) => {
 
 async function restamp(judgedAt) {
   run("pnpm", ["exec", "tsc", "-b", "packages/taste"], repo)
-  const { digest, drawingsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+  const { formats } = await packageBuild(repo, "@airdesign/taste")
+  const { digest, drawingsOf, ownCode } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
   const today = new Map()
-  const todayOf = (block) => {
-    if (!today.has(block)) {
-      const drawn = drawingsOf(block)
-      today.set(block, { definition: digest(drawn), drawings: Object.fromEntries(drawn) })
+  const todayOf = (block, formatName = "wide") => {
+    const key = `${block}/${formatName}`
+    if (!today.has(key)) {
+      const drawn = drawingsOf(block, { ...ownCode, format: formatOf(formats, formatName) })
+      today.set(key, { definition: digest(drawn), drawings: Object.fromEntries(drawn) })
     }
-    return today.get(block)
+    return today.get(key)
   }
   const behind = readdirSync(path.join(repo, verdictsDir))
     .flatMap((block) =>
@@ -304,7 +325,7 @@ async function restamp(judgedAt) {
         .map((file) => `${verdictsDir}/${block}/${file}`),
     )
     .map((file) => ({ file, verdict: JSON.parse(readFileSync(path.join(repo, file), "utf8")) }))
-    .filter(({ verdict }) => verdict.definition !== todayOf(verdict.block).definition)
+    .filter(({ verdict }) => verdict.definition !== todayOf(verdict.block, verdict.format).definition)
   const unfiled = behind.filter(
     ({ file, verdict }) => JSON.stringify(fileAt("HEAD", file)?.answers) !== JSON.stringify(verdict.answers),
   )
@@ -316,7 +337,8 @@ async function restamp(judgedAt) {
   for (const each of behind) {
     const judged = judgingCommit(each.file)
     const code = judgedAt !== undefined && !onMain(judged) ? judgedAt : judged
-    byCode.set(code, [...(byCode.get(code) ?? []), { ...each, judged }])
+    const key = `${code}/${each.verdict.format ?? "wide"}`
+    byCode.set(key, [...(byCode.get(key) ?? []), { ...each, judged }])
   }
   const stale = []
   const scratch = path.join(
@@ -327,7 +349,8 @@ async function restamp(judgedAt) {
   git(["worktree", "prune"])
   let installed
   try {
-    for (const [code, jobs] of byCode) {
+    for (const [key, jobs] of byCode) {
+      const [code, format] = key.split("/")
       if (!existsSync(scratch)) git(["worktree", "add", "--detach", scratch, code])
       git(["checkout", "--detach", "--force", code], scratch)
       const lockfile = git(["rev-parse", `${code}:pnpm-lock.yaml`]).trim()
@@ -341,7 +364,9 @@ async function restamp(judgedAt) {
       spawnSync("pnpm", ["exec", "tsc", "-b", "packages/taste"], { cwd: scratch, stdio: "ignore" })
       let then
       try {
-        then = JSON.parse(run(process.execPath, [fileURLToPath(import.meta.url), "drawings", scratch, ...blocks]))
+        then = JSON.parse(
+          run(process.execPath, [fileURLToPath(import.meta.url), "drawings", scratch, ...blocks, "--format", format]),
+        )
       } catch {
         then = undefined
       }
@@ -353,7 +378,7 @@ async function restamp(judgedAt) {
                 verdict,
                 filed: fileAt(judged, file),
                 then: then[verdict.block],
-                now: todayOf(verdict.block),
+                now: todayOf(verdict.block, format),
               })
         if (result.verdict !== undefined)
           writeFileSync(path.join(repo, file), `${JSON.stringify(result.verdict, null, 2)}\n`)
@@ -378,12 +403,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const at = rest.indexOf(`--${name}`)
     return at === -1 ? undefined : rest[at + 1]
   }
+  const formatAt = rest.indexOf("--format")
+  const names = rest.filter((_, at) => formatAt === -1 || (at !== formatAt && at !== formatAt + 1))
+  const format = flag("format") ?? "wide"
   try {
-    if (command === "render" && folder !== undefined) await render(path.resolve(folder), rest)
+    if (command === "render" && folder !== undefined) await render(path.resolve(folder), names, format)
     else if (command === "record" && folder !== undefined && rest[0] !== undefined)
       record(path.resolve(folder), path.resolve(rest[0]), { vendor: flag("vendor"), model: flag("model") })
     else if (command === "restamp") await restamp(folder === "--judged-at" ? rest[0] : undefined)
-    else if (command === "drawings" && folder !== undefined) await drawings(path.resolve(folder), rest)
+    else if (command === "drawings" && folder !== undefined) await drawings(path.resolve(folder), names, format)
     else stop(usage)
   } catch (error) {
     stop(error instanceof Error ? error.message : String(error))

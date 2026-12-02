@@ -56,7 +56,11 @@ export const testQualityCards = (need: Need) =>
       })
 
       it(`holds a yes to every rule on the ${name} checklist from judges of two vendors, for the current block and card`, () => {
-        expect(standing(sheetOf(name, all), verdictsOf(name))).toEqual([])
+        const filed = verdictsOf(name)
+        const judged = new Set(["wide", ...filed.map(({ verdict }) => verdict.format ?? "wide")])
+        for (const format of formats.filter(({ name }) => judged.delete(name)))
+          expect(standing(sheetOf(name, all, format), filed), format.name).toEqual([])
+        expect([...judged], "unknown verdict formats").toEqual([])
       })
     }
   })
