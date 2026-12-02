@@ -75,54 +75,45 @@ function keysIn(node: Placed, insideKey = false): readonly string[] {
   return [...(namedPair || repeated ? [node.name] : []), ...children.flatMap((child) => keysIn(child, namedKey))]
 }
 
-const debt = [
-  { file: "tornado.ts", blocks: ["tornado"], reason: "swatchKey identifies the two scenario tones." },
-  {
-    file: "dot-plot.ts",
-    blocks: ["dot-plot"],
-    reason: "The series key pairs rings and solid points with their names.",
-  },
-  {
-    file: "fan-chart.ts",
-    blocks: ["fan-chart"],
-    reason: "The side key pairs each prediction band fill with its coverage.",
-  },
-  { file: "radar.ts", blocks: ["radar"], reason: "The profile key names solid and dashed lines." },
-  {
-    file: "survival-curve.ts",
-    blocks: ["survival-curve"],
-    reason: "The risk rows key line treatments by arm, and the source area keys the censor tick.",
-  },
-  {
-    file: "target-against-actual.ts",
-    blocks: ["target-against-actual"],
-    reason: "The actual bar and target tick have their own labels.",
-  },
-]
-it("lays out a key with the legend part, up to the listed debt", () => {
-  const found = new Map<string, Set<string>>()
-  for (const block of definitions) {
-    const kit = kitFor(block)
-    const tracked: Kit = {
-      ...kit,
-      part(name, props, place) {
-        return { ...kit.part(name, props, place), [placedPart]: name }
-      },
-    }
-    for (const form of block.forms) {
-      for (const props of [{}, sampleOf(block.name)]) {
-        for (const key of keysIn(block.build(props, tracked, form).frame)) {
-          const names = found.get(block.name) ?? new Set<string>()
-          names.add(key)
-          found.set(block.name, names)
-        }
-      }
-    }
+it.each(definitions)("lays out $name keys through the legend part", (block) => {
+  const kit = kitFor(block)
+  const tracked: Kit = {
+    ...kit,
+    part(name, props, place) {
+      return { ...kit.part(name, props, place), [placedPart]: name }
+    },
   }
-  const reached = Object.fromEntries([...found].map(([block, names]) => [block, [...names].sort()]))
-  expect(Object.keys(reached).sort(), JSON.stringify({ found: reached, listed: debt }, null, 2)).toEqual(
-    debt.flatMap(({ blocks }) => blocks).sort(),
+  const inputs = [{}, sampleOf(block.name)]
+  const keys = block.forms.flatMap((form) => inputs.flatMap((props) => keysIn(block.build(props, tracked, form).frame)))
+  expect(keys).toEqual([])
+})
+
+it.each([
+  ["dot-plot", ["2019", "2024"]],
+  ["fan-chart", ["30% band", "60% band", "90% band"]],
+  ["tornado", ["Lower input", "Higher input"]],
+  ["survival-curve", ["Standard therapy", "Test therapy"]],
+  ["target-against-actual", ["Actual", "Benchmark"]],
+] as const)("names the series on the %s sample", (name, labels) => {
+  const block = definitions.find((block) => block.name === name)!
+  const { frame } = block.build(sampleOf(name), kitFor(block))
+  const namesIn = (node: TemplateNode): readonly string[] => [node.name, ...(node.children ?? []).flatMap(namesIn)]
+  const drawn = namesIn(frame)
+  expect(drawn.filter((name) => name.startsWith("Series: ")).sort()).toEqual(
+    labels.map((label) => `Series: ${label}`).sort(),
   )
+  expect(drawn).not.toContain("Key")
+})
+
+it("anchors the fan chart's inner band name between the forecast line and the band edge", () => {
+  const block = definitions.find(({ name }) => name === "fan-chart")!
+  const { frame } = block.build(sampleOf(block.name), kitFor(block))
+  const plot = frame.children?.find(({ name }) => name === "Plot")
+  const band = plot?.children?.find(({ name }) => name === "Series: 30% band")
+  const placement = band?.props?.plot
+  const y = typeof placement === "object" ? placement.y : undefined
+  expect(y).toBeGreaterThan(0.5)
+  expect(y).toBeLessThan(1.08)
 })
 
 it("recognizes repeated inline samples even when their frame names omit key", () => {

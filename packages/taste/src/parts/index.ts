@@ -228,8 +228,8 @@ export function kitFor(
   } = {},
 ): Kit {
   return {
-    legendNames(entries, groups) {
-      return legendNames(this, entries, groups)
+    legendNames(entries, groups, sampleSize) {
+      return legendNames(this, entries, groups, sampleSize)
     },
     labelSize: (text) => estimateLabel(textFromMarkdown(text, "caption"), theme, null),
     number: (reference) => numberVariable(variables, reference.slice(1, -1)),

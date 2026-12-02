@@ -84,13 +84,27 @@ describe("the dot plot block", () => {
     expect(at("First: Poland") - at("First: Italy")).toBeCloseTo((9 - 7) * unit, 1)
   })
 
-  it("draws the earlier dot as a ring, the later as a solid dot, and names both in a key", () => {
+  it("draws the earlier dot as a ring, the later as a solid dot, and names both beside the first pair", () => {
     const map = drawn({})
     expect(doom.propOf(map.node("First: Spain"), "fills")).toEqual([])
     expect(doom.propOf(map.node("Second: Spain"), "fills")).not.toEqual([])
-    expect(map.text("Key name: FY21")).toBe("FY21")
-    expect(map.text("Key name: FY25")).toBe("FY25")
-    expect(doom.propOf(map.node("Key mark: FY21"), "fills")).toEqual([])
+    expect(map.text("Series: FY21")).toBe("FY21 · 24%")
+    expect(map.text("Series: FY25")).toBe("FY25 · 31%")
+    expect(right(map.at("Series: FY21"))).toBeLessThanOrEqual(middle(map.at("First: United Kingdom")).x)
+    expect(map.at("Series: FY25").x).toBeGreaterThanOrEqual(middle(map.at("Second: United Kingdom")).x)
+    expect(map.has("Key")).toBe(false)
+  })
+
+  it("keys overlapping dots when the first pair is tied", () => {
+    const map = drawn({
+      rows: [
+        ["United Kingdom", [31, 31]],
+        ["Poland", [9, 27]],
+      ],
+    })
+    expect(map.has("Key: FY21")).toBe(true)
+    expect(map.has("Key: FY25")).toBe(true)
+    expect(map.has("Series: FY21")).toBe(false)
   })
 
   it("joins a change with an arrow from the earlier dot to the later one", () => {

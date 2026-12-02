@@ -220,7 +220,7 @@ export function intervalFrame(
   exhibit: ExhibitText,
   rows: LayoutFrame,
   kit: Kit,
-  key?: LayoutFrame,
+  key?: Child,
 ): LayoutFrame {
   const frame = chartFrame(name, width, exhibit, rows, kit, "", key)
   return {

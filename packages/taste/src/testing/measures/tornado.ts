@@ -12,8 +12,8 @@ export const tornado = {
       const { x, w } = mark.box
       return Math.abs(x - base) > Math.abs(x + w - base) ? x : x + w
     }
-    const spans = itemsOf(layers, "Decrease input").map(({ name }) => {
-      const key = name.slice("Decrease input: ".length)
+    const spans = itemsOf(layers, "Assumption").map(({ name }) => {
+      const key = name.slice("Assumption: ".length)
       const low = layers.find(({ name }) => name === `Decrease: ${key}`)
       const high = layers.find(({ name }) => name === `Increase: ${key}`)
       return Math.abs(outcome(high) - outcome(low))

@@ -1,6 +1,8 @@
+import { propOf, strokeDash } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
+import { bottom, centre, drawn, middle, right } from "./testing/drawn-chart.js"
 import { layersOf } from "./testing/layers.js"
 import { refusal } from "./testing/refusal.js"
 
@@ -66,6 +68,52 @@ describe("sankey", () => {
 })
 
 describe("radar", () => {
+  it("uses the line key when profile names crowd the spoke labels", () => {
+    const chart = drawn("radar", {})
+    expect(chart.has("Key")).toBe(true)
+    expect(chart.text("Key: North").chars).toBe("North")
+    expect(chart.text("Key: South").chars).toBe("South")
+    for (const [name, dash] of [
+      ["North", "solid"],
+      ["South", "dash"],
+    ]) {
+      const swatch = chart.node(`Swatch: ${name}`)
+      expect(propOf(swatch, "stroke")?.dash).toBe(dash)
+      expect(propOf(swatch, "strokes")).toEqual(propOf(chart.node(`Profile: ${name}`), "strokes"))
+    }
+    const [dash, gap] = strokeDash(propOf(chart.node("Swatch: South"), "stroke")!)
+    expect(chart.at("Swatch: South").w).toBeGreaterThanOrEqual(2 * dash! + gap!)
+    expect(chart.has("Series: North")).toBe(false)
+    expect(chart.has("Series: South")).toBe(false)
+    expect(chart.has("Leader: North")).toBe(false)
+    expect(chart.has("Leader: South")).toBe(false)
+  })
+
+  it("keeps a direct name near its outermost point when the spoke labels are clear", () => {
+    const chart = drawn("radar", { profiles: [["N", [10, 0, 0, 0, 0, 0]]] })
+    expect(chart.has("Key")).toBe(false)
+    expect(chart.has("Leader: N")).toBe(false)
+    const label = chart.at("Series: N")
+    const point = chart.at("Point: N Appointment access")
+    const distance = Math.hypot(
+      Math.max(0, label.x - centre(point), centre(point) - right(label)),
+      Math.max(0, label.y - middle(point), middle(point) - bottom(label)),
+    )
+    expect(distance).toBeLessThanOrEqual(label.h)
+  })
+
+  it("uses the shared legend when the outermost points leave no room to identify the lines", () => {
+    const chart = drawn("radar", {
+      profiles: [
+        ["North", [0, 0, 0, 90, 0, 0]],
+        ["South", [0, 0, 0, 90, 0, 0]],
+      ],
+    })
+    expect(chart.has("Key")).toBe(true)
+    expect(chart.has("Series: North")).toBe(false)
+    expect(chart.has("Series: South")).toBe(false)
+  })
+
   it("refuses out-of-scale scores and excess spokes or profiles", () => {
     expect(refusal("radar", { criteria: ["A", "B", "C"], profiles: [["Plant", [0, 50, 101]]] }).message).toMatch(
       /scale/,

@@ -37,33 +37,6 @@ function ordered(rows: readonly Series[], order: Order): readonly Series[] {
   return rows.toSorted((a, b) => missingLast(measure(a), measure(b)) || (measure(b) ?? 0) - (measure(a) ?? 0))
 }
 
-function keyOf(dots: readonly string[], light: Emphasis, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "row", gap: "{part.legend.gap}", padding: none, align: "center-left" },
-    },
-    children: dots.map((dot, at) => ({
-      type: "frame",
-      name: `Key: ${dot}`,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{part.legend.near}", padding: none, align: "center-left" },
-      },
-      children: [
-        kit.part("point", {
-          name: `Key mark: ${dot}`,
-          emphasis: light,
-          fill: at === dots.length - 1 ? "solid" : "ring",
-        }),
-        kit.part("label", { name: `Key name: ${dot}`, text: dot, size: "caption", fit: "hug" }),
-      ],
-    })),
-  }
-}
-
 function nameOf(name: string, key: string, form: Form, kit: Kit): Child {
   return {
     type: "frame",
@@ -84,7 +57,9 @@ export const dotPlot = defineBlock({
   guidance:
     "Give each row one or two values, one per dot named in dots, the earlier or base value first. Set join to change for two points in time, drawn as an arrow, or to gap for two groups at once, drawn as a line. The scale need not start at zero. A null value draws no dot and prints n/a; say why in note.",
   layout: "plot",
-  minimum: { w: "{sizing.dotPlot.minimum.w}" },
+  minimum: (_props, form) => ({
+    w: form.endsWith("-key") ? "{sizing.dotPlot.minimum.w}" : "{sizing.dotPlot.directMinimum.w}",
+  }),
   props: {
     title: text("Online sales gained share in all seven markets, most in Poland", titleMeaning),
     subtitle: text("Online share of group sales by market, FY21 and FY25, %", subtitleMeaning),
@@ -113,7 +88,7 @@ export const dotPlot = defineBlock({
     source: sourceProperty,
   },
   variants: [],
-  forms: ["regular", "compact"],
+  forms: ["regular", "compact", "regular-key", "compact-key"],
   build: ({ source, title, subtitle, dots, rows: given, join, order, focus, suffix, note }, kit, form) => {
     if (given.some(([, values]) => values.length !== dots.length))
       throw new BlockPropertyError("rows", `dot plot: give each row ${String(dots.length)} values, one per dot`)
@@ -126,6 +101,7 @@ export const dotPlot = defineBlock({
         "focus",
         `dot plot: focus must be "" or one of ${given.map(([name]) => JSON.stringify(name)).join(", ")}`,
       )
+    const density = form === "regular" || form === "regular-key" ? "regular" : "compact"
     const shownRows = ordered(given, order)
     const keys = keysOf(shownRows.map(([name]) => name))
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
@@ -134,6 +110,39 @@ export const dotPlot = defineBlock({
     const joinFrom = kit.number("{layout.region.dotPlot.joinFromShare}")
     const span = high > low ? high - low : 1
     const digits = digitsOf(values)
+    const plotWidth =
+      kit.number("{layout.region.body.w}") - kit.number("{layout.region.barNames.w}") - kit.number("{gap.related}")
+    const labelWidth = plotWidth * kit.number("{layout.region.dotPlot.seriesLabelShare}")
+    const firstPair = shownRows.findIndex(([, row]) => !row.includes(null))
+    const pair = shownRows[firstPair]?.[1] ?? []
+    const ascending = (pair[0] ?? 0) < (pair[1] ?? 0)
+    const tied = pair.length === 2 && pair[0] === pair[1]
+    const { key: legend, labels: names } = kit.legendNames(
+      dots.map((words, i) => ({
+        part: "point",
+        words,
+        props: { fill: i === dots.length - 1 ? "solid" : "ring", emphasis: focus === "" ? "default" : "muted" },
+      })),
+      tied || form.endsWith("-key")
+        ? []
+        : [
+            pair.flatMap((x, i) =>
+              x === null
+                ? []
+                : [
+                    {
+                      place: { plot: { x, y: firstPair } },
+                      w: labelWidth,
+                      h: kit.number(pitches[density]),
+                      part: "value-label",
+                      from: "centre",
+                      side: pair.length === 2 && (i === 0) === ascending ? "left" : "right",
+                      text: `${dots[i]!} · ${shown(x, digits, suffix)}`,
+                    },
+                  ],
+            ),
+          ],
+    )
     const lightOf = (name: string): Emphasis => (focus === "" ? "default" : name === focus ? "emphasised" : "muted")
     const marks = shownRows.flatMap(([name, row], at): readonly Child[] => {
       const key = keys[at]!
@@ -172,7 +181,7 @@ export const dotPlot = defineBlock({
         if (dotted.length === 1 && dots.length === 2) return row[0] === null ? "right" : "left"
         return "right"
       }
-      const labels = dotted
+      const labels = (at === firstPair && names.length > 0 ? [] : dotted)
         .filter(({ i }) => !(tied && i === 0))
         .map(({ value, i }) =>
           kit.part(
@@ -227,7 +236,7 @@ export const dotPlot = defineBlock({
       },
       children: [
         chartHeader({ title, subtitle }, kit),
-        keyOf(dots, focus === "" ? "default" : "muted", kit),
+        ...(legend === undefined ? [] : [legend]),
         {
           type: "frame",
           name: "Rows",
@@ -244,7 +253,7 @@ export const dotPlot = defineBlock({
                 sizing: { w: "fixed", h: "hug" },
                 layout: { mode: "column", gap: 0, padding: none, align: "top-right" },
               },
-              children: shownRows.map(([name], at) => nameOf(name, keys[at]!, form, kit)),
+              children: shownRows.map(([name], at) => nameOf(name, keys[at]!, density, kit)),
             },
             {
               type: "frame",
@@ -258,7 +267,7 @@ export const dotPlot = defineBlock({
                   padding: none,
                 },
               },
-              children: marks,
+              children: [...marks, ...names],
             },
           ],
         },

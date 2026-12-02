@@ -16,7 +16,7 @@ describe("survival curve", () => {
     expect(curve.text("Risk time: 30").chars).toBe("30")
     expect(curve.text("Risk count: Treatment · 30").chars).toBe("52")
     expect(curve.text("Risk count: Control · 30").chars).toBe("41")
-    expect(curve.at("Censor key tick").h).toBeCloseTo(curve.at("Censor: Treatment · 5").h)
+    expect(curve.text("Note").chars.replace(/\s/gu, " ")).toContain("Vertical ticks mark censoring.")
     expect(curve.at("Survival step: Treatment · 1.4").h).toBeCloseTo(
       propOf(curve.node("Survival track: Control"), "stroke")?.weight ?? 0,
     )
@@ -43,9 +43,14 @@ describe("survival curve", () => {
       ],
     })
     expect(curve.text("Risk count: Pilot · 0").chars).toBe("NA")
-    expect(curve.text("Note").chars).toContain("NA means unavailable.")
+    expect(curve.text("Note").chars.replace(/\s/gu, " ")).toContain("NA means unavailable.")
     expect(curve.has("Survival step: Pilot · 6")).toBe(false)
     expect(curve.has("Event change: Pilot · 8")).toBe(true)
+  })
+
+  it("keeps the source when a saved curve uses the previous source property", () => {
+    const curve = drawn("survival-curve", { sourceLine: "Trial register, 2025" })
+    expect(curve.text("Source").chars).toBe("Source: Trial register, 2025")
   })
 
   it("refuses an increasing survival estimate and an unsupported tail", () => {

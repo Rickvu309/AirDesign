@@ -139,7 +139,7 @@ it.each(intervalCases)("fits six methods and refuses a seventh in $style / $form
 })
 
 it.each(intervalCases)(
-  "fits six assumptions with a two-line subtitle and key in $style / $format",
+  "fits six assumptions with a two-line subtitle and direct scenario names in $style / $format",
   ({ theme, size }) => {
     const assumptions = [
       "Matching contributions",
@@ -168,7 +168,9 @@ it.each(intervalCases)(
       ({ id }: doom.Resolved) =>
         doom.propOf(fold.nodes.get(doom.nodeId(id)), "name") === name
     expect(drawn!.box.h).toBeLessThanOrEqual(680)
-    expect(drawn!.children.find(named("Key"))).toBeDefined()
+    expect(drawn!.children.find(named("Key"))).toBeUndefined()
+    const namedSeries = [...fold.nodes.values()].map((node) => doom.propOf(node, "name"))
+    expect(namedSeries).toEqual(expect.arrayContaining(["Series: Lower input", "Series: Higher input"]))
     expect(drawn!.children.find(named("Header"))?.children.find(named("Subtitle"))?.text?.lines).toHaveLength(2)
     expect(() => block("tornado", { assumptions: assumptions.slice(0, 7) }, deck)).toThrow(
       /at most six assumptions.*move extra assumptions to a table/i,

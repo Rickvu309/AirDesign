@@ -23,11 +23,23 @@ describe("the target against actual block", () => {
       expect(centre(mark) - bar.x).toBeCloseTo(targets[i]! * unit)
       expect(middle(mark)).toBeCloseTo(middle(bar))
       expect(mark.h).toBeGreaterThan(bar.h)
+      expect(mark.h).toBeLessThanOrEqual(bar.h * 1.5 + 0.01)
       expect(mark.w).toBeLessThan(bar.h / 4)
       expect(middle(chart.at(`Name: ${region}`))).toBeCloseTo(middle(bar))
       expect(right(chart.at(`Name: ${region}`))).toBeCloseTo(right(zero))
     })
     expect(chart.problems()).toEqual([])
+  })
+
+  it("keeps the same short target stroke when the chart has only three rows", () => {
+    const chart = drawn("target-against-actual", {
+      rows: [
+        ["North", 48, 45],
+        ["South", 31, 40],
+        ["East", 39, 38],
+      ],
+    })
+    expect(chart.at("Target: North").h).toBeCloseTo(chart.at("Bar: North").h * 1.5)
   })
 
   it("sorts the items by their gap to target, so the misses gather at the bottom, or keeps the given order", () => {
@@ -66,16 +78,17 @@ describe("the target against actual block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("names the bars and the marks in a key above the chart", () => {
+  it("names the first bar and its target directly", () => {
     const chart = drawn("target-against-actual", { actual: "FY26", target: "Plan" })
-    expect(chart.text("Key: FY26").chars).toBe("FY26")
-    expect(chart.text("Key: Plan").chars).toBe("Plan")
-    expect(chart.has("Key: FY26 swatch")).toBe(true)
-    expect(chart.has("Key: Plan swatch")).toBe(true)
-    expect(bottom(chart.at("Key"))).toBeLessThanOrEqual(chart.plot().y)
+    expect(chart.text("Series: FY26").chars).toBe("FY26")
+    expect(chart.text("Series: Plan").chars).toBe("Plan")
+    expect(centre(chart.at("Series: Plan"))).toBeCloseTo(centre(chart.at("Target: North")))
+    expect(middle(chart.at("Series: FY26"))).toBeCloseTo(middle(chart.at("Bar: North")))
+    expect(bottom(chart.at("Series: Plan"))).toBeLessThanOrEqual(chart.at("Target: North").y)
+    expect(chart.has("Key")).toBe(false)
   })
 
-  it("draws one target shared by every item as one line across the chart, named with its value in the key", () => {
+  it("names a shared target and its value above the line", () => {
     const chart = drawn("target-against-actual", {
       rows: [
         ["Cardiology", 94, 92],
@@ -86,20 +99,17 @@ describe("the target against actual block", () => {
       focus: "",
     })
     expect(chart.has("Target: Cardiology")).toBe(false)
-    const line = chart.at("Target line")
-    expect(line.h).toBeCloseTo(chart.plot().h)
-    expect(chart.text("Key: Target").chars).toBe("Target (92%)")
+    expect(chart.at("Target line").h).toBeCloseTo(chart.at("Zero line").h)
+    expect(chart.text("Series: Target").chars).toBe("Target (92%)")
     expect(chart.problems()).toEqual([])
   })
 
-  it("paints the item the title is about in the accent and the rest and the key muted, or every bar in the accent", () => {
+  it("paints the item the title is about in the accent and the rest muted, or every bar in the accent", () => {
     const chart = drawn("target-against-actual", {})
     expect(chart.fill("Bar: South")).toEqual(accent)
     expect(chart.fill("Bar: North")).toEqual(muted)
-    expect(chart.fill("Key: Actual swatch")).toEqual(muted)
     const all = drawn("target-against-actual", { focus: "" })
     for (const region of regions) expect(all.fill(`Bar: ${region}`)).toEqual(accent)
-    expect(all.fill("Key: Actual swatch")).toEqual(accent)
   })
 
   it("refuses one item, more than twenty-five, a negative value and rows with no target at all", () => {
