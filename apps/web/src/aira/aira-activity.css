@@ -4,18 +4,11 @@
   }
 
   :is([data-aira-activity="waiting"], [data-aira-activity="writing"], [data-aira-activity="next"])
-    .aira-activity-icon::before {
-    position: absolute;
-    inset: 0;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
-    animation: aira-halo 1600ms var(--ease-out) infinite;
-  }
-
-  [data-aira-activity="writing"] .aira-activity-icon::before {
-    animation-duration: 1200ms;
+    .aira-activity-icon
+    [data-spark] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aira-spark-spin var(--ease-loop) infinite;
   }
 }
 
@@ -26,20 +19,9 @@
   }
 }
 
-@keyframes aira-halo {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-
-  22% {
-    opacity: 0.35;
-  }
-
-  80%,
-  100% {
-    opacity: 0;
-    transform: scale(1.24);
+@keyframes aira-spark-spin {
+  to {
+    transform: rotate(1turn);
   }
 }
 
