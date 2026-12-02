@@ -3,7 +3,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { acrossLabels, chartHeader, valueLabels } from "./chart.js"
+import { acrossLabels, chartFrame, type ExhibitText, valueLabels } from "./chart.js"
 
 const rules = blockRules({ near: 0.2, half: fixedFacts.half })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -48,81 +48,65 @@ export function measuresPlot(xs: Ticks, ys: Ticks, marks: () => readonly Child[]
 export function measuresChart(
   name: string,
   width: `{${string}}`,
-  header: { readonly title: string; readonly subtitle: string },
+  exhibit: ExhibitText,
   axes: { readonly across: string; readonly up: string },
   plot: LayoutFrame,
   kit: Kit,
   extras: { readonly key?: Child; readonly note: string },
 ): LayoutFrame {
-  return {
-    type: "frame",
+  return chartFrame(
     name,
-    props: {
-      box: {
-        x: "{layout.margin.side}",
-        y: "{layout.region.body.y}",
-        w: width,
-        h: "{layout.region.body.h}",
-        rotation: 0,
-        flipH: false,
-        flipV: false,
+    width,
+    exhibit,
+    {
+      type: "frame",
+      name: "Chart",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
       },
-      sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-    },
-    children: [
-      chartHeader(header, kit),
-      {
-        type: "frame",
-        name: "Chart",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
-        },
-        children: [
-          extras.key === undefined
-            ? kit.part("label", { name: "Up title", text: axes.up, emphasis: "muted", size: "caption" })
-            : {
-                type: "frame",
-                name: "Up title row",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "row", gap: "{gap.group}", padding: none, align: "top-left" },
-                },
-                children: [
-                  kit.part("label", {
-                    name: "Up title",
-                    text: axes.up,
-                    emphasis: "muted",
-                    size: "caption",
-                    fit: "hug",
-                  }),
-                  extras.key,
-                ],
+      children: [
+        extras.key === undefined
+          ? kit.part("label", { name: "Up title", text: axes.up, emphasis: "muted", size: "caption" })
+          : {
+              type: "frame",
+              name: "Up title row",
+              props: {
+                sizing: { w: "fill", h: "hug" },
+                layout: { mode: "row", gap: "{gap.group}", padding: none, align: "top-left" },
               },
-          plot,
-          {
-            type: "frame",
-            name: "Across title row",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: 0, padding: none, align: "top-right" },
+              children: [
+                kit.part("label", {
+                  name: "Up title",
+                  text: axes.up,
+                  emphasis: "muted",
+                  size: "caption",
+                  fit: "hug",
+                }),
+                extras.key,
+              ],
             },
-            children: [
-              kit.part("label", {
-                name: "Across title",
-                text: axes.across,
-                emphasis: "muted",
-                size: "caption",
-                align: "right",
-              }),
-            ],
+        plot,
+        {
+          type: "frame",
+          name: "Across title row",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "row", gap: 0, padding: none, align: "top-right" },
           },
-        ],
-      },
-      ...(extras.note === ""
-        ? []
-        : [kit.part("note", { name: "Note", text: extras.note, emphasis: "muted", size: "small" })]),
-    ],
-  }
+          children: [
+            kit.part("label", {
+              name: "Across title",
+              text: axes.across,
+              emphasis: "muted",
+              size: "caption",
+              align: "right",
+            }),
+          ],
+        },
+      ],
+    },
+    kit,
+    extras.note,
+  )
 }

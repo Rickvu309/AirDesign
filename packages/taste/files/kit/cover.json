@@ -6,7 +6,7 @@
       "x": 0,
       "y": 0,
       "w": "{layout.region.statement.w}",
-      "h": 368,
+      "h": "{sizing.cover.h}",
       "rotation": 0,
       "flipH": false,
       "flipV": false

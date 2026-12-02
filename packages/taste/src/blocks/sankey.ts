@@ -13,6 +13,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   w: 1160,
@@ -143,10 +144,11 @@ export const sankey = defineBlock({
       [],
       alternate,
     ),
+    source: sourceProperty,
   },
   variants: [],
   advice: split,
-  build: ({ title, subtitle, measureUnit, stages, nodes, flows }, kit) => {
+  build: ({ source, title, subtitle, measureUnit, stages, nodes, flows }, kit) => {
     const { byStage, links, totals } = network(stages, nodes, flows)
     const width = 1 - 2 * rules.margin
     const stageLeft = (at: number) => rules.margin + ((width - rules.bar) * at) / (stages.length - 1)
@@ -221,6 +223,7 @@ export const sankey = defineBlock({
       "{layout.region.body.w}",
       {
         title,
+        source,
         subtitle: [subtitle, measureUnit].filter(Boolean).join(", "),
       },
       {

@@ -17,6 +17,7 @@ import type { Kit } from "../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "./table.js"
+import { sourceLine, sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ lines: 12, periods: 6, standardPeriods: 4 }),
@@ -116,11 +117,12 @@ export const financialTable = defineBlock({
       rules.lines,
       `a list of up to twelve statement lines, each ${line.type}. ${advice}`,
     ),
+    source: sourceProperty,
   },
   variants: [],
   advice,
   fit: (laid) => fitTableWidth(laid, advice),
-  build: ({ title, subtitle, units, periods, decimals, lines }, kit) => {
+  build: ({ source, title, subtitle, units, periods, decimals, lines }, kit) => {
     if (lines.length === 0) throw new BlockPropertyError("lines", "Financial table: give at least one statement line.")
     const keys = keysOf(
       lines.map(({ label }) => label),
@@ -199,6 +201,7 @@ export const financialTable = defineBlock({
               }),
             ]
           : []),
+        ...sourceLine(kit, source),
       ],
     }
   },

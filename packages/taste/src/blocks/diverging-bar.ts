@@ -4,6 +4,7 @@ import type { Child } from "../block-tree.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ apart: 0.05, whole: fixedFacts.percentPerWhole, regular: 0.03, compact: 0.12 })
 const block = "diverging-bar"
@@ -105,9 +106,10 @@ export const divergingBar = defineBlock({
     total: text("All staff", 'the row that totals the others, drawn first and set apart, or ""'),
     order: choice(orders, "positive"),
     suffix: text("%", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, answers, neutral, rows: given, total, order, suffix }, kit, form) => {
+  build: ({ source, title, subtitle, answers, neutral, rows: given, total, order, suffix }, kit, form) => {
     const scale = scaleOf(answers, neutral)
     named(
       "total",
@@ -181,7 +183,7 @@ export const divergingBar = defineBlock({
     return chartFrame(
       "Diverging bar chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

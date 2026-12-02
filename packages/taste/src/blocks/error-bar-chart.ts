@@ -15,6 +15,7 @@ import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart, groupPlot, groupTicks } from "./group-plot.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   w: 1040,
@@ -127,10 +128,11 @@ export const errorBarChart = defineBlock({
       'the common kind and level, such as "95% confidence intervals" or "one standard error"',
     ),
     sampling: choice(["independent", "repeated"], "independent"),
+    source: sourceProperty,
   },
   variants: [],
   advice,
-  build: ({ title, subtitle, groups, seriesNames, intervalMethod, sampling }, kit) => {
+  build: ({ source, title, subtitle, groups, seriesNames, intervalMethod, sampling }, kit) => {
     checkGroups(groups, seriesNames.length)
     const keys = keysOf(groups.map(([name]) => name))
     const seriesKeys = keysOf(seriesNames)
@@ -174,6 +176,6 @@ export const errorBarChart = defineBlock({
     ]
       .filter(Boolean)
       .join(" ")
-    return groupChart("Error bar chart", { title, subtitle }, plot, note, kit)
+    return groupChart("Error bar chart", { title, subtitle, source }, plot, note, kit)
   },
 })

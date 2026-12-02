@@ -13,14 +13,14 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
 
-- The answer up front: the `statement` block from the kit skill, or `kit/title-block` over the evidence.
+- The answer up front: the `statement` block from the kit skill, or a slide title over the evidence.
 - The thesis as a product of its drivers, each with its state and its implication: the `driver-equation` block from the kit skill.
 - A recommendation that holds only under conditions: the `two-by-two` block from the kit skill, quadrants named by the action each implies.
 - Options side by side: the `comparison` block from the kit skill for two or three, the `table` block with the recommended row as its `focus` for more attributes.
 - Money from a start to an end: the `waterfall` block from the kit skill. Ranked items: the `bar` block from the kit skill. Periods: the `column` or `stacked-column` block from the kit skill.
 - Proof that an action caused a result: the `line` block from the kit skill, the treated group in the accent against a matched control in gray, the start marked.
 - The open questions behind the recommendation, each with its hypothesis, the analysis that tests it and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
-- Headline figures: the `kpi` block from the kit skill. Takeaways tied to one exhibit: `kit/numbered-callout`. Sources: `kit/source-line`.
+- Headline figures: the `kpi` block from the kit skill. Use `callout-box` for a takeaway beside an exhibit. Credit the dataset in the exhibit’s `source` property when available.
 
 ## Pause 1: Setup
 
@@ -52,4 +52,4 @@ Options, chosen by what the slide must prove. Copy them from `kit`; each recipe 
 - [ ] Each exhibit proves its own title, and one element per exhibit carries the accent.
 - [ ] Every causal title has its control comparison on the slide.
 - [ ] Every number has its comparator and a source line.
-- [ ] Builds and animations: none. One slide with numbered callouts replaces a highlight sequence.
+- [ ] Builds and animations: none. Use one slide with the exhibit and its takeaway.

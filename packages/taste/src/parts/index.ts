@@ -75,6 +75,7 @@ import { slice } from "./slice.js"
 import { sparkline } from "./sparkline.js"
 import { spokeAxis } from "./spoke-axis.js"
 import { statusMark } from "./status-mark.js"
+import { sourceLine } from "./source-line.js"
 import { stepIndicator } from "./step-indicator.js"
 import { stepLine } from "./step-line.js"
 import { swatch } from "./swatch.js"
@@ -176,6 +177,7 @@ export const parts: readonly Part[] = [
   sparkline,
   spokeAxis,
   statusMark,
+  sourceLine,
   stepIndicator,
   stepLine,
   swatch,

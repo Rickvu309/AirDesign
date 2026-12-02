@@ -12,6 +12,7 @@ import {
   valueScale,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 export const bar = defineBlock({
   name: "bar",
@@ -34,9 +35,10 @@ export const bar = defineBlock({
     focus: text("Germany", focusMeaning),
     order: order("ranked"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, rows: given, focus, order, suffix }, kit) => {
+  build: ({ source, title, subtitle, rows: given, focus, order, suffix }, kit) => {
     const emphasis = lit("bar", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
@@ -44,7 +46,7 @@ export const bar = defineBlock({
     return chartFrame(
       "Bar chart",
       "{layout.region.bar.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

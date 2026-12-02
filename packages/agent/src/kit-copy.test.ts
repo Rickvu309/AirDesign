@@ -49,8 +49,8 @@ describe("copy from the kit", () => {
         script: `
           variables({ style: "${styleName}" })
           const s = insert({ kind: "slide" })
-          const [block] = copy({ from: "kit/title-block", parent: s, box: { x: 160, y: 120 } })
-          ;({ s, block, lines: get({ target: block }).children })
+          const [block] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
+          ;({ s, block, lines: get({ target: block }).children.slice(1) })
         `,
       })
       expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
@@ -58,25 +58,26 @@ describe("copy from the kit", () => {
       const fold = by.fold(deck)
       const { colors, fonts } = style(styleName)!.theme
       const painted = flat(doom.resolveSlide(fold, s as doom.NodeId, estimate))
-      expect(doom.propOf(fold.nodes.get(block as doom.NodeId), "box")).toMatchObject({ x: 160, y: 120, w: 1680 })
-      const [title, subtitle] = [firstRun(painted, lines[0]!), firstRun(painted, lines[1]!)]
+      expect(doom.propOf(fold.nodes.get(block as doom.NodeId), "box")).toMatchObject({ x: 160, y: 120, w: 1440 })
+      const date = doom.childrenOf(fold, lines[1] as doom.NodeId)[1]!.id
+      const [title, dated] = [firstRun(painted, lines[0]!), firstRun(painted, date)]
       expect(doom.familyOf(title?.font ?? "")).toBe(doom.familyOf(fonts.heading))
-      expect(doom.familyOf(subtitle?.font ?? "")).toBe(doom.familyOf(fonts.body))
+      expect(doom.familyOf(dated?.font ?? "")).toBe(doom.familyOf(fonts.body))
       expect(title).toMatchObject({ color: colors.text })
-      expect(subtitle).toMatchObject({ color: colors.text2 })
+      expect(dated).toMatchObject({ color: colors.text2 })
     }
   })
 
   it("lands plain owned layers: editing the copy never touches the piece", async () => {
-    const before = structuredClone(piece("title-block", neutral))
+    const before = structuredClone(piece("cover", neutral))
     const by = agent()
     const { deck } = await by.made()
     const answer = await by.call("execute", {
       deck,
       script: `
         const s = insert({ kind: "slide" })
-        const [block] = copy({ from: "kit/title-block", parent: s, box: { x: 160, y: 120 } })
-        const [title] = get({ target: block }).children
+        const [block] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
+        const [, title] = get({ target: block }).children
         update({ target: title, text: "Revenue grew 18% on two new markets" })
         ;[block, title]
       `,
@@ -87,7 +88,7 @@ describe("copy from the kit", () => {
     for (const id of [block, ...doom.childrenOf(fold, block as doom.NodeId).map((each) => each.id)])
       expect(fold.nodes.get(id as doom.NodeId)).not.toHaveProperty("instance")
     expect(doom.propOf(fold.nodes.get(title as doom.NodeId), "text")?.chars).toBe("Revenue grew 18% on two new markets")
-    expect(piece("title-block", neutral)).toEqual(before)
+    expect(piece("cover", neutral)).toEqual(before)
   })
 
   it("lands a script that copies two pieces and edits one as one edit, and undo_run takes it all back", async () => {
@@ -98,9 +99,9 @@ describe("copy from the kit", () => {
       deck,
       script: `
         const s = "${slides[0]}"
-        const [top] = copy({ from: "kit/title-block", parent: s, box: { x: 160, y: 120 } })
-        const [low] = copy({ from: "kit/title-block", parent: s, box: { x: 160, y: 600, w: 1200 } })
-        update({ target: get({ target: low }).children[1], text: "Source: company filings, 2026" })
+        const [top] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
+        const [low] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 600, w: 1200 } })
+        update({ target: get({ target: low }).children[1], text: "FY26 results" })
         ;[top, low]
       `,
     })
@@ -132,7 +133,7 @@ describe("copy from the kit", () => {
     const { deck, slides } = await by.made()
     const both = await by.call("execute", {
       deck,
-      script: `copy({ from: "kit/title-block", targets: ["${slides[0]}"], parent: "${slides[0]}" })`,
+      script: `copy({ from: "kit/cover", targets: ["${slides[0]}"], parent: "${slides[0]}" })`,
     })
     expect(both.fields).toMatchObject({ verb: "copy", field: "targets" })
     const placed = await by.call("execute", {

@@ -32,6 +32,10 @@ const keysIn = (value: unknown): readonly string[] =>
       : Object.entries(value).flatMap(([key, inner]) => [key, ...keysIn(inner)])
 
 describe("kit pieces", () => {
+  it("holds only slide templates", () => {
+    expect(files).toEqual(["cover"])
+  })
+
   it("has every piece a guide names", () => {
     const named = guides().flatMap((entry) => [...entry.markdown.matchAll(/kit\/([a-z0-9-]+)/g)].map((m) => m[1]))
     expect(named.length).toBeGreaterThan(0)
@@ -66,8 +70,8 @@ describe("kit pieces", () => {
 
   it("refuses a name set outside its scope, naming the piece, field and name", () => {
     const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{radius.card}" } } }
-    expect(() => pieceFromFile("title-block", tree, neutral)).toThrow(
-      "kit/title-block layout.gap: radius.card may set radius, not gap",
+    expect(() => pieceFromFile("cover", tree, neutral)).toThrow(
+      "kit/cover layout.gap: radius.card may set radius, not gap",
     )
   })
 
@@ -89,9 +93,7 @@ describe("kit pieces", () => {
 
   it("refuses a piece that names a variable the deck does not have", () => {
     const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{space.100}" } } }
-    expect(() => pieceFromFile("title-block", tree, {})).toThrow(
-      "kit/title-block names space.100, which is not defined",
-    )
+    expect(() => pieceFromFile("cover", tree, {})).toThrow("kit/cover names space.100, which is not defined")
   })
 
   it("names only theme colours and text styles, so a piece follows any deck's theme", () => {
@@ -107,13 +109,6 @@ describe("kit pieces", () => {
       const named = /^- `kit\/([a-z0-9-]+)`/.exec(line)
       return named === null || Object.hasOwn(needs, named[1]!) ? [] : [{ name: named[1]!, line }]
     })
-    expect(lines.map((each) => each.name).sort()).toEqual([
-      "cover",
-      "numbered-callout",
-      "section-tracker",
-      "source-line",
-      "title-block",
-    ])
     expect(files).toEqual(lines.map((each) => each.name).sort())
     for (const { name, line } of lines) {
       const layers = [...line.matchAll(/`([A-Z][A-Za-z0-9 ]*)`/g)].map((m) => m[1]!)
@@ -134,11 +129,7 @@ describe("kit pieces", () => {
 })
 
 const placed: Readonly<Record<string, readonly Spot[]>> = {
-  "title-block": [{ x: 120, y: 80 }],
-  "source-line": [{ x: 120, y: 990 }],
   cover: [{ x: 120, y: 320 }],
-  "numbered-callout": [0, 1, 2].map((at) => ({ x: 1080, y: 300 + at * 200 })),
-  "section-tracker": [{ x: 1320, y: 80 }],
 }
 
 const doubled = (text: Text): Text => {

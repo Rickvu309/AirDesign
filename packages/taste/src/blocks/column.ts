@@ -12,6 +12,7 @@ import {
   valueScale,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
 
@@ -37,9 +38,10 @@ export const column = defineBlock({
     focus: text("Q4 26", focusMeaning),
     order: order("given"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, rows: given, focus, order, suffix }, kit) => {
+  build: ({ source, title, subtitle, rows: given, focus, order, suffix }, kit) => {
     const emphasis = lit("column", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
@@ -47,7 +49,7 @@ export const column = defineBlock({
     return chartFrame(
       "Column chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

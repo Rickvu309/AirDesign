@@ -18,8 +18,8 @@ Options, chosen by what the slide must explain. Copy them from `kit`; each recip
 - Options against criteria: the `table` block, the chosen row as its `focus`, or the `comparison` block from the kit skill for two or three.
 - A canary, rollout or experiment: the `line` block from the kit skill, the changed group in the accent against the unchanged baseline in gray, the change marked.
 - A measurement over versions or time: the `line` or `column` block from the kit skill. Ranked costs or latencies: the `bar` block from the kit skill.
-- Labels that tie a diagram to its explanation: `kit/numbered-callout`.
-- Milestones: the `timeline` block from the kit skill. Sources and benchmark setups: `kit/source-line`.
+- Use the `how-it-works` block when numbered steps tie a diagram to its explanation.
+- Milestones: the `timeline` block from the kit skill. Set the exhibit’s `source` to the dataset or benchmark report when the block accepts it.
 
 ## Pause 1: Setup
 

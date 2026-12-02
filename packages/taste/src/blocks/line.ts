@@ -14,6 +14,7 @@ import {
   valueTicks,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 export const line = defineBlock({
   name: "line",
@@ -39,9 +40,10 @@ export const line = defineBlock({
     markerLabel: text("Pilot starts", "what began at the marker"),
     suffix: text("", suffixMeaning),
     gapSuffix: text(" pts", "text after the gap between two series' last values, such as pts"),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, periods, series: given, focus, marker, markerLabel, suffix, gapSuffix }, kit) => {
+  build: ({ source, title, subtitle, periods, series: given, focus, marker, markerLabel, suffix, gapSuffix }, kit) => {
     if (given.some(([, values]) => values.length !== periods.length))
       throw new BlockPropertyError(
         "series",
@@ -69,7 +71,7 @@ export const line = defineBlock({
     return chartFrame(
       "Line chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

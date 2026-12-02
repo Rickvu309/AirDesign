@@ -4,6 +4,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { chartFrame, ordered, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const limits = blockRules({
   ...counts({ most: 9 }),
@@ -44,9 +45,10 @@ export const pareto = defineBlock({
     unit: filled("Late dispatches", "the unit on the left scale"),
     vital: level(0, limits.most),
     note: text("", "coverage of the known cases when a count is null, or a note on the cause names"),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, causes, unit, vital: givenVital, note }, kit) => {
+  build: ({ source, title, subtitle, causes, unit, vital: givenVital, note }, kit) => {
     if (causes.length < 2 || causes.length > limits.most)
       throw new BlockPropertyError(
         "causes",
@@ -170,7 +172,7 @@ export const pareto = defineBlock({
         kit.part("label", { name: "Share scale", text: "Cumulative percentage", size: "caption", align: "right" }),
       ],
     }
-    return chartFrame("Pareto chart", "{layout.region.body.w}", { title, subtitle }, plot, kit, note, scales)
+    return chartFrame("Pareto chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, note, scales)
   },
   fit: ({ doom, drawn, variables }) => {
     const root = doom.nodes.get(readNodeId(drawn.id)!)

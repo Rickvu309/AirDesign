@@ -6,6 +6,7 @@ import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { plotted, type Plotted } from "../plotted-property.js"
 import { defineBlock } from "./define-block.js"
 import { measuresChart, measuresPlot, type Placed, quieterSide } from "./two-measures.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ least: 8, most: 500, named: 12 })
 
@@ -78,9 +79,10 @@ export const scatter = defineBlock({
       "",
       'text under the chart naming items left off for a missing measure, such as "2 stores without data"; needed when a value is null',
     ),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, across, up, items, named, averages, note }, kit) => {
+  build: ({ source, title, subtitle, across, up, items, named, averages, note }, kit) => {
     const unknown = named.find((name) => !items.some(([each]) => each === name))
     if (unknown !== undefined)
       throw new BlockPropertyError("named", `scatter: named lists ${JSON.stringify(unknown)}, which is not an item`)
@@ -123,9 +125,17 @@ export const scatter = defineBlock({
       ],
       kit,
     )
-    return measuresChart("Scatter chart", "{layout.region.plot.w}", { title, subtitle }, { across, up }, plot, kit, {
-      note,
-    })
+    return measuresChart(
+      "Scatter chart",
+      "{layout.region.plot.w}",
+      { title, subtitle, source },
+      { across, up },
+      plot,
+      kit,
+      {
+        note,
+      },
+    )
   },
   advice: "Name fewer items, or show a third measure with the bubble block.",
 })

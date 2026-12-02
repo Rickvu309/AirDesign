@@ -3,6 +3,7 @@ import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, fields: 4 })
 const half = 1 / 2
@@ -46,10 +47,11 @@ export const tornado = defineBlock({
     ),
     inputSuffix: text("%", "text after each tested input value; use a space first if needed"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice,
-  build: ({ title, subtitle, baseline, baselineLabel, assumptions, inputSuffix, suffix }, kit) => {
+  build: ({ source, title, subtitle, baseline, baselineLabel, assumptions, inputSuffix, suffix }, kit) => {
     if (baseline === null)
       throw new BlockPropertyError("baseline", "tornado: supply the base-case outcome before drawing the chart.")
     if (assumptions.length > rules.most)
@@ -143,6 +145,6 @@ export const tornado = defineBlock({
       },
       kit,
     )
-    return intervalFrame("Tornado", "{layout.region.stack.w}", { title, subtitle }, plot, kit, key)
+    return intervalFrame("Tornado", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, key)
   },
 })

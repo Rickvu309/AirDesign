@@ -2,6 +2,7 @@ import { BlockPropertyError, blockRules, choice, keysOf, rows, text, counts } fr
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, order, ordered, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 30 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -33,9 +34,10 @@ export const varianceChart = defineBlock({
     better: choice(["higher", "lower"], "higher"),
     order: order("ranked"),
     suffix: text("", suffixMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, rows: given, better, order, suffix }, kit) => {
+  build: ({ source, title, subtitle, rows: given, better, order, suffix }, kit) => {
     if (given.length < rules.fewest)
       throw new BlockPropertyError(
         "rows",
@@ -87,7 +89,7 @@ export const varianceChart = defineBlock({
     return chartFrame(
       "Variance chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Chart",

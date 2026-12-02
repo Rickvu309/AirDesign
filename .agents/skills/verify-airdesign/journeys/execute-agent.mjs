@@ -32,6 +32,11 @@ export default async function drive(kit) {
   const first = Object.values((await readDoom(kit, opened)).fold.nodes).find((node) => node.type === "slide").id
   const canvas = page.locator("[data-slide-box]")
   const call = await connectOutsideAgent(kit, cookie, "Script agent")
+  const guide = await call("read_skill", { name: "kit" })
+  expect(guide.text).toContain("For an exhibit that accepts `source`")
+  expect(guide.text).toContain("kit/cover")
+  expect(guide.text).not.toMatch(/kit\/(?:title-block|source-line|section-tracker|numbered-callout)/u)
+  note("The connected agent read the updated kit over MCP, with the source property and cover template.")
   const originalTitle = canvas.locator("[data-node]").first()
   const layer = await originalTitle.getAttribute("data-node")
   await selectNode(page, layer)
@@ -98,7 +103,7 @@ export default async function drive(kit) {
     text: expect.stringContaining("# Designing slides"),
   })
   expect(answer("execute")).toMatchObject({ ok: true, name: "execute" })
-  expect(answer("kit")).toMatchObject({ ok: true, name: "kit", text: expect.stringContaining("kit/title-block") })
+  expect(answer("kit")).toMatchObject({ ok: true, name: "kit", text: expect.stringContaining("kit/cover") })
   await expect(log.locator('[data-tool-state="done"]').getByText(airaStepWords.execute.done)).toBeVisible()
   await expect(
     log.getByText("The new slide shows renewals ahead of new logos and expansion.", { exact: true }),
@@ -108,7 +113,10 @@ export default async function drive(kit) {
   await expect(canvas.getByText("Renewals carried the quarter", { exact: true })).toBeVisible()
   const airaSaved = (await readDoom(kit, opened)).fold
   const airaTitle = Object.values(airaSaved.nodes).find((node) => node.text?.chars === "Renewals carried the quarter")
-  expect(airaSaved.nodes[airaTitle?.parent?.id]?.name).toBe("Title block")
+  expect(airaSaved.nodes[airaTitle?.parent?.id]?.type).toBe("slide")
+  const source = "Source: Figures supplied in the request"
+  await expect(canvas.getByText(source, { exact: true })).toBeVisible()
+  expect(Object.values(airaSaved.nodes).some((node) => node.text?.chars === source)).toBe(true)
   await capture("aira-built-slide")
   await log.getByRole("button", { name: undoCopy.undo }).click()
   await expect(entries(page)).toHaveCount(1)
@@ -116,7 +124,7 @@ export default async function drive(kit) {
   await expect.poll(async () => (await readDoom(kit, opened)).fold.nodes[airaTitle.id]?.parent).toBeNull()
   await capture("aira-run-undone")
   note(
-    "Aira read the shared guides over MCP and copied the kit title block in execute. Chat Undo removed the slide from the filmstrip and the saved deck.",
+    "Aira read the shared guides over MCP and inserted a bar block with a source in execute. Chat Undo removed the slide from the filmstrip and the saved deck.",
   )
 
   const paths = new Set([doomRoutes.edit.path, doomRoutes.since.path])

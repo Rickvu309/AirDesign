@@ -10,6 +10,7 @@ import {
   titleMeaning,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
 const rules = blockRules({ columnShare: 0.55, lineShare: 0.25 })
@@ -53,9 +54,10 @@ export const columnWithLine = defineBlock({
     columnSuffix: text("", suffixMeaning),
     lineSuffix: text("%", "text after every line value, such as %"),
     note: text("", noteMeaning),
+    source: sourceProperty,
   },
   variants: [],
-  build: ({ title, subtitle, periods, columns, line, columnSuffix, lineSuffix, note }, kit) => {
+  build: ({ source, title, subtitle, periods, columns, line, columnSuffix, lineSuffix, note }, kit) => {
     const [columnName, heights] = columns[0]!
     const [lineName, rates] = line[0]!
     for (const [field, values] of [
@@ -94,7 +96,7 @@ export const columnWithLine = defineBlock({
     return chartFrame(
       "Column with line chart",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

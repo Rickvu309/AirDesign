@@ -4,6 +4,8 @@ import { shades } from "../parts/segment.js"
 import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, swatchKey, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
+import { sourceProperty } from "./source-line.js"
+
 const half = 1 / 2
 const rules = counts({ stacked: 4 })
 const forms = ["direct", "key-1", "key-2", "key-3", "key-4"] as const
@@ -38,10 +40,11 @@ export const area = defineBlock({
     ),
     scale: choice(["parts", "ordered"], "parts"),
     note: text("", noteMeaning),
+    source: sourceProperty,
   },
   variants: [],
   forms,
-  build: ({ title, subtitle, periods, series: given, focus, scale, note }, kit, form) => {
+  build: ({ source, title, subtitle, periods, series: given, focus, scale, note }, kit, form) => {
     if (given.some(([, values]) => values.length !== periods.length))
       throw new BlockPropertyError(
         "series",
@@ -111,7 +114,7 @@ export const area = defineBlock({
     return chartFrame(
       "Area chart",
       "{layout.region.stack.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

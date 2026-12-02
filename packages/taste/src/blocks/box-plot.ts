@@ -14,6 +14,7 @@ import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart, groupPlot, groupTicks } from "./group-plot.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   w: 960,
@@ -144,10 +145,11 @@ export const boxPlot = defineBlock({
       rules.listed,
     ),
     whiskers: choice(methods, "fences"),
+    source: sourceProperty,
   },
   variants: [],
   advice,
-  build: ({ title, subtitle, groups, whiskers }, kit) => {
+  build: ({ source, title, subtitle, groups, whiskers }, kit) => {
     checkGroups(groups, whiskers)
     const names = groups.map(([name]) => name)
     const keys = keysOf(names)
@@ -167,6 +169,6 @@ export const boxPlot = defineBlock({
         ? "Whiskers reach the farthest values within 1.5 box heights of the box edges. Dots show outliers."
         : "Whiskers reach the minimum and maximum."
     const note = `Boxes show the middle half and lines mark medians. ${method}`
-    return groupChart("Box plot", { title, subtitle }, plot, note, kit)
+    return groupChart("Box plot", { title, subtitle, source }, plot, note, kit)
   },
 })

@@ -4,6 +4,7 @@ import type { Kit } from "../parts/define-part.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import { chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({
   ...counts({ fewest: 4, most: 12, widest: 4 }),
@@ -155,10 +156,11 @@ export const smallMultiples = defineBlock({
     ),
     suffix: text("%", suffixMeaning),
     note: text("", noteMeaning),
+    source: sourceProperty,
   },
   variants: [],
   advice: "Keep the panels the message needs and fold the rest into one Others panel, or split them over two slides.",
-  build: ({ title, subtitle, periods, series: given, suffix, note }, kit) => {
+  build: ({ source, title, subtitle, periods, series: given, suffix, note }, kit) => {
     const categories = readSeries(periods, given)
     const keys = keysOf(categories.map(([name]) => name))
     const values = categories.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
@@ -226,7 +228,7 @@ export const smallMultiples = defineBlock({
     return chartFrame(
       "Small multiples",
       "{layout.region.body.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

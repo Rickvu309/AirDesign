@@ -13,6 +13,7 @@ import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 
 const rules = blockRules({ ...counts({ most: 15, lit: 4 }), ledFrom: 0.5 })
 const rooms = blockRules({ regular: 0.075, spread: 0.14 })
@@ -111,10 +112,11 @@ export const slope = defineBlock({
       "",
       'text under the chart saying why a value is missing, such as "Chat: launched 2024"; needed when a value is null',
     ),
+    source: sourceProperty,
   },
   variants: [],
   forms: ["regular", "spread"],
-  build: ({ title, subtitle, ends, rows: given, focus, suffix, note }, kit, form: Form) => {
+  build: ({ source, title, subtitle, ends, rows: given, focus, suffix, note }, kit, form: Form) => {
     if (given.some(([, values]) => values.length !== 2))
       throw new BlockPropertyError(
         "rows",
@@ -209,7 +211,7 @@ export const slope = defineBlock({
     return chartFrame(
       "Slope chart",
       "{layout.region.slope.w}",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",
