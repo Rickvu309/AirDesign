@@ -9,11 +9,11 @@ import {
   type Variables,
   boundValue,
   doomFromTree,
-  layoutProblems,
   measureWith,
   propOf,
   resolveSlide,
   resolveVariables,
+  slideLayoutProblems,
 } from "@airdesign/doom"
 import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import { childrenOf, type TemplateNode } from "../block-tree.js"
@@ -310,16 +310,11 @@ function limitOf(fills: Definition["fills"], variables: Variables) {
   return { w: Number(variables[w]), h: Number(variables[h]), name }
 }
 
-function faultIn(
-  { doom: fold, drawn, variables }: Laid,
-  slides: readonly NodeId[],
-  fills: Definition["fills"],
-  free = Infinity,
-) {
+function faultIn({ doom: fold, drawn, variables }: Laid, slide: NodeId, fills: Definition["fills"], free = Infinity) {
   const whole = limitOf(fills, variables)
   const limit = free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
-  const first = layoutProblems(fold, slides, estimate, problemRules).find(causedByContent)
+  const first = slideLayoutProblems(fold, slide, [drawn], estimate, problemRules).find(causedByContent)
   return first === undefined ? undefined : problemWords(fold, first)
 }
 
@@ -329,7 +324,7 @@ function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, fills
   const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
-  return { ...laid, fault: faultIn(laid, slides, fills, free) }
+  return { ...laid, fault: faultIn(laid, slides[0]!, fills, free) }
 }
 
 function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode, deck: Deck) {

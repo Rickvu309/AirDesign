@@ -20,6 +20,17 @@ describe("creating and ordering nodes", () => {
     const before = orderKeyBetween(null, first)
     const moved = land(doom, [{ node: ids.side, prop: "parent", value: { id: ids.slide, at: before } }])
     expect(moved.children.get(ids.slide)).toEqual([ids.side, ids.card])
+
+    const a = nodeId("t:80")
+    const b = nodeId("t:81")
+    const end = place(ids.slide, first)
+    const appended = land(moved, [
+      { node: b, prop: "type", value: "shape" },
+      { node: b, prop: "parent", value: end },
+      { node: a, prop: "type", value: "shape" },
+      { node: a, prop: "parent", value: end },
+    ])
+    expect(appended.children.get(ids.slide)).toEqual([ids.side, ids.card, a, b])
   })
 
   it("keeps children and parent in one property, so a reparent never leaves two parents", () => {

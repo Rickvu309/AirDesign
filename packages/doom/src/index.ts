@@ -32,6 +32,7 @@ export {
   type ProblemRules,
   layoutProblems,
   missingGlyphsIn,
+  slideLayoutProblems,
   touchedSlides,
   unmeasuredTexts,
 } from "./layout-problems.js"

@@ -93,13 +93,20 @@ const atOf = (work: Working, node: NodeId) => parentOf(work.nodes.get(node))?.at
 function insertChild(work: Working, parent: NodeId, node: NodeId): void {
   const list = siblings(work, parent)
   const at = atOf(work, node)
+  const earlier = (other: NodeId) => {
+    const order = atOf(work, other)
+    return order < at || (order === at && other < node)
+  }
+  const last = list.at(-1)
+  if (last === undefined || earlier(last)) {
+    list.push(node)
+    return
+  }
   let low = 0
   let high = list.length
   while (low < high) {
     const middle = (low + high) >> 1
-    const other = list[middle]!
-    const earlier = atOf(work, other) < at || (atOf(work, other) === at && other < node)
-    if (earlier) low = middle + 1
+    if (earlier(list[middle]!)) low = middle + 1
     else high = middle
   }
   list.splice(low, 0, node)
