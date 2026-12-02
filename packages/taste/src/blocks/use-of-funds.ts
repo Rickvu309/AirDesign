@@ -1,11 +1,10 @@
 import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import type { LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import type { Kit } from "../parts/define-part.js"
 import { numberedSliceSeries } from "../parts/slice.js"
 import { defineBlock } from "./define-block.js"
-import { donutCentre } from "./donut-centre.js"
 
 const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -80,6 +79,7 @@ function allocationOf(given: readonly (readonly [string, number])[], raiseAmount
 }
 
 function donut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit): LayoutFrame {
+  const centreShare = kit.number("{layout.region.useOfFunds.centreShare}")
   const hole = kit.number("{layout.region.useOfFunds.holeShare}")
   let from = 0
   const arcs = parts.map(({ share }, index) => {
@@ -106,7 +106,11 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
           series: numberedSliceSeries[index]!,
         }),
       ),
-      donutCentre(kit, centre, kit.number("{layout.region.useOfFunds.centreShare}"), "Raise"),
+      kit.part(
+        "big-number",
+        { name: "Raise", text: centre, size: "donut-centre", align: "center" },
+        { plot: { x: [-centreShare, centreShare], y: 0 } },
+      ),
       ...arcs.map(({ from, to, index }) => {
         const angle = (from + to) * Math.PI
         const distance = (1 + hole) / 2
@@ -169,41 +173,6 @@ export const useOfFunds = defineBlock({
             currencyDisplay: "code",
             notation: "compact",
           }).format(raiseAmount)
-    const rowLayout = {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" },
-    } as const
-    const purposePlace = {
-      box: { ...origin, w: "{sizing.useOfFunds.purpose}" },
-      sizing: { w: "fixed", h: "hug" },
-    } as const
-    const figures = (amount: string, total = false): LayoutFrame => ({
-      type: "frame",
-      name: "Amount column",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: flat, align: "top-right" },
-      },
-      children: [
-        kit.part("label", {
-          name: "Amount and share",
-          text: total ? `**${amount}**` : amount,
-          align: "right",
-          size: "caption",
-          fit: "hug",
-        }),
-      ],
-    })
-    const useRows = parts.map(({ name, amount, share }, at): Child => ({
-      type: "frame",
-      name: `Use: ${keys[at]!}`,
-      props: rowLayout,
-      children: [
-        ...(chart ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
-        kit.part("label", { name: "Purpose", text: name, size: "caption" }, purposePlace),
-        figures(`${money.format(amount)} · ${percent.format(share)}`),
-      ],
-    }))
     return {
       type: "frame",
       name: "Use of funds",
@@ -226,45 +195,16 @@ export const useOfFunds = defineBlock({
           },
           children: [
             ...(chart ? [donut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit)] : []),
-            {
-              type: "frame",
+            kit.part("legend", {
               name: "Uses",
-              props: {
-                sizing: { w: "fill", h: "hug", maxW: "{sizing.useOfFunds.uses}" },
-                layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-              },
-              children: [
-                ...useRows,
-                kit.part(
-                  "rule",
-                  { name: "Total rule" },
-                  {
-                    ...rowLayout,
-                    layout: {
-                      ...rowLayout.layout,
-                      padding: { ...flat, t: "{gap.related}" },
-                    },
-                    children: [
-                      ...(chart
-                        ? [
-                            {
-                              type: "frame" as const,
-                              name: "Marker space",
-                              props: {
-                                box: { ...origin, w: "{part.marker-number.size}" as const },
-                                sizing: { w: "fixed" as const, h: "fixed" as const },
-                              },
-                              children: [],
-                            },
-                          ]
-                        : []),
-                      kit.part("label", { name: "Total", text: "**Total**", size: "caption" }, purposePlace),
-                      figures(`${fullAmount} · ${percent.format(1)}`, true),
-                    ],
-                  },
-                ),
-              ],
-            },
+              treatment: "allocations",
+              allocations: parts.map(({ name, amount, share }) => ({
+                label: name,
+                amount: `${money.format(amount)} · ${percent.format(share)}`,
+              })),
+              marker: chart ? "numbered" : "none",
+              total: `${fullAmount} · ${percent.format(1)}`,
+            }),
           ],
         },
       ],

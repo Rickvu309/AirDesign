@@ -139,30 +139,6 @@ function sitePin(sites: readonly Plotted[], extent: ReturnType<typeof mapExtent>
   })
 }
 
-function siteKey(name: string, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Launch site key",
-    props: {
-      sizing: hug,
-      layout: { mode: "row", gap: "{part.color-scale.near}", padding: flat, align: "center-left" },
-    },
-    children: [
-      {
-        type: "frame",
-        name: "Pin swatch",
-        props: {
-          box: { ...atOrigin, w: "{part.color-scale.width.key}" },
-          sizing: { w: "fixed", h: "hug" },
-          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-        },
-        children: [kit.part("map-pin", { name: "Key pin", label: "" })],
-      },
-      kit.part("label", { name: "Launch site name", text: `Launch site · ${name}`, size: "caption", fit: "hug" }),
-    ],
-  }
-}
-
 export const rolloutMap = defineBlock({
   name: "rollout-map",
   need: "plan",
@@ -267,18 +243,21 @@ export const rolloutMap = defineBlock({
       props: { sizing: hug, layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-left" } },
       children: [
         kit.part("header", { name: "Key heading", text: "Launch schedule", size: "smaller" }, { sizing: hug }),
-        kit.part("color-scale", {
+        kit.part("legend", {
           name: "Phase key",
-          direction: "key",
+          treatment: "scale",
           rangeKeys: phaseIds,
           ranges: phases.map(({ date }, at) => `Phase ${String(at + 1)} · ${date.trim() || missing}`),
           coverage: areas.some(({ code }) => phaseOf.get(code) == null) ? "missing" : "complete",
           missingLabel: `${unset} ${missing}`,
         }),
-        ...sites.map(([name]) => siteKey(name, kit)),
+        ...sites.map(([site]) => kit.part("legend", { name: "Launch site key", treatment: "map-site", site })),
       ],
     }
-    return mapFrame("Rollout map", { title: heading, subtitle }, map, key, geography, source, kit, "left")
+    return mapFrame("Rollout map", { title: heading, subtitle }, map, key, geography, source, kit, {
+      keySide: "left",
+      sourcePart: true,
+    })
   },
   advice,
 })

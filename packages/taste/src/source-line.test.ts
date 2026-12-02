@@ -58,7 +58,6 @@ const debt = [
   "org-chart",
   "positioning-map",
   "quote-wall",
-  "rollout-map",
   "stat-strip",
   "survival-curve",
   "value-map",

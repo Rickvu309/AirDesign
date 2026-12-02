@@ -1,9 +1,21 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import { choice, level, emphasis, emphases, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { textLayer } from "./text-layer.js"
+import { answers, tickPath } from "./tick-box.js"
 
 export const states = ["positive", "caution", "negative", "neutral"] as const
 export const markSizes = ["regular", "large"] as const
+
+export const stepStates = ["done", "current", "later"] as const
+export const stepInks = {
+  done: { default: "text", emphasised: "accent1", muted: "text2" },
+  current: { default: "accent1", emphasised: "accent1", muted: "text2" },
+  later: { default: "text2", emphasised: "text2", muted: "text2" },
+  number: { default: "text", emphasised: "text", muted: "text2" },
+} as const
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Named = `{${string}}`
 
@@ -22,9 +34,29 @@ export const statusMark = definePart({
   name: "status-mark",
   group: "mark",
   tier: "simple",
-  props: { name: text("Mark"), state: choice(states, "neutral"), size: choice(markSizes, "regular"), emphasis },
+  props: {
+    name: text("Mark"),
+    state: choice(states, "neutral"),
+    size: choice(markSizes, "regular"),
+    treatment: choice(["signal", "checkbox", "rating", "step-number", "step-dot"], "signal"),
+    answer: choice(answers, "to do"),
+    stepState: choice(stepStates, "later"),
+    step: level(1, 9),
+    label: text(""),
+    emphasis,
+  },
   variants: emphases,
   settings: {
+    step: {
+      dot: "{part.status-mark.step.dot}",
+      current: "{part.status-mark.step.current}",
+      number: "{part.status-mark.step.number}",
+      tick: "{part.status-mark.step.tick}",
+      weight: "{part.status-mark.step.weight}",
+      radius: "{part.status-mark.step.radius}",
+      words: "label",
+      onInk: "background",
+    },
     sizes: { regular: "{part.status-mark.size}", large: "{part.status-mark.size.large}" },
     length: "{part.status-mark.length}",
     weight: "{part.status-mark.weight}",
@@ -41,7 +73,77 @@ export const statusMark = definePart({
     },
     faded: "{part.status-mark.faded}",
   },
-  build: ({ name, state, size, emphasis }, { sizes, length, weight, arm, tall, gap, radius, ink, fills, faded }) => {
+  build: ({ name, state, size, emphasis, treatment, answer, stepState, step, label }, settings, _content, kit) => {
+    if (treatment === "checkbox") return kit.part("tick-box", { name, state: answer, emphasis })
+    if (treatment === "rating") return kit.part("tag", { name, text: label, emphasis })
+    if (treatment === "step-number" || treatment === "step-dot") {
+      const { dot, current, number, tick, weight, radius, words, onInk } = settings.step
+      const sized = (w: Named, h: Named) => ({
+        box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "fixed" } as const,
+      })
+      const ink = (stage: (typeof stepStates)[number]) => ({
+        kind: "solid" as const,
+        color: { var: stepInks[stage][emphasis] },
+      })
+      const outline = { strokes: [ink("later")], stroke: { weight, align: "inside", dash: "solid" } as const }
+      if (treatment === "step-dot")
+        return {
+          type: "shape",
+          name,
+          props: {
+            geometry: stepState === "current" ? { kind: "rect" } : { kind: "ellipse" },
+            ...sized(stepState === "current" ? current : dot, dot),
+            ...(stepState === "current" ? { radius } : {}),
+            ...(stepState === "later" ? outline : { fills: [ink(stepState)] }),
+          },
+        }
+      if (stepState === "done")
+        return {
+          type: "frame",
+          name,
+          props: {
+            ...sized(number, number),
+            radius,
+            fills: [ink("done")],
+            layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+          },
+          children: [
+            {
+              type: "shape",
+              name: `${name} tick`,
+              props: {
+                geometry: { kind: "path", d: tickPath },
+                ...sized(tick, tick),
+                fills: [{ kind: "solid", color: { var: onInk } }],
+              },
+            },
+          ],
+        }
+      const figure = textLayer(
+        { name, text: String(step), emphasis: "default", align: "center" },
+        {
+          style: words,
+          figures: "tabular",
+          alignV: "center",
+          color: { var: stepState === "current" ? onInk : stepInks.number[emphasis] },
+          ...(stepState === "current" ? { bold: true } : {}),
+        },
+      )
+      const written = figure.props?.text
+      if (typeof written !== "object") throw new Error("status-mark: its step number draws as text")
+      return {
+        ...figure,
+        props: {
+          ...figure.props,
+          ...sized(number, number),
+          radius,
+          ...(stepState === "current" ? { fills: [ink("current")] } : outline),
+          text: { ...written, resize: "fixed", wrap: "none", padding: flat },
+        },
+      }
+    }
+    const { sizes, length, weight, arm, tall, gap, radius, ink, fills, faded } = settings
     const glyphs = {
       positive: [
         stroke("Top", weight, arm, ink),

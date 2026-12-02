@@ -3,6 +3,7 @@ import { tableBlock } from "./table.js"
 export const planTable = tableBlock({
   name: "plan-table",
   root: "Plan",
+  rowLabels: true,
   need: "plan",
   purpose: "Assign actions and owners.",
   minimum: { w: "{sizing.planTable.minimum.w}" },

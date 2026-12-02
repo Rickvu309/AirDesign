@@ -80,6 +80,7 @@ export function ruledRows(
     total,
     grid,
     heading,
+    headingRule = "header-row",
   }: {
     readonly header: readonly Child[]
     readonly body: readonly (readonly Child[])[]
@@ -87,17 +88,27 @@ export function ruledRows(
     readonly total: boolean
     readonly grid: Grid
     readonly heading?: (at: number) => boolean
+    readonly headingRule?: "header-row" | "rule"
   },
 ): readonly Child[] {
+  const headingOf = (
+    name: string,
+    children: readonly Child[],
+    layout: LayoutProps,
+    side: "bottom" | "top" = "bottom",
+  ) =>
+    headingRule === "rule"
+      ? kit.part("rule", { name, side, treatment: "table-heading" }, { ...layout, children })
+      : ruledHeading(kit, name, children, layout, side)
   const rowOf = (children: readonly Child[], at: number): Child => {
     const name = rowNames[at] ?? ""
     const last = at === body.length - 1
-    if (heading?.(at) === true) return ruledHeading(kit, name, children, grid("body"))
-    if (total && last) return ruledHeading(kit, name, children, grid("body"), "top")
+    if (heading?.(at) === true) return headingOf(name, children, grid("body"))
+    if (total && last) return headingOf(name, children, grid("body"), "top")
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
     return kit.part("row", { name }, { ...grid("body"), children })
   }
-  return [ruledHeading(kit, "Header", header, grid("head")), ...body.map(rowOf)]
+  return [headingOf("Header", header, grid("head")), ...body.map(rowOf)]
 }
 
 export type RuledRow = {
@@ -158,6 +169,7 @@ function tableFrame(
   root: string,
   { rows, widths, focus, source }: TableProps & { readonly source: string },
   kit: Kit,
+  rowLabels: boolean,
 ): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, widths)
   const bodyOf = (column: number) => body.map((row) => row[column] ?? "")
@@ -179,16 +191,17 @@ function tableFrame(
     )
   const total = body.length > 1 && isTotal(body.at(-1)?.[0] ?? "")
   const cellsOf = (row: readonly string[], role: "head" | "body", bold: (column: number) => boolean, lit: boolean) =>
-    row.map((words, column) =>
-      kit.part("cell", {
+    row.map((words, column) => {
+      const content = {
         name: names[column],
         text: words,
-        role,
-        align: aligns[column],
         weight: bold(column) ? "bold" : "regular",
         emphasis: lit || column === focusColumn ? "emphasised" : "default",
-      }),
-    )
+      }
+      return rowLabels && role === "body" && column === 0
+        ? kit.part("label", { ...content, table: role })
+        : kit.part("cell", { ...content, role, align: aligns[column] })
+    })
   const grid = gridOf(shared(shares), "{space.350}", (kind) => ({
     t: kind === "head" ? 0 : "{space.150}",
     r: 0,
@@ -415,6 +428,7 @@ export function tableBlock(definition: {
   readonly guidance: string
   readonly minimum: Minimum
   readonly rows: readonly (readonly string[])[]
+  readonly rowLabels?: boolean
 }) {
   return defineBlock({
     name: definition.name,
@@ -425,7 +439,7 @@ export function tableBlock(definition: {
     minimum: definition.minimum,
     props: { ...tableProps(definition.rows), source: sourceProperty },
     variants: [],
-    build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
+    build: (props, kit) => tableFrame(definition.name, definition.root, props, kit, definition.rowLabels ?? false),
     advice: "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
   })
 }

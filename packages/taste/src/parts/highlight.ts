@@ -8,8 +8,11 @@ export const highlight = definePart({
   tier: "compound",
   props: {
     name: text("Highlight"),
-    look: choice(["fill", "ring", "signal"], "fill"),
+    look: choice(["fill", "ring", "signal", "critical-task"], "fill"),
     round: choice(["all", "top", "bottom", "none"], "all"),
+    task: text(""),
+    taskId: text(""),
+    duration: text(""),
     emphasis,
   },
   variants: emphases,
@@ -19,14 +22,40 @@ export const highlight = definePart({
     ring: "accent1",
     weight: "{part.highlight.weight}",
     radius: "{part.highlight.radius}",
+    nodeTint: "{part.highlight.nodeTint}",
+    nodeWeight: "{part.highlight.nodeWeight}",
   },
-  build: ({ name, look, round }, { fill, ring, weight, radius, signalSize }, kit) => {
+  build: (
+    { name, look, round, task, taskId, duration },
+    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight },
+    kit,
+  ) => {
     if (look === "signal")
       return kit.part(
         "point",
         { name, tone: "negative" },
         { box: { x: 0, y: 0, w: signalSize, h: signalSize, rotation: 0, flipH: false, flipV: false } },
       )
+    if (look === "critical-task") {
+      const node = kit.part("node", {
+        name,
+        text: task,
+        context: taskId,
+        does: duration,
+        detail: "duration",
+        size: "detail",
+        inset: "compact",
+      })
+      return {
+        ...node,
+        props: {
+          ...node.props,
+          fills: [{ kind: "solid", color: { var: ring }, opacity: nodeTint }],
+          strokes: [{ kind: "solid", color: { var: ring } }],
+          stroke: { weight: nodeWeight, align: "inside", dash: "solid" },
+        },
+      }
+    }
     const top = round === "all" || round === "top" ? radius : 0
     const bottom = round === "all" || round === "bottom" ? radius : 0
     return markPart({

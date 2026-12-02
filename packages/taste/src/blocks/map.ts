@@ -89,7 +89,10 @@ export function mapFrame(
   geography: Geography,
   source: string,
   kit: Kit,
-  keySide: "left" | "right" = "right",
+  {
+    keySide = "right",
+    sourcePart = false,
+  }: { readonly keySide?: "left" | "right"; readonly sourcePart?: boolean } = {},
 ): LayoutFrame {
   const keyFirst = keySide === "left"
   const cited = source
@@ -143,12 +146,14 @@ export function mapFrame(
             ]
           : [map, key],
       },
-      kit.part("label", {
-        name: "Source",
-        text: cited === "" ? attribution : `Source: ${cited}.\n${attribution}`,
-        size: "caption",
-        emphasis: "muted",
-      }),
+      sourcePart && cited !== ""
+        ? kit.part("source-line", { text: cited, attribution })
+        : kit.part("label", {
+            name: sourcePart ? "Boundaries" : "Source",
+            text: cited === "" ? attribution : `Source: ${cited}.\n${attribution}`,
+            size: "caption",
+            emphasis: "muted",
+          }),
     ],
   }
 }

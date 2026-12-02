@@ -113,11 +113,11 @@ export const resourcePlan = defineBlock({
     )
     const valuesOf = (values: readonly (number | null)[], total = false) =>
       values.map((value, col) =>
-        kit.part("cell", {
+        kit.part("value-label", {
           name: `Value: ${dates[col]}`,
           text: `${total && peaks[col] ? `${over}\u00a0` : ""}${print(value)}`,
-          align: "end",
-          role,
+          align: "right",
+          table: role,
           weight: total ? "bold" : "regular",
           emphasis: total && peaks[col] ? "emphasised" : "default",
         }),

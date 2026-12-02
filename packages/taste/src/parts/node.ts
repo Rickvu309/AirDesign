@@ -27,6 +27,7 @@ export const node = definePart({
     type: text(""),
     technology: text(""),
     does: text(""),
+    detail: choice(["description", "duration"], "description"),
   },
   variants: [...emphases, ...kinds],
   settings: {
@@ -56,8 +57,24 @@ export const node = definePart({
     styles: { regular: "body", small: "body2", detail: "caption" },
   },
   build: (
-    { size, inset, tone, kind, outline: line, emphasis, weight: inkWeight, context, type, technology, does, ...words },
+    {
+      size,
+      inset,
+      tone,
+      kind,
+      outline: line,
+      emphasis,
+      weight: inkWeight,
+      context,
+      type,
+      technology,
+      does,
+      detail: detailKind,
+      ...words
+    },
     { fills, light, soft, outline, weight, border, borders, shapes, insets, compactInset, styles },
+    _content,
+    kit,
   ) => {
     const kindOf = [type, technology].filter((each) => each !== "").join(": ")
     const detail = [kindOf === "" ? "" : `[${kindOf}]`, does].filter((each) => each !== "")
@@ -66,15 +83,19 @@ export const node = definePart({
       ? words
       : { ...words, text: [context, `**${words.text}**`, ...detail].filter((each) => each !== "").join("\n") }
     const step = kind === "step"
-    const layer = textLayer(
-      { ...said, emphasis: emphasis === "muted" ? "muted" : "default" },
-      {
-        style: styles[size],
-        bold: plain && inkWeight === "default",
-        alignV: "center",
-        ...(step ? { inset: inset === "compact" ? compactInset : insets[size] } : {}),
-      },
-    )
+    const display = { ...said, emphasis: emphasis === "muted" ? "muted" : "default" } as const
+    const layer =
+      detailKind === "duration"
+        ? kit.part("value-label", {
+            ...display,
+            treatment: inset === "compact" ? "compact-node-detail" : "node-detail",
+          })
+        : textLayer(display, {
+            style: styles[size],
+            bold: plain && inkWeight === "default",
+            alignV: "center",
+            ...(step ? { inset: inset === "compact" ? compactInset : insets[size] } : {}),
+          })
     const dashed = line === "dashed"
     const ringed =
       emphasis === "emphasised"

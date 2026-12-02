@@ -1,1 +1,4 @@
-{}
+{
+  "sizing.useOfFunds.purpose": "part.legend.allocationPurpose",
+  "sizing.useOfFunds.uses": "part.legend.allocationWidth"
+}

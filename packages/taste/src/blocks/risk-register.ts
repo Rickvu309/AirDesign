@@ -79,11 +79,16 @@ function registerFrame(risks: readonly (Risk & { readonly level: string })[], ki
     children: ruledRows(kit, {
       header: heads.map((head) => holder(head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })])),
       body: risks.map((risk) => [
-        holder(riskHead, "body", [kit.part("cell", { name: "Words", text: risk.risk })]),
+        holder(riskHead, "body", [kit.part("label", { name: "Words", text: risk.risk, table: "body" })]),
         holder(ratingHead, "body", [
           risk.level === ""
             ? kit.part("cell", { name: "Words", text: notRated, emphasis: "muted" })
-            : kit.part("tag", { name: "Level", text: risk.level, emphasis: ratings[risk.level] }),
+            : kit.part("status-mark", {
+                name: "Level",
+                treatment: "rating",
+                label: risk.level,
+                emphasis: ratings[risk.level],
+              }),
         ]),
         holder(ownerHead, "body", [said(kit, risk.owner, noOwner)]),
         holder(responseHead, "body", [said(kit, risk.response, noResponse)]),

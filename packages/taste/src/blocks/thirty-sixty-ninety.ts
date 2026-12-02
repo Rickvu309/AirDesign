@@ -34,7 +34,7 @@ function windowFrame(window: Window, at: number, kit: Kit): Child {
   const keys = keysOf(actions)
   return kit.part(
     "titled-box",
-    { name: `Window: ${span}`, title: `${span}: ${focus}` },
+    { name: `Window: ${span}`, title: `${span}: ${focus}`, heading: "header" },
     {
       sizing: { w: "fill", h: "fill" },
       children: [

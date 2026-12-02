@@ -11,7 +11,7 @@ export const listItem = definePart({
     text: text(""),
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
-    marker: choice(["bullet", "number"], "bullet"),
+    marker: choice(["bullet", "number", "none"], "bullet"),
     startAt: whole(1, 99),
     lastWords: choice(["apart", "together"], "apart"),
   },
@@ -20,11 +20,13 @@ export const listItem = definePart({
     styles: { regular: "body", small: "body2", caption: "caption" },
     spaceAfter: "{part.list-item.spaceAfter}",
   },
-  build: ({ size, marker, startAt, lastWords, ...words }, { styles, spaceAfter }) => {
+  build: ({ size, marker, startAt, lastWords, ...words }, { styles, spaceAfter }, _content, kit) => {
+    if (marker === "none" && lastWords === "apart")
+      return kit.part("label", { ...words, size: size === "small" ? "body2" : size })
     const counted = marker === "number" && startAt > 1 ? { startAt } : {}
     return textLayer(words, {
       style: styles[size],
-      para: { list: marker, ...counted, spaceAfter },
+      ...(marker === "none" ? {} : { para: { list: marker, ...counted, spaceAfter } }),
       lastWordsTogether: lastWords === "together",
     })
   },

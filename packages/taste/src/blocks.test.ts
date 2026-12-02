@@ -2,7 +2,7 @@ import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from 
 import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, isPart, partNameOf, type TemplateNode } from "./block-tree.js"
+import { checkLayout, isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { partVariablesByName } from "./part-variables.js"
@@ -215,20 +215,24 @@ describe("part settings", () => {
     if (typeof value !== "object" || value === null) return []
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
-  const namedBy = (
-    node: TemplateNode,
-    owner: string,
-    insidePart = partNameOf(node) !== undefined,
-  ): readonly string[] => [
-    ...namedIn(node.props ?? {}, "").filter((key) => !insidePart || key.startsWith(`part.${owner}.`)),
-    ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(child))),
+  const ownedBy = (key: string, part: string) => key.startsWith(`part.${part}.`)
+  const namedBy = (node: TemplateNode, owner: string, insidePart = partNamesOf(node).length > 0): readonly string[] => [
+    ...namedIn(node.props ?? {}, "").filter((key) => !insidePart || ownedBy(key, owner)),
+    ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(node) || isPart(child))),
   ]
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
+  const pairs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
+    "leader-line": [{ backing: "photo", end: "arrow" }],
+    legend: [{ treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] }],
+    "status-mark": [
+      { treatment: "step-number", stepState: "done" },
+      { treatment: "step-dot", stepState: "current" },
+    ],
+  }
   const named = parts.map((part) => {
     const { name, props } = part
     const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
-    const pairs = name === "leader-line" ? [{ backing: "photo", end: "arrow" }] : []
     const kit = kitFor(part)
     const numbers = new Set<string>()
     const observed: Kit = {
@@ -238,7 +242,7 @@ describe("part settings", () => {
         return kit.number(reference)
       },
     }
-    const aliases = [{}, ...choices(props), ...pairs].flatMap((choice) =>
+    const aliases = [{}, ...choices(props), ...(pairs[name] ?? [])].flatMap((choice) =>
       namedBy(part.build({ ...sample, ...choice }, observed), name),
     )
     return {
@@ -262,10 +266,13 @@ describe("part settings", () => {
   })
 
   it("defines every part setting a part draws with in every style and format, and no other", () => {
-    for (const { part, names, settings } of named) {
-      expect(settings.toSorted(), part).toEqual(names.toSorted())
+    const reached = new Set(named.flatMap(({ names }) => names))
+    for (const key of reached)
+      for (const alias of namedIn(baseVariables[key], "")) if (alias.startsWith("part.")) reached.add(alias)
+    const drawn = [...reached]
+    for (const { part, settings } of named) {
+      expect(settings.toSorted(), part).toEqual(drawn.filter((key) => ownedBy(key, part)).toSorted())
     }
-    const drawn = named.flatMap(({ names }) => names)
     expect(
       Object.keys(baseVariables)
         .filter((name) => name.startsWith("part."))

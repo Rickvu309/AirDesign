@@ -1,5 +1,7 @@
 {
   "part.highlight.signalSize": 28,
   "part.highlight.weight": "{stroke.thin}",
-  "part.highlight.radius": "{radius.card}"
+  "part.highlight.radius": "{radius.card}",
+  "part.highlight.nodeTint": "{part.node.done}",
+  "part.highlight.nodeWeight": "{part.node.weight}"
 }

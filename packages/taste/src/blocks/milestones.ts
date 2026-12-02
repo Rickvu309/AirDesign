@@ -141,10 +141,10 @@ export const milestones = defineBlock({
                 align: room.align,
                 emphasis: light,
               }),
-              kit.part("label", {
+              kit.part("caption", {
                 name: `Date: ${mark.key}`,
                 text: mark.words,
-                size: "caption",
+                size: "compact",
                 align: room.align,
                 emphasis: light === "default" ? "muted" : light,
               }),

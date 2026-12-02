@@ -2,5 +2,7 @@
   "part.value-label.gap.series": "{space.250}",
   "part.value-label.gap": "{space.100}",
   "part.value-label.gap.centre": "{space.200}",
-  "part.value-label.gap.bubble": "{space.700}"
+  "part.value-label.gap.bubble": "{space.700}",
+  "part.value-label.nodeInset": "{part.node.inset.detail}",
+  "part.value-label.compactNodeInset": "{part.node.inset.compact}"
 }

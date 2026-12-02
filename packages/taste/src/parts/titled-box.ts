@@ -13,11 +13,13 @@ export const titledBox = definePart({
     title: filled("Financial impact"),
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
+    heading: choice(["title", "header"], "title"),
     spacing: choice(["regular", "compact", "fields"], "regular"),
   },
   variants: emphases,
   settings: {
     styles: { regular: "body", small: "body2", caption: "caption" },
+    headerSizes: { regular: "small", small: "minor", caption: "smaller" },
     radius: "{part.titled-box.radius}",
     weight: "{part.titled-box.weight}",
     spacing: {
@@ -43,15 +45,22 @@ export const titledBox = definePart({
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
   build: (
-    { name, title, emphasis, size, spacing },
-    { styles, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks },
+    { name, title, emphasis, size, spacing, heading: titleKind },
+    { styles, headerSizes, radius, weight, spacing: spaces, outlines, fieldOutline, strips, inks },
     content,
+    kit,
   ) => {
     const { inset, strip, gap } = spaces[spacing]
-    const heading = textLayer(
-      { name: `${name} title`, text: title, emphasis: "default" },
-      { style: styles[size], bold: true, color: { var: inks[emphasis] }, alignV: "center" },
-    )
+    const words = { name: `${name} title`, text: title, emphasis: "default" } as const
+    const heading =
+      titleKind === "header"
+        ? kit.part("header", {
+            ...words,
+            size: headerSizes[size],
+            treatment: "title-strip",
+            on: emphasis === "emphasised" ? "accent" : emphasis === "muted" ? "muted" : "page",
+          })
+        : textLayer(words, { style: styles[size], bold: true, color: { var: inks[emphasis] }, alignV: "center" })
     const written = heading.props?.text
     if (typeof written !== "object") throw new Error("titled-box: its title draws as text")
     return {
