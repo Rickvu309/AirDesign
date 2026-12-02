@@ -4,8 +4,8 @@
     {
       "file": "apps/web/src/aira/aira-loop.ts",
       "names": ["askAira", "retryAira", "converse", "stopAsk", "continues", "landedIn"],
-      "digest": "ed0088199ad8",
-      "blob": "b1801b709c4f62e0246cd792acd32c927b8ec6d2"
+      "digest": "3d8598a69d2e",
+      "blob": "328c8346fe80bdb9540243a740cd1f11489f9461"
     },
     {
       "file": "apps/web/src/aira/aira-tool-call.ts",
