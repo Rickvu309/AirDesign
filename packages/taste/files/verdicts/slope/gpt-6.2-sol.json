@@ -1,0 +1,864 @@
+{
+  "block": "slope",
+  "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
+  "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "Five segments join only 2023 and 2025."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "All five channel names sit at the right endpoints."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "App is 62% and 81%, Branch 78% and 74%."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "App and Branch are blue, with the other three traces gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "Blue highlights both a riser and a faller according to the headline."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Both years plot satisfied customer percentages at consistent vertical spacing."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars are drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns are drawn."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The printed percents are endpoint levels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The slope plot is an illustrative survey exhibit."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All printed percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The survey plot has no IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and slate percentages contrast with white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percentage and channel name is adjacent to its endpoint."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "App and Branch repeat the channel names in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Year, channel and percent labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All five channel names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The names label slope endpoints."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The data are attributed to an illustrative company survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The heading presents a general customer survey result."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark channel names and slate dates contrast with white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline states the crossover."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "App moves from below Branch in 2023 to above it in 2025."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The survey chart has no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The company survey has no ONS designation."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the satisfied share by channel in percent in 2023 and 2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The display is a chart of survey results."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit reports customer satisfaction without an IBCS scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies an AirDesign survey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names the illustrative channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The survey is illustrative AirDesign data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone survey chart carries no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate survey credit stands out on white."
+      }
+    },
+    "consulting": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "Every channel joins a 2023 dot to a 2025 dot."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "App, Branch, Website, Chat and Phone appear by the 2025 dots."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "Both blue lines have their percentages printed at both dots."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "The two named channels use bright blue and the remaining three use gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "Both the rising App and falling Branch use blue."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Endpoint heights in both years use the same percent scale."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels give actual percentages at dots."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The survey slope plot has no IBCS notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No endpoint is negative."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart reports a survey without IBCS conventions."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and gray numeric labels stand out on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and numbers sit immediately beside the dots they label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "App and Branch are the same channels named in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Endpoint and year text stays horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The category labels are single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit next to point marks."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source is an AirDesign survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart states a plain-language satisfaction finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Nearly black and dark gray channel and year text contrast with white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold first line names the app crossover."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue lines cross, with App 81% and Branch 74% at right."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit carries no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The company survey chart carries no ONS designation."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the satisfaction share by channel, its unit and the two years."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit plots surveys by year."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header names a customer survey finding without IBCS notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and dark gray subtitle both contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The cited exhibit is a company survey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the channel satisfaction survey as illustrative."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer identifies illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The survey slide has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart is presented without an ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray source text appears on white."
+      }
+    },
+    "editorial": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "Each segment connects just the two survey years."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "Five names are placed immediately right of 2025 dots."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "Both rust lines print paired values: 62% to 81% and 78% to 74%."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "Rust draws out App and Branch while the three contextual lines are gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "Rust marks the focus channels independent of direction."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Both years use percent satisfied on one vertical scale."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The graph has no bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Values are attached to dots."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Endpoint percents label levels rather than variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The slope chart reports a survey without IBCS notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All displayed numbers are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This is a customer survey without IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black and brown-gray percentages appear on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits beside its dot, with channel names on the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two emphasized endpoints say App and Branch as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All endpoint and date labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Channel labels each use a single short word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The statistics are from an illustrative company survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit reports a general customer survey finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray year and channel labels and the darker names contrast with cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The near-black headline introduces the channel comparison."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rust app line rises past the rust branch line between the survey years."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart carries no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS designation appears on the company chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states satisfied customers by channel, percent and both years."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts satisfaction survey results."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline describes survey responses without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and brown-gray subtitle contrast with cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credited survey belongs to AirDesign."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer says channel satisfaction survey and identifies it as illustrative."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative company survey results."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The display has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone survey carries no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray credit is distinct on cream."
+      }
+    },
+    "midnight": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "Each line connects just the 2023 and 2025 dots."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "All five names appear beside the 2025 endpoints."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "The blue lines show 62% to 81% and 78% to 74%."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "Bright blue marks App and Branch, while the other three lines are gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "The same bright blue marks a rising and a falling line."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Percentages are positioned at the same vertical increments across both years."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The endpoint labels show levels rather than change values."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart is a customer survey comparison without IBCS conventions."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All endpoint percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The survey is shown without IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale gray percentages stand out on navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 2025 label sits beside its focal dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "App and Branch match the names in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The years and dot labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All five channel names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Names identify lines without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The data come from an illustrative company survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The plot expresses a general satisfaction finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and pale gray endpoint names and dates contrast with dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large white title names App and Branch."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "App starts at 62% below Branch at 78% and ends at 81% above Branch at 74%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart carries no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "This company survey has no ONS designation."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies satisfaction share by channel, percent and the two survey years."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The figure charts a statistical comparison."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header reports customer satisfaction without IBCS conventions."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and pale gray subtitle are visible on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The attribution identifies an AirDesign survey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the illustrative channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is an illustrative company survey."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale gray attribution contrasts with navy."
+      }
+    },
+    "neutral": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "The five lines each join exactly one dot per year."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "Each line is named directly on its 2025 side."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "The App and Branch lines carry a percentage at each end."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "Blue highlights just App and Branch and the other three are gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "The title's two channels share blue despite opposite moves."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Both sides show percentages satisfied at consistent vertical heights."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The plot has only dots and connecting lines."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Percent labels are on levels at the two dates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The customer survey plot has no IBCS scenario notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative percentages are printed."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The survey exhibit uses no IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and slate percents are clear against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit next to individual right-hand dots and years over the two columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "App and Branch use the same names as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No year or endpoint label is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All channel names are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chart uses slope lines without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "AirDesign supplies the illustrative survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit states a general customer survey finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black and slate names are distinct on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline appears above the years."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "App crosses Branch and finishes seven points higher, 81% versus 74%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS designation appears on the survey chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names customer satisfaction percent by channel for 2023 and 2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a slope chart."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header reports a survey result without IBCS notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and slate subtitle stand on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The survey source is AirDesign."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the illustrative channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source dataset is illustrative company survey data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "This standalone survey has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source lettering is readable on white."
+      }
+    },
+    "technical": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "All strokes join a 2023 value directly to a 2025 value."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "The five right-end labels identify the channels."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "App has 62% and 81% and Branch has 78% and 74% printed."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "The two channels named in the title are blue and the three others are gray."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "Blue highlights both directions among the headline channels."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "The years share the vertical scale for satisfaction percentages."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The printed values are observed percentages at endpoints."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "A customer survey is shown without IBCS notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Endpoint percentages are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit presents survey results without IBCS reporting conventions."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate percentages stand out on pale blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names appear beside their dots and dates above each endpoint column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The app and branch names are the same in the title and at right."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every channel, date and percent label reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The channel names are all short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Categories attach to dots without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit cites an illustrative company survey."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart is a general-audience channel comparison."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate labels contrast with the pale blue field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold upper text announces the App and Branch crossover."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The App line starts below Branch and finishes above it as claimed."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The survey has no ONS designation."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS designation on the AirDesign exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the satisfied share by channel, in percent, for the two survey years."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The illustration compares survey values."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header gives a survey finding without IBCS reporting notation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy headline and slate subtitle are clear against pale blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide attributes the exhibit to AirDesign."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the illustrative channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "AirDesign supplies illustrative survey data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart carries no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone survey has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text is readable on pale blue."
+      }
+    }
+  }
+}

@@ -154,9 +154,7 @@ function partSettingsOffenders(sources: readonly Source[]) {
 
 const legacyAxisHelpers = new Map([
   ["./chart.js", new Set(["valueTicks", "valueLabels", "acrossLabels"])],
-  ["./group-plot.js", new Set(["groupPlot"])],
   ["./interval-plot.js", new Set(["intervalPlot"])],
-  ["./two-measures.js", new Set(["measuresPlot"])],
 ])
 
 const nonValueGridlines: Readonly<Record<string, string>> = {
@@ -231,37 +229,19 @@ function axisOffenders({ file, source }: Source): string[] {
 }
 
 const valueAxisDebt = [
-  "blocks/area.ts: valueTicks",
-  "blocks/box-plot.ts: groupPlot",
-  "blocks/bubble.ts: measuresPlot",
   "blocks/candlestick.ts: valueTicks",
   "blocks/chart.ts: gridline",
   "blocks/chart.ts: tick",
   "blocks/chart.ts: tick",
-  "blocks/control-chart.ts: valueTicks",
-  "blocks/error-bar-chart.ts: groupPlot",
   "blocks/fan-chart.ts: valueTicks",
   "blocks/forest-plot.ts: tick",
   "blocks/gap-analysis.ts: acrossLabels",
-  "blocks/group-plot.ts: gridline",
-  "blocks/group-plot.ts: valueLabels",
   "blocks/interval-plot.ts: tick",
-  "blocks/line.ts: valueTicks",
   "blocks/mekko.ts: tick",
   "blocks/mekko.ts: valueLabels",
-  "blocks/pareto.ts: gridline",
-  "blocks/pareto.ts: tick",
-  "blocks/pareto.ts: tick",
-  "blocks/positioning-map.ts: measuresPlot",
-  "blocks/range-chart.ts: intervalPlot",
-  "blocks/scatter.ts: measuresPlot",
-  "blocks/small-multiples.ts: gridline",
-  "blocks/small-multiples.ts: tick",
   "blocks/survival-curve.ts: gridline",
   "blocks/survival-curve.ts: valueLabels",
   "blocks/tornado.ts: intervalPlot",
-  "blocks/two-measures.ts: acrossLabels",
-  "blocks/two-measures.ts: valueLabels",
 ]
 
 const partSettingsDebt = [

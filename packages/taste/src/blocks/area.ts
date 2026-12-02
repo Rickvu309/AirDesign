@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, focusIn, names, series, text, keysOf, counts } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
-import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, swatchKey, titleMeaning, valueTicks } from "./chart.js"
+import { chartFrame, noteMeaning, chartTimeAxis, subtitleMeaning, titleMeaning, chartValueAxis } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 import { sourceProperty } from "./source-line.js"
@@ -94,22 +94,31 @@ export const area = defineBlock({
     const key =
       thinnest.length === 0
         ? undefined
-        : swatchKey(
-            stack
-              .flatMap((_, k) =>
-                inKey(k)
-                  ? [
-                      {
-                        key: keys[k]!,
-                        words: nameOf(k),
-                        name: `Label: ${keys[k]!}`,
-                        swatch: { emphasis: k === 0 ? "emphasised" : "default", shade: k > 0 ? shadeOf(k) : "darkest" },
-                      },
-                    ]
-                  : [],
-              )
-              .toReversed(),
-            kit,
+        : kit.part(
+            "legend",
+            {
+              spacing: "chart",
+              entries: stack
+                .flatMap((_, k) =>
+                  inKey(k)
+                    ? [
+                        {
+                          part: "segment",
+                          key: `Key: ${keys[k]!}`,
+                          words: nameOf(k),
+                          label: `Label: ${keys[k]!}`,
+                          sample: `Swatch: ${keys[k]!}`,
+                          props: {
+                            emphasis: k === 0 ? "emphasised" : "default",
+                            shade: k > 0 ? shadeOf(k) : "darkest",
+                          },
+                        },
+                      ]
+                    : [],
+                )
+                .toReversed(),
+            },
+            { sizing: { w: "fill", h: "hug" } },
           )
     return chartFrame(
       "Area chart",
@@ -128,8 +137,8 @@ export const area = defineBlock({
           },
         },
         children: [
-          ...valueTicks(ticks, kit),
-          ...periodLabels(periods, ticks.low, kit),
+          chartValueAxis(ticks, kit),
+          chartTimeAxis(periods, ticks.low, kit),
           ...stack.map((_, k) =>
             kit.part("area", {
               name: `Area: ${keys[k]!}`,
@@ -149,11 +158,14 @@ export const area = defineBlock({
                 }),
               ]
             : []),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "horizontal" },
-            { plot: { y: 0, align: "top-center" } },
-          ),
+          kit.part("value-axis", {
+            side: "bottom",
+            ticks: [],
+            baseline: "default",
+            baselineAt: 0,
+            baselineName: "Zero line",
+            baselineAlign: "below",
+          }),
           ...stack.flatMap((_, k) =>
             inKey(k)
               ? []

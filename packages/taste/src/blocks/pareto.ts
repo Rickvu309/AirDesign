@@ -14,7 +14,6 @@ const widerMinimums = [
 ] as const
 const half = 1 / 2
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
-const hug = { w: "hug", h: "hug" } as const
 
 export const pareto = defineBlock({
   name: "pareto",
@@ -87,33 +86,26 @@ export const pareto = defineBlock({
         },
       },
       children: [
-        ...Array.from({ length: limits.ticks + 1 }, (_, i) => {
-          const share = i / limits.ticks
-          const y = share * total
-          return [
-            kit.part("gridline", { name: `Gridline ${String(i)}` }, { plot: { y } }),
-            kit.part(
-              "label",
-              {
-                name: `Count tick ${String(i)}`,
-                text: new Intl.NumberFormat("en").format(y),
-                size: "caption",
-                side: "left",
-              },
-              { plot: { x: "start", y }, sizing: hug },
-            ),
-            kit.part(
-              "label",
-              {
-                name: `Share tick ${String(i)}`,
-                text: `${String(share * fixedFacts.percentPerWhole)}%`,
-                size: "caption",
-                side: "right",
-              },
-              { plot: { x: "end", y }, sizing: hug },
-            ),
-          ]
-        }).flat(),
+        kit.part("value-axis", {
+          ticks: Array.from({ length: limits.ticks + 1 }, (_, i) => {
+            const at = (i / limits.ticks) * total
+            return {
+              at,
+              text: new Intl.NumberFormat("en").format(at),
+              name: `Count tick ${String(i)}`,
+              gridlineName: `Gridline ${String(i)}`,
+            }
+          }),
+          gridlines: "all",
+        }),
+        kit.part("value-axis", {
+          side: "right",
+          ticks: Array.from({ length: limits.ticks + 1 }, (_, i) => ({
+            at: (i / limits.ticks) * total,
+            text: `${String((i / limits.ticks) * fixedFacts.percentPerWhole)}%`,
+            name: `Share tick ${String(i)}`,
+          })),
+        }),
         ...ranked.flatMap(({ name, value }, i) => {
           const key = keys[i]!
           return [
@@ -133,7 +125,13 @@ export const pareto = defineBlock({
             ),
           ]
         }),
-        kit.part("reference-line", { name: "Baseline" }, { plot: { y: 0 } }),
+        kit.part("value-axis", {
+          side: "bottom",
+          ticks: [],
+          baseline: "default",
+          baselineAt: 0,
+          baselineName: "Baseline",
+        }),
         kit.part("line", {
           name: "Cumulative share",
           on: "columns",
@@ -147,13 +145,12 @@ export const pareto = defineBlock({
         ),
         kit.part("point", { name: "Vital marker" }, { plot: { x: vital - half, y: at } }),
         kit.part(
-          "label",
+          "value-label",
           {
             name: "Vital share",
             text: `**${share}** · First ${String(vital)}`,
-            size: "caption",
+            from: "series",
             side: "above",
-            fit: "hug",
           },
           { plot: { x: vital - half, y: total } },
         ),

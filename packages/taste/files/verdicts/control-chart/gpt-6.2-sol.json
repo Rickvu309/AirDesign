@@ -1,695 +1,839 @@
 {
   "block": "control-chart",
-  "definition": "sha256:66f61fb31b24055fd1e01ad4779a8402950e11f13362be3b4575a7ea0d62a792",
-  "checklist": "sha256:df7cd968fe58f15515a8aa085d3ba171409fd4890d39af76e3266ad1ca1b3321",
+  "definition": "sha256:21c3c01fdfbfb6f73222566f590808099520c2c85190dfc84165bc0a6cf0dcb9",
+  "checklist": "sha256:a12e5cdb4757b8688cff485fc5584452ec500b5d9a93fb844d35dcda9745cdaa",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "The points progress from W1 to W12, with the subtitle naming weekly median check-in wait in minutes."
+        "evidence": "W1–W12 run left to right for weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
         "evidence": "The dotted centre line and solid upper and lower control limits are named at right."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The named limits are the upper and lower control limits, with no warning limits drawn."
+        "answer": "n/a",
+        "evidence": "The chart draws control limits and a centre line only."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "The W4 point above the upper limit is larger and red with a 45 min callout, matching the note about large dots."
+        "evidence": "W4 is a larger red dot at 45 min and the note defines large dots as outside limits."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "A divider between W7 and W8 separates two sets of horizontal limits, and the note dates the new check-in desk to W8."
+        "evidence": "A vertical divider before W8 separates the before/after limit segments and the footnote names the desk opening."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The W4 callout has a leader to the red dot and each right-side label aligns with its reference line."
+        "evidence": "The W4 annotation has a leader and limit labels are positioned at the ends of their lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit in the title is the same term used in the upper and lower labels."
+        "evidence": "The callout says above limit and the title says exceeded the control limit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The week ticks, values and wrapped control-limit labels all read horizontally."
+        "evidence": "The weeks, callout and limit labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The sample axis consists of compact week numbers such as W4."
+        "answer": "n/a",
+        "evidence": "The time categories use compact week numbers."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Weekly points are connected by a line."
+        "answer": "n/a",
+        "evidence": "The data marks are connected dots."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The week ticks and the line labels are in a sans-serif face."
+        "answer": "n/a",
+        "evidence": "AirDesign credits illustrative clinic measurements."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle already establishes weekly observations and uses min, the unit repeated in the W4 callout."
+        "evidence": "The subtitle establishes weekly intervals and min before their use in W4 and 45 min."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate tick text and dark limit labels stand clearly against white."
+        "evidence": "The dark blue-grey ticks and right-side labels sit on white."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The plotted marks are points on a line."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The W4 value labels a dot."
+        "answer": "n/a",
+        "evidence": "There are no vertical data columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The value annotation identifies a weekly observation above a control limit."
+        "answer": "n/a",
+        "evidence": "The red point is a control-limit signal."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The only point value labelled is the W4 high at 45 min."
+        "answer": "n/a",
+        "evidence": "The line belongs to an individuals control chart without IBCS framing."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Displayed wait-time values run from zero upwards."
+        "answer": "n/a",
+        "evidence": "This is a clinical process exhibit without IBCS framing."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The highlighted observation is the short whole-minute value 45."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit is identified."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The bold 45 min callout uses dark charcoal type on white."
+        "evidence": "The 45 min annotation and tick values are dark on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold wait-time sentence at the top left serves as the chart title."
+        "evidence": "The bold wait-time finding heads the plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states that one spike exceeded the control limit, as shown by the single red W4 dot."
+        "evidence": "W4 at 45 min is the only observation outside its control limits."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has seven words, counting wait-time as one."
+        "answer": "n/a",
+        "evidence": "There is no ONS identity on the chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline begins with the single wait-time spike."
+        "answer": "n/a",
+        "evidence": "The source identifies an AirDesign illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies weekly median check-in wait in minutes, Riverside clinic and Aug–Oct 2026."
+        "evidence": "The subtitle gives weekly median wait in minutes, Riverside clinic and August–October 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a process control chart of clinic wait times."
+        "answer": "n/a",
+        "evidence": "The exhibit plots a clinical process measure."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measure is elapsed check-in wait in minutes."
+        "answer": "n/a",
+        "evidence": "The slide is a control chart of wait times."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal title and slate subtitle both stand out on white."
+        "evidence": "The headline and blue-grey subtitle contrast against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "AirDesign’s illustrative clinic data are credited."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit names Riverside clinic weekly check-in waits, August–October 2026, and AirDesign."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is illustrative rather than published UK government data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS attribution context."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is an AirDesign illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey source note is on white."
       }
     },
     "consulting": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "The blue series follows W1 through W12 under a subtitle specifying weekly median check-in wait in minutes."
+        "evidence": "The points run in week order from W1 to W12 under the weekly median check-in wait subtitle."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Three labels at the right identify the dotted centre line and both solid control limits."
+        "evidence": "The right-end text names the centre line and upper and lower control limits."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The only limit lines drawn are the named upper and lower 3 sigma control limits."
+        "answer": "n/a",
+        "evidence": "No separate warning limits are drawn."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "The enlarged red W4 dot is above its upper limit and is called out as 45 min, above limit."
+        "evidence": "A larger red point and 45 min above-limit callout identify W4 by the rule in the note."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "The two sets of limits are visibly separate at the divider before W8, which the footer links to the new desk."
+        "evidence": "Separate line segments change at the divider before W8, when the note says the new desk opened."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The leader meets the W4 dot and the right-edge labels sit at the heights of their lines."
+        "evidence": "The three line names follow the right endpoints and W4 has a vertical leader."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title and the line labels both use control limit."
+        "evidence": "The point annotation’s limit is the same control limit named in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The axes, callout and limit labels all use horizontal lines of text."
+        "evidence": "The value ticks, weeks and right-side labels are level."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "W1 through W12 fit comfortably as single-line sample labels."
+        "answer": "n/a",
+        "evidence": "The samples have short week labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot uses a line with dots."
+        "answer": "n/a",
+        "evidence": "This chart plots points and lines."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The week and limit labels are visibly sans serif."
+        "answer": "n/a",
+        "evidence": "The chart uses illustrative waits credited to AirDesign."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Weekly in the subtitle establishes the meaning of the W ticks, and min appears in both the subtitle and callout."
+        "evidence": "The subtitle states Weekly and min, matching the week labels and 45 min annotation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy limit text and medium-dark grey tick text contrast with white."
+        "evidence": "The charcoal limits and grey axis labels stand out on white."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in the plotted weekly series."
+        "answer": "n/a",
+        "evidence": "The chart has no horizontal bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The outside annotation is attached to the red point in the line series."
+        "answer": "n/a",
+        "evidence": "The chart has no vertical columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The label gives the observed W4 wait time on the line chart."
+        "answer": "n/a",
+        "evidence": "The highlighted dot indicates an out-of-limit wait."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "W4 is the sole directly labelled point and is the maximum."
+        "answer": "n/a",
+        "evidence": "The line is a clinical control chart without IBCS framing."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The shown point value is positive at 45 min."
+        "answer": "n/a",
+        "evidence": "There is no IBCS presentation."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The point annotation prints 45 min as two digits with the unit."
+        "answer": "n/a",
+        "evidence": "The exhibit is a clinical process chart without IBCS framing."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy W4 value is on the white plot background."
+        "evidence": "The tick values and bold W4 value are dark on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large bold headline is above the grey subtitle."
+        "evidence": "A prominent headline states the wait-time spike finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's single spike is visible as the one red dot crossing the upper limit."
+        "evidence": "Only the W4 dot crosses a limit, at 45 min against an upper line near 39."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses seven words with the hyphenated term counted as one."
+        "answer": "n/a",
+        "evidence": "The figure has no visible ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with one wait-time spike and immediately says it exceeded the limit."
+        "answer": "n/a",
+        "evidence": "The source credits illustrative data from AirDesign."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives weekly median check-in wait in minutes for Riverside clinic over Aug–Oct 2026."
+        "evidence": "The subtitle gives measure and unit, clinic and August–October 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart plots weekly observations and process limits."
+        "answer": "n/a",
+        "evidence": "This is a process control exhibit."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart measures clinic check-in wait time."
+        "answer": "n/a",
+        "evidence": "The exhibit is clinical rather than IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy headline text and grey subtitle text contrast strongly with the white ground."
+        "evidence": "The dark headline and dark grey subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The named source is AirDesign’s Riverside clinic weekly check-in waits, August–October 2026."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS framing is shown."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source designates an AirDesign chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line is legible against white."
       }
     },
     "editorial": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "The rust trace runs in week order from W1 to W12, and the subtitle defines the weekly wait-time measure."
+        "evidence": "The connected samples progress from W1 to W12 for weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Centre line appears beside the dotted line, with Upper control limit and Lower control limit labelling the solid bounds."
+        "evidence": "The upper and lower limits are labelled next to their solid lines, and the dotted centre is named."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The solid bounds are the control limits and no warning limits accompany them."
+        "answer": "n/a",
+        "evidence": "There are no warning lines in addition to the limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "The large crimson W4 dot and its above-limit callout distinguish the signal from the smaller rust dots."
+        "evidence": "W4 is red and larger than the others, with an above-limit callout matching the large-dot rule."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "The horizontal control limits have distinct heights before and after the W7–W8 boundary, with the W8 desk change stated below."
+        "evidence": "A vertical divider marks the transition before W8 and the limits change height in separate segments."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The W4 text points to the crimson dot and the line names align with their corresponding right ends."
+        "evidence": "The W4 leader hits the red point and the right labels match the levels they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's control limit wording also appears in the right-side reference labels."
+        "evidence": "The annotation’s above limit repeats the title’s control-limit wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The week ticks, two-line limit names and W4 callout run horizontally."
+        "evidence": "All ticks, line names and annotation text are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The week markers are short and fit beneath the plot."
+        "answer": "n/a",
+        "evidence": "The categories are short week identifiers."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart connects observations with a rust line."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "W1 and the other sample ticks use sans-serif lettering."
+        "answer": "n/a",
+        "evidence": "The credited dataset is an AirDesign clinic illustration."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The weekly cadence is stated in the subtitle, which also uses min for the unit shown in the W4 annotation."
+        "evidence": "The subtitle gives weekly timing and min, reflected in W4 and 45 min."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-grey ticks and near-black line names are readable against the cream slide."
+        "evidence": "The dark right labels and brown-grey ticks have a light cream background."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no bars in the rust line series."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are present."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The only point value is placed above a dot."
+        "answer": "n/a",
+        "evidence": "No columns are present."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The 45 min callout names the level of a weekly observation."
+        "answer": "n/a",
+        "evidence": "No IBCS variance mark appears."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The one labelled value is the W4 peak that supports the chart's finding."
+        "answer": "n/a",
+        "evidence": "The plot is a process control chart without IBCS framing."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The labelled 45 min wait value is positive."
+        "answer": "n/a",
+        "evidence": "This clinical chart has no IBCS framing."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The point value is given as a two-digit whole number of minutes."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit is identified."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 45 min annotation is bold near-black against cream."
+        "evidence": "The 45 min value and axis numbers use dark text on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The main line about one wait-time spike is bold and set over the chart."
+        "evidence": "The dark headline states the spike finding above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline calls out the single breach seen at the crimson W4 marker."
+        "evidence": "The W4 point is the lone observation beyond a control line."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is seven words long when wait-time is counted together."
+        "answer": "n/a",
+        "evidence": "The editorial exhibit has no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase names the single wait-time spike and the rest states its breach."
+        "answer": "n/a",
+        "evidence": "The chart credits illustrative AirDesign data."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Weekly median check-in wait in minutes, Riverside clinic and Aug–Oct 2026 are all in the subtitle."
+        "evidence": "The subtitle specifies weekly median check-in wait, minutes, Riverside clinic and August–October 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a control chart with bounds and weekly observations."
+        "answer": "n/a",
+        "evidence": "The exhibit is a control chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit deals with check-in waiting time measured in minutes."
+        "answer": "n/a",
+        "evidence": "This is a clinical process finding without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and brown-grey subtitle stand out on the cream background."
+        "evidence": "The title and subtitle contrast against their cream background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is attributed as an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the illustrative Riverside clinic weekly check-in waits and the months of 2026."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are described as illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "AirDesign is named and there is no ONS identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is not identified as ONS."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-grey source text is on cream."
       }
     },
     "midnight": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "Weeks ascend from W1 to W12 and the subtitle identifies the plotted statistic as weekly median check-in wait in minutes."
+        "evidence": "Twelve observations progress from W1 to W12 for median weekly check-in wait."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "The white dotted centre line and grey upper and lower limits have matching names on the right."
+        "evidence": "Upper control limit, centre line and lower control limit are printed at the right."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The picture shows control limits and a centre line without separate warning bounds."
+        "answer": "n/a",
+        "evidence": "There are no separate warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "A large pink-red marker and a 45 min annotation flag W4, while the in-limit observations are small blue dots."
+        "evidence": "The 45 min W4 point is the larger red mark and the footnote defines the large-dot outside-limit rule."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "A vertical divider before W8 separates horizontal limit segments at different levels, consistent with the W8 desk note."
+        "evidence": "The two sets of limits end or start at the divider before W8, which the note ties to the new desk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The light annotation leads to the W4 outlier and each reference name sits beside its line endpoint."
+        "evidence": "A leader meets W4 and the limit names align with the corresponding right ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit is the same wording in the headline and the labels at right."
+        "evidence": "Control limit in the headline is the limit named by the callout and right-side labels."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The light tick labels, annotations and reference names all read horizontally."
+        "evidence": "The week ticks, 45 min callout and line names read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The sample labels are short week codes and fit on a line."
+        "answer": "n/a",
+        "evidence": "All sample categories are short week codes."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are blue dots joined by a line instead of bar categories."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans-serif week ticks and reference labels are visible against the dark slide."
+        "answer": "n/a",
+        "evidence": "This is illustrative AirDesign clinic data."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Weekly establishes the time step and the subtitle already uses min for the wait-time unit."
+        "evidence": "Weekly and min in the subtitle establish the time labels and value unit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Pale slate tick marks and white reference text have strong contrast on dark navy."
+        "evidence": "Pale tick text and bright line names contrast against navy."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The observation series consists of points, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar marks."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The W4 callout attaches to a circular marker."
+        "answer": "n/a",
+        "evidence": "There are no column marks."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The labelled marker shows the actual wait at W4."
+        "answer": "n/a",
+        "evidence": "The emphasized observation shows a special cause."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only the highest point, W4, receives a value callout."
+        "answer": "n/a",
+        "evidence": "This line is an individuals control chart without IBCS framing."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The plotted value called out is a positive 45 min."
+        "answer": "n/a",
+        "evidence": "The clinical chart is not presented in IBCS."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The labelled wait is shown as 45 min without extra digits."
+        "answer": "n/a",
+        "evidence": "No IBCS framing is present."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The bold off-white value contrasts strongly with dark navy."
+        "evidence": "White 45 min and slate tick values appear on navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold light title is set above the softer subtitle."
+        "evidence": "The wait-time spike headline is prominent above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The text about one spike exceeding the limit matches the single pink-red marker beyond the bound."
+        "evidence": "The red W4 point alone exceeds its applicable control band."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There are seven headline words with wait-time counted as one."
+        "answer": "n/a",
+        "evidence": "The dark chart has no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline immediately identifies the one wait-time spike and its limit breach."
+        "answer": "n/a",
+        "evidence": "AirDesign credits the data as an illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the weekly median wait measure in minutes, Riverside clinic and Aug–Oct 2026."
+        "evidence": "The subtitle specifies weekly median wait in minutes, Riverside clinic and August–October 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is a plot of weekly wait times and control limits."
+        "answer": "n/a",
+        "evidence": "The slide plots clinical observations."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subject is operational waiting time at a clinic."
+        "answer": "n/a",
+        "evidence": "The exhibit is a clinical control chart without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The off-white heading and pale blue-grey subtitle are clearly visible on dark navy."
+        "evidence": "The white headline and pale slate subtitle contrast with navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "AirDesign’s illustration has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies AirDesign, Riverside clinic weekly check-in waits, and the months and year."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The source does not identify an ONS exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no ONS standalone chart identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light grey-blue attribution is legible on navy."
       }
     },
     "neutral": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "W1 to W12 establish chronological order, and the subtitle identifies weekly median check-in wait in minutes."
+        "evidence": "W1 to W12 appear in order and the subtitle names weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "The dotted centre and solid top and bottom limits are each explicitly named on the right."
+        "evidence": "The three right-hand labels identify both solid control limits and the dotted centre."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The plot draws upper and lower action boundaries with no additional warning limits."
+        "answer": "n/a",
+        "evidence": "No warning lines supplement the control lines."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 is shown as the sole large red dot, with a 45 min above-limit annotation."
+        "evidence": "The note says large dots are outside limits and W4 is marked by an oversized red dot."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "The limits are drawn in separate segments on each side of the divider before W8, when the footnote says the new desk opened."
+        "evidence": "The control limits end and restart at separate heights at the pre-W8 divider."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The callout leader terminates at the red point and the three labels at right line up with their guides."
+        "evidence": "The callout points to W4 and the line names share the heights of their respective right ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The control limit referred to in the headline is named with the same wording beside the plot."
+        "evidence": "The callout uses the same limit terminology as the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Week ticks and reference labels are horizontal, including both lines of each wrapped label."
+        "evidence": "The annotation, value ticks and week names keep a level orientation."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The x-axis uses short week identifiers."
+        "answer": "n/a",
+        "evidence": "The categories are week numbers."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Weeks are positioned below samples on a line chart."
+        "answer": "n/a",
+        "evidence": "The plot consists of lines and points."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The week ticks and limit descriptions use sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "AirDesign calls the clinic data illustrative."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle spells out the weekly cadence and uses the same min notation as the annotation."
+        "evidence": "Weekly and min are set out in the subtitle and reused in W4 and 45 min."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey ticks and near-black line labels stand clearly against the near-white background."
+        "evidence": "The charcoal line names and dark grey axes are on white."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The series has no horizontal bar marks."
+        "answer": "n/a",
+        "evidence": "The chart has no horizontal bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The value annotation is attached to a point on the line."
+        "answer": "n/a",
+        "evidence": "The chart has no vertical columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The annotation reports the measured W4 wait time."
+        "answer": "n/a",
+        "evidence": "The red point is an out-of-limit signal."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The marked extreme at W4 is the only individual point with a number."
+        "answer": "n/a",
+        "evidence": "The connected plot is a process control chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The only point annotation is a positive wait time."
+        "answer": "n/a",
+        "evidence": "No IBCS framing appears."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The value callout uses the two-digit integer 45."
+        "answer": "n/a",
+        "evidence": "No IBCS report elements are identified."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black annotation is set on the light chart background."
+        "evidence": "Dark numbers and the bold W4 value contrast against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold top-left title precedes the grey context line."
+        "evidence": "The top line headlines the single spike."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the visible finding of a single above-limit wait-time spike at W4."
+        "evidence": "The 45-min W4 observation alone is outside the phase limits."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has seven words with the hyphenated expression treated as one."
+        "answer": "n/a",
+        "evidence": "The chart has no visible ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The single wait-time spike is named at the start of the title."
+        "answer": "n/a",
+        "evidence": "The slide names illustrative AirDesign data."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle supplies weekly median check-in wait in minutes, Riverside clinic and the Aug–Oct 2026 period."
+        "evidence": "The caption names the minute measure, Riverside clinic and the August–October 2026 period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The visual shows a process time series with a centre line and limits."
+        "answer": "n/a",
+        "evidence": "The exhibit presents a statistical control chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The reporting measure is check-in wait at Riverside clinic."
+        "answer": "n/a",
+        "evidence": "The title is a clinical process finding without IBCS framing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black title and dark slate subtitle stand out on a near-white surface."
+        "evidence": "The headline and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit credits AirDesign’s illustrative clinic data."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names AirDesign, Riverside clinic weekly check-in waits and August–October 2026."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The attribution explicitly says illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source credits an AirDesign illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line stands out on white."
       }
     },
     "technical": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "The plotted samples are in W1–W12 order and the subtitle identifies weekly median check-in wait measured in minutes."
+        "evidence": "The twelve points run in W1–W12 order for weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "The solid limits and dotted centre line are named beside their right endpoints."
+        "evidence": "The right side identifies Upper control limit, Centre line and Lower control limit."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "The described 3 sigma limits are the only pair of boundaries shown."
+        "answer": "n/a",
+        "evidence": "Only the control limits and centre line are identified."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 is an enlarged red dot with a leader and an above-limit label, standing apart from the small navy dots."
+        "evidence": "A large red W4 dot at 45 min is called out as above limit, matching the rule in the footnote."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "The three reference lines take new levels across the divider between W7 and W8, with the new desk noted at W8."
+        "evidence": "The two sets of horizontal lines are drawn in distinct segments on either side of the divider before W8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The leader targets the red dot and the upper, centre and lower names align with their respective lines."
+        "evidence": "The leader reaches W4 and the control-line names sit at the applicable heights."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The line labels use control limit, matching the term in the finding headline."
+        "evidence": "The headline and callout both use limit and the plotted boundary is named control limit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis ticks, line-end labels and the 45 min annotation are horizontal."
+        "evidence": "Both tick axes, the annotation and the three right-side names are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All week labels fit beneath their samples as short identifiers."
+        "answer": "n/a",
+        "evidence": "The categories are W1 through W12."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plot uses a line and point markers."
+        "answer": "n/a",
+        "evidence": "There are lines and dots instead of horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The W labels and control-limit names are rendered in sans serif."
+        "answer": "n/a",
+        "evidence": "The source is an illustrative AirDesign clinic series."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle identifies observations as weekly and supplies the min unit used in the annotation."
+        "evidence": "The subtitle provides Weekly and min for the W labels and 45 min callout."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy labels and dark slate ticks contrast with the pale blue-grey chart surface."
+        "evidence": "The limit labels and week ticks are dark against pale blue-grey."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The chart has no horizontal value bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The red point with 45 min above it belongs to a line series."
+        "answer": "n/a",
+        "evidence": "No vertical columns appear."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The labelled value represents the observation at W4."
+        "answer": "n/a",
+        "evidence": "The point is a control-chart observation."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The W4 maximum, which is the breach, is the only point with a value label."
+        "answer": "n/a",
+        "evidence": "This is an individuals control chart without IBCS framing."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The displayed wait values are nonnegative."
+        "answer": "n/a",
+        "evidence": "The exhibit is a clinical process analysis without IBCS framing."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The sole point label gives 45 min in two digits."
+        "answer": "n/a",
+        "evidence": "There is no IBCS chart context."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 45 min callout is bold dark navy against pale blue-grey."
+        "evidence": "The navy W4 value and slate ticks contrast with the pale backdrop."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The navy bold sentence above the subtitle is the title."
+        "evidence": "The bold wait-time finding appears above the subtitle and plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline points to one above-limit spike, which is shown by the lone oversized red point."
+        "evidence": "Only W4, at 45 min, lies beyond a control limit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words with wait-time as one word."
+        "answer": "n/a",
+        "evidence": "The chart has no ONS identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline puts one wait-time spike first and immediately gives its relationship to the limit."
+        "answer": "n/a",
+        "evidence": "The figure credits an AirDesign illustration."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies the weekly median check-in wait in minutes, the Riverside clinic location and Aug–Oct 2026."
+        "evidence": "The subtitle names the wait measure in minutes, Riverside clinic and August–October 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit displays a process control chart for check-in waits."
+        "answer": "n/a",
+        "evidence": "The slide is a process control figure."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The figure reports clinical wait times in minutes."
+        "answer": "n/a",
+        "evidence": "No IBCS framing is visible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy title and dark blue-grey subtitle have strong contrast on the pale blue-grey slide."
+        "evidence": "The navy headline and slate subtitle are on pale blue-grey."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure credits illustrative AirDesign data."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirDesign identifies Riverside clinic weekly check-in waits and the August–October 2026 period."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The underlying values are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no visible ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source note stands out on pale blue-grey."
       }
     }
   }

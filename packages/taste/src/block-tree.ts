@@ -57,7 +57,7 @@ export function checkLayout(node: LayoutFrame | PartNode): void {
   node.children.forEach(checkLayout)
 }
 
-export function plotPart(name: string, children: readonly PartNode[]): LayoutFrame {
+export function plotPart(name: string, children: readonly Child[]): LayoutFrame {
   const frame: LayoutFrame & Pick<TemplateNode, typeof plotPartNode> = {
     type: "frame",
     name,
@@ -71,6 +71,6 @@ export function childrenOf(node: TemplateNode): readonly TemplateNode[] {
   const children = node.children ?? []
   if (!children.some((child) => child[plotPartNode])) return children
   const { layout } = node.props ?? {}
-  if (typeof layout !== "object" || layout.mode !== "plot") throw new Error(`${node.name}: place value axes in a plot`)
+  if (typeof layout !== "object" || layout.mode !== "plot") throw new Error(`${node.name}: place plot parts in a plot`)
   return children.flatMap((child) => (child[plotPartNode] ? (child.children ?? []) : [child]))
 }

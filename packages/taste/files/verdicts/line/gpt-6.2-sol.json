@@ -1,575 +1,887 @@
 {
   "block": "line",
-  "definition": "sha256:bed1be1f4ded46f94b0261002554af4aab443ecbc6fd4e67daaeee033619dd63",
-  "checklist": "sha256:5f4cfb88541d1b5cb4bea9844225ff768218d9fb283548a6e02864f1d34f8905",
+  "definition": "sha256:9d11fda52c14b83eba39fdafec24e9cc40ee023622b584a72b421e431872c8c4",
+  "checklist": "sha256:909dfc91fe643a621fb825ba695a75a0fd2627be07d6cad3f4ff5d2bd58d770c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The blue and gray traces each cover eight weekly positions, W1 to W8."
+        "evidence": "Both traces cover eight weekly positions."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "There are two series, a deep blue pilot line and a light gray control line."
+        "evidence": "Two traces appear, blue pilot and gray control."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "4.5 Pilot stores and 3.3 Control stores sit directly right of the W8 endpoints."
+        "evidence": "Each group name sits level with its W8 endpoint."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "Both groups show a trace through every week from W1 to W8, with no visible missing observation."
+        "answer": "n/a",
+        "evidence": "Both series show all eight weeks."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The blue rise at W4 and the gray dip at W6 are drawn without point symbols."
+        "evidence": "The blue and gray traces lack point dots."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "The blue and gray weekly traces are both solid."
+        "evidence": "The historical strokes are solid."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The subtitle describes conversion measured by week, with W4 marked as a pilot start event."
+        "answer": "n/a",
+        "evidence": "The series show observed conversion each week."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The W4 guide carries Pilot starts, and the +1.2 pts label sits beside the W8 bracket."
+        "evidence": "The start caption aligns with W4 and the names align with the two W8 ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Pilot stores and Control stores repeat the group names in the subtitle."
+        "evidence": "Both group labels use the subtitle's store terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The week ticks, the Pilot starts annotation and the W8 labels all read horizontally."
+        "evidence": "The ticks, start note and two group labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Pilot stores and Control stores are short and fit in full."
+        "answer": "n/a",
+        "evidence": "The two group names each have two words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart shows Pilot stores and Control stores as traces with endpoint labels."
+        "answer": "n/a",
+        "evidence": "The group names sit beside line ends."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The W1–W8 tick labels use sans-serif forms."
+        "answer": "n/a",
+        "evidence": "The source is an illustrative company dataset."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle establishes weeks and the title spells out points for the W and pts notation."
+        "answer": "n/a",
+        "evidence": "The chart communicates a general-audience store pilot result."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate ticks, dark endpoint names and the deep blue +1.2 pts label stand out against white."
+        "evidence": "Dark endpoint names and slate ticks stand against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The plot contains curves without bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No column is plotted."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The W8 bracket annotates an illustrative pilot comparison without IBCS notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The line plot has a narrative study header without IBCS notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart labels no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart presents illustrative store rates without IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The W8 rates are dark and +1.2 pts is deep blue against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold Pilot stores convert headline is above the plot."
+        "evidence": "A bold sentence above the plot describes the pilot lead."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline gives the 1.2-point lead that the W8 values of 4.5 and 3.3 show."
+        "evidence": "W8 values of 4.5 and 3.3 differ by the claimed 1.2 percentage points."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline beginning Pilot stores convert is 11 words."
+        "answer": "n/a",
+        "evidence": "The chart identifies an illustrative store pilot without an ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Pilot stores and the 1.2-point difference lead the headline."
+        "answer": "n/a",
+        "evidence": "The AirDesign pilot exhibit has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives conversion rate in percent, the pilot and control store groups and W1–W8."
+        "evidence": "The subtitle identifies conversion percent, the store cohorts and weeks 1–8."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The W1–W8 exhibit is a statistical line plot."
+        "answer": "n/a",
+        "evidence": "The exhibit plots store conversion over time."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle identify the store groups, conversion rate in percent and weeks W1–W8."
+        "answer": "n/a",
+        "evidence": "The header expresses an illustrative pilot finding without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark charcoal headline and slate subtitle have clear contrast on white."
+        "evidence": "Dark bold headline and slate subtitle are clear on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This is an AirDesign pilot exhibit without Urban Institute context."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the illustrative store conversion pilot dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The company pilot has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone store chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate attribution contrasts with white."
       }
     },
     "consulting": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The vivid blue and gray lines run across eight equally spaced week ticks."
+        "evidence": "W1 through W8 supply eight positions per series."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "One vivid blue pilot series and one cool gray control series are plotted."
+        "evidence": "Only the bright-blue pilot and gray control series are plotted."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "At the right margin the blue trace meets 4.5 Pilot stores and the gray trace meets 3.3 Control stores."
+        "evidence": "Pilot stores and Control stores are printed just right of their W8 ends."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "Every labeled week from W1 through W8 is traversed by both lines, with no visible missing week."
+        "answer": "n/a",
+        "evidence": "No missing week appears in either store history."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The blue line turns at W2, W3 and W4 without dots."
+        "evidence": "The series are plain connected strokes."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "The bright blue series and the lower gray series use unbroken strokes."
+        "evidence": "The blue and gray data strokes are solid."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The plotted percentages are weekly store conversion observations, and the W4 marker dates the pilot."
+        "answer": "n/a",
+        "evidence": "The metric reports measured weekly conversion."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Pilot starts text centers on the W4 guide and the blue +1.2 pts sits at the endpoint comparison."
+        "evidence": "The right-side group names line up with their endpoints and the start note sits over W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The endpoint names Pilot stores and Control stores match the two groups in the conversion subtitle."
+        "evidence": "The chart repeats pilot stores and control stores from the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The W1 and W8 ticks, scale numerals and 4.5 Pilot stores text read left to right."
+        "evidence": "The ticks and in-plot annotations read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Control stores fits comfortably to the right of the plot."
+        "answer": "n/a",
+        "evidence": "The labels for both store types are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The names on the right are attached to two weekly lines."
+        "answer": "n/a",
+        "evidence": "The exhibit uses time-series strokes without horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The gray week ticks and both store names are sans serif."
+        "answer": "n/a",
+        "evidence": "AirDesign is the source for this illustrative study."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headline supplies points for +1.2 pts, and by week explains the W ticks."
+        "answer": "n/a",
+        "evidence": "The plain-language exhibit reports a store pilot result."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy endpoint text, gray ticks and saturated blue comparison text are clearly visible on white."
+        "evidence": "Dark endpoint names and gray ticks stand out on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars carry outside labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data marks are lines."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The blue difference annotates a store pilot without IBCS scenario notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The lines belong to a finding-led pilot chart without IBCS scenario notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The plot shows zero and positive numbers."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart presents a pilot finding without IBCS reporting conventions."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark W8 numbers and saturated blue gap have a white backdrop."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent bold navy line above the subtitle gives the pilot conversion finding."
+        "evidence": "The bold top title names the Week 8 lead."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 1.2-point headline agrees with the blue bracket spanning 4.5 and 3.3."
+        "evidence": "The plotted terminal values of 4.5 and 3.3 support the 1.2-point lead."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Pilot stores convert through since the pilot takes 11 words."
+        "answer": "n/a",
+        "evidence": "The slide credits illustrative AirDesign data and has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The pilot conversion lead comes before the timing phrase since the pilot."
+        "answer": "n/a",
+        "evidence": "The pilot chart has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The gray subtitle specifies store conversion in percent for pilot and control stores over W1–W8."
+        "evidence": "The second line names the rate with its unit, both cohorts and the eight-week window."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The two lines show weekly store conversions as a statistical exhibit."
+        "answer": "n/a",
+        "evidence": "This is a time-series chart of conversion."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading identifies pilot and control stores, and the subtitle supplies the conversion percentage and W1–W8 interval."
+        "answer": "n/a",
+        "evidence": "The heading is a narrative store comparison without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and medium-dark gray subtitle both stand out against the white field."
+        "evidence": "The near-black title and dark gray subtitle stand against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source belongs to a company pilot exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution identifies the illustrative store conversion pilot dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer credits AirDesign's illustrative dataset."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The plot has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone pilot chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray source line stands out on white."
       }
     },
     "editorial": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The rust and warm gray paths both span the eight positions labeled W1–W8."
+        "evidence": "Rust and gray histories each run across eight weeks."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "There are two lines, rust for the pilot and gray for the control."
+        "evidence": "There are two series, one rust and one light gray."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "The rust path ends beside 4.5 Pilot stores and the gray path beside 3.3 Control stores."
+        "evidence": "Each name sits directly beside its right endpoint."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "The rust line and the gray line are present throughout all eight shown weeks."
+        "answer": "n/a",
+        "evidence": "No missing observation is indicated from W1 to W8."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The rust line's dip at W2 and upward turn at W3 have bare vertices."
+        "evidence": "Neither the rust nor gray line has weekly dots."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "Both the rust pilot series and warm gray control series use solid strokes."
+        "evidence": "Both observed series use solid strokes."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The warm-toned plot describes observed store conversion by week, with the pilot start called out at W4."
+        "answer": "n/a",
+        "evidence": "The rates are reported as weekly observations."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The rust +1.2 pts sits midway along the right-hand bracket, between the names aligned to each trace."
+        "evidence": "Each group is named at its trace end and Pilot starts is over the W4 guide."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The cream-backed subtitle and the line ends both call the groups pilot and control stores."
+        "evidence": "Both line names match the store groups in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The Pilot starts callout, W ticks and line-end text are all horizontal."
+        "evidence": "Every tick and annotation reads horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both store group names are brief and visible in full on the cream background."
+        "answer": "n/a",
+        "evidence": "Each store group is named with two words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The two store groups are labeled beside lines on the cream plot."
+        "answer": "n/a",
+        "evidence": "The store names label line endpoints."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The warm gray W1–W8 labels have sans-serif letterforms."
+        "answer": "n/a",
+        "evidence": "The chart cites an illustrative AirDesign dataset."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The rust pts shorthand corresponds to points in the headline, and W denotes week as described below it."
+        "answer": "n/a",
+        "evidence": "This is a narrative store pilot exhibit for general readers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray ticks, near-black names and rust +1.2 pts all stand out on cream."
+        "evidence": "Near-black group names and brown-gray week labels stand out on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There is no horizontal bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The history is drawn as curves."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The rust gap annotates a general store pilot without IBCS reporting notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart presents illustrative store results without IBCS scenarios."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All printed rates and the annotated gap are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The study is shown without IBCS reporting labels."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black terminal values and the dark rust gap are legible on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold near-black pilot conversion headline sits above the chart on cream."
+        "evidence": "The dark bold top sentence introduces the pilot finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline cites the 1.2-point pilot advantage shown by the 4.5 and 3.3 endpoints."
+        "evidence": "The 4.5 and 3.3 endpoints make the claimed lead exactly 1.2 percentage points."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The cream-backed headline has 11 words from Pilot through pilot."
+        "answer": "n/a",
+        "evidence": "The exhibit identifies a company pilot without an ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase names pilot stores and immediately gives their conversion advantage."
+        "answer": "n/a",
+        "evidence": "The slide has an illustrative AirDesign source without an ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies weekly store conversion rate for the two store groups and prints W1–W8 and percent."
+        "evidence": "The subtitle gives the rate and unit, the two store cohorts and weeks 1–8."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The rust and gray traces visualize conversion statistics over time."
+        "answer": "n/a",
+        "evidence": "The chart shows a statistical time series."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading identifies the pilot and control cohorts, percent conversion and the W1–W8 period."
+        "answer": "n/a",
+        "evidence": "The header describes a store study without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title text and brown-gray subtitle text contrast clearly with the warm cream background."
+        "evidence": "The near-black title and brown-gray subtitle sit on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is sourced to AirDesign without Urban Institute context."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the illustrative store conversion pilot dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer credits illustrative company data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The company pilot exhibit has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray attribution is clear on cream."
       }
     },
     "midnight": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The pale blue pilot trace and gray control trace both run from W1 through W8."
+        "evidence": "Each history represents W1 through W8."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "The midnight plot contains two series, periwinkle blue and gray."
+        "evidence": "There is one blue and one gray data trace."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "White 4.5 Pilot stores and 3.3 Control stores labels align with the two W8 ends."
+        "evidence": "The W8 endpoints are named at right."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "Both traces show values across the eight visible weeks without an evident omitted observation."
+        "answer": "n/a",
+        "evidence": "No missing week is shown."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The pale blue corner near W4 and gray corner near W6 have no dots or other point marks."
+        "evidence": "Weekly observations are drawn without dots."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "The pale blue and gray time-series strokes are solid against navy."
+        "evidence": "Both data strokes are solid."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The subtitle describes a weekly measured conversion rate, and the vertical W4 line marks the pilot event."
+        "answer": "n/a",
+        "evidence": "The chart shows measured weekly conversion."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The light blue +1.2 pts lies alongside its W8 bracket and the W4 guide sits under Pilot starts."
+        "evidence": "Each white group name aligns with its curve and the start note aligns with W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The white line-end labels say Pilot stores and Control stores, the same groups named in the subtitle."
+        "evidence": "The names repeat pilot and control stores from the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The pale week ticks and the white line-end names read horizontally."
+        "evidence": "The week ticks, group names and notes are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full Control stores name fits to the right of the lower line on the navy field."
+        "answer": "n/a",
+        "evidence": "Both group names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The navy plot carries two store series drawn as lines."
+        "answer": "n/a",
+        "evidence": "The plot has lines without bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The pale W1 through W8 labels are sans serif."
+        "answer": "n/a",
+        "evidence": "The source is an illustrative company pilot."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The +1.2 pts annotation echoes points in the headline and W8 follows the subtitle's week convention."
+        "answer": "n/a",
+        "evidence": "The slide states a general-audience store comparison."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White endpoint names and light blue and slate annotations are legible against the very dark navy ground."
+        "evidence": "White names and pale blue-gray ticks stand apart from navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar is drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical column is drawn."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The bracket is on a narrative pilot comparison without IBCS notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These store histories are shown without IBCS reporting scenarios."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative value is labelled."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This is an illustrative conversion study without IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The W8 rates are white and the difference is bright blue against navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white Pilot stores convert headline sits at the upper left of the navy exhibit."
+        "evidence": "The bold white headline names the pilot lead."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The +1.2 pts bracket on the right shows the same difference called out by the white headline."
+        "evidence": "The 4.5 and 3.3 rates confirm the 1.2-point W8 lead."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold white headline uses 11 words."
+        "answer": "n/a",
+        "evidence": "The company pilot chart has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Pilot stores convert 1.2 points more opens the headline."
+        "answer": "n/a",
+        "evidence": "This illustrative pilot carries no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slate subtitle specifies the store cohorts, conversion in percent and W1–W8."
+        "evidence": "The subtitle identifies weekly conversion percent, the cohorts and weeks 1–8."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The dark exhibit plots pilot and control measurements by week."
+        "answer": "n/a",
+        "evidence": "The slide charts weekly conversion."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header identifies the participating store groups, the percentage measure and the eight-week range."
+        "answer": "n/a",
+        "evidence": "The headline states a study finding without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline text and light slate subtitle text contrast with the dark navy slide."
+        "evidence": "White and pale blue-gray header text contrast against navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source is for an illustrative AirDesign pilot."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the store conversion pilot dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "AirDesign supplies illustrative data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "This standalone pilot chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale blue-gray attribution is readable on navy."
       }
     },
     "neutral": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The royal blue pilot trace and light gray control trace both span eight week positions."
+        "evidence": "Each store series spans eight week ticks."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "The royal blue pilot series and gray control series make two lines."
+        "evidence": "Only pilot and control histories appear."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "The right-hand labels name Pilot stores at 4.5 and Control stores at 3.3 beside their ends."
+        "evidence": "Each right-side group name lines up with its end."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "The visible traces cover W1, W2, W3, W4, W5, W6, W7 and W8 without an indicated missing value."
+        "answer": "n/a",
+        "evidence": "All W1–W8 periods appear in both histories."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The royal blue trace is bare at the W2 dip, W4 rise and W8 endpoint."
+        "evidence": "Neither weekly stroke carries dots."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "The blue and light gray series are solid throughout the white plot."
+        "evidence": "Both observed series are solid lines."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The measure is weekly conversion, with a separate Pilot starts guide at W4."
+        "answer": "n/a",
+        "evidence": "The rates are weekly measurements."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The blue +1.2 pts text aligns with the bracket between the two named endpoints."
+        "evidence": "The start note is over W4 and the right labels identify the closest endings."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Pilot stores and Control stores in the endpoint labels preserve the subtitle's wording."
+        "evidence": "The line labels repeat the two store group terms in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The gray tick labels and black store names are horizontal."
+        "evidence": "The axis and direct labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The short Pilot stores and Control stores labels both fit completely outside the plot."
+        "answer": "n/a",
+        "evidence": "The two store names are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The store names label blue and gray lines."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are plotted."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The W ticks and store names use sans-serif characters."
+        "answer": "n/a",
+        "evidence": "The source identifies an illustrative AirDesign dataset."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The heading spells out points and by week, which give context to pts and W1–W8."
+        "answer": "n/a",
+        "evidence": "The slide communicates a general store pilot finding."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Gray axis labels, black series names and royal blue comparison text contrast clearly on white."
+        "evidence": "The dark group names and gray ticks contrast with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The data marks are lines."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The plot uses no columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The blue bracket is on a company study without IBCS reporting notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The two time series are shown without IBCS reporting notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The rates and gap carry no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The pilot chart has no IBCS reporting scenario."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark endpoint numbers and saturated blue gap text stand out on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold near-black text above the subtitle gives the pilot result."
+        "evidence": "The bold text above the subtitle names the Week 8 result."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rise in the blue series ends at 4.5 versus 3.3, the 1.2-point difference in the headline."
+        "evidence": "4.5 minus 3.3 confirms the claimed 1.2-point lead at W8."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The dark headline about pilot stores and control is 11 words."
+        "answer": "n/a",
+        "evidence": "This AirDesign chart has no ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with the pilot stores' 1.2-point conversion advantage."
+        "answer": "n/a",
+        "evidence": "The company pilot has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The gray subtitle identifies the conversion percentage, the two store cohorts and the W1–W8 window."
+        "evidence": "The subtitle names the percent conversion rate, cohorts and weeks 1–8."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The white-background exhibit charts weekly conversions for two cohorts."
+        "answer": "n/a",
+        "evidence": "The figure is a line plot of conversion."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header gives pilot and control stores, conversion rate in percent and W1–W8."
+        "answer": "n/a",
+        "evidence": "The title reports an illustrative pilot without IBCS conventions."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark gray subtitle are clearly visible on white."
+        "evidence": "The near-black title and slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies an illustrative company dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the store conversion pilot dataset as illustrative."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer cites AirDesign's illustrative data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The standalone study has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no ONS designation on the company chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text is clear against white."
       }
     },
     "technical": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "The deep blue line and cool gray line each cover the eight weekly positions W1–W8."
+        "evidence": "Both traces run across the eight weeks shown."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "The pale blue-gray panel displays two traces, one deep blue and one gray."
+        "evidence": "Two series are drawn, deep blue and gray."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "4.5 Pilot stores and 3.3 Control stores are set immediately to the right of the last plotted week."
+        "evidence": "The pilot and control names align with their W8 endpoints."
       },
       "line-gaps": {
-        "answer": "yes",
-        "evidence": "Both traces pass each shown week from W1 through W8 with no visible missing observation."
+        "answer": "n/a",
+        "evidence": "No absent observation is indicated."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "The blue rise between W3 and W4 and the gray changes later in the series are rendered as plain strokes."
+        "evidence": "The weekly line vertices have no marker symbols."
       },
       "line-dashes": {
         "answer": "yes",
-        "evidence": "The deep blue and gray time-series paths contain no dashes or dots."
+        "evidence": "The data traces use continuous strokes."
       },
       "line-stepped": {
-        "answer": "yes",
-        "evidence": "The subtitle describes observed weekly conversion percentages, and the W4 guide flags the start event."
+        "answer": "n/a",
+        "evidence": "The reported conversion is an observed weekly rate."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The dark blue +1.2 pts sits beside the vertical comparison at W8, between the two named ends."
+        "evidence": "The W4 guide carries its own caption and both terminal names align to their traces."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Both endpoint labels preserve the subtitle's pilot and control store terms."
+        "evidence": "The direct labels use the subtitle's pilot and control store terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The scale numbers, W ticks and Pilot starts annotation all read left to right."
+        "evidence": "Chart ticks and direct labels all read left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Pilot stores and Control stores fit in full at the right margin of the blue-gray panel."
+        "answer": "n/a",
+        "evidence": "The two group names each fit as two words."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart uses directly labeled time-series traces for both store cohorts."
+        "answer": "n/a",
+        "evidence": "No bars appear beside category labels."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The blue-gray W1–W8 ticks are rendered in sans serif."
+        "answer": "n/a",
+        "evidence": "The exhibit credits illustrative company data."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headline says points and the subtitle says by week, providing expansions for pts and the W ticks."
+        "answer": "n/a",
+        "evidence": "The plot is a finding-led store comparison for general readers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate ticks, navy endpoint names and deep blue +1.2 pts text stand out on the pale blue-gray field."
+        "evidence": "Dark endpoint labels and slate ticks contrast with the pale blue field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bar is plotted."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No column is plotted."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The end gap is an annotation on a pilot exhibit without IBCS notation."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The store lines are presented without IBCS scenario notation."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The figure displays no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The narrative study has no IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 4.5 and 3.3 and deep blue gap are clear against pale blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The conversion finding is presented as a large bold navy line above the plot."
+        "evidence": "The bold upper sentence serves as the title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 4.5 and 3.3 endpoint values substantiate the headline's 1.2-point pilot advantage."
+        "evidence": "The two W8 labels differ by the stated 1.2 percentage points."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The navy headline beginning Pilot stores convert contains 11 words."
+        "answer": "n/a",
+        "evidence": "The illustrative pilot is shown without ONS designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Pilot stores and the size of their conversion advantage appear before the timing clause."
+        "answer": "n/a",
+        "evidence": "The AirDesign exhibit has no ONS designation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names store conversion rate in percent, the pilot and control cohorts and W1–W8."
+        "evidence": "The subtitle gives weekly conversion in percent, the cohorts and weeks 1–8."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The plot displays statistical measurements by week for two store cohorts."
+        "answer": "n/a",
+        "evidence": "The slide shows weekly store data."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle specify pilot and control stores, conversion percentage and the W1–W8 range."
+        "answer": "n/a",
+        "evidence": "The headline is a study conclusion without an IBCS reporting scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and slate subtitle have clear contrast on the pale blue-gray background."
+        "evidence": "A dark navy title and slate subtitle stand out on pale blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart is an illustrative AirDesign study."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer specifies the store conversion pilot dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The figure sources an illustrative company dataset."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS designation."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The standalone pilot chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate attribution is distinct on pale blue."
       }
     }
   }

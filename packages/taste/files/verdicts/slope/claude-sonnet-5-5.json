@@ -1,207 +1,231 @@
 {
   "block": "slope",
-  "definition": "sha256:eb269c9abd64ce7bef36a3f43812bc24737adaa59f631d9a08b72e5d85d499fe",
-  "checklist": "sha256:7a8c2dfc2fd7ea8e61c4bd956f46d015524fdceb2cc62fdfb91208b3ae6f28a0",
+  "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
+  "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each from a 2023 dot to a 2025 dot with no bend or midpoint."
+        "evidence": "Each of five lines joins only a 2023 and a 2025 value with nothing between."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Each line is named at its right end (App, Branch, Website, Chat, Phone); no key is used."
+        "evidence": "Each line is named at its right end (App, Branch, Website, Chat, Phone); no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App shows 62% and 81%, Branch 78% and 74%, and every other line also has both end values."
+        "evidence": "Values printed at both ends, e.g. App 62% to 81%, Branch 78% to 74%."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "Five lines: the two the headline names (App, Branch) are blue, the other three are light grey."
+        "evidence": "Five lines: App and Branch in blue, Website, Chat and Phone in light grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Both named lines share one blue, so colour does not carry direction; slope and the printed values show it."
+        "evidence": "Direction is readable from the slope itself and the printed start and end values; colour marks focus only."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Both ends are percent satisfied on one scale; the pixel step per point is the same on every line."
+        "evidence": "Both ends are % of customers satisfied on one scale (62 to 81 spans about 260 px, consistent with 78 to 74 and 48 to 69)."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars in this chart, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns in this chart."
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "A two-point slope, not an IBCS line chart; every point is an end value and the grey ones are muted."
+        "answer": "n/a",
+        "evidence": "Slope chart with end labels only, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive percentages."
+        "answer": "n/a",
+        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Labels are two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Grey-line labels slate (76,98,114) on white about 6.4:1; focus labels near-black about 14.4:1."
+        "evidence": "Dark and slate-grey labels on white pass 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the 2025 ends tie each line to App, Branch, Website, Chat or Phone."
+        "evidence": "Channel names sit beside each right-end dot; 2023 and 2025 head the columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels 'App' and 'Branch' match the headline's 'app' and 'branches'."
+        "evidence": "'Branch', 'App' etc. match the headline and 'by channel' in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are one short word."
+        "answer": "n/a",
+        "evidence": "Names are one word."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the right-end labels also start at one left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are used."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels measure 6.4:1 or higher against white."
+        "evidence": "Grey category names on white are about 5:1 or better."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Customers now rate the app above branches' at the top."
+        "evidence": "Bold title 'App satisfaction overtook branch satisfaction'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding: App ends at 81% against Branch at 74%."
+        "evidence": "App goes 62% to 81% and passes Branch 78% to 74%, as headlined."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key finding about the app above branches opens the title."
+        "evidence": "Key point 'App satisfaction overtook' comes first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Share of customers satisfied by channel, 2023 and 2025, %' gives measure, group and period; no geography is stated or implied."
+        "evidence": "Subtitle gives measure (share of customers satisfied), by channel, 2023 and 2025, %; no geography applies."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; subtitle still gives the measure, unit (%) and periods 2023 and 2025."
+        "evidence": "Customers by channel, share satisfied in %, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title near-black about 14.4:1; slate subtitle about 6.4:1."
+        "evidence": "Near-black title and slate subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'channel satisfaction survey' names the survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120 like title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text on white passes."
       }
     },
     "consulting": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each between one 2023 dot and one 2025 dot."
+        "evidence": "Each line joins only 2023 and 2025 values."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Every line has its name at the 2025 end; no key."
+        "evidence": "Names at right end of each line; no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App 62% and 81%, Branch 78% and 74%, and the grey lines also show both values."
+        "evidence": "Values at both ends of all five lines."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "With five lines, App and Branch are bright blue and the other three grey."
+        "evidence": "App and Branch in bright blue, three others grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The two blue lines share one colour; direction is read from the slope and printed values."
+        "evidence": "Slope and printed values show direction; colour only marks focus."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Both ends are percent satisfied on one scale; the line drops and rises match the numbers."
+        "evidence": "Both ends are % satisfied on one scale."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Two-point slope, not a line chart; labels are only end values, grey for the context lines."
+        "answer": "n/a",
+        "evidence": "Slope chart, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Grey labels (101,101,101) on white measure about 5.8:1; focus labels about 17:1."
+        "evidence": "Black and mid-grey labels on white pass."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the right ends tie labels to their lines."
+        "evidence": "Channel names beside right dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "App and Branch match the title's wording."
+        "evidence": "Names match headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are single short words."
+        "answer": "n/a",
+        "evidence": "One-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; the names share one left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -209,117 +233,141 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All labels are at least 5.8:1 on white."
+        "evidence": "Grey names on white about 5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top of the slide."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Customers now rate the app above branches' matches 81% against 74% in 2025."
+        "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The finding is the whole short title, led by customers and the app."
+        "evidence": "Opens with the claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives share of customers satisfied by channel, 2023 and 2025, with the % unit."
+        "evidence": "Subtitle has measure, channels, years, %."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measure, unit and periods are in the subtitle."
+        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title about 17:1; grey subtitle about 5.8:1."
+        "evidence": "Dark title, grey subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white passes."
       }
     },
     "editorial": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each joining a 2023 dot to a 2025 dot."
+        "evidence": "Each line joins only 2023 and 2025."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Each line is named at its 2025 end; no key."
+        "evidence": "Names at right ends; no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App 62% and 81%, Branch 78% and 74%, and all other lines print both end values too."
+        "evidence": "Values at both ends of every line."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "Five lines: App and Branch in rust, the other three in light grey."
+        "evidence": "App and Branch in rust, three others grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Rust is used for both focus lines regardless of direction; slope and values show it."
+        "evidence": "Slope and printed values show direction."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Percent satisfied at both ends on one scale."
+        "evidence": "Same % satisfied on one scale."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Two-point slope, not a line chart; only end values appear."
+        "answer": "n/a",
+        "evidence": "Slope chart, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey labels (107,93,82) on cream measure about 6.0:1; focus labels about 15.4:1."
+        "evidence": "Dark labels pass; grey-brown labels such as '66% Phone' on cream are about 4.5:1 or just above."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the 2025 ends tie each label to its line."
+        "evidence": "Channel names beside right dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "App and Branch match the headline."
+        "evidence": "Names match headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are one short word."
+        "answer": "n/a",
+        "evidence": "One-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; names share a left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -327,117 +375,141 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All labels are at least 6.0:1 on cream."
+        "evidence": "Grey-brown channel names on cream about 4.5:1 or better, bold numbers stronger."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states App 81% above Branch 74% as the lines show."
+        "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The whole short headline is the finding."
+        "evidence": "Opens with the claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure, channels, the years 2023 and 2025 and the % unit."
+        "evidence": "Subtitle has measure, channels, years, %."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measure, unit and periods are given."
+        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15.4:1; subtitle about 6.0:1."
+        "evidence": "Near-black title, warm grey subtitle on cream pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5:1."
       }
     },
     "midnight": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each from one 2023 dot to one 2025 dot."
+        "evidence": "Each line joins only 2023 and 2025."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Every line is named at its 2025 end; no key."
+        "evidence": "Names at right ends; no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App 62% and 81%, Branch 78% and 74%, with both ends printed on the grey lines too."
+        "evidence": "Values at both ends of every line."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "Five lines: App and Branch bright blue, the rest muted grey on the navy slide."
+        "evidence": "App and Branch in light blue, three others dim grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Both focus lines are the same blue; direction is readable from slope and printed values."
+        "evidence": "Slope and printed values show direction."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Percent satisfied at both ends on one shared scale."
+        "evidence": "Same % satisfied on one scale."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Two-point slope, not a line chart; only end values appear."
+        "answer": "n/a",
+        "evidence": "Slope chart, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Grey labels (154,166,186) on navy (14,22,38) about 7.4:1; focus labels about 16.7:1."
+        "evidence": "White and light grey-blue labels on navy pass."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the 2025 ends tie labels to their lines."
+        "evidence": "Channel names beside right dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "App and Branch match the title's words."
+        "evidence": "Names match headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are one short word."
+        "answer": "n/a",
+        "evidence": "One-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; names share a left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -445,117 +517,141 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All labels are at least 7.4:1 on navy."
+        "evidence": "Light grey names on navy well above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white title at the top."
+        "evidence": "White bold title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title matches the exhibit: App ends above Branch."
+        "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The finding is the whole short title."
+        "evidence": "Opens with the claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, channels, 2023 and 2025 and the % unit."
+        "evidence": "Subtitle has measure, channels, years, %."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measure, unit and periods are named."
+        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title about 16.7:1; subtitle about 7.4:1."
+        "evidence": "White title, light grey-blue subtitle on navy pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey on navy passes."
       }
     },
     "neutral": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each joining a 2023 dot to a 2025 dot."
+        "evidence": "Each line joins only 2023 and 2025."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Each line is named at its 2025 end; no key."
+        "evidence": "Names at right ends; no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App 62% and 81%, Branch 78% and 74%; the grey lines also print both ends."
+        "evidence": "Values at both ends of every line."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "Five lines: App and Branch royal blue, the other three light grey."
+        "evidence": "App and Branch in blue, three others grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The two blue lines share a colour; direction comes from slope and printed values."
+        "evidence": "Slope and printed values show direction."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Both ends are percent satisfied on one scale."
+        "evidence": "Same % satisfied on one scale."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Two-point slope, not a line chart; only end values appear."
+        "answer": "n/a",
+        "evidence": "Slope chart, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Grey labels (95,100,107) on white about 6.0:1; focus labels about 17.6:1."
+        "evidence": "Dark and mid-grey labels on white pass."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the right ends tie labels to lines."
+        "evidence": "Channel names beside right dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "App and Branch match the title."
+        "evidence": "Names match headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are one short word."
+        "answer": "n/a",
+        "evidence": "One-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; names share a left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -563,117 +659,141 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All labels are at least 6.0:1 on white."
+        "evidence": "Grey names on white about 5:1 or better."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states what the lines show: App now above Branch."
+        "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The finding is the whole short title."
+        "evidence": "Opens with the claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, channels, the years and the % unit."
+        "evidence": "Subtitle has measure, channels, years, %."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measure, unit and periods are named."
+        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 17.6:1; subtitle about 6.0:1."
+        "evidence": "Black title, grey subtitle on white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white passes."
       }
     },
     "technical": {
       "slope-two-values": {
         "answer": "yes",
-        "evidence": "Five straight lines, each between one 2023 dot and one 2025 dot."
+        "evidence": "Each line joins only 2023 and 2025."
       },
       "slope-named-lines": {
         "answer": "yes",
-        "evidence": "Every line is named at its 2025 end; no key."
+        "evidence": "Names at right ends; no key."
       },
       "slope-values-at-ends": {
         "answer": "yes",
-        "evidence": "App 62% and 81%, Branch 78% and 74%; other lines print both ends too."
+        "evidence": "Values at both ends of every line."
       },
       "slope-focus": {
         "answer": "yes",
-        "evidence": "Five lines: App and Branch deep blue, the others light grey."
+        "evidence": "App and Branch in navy, three others light grey."
       },
       "slope-direction-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Both focus lines share one blue; direction is read from slope and numbers."
+        "evidence": "Slope and printed values show direction."
       },
       "slope-same-unit": {
         "answer": "yes",
-        "evidence": "Percent satisfied at both ends on one scale."
+        "evidence": "Same % satisfied on one scale."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
+        "answer": "n/a",
+        "evidence": "No variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Two-point slope, not a line chart; only end values appear."
+        "answer": "n/a",
+        "evidence": "Slope chart, not a multi-point line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Whole percentages of two digits."
+        "evidence": "Two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Slate labels (70,85,110) on pale (248,250,255) about 7.2:1; focus labels darker."
+        "evidence": "Dark and slate labels on near-white pass."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names at the 2025 ends tie labels to lines."
+        "evidence": "Channel names beside right dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "App and Branch match the title."
+        "evidence": "Names match headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are one short word."
+        "answer": "n/a",
+        "evidence": "One-word names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; names share a left edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -681,39 +801,63 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All labels are at least 7.2:1 on the pale background."
+        "evidence": "Slate names on near-white well above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top."
+        "evidence": "Bold title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the exhibit shows."
+        "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words."
+        "evidence": "5 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The finding is the whole short title."
+        "evidence": "Opens with the claim."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, channels, the years and the % unit."
+        "evidence": "Subtitle has measure, channels, years, %."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; measure, unit and periods are named."
+        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title about 15.9:1; slate subtitle about 7.2:1."
+        "evidence": "Dark title, slate subtitle on near-white pass."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names channel satisfaction survey."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "AirDesign named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white passes."
       }
     }
   }

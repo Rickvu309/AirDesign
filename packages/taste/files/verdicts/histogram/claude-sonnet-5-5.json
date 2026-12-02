@@ -1,743 +1,887 @@
 {
   "block": "histogram",
-  "definition": "sha256:18d640c169671c46a352ec1cd89822b612e6ed121a387854534ff20bbd8217fd",
-  "checklist": "sha256:771d132b339f6611ac8e6f71183936280e7f90ab2d0185d0b71627f3904bec46",
+  "definition": "sha256:a68eac084e9ce8de83094f3a781bf718d0d9cc1fa2d5cd26bfacc5cfcc1ff248",
+  "checklist": "sha256:0d4053c4eb59a967b0432d81dc35a371229cd72195a149c4b65d60ac2c9d98c6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Nine columns each about 140px wide on a 186px pitch, edges 0,2,4...14 then an open last bin named 16+."
+        "evidence": "Nine columns each about 140 px wide with 2-week edges 0,2,...,16+; only the last bin is open and named 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "Gaps are about 46px against columns of 140px, so the grey and blue columns read as one stepped outline."
+        "evidence": "Gaps are about 46 px against 140 px columns, a third of the column width, so the outline reads as one shape."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Edge numbers 0 to 16+ sit in the gaps between columns, and one axis title reads Weeks from first notice to payment."
+        "evidence": "Bin edges 0 to 16+ sit between columns and the axis title Weeks from first notice to payment names measure and unit once."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "All columns rise from one baseline at 0 and heights are proportional (24% is about 442px, 4% about 74px), with a % label on every column."
+        "evidence": "All columns rise from one baseline at zero and the share is printed above each column."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "A single row of nine columns for one group of claims, nothing stacked or overlaid."
+        "evidence": "One set of nine columns summing to 100 percent, nothing stacked."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "Only the three columns from 12 weeks on (6%, 4%, 4%) are blue; the other six are one light grey."
+        "evidence": "Only the 12-14, 14-16 and 16+ tail columns are blue; the other six are one light grey."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "Headline and bars describe where most claims fall and the long right tail past twelve weeks, with no ranking of named items."
+        "evidence": "Title is about the tail of the shape, 14 percent (6+4+4) at 12 weeks or more, not a ranking of named items."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars and not an IBCS exhibit."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Every positive percentage sits just above the top of its column and nothing is negative."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; the labels do sit above their positive columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is drawn, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There is no line chart here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear; all labels are plain positive percentages."
+        "answer": "n/a",
+        "evidence": "No negative values."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are whole percentages of one or two digits (9%, 24%, 4%)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; labels are two digits at most anyway."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black percentage labels on a white slide, far above 4.5:1; bold on the blue-bin labels."
+        "evidence": "Near-black percentage labels on white; the bold blue-tail labels are also dark on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis title Weeks from first notice to payment names what the bins measure and the subtitle names the share of home insurance claims."
+        "evidence": "Axis title says what the bins measure; percentages sit on their columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis says weeks and payment, and the headline and subtitle use the same words (weeks, paid, claims)."
+        "evidence": "Weeks and claims wording is the same in title, subtitle and axis."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Tick numbers, axis title and value labels are all set horizontally."
+        "evidence": "All tick, value and axis text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Bin labels are short numbers (0, 2, 16+); no long category names are present."
+        "answer": "n/a",
+        "evidence": "Categories are short numeric bin edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with side labels, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Columns are vertical; no horizontal-bar category labels."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a clean sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; type is sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation in the labels; only 16+ for the open bin and the conventional FY26 in the subtitle."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; only FY26."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate-grey tick numbers and axis title on white look around 5:1 or better and stay clearly legible."
+        "evidence": "Slate tick and axis text on white above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline Most claims are paid within eight weeks, but one in seven takes over twelve sits above the chart."
+        "evidence": "Bold title 14% of claims take 12 weeks or more to pay at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline matches the bars: 9+24+21+14 is 68% by week 8, and 6+4+4 is 14%, one in seven, past week 12."
+        "evidence": "The three blue columns 6+4+4 add to 14 percent, exactly what the title states."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; headline is 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the key point, Most claims are paid within eight weeks."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the title begins with the 14 percent figure."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (share of home insurance claims paid, %) and the period FY26; no place is named but none is clearly needed."
+        "evidence": "Subtitle Share of home insurance claims paid in FY26, % gives measure, unit and period; no geography to add."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Headline plus subtitle name the subject (home insurance claims), the measure with unit (share, %) and the period (FY26)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold headline and slate subtitle on white are both comfortably above the AA ratios."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: AirDesign, home insurance claim payment times, FY26 names the dataset and year."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; AirDesign is named anyway."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; source is below the axis title anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; source is left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white about 6:1."
       }
     },
     "consulting": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Nine same-width columns (about 140px each), ticks every 2 weeks, last bin open and labelled 16+."
+        "evidence": "Nine equal columns about 140 px wide, 2-week edges, last bin open and named 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The 46px gaps are about a third of the 140px columns, so the cool-grey and royal-blue columns form one outline."
+        "evidence": "Gaps about 46 px versus 140 px columns, clearly narrower."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Numbers 0 to 16+ mark the edges between columns and the single axis title says Weeks from first notice to payment."
+        "evidence": "Edges 0 to 16+ labelled under the gaps; axis title Weeks from first notice to payment appears once."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "Columns all start on the same thin baseline at zero, scaled proportionally, with % printed above each."
+        "evidence": "Columns all stand on one zero baseline, shares printed on top."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "Only one set of nine columns; no second group stacked or overlaid."
+        "evidence": "One distribution of nine columns, no stacking."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The 12-14, 14-16 and 16+ columns are the only bright royal blue; the other six are one pale grey."
+        "evidence": "Only the last three columns are bright blue; the rest are one grey."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The slide is about where claims cluster (2 to 6 weeks) and the tail beyond twelve, not about named items."
+        "evidence": "Message is the share in the tail, 6+4+4 = 14 percent, about shape not ranked items."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Each label (24%, 21%, 14% and so on) is placed above its column top; no negatives exist."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; labels sit above the columns anyway."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks are shown, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive percentages; there is nothing negative to format."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole-number percentages with at most two digits."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on the white slide, high contrast, with the last three in bold."
+        "evidence": "Near-black labels on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The axis title names weeks from first notice to payment and the subtitle names the share of home insurance claims."
+        "evidence": "Axis title and bin edges make every label's target clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same plain words in axis, subtitle and headline: weeks, claims, paid."
+        "evidence": "Same weeks and claims wording throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All tick, axis and value text runs horizontally."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short numeric bin edges and 16+ are used."
+        "answer": "n/a",
+        "evidence": "Only short numeric edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with category labels here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns only."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated to fit; 16+ and FY26 are standard shorthand."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey tick numbers and axis title on white read at roughly 5.5:1 and are easy to read."
+        "evidence": "Grey tick text on white about 5.7:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold dark headline across the top left names the chart finding."
+        "evidence": "Bold navy title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Most claims within eight weeks (68% in the first four columns) and one in seven over twelve (6+4+4=14%) are both visible."
+        "evidence": "Blue tail columns sum to 14 percent, matching the title."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Fourteen words in the headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The main point, most claims paid within eight weeks, comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states the measure (share of home insurance claims paid, %) and the year FY26; geography is not named and is not obviously required."
+        "evidence": "Subtitle gives measure, unit and FY26."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title and subtitle together give subject (home insurance claims), measure and unit (share, %) and period (FY26)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and grey subtitle on white both clear AA."
+        "evidence": "Dark navy title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown anyway."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names home insurance claim payment times dataset, FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1."
       }
     },
     "editorial": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "All nine columns share one width (about 140px); the final open bin is named 16+."
+        "evidence": "Nine columns of equal width, 2-week bins, final bin named 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "Gaps of about 46px are far narrower than the 140px warm-grey and rust columns, so the outline reads as one shape."
+        "evidence": "About 46 px gaps against 140 px columns."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Edge values 0 to 16+ sit between the columns, and Weeks from first notice to payment is written once under the axis."
+        "evidence": "Edge labels 0 to 16+ and one axis title Weeks from first notice to payment."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "Every column grows from the same baseline at zero in proportion to its share, with the percentage printed above."
+        "evidence": "Columns start at a common zero baseline with percentages above."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "One group of nine columns; no second series."
+        "evidence": "Single set of columns, nothing stacked."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "Only the last three columns (6%, 4%, 4%) are rust orange-brown; the rest share a single warm grey."
+        "evidence": "Last three columns rust, all others one warm grey."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The message is the peak at 2 to 4 weeks and the tail past twelve weeks, which is about shape, not named items."
+        "evidence": "Title states the tail share, 14 percent, a shape claim."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Percentages stand above their column tops and nothing falls below zero."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; labels sit above columns anyway."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is used, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values exist on the slide."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Only whole-number percentages such as 9%, 24% and 4%."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on the cream background, strong contrast."
+        "evidence": "Near-black labels on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis title and subtitle together say these are weeks to payment and the share of home insurance claims."
+        "evidence": "Axis title and edges clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Words weeks, paid and claims are the same across axis, subtitle and headline."
+        "evidence": "Same weeks and claims wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including ticks and axis title, is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short bin numbers are used."
+        "answer": "n/a",
+        "evidence": "Short numeric edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with side labels, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns only."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No made-up abbreviation; just 16+ and the usual FY26."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm mid-grey tick numbers and axis title on cream are around 5:1 and legible."
+        "evidence": "Grey ticks on cream about 5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black headline sits above the chart."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline is borne out by the bars: first four columns total 68%, the rust tail totals 14%."
+        "evidence": "Rust columns total 14 percent, as titled."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline counts 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It begins with Most claims are paid within eight weeks, the key information."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (share of claims paid, %) and FY26; no region is given but none is clearly called for."
+        "evidence": "Subtitle gives measure, unit, FY26."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject (home insurance claims), measure and unit (share, %), and period (FY26) are all readable from title and subtitle."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and warm grey subtitle on cream both exceed AA."
+        "evidence": "Near-black title, grey subtitle on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names home insurance claim payment times, FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on cream about 5:1."
       }
     },
     "midnight": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Nine columns of identical width (about 140px) with 2-week edges and an open last bin labelled 16+."
+        "evidence": "Nine equal columns, last bin open and named 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "Gaps near 46px versus 140px columns, so the slate and periwinkle columns read as one outline on the dark slide."
+        "evidence": "About 46 px gaps versus 140 px dark-grey columns."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Edge numbers 0 to 16+ between the columns and one axis title Weeks from first notice to payment."
+        "evidence": "Edge labels 0 to 16+ and one axis title for measure and unit."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "Columns share a baseline at zero, heights scale with the value (24% tallest, 4% shortest), percentage printed over each."
+        "evidence": "Columns share a zero baseline; shares printed above."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "One distribution of nine columns, no second series."
+        "evidence": "One distribution only."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "Only the 12-14, 14-16 and 16+ columns are light periwinkle blue; the other six are one dark slate grey."
+        "evidence": "Last three columns light blue, the rest one dark slate."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "Message is the cluster at 2 to 6 weeks and the tail past twelve, about the shape of the values."
+        "evidence": "Title is about the tail, 14 percent at 12 weeks or more."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "White percentage labels are above each column end; there are no negative values."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; labels above columns anyway."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark appears, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart exists on this slide."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive, so no negative format is needed."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole-number percentages, one or two digits."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on the near-black navy background, very high contrast."
+        "evidence": "White labels on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis title and subtitle name the measure: weeks from first notice to payment and share of home insurance claims."
+        "evidence": "Axis title and edges clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Weeks, paid and claims recur in axis, subtitle and headline."
+        "evidence": "Same weeks and claims wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; bin labels are short numbers."
+        "answer": "n/a",
+        "evidence": "Short numeric edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with category labels, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns only."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 16+ and FY26; nothing coined to make a label fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue tick numbers and axis title on dark navy are roughly 7:1."
+        "evidence": "Light grey-blue ticks on navy above 7:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold headline sits above the chart on the dark background."
+        "evidence": "White bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "It states what the bars show: most claims in the first four columns, one in seven in the blue tail."
+        "evidence": "Light-blue columns 6+4+4 = 14 percent as titled."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the key point, Most claims are paid within eight weeks."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (share of home insurance claims paid, %) and period FY26; geography is not stated but not clearly needed."
+        "evidence": "Subtitle gives measure, unit, FY26."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject, measure with unit and fiscal period are all present in title and subtitle."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and soft grey-blue subtitle on near-black are well above AA."
+        "evidence": "White title and light grey subtitle on dark navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names claim payment times dataset, FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy above 7:1."
       }
     },
     "neutral": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Nine equal-width columns with 2-week steps; only the last bin is open and is named 16+."
+        "evidence": "Nine equal columns, 2-week bins, last open bin 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "About 46px gaps against 140px columns keep the light grey and mid-blue columns reading as one outline."
+        "evidence": "Gaps about 46 px against 140 px columns."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Bin edges 0 through 16+ sit under the gaps, and the measure and unit are named once as Weeks from first notice to payment."
+        "evidence": "Edge labels and a single axis title with unit."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "Columns share one zero baseline and their heights track the values, each topped with its percentage."
+        "evidence": "Common zero baseline, percentages on columns."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "A single series of nine columns; nothing stacked."
+        "evidence": "One set of columns."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "Just the final three columns (6%, 4%, 4%) are mid-blue; all others are the same light grey."
+        "evidence": "Last three columns blue, others one light grey."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The point is the clustering of claims and the long tail past twelve weeks, not any named item."
+        "evidence": "Title states tail share of 14 percent."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars on the slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive values are all printed above their column ends; no negatives."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; labels above columns anyway."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is drawn, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart appears here."
+        "answer": "n/a",
+        "evidence": "No line."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear in the labels."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are whole percentages, never more than two digits."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on the white slide, strong contrast."
+        "evidence": "Near-black labels on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Axis title says Weeks from first notice to payment and subtitle says share of home insurance claims paid."
+        "evidence": "Axis title and edges clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis, subtitle and headline all say weeks, claims and paid."
+        "evidence": "Same wording throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Bin labels are short numbers; no long names."
+        "answer": "n/a",
+        "evidence": "Short numeric edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with category labels, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns only."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text uses a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No coined abbreviation; 16+ and FY26 are conventional."
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey tick numbers and axis title on white are roughly 5.5:1 and clearly readable."
+        "evidence": "Grey ticks on white about 5.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black headline stands above the chart."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline claim (most within eight weeks, one in seven beyond twelve) matches the 68% and 14% in the bars."
+        "evidence": "Blue columns add to 14 percent."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key finding about most claims being paid within eight weeks opens the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure and unit (share of claims paid, %) and period FY26; no location listed, none obviously required."
+        "evidence": "Subtitle gives measure, unit, FY26."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Home insurance claims, share in %, and FY26 are identifiable from the heading text."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and grey subtitle on white clear AA."
+        "evidence": "Near-black title, grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names claim payment times, FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.5:1."
       }
     },
     "technical": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Nine columns of equal width (about 140px each) in 2-week steps with a named open end, 16+."
+        "evidence": "Nine equal columns, last bin named 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The roughly 46px gaps are well under the 140px column width, so the blue-grey and navy columns read as one outline."
+        "evidence": "Gaps about 46 px against 140 px columns."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Edges 0 to 16+ are labelled in the gaps between columns and Weeks from first notice to payment is written once as the measure."
+        "evidence": "Edge labels 0 to 16+, one axis title with unit."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "Columns begin at one zero line and heights are proportional; each shows its percentage above."
+        "evidence": "Zero baseline with percentages above."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "Only one distribution of nine columns is shown."
+        "evidence": "One distribution."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The last three columns are the only deep navy-blue ones; the other six are one pale blue-grey."
+        "evidence": "Last three columns navy, others one blue-grey."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The slide speaks about where most claims fall and the tail beyond twelve weeks, a statement about shape."
+        "evidence": "Title is the tail share, 14 percent."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Each percentage sits above its column top and none is negative."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit; labels above columns anyway."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is used here."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present."
+        "answer": "n/a",
+        "evidence": "No line."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percentages of one or two digits."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit labels."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels over the pale blue-white background."
+        "evidence": "Near-black labels on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The axis title and the subtitle make clear the bins are weeks to payment and the values are share of home insurance claims."
+        "evidence": "Axis title and edges clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Weeks, claims and paid are used consistently in axis, subtitle and headline."
+        "evidence": "Same wording throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All tick, axis and value text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short numeric edges are used."
+        "answer": "n/a",
+        "evidence": "Short numeric edges."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with side labels, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns only."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing invented; 16+ and FY26 only."
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense; only FY26."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate-blue tick numbers and axis title on the pale background are about 6:1."
+        "evidence": "Slate ticks on near-white above 7:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy headline leads the slide."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline lines up with the bars: the first four columns sum to 68% and the navy tail to 14%."
+        "evidence": "Navy columns add to 14 percent."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 14 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 11 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the key message, Most claims are paid within eight weeks."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (share of home insurance claims paid, %) and FY26; no geography, none clearly required."
+        "evidence": "Subtitle gives measure, unit, FY26."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title and subtitle give subject, measure with unit and the fiscal year."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate subtitle on near-white pass AA."
+        "evidence": "Near-black title, slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names claim payment times, FY26."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1."
       }
     }
   }

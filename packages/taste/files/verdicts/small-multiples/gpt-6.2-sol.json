@@ -1,0 +1,792 @@
+{
+  "block": "small-multiples",
+  "definition": "sha256:1c2afe503f490d5643f0d857ecf443189b6d2ca01cb28165627e5572a0422eb2",
+  "checklist": "sha256:83ba29e1550df388a9462f6826b4f3f0cd759989f471bf532177efcecc2d4249",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "Six equal-sized panels use line charts for the share of orders placed online."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "All panels use 2016–2025 and the same 0%, 20%, 40%, 60% heights."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "Two rows of three make six panels."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "Reading across rows, the blue 2025 endpoint drops from London through South East, Midlands, Wales, Scotland and North."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "Each chart has its own regional heading, including London and North."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "Percentage ticks appear once at left per row and dates are on the bottom row only."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Blue denotes the named region and grey denotes its peers throughout."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "Each panel repeats the other five regional trajectories in grey."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "All six panels are simple line plots."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The title describes rising share within every region and North’s relative position across the period."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is above its panel and the blue line singles out that region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online orders in the headline matches orders placed online in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Panel names and date and percent labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The longest displayed region name, South East, is just two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The UK data are identified as an AirDesign illustration."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure communicates a general-audience retail finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark region names and blue-grey ticks are on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold online-orders finding heads all six charts."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "All highlighted lines end above their starts and the North line stays below the others."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The source credits an illustrative AirDesign chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives percent of all orders placed online, UK region and 2016–2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a grid of statistical plots."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "This is a finding-led regional retail comparison."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and blue-grey subtitle contrast against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart credits AirDesign’s illustrative dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names AirDesign’s UK retail orders by region and channel for 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The UK-labelled data are illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS exhibit is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The credits name an AirDesign illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey attribution is legible against white."
+      }
+    },
+    "consulting": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "The six matching panel rectangles all show online-order shares as lines."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "Each panel shares the 2016–2025 interval and grid at 0%, 20%, 40%, and 60%."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "There are six plots in the grid."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "The focal 2025 endpoints descend from London at upper left to North at lower right."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "London, South East, Midlands, Wales, Scotland and North head their own plots."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "The value ticks are confined to the leftmost panel in each row and time ticks to the last row."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Bright blue consistently marks the region named in the panel, with grey lines for the rest."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "The peer data appear behind the blue line in every plot."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "The panels use simple line charts of annual percentages."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The headline talks about the direction of each trend and identifies North’s rank without an exact one-date comparison."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each panel title is adjacent to its plot and there is one bright blue target line per panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle's orders placed online is the headline’s online orders."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The region names, years and percentages are all level."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The region names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are present."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The UK figures are an AirDesign illustration."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The retail trend is described in general-audience language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue region names and grey ticks contrast against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold sentence above the panels reports the online-share trend."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "All six region highlights end higher, and North tracks below the other grey lines."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS identification on the figure."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "AirDesign credits the chart as an illustration."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the percent measure, regional coverage in the UK and the years."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The figure shows retail time series."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit lacks IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and grey subtitle appear on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source identifies an illustrative AirDesign dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer cites UK retail orders by region and channel, 2016–2025, from AirDesign."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The underlying data are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS layout context is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart is attributed to AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The darker grey source text stands out on white."
+      }
+    },
+    "editorial": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "The six line plots have matching panel sizes and all measure the online share of orders."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "The 0%–60% grids match and all plots run from 2016 through 2025."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "The display contains six panels."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "By row, the rust 2025 endpoint falls from London first to North last."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "Each plot has a named regional title directly above it."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure once, value ticks are only at left per row, and dates appear below the bottom row."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Rust means the named region and grey means peer context in all six plots."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "The same set of regional curves recurs in each panel, with the peers in grey."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "Each panel is a line chart with one focal curve."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The message describes each region moving upward and North remaining last across the series."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A single rust curve sits in each named region's panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Orders placed online in the subtitle is the same measure described in the headline as online orders."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Regional titles, dates and shares read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The regional titles are all compact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chart has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The UK retail dataset is illustrative AirDesign data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a general-audience retail finding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark titles and brown-grey ticks sit on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold online-order share headline spans the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every region’s highlighted line rises overall and the North’s rust line finishes lowest."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no visible ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The footer identifies an AirDesign illustration."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies online share, UK region and the 2016 to 2025 period."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit has statistical charts only."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The plot is a regional time series comparison without IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the dark title and brown-grey subtitle contrast against cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "AirDesign is named as the illustrative data provider."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names AirDesign’s UK retail orders by region and channel, 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The named source is illustrative data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit does not identify itself as ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has AirDesign attribution."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-grey source note stands out against cream."
+      }
+    },
+    "midnight": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "Six line charts of online share occupy matching panel dimensions."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "The plots use the same 2016–2025 span and common 0% to 60% value grid."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "The layout is two rows of three panels."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "The 2025 highlight endpoints descend in reading order, with London first and North last."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "A regional heading appears above each panel."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "Only the left column has percent ticks and only the bottom row has year ticks."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Light blue always shows the named region and grey always provides peer context."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "The blue trend is placed against the other five curves in every panel."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "All panels use the same simple line form."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The headline describes overall growth in each region and persistence of North’s lower position."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The six bright panel headings each identify the single blue line in their panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle defines online orders as the share of orders placed online."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names and both kinds of values are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The chart uses short region names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Each panel is a line chart."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The UK data are attributed to AirDesign and marked illustrative."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The finding is accessible consumer-retail language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White panel titles and light slate tick text contrast with navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title is set in bold white above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "All six highlighted lines end above their starting points and North remains the bottom trace."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart has no visible ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "AirDesign is identified as the illustrative source."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The supporting line specifies online share, UK region and 2016 to 2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a grid of statistical charts."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The chart has no IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and slate subtitle are on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart credits an illustrative AirDesign dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirDesign’s UK retail orders by region and channel, 2016–2025, are specified."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The UK retail orders are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS identification is provided."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "This multi-panel chart credits AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The pale source text contrasts with navy."
+      }
+    },
+    "neutral": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "The six equal-sized line plots all show the online share of orders."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "The value grids align to 0%, 20%, 40% and 60% with 2016–2025 across all panels."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "Six panels appear."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "The 2025 highlighted endpoints descend through London, South East, Midlands, Wales, Scotland and North."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "Every panel has a region printed above it as its title."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "A single percent scale is printed at the left of each row and years appear only below the lower row."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Blue is always the current panel’s region and grey is the comparison context."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "Each blue line is accompanied by the other five regional lines."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "Each panel is a simple line chart."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The message describes the rise within regions and North’s relative place over time."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The regional headings sit immediately above their plots, each with one blue series."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline’s online orders are the orders placed online identified in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All six regional names are compact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The data marks are lines."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source identifies illustrative AirDesign retail data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The online share terminology is general-audience."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region labels and axis ticks are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold finding is positioned above the six panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The six highlighted lines all advance, and North is lowest."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no visible ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The source says AirDesign and illustrative."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure as % of all orders, UK regional coverage and 2016 to 2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a statistical series exhibit."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title is a retail trend rather than an IBCS identification."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both header lines are dark on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source credits an AirDesign illustration."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit names UK retail orders by region and channel, 2016–2025, from AirDesign."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS context is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit credits AirDesign."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark grey source line is on white."
+      }
+    },
+    "technical": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "Each matching panel is a line plot of percent of all orders placed online."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "Each panel shares 2016–2025 and the 0%, 20%, 40%, 60% grid."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "The six plots fit into a 2-by-3 layout."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "Across the two rows, the highlighted 2025 values consistently descend from London to North."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "London, South East, Midlands, Wales, Scotland and North are each a direct panel title."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure once, y ticks appear at left per row, and x ticks are at the bottom only."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "Navy consistently denotes the named subject and grey denotes peer regions."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "The other regions are reproduced as grey lines in each panel."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "Every panel is a line plot with the same single emphasis."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The headline summarizes a rise within each region, with North still lowest across the trajectories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each region name sits above its panel, whose target is the single navy curve."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online orders and orders placed online refer to the same percent share."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The region names, years and percentages are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All panel category names are brief."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The UK source data are illustrative AirDesign data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The retail finding is presented in general-audience language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings and slate ticks contrast against pale blue-grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold online-share finding is placed above the panels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Each focal line has increased and the North panel’s focal line remains lowest."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no visible ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart credits illustrative AirDesign data."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle provides share of all orders, the UK region coverage and 2016 to 2025."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The figure contains statistical line plots."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The regional retail presentation has no IBCS framing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate header text sits on pale blue-grey."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source identifies an illustrative AirDesign dataset."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirDesign’s UK retail orders by region and channel are identified with the years 2016–2025."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The UK dataset is marked illustrative."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no visible ONS identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The figure is an AirDesign illustration."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate attribution stands out on the pale background."
+      }
+    }
+  }
+}

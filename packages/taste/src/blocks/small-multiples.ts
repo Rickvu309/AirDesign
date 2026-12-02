@@ -2,7 +2,7 @@ import { BlockPropertyError, names, type Series, series, text, keysOf, counts } 
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
-import { chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
+import { axisTicks, chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -45,22 +45,21 @@ function plotOf(
   axis: Axis,
   children: readonly Child[],
   padding: { readonly t: 0; readonly r: 0 | "{space.150}"; readonly b: 0; readonly l: 0 } = none,
-): LayoutFrame {
-  return {
-    type: "frame",
-    name,
-    props: {
-      cell,
-      sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: 0, max: last },
-        y: { kind: "linear", ...axis },
-        padding,
-      },
+  kit?: Kit,
+) {
+  const place = {
+    cell,
+    sizing: { w: "fill", h: "fill" },
+    layout: {
+      mode: "plot",
+      x: { kind: "linear", min: 0, max: last },
+      y: { kind: "linear", ...axis },
+      padding,
     },
-    children,
-  }
+  } satisfies LayoutFrame["props"]
+  return kit === undefined
+    ? ({ type: "frame", name, props: place, children } satisfies LayoutFrame)
+    : kit.part("tile", { name, surface: "clear" }, { ...place, children })
 }
 
 function panelOf(
@@ -79,11 +78,14 @@ function panelOf(
       : [kit.part("line", { name: `Other: ${keys[at]!}`, emphasis: "muted", points: lineOf(each, axis) })],
   )
   const empty = values.every((value) => value === null)
-  const gridlines = ticks.at.flatMap((tick, at) =>
-    tick === ticks.low || empty
+  const guides = kit.part("value-axis", {
+    ticks: empty
       ? []
-      : [kit.part("gridline", { name: `Gridline ${String(at + 1)}` }, { plot: { y: tick } })],
-  )
+      : axisTicks(ticks)
+          .slice(1)
+          .map((tick) => ({ ...tick, text: null })),
+    gridlines: "all",
+  })
   return [
     {
       type: "frame",
@@ -100,20 +102,34 @@ function panelOf(
       },
       children: [kit.part("label", { name: "Name", text: name, size: "small" })],
     } satisfies LayoutFrame,
-    plotOf(`Panel: ${panel.key}`, { row: panel.row * rules.tiers + 1, col: panel.col }, last, axis, [
-      ...gridlines,
-      kit.part("reference-line", { name: "Base line", orientation: "horizontal" }, { plot: { y: ticks.low } }),
-      ...others,
-      ...(empty
-        ? [
-            kit.part(
-              "label",
-              { name: "No data", text: "No data", size: "caption", emphasis: "muted", fit: "hug" },
-              { plot: { x: last / 2, y: (ticks.low + ticks.high) / 2, align: "center-center" } },
-            ),
-          ]
-        : [kit.part("line", { name: `Line: ${panel.key}`, points: lineOf(values, axis) })]),
-    ]),
+    plotOf(
+      `Panel: ${panel.key}`,
+      { row: panel.row * rules.tiers + 1, col: panel.col },
+      last,
+      axis,
+      [
+        guides,
+        kit.part("value-axis", {
+          side: "bottom",
+          ticks: [],
+          baseline: "default",
+          baselineAt: ticks.low,
+          baselineName: "Base line",
+        }),
+        ...others,
+        ...(empty
+          ? [
+              kit.part(
+                "label",
+                { name: "No data", text: "No data", size: "caption", emphasis: "muted", fit: "hug" },
+                { plot: { x: last / 2, y: (ticks.low + ticks.high) / 2, align: "center-center" } },
+              ),
+            ]
+          : [kit.part("line", { name: `Line: ${panel.key}`, points: lineOf(values, axis) })]),
+      ],
+      none,
+      kit,
+    ),
   ]
 }
 
@@ -179,28 +195,17 @@ export const smallMultiples = defineBlock({
         { row: row * rules.tiers + 1, col: 0 },
         1,
         axis,
-        ticks.at.flatMap((tick, at) =>
-          tiers >= rules.crowded && at % 2 === 1
-            ? []
-            : kit.part(
-                "label",
-                {
-                  name: `Tick ${String(at + 1)}`,
-                  text: `${ticks.printed[at]!}${suffix}`,
-                  emphasis: "muted",
-                  size: "caption",
-                  align: "right",
-                  fit: "hug",
-                },
-                {
-                  plot: {
-                    x: "end",
-                    y: tick,
-                    align: "center-right",
-                  },
-                },
-              ),
-        ),
+        [
+          kit.part("value-axis", {
+            side: "left",
+            edge: "far",
+            spacing: "inside-edge",
+            emphasis: "muted",
+            ticks: axisTicks(ticks).flatMap((tick, i) =>
+              tiers >= rules.crowded && i % 2 === 1 ? [] : [{ ...tick, text: `${tick.text}${suffix}` }],
+            ),
+          }),
+        ],
         { ...none, r: "{space.150}" },
       )
     const periodsOf = (panel: Panel): LayoutFrame => ({

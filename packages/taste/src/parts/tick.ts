@@ -4,7 +4,7 @@ import { definePart } from "./define-part.js"
 import { textBeside, textLayer } from "./text-layer.js"
 
 export const axisSides = ["left", "right", "bottom", "top"] as const
-export const tickSpacing = ["outside", "close", "centered"] as const
+export const tickSpacing = ["outside", "close", "centered", "inside-edge"] as const
 export const tickMarks = ["none", "short"] as const
 
 const besideAxis = { left: "left", right: "right", bottom: "below", top: "above" } as const
@@ -34,8 +34,14 @@ export const tick = definePart({
     const look = { style: "caption", hug: true } as const
     const space = spacing === "close" ? close : gap
     const placed = beside(besideAxis[side], space)
-    if (mark === "none")
-      return spacing === "centered" ? textLayer(words, look) : textBeside(words, look, { ...placed, hug: true })
+    if (mark === "none") {
+      if (spacing === "centered") return textLayer(words, look)
+      if (spacing === "inside-edge") {
+        const layer = textLayer({ ...words, align: placed.align }, look)
+        return { ...layer, props: { ...layer.props, plot: placed.plot } }
+      }
+      return textBeside(words, look, { ...placed, hug: true })
+    }
 
     const across = side === "left" || side === "right"
     const caption = textLayer({ ...words, name: "Number" }, look)

@@ -10,7 +10,7 @@ import {
   periodLabels,
   subtitleMeaning,
   titleMeaning,
-  valueTicks,
+  chartValueAxis,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -153,8 +153,8 @@ export const controlChart = defineBlock({
             ? []
             : [
                 kit.part(
-                  "label",
-                  { name: `${name} label`, text: words[k], size: "caption", side: "right" },
+                  "threshold-label",
+                  { name: `${name} label`, text: words[k], tone: "plain", side: "right" },
                   {
                     box: { x: 0, y: 0, w: gutter, h: 0, rotation: 0, flipH: false, flipV: false },
                     sizing: { w: "fixed", h: "hug" },
@@ -202,7 +202,7 @@ export const controlChart = defineBlock({
           },
         },
         children: [
-          ...valueTicks(ticks, kit),
+          chartValueAxis(ticks, kit),
           ...periodLabels(periods, ticks.low, kit),
           ...phases
             .slice(1)
@@ -222,22 +222,7 @@ export const controlChart = defineBlock({
             const plot = { x: i, y: value }
             return breach <= 0
               ? kit.part("point", { name: `Point: ${keys[i]!}` }, { plot })
-              : kit.part(
-                  "point",
-                  { name: `Signal: ${keys[i]!}`, tone: "negative" },
-                  {
-                    plot,
-                    box: {
-                      x: 0,
-                      y: 0,
-                      w: "{sizing.controlSignal}",
-                      h: "{sizing.controlSignal}",
-                      rotation: 0,
-                      flipH: false,
-                      flipV: false,
-                    },
-                  },
-                )
+              : kit.part("highlight", { name: `Signal: ${keys[i]!}`, look: "signal" }, { plot })
           }),
           ...(strongest === undefined
             ? []

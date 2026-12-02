@@ -2,7 +2,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
-import { acrossLabels, chartFrame, type ExhibitText, valueLabels } from "./chart.js"
+import { axisTicks, chartFrame, type ExhibitText } from "./chart.js"
 
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 
@@ -40,10 +40,16 @@ export function measuresPlot(xs: Ticks, ys: Ticks, marks: () => readonly Child[]
       },
     },
     children: [
-      ...valueLabels(ys, kit),
-      ...acrossLabels(xs, ys.low, kit),
-      kit.part("reference-line", { name: "Zero across", orientation: "horizontal" }, { plot: { y: ys.low } }),
-      kit.part("reference-line", { name: "Zero up", orientation: "vertical" }, { plot: { x: xs.low } }),
+      kit.part("value-axis", { ticks: axisTicks(ys), emphasis: "muted" }),
+      kit.part("value-axis", {
+        side: "bottom",
+        at: ys.low,
+        ticks: axisTicks(xs).map((tick, i) => ({ ...tick, name: `Across tick ${String(i + 1)}` })),
+        emphasis: "muted",
+        baseline: "default",
+        baselineName: "Zero across",
+      }),
+      kit.part("value-axis", { side: "left", at: xs.low, ticks: [], baseline: "default", baselineName: "Zero up" }),
       ...marks(),
     ],
   }
@@ -58,7 +64,8 @@ export function measuresChart(
   kit: Kit,
   extras: { readonly key?: Child; readonly note: string },
 ): LayoutFrame {
-  return chartFrame(
+  const withSource = (exhibit.source ?? "").trim() !== ""
+  const frame = chartFrame(
     name,
     width,
     exhibit,
@@ -67,7 +74,7 @@ export function measuresChart(
       name: "Chart",
       props: {
         sizing: { w: "fill", h: "fill" },
-        layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
+        layout: { mode: "column", gap: withSource ? "{space.075}" : "{gap.related}", padding: none, align: "top-left" },
       },
       children: [
         extras.key === undefined
@@ -113,4 +120,10 @@ export function measuresChart(
     kit,
     extras.note,
   )
+  return withSource
+    ? {
+        ...frame,
+        props: { ...frame.props, layout: { mode: "column", gap: "{space.100}", padding: none, align: "top-left" } },
+      }
+    : frame
 }

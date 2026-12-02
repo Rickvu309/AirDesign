@@ -1,575 +1,719 @@
 {
   "block": "bump-chart",
-  "definition": "sha256:d3db0c1f0cac402e0d7a555917f2d73abb26f239be34b0a1080216d46fd5b150",
-  "checklist": "sha256:0edb49be47ad668309183db4b039bea3c813e85e01a8e462169acc3875e27928",
+  "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
+  "checklist": "sha256:e776c844b6a88cb7d1c8f2857cfda993a2713c39c2b62ce5f728b6587e1ab468",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "Title 'The app is now customers' first choice, up from fourth in 2021' claims a rise in rank (fourth to first) across five years, not a value size."
+        "evidence": "Title 'The app rose from fourth to first' claims a rank change across five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven evenly spaced rows (about 34 px apart) numbered 1 at top to 7 at bottom; no value axis anywhere."
+        "evidence": "Seven evenly spaced rows numbered 1 to 7, rank 1 at top, no value scale"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left names read Phone, Website, Branch, App, Email, Chat, Post (2021 order); right names read App, Website, Phone, Chat, Email, Branch, Post (2025 order); no legend."
+        "evidence": "Names with ranks at left in 2021 order and right in 2025 order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is strong blue (the one item the title names); the other six lines are one light grey."
+        "evidence": "Only App is blue; the other six lines are one light grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "Seven items but only one coloured line plus a single grey for the rest, so no item has a colour of its own."
+        "evidence": "Seven items, one in colour, six in grey rather than a colour each"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "Left names and numbers end near x=223 and the first dots start at x=259; right numbers start near x=1270 after the last dots at x=1235; no line touches text."
+        "evidence": "Lines start and stop at the dots, clear of names and rank numbers"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "All seven channels appear in all five years, so nothing enters or leaves and no outside-rank row is needed."
+        "answer": "n/a",
+        "evidence": "All seven channels are ranked in all five years; none enters or leaves"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each channel name sits right beside its rank number at both ends of its line, with App set darker to mark the focus."
+        "evidence": "Channel names beside rank numbers at both ends, years above"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain channel names (Phone, App, Post) and the subtitle says 'each channel' and 'first contacts' in the same plain terms."
+        "evidence": "'channel' and 'first contacts' in subtitle match the row labels"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All names, rank numbers and year labels are set horizontally."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name is 'Website' (seven letters), so no shortening is needed."
+        "answer": "n/a",
+        "evidence": "Longest name is 'Website'"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart has no horizontal bars; the left names are also right-aligned against their rank numbers."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the labels are in a clean sans serif anyway."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear; every label is a full plain word."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: grey labels, numbers and years about 6.4:1 and the App label about 14:1 on white, above 4.5:1."
+        "evidence": "Slate names and years on white above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title sits above the chart: 'The app is now customers' first choice, up from fourth in 2021'."
+        "evidence": "Bold title at top left"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the chart shows: the App line climbs from row 4 in 2021 to row 1 in 2025."
+        "evidence": "Title states App rising 4th to 1st, visible in the blue line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 12 words, under the 15-word limit."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the key point, 'The app is now customers' first choice', and puts the 2021 comparison last."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Rank of each channel by number of first contacts, 2021 to 2025' gives the measure and the period; geography does not apply to a company's channels."
+        "evidence": "Subtitle gives measure (rank by first contacts) and 2021 to 2025; no geography is applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a rank chart, not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the title and subtitle still name the subject (channels), the measure (first contacts) and the period (2021 to 2025)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: title about 14.4:1 and subtitle about 6.4:1 on white, above 4.5:1."
+        "evidence": "Dark title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'first customer contacts by channel, 2021-2025' names the dataset"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white above 4.5:1"
       }
     },
     "consulting": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "Title 'The app is now customers' first choice, up from fourth in 2021' is a claim about rank movement over five years, not about value size."
+        "evidence": "Title claims App rose from fourth to first across five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven evenly spaced rows numbered 1 at top to 7 at bottom, with no value scale."
+        "evidence": "Seven even rows ranked 1-7, rank 1 on top"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left names follow 2021 order (Phone first, Post last) and right names follow 2025 order (App first, Post last); no legend."
+        "evidence": "Names and ranks at both ends in first and last year order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is bright blue; every other line is the same light blue-grey."
+        "evidence": "Only App in bright blue, others one grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "Seven lines but one coloured and the rest in a single grey, so no item has its own colour."
+        "evidence": "One item in colour, six in grey"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "A clear gap separates the names and numbers (ending about x=223) from the first dots (x=259), and the same at the right end; no line crosses text."
+        "evidence": "Lines stop at the dots, clear of text"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "All seven channels are ranked in every year, so no entry or exit needs a row below the list."
+        "answer": "n/a",
+        "evidence": "All seven channels ranked every year"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every line has its channel name and rank number at both ends, and App is in darker ink."
+        "evidence": "Channel names and ranks at both ends"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names such as Phone, Website and App match the subtitle's plain 'channel' and 'first contacts'."
+        "evidence": "Channel wording matches subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label, number and year is horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; the longest, 'Website', fits without shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the chart, so the rule does not apply; the left names also end at a common right edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; all text is set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used anywhere on the slide."
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: grey text about 5.8:1 and the App label about 17:1 on white, above 4.5:1."
+        "evidence": "Grey names about 5:1 on white, App in near-black"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title in dark navy sits above the chart."
+        "evidence": "Bold navy title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states what the chart shows: App rises from rank 4 in 2021 to rank 1 in 2025."
+        "evidence": "App 4th to 1st visible in the blue line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title runs 12 words, within 15."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with 'The app is now customers' first choice' and ends with the 2021 comparison."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (rank by number of first contacts) and the period (2021 to 2025); geography does not apply here."
+        "evidence": "Subtitle gives rank measure and 2021 to 2025; no geography applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; title and subtitle still give the subject (channels), the measure (first contacts) and the period (2021 to 2025)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: title about 17:1 and grey subtitle about 5.8:1 on white, above 4.5:1."
+        "evidence": "Navy title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names first customer contacts by channel, 2021-2025"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source on white about 5:1"
       }
     },
     "editorial": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "Title 'The app is now customers' first choice, up from fourth in 2021' is about who rose to first across five years, not about value size."
+        "evidence": "Title claims App rose from fourth to first over five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven evenly spaced rows (about 34 px apart) with 1 at top and 7 at bottom; no value axis."
+        "evidence": "Seven even rows ranked 1-7, rank 1 at top"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left column is in 2021 order (Phone, Website, Branch, App...), right column in 2025 order (App, Website, Phone, Chat...); no legend."
+        "evidence": "Names and ranks at both ends in first and last year order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is rust orange-brown on the cream background; the other six are one light warm grey."
+        "evidence": "Only App in rust, others one warm grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "One highlighted line and six in a single grey, so not every line has its own colour."
+        "evidence": "One item in colour, six in grey"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "Names and numbers end near x=232 and the first dots sit at x=269; at the right the numbers start near x=1262 after the dots at x=1223; no line touches text."
+        "evidence": "Lines stop at the dots, clear of text"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "All seven channels have a rank in all five years, so there are no entries or exits to explain."
+        "answer": "n/a",
+        "evidence": "All seven channels ranked every year"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line is named with its rank at both ends and the focus item App is set darker."
+        "evidence": "Channel names and ranks at both ends"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Channel names are plain words and the subtitle uses the matching plain terms 'channel' and 'first contacts'."
+        "evidence": "Channel wording matches subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the year labels, is horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name is 'Website', short enough that nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars appear, so the rule does not apply; left names also share a right edge against their numbers."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are set in a sans serif regardless."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations on the slide."
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: warm grey text about 6.0:1 and the App label about 15:1 on the cream background, above 4.5:1."
+        "evidence": "Warm grey names on cream about 5:1, App near-black"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title heads the chart."
+        "evidence": "Bold dark title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the exhibit shows: App goes from row 4 to row 1."
+        "evidence": "App 4th to 1st visible in the rust line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 12 words, under 15."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'The app is now customers' first choice' opens the title, with the 2021 detail after it."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Rank of each channel by number of first contacts, 2021 to 2025' gives measure and period; geography does not apply to this company data."
+        "evidence": "Subtitle gives rank measure and 2021 to 2025; no geography applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the subject, measure and period are still readable from the title and subtitle."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: title about 15:1 and subtitle about 6.0:1 on cream, above 4.5:1."
+        "evidence": "Dark title on cream, warm grey subtitle about 5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names first customer contacts by channel, 2021-2025"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source on cream about 5:1"
       }
     },
     "midnight": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "White title 'The app is now customers' first choice, up from fourth in 2021' is a claim about rank over five periods, not value size."
+        "evidence": "Title claims App rose from fourth to first over five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven evenly spaced rows numbered 1 at top to 7 at bottom; no value scale."
+        "evidence": "Seven even rows ranked 1-7, rank 1 at top"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left names in 2021 order (Phone ... Post), right names in 2025 order (App ... Post); no legend."
+        "evidence": "Names and ranks at both ends in first and last year order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is bright light blue; every other line is one muted grey."
+        "evidence": "Only App in bright blue, others one dim grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "Seven items with one coloured line and the rest in one grey, not a colour each."
+        "evidence": "One item in colour, six in grey"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "Names and numbers end near x=233 with the first dots at x=271; right numbers begin near x=1262 after the last dots at x=1221; no line runs through text."
+        "evidence": "Lines stop at the dots, clear of text"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "Every channel is ranked in all five years, so nothing enters or leaves."
+        "answer": "n/a",
+        "evidence": "All seven channels ranked every year"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line carries its channel name and rank at both ends, with App in white as the focus."
+        "evidence": "Channel names and ranks at both ends"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain names (Phone, Website, App) match the subtitle's 'channel' and 'first contacts'."
+        "evidence": "Channel wording matches subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels, numbers and years are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; 'Website' is the longest and needs no shortening."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars on this chart, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear."
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: grey-blue text about 7.4:1 and the App label about 17:1 against the dark navy background, above 4.5:1."
+        "evidence": "Light grey-blue names on navy, App in white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white title sits above the chart."
+        "evidence": "White bold title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title names the finding the lines show: App moves from rank 4 to rank 1."
+        "evidence": "App 4th to 1st visible in the blue line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 12 words, within the limit of 15."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with 'The app is now customers' first choice', then adds the 2021 comparison."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (rank by number of first contacts) and period (2021 to 2025); geography does not apply."
+        "evidence": "Subtitle gives rank measure and 2021 to 2025; no geography applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the title and subtitle still name channels, first contacts and 2021 to 2025."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: white title about 16.7:1 and grey subtitle about 7.4:1 on dark navy, above 4.5:1."
+        "evidence": "White title and light grey subtitle on navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names first customer contacts by channel, 2021-2025"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey source on navy"
       }
     },
     "neutral": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "Title 'The app is now customers' first choice, up from fourth in 2021' claims a rise in order over five years, not a value size."
+        "evidence": "Title claims App rose from fourth to first over five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven rows spaced evenly about 34 px apart, 1 at top to 7 at bottom, with no value axis."
+        "evidence": "Seven even rows ranked 1-7, rank 1 at top"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left names in 2021 order (Phone, Website, Branch, App, Email, Chat, Post), right names in 2025 order (App, Website, Phone, Chat, Email, Branch, Post); no legend."
+        "evidence": "Names and ranks at both ends in first and last year order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is royal blue; the other six lines share one light grey."
+        "evidence": "Only App in blue, others one light grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "One coloured line against a single grey for six others, so no item gets a colour of its own."
+        "evidence": "One item in colour, six in grey"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "Left text ends near x=232 and the first dots begin at x=269; at right the numbers start near x=1262 after the dots at x=1223; no line touches text."
+        "evidence": "Lines stop at the dots, clear of text"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "All seven channels hold a rank in every year, so no entry or exit row is needed."
+        "answer": "n/a",
+        "evidence": "All seven channels ranked every year"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line has its name and rank at both ends, and App is in darker text."
+        "evidence": "Channel names and ranks at both ends"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain channel names match the subtitle's plain 'channel' and 'first contacts'."
+        "evidence": "Channel wording matches subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; the longest is 'Website'."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply; left names also share a right edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations anywhere on the slide."
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: grey text about 6.0:1 and the App label about 17:1 on white, above 4.5:1."
+        "evidence": "Grey names about 5:1 on white, App in black"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black title heads the chart."
+        "evidence": "Bold black title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the visible finding: App climbs from row 4 to row 1."
+        "evidence": "App 4th to 1st visible in the blue line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 12 words, under 15."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information 'The app is now customers' first choice' comes first in the title."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Rank of each channel by number of first contacts, 2021 to 2025' states the measure and the period; geography is not applicable."
+        "evidence": "Subtitle gives rank measure and 2021 to 2025; no geography applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; subject, measure and period are still plain from the title and subtitle."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: title about 17.6:1 and subtitle about 6.0:1 on white, above 4.5:1."
+        "evidence": "Black title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names first customer contacts by channel, 2021-2025"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source on white about 5:1"
       }
     },
     "technical": {
       "bump-rank-claim": {
         "answer": "yes",
-        "evidence": "Title 'The app is now customers' first choice, up from fourth in 2021' is about rank rising across five years, not about value size."
+        "evidence": "Title claims App rose from fourth to first over five years"
       },
       "bump-rank-rows": {
         "answer": "yes",
-        "evidence": "Seven evenly spaced rows (about 34 px apart) with rank 1 at top and 7 at bottom; no value axis."
+        "evidence": "Seven even rows ranked 1-7, rank 1 at top"
       },
       "bump-names-both-ends": {
         "answer": "yes",
-        "evidence": "Left names in 2021 order (Phone first, Post last), right names in 2025 order (App first, Post last); no legend."
+        "evidence": "Names and ranks at both ends in first and last year order; no legend"
       },
       "bump-focus": {
         "answer": "yes",
-        "evidence": "Only the App line is dark blue; the other six lines are one light grey."
+        "evidence": "Only App in deep blue, others one grey"
       },
       "bump-many-items": {
         "answer": "yes",
-        "evidence": "Seven items drawn with one accent line and a single grey for the rest, never a colour each."
+        "evidence": "One item in colour, six in grey"
       },
       "bump-lines-clear-of-text": {
         "answer": "yes",
-        "evidence": "Names and numbers end near x=236 and the first dots start at x=275; right numbers begin near x=1258 after the dots at x=1216; no line crosses text."
+        "evidence": "Lines stop at the dots, clear of text"
       },
       "bump-entries-exits": {
-        "answer": "yes",
-        "evidence": "All channels are ranked in every year, so no entries or exits appear."
+        "answer": "n/a",
+        "evidence": "All seven channels ranked every year"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line shows its channel name and rank at both ends, with App darker than the rest."
+        "evidence": "Channel names and ranks at both ends"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain names (Phone, App, Post) match the subtitle's 'channel' and 'first contacts'."
+        "evidence": "Channel wording matches subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels, numbers and years are horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; 'Website' is the longest and is not shortened."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so the rule does not apply; left names still end at a common edge by their numbers."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations on the slide."
+        "answer": "n/a",
+        "evidence": "Not a technical figure"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: slate text about 7.2:1 and the App label about 16:1 on the pale background, above 4.5:1."
+        "evidence": "Slate names on near-white above 4.5:1, App near-black"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark title sits above the chart."
+        "evidence": "Bold dark title"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the chart shows: App moves from rank 4 to rank 1."
+        "evidence": "App 4th to 1st visible in the blue line"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 12 words, within 15."
+        "answer": "n/a",
+        "evidence": "Not ONS-style; 10 words anyway"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with 'The app is now customers' first choice' and puts the 2021 detail last."
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (rank by number of first contacts) and the period (2021 to 2025); geography does not apply."
+        "evidence": "Subtitle gives rank measure and 2021 to 2025; no geography applicable"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the title and subtitle still name channels, first contacts and 2021 to 2025."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Measured on pixels: title about 15.9:1 and subtitle about 7.2:1 on the pale background, above 4.5:1."
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; source shown anyway"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names first customer contacts by channel, 2021-2025"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source on near-white above 4.5:1"
       }
     }
   }

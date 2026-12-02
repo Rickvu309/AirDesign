@@ -4,7 +4,13 @@ import { number } from "../number-property.js"
 import { definePart } from "./define-part.js"
 import { axisSides, tickMarks, tickSpacing } from "./tick.js"
 
-type Tick = { readonly at: number; readonly text: string | null; readonly gridline?: boolean }
+type Tick = {
+  readonly at: number
+  readonly text: string | null
+  readonly gridline?: boolean
+  readonly name?: string
+  readonly gridlineName?: string
+}
 const position = number(0, "a position in the plot scale")
 const printed = text("")
 const tickEntry: Property<Tick> = {
@@ -17,6 +23,8 @@ const tickEntry: Property<Tick> = {
     position.accepts(value.at) &&
     "text" in value &&
     (value.text === null || printed.accepts(value.text)) &&
+    (!("name" in value) || printed.accepts(value.name)) &&
+    (!("gridlineName" in value) || printed.accepts(value.gridlineName)) &&
     (!("gridline" in value) || typeof value.gridline === "boolean"),
 }
 
@@ -39,11 +47,14 @@ export const valueAxis = definePart({
     name: text(""),
     ticks: list(tickEntry, [tickEntry.default], limits.ticks),
     side: choice(axisSides, "left"),
+    edge: choice(["near", "far"], "near"),
     at: reference(null, "a cross-axis plot position, or null for the edge"),
     gridlines: choice(["none", "nonzero", "all"], "none"),
     baseline: choice(["none", ...emphases], "none"),
     baselineAt: reference(null, "a cross-axis baseline position, or null to follow the ticks"),
     baselineSpan: span,
+    baselineName: text(""),
+    baselineAlign: choice(["center", "below"], "center"),
     spacing: choice(tickSpacing, "outside"),
     mark: choice(tickMarks, "none"),
     emphasis,
@@ -51,14 +62,29 @@ export const valueAxis = definePart({
   variants: emphases,
   settings: { baselineWeight: "{part.value-axis.baselineWeight}" },
   build: (
-    { name, ticks, side, at, gridlines, baseline, baselineAt, baselineSpan, spacing, mark, emphasis },
+    {
+      name,
+      ticks,
+      side,
+      edge: end,
+      at,
+      gridlines,
+      baseline,
+      baselineAt,
+      baselineSpan,
+      baselineName,
+      baselineAlign,
+      spacing,
+      mark,
+      emphasis,
+    },
     { baselineWeight },
     kit,
   ) => {
     const axis = name || side + " axis"
     const vertical = side === "left" || side === "right"
-    const edge = at ?? edges[side]
-    const children = ticks.flatMap(({ at, text, gridline }, i) => {
+    const edge = at ?? (end === "near" ? edges[side] : edges[side] === "start" ? "end" : "start")
+    const children = ticks.flatMap(({ at, text, gridline, name, gridlineName }, i) => {
       const hasLine = gridline ?? (gridlines === "all" || (gridlines === "nonzero" && at !== 0))
       const index = String(i + 1)
       return [
@@ -66,7 +92,10 @@ export const valueAxis = definePart({
           ? [
               kit.part(
                 "gridline",
-                { name: `${axis} gridline ${index}`, orientation: vertical ? "horizontal" : "vertical" },
+                {
+                  name: gridlineName ?? `${axis} gridline ${index}`,
+                  orientation: vertical ? "horizontal" : "vertical",
+                },
                 { plot: vertical ? { y: at } : { x: at } },
               ),
             ]
@@ -76,7 +105,7 @@ export const valueAxis = definePart({
           : [
               kit.part(
                 "tick",
-                { name: `${axis} tick ${index}`, text, side, spacing, mark, emphasis },
+                { name: name ?? `${axis} tick ${index}`, text, side, spacing, mark, emphasis },
                 { plot: vertical ? { x: edge, y: at } : { x: at, y: edge } },
               ),
             ]),
@@ -88,10 +117,18 @@ export const valueAxis = definePart({
       children.push(
         kit.part(
           "reference-line",
-          { name: `${axis} baseline`, orientation: vertical ? "vertical" : "horizontal", emphasis: baseline },
+          {
+            name: baselineName || `${axis} baseline`,
+            orientation: vertical ? "vertical" : "horizontal",
+            emphasis: baseline,
+          },
           {
             box: { x: 0, y: 0, w: baselineWeight, h: baselineWeight, rotation: 0, flipH: false, flipV: false },
-            plot: { ...along, ...(vertical ? { x: cross } : { y: cross }) },
+            plot: {
+              ...along,
+              ...(vertical ? { x: cross } : { y: cross }),
+              ...(baselineAlign === "below" ? { align: "top-center" } : {}),
+            },
           },
         ),
       )

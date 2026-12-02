@@ -1,695 +1,839 @@
 {
   "block": "control-chart",
-  "definition": "sha256:66f61fb31b24055fd1e01ad4779a8402950e11f13362be3b4575a7ea0d62a792",
-  "checklist": "sha256:df7cd968fe58f15515a8aa085d3ba171409fd4890d39af76e3266ad1ca1b3321",
+  "definition": "sha256:21c3c01fdfbfb6f73222566f590808099520c2c85190dfc84165bc0a6cf0dcb9",
+  "checklist": "sha256:a12e5cdb4757b8688cff485fc5584452ec500b5d9a93fb844d35dcda9745cdaa",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "Points run W1 to W12 in order, subtitle names weekly median check-in wait (min)"
+        "evidence": "Twelve points W1 to W12 run left to right in week order, subtitle names the measure as weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted centre line and upper and lower control limit lines, labelled at right"
+        "evidence": "Dotted centre line plus upper and lower control limit lines, named Centre line, Upper control limit, Lower control limit at the right."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "Only control limits are drawn, no warning limits"
+        "answer": "n/a",
+        "evidence": "Only control limits are drawn; no warning limits appear."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 is a large red dot labelled 45 min, above limit"
+        "evidence": "W4 at 45 min, above the upper limit near 39, is a large red dot with a callout W4: 45 min, above limit."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Vertical divider at W8 with limits and centre redrawn as separate segments; footnote says new desk opened W8"
+        "evidence": "A vertical divider between W7 and W8 starts new limit segments (upper about 33, lower about 15) and the note says New check-in desk opened in W8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Upper control limit, Centre line, Lower control limit sit at their lines"
+        "evidence": "Each line label sits level with its line and the W4 callout points to the red dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit wording matches the headline"
+        "evidence": "Control limit wording in the title matches Upper and Lower control limit labels."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal"
+        "evidence": "All tick, line and callout text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short and wrap to two lines cleanly"
+        "answer": "n/a",
+        "evidence": "No long category names; limit labels wrap over two lines but stay clear."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; not applicable"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "W1 to W12 and min are plain, no new abbreviation"
+        "evidence": "W1 to W12 follow the word Weekly in the subtitle, min is defined in the subtitle, and 3 sigma is spelled out; nothing invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark and slate text on white pass"
+        "evidence": "Slate axis and line labels on white are above 4.5:1; callout is near-black."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars; not applicable"
+        "answer": "n/a",
+        "evidence": "No bars; not an IBCS exhibit."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns; not applicable"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only the W4 extreme is value-labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only the W4 extreme is labelled anyway."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values"
+        "answer": "n/a",
+        "evidence": "No negative values."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are two-digit numbers"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only 45 min is printed."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold W4 label is near black on white"
+        "evidence": "Bold near-black W4 callout on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title One wait-time spike exceeded the control limit"
+        "evidence": "Bold title One wait-time spike exceeded the control limit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the spike above the limit seen at W4"
+        "evidence": "W4 at 45 min is the only point above the upper limit, as the title says."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; headline is 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the spike finding"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives weekly median wait, Riverside clinic, Aug-Oct 2026"
+        "evidence": "Subtitle: Weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026 gives measure, place, period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title near black, subtitle slate on white"
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; AirDesign is named."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; source is below the chart and note."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white about 6:1."
       }
     },
     "consulting": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "W1-W12 axis in order, measure named in subtitle"
+        "evidence": "W1 to W12 left to right, subtitle names weekly median check-in wait in minutes."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted centre line plus labelled upper and lower control limits"
+        "evidence": "Dotted centre line and upper and lower control limit lines, each named at right."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "No warning limits drawn"
+        "answer": "n/a",
+        "evidence": "No warning limits drawn, control limits only."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 red enlarged dot with callout"
+        "evidence": "W4 at 45 min is a large red dot with callout above limit."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Divider after W7 and new limit segments from W8; footnote explains"
+        "evidence": "Vertical divider after W7 and separate limit segments from W8; note says new desk opened in W8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Line labels at right edge align with their lines"
+        "evidence": "Labels sit level with their lines; callout points to the red dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit term matches headline"
+        "evidence": "Control limit wording is the same in title and labels."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars; not applicable"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations"
+        "evidence": "W for week follows Weekly in subtitle, min is defined, sigma spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text and mid grey ticks on white pass 4.5:1"
+        "evidence": "Grey ticks and near-black labels on white above 4.5:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only W4 labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only W4 is labelled anyway."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values"
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit values"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; one value, 45."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "W4 label bold dark on white"
+        "evidence": "Bold near-black callout on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline present"
+        "evidence": "Bold navy title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "States the spike beyond the limit"
+        "evidence": "Only W4 sits above the upper limit, as titled."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, clinic and period in subtitle"
+        "evidence": "Subtitle gives measure, clinic and Aug-Oct 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle about 5:1 on white"
+        "evidence": "Dark navy title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1."
       }
     },
     "editorial": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "Weeks W1-W12 in order, measure in subtitle"
+        "evidence": "W1 to W12 in week order, measure named in subtitle."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted centre line, upper and lower limit lines with labels"
+        "evidence": "Dotted centre line and control limit lines named at right."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "Only control limits, no warning limits"
+        "answer": "n/a",
+        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 shown as large crimson dot with callout"
+        "evidence": "W4 45 min is a large crimson dot with an above-limit callout."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Vertical divider at W8, limits restart as separate segments, footnote names the change"
+        "evidence": "Divider between W7 and W8 with new limit segments; note names the new desk in W8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Line names at right sit level with their lines"
+        "evidence": "Labels aligned with their lines, callout on the outlier."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit wording consistent"
+        "evidence": "Control limit wording consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal labels"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None invented"
+        "evidence": "W follows Weekly in subtitle; min and sigma are defined or spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream passes; tick labels warm grey about 5:1"
+        "evidence": "Grey ticks on cream about 5:1; labels near-black."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only the extreme W4 labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only W4 labelled anyway."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit values"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold label on cream"
+        "evidence": "Bold near-black callout on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present"
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the spike over the limit"
+        "evidence": "Only W4 exceeds the upper limit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding leads"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic, Aug-Oct 2026"
+        "evidence": "Subtitle gives measure, clinic and period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey subtitle on cream about 5:1"
+        "evidence": "Near-black title and grey subtitle on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on cream about 5:1."
       }
     },
     "midnight": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "W1-W12 in order, measure named in subtitle"
+        "evidence": "W1 to W12 in order; subtitle names the measure."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted white centre line plus labelled upper and lower limits"
+        "evidence": "Dotted white centre line and named upper and lower control limit lines."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "No warning limits drawn"
+        "answer": "n/a",
+        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 coral red large dot with callout"
+        "evidence": "W4 is a larger coral-red dot with callout above limit."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Divider at W8 and separate new limit segments; footnote explains"
+        "evidence": "Vertical divider at W7/W8 with separate new limits; note explains the new desk."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels at right align with limits and centre line"
+        "evidence": "Labels level with their lines; callout over W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit term consistent"
+        "evidence": "Control limit wording consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None invented"
+        "evidence": "W follows Weekly in subtitle; min and sigma clear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey text on dark navy pass"
+        "evidence": "Light grey ticks and white labels on dark navy."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only W4 labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only W4 labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit values"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White bold W4 label on navy"
+        "evidence": "Bold white callout on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title"
+        "evidence": "White bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "States the spike beyond control limit"
+        "evidence": "W4 alone exceeds the upper limit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and months"
+        "evidence": "Subtitle gives measure, clinic and period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Light grey subtitle on dark navy well above 4.5:1"
+        "evidence": "White title and light grey subtitle on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy above 7:1."
       }
     },
     "neutral": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "Ordered weeks W1-W12, subtitle names measure"
+        "evidence": "W1 to W12 in order; measure named in subtitle."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Centre line and both control limits drawn and labelled"
+        "evidence": "Dotted centre line and named upper and lower control limits."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "No warning limits"
+        "answer": "n/a",
+        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 red large dot labelled"
+        "evidence": "W4 is a larger red dot with above-limit callout."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Divider at W8 with new limits as separate segments and footnote"
+        "evidence": "Divider between W7 and W8, new limit segments, note names the W8 change."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Right-hand labels level with their lines"
+        "evidence": "Labels level with their lines; callout over W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same control limit term in headline and labels"
+        "evidence": "Control limit wording consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None invented"
+        "evidence": "W follows Weekly in subtitle; min and sigma clear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black and grey text on white pass"
+        "evidence": "Grey ticks on white about 5.5:1, labels near-black."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only W4 value labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only W4 labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit values"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold black label on white"
+        "evidence": "Bold near-black callout on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "States the spike over the limit"
+        "evidence": "Only W4 exceeds the limit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, clinic, Aug-Oct 2026"
+        "evidence": "Subtitle gives measure, clinic and period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle about 5:1 on white"
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.5:1."
       }
     },
     "technical": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "W1-W12 in order, measure in subtitle"
+        "evidence": "W1 to W12 in order; measure named in subtitle."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted centre and upper and lower limit lines labelled"
+        "evidence": "Dotted centre line and named control limits."
       },
       "control-chart-limits": {
-        "answer": "yes",
-        "evidence": "No warning limits"
+        "answer": "n/a",
+        "evidence": "No warning limits."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 red large dot with callout"
+        "evidence": "W4 is a larger red dot with above-limit callout."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "Divider at W8, limits redrawn as separate segments, footnote explains"
+        "evidence": "Divider between W7 and W8, new limit segments, note names W8 change."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Line labels sit by their lines at right"
+        "evidence": "Labels level with their lines; callout over W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Control limit wording consistent"
+        "evidence": "Control limit wording consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Horizontal text"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short labels"
+        "answer": "n/a",
+        "evidence": "No long categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "None invented"
+        "evidence": "W follows Weekly in subtitle; min and sigma clear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy and slate text on near-white pass"
+        "evidence": "Slate ticks on near-white above 7:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars"
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns"
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks"
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only W4 labelled"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; only W4 labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit values"
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy label on near-white"
+        "evidence": "Bold near-black callout on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title"
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "States spike above limit"
+        "evidence": "Only W4 exceeds the limit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; 8 words."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, clinic and months in subtitle"
+        "evidence": "Subtitle gives measure, clinic and period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Slate subtitle on near-white above 4.5:1"
+        "evidence": "Near-black title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit; source shown."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Riverside clinic weekly check-in waits."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; below anyway."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; left-aligned anyway."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1."
       }
     }
   }

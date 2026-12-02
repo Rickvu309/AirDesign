@@ -163,6 +163,16 @@ describe("a block's checklist", () => {
     expect(refused({ ...good, exhibits: ["unknown"] })).toThrow(CardError)
   })
 
+  it("includes applicable source-line rules when a judged default sample shows a source", () => {
+    const all = cards()
+    expect(
+      checklistOf("line", all)
+        .filter(({ card }) => card === "source-line")
+        .map(({ id }) => id),
+    ).toEqual(["source-line-specific", "source-line-contrast"])
+    expect(checklistOf("statement", all).some(({ card }) => card === "source-line")).toBe(false)
+  })
+
   it("leaves out the part rules a block card answers instead, and keeps the block rule that replaces them", () => {
     const ids = checklistOf("scorecard").map(({ id }) => id)
     expect(cards().get("scorecard")?.instead).toEqual(["cell-missing"])

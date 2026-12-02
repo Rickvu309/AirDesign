@@ -1,4 +1,5 @@
 {
+  "part.legend.chartGap": "{gap.group}",
   "part.legend.columnGap": 0,
   "part.legend.gap": "{space.400}",
   "part.legend.near": "{space.100}",

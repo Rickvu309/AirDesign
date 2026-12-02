@@ -138,7 +138,6 @@
     "sizing.controlChart.minimum.h": 520,
     "sizing.controlChart.minimum.w": 1080,
     "sizing.controlGutter": 184,
-    "sizing.controlSignal": 28,
     "sizing.divergingBar.minimum.compact.w": 720,
     "sizing.divergingBar.minimum.regular.w": 1200,
     "sizing.dotPlot.minimum.w": 640,

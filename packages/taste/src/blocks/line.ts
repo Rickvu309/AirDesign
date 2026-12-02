@@ -5,13 +5,13 @@ import {
   digitsOf,
   lastOf,
   lit,
-  periodLabels,
+  chartTimeAxis,
   shown,
   signed,
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-  valueTicks,
+  chartValueAxis,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -85,9 +85,15 @@ export const line = defineBlock({
           },
         },
         children: [
-          ...valueTicks(ticks, kit),
-          kit.part("reference-line", { name: "Zero line", orientation: "horizontal" }, { plot: { y: 0 } }),
-          ...periodLabels(periods, ticks.low, kit),
+          chartValueAxis(ticks, kit),
+          kit.part("value-axis", {
+            side: "bottom",
+            ticks: [],
+            baseline: "default",
+            baselineAt: 0,
+            baselineName: "Zero line",
+          }),
+          chartTimeAxis(periods, ticks.low, kit),
           ...(marker === ""
             ? []
             : [
@@ -123,11 +129,12 @@ export const line = defineBlock({
               ]),
           ...given.map(([name, values], s) =>
             kit.part(
-              "label",
+              "value-label",
               {
                 name: `Label: ${keys[s]!}`,
                 text: `**${shown(values[lastOf(values)]!, digits, suffix)}** ${name}`,
-                size: "caption",
+                from: "series",
+                fit: "wrap",
                 side: "right",
               },
               { plot: { x: "end", y: values[lastOf(values)]! }, sizing: { w: "hug", h: "hug" } },
@@ -137,12 +144,14 @@ export const line = defineBlock({
             ? []
             : [
                 kit.part(
-                  "label",
+                  "value-label",
                   {
                     name: "Gap label",
                     text: `**${signed(gap.a - gap.b, digits, gapSuffix)}**`,
                     emphasis: "emphasised",
-                    size: "caption",
+                    from: "series",
+                    fit: "wrap",
+                    ink: "accent",
                     side: "right",
                   },
                   { plot: { x: "end", y: (gap.a + gap.b) / 2 }, sizing: { w: "hug", h: "hug" } },

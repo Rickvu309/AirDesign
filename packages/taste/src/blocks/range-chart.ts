@@ -2,7 +2,7 @@ import { BlockPropertyError, filled, keysOf, reference, type Series, series, tex
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
+import { endpoint, intervalFrame, intervalValuePlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, endpoints: 2 })
@@ -98,7 +98,7 @@ export const rangeChart = defineBlock({
         endpoint(kit, { name: `High: ${key}`, value: high, digits, suffix, side: "right", x: high, y }),
       ]
     })
-    const plot = intervalPlot(
+    const plot = intervalValuePlot(
       {
         rows,
         pitch: "{sizing.rangeRow}",

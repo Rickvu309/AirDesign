@@ -123,18 +123,15 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
     },
     children: [
       ...columns,
-      ...edges.map(({ text: said, at }) =>
-        kit.part(
-          "label",
-          { name: `Edge: ${said}`, text: said, emphasis: "muted", size: "caption", side: "below", fit: "hug" },
-          { plot: { x: at, y: 0 } },
-        ),
-      ),
-      kit.part(
-        "reference-line",
-        { name: "Zero line", orientation: "horizontal" },
-        { plot: { y: 0, align: "top-center" } },
-      ),
+      kit.part("value-axis", {
+        side: "bottom",
+        at: 0,
+        ticks: edges.map(({ text, at }) => ({ text, at, name: `Edge: ${text}` })),
+        emphasis: "muted",
+        baseline: "default",
+        baselineName: "Zero line",
+        baselineAlign: "below",
+      }),
     ],
   } satisfies LayoutFrame
 }
