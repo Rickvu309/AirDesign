@@ -24,7 +24,7 @@ export const rangeBar = definePart({
     behind: "background",
     fade: "{part.range-bar.fade.start}",
   },
-  build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }, _content, kit) => ({
+  build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }) => ({
     type: "frame",
     name,
     props: {
@@ -57,7 +57,7 @@ export const rangeBar = definePart({
                   angle: 0,
                   stops: [
                     { at: 0, color: { var: tints[emphasis].color } },
-                    { at: kit.number(fade), color: { var: tints[emphasis].color } },
+                    { at: fade, color: { var: tints[emphasis].color } },
                     { at: 1, color: { var: behind } },
                   ],
                   ...(fill === "tint" ? { opacity: tints[emphasis].opacity } : {}),
