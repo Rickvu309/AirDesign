@@ -1,5 +1,3 @@
-import { airaSourceBytes } from "@airdesign/catalog"
-import { bytesOf } from "@airdesign/doom"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist/legacy/build/pdf.mjs"
 
 if (typeof Worker !== "undefined") {
@@ -9,7 +7,10 @@ if (typeof Worker !== "undefined") {
   ).href
 }
 
-export async function readPdf(bytes: Uint8Array): Promise<{ readonly text: string } | "budget" | "no-text"> {
+export async function readPdf(
+  bytes: Uint8Array,
+  { bytesOf, textLimit }: { bytesOf: (text: string) => number; textLimit: number },
+): Promise<{ readonly text: string } | "budget" | "no-text"> {
   const task = getDocument({ data: bytes, disableFontFace: true, useSystemFonts: false, stopAtErrors: true })
   try {
     const pdf = await task.promise
@@ -26,7 +27,7 @@ export async function readPdf(bytes: Uint8Array): Promise<{ readonly text: strin
         .trim()
       const text = `Page ${String(at)}\n${contents || "[No selectable text]"}`
       size += bytesOf(text) + 2
-      if (size > airaSourceBytes) return "budget"
+      if (size > textLimit) return "budget"
       readable ||= contents !== ""
       pages.push(text)
       page.cleanup()
