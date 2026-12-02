@@ -275,11 +275,18 @@ export const criticalPath = defineBlock({
             kit.part(
               "legend",
               {
+                sampleSize: "diagram",
                 entries: [
-                  { mark: "highlighted-node", words: "Critical path" },
+                  { part: "swatch", props: { mark: "highlighted-node" }, words: "Critical path" },
                   ...(near === null
                     ? []
-                    : [{ mark: "group", words: `Near-critical · Up to ${daysOf(near)} of float` }]),
+                    : [
+                        {
+                          part: "swatch",
+                          props: { mark: "group" },
+                          words: `Near-critical · Up to ${daysOf(near)} of float`,
+                        },
+                      ]),
                 ],
               },
               { sizing: { w: "fill", h: "hug" } },

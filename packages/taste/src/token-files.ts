@@ -91,6 +91,12 @@ export function tokensOf(theme: Theme, size: Size): TokenTree {
   const groups = new Set(names.flatMap((name) => name.split(".").map((_, at, parts) => parts.slice(0, at).join("."))))
   const pathOf = (name: string) => (groups.has(name) ? `${name}.$root` : name)
   const reference = (alias: string) => `{${pathOf(oldVariableNames[alias] ?? alias)}}`
+  const tokenType = (name: string): string | undefined => {
+    const type = typeOf(name)
+    if (type !== undefined) return type
+    const alias = aliasOf(given[name])
+    return alias === undefined ? undefined : tokenType(oldVariableNames[alias] ?? alias)
+  }
 
   const em = (value: number, fontSize: number) => ({
     $value: px(rounded(value * fontSize, 2)),
@@ -156,7 +162,7 @@ export function tokensOf(theme: Theme, size: Size): TokenTree {
     const alias = aliasOf(raw)
     const source = alias === undefined ? name : (oldVariableNames[alias] ?? alias)
     const type =
-      typeOf(source) ??
+      tokenType(source) ??
       (categoryOf(name)?.name === "part" ? (typeof variables[name] === "number" ? "number" : "color") : undefined)
     if (type === undefined || (type === "number" && Array.isArray(raw))) {
       untyped[name] = raw

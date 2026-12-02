@@ -26,6 +26,9 @@ export const blockVariablesByNeed = { compare, explain, plan, prove, show, state
   BlockVariables
 >
 const blockVariables = Object.values(blockVariablesByNeed)
+const legacyBindings: VariableLayer = Object.fromEntries(
+  Object.entries(renamed).map(([old, name]) => [old, `{${name}}`]),
+)
 
 export const baseVariables: VariableLayer = Object.assign(
   {},
@@ -57,6 +60,7 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},
     themeVariables(theme),
+    legacyBindings,
   ]
 }
 
@@ -68,7 +72,7 @@ export function variablesOf(theme: Theme, size: Size): Variables {
   const key = `${String(size.w)}x${String(size.h)}`
   const known = bySize.get(key)
   if (known !== undefined) return known
-  const { variables } = resolveVariables(variableLayersOf(theme, size), renamed)
+  const { variables } = resolveVariables(variableLayersOf(theme, size))
   bySize.set(key, variables)
   return variables
 }

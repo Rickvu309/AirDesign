@@ -1,1 +1,5 @@
-{}
+{
+  "part.legend.group": "part.swatch.group",
+  "part.legend.line": "part.arrow.weight.default",
+  "part.legend.path": "part.swatch.path"
+}

@@ -238,3 +238,30 @@ describe("only parts draw layers", () => {
     expect(() => drawn.build({}, kit)).toThrow("Pair: draw strokes with a part")
   })
 })
+
+describe("legend samples", () => {
+  const kit = kitFor({ name: "sample" })
+
+  it("pairs a flat swatch or a reused mark with each label", () => {
+    const entries = [
+      { part: "swatch", words: "North", props: { color: "accent2" } },
+      { part: "point", words: "South", props: { fill: "ring" } },
+    ]
+    const legend = kit.part("legend", { entries })
+    expect(legend.props?.layout).toMatchObject({ mode: "row", wrap: true })
+    const [north, south] = legend.children ?? []
+    expect(north?.children).toMatchObject([
+      { name: "Key: North swatch", props: { fills: [{ color: { var: "accent2" } }] } },
+      { name: "Key: North", props: { text: { chars: "North" } } },
+    ])
+    expect(south?.children).toMatchObject([
+      { name: "Key: South swatch", props: { geometry: { kind: "ellipse" }, fills: [] } },
+      { name: "Key: South", props: { text: { chars: "South" } } },
+    ])
+    expect(kit.part("legend", { entries, flow: "column" }).props?.layout).toMatchObject({ mode: "column" })
+  })
+
+  it("requires a legend to place a swatch", () => {
+    expect(() => kit.part("swatch")).toThrow("place swatch through legend")
+  })
+})

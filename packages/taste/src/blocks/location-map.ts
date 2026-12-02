@@ -161,7 +161,7 @@ function mapPlot(
 }
 
 function keyOf(sites: readonly Site[], compact: boolean, kit: Kit): LayoutFrame {
-  const entries = sites.map(({ key, name, number }) => ({ mark: "key", key, words: `${String(number)}  ${name}` }))
+  const entries = sites.map(({ key, name, number }) => ({ part: "text", key, words: `${String(number)}  ${name}` }))
   const columns =
     compact && entries.length > rules.keyColumn
       ? [entries.slice(0, rules.keyColumn), entries.slice(rules.keyColumn)]

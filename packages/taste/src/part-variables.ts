@@ -68,6 +68,7 @@ import spokeAxis from "../files/variables/by-part/spoke-axis.json" with { type: 
 import statusMark from "../files/variables/by-part/status-mark.json" with { type: "json" }
 import stepIndicator from "../files/variables/by-part/step-indicator.json" with { type: "json" }
 import stepLine from "../files/variables/by-part/step-line.json" with { type: "json" }
+import swatch from "../files/variables/by-part/swatch.json" with { type: "json" }
 import swimlane from "../files/variables/by-part/swimlane.json" with { type: "json" }
 import tag from "../files/variables/by-part/tag.json" with { type: "json" }
 import takeaway from "../files/variables/by-part/takeaway.json" with { type: "json" }
@@ -150,6 +151,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "status-mark": statusMark,
   "step-indicator": stepIndicator,
   "step-line": stepLine,
+  swatch,
   swimlane,
   tag,
   takeaway,

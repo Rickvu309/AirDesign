@@ -211,14 +211,18 @@ describe("part settings", () => {
     if (typeof value !== "object" || value === null) return []
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
-  const namedBy = (node: TemplateNode): readonly string[] => [
+  const namedBy = (node: TemplateNode, owner: string): readonly string[] => [
     ...namedIn(node.props ?? {}, ""),
-    ...(node.children ?? []).filter((child) => !isPart(child)).flatMap(namedBy),
+    ...(node.children ?? []).flatMap((child) =>
+      isPart(child)
+        ? namedIn(child.props ?? {}, "").filter((name) => name.startsWith(`part.${owner}.`))
+        : namedBy(child, owner),
+    ),
   ]
-  const kit = kitFor({ name: "sample" })
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
   const named = parts.map(({ name, props }) => {
+    const kit = kitFor({ name: name === "swatch" ? "legend" : "sample" })
     const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
     const pairs = name === "leader-line" ? [{ backing: "photo", end: "arrow" }] : []
     const source = readFileSync(new URL(`./parts/${name}.ts`, import.meta.url), "utf8")
@@ -229,7 +233,9 @@ describe("part settings", () => {
       names: [
         ...new Set([
           ...ownSettings,
-          ...[{}, ...choices(props), ...pairs].flatMap((choice) => namedBy(kit.part(name, { ...sample, ...choice }))),
+          ...[{}, ...choices(props), ...pairs].flatMap((choice) =>
+            namedBy(kit.part(name, { ...sample, ...choice }), name),
+          ),
         ]),
       ],
     }

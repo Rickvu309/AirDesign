@@ -1,112 +1,121 @@
-import { BlockPropertyError, choice, emphasis, emphases, items, text, counts } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
-import { definePart } from "./define-part.js"
-import { lightNode } from "./node.js"
-import { textLayer } from "./text-layer.js"
+import {
+  BlockPropertyError,
+  choice,
+  counts,
+  emphasis,
+  emphases,
+  list,
+  text,
+  type Property,
+  type Schema,
+} from "../block-props.js"
+import type { LayoutFrame, Place } from "../block-tree.js"
+import { definePart, type Kit } from "./define-part.js"
 
-export const legendMarks = ["part", "line", "path", "group", "highlighted-node"] as const
-type Mark = (typeof legendMarks)[number]
-type Look = {
-  readonly swatch: `{${string}}`
-  readonly line: `{${string}}`
-  readonly path: `{${string}}`
-  readonly group: `{${string}}`
+const samplePart = choice(
+  [
+    "area",
+    "arrow",
+    "bar",
+    "bubble",
+    "heat-cell",
+    "line",
+    "map-pin",
+    "pictogram-unit",
+    "point",
+    "rating",
+    "segment",
+    "status-mark",
+    "step-line",
+    "swatch",
+    "target-mark",
+  ],
+  "swatch",
+)
+type SampleProps = Readonly<Record<string, Schema[string]["default"]>>
+type Entry =
+  | { readonly part: typeof samplePart.default; readonly words: string; readonly props?: SampleProps }
+  | { readonly part: "text"; readonly words: string; readonly key: string }
+
+const words = text("")
+const limits = counts({ row: 6, keys: 12 })
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+function isValue(value: unknown): value is Schema[string]["default"] {
+  if (value === null || typeof value === "boolean" || typeof value === "string") return true
+  if (typeof value === "number") return Number.isFinite(value)
+  if (Array.isArray(value)) return value.every(isValue)
+  return isRecord(value) && Object.values(value).every(isValue)
 }
 
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const limits = counts({ swatches: 6, keys: 12 })
-const isMark = (mark: string): mark is Mark => legendMarks.some((each) => each === mark)
+const entry: Property<Entry> = {
+  type: "a sample part, its label words and optional part props, or a text entry with a key and words",
+  default: { part: "swatch", words: "Series" },
+  accepts(value): value is Entry {
+    if (!isRecord(value) || !words.accepts(value.words)) return false
+    if (value.part === "text")
+      return Object.keys(value).every((field) => ["part", "words", "key"].includes(field)) && words.accepts(value.key)
+    return (
+      samplePart.accepts(value.part) &&
+      Object.keys(value).every((field) => ["part", "words", "props"].includes(field)) &&
+      (value.props === undefined || (isRecord(value.props) && isValue(value.props)))
+    )
+  },
+}
 
-function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[] {
-  const box = { x: 0, y: 0, w: look.swatch, h: 0, rotation: 0, flipH: false, flipV: false }
-  const sized = { box, sizing: { w: "fixed", h: "fill" } } as const
-  if (mark === "part")
-    return [{ type: "shape", name, props: { ...sized, fills: [{ kind: "solid", color: { var: "background2" } }] } }]
-  if (mark === "group")
-    return [
-      {
-        type: "shape",
-        name,
-        props: {
-          ...sized,
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: look.group, align: "inside", dash: "dash" },
-        },
-      },
-    ]
-  if (mark === "path" || mark === "highlighted-node")
-    return [
-      {
-        type: "shape",
-        name,
-        props: {
-          ...sized,
-          fills: [
-            mark === "highlighted-node"
-              ? { kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }
-              : { kind: "solid", color: { var: "background2" } },
-          ],
-          strokes: [{ kind: "solid", color: { var: lightNode.color } }],
-          stroke: {
-            weight: mark === "highlighted-node" ? lightNode.weight : look.path,
-            align: "inside",
-            dash: "solid",
-          },
-        },
-      },
-    ]
+function sampleOf(entry: Exclude<Entry, { part: "text" }>, name: string, place: Place, kit: Kit) {
+  if (entry.part !== "arrow") return [kit.part(entry.part, { ...entry.props, name }, place)]
   return [
-    { type: "frame", name, props: sized },
-    {
-      type: "shape",
+    kit.part("swatch", { name, mark: "anchor" }, place),
+    kit.part("arrow", {
+      route: "straight",
+      ...entry.props,
       name: `${name} line`,
-      props: {
-        strokes: [{ kind: "solid", color: { var: "text2" } }],
-        stroke: { weight: look.line, align: "center", dash: "solid" },
-        geometry: {
-          kind: "line",
-          start: { node: name as never, site: "l" },
-          end: { node: name as never, site: "r" },
-          route: "straight",
-          arrows: ["none", "triangle"],
-        },
-      },
-    },
+      from: name,
+      to: name,
+      direction: "left-right",
+    }),
   ]
 }
 
 export const legend = definePart({
   name: "legend",
   group: "annotation",
-  tier: "simple",
+  tier: "compound",
   props: {
     name: text("Key"),
-    entries: items(
-      ["mark", "words"],
-      [
-        { mark: "part", words: "Part" },
-        { mark: "line", words: "Call" },
-        { mark: "path", words: "Path" },
-        { mark: "group", words: "Group" },
-      ],
-      { min: 1, max: limits.keys },
-      ["key"],
-    ),
+    entries: list(entry, [entry.default], limits.keys),
     flow: choice(["row", "column"], "row"),
+    sampleSize: choice(["square", "diagram"], "square"),
     emphasis,
   },
   variants: emphases,
   settings: {
     swatch: "{part.legend.swatch}",
+    sample: "{part.legend.sample}",
     gap: "{part.legend.gap}",
+    columnGap: "{part.legend.columnGap}",
     near: "{part.legend.near}",
-    line: "{part.legend.line}",
-    path: "{part.legend.path}",
-    group: "{part.legend.group}",
   },
-  build: ({ name, entries, flow }, { gap, near, ...look }) => {
-    if (flow === "row" && entries.length > limits.swatches)
-      throw new BlockPropertyError("entries", `legend: use at most ${String(limits.swatches)} entries in a row.`)
+  build: ({ name, entries, flow, sampleSize }, { gap, columnGap, near, swatch, sample }, kit): LayoutFrame => {
+    if (flow === "row" && entries.length > limits.row)
+      throw new BlockPropertyError("entries", `legend: use at most ${String(limits.row)} entries in a row.`)
+    const diagram = sampleSize === "diagram"
+    const place: Place = {
+      box: {
+        x: 0,
+        y: 0,
+        w: diagram ? swatch : sample,
+        h: diagram ? 0 : sample,
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+      },
+      sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
+    }
     return {
       type: "frame",
       name,
@@ -114,32 +123,21 @@ export const legend = definePart({
         layout:
           flow === "row"
             ? { mode: "row", gap, padding: flat, align: "center-left", wrap: true }
-            : { mode: "column", gap: 0, padding: flat, align: "top-left" },
+            : { mode: "column", gap: columnGap, padding: flat, align: "top-left" },
       },
-      children: entries.map(({ mark, words, key }) => {
-        if (flow === "column" && mark === "key" && key !== undefined)
-          return textLayer({ name: `${name}: ${key}`, text: words, emphasis: "default" }, { style: "caption" })
-        if (!isMark(mark))
-          throw new BlockPropertyError("entries", `legend: mark must be one of ${legendMarks.join(", ")}, not ${mark}`)
-        const said = textLayer({ name: `${name}: ${words}`, text: words, emphasis: "default" }, { style: "caption" })
-        const text = said.props?.text
+      children: entries.map((entry) => {
+        const { words: text } = entry
+        if (entry.part === "text") return kit.part("label", { name: `${name}: ${entry.key}`, text, size: "caption" })
         return {
           type: "frame",
-          name: `${name}: ${words} entry`,
+          name: `${name}: ${text} entry`,
           props: {
             sizing: { w: "hug", h: "hug" },
             layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
           },
           children: [
-            ...swatchOf(mark, `${name}: ${words} swatch`, look),
-            {
-              ...said,
-              props: {
-                ...said.props,
-                sizing: { w: "hug", h: "hug" },
-                ...(typeof text === "object" ? { text: { ...text, resize: "widthAndHeight" } } : {}),
-              },
-            },
+            ...sampleOf(entry, `${name}: ${text} swatch`, place, kit),
+            kit.part("label", { name: `${name}: ${text}`, text, size: "caption", fit: "hug" }),
           ],
         }
       }),
