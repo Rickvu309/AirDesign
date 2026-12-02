@@ -7,6 +7,7 @@ import {
   mcpRoutes,
   oauthRoutes,
   signInRoutes,
+  viewTools,
 } from "@airdesign/catalog"
 import { CLIENT_CAPABILITIES_META_KEY, PROTOCOL_VERSION_META_KEY } from "@modelcontextprotocol/server"
 import { Client } from "pg"
@@ -101,7 +102,7 @@ function events(event: string, email: string, properties: object[]) {
       api_key: "phc_example",
       event,
       distinct_id: createHmac("sha256", secret).update(email).digest("hex"),
-      properties: { ...allowed, internal: email === owner, $process_person_profile: false },
+      properties: { ...allowed, internal: email === owner, $process_person_profile: false, $geoip_disable: true },
     })),
   )
 }
@@ -273,6 +274,20 @@ it("counts MCP-created decks and MCP tool results, including errors inside HTTP 
     { tool: "airdesign_execute", ok: false, client: registeredName },
   ])
   expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/Private title|private@example.com/)
+})
+
+it("excludes MCP App view calls from agent tool events", async () => {
+  const email = "view-tools@example.com"
+  const cookie = await sign(email)
+  const authorization = await bearer(cookie)
+  const deck = "signal-view-deck"
+  expect((await post(doomRoutes.create, cookie, { deck })).json).toMatchObject({ ok: true })
+  for (const name of Object.values(viewTools)) {
+    const reply = await tool(name, { deck }, { authorization })
+    expect(reply.status).toBe(200)
+    if (name === viewTools.open) expect(reply.text).toContain('"ok":true')
+  }
+  events("mcp_tool_called", email, [])
 })
 
 it("counts a deck created through Aira's session tool call", async () => {
