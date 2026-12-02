@@ -1,9 +1,8 @@
-import { feedbackRoute, type FeedbackResult } from "@airdesign/catalog"
+import { feedbackRoute } from "@airdesign/catalog"
 
 export type FeedbackSource = { readonly page: "home" } | { readonly page: "editor"; readonly deck: string }
 
-type Limit = Extract<FeedbackResult, { refusal: "limit" }>
-export type FeedbackAnswer = { kind: "sent" } | { kind: "failed" } | ({ kind: "limit" } & Pick<Limit, "note">)
+export type FeedbackAnswer = { kind: "sent" } | { kind: "failed" } | { kind: "limit"; retryAt: Date }
 
 export const feedbackTextLimit = feedbackRoute.read.input.shape.text.maxLength ?? undefined
 
@@ -30,10 +29,12 @@ export async function sendFeedback(
       body.ok === false &&
       "refusal" in body &&
       body.refusal === "limit" &&
-      "note" in body &&
-      typeof body.note === "string"
-    )
-      return { kind: "limit", note: body.note }
+      "retryAt" in body &&
+      typeof body.retryAt === "string"
+    ) {
+      const retryAt = new Date(body.retryAt)
+      if (Number.isFinite(retryAt.getTime())) return { kind: "limit", retryAt }
+    }
     return failed
   } catch {
     return failed

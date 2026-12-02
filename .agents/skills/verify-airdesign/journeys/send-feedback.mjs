@@ -21,6 +21,8 @@ async function verifyFeedback(kit, surface) {
   const send = dialog.getByRole("button", { name: copy.send, exact: true })
   await expect(box).toBeFocused()
   await expect(send).toBeDisabled()
+  const dark = await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches)
+  await expect(dialog).toHaveCSS("color-scheme", surface === "home" && dark ? "dark" : "light")
   await capture("feedback-empty")
   await box.press(Escape)
   await expect(dialog).toBeHidden()
@@ -58,6 +60,7 @@ async function verifyFeedback(kit, surface) {
   expect(saved.status()).toBe(200)
   expect(await saved.json()).toEqual({ ok: true })
   await expect(dialog.getByRole("status")).toHaveText(copy.sent)
+  await expect(page.locator("[data-sonner-toast]")).toHaveCount(0)
   await capture("feedback-sent")
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
@@ -73,10 +76,13 @@ async function verifyFeedback(kit, surface) {
   const limited = await refusal
   expect(limited.status()).toBe(429)
   const answer = await limited.json()
-  expect(answer).toMatchObject({ ok: false, refusal: "limit" })
-  await expect(dialog.getByRole("alert")).toHaveText(answer.note)
+  expect(answer).toMatchObject({ ok: false, refusal: "limit", retryAt: expect.any(String) })
   await expect(box).toHaveValue(text)
+  const alert = dialog.getByRole("alert")
+  await expect(alert).not.toBeEmpty()
   await capture("feedback-limit")
+  await expect(alert).toContainText("You can send another")
+  await expect(alert).not.toContainText("UTC")
   note(
     `${surface}: two clicks opened feedback. The API accepted the retry with the right page and deck, and refused the twenty-first report.`,
   )

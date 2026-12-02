@@ -33,12 +33,12 @@ export const screens = {
     )
   },
   "/screens/s81-08-account-feedback-limit": function FeedbackLimit() {
+    const retryAt = new Date()
+    retryAt.setDate(retryAt.getDate() + 1)
+    retryAt.setHours(15, 45, 0, 0)
     return (
       <Dialog open>
-        <FeedbackContent
-          state={{ kind: "limit", note: "You can send feedback again on 2026-12-03 at 15:45:00 UTC." }}
-          text={report}
-        />
+        <FeedbackContent state={{ kind: "limit", retryAt }} text={report} />
       </Dialog>
     )
   },

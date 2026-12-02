@@ -2,8 +2,6 @@ import { feedbackRoute } from "@airdesign/catalog"
 import { expect, it, vi } from "vitest"
 import { sendFeedback } from "./send-feedback"
 
-const note = "You can send feedback again on 2026-12-03 at 15:45:00 UTC."
-
 it.each([
   [
     { page: "home", text: "  A note  " },
@@ -24,19 +22,22 @@ it.each([
   expect(JSON.parse(String(send.mock.calls[0]?.[1]?.body))).toEqual(body)
 })
 
-it("returns the server's daily-limit message", async () => {
+it("returns the server's reset time for a daily-limit refusal", async () => {
+  const retryAt = "2026-12-03T15:45:00.000Z"
   const send = vi
     .fn<typeof fetch>()
-    .mockResolvedValue(
-      Response.json({ ok: false, refusal: "limit", note, retryAt: "2026-12-03T15:45:00.000Z" }, { status: 429 }),
-    )
-  expect(await sendFeedback({ page: "home", text: "A note" }, send)).toEqual({ kind: "limit", note })
+    .mockResolvedValue(Response.json({ ok: false, refusal: "limit", retryAt }, { status: 429 }))
+  expect(await sendFeedback({ page: "home", text: "A note" }, send)).toEqual({
+    kind: "limit",
+    retryAt: new Date(retryAt),
+  })
 })
 
 it.each([
   () => Response.json({ ok: false, refusal: "field" }, { status: 400 }),
   () => Response.json({ ok: false, refusal: "session" }, { status: 401 }),
   () => Response.json({ ok: false, refusal: "limit" }, { status: 429 }),
+  () => Response.json({ ok: false, refusal: "limit", retryAt: "unavailable" }, { status: 429 }),
   () => Response.json({ ok: true }, { status: 503 }),
   () => new Response("Unavailable"),
 ])("treats other refusals and unreadable responses as failures", async (response) => {

@@ -1,5 +1,5 @@
 @media (prefers-color-scheme: dark) {
-  [data-feedback-dialog] {
+  [data-feedback-theme="system"] {
     color-scheme: dark;
     --background: var(--menu-dark);
     --foreground: var(--white-88);
