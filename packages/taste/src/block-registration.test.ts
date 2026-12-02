@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs"
+import { existsSync, readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
 import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
@@ -39,12 +39,24 @@ describe("block registration", () => {
     expect(unlisted).toEqual([])
   })
 
-  it.each(["block-style-switch", "quality-cards"])("gives every need its own file in %s", (folder) => {
-    expect(readdirSync(new URL(`./${folder}/`, import.meta.url)).toSorted()).toEqual(
-      Object.keys(listedBlocks)
-        .map((need) => `${need}.test.ts`)
-        .toSorted(),
-    )
+  it.each(["block-hand-edits", "block-style-switch", "quality-cards"])(
+    "gives every need its own file in %s",
+    (folder) => {
+      expect(readdirSync(new URL(`./${folder}/`, import.meta.url)).toSorted()).toEqual(
+        Object.keys(listedBlocks)
+          .map((need) => `${need}.test.ts`)
+          .toSorted(),
+      )
+    },
+  )
+
+  it.each([
+    "./calendar-heat-map-hand-edits.test.ts",
+    "./calendar-heat-map-style-switch.test.ts",
+    "./calendar-style-switch.test.ts",
+    "./waffle-style-switch.test.ts",
+  ])("runs %s separately from the need suites", (file) => {
+    expect(existsSync(new URL(file, import.meta.url))).toBe(true)
   })
 
   it.each(Object.entries(listedBlocks))("lists only %s blocks, in name order", (need, listed) => {

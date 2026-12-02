@@ -27,6 +27,8 @@ const families = styles.map(({ id, theme, variants }) => ({
   variants: variants.map(({ name, theme }) => ({ id: `${id}/${name}`, theme })),
 }))
 const looks = families.flatMap(({ base, variants }) => [base, ...variants])
+const baseLooks = families.map(({ base }) => base)
+const blocksWithSeparateSwitchTests: ReadonlySet<string> = new Set(["calendar", "calendar-heat-map", "waffle"])
 type Rebuild = ReturnType<typeof rebuildOf>
 
 function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
@@ -117,8 +119,8 @@ function expectFresh(fold: doom.Doom, fresh: Placed, name: string, label: string
   expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(treeOf(fresh.fold, rootOf(fresh.fold, name)))
 }
 
-export const testStyleSwitches = (need: Need) =>
-  describe.each(blocksByNeed[need].map(({ name }) => name))("%s after a style or format switch", (name) => {
+function testBlockSwitches(names: readonly string[]) {
+  describe.each(names)("%s after a style or format switch", (name) => {
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
 
@@ -151,9 +153,17 @@ export const testStyleSwitches = (need: Need) =>
         )
 
       describe(formatName, () => {
-        it.each(families)("matches fresh placement after $base.id switches to every other base style", ({ base }) => {
-          for (const { base: to } of families) if (to !== base) expectLook(base, to)
-        })
+        for (const from of baseLooks) {
+          const destinations = baseLooks.filter((to) => to !== from)
+          if (blocksWithSeparateSwitchTests.has(name)) {
+            for (const to of destinations)
+              it(`matches fresh placement after ${from.id} switches to ${to.id}`, () => expectLook(from, to))
+          } else {
+            it(`matches fresh placement after ${from.id} switches to every other base style`, () => {
+              for (const to of destinations) expectLook(from, to)
+            })
+          }
+        }
 
         for (const { base, variants } of families)
           for (const variant of variants) {
@@ -168,3 +178,11 @@ export const testStyleSwitches = (need: Need) =>
       (from) => expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`),
     )
   })
+}
+
+export const testStyleSwitches = (need: Need) =>
+  testBlockSwitches(
+    blocksByNeed[need].map(({ name }) => name).filter((name) => !blocksWithSeparateSwitchTests.has(name)),
+  )
+
+export const testBlockStyleSwitches = (name: string) => testBlockSwitches([name])
