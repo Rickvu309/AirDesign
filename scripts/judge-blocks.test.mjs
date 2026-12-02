@@ -1,8 +1,18 @@
 import assert from "node:assert/strict"
-import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { execFileSync, spawnSync } from "node:child_process"
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 import { commitFolder, judgeText, judgingCommit, restamped } from "./judge-blocks.mjs"
 
@@ -116,6 +126,80 @@ const alone = { block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", ru
 const qualifying = { ...alone, block: "callout-box", companion: { block: "column", h: 440, props: {} } }
 assert.equal(judgeText([alone]).includes("content above the block"), false)
 assert.equal(judgeText([qualifying]).includes("Judge only the block `images.json` names"), true)
+
+const sheets = [
+  {
+    ...alone,
+    definition: "sha256:tree",
+    checklist: "sha256:rules",
+    styles: ["standard", "editorial"],
+    rules: [
+      ...alone.rules,
+      { id: "number.rule", rule: "Is the number legible?" },
+      { id: "label.rule", rule: "Does it have a label?" },
+    ],
+  },
+  { ...qualifying, rules: [{ id: "callout.rule", rule: "Does it qualify the chart?" }] },
+]
+const judgeIntro = judgeText(sheets).split("## What to do")[0]
+assert.match(judgeIntro, /kpi.*Answer all 3 rules for each of its 2 images: 3 x 2 answers/)
+assert.match(judgeIntro, /callout-box.*Answer all 1 rule for each of its 1 image: 1 x 1 answers/)
+assert.match(judgeIntro, /Folder total: 7 answers/)
+
+const judgeFolder = destination()
+const judgeScripts = path.join(judgeFolder, "..", "scripts")
+mkdirSync(judgeFolder)
+mkdirSync(judgeScripts)
+for (const file of ["judge-blocks.mjs", "package-build.mjs"]) {
+  copyFileSync(fileURLToPath(new URL(file, import.meta.url)), path.join(judgeScripts, file))
+}
+writeFileSync(path.join(judgeFolder, "manifest.json"), JSON.stringify({ sheets }))
+const answerFile = path.join(judgeFolder, "answers.json")
+const verdicts = path.join(judgeFolder, "..", "packages/taste/files/verdicts")
+const record = (answers) => {
+  writeFileSync(answerFile, JSON.stringify(answers))
+  return spawnSync(
+    process.execPath,
+    [
+      path.join(judgeScripts, "judge-blocks.mjs"),
+      "record",
+      judgeFolder,
+      answerFile,
+      "--vendor",
+      "test",
+      "--model",
+      "judge",
+    ],
+    { encoding: "utf8" },
+  )
+}
+const yes = { answer: "yes", evidence: "A large number sits above its label." }
+const fullKpi = { "kpi.rule": yes, "number.rule": yes, "label.rule": yes }
+const fullAnswers = {
+  "kpi-standard.png": fullKpi,
+  "kpi-editorial.png": fullKpi,
+  "callout-box-standard.png": { "callout.rule": yes },
+}
+const short = record({ ...fullAnswers, "kpi-editorial.png": { "kpi.rule": yes } })
+assert.equal(short.status, 1, short.stderr)
+assert.match(
+  short.stderr,
+  /kpi-editorial\.png: expected 3 answers, got 1\. Missing rule ids: number\.rule, label\.rule\./,
+)
+assert.equal(existsSync(verdicts), false)
+
+const extra = record({ ...fullAnswers, "kpi-editorial.png": { ...fullKpi, "extra.rule": yes } })
+assert.equal(extra.status, 1, extra.stderr)
+assert.match(extra.stderr, /kpi-editorial\.png: expected 3 answers, got 4\./)
+assert.equal(existsSync(verdicts), false)
+
+const full = record(fullAnswers)
+assert.equal(full.status, 0, full.stderr)
+const recorded = JSON.parse(readFileSync(path.join(verdicts, "kpi/judge.json"), "utf8"))
+assert.equal(recorded.definition, sheets[0].definition)
+assert.equal(recorded.checklist, sheets[0].checklist)
+assert.deepEqual(recorded.answers, { standard: fullKpi, editorial: fullKpi })
+assert.equal(existsSync(path.join(verdicts, "callout-box/judge.json")), true)
 
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)
