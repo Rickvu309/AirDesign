@@ -21,6 +21,7 @@ import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import { AiraReviewLine } from "@/aira/aira-review-line"
 import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import { replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
@@ -131,23 +132,7 @@ function PieceView({
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
-  if (piece.kind === "review") {
-    const text =
-      piece.state === "working"
-        ? airaCopy.reviewingSlides(piece.slides)
-        : piece.state === "done"
-          ? piece.fixes === 0
-            ? airaCopy.reviewClear
-            : airaCopy.reviewFixes(piece.fixes)
-          : piece.state === "stopped"
-            ? airaCopy.reviewStopped
-            : airaCopy.reviewUnavailable
-    return (
-      <ChainOfThoughtLine data-aira-review={piece.state} status={statusOf[piece.state]}>
-        {text}
-      </ChainOfThoughtLine>
-    )
-  }
+  if (piece.kind === "review") return <AiraReviewLine piece={piece} status={statusOf[piece.state]} />
   return <MessageResponse>{piece.text}</MessageResponse>
 }
 
