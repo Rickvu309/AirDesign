@@ -7,8 +7,10 @@ const single = new RegExp(`${quote}((?:\\.{1,2}\\/)*${piece})${quote}`, "g")
 const joined = new RegExp(`(?:${quote}${piece}${quote}\\s*,\\s*)+${quote}${piece}${quote}`, "g")
 const templateFolder = /`((?:\.{1,2}\/)+[\w@.-]+(?:\/[\w@.-]+)*\/)\$\{/g
 const testFile = /\.test\.(mjs|mts|ts|tsx)$/
+const qualityCardReads = ["packages/doom/src/", "packages/taste/src/", "packages/taste/files/"]
 const readsTheScanMisses = {
-  "packages/taste/src/quality-cards/": ["packages/doom/src/", "packages/taste/src/", "packages/taste/files/"],
+  "packages/taste/src/quality-cards/": qualityCardReads,
+  "packages/taste/src/quality-cards-calendar-heat-map/": qualityCardReads,
 }
 const missedReadsOf = (test) =>
   Object.entries(readsTheScanMisses).flatMap(([reader, reads]) => (test.startsWith(reader) ? reads : []))

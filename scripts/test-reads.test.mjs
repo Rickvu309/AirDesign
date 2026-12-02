@@ -158,7 +158,9 @@ try {
 
 const tracked = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean)
 const real = testReads(root, tracked)
-const qualityCardTests = tracked.filter((file) => file.startsWith("packages/taste/src/quality-cards/"))
+const qualityCardTests = tracked.filter((file) =>
+  /^packages\/taste\/src\/quality-cards(?:-calendar-heat-map)?\//.test(file),
+)
 const readByEveryQualityCardTest = (file) =>
   qualityCardTests.length > 0 && qualityCardTests.every((test) => readersOf(real, file).includes(test))
 
