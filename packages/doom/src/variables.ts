@@ -35,6 +35,7 @@ export type VariableScope =
   | "strokeWidth"
   | "dash"
   | "opacity"
+  | "gradientStop"
   | "chart"
 
 export type VariableCategory = {
@@ -79,6 +80,7 @@ export const variableCategories: readonly VariableCategory[] = [
       "radius",
       "strokeWidth",
       "opacity",
+      "gradientStop",
     ],
   },
 ]
@@ -132,8 +134,8 @@ const fieldScopes: FieldScopes = {
   sizing: { minW: "width", maxW: "width", minH: "height", maxH: "height" },
   radius: "radius",
   opacity: "opacity",
-  fills: { opacity: "opacity", color: "fill" },
-  strokes: { opacity: "opacity", color: "stroke" },
+  fills: { opacity: "opacity", color: "fill", stops: { at: "gradientStop" } },
+  strokes: { opacity: "opacity", color: "stroke", stops: { at: "gradientStop" } },
   stroke: { weight: "strokeWidth", sides: "strokeWidth", dash: "dash" },
   geometry: { gap: "gap" },
 }

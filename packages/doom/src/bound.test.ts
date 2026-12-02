@@ -74,6 +74,45 @@ const textRule = { var: "text", tint: 0.85 }
 const panelRule = { var: "background2", tint: 0.12 }
 
 describe("a bound field follows the deck's variables", () => {
+  it("resolves a bound gradient stop on a style switch and keeps it bound through a rebuild", () => {
+    const piece = (at: number, label: string) => {
+      const tree = kpi({ value: "42", label })
+      return {
+        ...tree,
+        props: {
+          ...tree.props,
+          fills: [
+            {
+              kind: "gradient",
+              shape: "linear",
+              angle: 0,
+              stops: [
+                { at, color: { var: "accent1" } },
+                { at: 1, color: { var: "background" } },
+              ],
+            },
+          ] satisfies readonly Paint[],
+          bound: { "fills.0.stops.0.at": "part.card.fade" },
+        },
+      }
+    }
+    const placed = build(agentDeck(), { op: "paste", piece: piece(0.5, "Revenue"), parent: ids.slide })
+    const root = lastChild(placed, ids.slide).id
+    const { after: switched } = landed(placed, [{ node: ids.deck, prop: "theme", value: restyled }])
+    expect(propOf(switched.nodes.get(root), "fills")).toEqual(piece(0.8, "Revenue").props.fills)
+    expect(stale(switched)).toEqual([])
+
+    const next = piece(0.8, "Net revenue")
+    const rebuild: Intent = { op: "rebuild", target: root, base: piece(0.8, "Revenue"), next }
+    const { after: rebuilt } = landed(switched, compiled(switched, rebuild, minter("r")))
+    expect(propOf(rebuilt.nodes.get(root), "fills")).toEqual(next.props.fills)
+    expect(boundOf(rebuilt, root)).toEqual(next.props.bound)
+
+    const { after: restored } = landed(rebuilt, [{ node: ids.deck, prop: "theme", value: theme() }])
+    expect(propOf(restored.nodes.get(root), "fills")).toEqual(piece(0.5, "Net revenue").props.fills)
+    expect(stale(restored)).toEqual([])
+  })
+
   it("rewrites every bound radius, gap, stroke weight, fill opacity and part colour in the same edit as a style switch", () => {
     const doom = boundCard()
     expect(look(doom)).toEqual({ radius: 16, gap: 24, weight: 2, opacity: 0.2, rule: textRule })
