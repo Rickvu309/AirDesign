@@ -309,7 +309,7 @@ function known(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<strin
 
 function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string): doom.Node {
   const node = typeof id === "string" ? plan.view.nodes.get(id as doom.NodeId) : undefined
-  if (node === undefined || doom.parentOf(node) == null)
+  if (node === undefined || !doom.onDeck(plan.view.nodes, node.id) || node.type === "deck")
     stop(
       plan,
       op,

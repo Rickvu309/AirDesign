@@ -6,7 +6,7 @@ import { readExecute } from "./execute-wire.js"
 import { inputRefusal, readInput } from "./wire.js"
 import { readAppState } from "./read-wire.js"
 import { sharedSchemas } from "./shared-schema.js"
-import { readRun, type WireReader } from "./wire.js"
+import { readRun, readRunTurn, type WireReader } from "./wire.js"
 
 const readOptionalName = readInput(z.strictObject({ name: z.string().exactOptional() }), inputRefusal)
 
@@ -59,14 +59,13 @@ export const catalog = {
       "Call when your run is finished, with the runId from airdesign_execute, so a person's edits stop closing layers to you.",
   },
   undo_run: {
-    title: "Undo run",
+    title: "Undo or redo run",
     idempotent: true,
     destructive: true,
     kind: "command",
     runsOn: "server",
-    read: readRun,
-    description:
-      "Undo your own run. Send the runId from airdesign_execute. The answer says what came back and what stayed, and why.",
+    read: readRunTurn,
+    description: "Undo your run. Set redo=true to restore it if undo only removed untouched blocks.",
   },
   execute: {
     title: "Edit deck",

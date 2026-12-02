@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf, journeySecondsName } from "../tests/journeys/journey-shards.mjs"
 import { knowsMain } from "./checked.mjs"
 import { foldedSeconds, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
-import { unitSecondsFile } from "./unit-test-files.mjs"
+import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "./unit-test-files.mjs"
 
 export const timingsCommand = "pnpm timings"
 
@@ -55,20 +55,37 @@ export const foldTimings = (root) =>
     return [{ record, changed: after !== before }]
   })
 
-export const timingRefusals = (paths) => {
+export const timingRefusals = (paths, first = {}) => {
   const records = paths.filter((file) => recordFiles.includes(file))
   if (records.length === paths.length) return []
-  return records.map(
-    (record) =>
-      `${record} changed beside other files. A local test run measures into ${measuredName(record)}, and only \`${timingsCommand}\` writes ${record}, in a pull request that changes nothing else. Put it back with: git checkout origin/main -- ${record}`,
-  )
+  return records
+    .filter((record) => record !== unitSecondsFile || Object.keys(first).length === 0)
+    .map(
+      (record) =>
+        `${record} changed beside other files. A local test run measures into ${measuredName(record)}, and only \`${timingsCommand}\` writes ${record}, in a pull request that changes nothing else. Put it back with: git checkout origin/main -- ${record}`,
+    )
 }
 
-export const changedPaths = (root) => {
-  const git = (args) =>
-    execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
-  const base = git(["merge-base", "origin/main", "HEAD"])
-  return git(["diff", "--name-only", base]).split("\n").filter(Boolean)
+const gitIn = (root) => (args) =>
+  execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+
+const mainBase = (root) => gitIn(root)(["merge-base", "origin/main", "HEAD"])
+
+export const changedPaths = (root, base = mainBase(root)) =>
+  gitIn(root)(["diff", "--name-only", base]).split("\n").filter(Boolean)
+
+export const firstUnitTimings = (root, base) => {
+  const git = gitIn(root)
+  const before = JSON.parse(git(["show", `${base}:${unitSecondsFile}`]))
+  const after = readUnitSeconds(root)
+  if (Object.entries(before).some(([file, seconds]) => after[file] !== seconds)) return {}
+  const first = Object.entries(after).filter(([file]) => !Object.hasOwn(before, file))
+  if (first.length === 0) return {}
+  const added = new Set(git(["diff", "--name-only", "--diff-filter=A", "-z", base]).split("\0"))
+  const tests = new Set(unitTestFiles(root))
+  return first.every(([file, seconds]) => added.has(file) && tests.has(file) && Number.isFinite(seconds) && seconds > 0)
+    ? Object.fromEntries(first)
+    : {}
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -78,10 +95,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.error("origin/main is missing, so the timing records cannot be judged. Run git fetch origin main.")
       process.exit(1)
     }
-    const refused = timingRefusals(changedPaths(root))
+    const base = mainBase(root)
+    const paths = changedPaths(root, base)
+    const first = paths.includes(unitSecondsFile) ? firstUnitTimings(root, base) : {}
+    const refused = timingRefusals(paths, first)
     for (const line of refused) console.error(line)
     if (refused.length > 0) process.exit(1)
-    console.log("timings: no timing record changed beside other files")
+    console.log("timings: existing timings changed only on a timing-only branch")
   } else {
     const folded = foldTimings(root)
     if (folded.length === 0)
@@ -91,6 +111,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const { record, changed } of folded)
       console.log(`${record}: ${changed ? "rewritten" : "unchanged, every measure is within half and double"}`)
     if (folded.some(({ changed }) => changed))
-      console.log("Commit these files alone and open a pull request that changes nothing else.")
+      console.log("Commit timing updates in their own pull request. A new unit test can carry its first timing.")
   }
 }

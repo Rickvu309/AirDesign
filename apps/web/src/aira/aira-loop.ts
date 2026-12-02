@@ -121,6 +121,7 @@ function settled(
       name: step.name,
       state,
       ...(step.summary === undefined ? {} : { summary: step.summary }),
+      ...(step.redo === true ? { redo: true } : {}),
       ...(state !== "refused" || refusal === undefined ? {} : { refusal }),
       ...(fontIssue === undefined ? {} : { fontIssue }),
       ...(bakedLayouts === undefined || bakedLayouts.length === 0 ? {} : { bakedLayouts }),

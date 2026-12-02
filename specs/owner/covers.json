@@ -22,8 +22,8 @@
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "e976f534a60a",
-      "blob": "9453a5d59bb969fb63f9b5418466ad62412e4564"
+      "digest": "f0ce238f0549",
+      "blob": "fbbd3893bf02adad48644856dac6e79401bf8a16"
     },
     {
       "file": "apps/api/src/doom/doom-route.ts",
@@ -44,8 +44,8 @@
         "listSql",
         "spendOnce"
       ],
-      "digest": "deaf8c4a3488",
-      "blob": "4361b0cfc5caad71e29cf7a8553018cb373229fc"
+      "digest": "0187bd8ae955",
+      "blob": "58dd20510b988b01dd37a7df6b327eda6da1769a"
     },
     {
       "file": "apps/api/src/doom/media.ts",

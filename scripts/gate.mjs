@@ -12,7 +12,8 @@ import { checkSteps } from "./check-steps.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
 import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { timeMetric } from "./metrics.mjs"
-import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { firstUnitTimings } from "./timings.mjs"
+import { readUnitSeconds, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -23,14 +24,25 @@ const secondsPerFile = 1
 export const packagesFor = (changed) =>
   [...new Set(changed.flatMap((file) => file.match(/^(?:apps|packages)\/[^/]+(?=\/)/)?.[0] ?? []))].sort()
 
-export const testsFor = ({ map, related, inventory, changed, seconds = {}, distance = () => 0, blockScope }) => {
+export const testsFor = ({
+  map,
+  related,
+  inventory,
+  changed,
+  seconds = {},
+  firstTimings = {},
+  distance = () => 0,
+  blockScope,
+}) => {
   const reach = unitTestsIn(map.unitTests, inventory)
   const reached = new Set(reach.filter((file) => qualityCardTestIn(file, blockScope)))
-  const weight = (file) => secondsPerFile + (seconds[file] ?? Number.POSITIVE_INFINITY) / 2
-  const mandatory = new Set(changed.filter((file) => reached.has(file)))
+  const cost = (duration) => secondsPerFile + duration / 2
+  const weight = (file) => cost(seconds[file] ?? Number.POSITIVE_INFINITY)
+  const deferred = new Set(Object.keys(firstTimings).filter((file) => cost(firstTimings[file]) > unitSecondsBudget))
+  const mandatory = new Set(changed.filter((file) => reached.has(file) && !deferred.has(file)))
   const readers = new Set(map.readers)
   const candidates = [...new Set([...readers, ...(map.unitTests === "all" ? [] : related)])].filter(
-    (file) => reached.has(file) && !mandatory.has(file) && weight(file) <= unitSecondsBudget,
+    (file) => reached.has(file) && !mandatory.has(file) && !deferred.has(file) && weight(file) <= unitSecondsBudget,
   )
   const files = [...mandatory]
   let spent = files.reduce((sum, file) => sum + weight(file), 0)
@@ -265,6 +277,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           inventory,
           changed: plan.changed,
           blockScope,
+          firstTimings: plan.changed.includes(unitSecondsFile) ? firstUnitTimings(root, base) : {},
           seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(root) : {},
           distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
         })

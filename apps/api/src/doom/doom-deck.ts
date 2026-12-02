@@ -50,7 +50,7 @@ const updateSql = `
 with updated as (
   update deck.doom
   set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now()
-  where id = $1 and rev = $7
+  where id = $1 and rev = $7 and owner = $13 and trashed is null
   returning id, rev
 ),
 logged as (
@@ -58,7 +58,9 @@ logged as (
 ),
 landed as (select id from updated),
 written as (${writeNodesSql.replace("$NODES", "$10")})
-select rev, pg_notify('deck', deck || ':' || rev::text) as notified from logged`
+select rev, pg_notify('deck', deck || ':' || rev::text) as notified,
+  case when $12::integer > 0 then deck.discard_undo_rows(deck, $13, rev, $12) end as discarded
+from logged`
 
 const sinceSql = `
 select s.owner, s.rev, s.trashed is not null as trashed,
@@ -205,6 +207,7 @@ export async function editDoom(
     }
     const next = landing.doom
     const touched = nodeRows(next, changedNodes(part, next))
+    const discarded = part.nodes.size - [...part.nodes.keys()].filter((id) => next.nodes.has(id)).length
     const deck = touched.find((row) => row.type === "deck")
     const runsMoved =
       next.runs.size !== part.runs.size || [...next.runs].some(([name, run]) => part.runs.get(name) !== run)
@@ -223,6 +226,8 @@ export async function editDoom(
         JSON.stringify(read),
         JSON.stringify(touched),
         replaced,
+        discarded,
+        email,
       ])
       if (wrote.rows.length > 0) return { ok: true, deck: parsed.deck, rev: landed.rev } as const
     } catch (error) {

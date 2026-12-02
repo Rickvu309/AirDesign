@@ -6,13 +6,15 @@ const setAside: ReadonlySet<doom.Refusal["refused"]> = new Set(["shape", "limit"
 
 export const catchingUpResolves = (refused: doom.Refusal["refused"]): boolean => !setAside.has(refused)
 
-export type Pressed = Omit<doom.Pressed, "writes"> & { readonly owned: readonly string[] }
+type Turn = Exclude<doom.Undoable, { readonly pressed: doom.Pressed }>
+export type Pressed = Omit<doom.Pressed, "writes"> & { readonly owned: readonly string[]; readonly block?: Turn }
 
 export const pressedOn = (
   server: doom.Doom,
   now: doom.Doom,
   writes: readonly doom.Write[],
   owned: readonly string[] = [],
+  turn?: Turn,
 ): Pressed => ({
   since: server.rev,
   measuredIn: new Map(writes.map(({ node }) => [node, doom.parentOf(now.nodes.get(node))?.id ?? null])),
@@ -22,6 +24,7 @@ export const pressedOn = (
     ),
   ),
   owned,
+  ...(turn !== undefined && writes.some((write) => write.blockUndo === "discard") ? { block: turn } : {}),
 })
 
 export function remember<T>(turned: Map<string, T>, once: string, pressed: T) {
@@ -67,11 +70,16 @@ export async function onStanding(
     const rev = server.onces.get(name)
     if (rev !== undefined) headOwned.add(rev)
   }
-  const rebuilt = doom.undo(
-    server,
-    { pressed: { ...pressed, writes: head.edit.writes } },
-    { ...head.edit, measure, owned: headOwned, variables: variablesOf },
-  )
+  const block = pressed.block
+  const at = block !== undefined && "step" in block ? server.onces.get(block.step.once) : undefined
+  const turn =
+    at !== undefined && block !== undefined && "step" in block ? { ...block, step: { ...block.step, rev: at } } : block
+  const rebuilt = doom.undo(server, turn ?? { pressed: { ...pressed, writes: head.edit.writes } }, {
+    ...head.edit,
+    measure,
+    owned: headOwned,
+    variables: variablesOf,
+  })
   if (!doom.isRefusal(rebuilt) && JSON.stringify(rebuilt.edit.writes) === JSON.stringify(head.edit.writes))
     return undefined
 
@@ -123,16 +131,13 @@ export async function onStanding(
           mine.add(at)
           extra.push(at)
         }
-        const undone = doom.undo(
-          view,
-          { step: { ...prior.edit, author: each.edit.author, rev }, before: prior.before },
-          { ...each.edit, measure, owned: mine, variables: variablesOf },
-        )
+        const step = { step: { ...prior.edit, author: each.edit.author, rev }, before: prior.before }
+        const undone = doom.undo(view, step, { ...each.edit, measure, owned: mine, variables: variablesOf })
         for (const at of extra) mine.delete(at)
         const writes = landing(name, undone)
         const built = writes.length === 0 ? undefined : queueEditOn(server, view, provisional, { ...each.edit, writes })
         made = built === undefined || doom.isRefusal(built) ? undefined : built
-        if (made !== undefined) again.set(name, pressedOn(server, view, writes, over.owned))
+        if (made !== undefined) again.set(name, pressedOn(server, view, writes, over.owned, step))
       }
     }
 

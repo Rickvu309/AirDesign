@@ -94,7 +94,13 @@ it("adds no token the model reads when the deck view is served", async () => {
   const plain = await firstCall(null)
   expect(served.listing.tools.length).toBeGreaterThan(plain.listing.tools.length)
   const tokens = firstCallTokens(served.listing, served.instructions)
-  console.log(`first call: ${String(tokens)} tokens the model reads, with and without the deck view`)
+  const instructions = tokensOf(served.instructions)
+  const runSchemas = served.listing.tools
+    .filter((tool) => tool.name === "airdesign_undo_run" || tool.name === "airdesign_redo_run")
+    .reduce((bytes, tool) => bytes + bytesOf(JSON.stringify(tool.inputSchema)), 0)
+  console.log(
+    `first call: ${String(tokens)}/${String(firstCallLimit)} tokens (${String(tokens - instructions)} listing, ${String(instructions)} instructions), with and without the deck view. Undo and redo input schemas: ${String(runSchemas)} bytes.`,
+  )
   expect(tokens).toBe(firstCallTokens(plain.listing, plain.instructions))
 })
 

@@ -81,6 +81,22 @@ describe("undoing a run, edit by edit from the values each write replaced", () =
     expect(undone.doom.children.get(group)).toEqual([ids.card, ids.side])
   })
 
+  it("keeps the contents of a block frame the person renamed", () => {
+    const frame = nodeId("a:1")
+    const title = nodeId("a:2")
+    const inserted = run(opened(), runA, [
+      ...create(frame, "frame", ids.slide),
+      { node: frame, prop: "origin", value: { block: "card", props: {} } },
+      ...create(title, "shape", frame),
+      { node: title, prop: "text", value: textOf("Revenue") },
+    ])
+    const renamed = by(inserted, person, [{ node: frame, prop: "name", value: "Revenue panel" }])
+    const { world: undone, kept } = undo(renamed)
+    expect(kept).toEqual([frame])
+    expect(nodeOf(undone, frame)).toMatchObject({ name: "Revenue panel", parent: { id: ids.slide } })
+    expect(nodeOf(undone, title)).toMatchObject({ text: { chars: "Revenue" }, parent: { id: frame } })
+  })
+
   it("keeps a text layer the run added when the person typed in it since", () => {
     const made = nodeId("a:1")
     let world = run(opened(), runA, [

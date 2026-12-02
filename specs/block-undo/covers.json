@@ -1,0 +1,17 @@
+{
+  "check": "checks-doom.md#block-undo",
+  "covers": [
+    {
+      "file": "packages/doom/src/inserted-roots.ts",
+      "names": ["changedBlockLayers", "insertedBlock", "keepInsertedRoots"],
+      "digest": "132f18e37832",
+      "blob": "54a8b06b37c77680129209df082d0c78057ed6ec"
+    },
+    {
+      "file": "packages/doom/src/apply-edit.ts",
+      "names": ["discardInsertedBlocks"],
+      "digest": "ba61ccbf1a25",
+      "blob": "d036b8f9021640088a065ca5f8884dc14d8eebc5"
+    }
+  ]
+}

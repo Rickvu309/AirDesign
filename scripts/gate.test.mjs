@@ -105,6 +105,18 @@ same(
   ["packages/document/src/t299.test.ts"],
 )
 same(
+  "a new test with an over-budget first timing stays in CI's reach and leaves room for a changed local test",
+  testsFor({
+    map: mapOf(["packages/document/"]),
+    related: document.slice(0, 2),
+    inventory,
+    changed: document.slice(0, 2),
+    firstTimings: { [document[0]]: 215.1 },
+    seconds: { [document[0]]: 215.1, [document[1]]: 2 },
+  }),
+  { files: [document[1]], reach: 300 },
+)
+same(
   "a measured reader takes priority over optional related tests, even outside Vitest's import graph",
   testsFor({
     map: mapOf(["packages/document/", "tests/edit-replay.test.ts"], {}, ["tests/edit-replay.test.ts"]),

@@ -2,7 +2,7 @@ import { expect } from "@playwright/test"
 import { airaCopy, airaStepWords, undoCopy } from "../bin/product-copy.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
 import { readDoom, selectNode } from "../look/doom-deck.mjs"
-import { addSlides, entries } from "../look/doom-slides.mjs"
+import { addSlides, entries, slideIds } from "../look/doom-slides.mjs"
 
 const built = (slide) => `
 const s = insert({ kind: "slide", after: ${JSON.stringify(slide)} })
@@ -121,7 +121,7 @@ export default async function drive(kit) {
   await log.getByRole("button", { name: undoCopy.undo }).click()
   await expect(entries(page)).toHaveCount(1)
   await expect(canvas.getByText("Renewals carried the quarter", { exact: true })).toHaveCount(0)
-  await expect.poll(async () => (await readDoom(kit, opened)).fold.nodes[airaTitle.id]?.parent).toBeNull()
+  await expect.poll(() => slideIds(kit, opened)).toEqual([first])
   await capture("aira-run-undone")
   note(
     "Aira read the shared guides over MCP and inserted a bar block with a source in execute. Chat Undo removed the slide from the filmstrip and the saved deck.",

@@ -11,6 +11,7 @@ export type Write = {
   readonly prop: WriteKey
   readonly value: unknown
   readonly base?: Rev
+  readonly blockUndo?: "discard" | "restore"
 }
 export type Author = {
   readonly kind: "person" | "agent"

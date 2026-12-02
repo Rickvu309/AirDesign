@@ -1,6 +1,7 @@
 import type { Doom, Landed, Node, Write } from "./doom.js"
 import { readLanded } from "./fold-json.js"
 import { type NodeId, type Rev, readNodeId, readRev } from "./ids.js"
+import { changedBlockLayers, keepInsertedRoots } from "./inserted-roots.js"
 import type { PropName, WriteKey } from "./props.js"
 import { readWriteKey } from "./read-write.js"
 import { lineEndsBack } from "./line-ends-back.js"
@@ -45,12 +46,14 @@ function valueIn(node: Node | undefined, key: WriteKey): unknown {
 }
 
 export function replacedBy(before: Doom, edit: Pick<Landed, "writes">): readonly Replaced[] {
-  return cellsOf(edit).map(({ node, key }) => ({
-    node,
-    key,
-    value: valueIn(before.nodes.get(node), key),
-    rev: before.revs.get(node)?.get(key) ?? null,
-  }))
+  return cellsOf(edit)
+    .filter(({ node, key }) => key === "parent" || before.nodes.has(node))
+    .map(({ node, key }) => ({
+      node,
+      key,
+      value: valueIn(before.nodes.get(node), key),
+      rev: before.revs.get(node)?.get(key) ?? null,
+    }))
 }
 
 const parentIn = (doom: Doom, node: NodeId): NodeId | null =>
@@ -64,10 +67,11 @@ function keptOf(now: Doom, edits: readonly Landed[], mine: ReadonlySet<Rev>): Re
   const touchedSince = (node: NodeId) =>
     [...(now.revs.get(node)?.values() ?? [])].some((at) => at > since && !mine.has(at))
   const subtree = (node: NodeId): NodeId[] => [node, ...(now.children.get(node) ?? []).flatMap(subtree)]
-  const kept = new Set<NodeId>()
+  const inserted = edits.flatMap(({ writes }) => writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
+  const { members, kept } = changedBlockLayers(now, inserted, touchedSince)
   for (const edit of edits)
     for (const write of edit.writes) {
-      if (write.prop !== "type" || kept.has(write.node) || deleted(now, write.node)) continue
+      if (write.prop !== "type" || members.has(write.node) || kept.has(write.node) || deleted(now, write.node)) continue
       const under = subtree(write.node)
       if (under.some(touchedSince)) for (const each of under) kept.add(each)
     }
@@ -154,8 +158,16 @@ function settle(
     .map((each) => each.node)
   const back = standing.filter((each) => each.prop === "parent" && each.value !== null).map((each) => each.node)
   const unshown = unshownOf(now, standing, [...left, ...back])
+  const inserted = new Set(
+    edits.flatMap(({ replaced }) =>
+      replaced.flatMap(({ node, key, rev }) => (key === "parent" && rev === null ? [node] : [])),
+    ),
+  )
   return {
-    writes: ordered(now, standing),
+    writes: ordered(
+      now,
+      keepInsertedRoots(now, standing, (node) => inserted.has(node)),
+    ),
     kept: roots,
     left: left.filter((node) => !unshown.has(node)),
     waiting: [...left, ...back].filter((node) => unshown.get(node) === true),

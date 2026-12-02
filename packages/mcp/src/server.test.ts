@@ -71,7 +71,7 @@ describe("createServer", () => {
     expect(remotes).toEqual([{ type: "streamable-http", url: "https://studio.example/mcp" }])
   })
 
-  it("lists seven tools", async () => {
+  it("lists the tools advertised by the catalog", async () => {
     const projected = projectTools(catalog)
     await withClient(sessionFor(), memoryDecks(started), async (client) => {
       const { tools } = await client.listTools()

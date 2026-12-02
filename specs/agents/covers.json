@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
-      "digest": "03e36ce40a3b",
-      "blob": "18ca7b819ad1002bf734a57708a2cb0ab905e6af"
+      "digest": "c8b57c043fa0",
+      "blob": "e0216732501ea74c6be3d3945eaef0d63bb0b60f"
     },
     {
       "file": "apps/api/src/account/admit.ts",
@@ -58,14 +58,14 @@
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "e976f534a60a",
-      "blob": "9453a5d59bb969fb63f9b5418466ad62412e4564"
+      "digest": "f0ce238f0549",
+      "blob": "fbbd3893bf02adad48644856dac6e79401bf8a16"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
       "names": ["callTool"],
-      "digest": "ca8c0d947f19",
-      "blob": "3e0aff509aa87bdf112b3e79c6f6feee453dce21"
+      "digest": "fe67f44a2bd2",
+      "blob": "1dac87eba61bc1084824d2422c3bb4a52916a909"
     },
     {
       "file": "packages/doom/src/intent-edit.ts",

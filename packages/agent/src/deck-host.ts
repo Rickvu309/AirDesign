@@ -33,6 +33,11 @@ export type SlideShot = string | { readonly failure: "fonts" }
 
 export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | "measure"> & {
   readonly undoRevs: (deck: DeckId, agent: string) => Promise<ReadonlySet<doom.Rev>>
+  readonly redoWrites?: (
+    deck: DeckId,
+    run: string,
+    agent: string,
+  ) => Promise<{ readonly ok: true; readonly writes: readonly doom.Write[] } | DoomRefusal>
 }
 
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }

@@ -12,6 +12,7 @@ import type { End } from "./geometry.js"
 import { freedInFold } from "./lost-ends.js"
 import { type Theme, themeKeys, withThemeValue } from "./theme.js"
 import { layeredOver } from "./layered-map.js"
+import { insertedBlock } from "./inserted-roots.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -208,11 +209,14 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
 
   if (key === "parent") {
     const parent = value as Parent | null
+    const restoringBlock = read.blockUndo === "restore"
+    if (restoringBlock && (!work.created.has(id) || propOf(node, "origin") === undefined))
+      return refuse("shape", id, key)
     if (parent !== null) {
       const target = work.nodes.get(parent.id)
       if (
         target === undefined ||
-        (deleted(target) && !takesBackDelete(doom, read)) ||
+        (deleted(target) && !restoringBlock && !takesBackDelete(doom, read)) ||
         underLayerDeletedHere(work, doom, parent.id)
       )
         return refuse("missing", id, key)
@@ -338,6 +342,30 @@ function protect(work: Working, landed: Landed, touched: ReadonlySet<NodeId>): v
     if (run.phase === "running") work.runs.set(name, { ...run, guarded: new Set([...run.guarded, ...touched]) })
 }
 
+function discardInsertedBlocks(work: Working, before: Doom, writes: readonly Write[]): Refusal | undefined {
+  for (const write of writes) {
+    if (write.blockUndo !== "discard") continue
+    const tree = insertedBlock(before, write.node)
+    if (
+      write.base === undefined ||
+      tree[0]?.rev !== write.base ||
+      parentOf(work.nodes.get(write.node)) !== null ||
+      tree.some(
+        (node) =>
+          (node.id !== write.node && work.nodes.get(node.id) !== node) ||
+          work.children.get(node.id) !== before.children.get(node.id),
+      )
+    )
+      return refuse("stale", write.node, "parent")
+    for (const { id } of tree) {
+      work.nodes.delete(id)
+      work.revs.delete(id)
+      work.children.delete(id)
+    }
+  }
+  return undefined
+}
+
 export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Refusal {
   if (doom.onces.has(landed.once)) return { doom, delta: noChange }
   if (landed.readBase !== undefined && landed.readBase !== doom.rev) return refuse("stale")
@@ -394,6 +422,8 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     })
   }
   protect(work, landed, new Set(landed.writes.map((each) => each.node)))
+  const discarded = discardInsertedBlocks(work, doom, landed.writes)
+  if (discarded !== undefined) return discarded
   const landedDoom: Doom = {
     nodes: work.nodes,
     revs: work.revs,

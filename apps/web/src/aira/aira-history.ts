@@ -231,6 +231,7 @@ function readStep(raw: unknown): AiraStep | undefined {
       name: step.name,
       state: step.state as ToolState,
       ...(summary === undefined ? {} : { summary }),
+      ...(step.redo === true ? { redo: true as const } : {}),
       ...(bakedLayouts.length === 0 ? {} : { bakedLayouts }),
     } as const
     if (typeof step.refusal !== "string") return read

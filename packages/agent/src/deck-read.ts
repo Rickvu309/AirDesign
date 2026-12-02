@@ -53,7 +53,8 @@ type Chosen =
 function chosenSlides(opened: Opened, query: Query): Chosen {
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)
   const detail = doom.readNodeId(query.detail)
-  const detailSlide = detail === undefined ? undefined : doom.slideOf(opened.fold, detail)
+  const detailSlide =
+    detail === undefined || !doom.onDeck(opened.fold.nodes, detail) ? undefined : doom.slideOf(opened.fold, detail)
   if (query.detail !== undefined && detailSlide === undefined)
     return { ok: false, result: refused("dead", { node: query.detail }) }
   const { slide = detailSlide, cursor } = query

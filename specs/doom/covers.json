@@ -3,15 +3,15 @@
   "covers": [
     {
       "file": "packages/doom/src/apply-edit.ts",
-      "names": ["applyEdit"],
-      "digest": "4ecf149e8f59",
-      "blob": "14cab653482100155d028d8d2dc58c16f2ace4c0"
+      "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
+      "digest": "c1b3949e950a",
+      "blob": "d036b8f9021640088a065ca5f8884dc14d8eebc5"
     },
     {
       "file": "packages/doom/src/invert.ts",
       "names": ["invert"],
-      "digest": "f7f1cffe1da1",
-      "blob": "1aa292961d0ff0b0c703ccf9a5414c67ff27e2d7"
+      "digest": "1ffa1200ee9d",
+      "blob": "21c78df77f43dd1853e10da854460d13b52fc153"
     },
     {
       "file": "packages/doom/src/view-of.ts",
@@ -28,14 +28,20 @@
     {
       "file": "packages/doom/src/undo.ts",
       "names": ["undo"],
-      "digest": "e7d7faab5883",
-      "blob": "6d54956dd0563df624814e71eda6c2d54dc2ad96"
+      "digest": "ac7e84afdc05",
+      "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
     },
     {
       "file": "packages/doom/src/land.ts",
       "names": ["landOn"],
       "digest": "da3592b45ea9",
-      "blob": "5e09f75a245dc81bec630bbbccf45cddb05d4b81"
+      "blob": "ba12b9216efb8463cb7b96bc7dd20a261166a2cb"
+    },
+    {
+      "file": "packages/doom/src/inserted-roots.ts",
+      "names": ["insertedBlock", "keepInsertedRoots", "restoreInsertedBlock"],
+      "digest": "0ca6b9102870",
+      "blob": "ca96960cd6182d88b7ab84398ccf944e4e75e1ae"
     }
   ]
 }

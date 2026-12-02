@@ -17,6 +17,14 @@ describe("run operations in the catalog", () => {
       "undo_run",
     ])
   })
+
+  it("accepts an optional boolean redo flag only on undo_run", () => {
+    const run = { deck: "deck", runId: "run" }
+    expect(catalog.undo_run.read(run)).toEqual({ ok: true, ...run })
+    expect(catalog.undo_run.read({ ...run, redo: true })).toEqual({ ok: true, ...run, redo: true })
+    expect(catalog.undo_run.read({ ...run, redo: "true" })).toEqual({ ok: false, refusal: "field" })
+    expect(catalog.stop_run.read({ ...run, redo: true })).toEqual({ ok: false, refusal: "field" })
+  })
 })
 
 describe("projectTools", () => {
@@ -73,7 +81,7 @@ describe("projectTools", () => {
       airdesign_read_skill: "Read guide",
       airdesign_send_feedback: "Send feedback",
       airdesign_stop_run: "Finish run",
-      airdesign_undo_run: "Undo run",
+      airdesign_undo_run: "Undo or redo run",
     })
   })
 
@@ -106,6 +114,10 @@ describe("projectTools", () => {
     }
     expect(toolInputSchema("stop_run")).toMatchObject({
       properties: { deck: { type: "string" }, runId: { type: "string" } },
+      required: ["deck", "runId"],
+    })
+    expect(toolInputSchema("undo_run")).toMatchObject({
+      properties: { redo: { type: "boolean" } },
       required: ["deck", "runId"],
     })
   })

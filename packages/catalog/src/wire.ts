@@ -100,13 +100,13 @@ export function inputRefusal(issues: readonly z.core.$ZodIssue[], raw: unknown):
   return deckRefusal
 }
 
-export const readRun = readInput(
-  z.strictObject({
-    deck: deckInput,
-    runId: z.string().regex(deckPattern).describe("The runId your edit answers carried."),
-  }),
-  inputRefusal,
-)
+const runInput = z.strictObject({
+  deck: deckInput,
+  runId: z.string().regex(deckPattern).describe("The runId your edit answers carried."),
+})
+
+export const readRun = readInput(runInput, inputRefusal)
+export const readRunTurn = readInput(runInput.extend({ redo: z.boolean().exactOptional() }), inputRefusal)
 
 export const readCapture = readInput(z.strictObject({ deck: deckInput }), inputRefusal)
 

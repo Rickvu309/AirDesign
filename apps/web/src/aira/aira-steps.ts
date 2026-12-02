@@ -1,6 +1,13 @@
 import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 import type { AiraStep, ToolState } from "@/aira/aira-loop"
-import { airaFontIssue, airaOtherStepWords, airaRefusalWords, airaStepWords, airaStepsSummary } from "@/copy/aira-copy"
+import {
+  airaFontIssue,
+  airaOtherStepWords,
+  airaRedoRunWords,
+  airaRefusalWords,
+  airaStepWords,
+  airaStepsSummary,
+} from "@/copy/aira-copy"
 
 export type StepLine = {
   readonly id: string
@@ -23,9 +30,10 @@ const opOf: ReadonlyMap<string, AgentOp> = new Map(projectTools(catalog).map((to
 
 const toldBySummary: ReadonlySet<ToolState> = new Set(["working", "done"])
 
-export function stepLine(name: string, state: ToolState, summary?: string): string | null {
+export function stepLine(name: string, state: ToolState, summary?: string, redo?: true): string | null {
   const op = opOf.get(name)
-  const words = op === undefined ? airaOtherStepWords : airaStepWords[op]
+  const words =
+    op === undefined ? airaOtherStepWords : op === "undo_run" && redo === true ? airaRedoRunWords : airaStepWords[op]
   if (words === null) return null
   const told = summary?.trim() ?? ""
   if (told === "" || !toldBySummary.has(state)) return words[state]
@@ -68,7 +76,7 @@ export function replyPieces(steps: readonly AiraStep[]): readonly ReplyPiece[] {
   let group: StepLine[] = []
   for (const step of steps) {
     if (step.kind === "tool") {
-      const text = stepLine(step.name, step.state, step.summary)
+      const text = stepLine(step.name, step.state, step.summary, step.redo)
       const reason = reasonFor(step)
       if (text !== null)
         group.push({ id: step.id, text, state: step.state, ...(reason === undefined ? {} : { reason }) })
