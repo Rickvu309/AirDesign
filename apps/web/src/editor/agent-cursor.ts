@@ -4,22 +4,45 @@ const edge = 3
 const labelRoom = 29
 const labelWidth = 100
 const easeOut = "cubic-bezier(0.22, 1, 0.36, 1)"
+const flightSegments = 32
 
 type Point = { readonly x: number; readonly y: number }
 type Landing = Point & { readonly above: boolean }
+type CanvasSize = { readonly clientWidth: number; readonly clientHeight: number }
 
-export function cursorFlight(from: Point, to: Point, height: number) {
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+export function cursorFlight(from: Point, to: Point, size: CanvasSize, velocity?: Point) {
   const distance = Math.hypot(to.x - from.x, to.y - from.y)
+  const duration = Math.min(280, 160 + distance * 0.32)
   const lift = Math.min(32, distance * 0.18)
   const middleY = (from.y + to.y) / 2
-  const bend = middleY >= lift ? -lift : Math.min(lift, height - middleY)
+  const bend = middleY >= lift ? -lift : Math.min(lift, size.clientHeight - middleY)
+  const speed = velocity === undefined ? 0 : Math.hypot(velocity.x, velocity.y)
+  const carry = Math.min(velocity === undefined ? 0 : duration / 3, speed === 0 ? 0 : 44 / speed)
+  const turn =
+    velocity === undefined || carry === 0
+      ? undefined
+      : {
+          x: clamp(from.x + velocity.x * carry, 0, size.clientWidth),
+          y: clamp(from.y + velocity.y * carry, 0, size.clientHeight),
+        }
   return {
-    duration: Math.min(280, 160 + distance * 0.32),
-    points: Array.from({ length: 9 }, (_, step) => {
-      const t = step / 8
+    duration,
+    points: Array.from({ length: flightSegments + 1 }, (_, step) => {
+      const t = step / flightSegments
+      const remaining = 1 - t
+      const progress = 1 - remaining ** 3
+      if (turn !== undefined) {
+        const influence = 3 * remaining ** 2 * t
+        return {
+          x: from.x + (to.x - from.x) * (progress - influence) + (turn.x - from.x) * influence,
+          y: from.y + (to.y - from.y) * (progress - influence) + (turn.y - from.y) * influence,
+        }
+      }
       return {
-        x: from.x + (to.x - from.x) * t,
-        y: from.y + (to.y - from.y) * t + 2 * bend * t * (1 - t),
+        x: from.x + (to.x - from.x) * progress,
+        y: from.y + (to.y - from.y) * progress + 2 * bend * progress * (1 - progress),
       }
     }),
   }
@@ -27,11 +50,29 @@ export function cursorFlight(from: Point, to: Point, height: number) {
 
 const translated = ({ x, y }: Point) => `translate(${x}px, ${y}px)`
 
+function directionOf(animation: Animation | undefined): Point | undefined {
+  const effect = animation?.effect
+  if (!(effect instanceof KeyframeEffect)) return
+  const { progress, duration } = effect.getComputedTiming()
+  if (typeof progress !== "number" || progress >= 1 || typeof duration !== "number" || duration <= 0) return
+  const frames = effect.getKeyframes()
+  const index = Math.floor(progress * (frames.length - 1))
+  const from = frames[index]?.transform
+  const to = frames[index + 1]?.transform
+  if (typeof from !== "string" || typeof to !== "string") return
+  const first = new DOMMatrix(from)
+  const next = new DOMMatrix(to)
+  const perMillisecond = (frames.length - 1) / duration
+  return { x: (next.e - first.e) * perMillisecond, y: (next.f - first.f) * perMillisecond }
+}
+
 export function hideAgentCursor(cursor: HTMLDivElement | null) {
   if (cursor === null || !cursor.hasAttribute("data-target")) return
   cursor.style.transform = getComputedStyle(cursor).transform
   const label = cursor.lastElementChild
   if (label instanceof HTMLElement) label.style.opacity = getComputedStyle(label).opacity
+  const tip = cursor.querySelector("svg")
+  if (tip !== null) tip.style.rotate = getComputedStyle(tip).rotate
   for (const animation of cursor.getAnimations({ subtree: true }))
     if (!(animation instanceof CSSTransition)) animation.cancel()
   delete cursor.dataset.target
@@ -84,8 +125,9 @@ export function pointAgentCursor(
   target: string,
   name: string,
   { x, y, above }: Landing,
-  { clientWidth, clientHeight }: { readonly clientWidth: number; readonly clientHeight: number },
+  size: CanvasSize,
 ) {
+  const { clientWidth, clientHeight } = size
   const style = getComputedStyle(cursor)
   const matrix = new DOMMatrix(style.transform === "none" ? undefined : style.transform)
   const from =
@@ -95,25 +137,34 @@ export function pointAgentCursor(
           y: Math.min(clientHeight, Math.max(0, y + (above ? -30 : 30))),
         }
       : { x: matrix.e, y: matrix.f }
-  cursor
-    .getAnimations()
-    .find((animation) => animation.id === "travel")
-    ?.cancel()
+  const prior = cursor.getAnimations().find((animation) => animation.id === "travel")
+  const velocity = directionOf(prior)
+  prior?.cancel()
   cursor.style.transform = translated({ x, y })
   cursor.dataset.target = target
   cursor.dataset.vertical = above ? "above" : "below"
   cursor.dataset.side = x + labelWidth > clientWidth && x > labelWidth ? "left" : "right"
   const label = cursor.lastElementChild
   if (label !== null) label.textContent = name
-  const flight = cursorFlight(from, { x, y }, clientHeight)
+  const flight = cursorFlight(from, { x, y }, size, velocity)
   const travel = cursor.animate(
     flight.points.map((point) => ({ transform: translated(point) })),
     {
       duration: flight.duration,
-      easing: easeOut,
     },
   )
   travel.id = "travel"
+  const tip = cursor.querySelector("svg")
+  if (tip !== null) {
+    const rotation = Number.parseFloat(getComputedStyle(tip).rotate) || 0
+    const bank = clamp((x - from.x) / 4, -12, 12)
+    for (const animation of tip.getAnimations()) animation.cancel()
+    tip.style.removeProperty("rotate")
+    tip.animate([{ rotate: `${rotation}deg` }, { rotate: `${bank}deg`, offset: 0.22 }, { rotate: "0deg" }], {
+      duration: flight.duration,
+      easing: easeOut,
+    })
+  }
   if (label instanceof HTMLElement) {
     label.style.removeProperty("opacity")
     for (const animation of label.getAnimations()) animation.cancel()
@@ -125,7 +176,7 @@ export function pointAgentCursor(
     })
   }
   const landing = cursor.querySelector("[data-agent-landing]")
-  if (landing === null) return
+  if (landing === null) return flight.duration
   for (const animation of landing.getAnimations()) animation.cancel()
   landing.animate(
     [
@@ -138,4 +189,5 @@ export function pointAgentCursor(
       easing: easeOut,
     },
   )
+  return flight.duration
 }
