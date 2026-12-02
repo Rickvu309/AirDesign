@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { airaMessageCap, airaTextCap, airaTools, readStop, readTurn } from "./aira-turn.js"
-import { airaTodoTool, readAiraTodo } from "./aira-todo.js"
+import { airaPlanTool, readAiraPlan } from "./aira-plan.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 
@@ -42,14 +42,14 @@ function refused(messages: unknown): void {
 }
 
 describe("Aira's tools", () => {
-  it("include the catalog's tools with inlined schemas and the Aira-only Todo tool", () => {
+  it("include the catalog's tools with inlined schemas and the Aira-only plan tool", () => {
     expect(airaTools).toEqual([
       ...projectTools(catalog).map((tool) => ({
         name: tool.name,
         description: tool.description,
         input_schema: inlinedSchema(toolInputSchema(tool.op)),
       })),
-      airaTodoTool,
+      airaPlanTool,
     ])
     expect(JSON.stringify(airaTools)).not.toMatch(/"\$ref"|"\$defs"/)
     expect(airaTools.map((tool) => tool.name)).toEqual([
@@ -60,17 +60,25 @@ describe("Aira's tools", () => {
       "airdesign_send_feedback",
       "airdesign_stop_run",
       "airdesign_undo_run",
-      "airdesign_todo",
+      "airdesign_plan",
     ])
   })
 
-  it("accepts a bounded ordered Todo and refuses invalid progress or titles", () => {
-    const tasks = ["Review opening", "Check figures"]
-    expect(readAiraTodo({ tasks, completed: 1 })).toEqual({ tasks, completed: 1 })
-    expect(readAiraTodo({ tasks, completed: 3 })).toBeUndefined()
-    expect(readAiraTodo({ tasks, completed: 0.5 })).toBeUndefined()
-    expect(readAiraTodo({ tasks: ["Review opening", " "], completed: 0 })).toBeUndefined()
-    expect(readAiraTodo({ tasks: Array(33).fill("Review opening"), completed: 0 })).toBeUndefined()
+  it("accepts exactly one plan form and refuses untrusted row states", () => {
+    const brief = { audience: "Board", answer: "Growth is on plan", style: "Quiet" }
+    const row = { key: "s1", job: "results", title: "Revenue is on plan" }
+    expect(readAiraPlan({ brief, rows: [row] })).toEqual({ brief, rows: [row] })
+    expect(readAiraPlan({ check: "s1", slide: "s:1" })).toEqual({ check: "s1", slide: "s:1" })
+    expect(readAiraPlan({ leave: "s1", reason: "No forecast" })).toEqual({ leave: "s1", reason: "No forecast" })
+    expect(readAiraPlan({ brief, rows: [] })).toBeUndefined()
+    expect(
+      readAiraPlan({ brief, rows: Array.from({ length: 41 }, (_, at) => ({ ...row, key: String(at) })) }),
+    ).toBeUndefined()
+    expect(readAiraPlan({ brief, rows: [row, row] })).toBeUndefined()
+    expect(readAiraPlan({ brief, rows: [{ ...row, state: "done" }] })).toBeUndefined()
+    expect(readAiraPlan({ check: "s1", slide: "not a node" })).toBeUndefined()
+    expect(readAiraPlan({ leave: "s1", reason: " " })).toBeUndefined()
+    expect(readAiraPlan({ brief, rows: [row], check: "s1", slide: "s:1" })).toBeUndefined()
   })
 })
 

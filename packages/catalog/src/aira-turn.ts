@@ -1,5 +1,5 @@
 import { bytesOf } from "@airdesign/doom"
-import { airaTodoTool } from "./aira-todo.js"
+import { airaPlanTool } from "./aira-plan.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
@@ -73,7 +73,7 @@ export const airaTools: readonly ModelTool[] = [
     description: tool.description,
     input_schema: inlinedSchema(toolInputSchema(tool.op)),
   })),
-  airaTodoTool,
+  airaPlanTool,
 ]
 
 const toolNames: ReadonlySet<string> = new Set(airaTools.map((tool) => tool.name))

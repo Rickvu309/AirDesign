@@ -3,7 +3,7 @@ import { bytesOf } from "@airdesign/doom"
 import {
   airaBodyCap,
   airaMessageCap,
-  readAiraTodo,
+  readAiraRun,
   readTurn,
   sentWithoutScreenshots,
   withoutScreenshots,
@@ -234,11 +234,11 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const later = names(exchange.later)
   const left = names(exchange.left)
   const waiting = names(exchange.waiting)
-  const todo = readAiraTodo(exchange.todo)
+  const run = readAiraRun(exchange.run)
   const read: AiraExchange = { asked: exchange.asked, steps: steps as AiraStep[], end: exchange.end as AiraEnd, runs }
   return {
     ...read,
-    ...(todo === undefined ? {} : { todo }),
+    ...(run === undefined ? {} : { run }),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
     ...(kept.length === 0 ? {} : { kept }),

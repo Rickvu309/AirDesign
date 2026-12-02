@@ -1,4 +1,4 @@
-import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
+import { catalog, projectTools, type AgentOp, type Run, type RunRowState } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { useState } from "react"
@@ -34,6 +34,35 @@ function chatOf(exchange: Omit<AiraExchange, "asked">, week = usage): AiraChat {
   return { deck, history: [], answers: [], usage: week, exchanges: [{ asked, ...exchange }] }
 }
 
+const planSlides = [
+  ["strategy", "Scale profitable growth across three markets"],
+  ["results", "Growth came from existing accounts"],
+  ["segments", "Enterprise led net new revenue"],
+  ["product", "Adoption is growing across the portfolio"],
+  ["priorities", "Focus investment on three levers"],
+  ["execution", "Give each lever an owner"],
+  ["roadmap", "Sequence the investment over three quarters"],
+] as const
+
+function sampleRun(working: boolean): Run {
+  return {
+    brief: { audience: "Board", answer: "Scale profitable growth across three markets", style: "Annual review" },
+    rows: planSlides.map(([job, title], index) => {
+      const slide = sampleDeck.slides[index]
+      const state: RunRowState = !working || index === 0 ? "done" : index === 1 ? "checking" : "planned"
+      return {
+        key: `s${String(index + 1)}`,
+        job,
+        title,
+        state,
+        ...(state === "planned" || slide === undefined ? {} : { slide }),
+        attempts: 0,
+        looked: state === "done",
+      }
+    }),
+  }
+}
+
 const done = chatOf({
   steps: [
     said,
@@ -41,12 +70,18 @@ const done = chatOf({
     { kind: "text", text: "Your deck is ready. Every number comes from your notes." },
   ],
   end: "done",
+  run: sampleRun(false),
   runs: ["sample-run"],
 })
 
 export const airaSamples = {
   working: {
-    chat: chatOf({ steps: [said, step("execute", 2, "working")], end: "working", runs: ["sample-run"] }),
+    chat: chatOf({
+      steps: [said, step("execute", 2, "working")],
+      end: "working",
+      run: sampleRun(true),
+      runs: ["sample-run"],
+    }),
   },
   done: { chat: done },
   failed: { chat: chatOf({ steps: [said, step("execute", 2, "done")], end: "failed", runs: ["sample-run"] }) },

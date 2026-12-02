@@ -24,7 +24,3 @@
     transform: rotate(1turn);
   }
 }
-
-[data-aira-panel]:has([data-aira-tasks][open][data-active]) [data-step-mark="progress"] > span {
-  animation: none;
-}

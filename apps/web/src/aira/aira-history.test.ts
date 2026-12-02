@@ -70,12 +70,45 @@ describe("a chat's title", () => {
 })
 
 describe("a saved chat", () => {
-  it("restores a model-authored Todo after an interrupted request", () => {
+  it("restores a Run with its checked and unfinished rows after an interrupted request", () => {
     const chat = doneChat()
-    const todo = { tasks: ["Shorten the title", "Check its line breaks"], completed: 1 }
-    const exchange = { ...chat.exchanges[0], asked, steps: [], runs: [], end: "working" as const, todo }
+    const run = {
+      brief: { audience: "Board", answer: "Renewals led growth", style: "Quiet", sources: "Q3 figures" },
+      rows: [
+        {
+          key: "s1",
+          job: "opening",
+          title: "Renewals led growth",
+          slide: "s:1",
+          state: "done",
+          attempts: 1,
+          looked: true,
+          problems: [],
+        },
+        {
+          key: "s2",
+          job: "forecast",
+          title: "Margins recover next quarter",
+          state: "left",
+          attempts: 0,
+          looked: false,
+          reason: "No forecast",
+        },
+        {
+          key: "s3",
+          job: "risks",
+          title: "Churn remains a risk",
+          slide: "s:3",
+          state: "checking",
+          attempts: 1,
+          looked: true,
+          problems: ["Move the title onto the slide."],
+        },
+      ],
+    } as const
+    const exchange = { ...chat.exchanges[0], asked, steps: [], runs: [], end: "working" as const, run }
     const read = readSavedChat(JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [exchange] }))), deck)
-    expect(read && restoredChat(read).exchanges[0]).toMatchObject({ todo, end: "stopped" })
+    expect(read && restoredChat(read).exchanges[0]).toMatchObject({ run, end: "stopped" })
   })
 
   it("keeps the first ask whole, the title from it, the steps, the runs, and no usage", () => {
