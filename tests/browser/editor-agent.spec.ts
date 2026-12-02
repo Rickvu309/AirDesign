@@ -109,7 +109,7 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
   const tasks = side.locator("[data-aira-tasks]")
   const disclosure = tasks.locator("summary")
-  await expect(disclosure).toBeVisible()
+  await expect(disclosure.getByText("(1/1)", { exact: true })).toBeVisible()
   await expect(tasks.getByRole("list")).toBeHidden()
   await disclosure.focus()
   await page.keyboard.press("Enter")
@@ -190,6 +190,16 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const stopped = page.waitForResponse((response) => new URL(response.url()).pathname === "/aira/stop")
   await ask(page, asked)
   await inFlight
+  const todo = side.locator("[data-aira-tasks]")
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await todo.locator("summary").click()
+  const task = todo.getByRole("listitem")
+  await expect(task.getByText(airaCopy.taskState.working)).toHaveClass("sr-only")
+  await expect(task.locator(".motion-safe\\:animate-spin")).toHaveCSS("animation-name", "spin")
+  await expect(side.getByRole("log").locator('[data-step-mark="progress"] > span').first()).toHaveCSS(
+    "animation-name",
+    "none",
+  )
   await side.getByRole("button", { name: "Stop" }).click()
   expect(JSON.parse((await stopped).request().postData() ?? "{}")).toMatchObject({ call: { deck: opened.deck } })
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)

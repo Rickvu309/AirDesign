@@ -102,7 +102,8 @@ export function airaChatsKeptOf(count: number): string {
 }
 
 export const airaCopy = {
-  tasks: "Tasks",
+  tasks: "Todo",
+  taskQueued: "Queued",
   tasksDone: (done: number, total: number) => `${String(done)} of ${String(total)} done`,
   taskState: { working: "In progress", done: "Done", refused: "Failed", stopped: "Stopped" },
   askAira: "Ask Aira",
