@@ -379,6 +379,8 @@ it("uses the host color scheme for its light and dark chrome tokens", async () =
     closed: new AbortController().signal,
   })
   await act(async () => root.render(<ChatDeckView />))
+  const connection = vi.mocked(connectChatHost).mock.calls.at(-1)?.[1]
+  expect(connection?.aborted).toBe(false)
   const { style } = document.documentElement
   expect(style.colorScheme).toBe("light")
   expect(style.getPropertyValue("--color-background-primary")).toBe(variables["--color-background-primary"])
@@ -386,4 +388,6 @@ it("uses the host color scheme for its light and dark chrome tokens", async () =
   await act(async () => changed())
   expect(style.colorScheme).toBe("dark")
   expect(style.getPropertyValue("--color-background-primary")).toBe(variables["--color-background-primary"])
+  await act(async () => root.render(null))
+  expect(connection?.aborted).toBe(true)
 })
