@@ -1,9 +1,9 @@
-import { BlockPropertyError, type Item, blockRules, items, keysOf, names } from "../block-props.js"
+import { BlockPropertyError, type Item, blockRules, items, keysOf, names, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
+const rules = counts({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
 
 type Element = Item<"name" | "layer" | "type" | "technology" | "does">
 type Link = Item<"from" | "to" | "says" | "over">

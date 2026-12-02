@@ -12,7 +12,9 @@ import {
   text,
   type Point,
   type Series,
+  counts,
 } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { cardColumns } from "./card-columns.js"
@@ -20,10 +22,10 @@ import { chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } f
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  guardrails: 2,
+  ...counts({ guardrails: 2 }),
   gutter: 0.06,
   scaleRoom: 0.1,
-  precision: 4,
+  precision: fixedFacts.testResultFractionDigits,
   markLine: 1,
   boundsLine: 1.84,
   zeroLineStart: 0.43,

@@ -1,10 +1,13 @@
-import { BlockPropertyError, blockRules, choice, filled, items, keysOf, type Item } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, items, keysOf, type Item, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { gridOf, none, ruledRows, shared } from "./table.js"
 
-const limit = blockRules({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2, termShare: 0.26 })
+const limit = blockRules({
+  ...counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 }),
+  termShare: 0.26,
+})
 const split = "Split longer lists alphabetically across glossary blocks."
 const refuse = (note: string): never => {
   throw new BlockPropertyError("entries", `glossary: ${note} ${split}`)

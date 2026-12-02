@@ -8,11 +8,12 @@ import {
   keysOf,
   records,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 26, groups: 5, links: 12 })
+const rules = counts({ fewest: 3, most: 26, groups: 5, links: 12 })
 
 const stances = { for: "For", against: "Against", neutral: "Neutral", unknown: "Unknown" } as const
 const influences = { high: "high influence", medium: "medium influence", low: "low influence", "": "" } as const

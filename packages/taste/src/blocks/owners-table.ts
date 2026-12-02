@@ -1,10 +1,13 @@
-import { BlockPropertyError, blockRules, gridMost, list, text, type Values } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, list, text, type Values, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
 
-const ownersRules = blockRules({ fewestRoles: 2, mostRoles: 6, fewestTasks: 2, mostTasks: 10, taskShare: 0.36 })
+const ownersRules = blockRules({
+  ...counts({ fewestRoles: 2, mostRoles: 6, fewestTasks: 2, mostTasks: 10 }),
+  taskShare: 0.36,
+})
 const roles = {
   R: "Responsible",
   A: "Accountable",

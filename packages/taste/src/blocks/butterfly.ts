@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 20, valueRoom: 0.15 })
+const rules = blockRules({ ...counts({ fewest: 3, most: 20 }), valueRoom: 0.15 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noData = "No data"
 const sides = ["left", "right"] as const

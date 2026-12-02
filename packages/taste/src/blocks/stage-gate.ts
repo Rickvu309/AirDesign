@@ -1,10 +1,26 @@
-import { BlockPropertyError, blockRules, choice, focusIn, type Item, items, keysOf, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  focusIn,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { stateOf } from "./phases.js"
 
-const rules = blockRules({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2, threeStages: 930, more: 1136 })
+const rules = blockRules({
+  ...counts({ fewest: 3, most: 8, perStage: 3 }),
+  gateAfter: 2,
+  ...counts({ halves: 2 }),
+  threeStages: 930,
+  more: 1136,
+})
 
 type Stage = Item<"name" | "activities">
 type Gate = Item<"name" | "criteria">

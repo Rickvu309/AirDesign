@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, list, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, list, text, counts } from "../block-props.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 4, assumptions: 4, gutter: 0.06 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 4, assumptions: 4 }), gutter: 0.06 })
 const unmodelled = "Not modelled"
 
 export const scenarioComparison = defineBlock({

@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, keysOf, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, names, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
+const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
 
 type Slot = readonly [row: number, col: number]
 

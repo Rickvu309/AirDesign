@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -6,6 +7,7 @@ import { parseSync } from "oxc-parser"
 await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
+const todoFile = "scripts/typed-values.todo.json"
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const guideFiles = (root) => [
@@ -17,8 +19,36 @@ const guideFiles = (root) => [
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
 const arithmetic = new Set([0, 1, 2])
-const propertyModule = /\/(?:block-props|[\w-]+-property)\.js$/
-const digitCounts = new Set(["toFixed", "toPrecision"])
+const tasteDir = "packages/taste/src"
+const factsFile = `${tasteDir}/fixed-facts.ts`
+const propertyArguments = new Map([
+  [
+    "block-props.js",
+    {
+      aspect: { data: [0] },
+      counts: { data: [0] },
+      fraction: { data: [0] },
+      goals: { data: [0], bounds: 1 },
+      items: { bounds: 2 },
+      level: { data: [0, 1] },
+      list: { data: [1, 2] },
+      names: { bounds: 1 },
+      portion: { data: [0] },
+      records: { bounds: 2 },
+      reference: { data: [0] },
+      row: { data: [0] },
+      rows: { data: [0] },
+      series: { data: [0], bounds: 1 },
+      spots: { data: [0, 1] },
+      stages: { data: [0], bounds: 1 },
+      whole: { data: [0, 1] },
+    },
+  ],
+  ["measure-property.js", { measures: { data: [0] } }],
+  ["number-property.js", { number: { data: [0] } }],
+  ["plotted-property.js", { plotted: { data: [0], bounds: 1 }, sized: { data: [0], bounds: 1 } }],
+  ["target-rows-property.js", { targetRows: { data: [0] } }],
+])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
 
 function filesUnder(root, dir, extension) {
@@ -47,7 +77,7 @@ export function kitValues(piece, where) {
       if (problem !== undefined) found.push({ source: "kit", where, field: field.join("."), value: problem })
     }
   }
-  const walk = (node, depth, inFlow) => {
+  const walk = (node, inFlow) => {
     const props = node.props ?? {}
     misused(props, [])
     typed(props.layout, "gap", "layout.gap")
@@ -66,18 +96,18 @@ export function kitValues(piece, where) {
     }
     typed(props.stroke, "weight", "stroke.weight")
     for (const side of Object.keys(props.stroke?.sides ?? {})) typed(props.stroke.sides, side, "stroke.side")
-    if (depth > 0 && props.box !== undefined) {
-      if (props.sizing?.w === "fixed") typed(props.box, "w", "box.w")
-      if (props.sizing?.h === "fixed") typed(props.box, "h", "box.h")
+    if (props.box !== undefined) {
+      if (node === piece || props.sizing?.w === "fixed") typed(props.box, "w", "box.w")
+      if (node === piece || props.sizing?.h === "fixed") typed(props.box, "h", "box.h")
       if (!inFlow) {
         typed(props.box, "x", "box.x")
         typed(props.box, "y", "box.y")
       }
     }
     const flows = props.layout?.mode !== undefined && props.layout.mode !== "none"
-    for (const child of node.children ?? []) walk(child, depth + 1, flows)
+    for (const child of node.children ?? []) walk(child, flows)
   }
-  walk(piece, 0, false)
+  walk(piece, false)
   return found
 }
 
@@ -91,28 +121,69 @@ const nodesOf = (node, visit) => {
   }
 }
 
-function propertyArguments(program) {
-  const constructors = new Set()
+function literalData(node, exempt) {
+  if (node?.type === "Literal") exempt.add(node)
+  else if (node?.type === "UnaryExpression" && ["-", "+"].includes(node.operator) && node.argument.type === "Literal")
+    exempt.add(node.argument)
+  else if (node?.type === "ArrayExpression") for (const element of node.elements) literalData(element, exempt)
+  else if (node?.type === "ObjectExpression")
+    for (const property of node.properties) {
+      if (property.type === "Property" && !property.computed) literalData(property.value, exempt)
+    }
+}
+
+function exemptNumbers(program, where) {
+  const constructors = new Map()
+  if (where === factsFile) constructors.set("facts", { name: "facts", data: [0] })
+  for (const node of program.body) {
+    if (node.type !== "ImportDeclaration" || !node.source.value.startsWith(".")) continue
+    const source = path.posix.join(path.posix.dirname(where), node.source.value)
+    if (path.posix.dirname(source) !== tasteDir) continue
+    const properties = propertyArguments.get(path.posix.basename(source))
+    for (const specifier of node.specifiers) {
+      if (specifier.type !== "ImportSpecifier") continue
+      const name = specifier.imported.name
+      if (properties && Object.hasOwn(properties, name))
+        constructors.set(specifier.local.name, { name, ...properties[name] })
+    }
+  }
+  const exempt = new Set()
   nodesOf(program, (node) => {
-    if (node.type === "ImportDeclaration" && propertyModule.test(node.source.value))
-      for (const specifier of node.specifiers) constructors.add(specifier.local.name)
+    if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return
+    const constructor = constructors.get(node.callee.name)
+    if (constructor === undefined) return
+    const bounds = node.arguments[constructor.bounds]
+    if (bounds?.type === "ObjectExpression")
+      for (const property of bounds.properties) {
+        if (property.type !== "Property" || property.computed) continue
+        const key = property.key.name ?? property.key.value
+        if (key === "min" || key === "max") literalData(property.value, exempt)
+      }
+    for (const position of constructor.data ?? []) {
+      const argument = node.arguments[position]
+      if (
+        constructor.name === "aspect" &&
+        argument?.type === "BinaryExpression" &&
+        argument.operator === "/" &&
+        argument.left.type === "Literal" &&
+        argument.right.type === "Literal"
+      ) {
+        literalData(argument.left, exempt)
+        literalData(argument.right, exempt)
+      } else literalData(argument, exempt)
+    }
   })
-  const spans = []
-  nodesOf(program, (node) => {
-    if (node.type === "CallExpression" && node.callee.type === "Identifier" && constructors.has(node.callee.name))
-      spans.push([node.start, node.end])
-  })
-  return spans
+  return exempt
 }
 
 function definitionValues(script, where) {
   const { program, errors } = parseSync(where, script)
   if (errors.length > 0) return [{ source: "definition", where, field: "parse", value: errors[0].message }]
   const found = []
-  const properties = propertyArguments(program)
+  const exempt = exemptNumbers(program, where)
   nodesOf(program, (node) => {
     if (node.type !== "Literal" || typeof node.value !== "number" || arithmetic.has(node.value)) return
-    if (properties.some(([start, end]) => node.start >= start && node.end <= end)) return
+    if (exempt.has(node)) return
     const line = script.slice(0, node.start).split("\n").length
     found.push({ source: "definition", where: `${where}:${line}`, field: node.raw, value: node.value })
   })
@@ -182,19 +253,66 @@ export function typedValues(root) {
   const definitions = definitionDirs.flatMap((dir) =>
     filesUnder(root, dir, ".ts").flatMap((file) => definitionValues(read(root, file), file)),
   )
-  return [...kit, ...guides, ...definitions, ...doomValues(root)]
+  const facts = existsSync(path.join(root, factsFile)) ? definitionValues(read(root, factsFile), factsFile) : []
+  return [...kit, ...guides, ...definitions, ...facts, ...doomValues(root)]
+}
+
+export function findingsByFile(found) {
+  const files = new Map()
+  for (const each of found) {
+    const file = each.where.replace(/:\d+$/, "")
+    if (!files.has(file)) files.set(file, [])
+    files.get(file).push(each)
+  }
+  return files
+}
+
+export function todoProblems(files, todo, mainTodo) {
+  const problems = []
+  for (const file of new Set([...files.keys(), ...Object.keys(todo)])) {
+    const allowed = Object.hasOwn(todo, file) ? todo[file] : 0
+    const actual = files.get(file)?.length ?? 0
+    if (actual > allowed) problems.push({ file, message: `${actual} typed values, ${allowed} allowed`, show: true })
+    if (actual < allowed) problems.push({ file, message: `reduce the todo from ${allowed} to ${actual}` })
+    const prior = mainTodo?.[file] ?? 0
+    if (mainTodo !== undefined && allowed > prior)
+      problems.push({ file, message: `the todo may not grow from ${prior} to ${allowed}` })
+  }
+  return problems
+}
+
+function readTodo(source) {
+  const todo = JSON.parse(source)
+  if (
+    todo === null ||
+    typeof todo !== "object" ||
+    Array.isArray(todo) ||
+    Object.values(todo).some((count) => !Number.isSafeInteger(count) || count < 1)
+  )
+    throw new Error(`${todoFile} must map file paths to positive whole counts`)
+  return todo
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
   const found = typedValues(root)
-  for (const each of found) console.log(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
+  const files = findingsByFile(found)
+  const todo = readTodo(read(root, todoFile))
+  const main = spawnSync("git", ["show", `origin/main:${todoFile}`], { cwd: root, encoding: "utf8" })
+  const problems = todoProblems(files, todo, main.status === 0 ? readTodo(main.stdout) : undefined)
+  for (const { file, message, show } of problems) {
+    console.error(`${file}: ${message}`)
+    if (show)
+      for (const each of files.get(file))
+        console.error(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
+  }
   const count = (source) => found.filter((each) => each.source === source).length
+  const total = Object.values(todo).reduce((sum, count) => sum + count, 0)
   console.log(
-    `typed values: ${String(found.length)} (kit ${String(count("kit"))}, guide ${String(count("guide"))}, definition ${String(count("definition"))}, doom ${String(count("doom"))})`,
+    `typed values: ${found.length} (kit ${count("kit")}, guide ${count("guide")}, definition ${count("definition")}, doom ${count("doom")}), todo ${total}`,
   )
-  if (found.length > 0) {
-    console.log("Read the value from variables({}) by a name whose category may set that field.")
+  if (problems.length > 0) {
+    console.log("Read design values by name and remove resolved values from the todo.")
     process.exitCode = 1
   }
 }

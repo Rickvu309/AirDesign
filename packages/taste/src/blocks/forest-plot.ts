@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, type Property, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, list, type Property, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, shown, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -7,18 +8,14 @@ import { defineBlock } from "./define-block.js"
 const rules = blockRules({
   w: 1200,
   h: 410,
-  minimumRows: 2,
-  standardRows: 5,
-  most: 10,
+  ...counts({ minimumRows: 2, standardRows: 5, most: 10 }),
   rowHeight: 48,
   regularDirectionRoom: 48,
   wrapRoom: 56,
   wrapShare: 1.7,
-  oneLineChars: 31,
-  axisRows: 3,
+  ...counts({ oneLineChars: 31, axisRows: 3 }),
   bodyHeight: 680,
-  intervalFields: 3,
-  weightedFields: 4,
+  ...counts({ intervalFields: 3, weightedFields: 4 }),
   nameEnd: 0.4,
   from: 0.43,
   to: 0.7,
@@ -27,11 +24,11 @@ const rules = blockRules({
   directionGap: 0.95,
   compactDirectionGap: 1.5,
   directionInset: 0.035,
-  headingGap: 1,
-  rounding: 2,
+  ...counts({ headingGap: 1 }),
+  rounding: fixedFacts.forestIntervalFractionDigits,
   maxSquare: 24,
   exponentLimit: 16,
-  ticks: 4,
+  ...counts({ ticks: 4 }),
   sampleRatio: 0.842132009,
   sampleLower: 0.742011849,
   sampleUpper: 0.955761451,

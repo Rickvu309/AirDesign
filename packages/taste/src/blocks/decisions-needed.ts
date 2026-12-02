@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -7,9 +7,7 @@ import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
 type Decision = Item<"decision" | "options" | "decides" | "date">
 
 const decisionRules = blockRules({
-  most: 7,
-  fewestOptions: 2,
-  mostOptions: 4,
+  ...counts({ most: 7, fewestOptions: 2, mostOptions: 4 }),
   decisionShare: 0.195,
   metaShare: 0.165,
 })

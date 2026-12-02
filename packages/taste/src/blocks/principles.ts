@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 9, nameWords: 6, points: 3, names: 2, meanings: 5 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 9, nameWords: 6, points: 3 }), names: 2, meanings: 5 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Principle = Item<"name" | "explanation">

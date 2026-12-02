@@ -9,13 +9,19 @@ import {
   reference,
   series,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledHeading, ruledRows, shared } from "./table.js"
 
-const rules = blockRules({ periods: 6, categories: 8, nameShare: 2, periodShare: 1, compactAfter: 5 })
+const rules = blockRules({
+  ...counts({ periods: 6, categories: 8 }),
+  nameShare: 2,
+  periodShare: 1,
+  ...counts({ compactAfter: 5 }),
+})
 const advice = "Split the plan along dates, or roll up categories with the same unit."
 const missing = "—"
 const over = "↑"

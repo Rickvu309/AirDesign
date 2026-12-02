@@ -1,6 +1,6 @@
 import { resolveVariables } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, choice, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
@@ -19,7 +19,7 @@ import {
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  most: 6,
+  ...counts({ most: 6 }),
   minWidth: 960,
   minHeight: 400,
   extraRow: 70,

@@ -11,7 +11,7 @@ export const ribbon = definePart({
     name: text("Ribbon"),
     from: fraction(0),
     to: fraction(middle),
-    share: portion(1 / 4, "the flow thickness as a fraction of the part's height"),
+    share: portion(0.25, "the flow thickness as a fraction of the part's height"),
     tone: choice(["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"], "accent1"),
     emphasis,
   },

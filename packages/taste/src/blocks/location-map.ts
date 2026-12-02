@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, keysOf, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, names, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import { type MapBounds, type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
 import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
@@ -8,12 +9,9 @@ import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  most: 12,
-  direct: 2,
-  keyColumn: 6,
-  directCharacters: 18,
-  longitudeLimit: 180,
-  latitudeLimit: 90,
+  ...counts({ most: 12, direct: 2, keyColumn: 6, directCharacters: 18 }),
+  longitudeLimit: fixedFacts.longitudeLimitDegrees,
+  latitudeLimit: fixedFacts.latitudeLimitDegrees,
   mapWidth: 640,
   mapHeight: 460,
   compactHeight: 152,

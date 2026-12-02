@@ -1,8 +1,15 @@
-import { BlockPropertyError, blockRules } from "../block-props.js"
+import { BlockPropertyError, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
 
-const rules = blockRules({ month: 1, quarter: 3, half: 6, year: 12, mostPeriods: 12 })
+const rules = {
+  month: fixedFacts.monthsPerMonth,
+  quarter: fixedFacts.monthsPerQuarter,
+  half: fixedFacts.monthsPerHalfYear,
+  year: fixedFacts.monthsPerYear,
+  ...counts({ mostPeriods: 12 }),
+}
 export const periods = ["month", "quarter", "half", "year"] as const
 export type Period = (typeof periods)[number]
 

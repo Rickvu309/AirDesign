@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const trackerRules = blockRules({ fewest: 3, most: 7 })
+const trackerRules = counts({ fewest: 3, most: 7 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export const progressTracker = defineBlock({

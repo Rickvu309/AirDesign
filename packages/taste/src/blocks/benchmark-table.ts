@@ -1,9 +1,14 @@
-import { BlockPropertyError, blockRules, gridMost, items, list, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, items, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 
-const rules = blockRules({ fewest: 2, most: 11, mostMeasures: 3, barFill: 0.67, nameShare: 1.1, valueShare: 0.25 })
+const rules = blockRules({
+  ...counts({ fewest: 2, most: 11, mostMeasures: 3 }),
+  barFill: 0.67,
+  nameShare: 1.1,
+  valueShare: 0.25,
+})
 const band = "{space.150}"
 const gutter = "{space.200}"
 const figure = /-?\d[\d,]*(?:\.\d+)?/u

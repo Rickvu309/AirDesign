@@ -1,8 +1,9 @@
 import { blockRules } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 
-export const calendar = blockRules({ year: 12, quarter: 3 })
-const columns = blockRules({ percent: 100, leastColumn: 0.01 })
+export const calendar = { year: fixedFacts.monthsPerYear, quarter: fixedFacts.monthsPerQuarter }
+const columns = blockRules({ percent: fixedFacts.percentPerWhole, leastColumn: 0.01 })
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
 const quarterPattern = /^(\d{4})-Q([1-4])$/

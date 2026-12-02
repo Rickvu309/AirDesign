@@ -1,8 +1,9 @@
-import { blockRules, choice, emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, text } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
 import { directions, landings, lineEnds, lineLayer } from "./line-layer.js"
 
-const ports = blockRules({ thirds: 3 })
+const ports = { thirds: fixedFacts.thirdsInWhole }
 
 export const messageKinds = ["call", "signal", "reply"] as const
 

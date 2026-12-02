@@ -1,4 +1,14 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { joinLastWords } from "../last-words.js"
@@ -6,13 +16,10 @@ import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const pressRules = blockRules({
-  fewest: 3,
-  oneColumn: 4,
-  most: 8,
-  mostWords: 23,
+  ...counts({ fewest: 3, oneColumn: 4, most: 8, mostWords: 23 }),
   widest: 0.1,
   narrowest: 20,
-  listed: 17,
+  ...counts({ listed: 17 }),
 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

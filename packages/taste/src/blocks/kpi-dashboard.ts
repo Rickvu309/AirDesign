@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, text, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { attentionKey, type History, readHistories } from "./measure-history.js"
 
-const rules = blockRules({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
+const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const
 

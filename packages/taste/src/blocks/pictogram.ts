@@ -1,12 +1,21 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, reference, series, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  keysOf,
+  reference,
+  series,
+  text,
+  counts,
+} from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  denominator: 100,
-  columns: 10,
+  ...counts({ denominator: 100, columns: 10 }),
   oneWidth: 960,
   twoWidth: 1160,
   height: 600,

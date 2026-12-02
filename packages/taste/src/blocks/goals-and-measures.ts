@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock } from "./define-block.js"
@@ -6,7 +7,7 @@ import { type Grid, ruledRows, shared, stacked, underRule } from "./table.js"
 
 type Measure = Item<"goal" | "measure" | "baseline" | "target" | "progress" | "status">
 
-const goalRules = blockRules({ fewest: 2, most: 5, measuresEach: 3, rows: 8, whole: 100 })
+const goalRules = { ...counts({ fewest: 2, most: 5, measuresEach: 3, rows: 8 }), whole: fixedFacts.percentPerWhole }
 const reporting = blockRules({ goal: 0.17, measure: 0.27, baseline: 0.11, target: 0.11, progress: 0.19, status: 0.15 })
 const setting = blockRules({ goal: 0.26, measure: 0.4, baseline: 0.17, target: 0.17 })
 const statuses: Readonly<Record<string, (typeof states)[number]>> = {

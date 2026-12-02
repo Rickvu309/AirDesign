@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, keysOf, names } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, names, counts } from "../block-props.js"
 import { measures } from "../measure-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -6,7 +6,7 @@ import { defineBlock } from "./define-block.js"
 import { attentionKey, type History, readHistories } from "./measure-history.js"
 import { type RuledRow, ruledGrid, stacked } from "./table.js"
 
-const rules = blockRules({ fewest: 3, most: 18 })
+const rules = counts({ fewest: 3, most: 18 })
 const atLeast = "≥ "
 const atMost = "≤ "
 const gutter = "{space.300}"

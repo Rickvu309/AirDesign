@@ -1,9 +1,13 @@
-import { blockRules, filled, items, text } from "../block-props.js"
+import { blockRules, filled, items, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
-const limits = blockRules({ arms: 3, standard: 2, wideWidth: 1592, exclusions: 3, reasons: 2 })
+const limits = blockRules({
+  ...counts({ arms: 3, standard: 2 }),
+  wideWidth: 1592,
+  ...counts({ exclusions: 3, reasons: 2 }),
+})
 const advice = "Reconcile the counts, split by phase, or use a data table of counts by group and phase."
 const { refuse, named } = networkRules("participant-flow", advice)
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)

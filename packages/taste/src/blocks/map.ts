@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules } from "../block-props.js"
+import { BlockPropertyError, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
 import type { Kit } from "../parts/define-part.js"
@@ -13,7 +13,7 @@ const outlines = {
   countries: new Map(worldCountries.map((region) => [region.code, region])),
 }
 
-export const mapRules = blockRules({ countries: 60 })
+export const mapRules = counts({ countries: 60 })
 export const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 export const hug = { w: "hug", h: "hug" } as const
 const fixed = { w: "fixed", h: "fixed" } as const

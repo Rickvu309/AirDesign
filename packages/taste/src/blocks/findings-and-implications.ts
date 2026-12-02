@@ -1,9 +1,12 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3, gutter: 0.12 })
+const rules = blockRules({
+  ...counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 }),
+  gutter: 0.12,
+})
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const tracks = {

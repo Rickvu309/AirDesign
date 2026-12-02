@@ -1,8 +1,9 @@
 import { blockRules, choice, emphasis, emphases, text } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { definePart } from "./define-part.js"
 import { directions, landings, lineEnds, lineLayer } from "./line-layer.js"
 
-const labels = blockRules({ nearHead: 0.84, thirds: 3 })
+const labels = blockRules({ nearHead: 0.84, thirds: fixedFacts.thirdsInWhole })
 
 export const cycleArc = definePart({
   name: "cycle-arc",

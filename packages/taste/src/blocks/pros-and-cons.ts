@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const sideRules = blockRules({ most: 6 })
+const sideRules = counts({ most: 6 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 export const nothingFound = "None identified"
 

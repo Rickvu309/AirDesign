@@ -1,10 +1,10 @@
-import { blockRules, filled, items, text } from "../block-props.js"
+import { blockRules, filled, items, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { equationTerms } from "../parts/equation.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
-const limits = blockRules({ quantities: 6, twoColumns: 4, wideColumns: 3 })
+const limits = counts({ quantities: 6, twoColumns: 4, wideColumns: 3 })
 const advice =
   "Divide a multi-step derivation across slides with one principal equation each. Use driver-equation to quantify the drivers of a result."
 const { refuse } = networkRules("formula-breakdown", advice)

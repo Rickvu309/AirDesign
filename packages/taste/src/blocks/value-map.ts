@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, choice, filled, reference, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, reference, rows, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
@@ -6,7 +7,12 @@ import { defineBlock } from "./define-block.js"
 import { heatScale } from "./heat-scale.js"
 import { flat, geography, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "./map.js"
 
-const rules = blockRules({ least: 3, digits: 4, largest: 1e9, minAreaWidth: 180 })
+const rules = blockRules({
+  ...counts({ least: 3 }),
+  digits: fixedFacts.valueMapFractionDigits,
+  largest: 1e9,
+  minAreaWidth: 180,
+})
 const mapSize = blockRules({ width: 700, height: 470, compactHeight: 306 })
 const rooms = {
   regular: { w: mapSize.width, h: mapSize.height },

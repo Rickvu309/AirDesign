@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, filled, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ rows: 5, points: 7, actions: 3 })
+const rules = counts({ rows: 5, points: 7, actions: 3 })
 
 type Pair = Item<"problem" | "solution">
 

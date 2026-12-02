@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, names, reference, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, list, names, reference, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
@@ -7,7 +7,7 @@ import { defineBlock } from "./define-block.js"
 import { heatScale } from "./heat-scale.js"
 import { none, ruledGrid, stacked, type RuledRow } from "./table.js"
 
-const rules = blockRules({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
+const rules = counts({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
 const minimum = blockRules({ w: 850, h: 540, crowdedW: 940, crowdedH: 680, compactSide: 100 })
 const advice = "Use a table of the most common errors or show a smaller matrix and name the subset."
 const integer = new Intl.NumberFormat("en-US")

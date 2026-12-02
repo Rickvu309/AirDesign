@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, keysOf, counts } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, swatchKey, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
-const rules = blockRules({ stacked: 4 })
+const rules = counts({ stacked: 4 })
 const forms = ["direct", "key-1", "key-2", "key-3", "key-4"] as const
 
 export const area = defineBlock({

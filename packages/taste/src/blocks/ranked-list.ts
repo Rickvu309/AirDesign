@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, choice, type Emphasis, type Row, rows, text, keysOf } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  type Emphasis,
+  type Row,
+  rows,
+  text,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 11, valueRoom: 0.12 })
+const rules = blockRules({ ...counts({ most: 11 }), valueRoom: 0.12 })
 const orders = ["most first", "least first"] as const
 type Order = (typeof orders)[number]
 

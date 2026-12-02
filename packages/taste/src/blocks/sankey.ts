@@ -1,4 +1,15 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, names, text, type Item } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  items,
+  keysOf,
+  names,
+  text,
+  type Item,
+  counts,
+} from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -8,10 +19,7 @@ const rules = blockRules({
   h: 480,
   wide: 1500,
   tall: 650,
-  stages: 4,
-  smallNodes: 4,
-  nodes: 6,
-  links: 16,
+  ...counts({ stages: 4, smallNodes: 4, nodes: 6, links: 16 }),
   margin: 0.075,
   labelInset: 0.005,
   bar: 0.018,
@@ -19,7 +27,7 @@ const rules = blockRules({
   bottom: 0.04,
   flow: 0.35,
   denseFlow: 0.31,
-  tolerance: 1e-10,
+  tolerance: fixedFacts.sankeyFlowTolerance,
 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const

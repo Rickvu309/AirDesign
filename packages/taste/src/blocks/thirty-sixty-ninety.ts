@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 type Window = Item<"focus" | "actions" | "result">
 
-const windowRules = blockRules({ windows: 3, fewest: 2, most: 5 })
+const windowRules = counts({ windows: 3, fewest: 2, most: 5 })
 const spans = ["Days 1–30", "Days 31–60", "Days 61–90"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const noResult = "Result to be agreed"

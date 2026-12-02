@@ -1,8 +1,13 @@
-import { BlockPropertyError, blockRules, type Item, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { ratedRows } from "./rated-rows.js"
 
-const rules = blockRules({ fewest: 2, most: 8, words: 20, claimShare: 0.6, valueShare: 0.17, levelShare: 0.23 })
+const rules = blockRules({
+  ...counts({ fewest: 2, most: 8, words: 20 }),
+  claimShare: 0.6,
+  valueShare: 0.17,
+  levelShare: 0.23,
+})
 const levels = ["High", "Medium", "Low"] as const
 
 type Assumption = Item<"assumption" | "value" | "confidence">

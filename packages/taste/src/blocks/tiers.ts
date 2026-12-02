@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 5, gutter: 0.06 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 5 }), gutter: 0.06 })
 const amount = /\d[\d,]*(?:\.\d+)?/u
 const quoted = (said: string) => JSON.stringify(said)
 

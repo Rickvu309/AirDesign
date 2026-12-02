@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ words: 42 })
+const rules = counts({ words: 42 })
 const sentence = /^["'“‘«]?\p{Lu}[\s\S]*[.!]["'”’»]?$/u
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length

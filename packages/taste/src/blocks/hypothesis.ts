@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { ratedRows } from "./rated-rows.js"
 
-const rules = blockRules({ most: 7, words: 20, claimShare: 0.38, testShare: 0.38, statusShare: 0.24 })
+const rules = blockRules({ ...counts({ most: 7, words: 20 }), claimShare: 0.38, testShare: 0.38, statusShare: 0.24 })
 const statuses = ["Not yet tested", "Testing", "Supported", "Rejected"] as const
 const undefinedTest = "Test to be defined"
 

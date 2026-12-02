@@ -8,12 +8,13 @@ import {
   keysOf,
   picture,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-export const profileRules = blockRules({ fewest: 3, oneColumn: 6, most: 9 })
+export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

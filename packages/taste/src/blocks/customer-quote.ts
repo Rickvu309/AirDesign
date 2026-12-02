@@ -1,8 +1,8 @@
-import { aspect, BlockPropertyError, blockRules, filled, picture, text } from "../block-props.js"
+import { aspect, BlockPropertyError, blockRules, filled, picture, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-export const quoteRules = blockRules({ mostWords: 43 })
+export const quoteRules = counts({ mostWords: 43 })
 
 const severalQuotes = /[”"»]\s*\S{0,2}\s+[“"«]/u
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

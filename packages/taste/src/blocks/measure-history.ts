@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, keysOf, type Point } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, type Point, counts } from "../block-props.js"
 import type { Measure } from "../measure-property.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { directions } from "../parts/delta.js"
 import type { Kit } from "../parts/define-part.js"
 import { digitsOf, shown } from "./chart.js"
 
-const rules = blockRules({ trendPoints: 3, headroom: 1 / 6 })
+const rules = blockRules({ ...counts({ trendPoints: 3 }), headroom: 1 / 6 })
 const percent = "%"
 
 export type Change = { readonly size: string; readonly direction: (typeof directions)[number] }

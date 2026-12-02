@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ words: 50, points: 3 })
+const rules = counts({ words: 50, points: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/u
 const around = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const

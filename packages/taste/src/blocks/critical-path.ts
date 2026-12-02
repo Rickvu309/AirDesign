@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, reference, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, reference, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
@@ -6,12 +7,8 @@ const rules = blockRules({
   fiveRanksWidth: 1248,
   sixRanksWidth: 1544,
   minHeight: 600,
-  most: 12,
-  lanes: 3,
-  standardRanks: 5,
-  ranks: 6,
-  idLength: 6,
-  dayPrecision: 12,
+  ...counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 }),
+  dayPrecision: fixedFacts.criticalPathDaySignificantDigits,
 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =

@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const quoteWallRules = blockRules({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
+export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

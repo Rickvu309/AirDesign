@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, items, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, items, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 3 })
+const rules = counts({ most: 3 })
 
 const terms = /\b(valuation|pre-money|post-money|premoney|postmoney|term sheet|liquidation preference|equity stake)\b/i
 

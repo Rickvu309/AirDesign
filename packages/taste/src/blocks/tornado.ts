@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, keysOf, reference, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, reference, series, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
 
-const rules = blockRules({ fewest: 2, most: 6, fields: 4 })
+const rules = counts({ fewest: 2, most: 6, fields: 4 })
 const half = 1 / 2
 const minimum = blockRules({ w: 1120, h: 464 })
 const advice =

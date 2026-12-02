@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, picture } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, keysOf, list, picture, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
 
-const limit = blockRules({ most: 3, listed: 16 })
+const limit = counts({ most: 3, listed: 16 })
 const split = "Move more needs to a findings-and-implications block."
 const points = (caption: string, words: readonly string[], kit: Kit): LayoutFrame => {
   const keys = keysOf(words)

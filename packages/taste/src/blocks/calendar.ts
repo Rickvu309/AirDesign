@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, choice, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, items, keysOf, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { dateOf } from "./gantt-calendar.js"
@@ -9,12 +10,8 @@ const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })
 const shortMonth = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" })
 const rules = blockRules({
-  weekdays: 7,
-  entries: 2,
-  dates: 31,
-  events: 84,
-  abbreviation: 3,
-  mostWeeks: 6,
+  weekdays: fixedFacts.daysPerWeek,
+  ...counts({ entries: 2, dates: 31, events: 84, abbreviation: 3, mostWeeks: 6 }),
   noteShare: 3,
   titleShare: 2,
 })

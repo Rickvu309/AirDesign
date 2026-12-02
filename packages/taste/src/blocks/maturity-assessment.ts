@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, list } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn } from "./scale-track.js"
 import { gridOf, ruledRows } from "./table.js"
 
-const rules = blockRules({ least: 2, most: 7, levels: 5, nameShare: 2, w: 1216, h: 360 })
+const rules = blockRules({ ...counts({ least: 2, most: 7, levels: 5 }), nameShare: 2, w: 1216, h: 360 })
 const advice = "Split by capability domain, or use maturity ladder to explain the model."
 const levels = list(
   filled("Level"),

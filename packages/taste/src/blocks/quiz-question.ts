@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const letters = ["A", "B", "C", "D", "E"] as const
-const rules = blockRules({ fewest: 3, inputLimit: 20 })
+const rules = counts({ fewest: 3, inputLimit: 20 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const negative = /\b(?:not|except|never)\b/giu
 const strongOrNegative = /\*\*[^*]+\*\*|__[^_]+__|\b(?:not|except|never)\b/giu

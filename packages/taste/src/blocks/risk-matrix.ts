@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { plotted } from "../plotted-property.js"
 import { rampFill, rampSteps } from "../ramps.js"
@@ -6,13 +6,12 @@ import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  most: 12,
-  perCell: 3,
+  ...counts({ most: 12, perCell: 3 }),
   review: 8,
   act: 15,
   minWidth: 1176,
   minHeight: 480,
-  baseRows: 6,
+  ...counts({ baseRows: 6 }),
   extraRow: 32,
 })
 const impacts = ["Catastrophic", "Significant", "Moderate", "Limited", "Minor"]

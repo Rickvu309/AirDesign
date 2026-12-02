@@ -1,6 +1,6 @@
 import { type Resolved, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, choice, picture, spots, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, picture, spots, text, counts } from "../block-props.js"
 import { joinLastWords } from "../last-words.js"
 import { devices } from "../parts/device-frame.js"
 import { defineBlock, type Laid } from "./define-block.js"
@@ -9,7 +9,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const screenLeast = blockRules({ w: 820, h: 520 })
 const phoneLeast = blockRules({ w: 480, h: 640 })
-const rules = blockRules({ callouts: 2, characters: 24 })
+const rules = counts({ callouts: 2, characters: 24 })
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 

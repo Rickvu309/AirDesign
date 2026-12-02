@@ -1,4 +1,15 @@
-import { BlockPropertyError, blockRules, filled, list, reference, text, whole, type Property } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  list,
+  reference,
+  text,
+  whole,
+  type Property,
+  counts,
+} from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -8,12 +19,9 @@ import { monthOf } from "./month-periods.js"
 import { fitTableWidth, none, ruledGrid, stacked, type RuledRow } from "./table.js"
 
 const rules = blockRules({
-  rows: 8,
-  months: 12,
-  standardMonths: 9,
-  mostSize: 999_999,
-  percent: 100,
-  digits: 1,
+  ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),
+  percent: fixedFacts.percentPerWhole,
+  digits: fixedFacts.cohortRateFractionDigits,
   wideW: 1540,
 })
 const minimum = blockRules({ w: 1140, h: 550 })

@@ -1,8 +1,18 @@
-import { BlockPropertyError, blockRules, choice, type Entry, filled, keysOf, picture, records } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-export const deviceShowcaseRules = blockRules({ fewest: 2, most: 3, listed: 8 })
+export const deviceShowcaseRules = counts({ fewest: 2, most: 3, listed: 8 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const desktops = ["browser", "laptop"] as const

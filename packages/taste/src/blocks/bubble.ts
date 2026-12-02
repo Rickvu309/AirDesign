@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, names, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, names, text, keysOf, counts } from "../block-props.js"
 import { sized, type Sized } from "../plotted-property.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -6,7 +6,12 @@ import { digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { measuresChart, measuresPlot, type Placed } from "./two-measures.js"
 
-const rules = blockRules({ least: 3, most: 500, named: 12, largestShare: 0.36, leadBelow: 0.25, leastShare: 0.0001 })
+const rules = blockRules({
+  ...counts({ least: 3, most: 500, named: 12 }),
+  largestShare: 0.36,
+  leadBelow: 0.25,
+  leastShare: 0.0001,
+})
 
 type Bubble = Placed & { readonly size: number | null }
 

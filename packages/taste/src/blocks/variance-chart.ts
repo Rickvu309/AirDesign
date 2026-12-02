@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, keysOf, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, keysOf, rows, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, order, ordered, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 30 })
+const rules = counts({ fewest: 2, most: 30 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noValue = "n/a"
 

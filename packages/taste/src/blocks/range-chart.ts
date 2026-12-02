@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, filled, keysOf, reference, type Series, series, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  keysOf,
+  reference,
+  type Series,
+  series,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { endpoint, intervalFrame, intervalPlot, intervalRow, intervalTicks, unavailable } from "./interval-plot.js"
 
-const rules = blockRules({ fewest: 2, most: 6, endpoints: 2 })
+const rules = counts({ fewest: 2, most: 6, endpoints: 2 })
 const minimum = blockRules({ w: 1128, h: 464 })
 const advice = "Keep the methods the decision rests on and move extra methods to a table."
 

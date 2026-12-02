@@ -1,7 +1,12 @@
-import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ minWidth: 1248, wideWidth: 1496, minHeight: 480, fewest: 4, regularStages: 5, stages: 6 })
+const rules = blockRules({
+  minWidth: 1248,
+  wideWidth: 1496,
+  minHeight: 480,
+  ...counts({ fewest: 4, regularStages: 5, stages: 6 }),
+})
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice =
   "Show one route at overview level and expand branches on separate slides. Use a flowchart for nested decisions."

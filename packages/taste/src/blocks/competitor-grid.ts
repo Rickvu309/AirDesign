@@ -1,11 +1,24 @@
-import { BlockPropertyError, blockRules, filled, gridMost, list, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  gridMost,
+  list,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, answerOf } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 import { numberColumn } from "./table-values.js"
 
-const rules = blockRules({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6, nameShare: 0.195 })
+const rules = blockRules({
+  ...counts({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6 }),
+  nameShare: 0.195,
+})
 const band = "{space.150}"
 const gutter = "{space.200}"
 const words = { has: "Yes", partly: "Partly", lacks: "No", unknown: "Not known" } as const

@@ -1,5 +1,5 @@
 import plan from "../../files/variables/by-need/plan.json" with { type: "json" }
-import { BlockPropertyError, blockRules, filled, items, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, rows, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { plotted, type Plotted } from "../plotted-property.js"
@@ -7,7 +7,7 @@ import { rampFill, rampSteps } from "../ramps.js"
 import { defineBlock } from "./define-block.js"
 import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "./map.js"
 
-const rules = blockRules({ least: 3, areas: 12, sites: 1 })
+const rules = counts({ least: 3, areas: 12, sites: 1 })
 const { base: sizes } = plan
 const room = { w: sizes["sizing.rolloutMap.w"], h: sizes["sizing.rolloutMap.h"] }
 const regionCodes = {

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
+import { findingsByFile, guideValues, kitValues, todoProblems, typedValues } from "./typed-values.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
 
@@ -23,7 +23,7 @@ const it = (what, run) => {
 const piece = (props, children = []) => ({
   type: "frame",
   name: "Piece",
-  props: { box: { x: 0, y: 0, w: 480, h: 200 }, ...props },
+  props: { box: { x: 0, y: 0, w: "{sizing.dot}", h: "{sizing.dot}" }, ...props },
   children,
 })
 
@@ -70,17 +70,18 @@ it("finds a name set outside its scope in a kit piece and passes names in scope"
   )
 })
 
-it("finds a fixed child's typed size and an absolute child's position, but not the piece's own box", (what) => {
+it("finds a root and fixed child's typed size and an absolute child's position", (what) => {
   const child = {
     type: "shape",
     name: "Dot",
     props: { box: { x: 40, y: 0, w: 20, h: "{sizing.dot}" }, sizing: { w: "fixed", h: "fixed" } },
   }
-  const found = kitValues(piece({}, [child]), "step.json")
+  const found = kitValues(piece({ box: { x: 0, y: 0, w: "{sizing.dot}", h: 31 } }, [child]), "step.json")
   same(
     what,
     found.map(({ field, value }) => [field, value]),
     [
+      ["box.h", 31],
       ["box.w", 20],
       ["box.x", 40],
     ],
@@ -134,4 +135,63 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
       ["doom", "const boldWeight = 700"],
     ],
   )
+})
+
+it("finds geometry in block rules and inside a property constructor callback", (what) => {
+  const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  const blocks = path.join(root, "packages/taste/src/blocks")
+  mkdirSync(blocks, { recursive: true })
+  writeFileSync(
+    path.join(blocks, "sample.ts"),
+    `import { blockRules, counts as itemCounts, items } from "../block-props.js"
+import { number } from "../number-property.js"
+const box = blockRules({ ...itemCounts({ swatches: 6 }), w: 294 })
+const input = number(42, "sample", (value) => value < room(38))
+const list = items([], [], { min: 4, max: 9, width: 125 })
+`,
+  )
+  same(
+    what,
+    typedValues(root).map(({ value }) => value),
+    [294, 38, 125],
+  )
+})
+
+it("allows literal facts only inside the fixed facts module", (what) => {
+  const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  const taste = path.join(root, "packages/taste/src")
+  const parts = path.join(taste, "parts")
+  mkdirSync(parts, { recursive: true })
+  writeFileSync(
+    path.join(taste, "fixed-facts.ts"),
+    `const facts = (values) => values
+const loose = 37
+const fixedFacts = facts({ precision: 10000 })
+`,
+  )
+  writeFileSync(path.join(parts, "sample.ts"), "const facts = (values) => values; const widths = facts({ w: 294 })")
+  same(
+    what,
+    typedValues(root).map(({ value }) => value),
+    [294, 37],
+  )
+})
+
+it("enforces the todo for new files, excess values and stale allowances", (what) => {
+  const files = findingsByFile([
+    { where: "extra.ts:3" },
+    { where: "extra.ts:9" },
+    { where: "new.json" },
+    { where: "matching.ts:4" },
+  ])
+  const todo = { "extra.ts": 1, "fixed.ts": 2, "matching.ts": 1 }
+  same(what, todoProblems(files, todo), [
+    { file: "extra.ts", message: "2 typed values, 1 allowed", show: true },
+    { file: "new.json", message: "1 typed values, 0 allowed", show: true },
+    { file: "fixed.ts", message: "reduce the todo from 2 to 0" },
+  ])
+  same(what, todoProblems(files, { "extra.ts": 2, "new.json": 1, "matching.ts": 1 }, todo), [
+    { file: "extra.ts", message: "the todo may not grow from 1 to 2" },
+    { file: "new.json", message: "the todo may not grow from 0 to 1" },
+  ])
 })

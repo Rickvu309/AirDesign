@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 5 })
+const rules = counts({ fewest: 3, most: 5 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/
 

@@ -1,18 +1,19 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, filled, keysOf, rows, text, level } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, rows, text, level, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { chartFrame, ordered, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const limits = blockRules({
-  most: 9,
+  ...counts({ most: 9 }),
   pitch: 168,
   gutters: 168,
   minimumWidth: 1200,
-  defaultVital: 3,
+  ...counts({ defaultVital: 3 }),
   height: 520,
-  ticks: 4,
-  percent: 100,
+  ...counts({ ticks: 4 }),
+  percent: fixedFacts.percentPerWhole,
 })
 const half = 1 / 2
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const

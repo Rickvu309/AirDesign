@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Emphasis, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Emphasis, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -6,7 +6,12 @@ import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
 
 type Risk = Item<"risk" | "rating" | "owner" | "response">
 
-const riskRules = blockRules({ fewest: 2, most: 8, riskShare: 0.25, ratingShare: 0.12, ownerShare: 0.15 })
+const riskRules = blockRules({
+  ...counts({ fewest: 2, most: 8 }),
+  riskShare: 0.25,
+  ratingShare: 0.12,
+  ownerShare: 0.15,
+})
 const ratings: Readonly<Record<string, Emphasis>> = { High: "emphasised", Medium: "default", Low: "muted" }
 const levels = Object.keys(ratings)
 const heads = ["Risk", "Rating", "Owner", "Response"] as const

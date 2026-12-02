@@ -9,6 +9,7 @@ import {
   type Series,
   series,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -17,7 +18,7 @@ import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeanin
 import { defineBlock } from "./define-block.js"
 import { heatScale } from "./heat-scale.js"
 
-const rules = blockRules({ fewest: 3, rows: 16, columns: 20 })
+const rules = counts({ fewest: 3, rows: 16, columns: 20 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const looks = {
   large: { cell: "{sizing.heat.large.h}", names: "caption", total: "large" },

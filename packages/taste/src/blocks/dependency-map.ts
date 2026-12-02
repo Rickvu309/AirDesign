@@ -1,8 +1,8 @@
-import { blockRules, items, text } from "../block-props.js"
+import { blockRules, items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
-const rules = blockRules({ across: 3, most: 12, links: 16 })
+const rules = counts({ across: 3, most: 12, links: 16 })
 const advice = "Split the map by subsystem or use critical path for a schedule."
 const { refuse, named, joined, ranked } = networkRules("dependency-map", advice)
 

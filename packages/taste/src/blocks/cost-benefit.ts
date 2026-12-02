@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, list } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, list, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ mostLines: 5, operatorShare: 0.52 })
+const rules = blockRules({ ...counts({ mostLines: 5 }), operatorShare: 0.52 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const money = /^([^\d−-]*)(\d[\d,]*(?:\.(\d+))?)(\D*)$/u
 const between = /\s+(?:to|–)\s+/u

@@ -1,9 +1,19 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, reference, text, type Property } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  keysOf,
+  list,
+  reference,
+  text,
+  type Property,
+  counts,
+} from "../block-props.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledRows, shared, stacked } from "./table.js"
 
-const rules = blockRules({ minW: 920, minH: 490, fewest: 2, most: 8, timeShare: 0.2 })
+const rules = blockRules({ minW: 920, minH: 490, ...counts({ fewest: 2, most: 8 }), timeShare: 0.2 })
 const advice =
   "Split a longer lesson at a natural transition. For meeting topics without activity times, use the agenda block."
 const positiveMinutes = (value: number) => Number.isSafeInteger(value) && value > 0

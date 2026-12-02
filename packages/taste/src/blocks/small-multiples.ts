@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
@@ -6,14 +6,12 @@ import { chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning }
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  fewest: 4,
-  most: 12,
-  widest: 4,
+  ...counts({ fewest: 4, most: 12, widest: 4 }),
   plotShare: 3,
   gapShare: 1,
-  tiers: 3,
+  ...counts({ tiers: 3 }),
   margin: 0.12,
-  crowded: 3,
+  ...counts({ crowded: 3 }),
 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 

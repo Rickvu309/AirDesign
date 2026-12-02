@@ -1,9 +1,19 @@
-import { BlockPropertyError, blockRules, type Entry, filled, picture, records, text, keysOf } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  picture,
+  records,
+  text,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-export const contactRules = blockRules({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
+export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const faceSizes = ["large", "medium", "small"] as const

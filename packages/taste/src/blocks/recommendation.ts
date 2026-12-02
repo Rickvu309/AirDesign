@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, list, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, list, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ reasons: 5, words: 20 })
+const rules = counts({ reasons: 5, words: 20 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

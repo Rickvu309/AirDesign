@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, keysOf, picture, records, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, picture, records, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const rules = blockRules({ fewest: 2, most: 6, columns: 3, points: 2 })
+const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
 const sample = [
   { caption: "The quay crane lifts the container ashore" },
   { caption: "A carrier moves it to the yard" },

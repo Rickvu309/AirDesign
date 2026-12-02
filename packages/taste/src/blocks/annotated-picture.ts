@@ -1,4 +1,4 @@
-import { aspect, blockRules, filled, keysOf, picture, spots, text } from "../block-props.js"
+import { aspect, blockRules, filled, keysOf, picture, spots, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
@@ -11,7 +11,7 @@ const photoWidth = blockRules({ regular: 716, compact: 590 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
-const rules = blockRules({ notes: 6, reach: 0.14 })
+const rules = blockRules({ ...counts({ notes: 6 }), reach: 0.14 })
 
 export const annotatedPicture = defineBlock({
   name: "annotated-picture",

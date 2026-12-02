@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 7 })
+const rules = counts({ fewest: 3, most: 7 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const thick = "{sizing.marker}"
 

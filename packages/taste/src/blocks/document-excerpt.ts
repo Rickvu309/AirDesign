@@ -9,6 +9,7 @@ import {
   picture,
   type Property,
   text,
+  counts,
 } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
@@ -21,7 +22,7 @@ const photoWidth = blockRules({ regular: 396, compact: 396 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
-const rules = blockRules({ fewest: 1, most: 2 })
+const rules = counts({ fewest: 1, most: 2 })
 type Passage = {
   readonly text: string
   readonly left: number

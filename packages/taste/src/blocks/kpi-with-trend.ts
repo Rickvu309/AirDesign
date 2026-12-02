@@ -10,13 +10,14 @@ import {
   series,
   text,
   keysOf,
+  counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ figures: 4, points: 3, run: 3, headroom: 1 / 6 })
+const rules = blockRules({ ...counts({ figures: 4, points: 3, run: 3 }), headroom: 1 / 6 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const way = (from: number, to: number) => Math.sign(to - from)
 const halfTheSpread = (net: number, spread: number) => Math.abs(net) * 2 >= spread

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, emphasis, emphases, items, text } from "../block-props.js"
+import { BlockPropertyError, choice, emphasis, emphases, items, text, counts } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { lightNode } from "./node.js"
@@ -14,7 +14,7 @@ type Look = {
 }
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const limits = blockRules({ swatches: 6, keys: 12 })
+const limits = counts({ swatches: 6, keys: 12 })
 const isMark = (mark: string): mark is Mark => legendMarks.some((each) => each === mark)
 
 function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[] {

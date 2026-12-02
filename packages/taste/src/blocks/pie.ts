@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -6,7 +6,15 @@ import { defineBlock } from "./define-block.js"
 import { donutCentre } from "./donut-centre.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
-const rules = blockRules({ most: 5, hole: 0.42, centre: 0.3, dominant: 1.25, spread: 2, spacing: 0.36, edge: 0.18 })
+const rules = blockRules({
+  ...counts({ most: 5 }),
+  hole: 0.42,
+  centre: 0.3,
+  dominant: 1.25,
+  spread: 2,
+  spacing: 0.36,
+  edge: 0.18,
+})
 const half = 1 / 2
 const turn = Math.PI * 2
 const unit = { kind: "linear", min: -1, max: 1 } as const

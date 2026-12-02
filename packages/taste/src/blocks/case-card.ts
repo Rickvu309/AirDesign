@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, records, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Entry, filled, keysOf, records, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const caseCardRules = blockRules({ most: 2, mostWords: 23, listed: 6 })
+export const caseCardRules = counts({ most: 2, mostWords: 23, listed: 6 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const

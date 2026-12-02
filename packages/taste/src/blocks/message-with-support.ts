@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, icon, items, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, icon, items, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 4 })
+const rules = counts({ most: 4 })
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `message-with-support: ${note}`)
@@ -12,7 +12,7 @@ const iconName = icon("lightbulb")
 
 const setOf = (name: string) => (name.includes("/") ? name.slice(0, name.indexOf("/")) : "lucide")
 
-const headingLines = blockRules({ "one line": 1, "two lines": 2, "three lines": 3 })
+const headingLines = counts({ "one line": 1, "two lines": 2, "three lines": 3 })
 
 export const messageWithSupport = defineBlock({
   name: "message-with-support",

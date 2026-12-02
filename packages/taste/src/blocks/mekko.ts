@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, choice, keysOf, names, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, keysOf, names, series, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
 import {
@@ -14,12 +15,9 @@ import {
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  fewest: 2,
-  groups: 6,
-  parts: 4,
-  ordered: 5,
-  percent: 100,
-  tickCount: 4,
+  ...counts({ fewest: 2, groups: 6, parts: 4, ordered: 5 }),
+  percent: fixedFacts.percentPerWhole,
+  ...counts({ tickCount: 4 }),
   labelWidth: 0.14,
   labelHeight: 0.12,
 })
