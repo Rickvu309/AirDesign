@@ -1,5 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs"
+import { dirname, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
 import type { LayoutFrame } from "./block-tree.js"
@@ -9,7 +11,7 @@ import { emphasis, text } from "./block-props.js"
 
 const sourcesIn = (folder: string) => {
   const dir = fileURLToPath(new URL(folder, import.meta.url))
-  return readdirSync(dir)
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
     .map((file) => ({ file: `${folder}/${file}`, source: readFileSync(`${dir}/${file}`, "utf8") }))
 }
@@ -33,6 +35,107 @@ const valueIn = async (file: string, from: string, name: string) => {
 const definitions: ReadonlySet<unknown> = new Set(parts)
 const drawingCode = (value: unknown) => typeof value === "function" || definitions.has(value)
 
+type Source = ReturnType<typeof sourcesIn>[number]
+
+function settingsOwners(file: ts.SourceFile) {
+  const owners = new Set<string>()
+  function visit(node: ts.Node) {
+    if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node))
+      for (const [, owner] of node.text.matchAll(/\{part\.([\w-]+)\./g)) if (owner !== undefined) owners.add(owner)
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  return [...owners]
+}
+
+function blockSettingsOffenders(sources: readonly Source[]) {
+  const files = new Map(
+    sources.map(({ file, source }) => [
+      resolve(file),
+      ts.createSourceFile(resolve(file), source, ts.ScriptTarget.Latest, true),
+    ]),
+  )
+  const options: ts.CompilerOptions = { noLib: true }
+  const program = ts.createProgram([...files.keys()], options, {
+    ...ts.createCompilerHost(options),
+    getSourceFile: (name) => files.get(name),
+    resolveModuleNames: (names, from) =>
+      names.map((name) => {
+        const path = resolve(dirname(from), name.replace(/\.js$/, ".ts"))
+        return name.startsWith(".") && files.has(path) ? { resolvedFileName: path } : undefined
+      }),
+  })
+  const checker = program.getTypeChecker()
+  return [...files.values()]
+    .flatMap((file) => {
+      const owners = settingsOwners(file)
+      if (owners.length === 0) return []
+      const placed = new Set<string>()
+      const visited = new Set<ts.Node>()
+      function visit(node: ts.Node) {
+        if (visited.has(node)) return
+        visited.add(node)
+        if (ts.isCallExpression(node)) {
+          const callee = node.expression
+          const [name] = node.arguments
+          if (
+            ts.isPropertyAccessExpression(callee) &&
+            ts.isIdentifier(callee.expression) &&
+            callee.expression.text === "kit" &&
+            callee.name.text === "part" &&
+            name !== undefined &&
+            ts.isStringLiteralLike(name)
+          )
+            placed.add(name.text)
+          const symbol = checker.getSymbolAtLocation(callee)
+          const helper = symbol && (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol)
+          for (const declaration of helper?.declarations ?? [])
+            if (files.has(resolve(declaration.getSourceFile().fileName))) visit(declaration)
+        }
+        ts.forEachChild(node, visit)
+      }
+      visit(file)
+      return owners.filter((owner) => !placed.has(owner)).map((owner) => `${relative(".", file.fileName)}: ${owner}`)
+    })
+    .sort()
+}
+
+function partSettingsOffenders(sources: readonly Source[]) {
+  return sources
+    .flatMap(({ file, source }) => {
+      const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
+      const owners = settingsOwners(parsed)
+      if (owners.length === 0) return []
+      const defined = new Set<string>()
+      function visit(node: ts.Node) {
+        if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "definePart") {
+          const [definition] = node.arguments
+          if (definition !== undefined && ts.isObjectLiteralExpression(definition)) {
+            for (const property of definition.properties)
+              if (
+                ts.isPropertyAssignment(property) &&
+                ts.isIdentifier(property.name) &&
+                property.name.text === "name" &&
+                ts.isStringLiteralLike(property.initializer)
+              )
+                defined.add(property.initializer.text)
+          }
+        }
+        ts.forEachChild(node, visit)
+      }
+      visit(parsed)
+      return owners.filter((owner) => !defined.has(owner)).map((owner) => `${file}: ${owner}`)
+    })
+    .sort()
+}
+
+const partSettingsDebt = [
+  "blocks/dot-plot.ts: legend",
+  "blocks/icon-grid.ts: icon-with-text",
+  "blocks/persona.ts: avatar",
+  "blocks/target-against-actual.ts: legend",
+]
+
 describe("only parts draw layers", () => {
   it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
     "keeps drawing code out of $file",
@@ -47,6 +150,53 @@ describe("only parts draw layers", () => {
       expect(reached).toEqual([])
     },
   )
+
+  it("only reads settings for parts the block places, up to the listed debt", () => {
+    expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual(partSettingsDebt)
+  })
+
+  it("reports a legend setting read when the block draws its own legend", () => {
+    const file = "blocks/sample.ts"
+    const setting = 'const gap = "{part.legend.gap}"'
+    expect(blockSettingsOffenders([{ file, source: setting }])).toEqual([`${file}: legend`])
+    expect(blockSettingsOffenders([{ file, source: 'kit.part("legend", {})' }])).toEqual([])
+    expect(blockSettingsOffenders([{ file, source: `${setting}; kit.part("legend", {})` }])).toEqual([])
+  })
+
+  it("only credits placements in the shared block helpers it calls", () => {
+    const file = "blocks/sample.ts"
+    const setting = 'const gap = "{part.legend.gap}"'
+    const chart = {
+      file: "blocks/chart.ts",
+      source: `import { key } from "./table.js"
+        export const placeLegend = (kit) => key(kit)
+        export const chartHeader = (kit) => kit.part("header", {})`,
+    }
+    const table = { file: "blocks/table.ts", source: 'export const key = (kit) => kit.part("legend", {})' }
+    const importHelpers = 'import { placeLegend as legend, chartHeader } from "./chart.js"'
+    expect(
+      blockSettingsOffenders([{ file, source: `${importHelpers}; ${setting}; legend(kit)` }, chart, table]),
+    ).toEqual([])
+    expect(
+      blockSettingsOffenders([{ file, source: `${importHelpers}; ${setting}; chartHeader(kit)` }, chart, table]),
+    ).toEqual([`${file}: legend`])
+  })
+
+  it("only reads its own settings in a part source", () => {
+    expect(partSettingsOffenders(sourcesIn("parts"))).toEqual([])
+    expect(
+      partSettingsOffenders([
+        {
+          file: "parts/sample.ts",
+          source: `definePart({
+        name: "sample",
+        settings: { own: "{part.sample.gap}", foreign: "{part.legend.gap}" },
+        build: (props, settings, kit) => kit.part("legend", {}),
+      })`,
+        },
+      ]),
+    ).toEqual(["parts/sample.ts: legend"])
+  })
 
   it("never builds one part from another part's definition", async () => {
     const reached: string[] = []
