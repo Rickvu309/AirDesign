@@ -16,12 +16,16 @@ import { sendTool, type ToolOutcome } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
 
 export type PlanEvent =
-  | { readonly type: "plan-checking"; readonly run: Run }
+  | { readonly type: "plan-checking"; readonly run: Run; readonly key: string }
   | { readonly type: "plan-result"; readonly answer: ToolAnswer; readonly run?: Run }
   | { readonly type: "plan-screenshot-omitted"; readonly answers: readonly ToolAnswer[]; readonly run: Run }
 
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
 const continuationLimit = 2
+
+export function checkedCount(run: Run): number {
+  return run.rows.filter((row) => row.state === "done").length
+}
 
 export function runEndGate(run: Run, continuations: number) {
   const keys = run.rows.filter(unfinished).map(({ key }) => key)
@@ -241,7 +245,7 @@ export async function callPlan({
     return refuse("Check this row against its original slide ID.")
   if (previous.rows.some((each) => each.key !== row.key && each.slide === input.slide))
     return refuse("Use a different slide. This slide already belongs to another row.")
-  update({ type: "plan-checking", run: replaceRunRow(previous, { ...row, state: "checking", looked: false }) })
+  update({ type: "plan-checking", key, run: replaceRunRow(previous, { ...row, state: "checking", looked: false }) })
   const outcome = await sendTool(send, rpc, executeTool, { deck, script: runCheckScript(input.slide) }, signal).catch(
     () => undefined,
   )

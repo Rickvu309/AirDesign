@@ -50,6 +50,22 @@ describe("a run says who is editing and where", () => {
     expect(stopped.runs.get("c1")).toMatchObject({ phase: "stopped", slide: other })
   })
 
+  it("keeps every changed slide, including the source of a moved layer, through a stop and a fold read", () => {
+    const other = nodeId("t:90")
+    const base = land(sampleDeck(), create(other, "slide", ids.row), person)
+    const running = start(base, claude("c1"))
+    const moved = land(running, [{ node: ids.card, prop: "parent", value: { id: other, at: "a0" } }], claude("c1"))
+    const stopped = applyEdit(moved, {
+      once: once(),
+      author: claude("c1"),
+      writes: [],
+      phase: "stop",
+      rev: rev(moved.rev + 1),
+    }) as Doom
+    const read = readRuns(JSON.parse(JSON.stringify(runsToJson(stopped.runs))))
+    expect(new Set(read?.get("c1")?.changedSlides)).toEqual(new Set([ids.slide, other]))
+  })
+
   it("reads an agent's name from an edit, and refuses a name on a person", () => {
     const read = readEdit({ once: "o1", author: claude("c1", "Codex"), writes: [], phase: "start" }, sampleDeck())
     expect(read).toMatchObject({ author: { name: "Codex" } })

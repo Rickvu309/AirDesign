@@ -1,4 +1,4 @@
-import { catalog, projectTools, type AgentOp, type Run, type RunRowState } from "@airdesign/catalog"
+import { catalog, projectTools, type AgentOp, type Run, type RunRow, type RunRowState } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { useState } from "react"
@@ -64,6 +64,67 @@ function sampleRun(working: boolean): Run {
   }
 }
 
+const longTitle =
+  "Even in the regions where acquisition costs rose fastest, existing customers renewed at a higher rate and kept recurring revenue ahead of plan"
+const supportTitles = [
+  "Discounts drove most of the change in gross margin",
+  "Renewals are strongest in markets with dedicated account teams",
+  "A shorter onboarding period reduces the cost to serve",
+  "Two distribution partners account for most new demand",
+  "Customers adopt more products after their first renewal",
+  "The pipeline can sustain the current pace through June",
+  "The current team can cover the first phase of expansion",
+  "Focus the next hiring round on customer success",
+  "Support effort normalizes after the first month",
+  "Track retention and cost to serve in every market",
+  "A staged rollout limits the cost of a wrong forecast",
+  "Monthly reviews give the team time to adjust investment",
+  "The board can approve the first phase this quarter",
+]
+
+const outlineRun: Run = {
+  brief: sampleRun(true).brief,
+  rows: [
+    ...sampleRun(true).rows.map((row, index): RunRow => ({
+      key: row.key,
+      job: row.job,
+      title: index === 1 ? longTitle : row.title,
+      state: "planned",
+      looked: false,
+      attempts: 0,
+    })),
+    ...supportTitles.map((title, index): RunRow => ({
+      key: `support-${String(index + 1)}`,
+      job: "evidence",
+      title,
+      state: "planned",
+      looked: false,
+      attempts: 0,
+    })),
+  ],
+}
+
+const progressRun: Run = {
+  ...outlineRun,
+  rows: outlineRun.rows.map((row, index): RunRow => {
+    const slide = index < 4 ? sampleDeck.slides[index] : undefined
+    if (slide === undefined) return row
+    const state = index === 3 ? "checking" : "done"
+    return { ...row, slide, state, looked: state === "done" }
+  }),
+}
+
+const summaryRun: Run = {
+  brief: sampleRun(false).brief,
+  rows: sampleRun(false)
+    .rows.slice(0, 4)
+    .map((row, index) =>
+      index === 3
+        ? { ...row, state: "left", looked: false, reason: "The notes did not include adoption by product." }
+        : row,
+    ),
+}
+
 const done = chatOf({
   steps: [
     said,
@@ -107,6 +168,9 @@ const targeted = (steps: readonly AiraStep[], end: "working" | "done" = "working
 })
 
 export const airaSamples = {
+  outline: { chat: chatOf({ steps: [], end: "working", run: outlineRun, runs: [] }) },
+  progress: { chat: chatOf({ steps: [], end: "working", run: progressRun, runs: ["sample-run"] }) },
+  summary: { chat: chatOf({ steps: [], end: "done", run: summaryRun, runs: ["sample-run"] }) },
   working: {
     chat: chatOf({
       steps: [said, step("execute", 2, "working")],
@@ -221,16 +285,49 @@ function grouped(): doom.Edit {
 
 export const groupedSample = { groups: groupSizes, size: doom.deckOf(sampleDeck.doom).size }
 
-function opened(edit: doom.Edit) {
+const sampleRunAuthor = { kind: "agent", id: "aira", name: "Aira", run: "sample-run" } as const
+
+function opened(edit: doom.Edit, runEdited: boolean) {
   const remote = memoryDoomRemote(edit)
-  void remote.create({ deck })
-  return { remote, storage: memoryStorage() }
+  const ready = remote.create({ deck }).then(async () => {
+    if (!runEdited) return
+    const writes = sampleDeck.slides.slice(0, 3).map((slide): doom.Write => ({
+      node: slide,
+      prop: "name",
+      value: doom.propOf(sampleDeck.doom.nodes.get(slide), "name") ?? "Strategy review",
+    }))
+    await remote.edit({ deck, edit: { once: "sample-run", phase: "start", author: sampleRunAuthor, writes } })
+    await remote.edit({
+      deck,
+      edit: { once: "sample-run-stop", phase: "stop", author: sampleRunAuthor, writes: [] },
+    })
+  })
+  return {
+    remote: {
+      ...remote,
+      async open(input: Parameters<typeof remote.open>[0]) {
+        await ready
+        return remote.open(input)
+      },
+    },
+    storage: memoryStorage(),
+  }
 }
 
 const blank = doom.doomFromTree({ theme: doom.deckOf(sampleDeck.doom).theme, slides: [{ children: [] }] }).edit
 
-export function EditorSample({ start, empty = false }: { readonly start: EditorStart; readonly empty?: boolean }) {
-  const [open] = useState(() => opened(empty ? blank : start.grid === undefined ? sampleDeck.edit : grouped()))
+export function EditorSample({
+  start,
+  runEdited = false,
+  empty = false,
+}: {
+  readonly start: EditorStart
+  readonly runEdited?: boolean
+  readonly empty?: boolean
+}) {
+  const [open] = useState(() =>
+    opened(empty ? blank : start.grid === undefined ? sampleDeck.edit : grouped(), runEdited),
+  )
   return (
     <div className="relative">
       <Editor id={deck} open={open} start={{ ...start, aira: { usage: loadUsage, ...start.aira } }} />

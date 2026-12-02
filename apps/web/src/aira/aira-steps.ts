@@ -114,3 +114,35 @@ export function segments(exchange: AiraExchange): Segment[] {
   }
   return found
 }
+
+export function remainingSteps(steps: readonly AiraStep[]): readonly AiraStep[] {
+  const handled = new Set<string>()
+  return steps
+    .toReversed()
+    .filter((step) => {
+      if (step.kind !== "tool") return true
+      for (const frame of step.bakedLayouts ?? []) handled.add(frame)
+      const target = step.fontIssue?.target
+      if (target === undefined) return true
+      if (handled.has(target)) return false
+      handled.add(target)
+      return true
+    })
+    .reverse()
+}
+
+function lastAttempt(steps: readonly AiraStep[]): readonly AiraStep[] {
+  return remainingSteps(steps.slice(steps.findLastIndex((step) => step.kind === "retry") + 1))
+}
+
+export function fontRefusal(exchange: AiraExchange) {
+  if (exchange.end !== "done" && exchange.end !== "failed") return undefined
+  return lastAttempt(exchange.steps).findLast(
+    (step): step is Extract<AiraStep, { kind: "tool" }> =>
+      step.kind === "tool" && step.state === "refused" && step.fontIssue !== undefined,
+  )
+}
+
+export function refusedLast(steps: readonly AiraStep[]): boolean {
+  return lastAttempt(steps).some((step) => step.kind === "tool" && step.state === "refused")
+}

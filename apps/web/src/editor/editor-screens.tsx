@@ -34,6 +34,9 @@ export const screens = {
   [editorRoutes.agentNotify]: () => (
     <EditorSample start={{ panel: "agent", aira: { ...airaSamples.working, requestNotification: () => undefined } }} />
   ),
+  [editorRoutes.agentOutline]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.outline }} />,
+  [editorRoutes.agentProgress]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.progress }} />,
+  [editorRoutes.agentSummary]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.summary }} runEdited />,
   [editorRoutes.designPanel]: () => <EditorSample start={{ panel: "design", aira: airaSamples.done }} />,
   [editorRoutes.shapes]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.done, shapes: "tray" }} />,
   [editorRoutes.shapesExpanded]: () => (

@@ -80,6 +80,7 @@ async function driveCheckpoint(kit, point) {
   const panel = page.locator("[data-editor-panel]")
   const log = panel.getByRole("log")
   const dock = panel.locator("[data-aira-plan]")
+  const outline = panel.locator("[data-aira-outline]")
   const notify = dock.getByRole("button", { name: airaCopy.notifyWhenDone })
   const composer = panel.getByRole("textbox", { name: airaCopy.askAira })
   const asked = "Build the five-slide board update"
@@ -104,9 +105,9 @@ async function driveCheckpoint(kit, point) {
   await composer.fill(asked)
   await composer.press("Enter")
   await pause.request
-  await expect(dock.getByRole("listitem")).toHaveCount(5)
-  if (checking) await expect(dock.locator('[data-plan-state="checking"]')).toHaveCount(1)
-  if (point === "mid-slide") await expect(dock.locator('[data-plan-state="done"]')).toHaveCount(1)
+  await expect(outline.getByRole("listitem")).toHaveCount(5)
+  if (checking) await expect(outline.locator('[data-plan-state="checking"]')).toHaveCount(1)
+  if (point === "mid-slide") await expect(outline.locator('[data-plan-state="done"]')).toHaveCount(1)
   if (point === "planning") {
     await expect(notify).toBeVisible()
     await capture("notify-offer")
@@ -167,7 +168,7 @@ async function driveCheckpoint(kit, point) {
     { name: "scripted-text.sse", fill: { text: JSON.stringify("{}") } },
   ])
   await nextCheck.release()
-  await expect(dock.locator('[data-plan-state="done"]')).toHaveCount(rows.length, { timeout: 20_000 })
+  await expect(outline.locator('[data-plan-state="done"]')).toHaveCount(rows.length, { timeout: 20_000 })
   await expect(page).toHaveTitle(airaCopy.finishedTab(visibleTitle))
   if (point === "mid-slide") {
     await expect(page.locator("html")).toHaveAttribute("data-notification-received", airaCopy.finished)

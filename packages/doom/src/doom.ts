@@ -38,6 +38,8 @@ export type Run = {
   readonly started: Rev
   readonly wrote: Rev
   readonly slide?: NodeId
+  readonly changedSlides?: readonly NodeId[]
+  readonly deckAppearanceRev?: Rev
   readonly undone: boolean
 }
 

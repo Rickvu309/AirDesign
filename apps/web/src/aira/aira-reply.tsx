@@ -20,11 +20,12 @@ import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import type { AiraEnd, AiraExchange, ToolState } from "@/aira/aira-loop"
 import { AiraReviewLine } from "@/aira/aira-review-line"
 import { AiraQuestionCard } from "@/aira/aira-question"
+import { AiraOutline, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
-import { replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
+import { fontRefusal, refusedLast, remainingSteps, replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
@@ -397,10 +398,23 @@ function endingOf(
   onRetry: Retry | undefined,
   onNewChat: (() => void) | undefined,
   continuation: ReactNode,
+  slides: RunSlides | undefined,
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
   const undoOffer = undoable ? onUndo : undefined
   const note = undoNoteOf(exchange)
+  if (exchange.end === "undone") return <Undone stays={staysOf(exchange)} />
+  if (exchange.run !== undefined && exchange.end !== "working") {
+    return (
+      <>
+        {continuation ?? cardOf(exchange, resets, undefined, onRetry, onNewChat)}
+        <AiraRunSummary run={exchange.run} stopped={exchange.end === "stopped"} slides={slides} changed={exchange.runs}>
+          {note}
+          {continuation === null && undoable ? <UndoLink onUndo={undoOffer} /> : null}
+        </AiraRunSummary>
+      </>
+    )
+  }
   const card = continuation ?? cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
   if (card !== null) {
     const undoBelow =
@@ -413,7 +427,6 @@ function endingOf(
       </>
     )
   }
-  if (exchange.end === "undone") return <Undone stays={staysOf(exchange)} />
   if ((exchange.end === "done" || exchange.end === "stopped") && undoable) {
     if (note === null) return <UndoLink onUndo={onUndo} />
     return (
@@ -424,38 +437,6 @@ function endingOf(
     )
   }
   return null
-}
-
-function remainingSteps(steps: readonly AiraStep[]): readonly AiraStep[] {
-  const handled = new Set<string>()
-  return steps
-    .toReversed()
-    .filter((step) => {
-      if (step.kind !== "tool") return true
-      for (const frame of step.bakedLayouts ?? []) handled.add(frame)
-      const target = step.fontIssue?.target
-      if (target === undefined) return true
-      if (handled.has(target)) return false
-      handled.add(target)
-      return true
-    })
-    .reverse()
-}
-
-function lastAttempt(steps: readonly AiraStep[]): readonly AiraStep[] {
-  return remainingSteps(steps.slice(steps.findLastIndex((step) => step.kind === "retry") + 1))
-}
-
-function fontRefusal(exchange: AiraExchange) {
-  if (exchange.end !== "done" && exchange.end !== "failed") return undefined
-  return lastAttempt(exchange.steps).findLast(
-    (step): step is Extract<AiraStep, { kind: "tool" }> =>
-      step.kind === "tool" && step.state === "refused" && step.fontIssue !== undefined,
-  )
-}
-
-export function refusedLast(steps: readonly AiraStep[]): boolean {
-  return lastAttempt(steps).some((step) => step.kind === "tool" && step.state === "refused")
 }
 
 export function retryable(exchange: AiraExchange): boolean {
@@ -477,9 +458,13 @@ export function ExchangeView({
   onNewChat,
   onAnswer,
   onResume,
+  runSlides,
+  onExpandOutline,
 }: {
   exchange: AiraExchange
   resets: string | undefined
+  runSlides?: RunSlides | undefined
+  onExpandOutline?: () => void
   phase?: Activity | undefined
   activeTool?: string | undefined
   slow?: boolean
@@ -506,6 +491,7 @@ export function ExchangeView({
         undo={exchange.runs.length === 0 || onUndo === undefined ? null : <UndoLink onUndo={onUndo} />}
       />
     ),
+    runSlides,
   )
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
@@ -515,9 +501,10 @@ export function ExchangeView({
     (exchange.end === "stopped" && resume === undefined) ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
     ) : null
-  if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null)) {
+  if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null || exchange.run !== undefined)) {
     parts.push({ from: "assistant", steps: [] })
   }
+  const outlineAt = parts.findIndex((part) => part.from === "assistant")
   return (
     <>
       {parts.map((part, index) =>
@@ -526,6 +513,9 @@ export function ExchangeView({
         ) : (
           <Message key={index} from="assistant">
             {index === parts.length - 1 ? activity : null}
+            {index === outlineAt && exchange.run !== undefined ? (
+              <AiraOutline run={exchange.run} onExpand={onExpandOutline} />
+            ) : null}
             {replyPieces(part.steps).map((piece, at) => (
               <PieceView key={at} piece={piece} activeTool={activeTool} onAnswer={onAnswer} />
             ))}

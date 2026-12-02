@@ -239,7 +239,8 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
   const dock = side.locator("[data-aira-plan]")
-  const rows = dock.getByRole("listitem")
+  const outline = side.locator("[data-aira-outline]")
+  const rows = outline.getByRole("listitem")
   const first = rows.filter({ hasText: "Revenue is on plan" })
   const beforeEdit = pauseCall()
   const afterFailure = pauseCall()
@@ -292,20 +293,16 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
   await ask(page, "Build three slides for the board from the results, renewals and outlook.")
   await beforeEdit.received
   await expect(rows).toHaveCount(3)
-  await expect(dock.locator("summary")).toContainText("(0/3)")
+  await expect(dock.getByRole("progressbar")).toHaveAttribute("value", "0")
   await expect(rows.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   expect((await saved(stack, opened)).rev).toBe(initial)
   await expect(side.getByRole("log").locator("[data-tool-state]")).toHaveCount(0)
   await dock.screenshot({ path: testInfo.outputPath("planned.png") })
-  await dock.locator("summary").press("Enter")
-  await expect(dock.getByRole("list")).toBeHidden()
   beforeEdit.release()
 
   await afterFailure.received
-  await expect(dock.getByRole("list")).toBeHidden()
-  await dock.locator("summary").press("Enter")
   await expect(first).toHaveAttribute("data-plan-state", "checking")
-  await expect(dock.locator("summary")).toContainText("(0/3)")
+  await expect(dock.getByRole("progressbar")).toHaveAttribute("value", "0")
   expect(checked.get(4)).toMatchObject({
     content: [
       {
@@ -327,17 +324,24 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
     ],
   })
   await expect(first).toHaveAttribute("data-plan-state", "done")
-  await expect(dock.locator("summary")).toContainText("(1/3)")
+  await expect(dock.getByRole("progressbar")).toHaveAttribute("value", "1")
   await expect(canvas.getByText("Revenue is on plan", { exact: true })).toBeVisible()
   await dock.screenshot({ path: testInfo.outputPath("done.png") })
   afterPass.release()
 
   await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
-  await dock.screenshot({ path: testInfo.outputPath("left.png") })
+  const summary = side.locator("[data-aira-summary]")
+  await expect(dock).toHaveCount(0)
+  await expect(summary).toContainText(airaCopy.slidesChecked(1))
+  await expect(summary).toContainText(airaCopy.slidesUnfinished(2))
+  await expect(summary).toContainText("No forecast in the notes")
+  await expect(summary.locator("[data-aira-slide]")).toHaveCount(1)
+  await summary.screenshot({ path: testInfo.outputPath("left.png") })
   await page.reload()
   await expect(first).toHaveAttribute("data-plan-state", "done")
   await expect(rows.filter({ hasText: "Renewals drove growth" })).toHaveAttribute("data-plan-state", "left")
+  await expect(summary.getByRole("button", { name: airaCopy.openRunSlide(1) })).toBeVisible()
   await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await side.getByRole("log").getByRole("button", { name: productCopy.undo, exact: true }).click()
   await expect(dock).toHaveCount(0)
@@ -413,13 +417,15 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const stopped = page.waitForResponse((response) => new URL(response.url()).pathname === "/aira/stop")
   await ask(page, asked)
   await inFlight
+  const outline = side.locator("[data-aira-outline]")
   const dock = side.locator("[data-aira-plan]")
-  await expect(dock.getByText(airaCopy.rowState.planned)).toHaveCount(3)
+  await expect(outline.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   await side.getByRole("button", { name: "Stop" }).click()
   expect(JSON.parse((await stopped).request().postData() ?? "{}")).toMatchObject({ call: { deck: opened.deck } })
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
-  await expect(dock.locator("summary")).toContainText("(0/3)")
-  await expect(dock.getByText(airaCopy.rowState.planned)).toHaveCount(3)
+  await expect(dock).toHaveCount(0)
+  await expect(outline.getByText(airaCopy.rowState.planned)).toHaveCount(3)
+  await expect(side.locator("[data-aira-summary]")).toContainText(airaCopy.slidesUnfinished(3))
   const spent = (await saved(stack, opened)).rev
   expect(spent).toBe(base + 1)
 
