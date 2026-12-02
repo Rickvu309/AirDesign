@@ -84,6 +84,27 @@ describe("the dot plot block", () => {
     expect(at("First: Poland") - at("First: Italy")).toBeCloseTo((9 - 7) * unit, 1)
   })
 
+  it("prints regular value ticks below the rows on the dots' shared scale", () => {
+    const map = drawn({
+      rows: [
+        ["Brazil", [26, 51]],
+        ["India", [18, 37]],
+        ["Turkey", [12, 24]],
+      ],
+      focus: "",
+    })
+    const ticks = ["Tick 1", "Tick 2", "Tick 3"]
+    expect(ticks.map(map.text)).toEqual(["10%", "20%", "30%"])
+    const [start, next, third] = ticks.map((tick) => middle(map.at(tick)).x)
+    const step = next! - start!
+    expect(third! - next!).toBeCloseTo(step)
+    expect(middle(map.at("First: Brazil")).x).toBeCloseTo(start! + step * 1.6)
+    const axis = map.at("Value axis")
+    expect(axis.y).toBeGreaterThan(middle(map.at("Second: Turkey")).y)
+    expect(map.at("Tick 1").y).toBeGreaterThanOrEqual(axis.y + axis.h)
+    expect(map.problems()).toEqual([])
+  })
+
   it("draws the earlier dot as a ring, the later as a solid dot, and names both beside the first pair", () => {
     const map = drawn({})
     expect(doom.propOf(map.node("First: Spain"), "fills")).toEqual([])
