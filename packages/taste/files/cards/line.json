@@ -1,6 +1,7 @@
 {
   "name": "line",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "One or more lines over time. Use it when showing a trend.",
   "references": [

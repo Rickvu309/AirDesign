@@ -1,7 +1,7 @@
 {
   "block": "kpi-dashboard",
   "definition": "sha256:f63f66ba89a3f6969b55f814b28662dab5d82f6d507a883cd71a25a27f6b2586",
-  "checklist": "sha256:a421f086bfc9fbe4f1fdeb274303435d5b7bc98c33317a8d9989a801ca6334bd",
+  "checklist": "sha256:7cccb8d26a334b19667b424ffc1e96344de2eade9789f754c9f65780595bcfb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

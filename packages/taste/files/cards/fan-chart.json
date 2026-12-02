@@ -1,6 +1,7 @@
 {
   "name": "fan-chart",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Show an estimated future distribution over time using nested uncertainty bands and recognizable observed history where available.",
   "references": [

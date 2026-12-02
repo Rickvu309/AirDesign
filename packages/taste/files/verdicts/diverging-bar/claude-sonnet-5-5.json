@@ -1,7 +1,7 @@
 {
   "block": "diverging-bar",
   "definition": "sha256:5e7702a1d7583a17a9dc1647a52dd31ce6e0edff5e61c1132736369d94168f7d",
-  "checklist": "sha256:fa166f51ebc25497a16e83457a4d1e6556ac1218c75a6ec54b42e5e239b0456d",
+  "checklist": "sha256:7267a8ffbb2654dce41d83475bd4404785a8ec7158d64f361e23f79eb8be659e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

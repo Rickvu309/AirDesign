@@ -1,7 +1,7 @@
 {
   "block": "sparkline-table",
   "definition": "sha256:a974b8bfd5b86d7a0c3702700e7cad7e4c5cef6c7decdc88fb60070ddb8fb5fc",
-  "checklist": "sha256:cd14534509a47e8f6ecf42e1b91ca24f4c02f9aa5280b22bad629e990ac65b0b",
+  "checklist": "sha256:bb555027592953ff446d2ffa59656e6fe953ed16ae75cfe970b34c11a45a07ab",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

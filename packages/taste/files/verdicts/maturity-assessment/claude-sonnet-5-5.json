@@ -1,7 +1,7 @@
 {
   "block": "maturity-assessment",
   "definition": "sha256:f8fbd255d02c5623abab1a9e9ad93f67ccd8155a197894b1ff25b963d8c1f136",
-  "checklist": "sha256:0588efe907e6197e4af067d7b9df12ed2c2bdacc50b70931535efce6ec4c80ed",
+  "checklist": "sha256:8707d29a3877c3a313d0ce21da1827331933c7b9e77c3606d4a540a804e73e40",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

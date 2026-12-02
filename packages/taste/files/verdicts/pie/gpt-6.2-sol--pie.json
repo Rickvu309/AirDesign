@@ -2,7 +2,7 @@
   "block": "pie",
   "variant": "pie",
   "definition": "sha256:5a74ef89ba0be226592ca69a690de0dc3905a5767604bc4579bb6c64dfa72169",
-  "checklist": "sha256:e1fe8bb5b22a314506da01c43176ebaa4c9b89a61668a61d4eb85b691ad650d3",
+  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

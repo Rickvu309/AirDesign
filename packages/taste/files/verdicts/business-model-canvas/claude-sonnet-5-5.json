@@ -1,7 +1,7 @@
 {
   "block": "business-model-canvas",
   "definition": "sha256:eeba55c40124096ffb2b308b7c0392d9ad815004b2e62cb385857f35a37d9cd1",
-  "checklist": "sha256:7856b917aba7444830bce81f3f4f70e09efc5d81f7ddd2c474c304d60df421bb",
+  "checklist": "sha256:4129dcf552376ddb0887479e0056e835bb42c874f65ccaa79433a3f980ff5a35",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

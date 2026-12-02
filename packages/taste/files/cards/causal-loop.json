@@ -1,6 +1,7 @@
 {
   "name": "causal-loop",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "graph",
   "job": "Show how changes in variables feed back on the system through closed reinforcing or balancing paths. Use cause and effect for a chain with no feedback.",
   "references": [

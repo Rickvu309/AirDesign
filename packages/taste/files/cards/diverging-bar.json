@@ -1,6 +1,7 @@
 {
   "name": "diverging bar",
   "kind": "block",
+  "exhibits": ["ons", "statistical-chart"],
   "layout": "plot",
   "job": "Stacked bars centred on a middle line, negative answers to the left and positive to the right. Use it for survey answers on one ordered scale, from disagree to agree.",
   "references": [

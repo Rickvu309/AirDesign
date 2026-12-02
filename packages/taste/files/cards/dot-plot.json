@@ -1,6 +1,7 @@
 {
   "name": "dot plot",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Points on a value scale, one row per item, with an optional second point or range per row. Use it to compare values, gaps or ranges compactly, especially when the scale need not start at zero.",
   "references": [

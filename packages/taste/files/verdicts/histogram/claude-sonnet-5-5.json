@@ -1,7 +1,7 @@
 {
   "block": "histogram",
   "definition": "sha256:18d640c169671c46a352ec1cd89822b612e6ed121a387854534ff20bbd8217fd",
-  "checklist": "sha256:5e9f08d8f4436e37d274c4bb7a458812aa59c66058d6438b52b823b07d4c6dcb",
+  "checklist": "sha256:771d132b339f6611ac8e6f71183936280e7f90ab2d0185d0b71627f3904bec46",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

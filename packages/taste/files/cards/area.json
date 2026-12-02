@@ -1,6 +1,7 @@
 {
   "name": "area",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "A filled line, single or stacked. Use it to show volume over time.",
   "references": [

@@ -1,6 +1,7 @@
 {
   "name": "small multiples",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "grid",
   "job": "The same small chart repeated once per category, in a grid or a row, on one shared scale. Use it to compare the trend or shape of many categories that would tangle as lines in one chart.",
   "references": [

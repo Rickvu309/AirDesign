@@ -1,6 +1,7 @@
 {
   "name": "waffle",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "grid",
   "job": "A ten-by-ten grid of equal cells, some filled, so one whole-number percentage is easy to feel: each cell is one point. Use it for a key share the slide is built around, alone or as a few waffles side by side on the same grid; use a bar or a table for many shares or for precise ones.",
   "references": [

@@ -1,6 +1,7 @@
 {
   "name": "value-map",
   "kind": "block",
+  "exhibits": ["ons", "statistical-chart"],
   "layout": "plot",
   "job": "Expose a geographic pattern by colouring administrative regions by one rate or other meaningful standardized value.",
   "references": [

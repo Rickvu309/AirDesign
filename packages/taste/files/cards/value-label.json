@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "value-label-exterior-bar",
+      "scope": ["ibcs"],
       "variants": ["bar/grouped", "bar/stacked"],
       "rule": "For outside labels on horizontal IBCS bars, are positive values to the right and negative values to the left of their bar ends?",
       "source": {
@@ -35,6 +36,7 @@
     },
     {
       "id": "value-label-exterior-column",
+      "scope": ["ibcs"],
       "rule": "For outside labels on vertical IBCS columns, are positive values above and negative values below their column ends?",
       "source": {
         "id": "IBCS",
@@ -44,6 +46,7 @@
     },
     {
       "id": "value-label-variance",
+      "scope": ["ibcs"],
       "rule": "For an IBCS variance mark with a value label, is the label outside the mark in the direction of the change?",
       "source": {
         "id": "IBCS",
@@ -53,6 +56,7 @@
     },
     {
       "id": "value-label-selective-line",
+      "scope": ["ibcs"],
       "rule": "On an IBCS line chart, are point value labels reserved for extremes or values that support the message?",
       "source": {
         "id": "IBCS",
@@ -62,6 +66,7 @@
     },
     {
       "id": "value-label-negative-format",
+      "scope": ["ibcs"],
       "rule": "For an IBCS exhibit, do the labels format all negative values consistently, using a leading minus sign or parentheses?",
       "source": {
         "id": "IBCS",
@@ -71,6 +76,7 @@
     },
     {
       "id": "value-label-number-precision",
+      "scope": ["ibcs"],
       "rule": "For an IBCS chart, are long numbers scaled and rounded to at most three digits where practical?",
       "source": {
         "id": "IBCS",

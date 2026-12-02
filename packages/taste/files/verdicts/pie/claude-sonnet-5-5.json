@@ -1,7 +1,7 @@
 {
   "block": "pie",
   "definition": "sha256:7c6345e2c04a718794f18aa1145c7eb844b676f887c56fd16bfb5a085cd7a938",
-  "checklist": "sha256:e1fe8bb5b22a314506da01c43176ebaa4c9b89a61668a61d4eb85b691ad650d3",
+  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

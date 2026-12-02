@@ -1,7 +1,7 @@
 {
   "block": "scorecard",
   "definition": "sha256:418df545f310c64e08dceef07458748fc7c371aba85db37a4a0d274e8724b1ff",
-  "checklist": "sha256:e3cf789a909b7e690fca785dd0323b049e550b1a84aa4d3fc480595b6eedc7e3",
+  "checklist": "sha256:82ec7e45d96f752a3a38d7160009e367a0537cc19d4200ba874094678422056d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

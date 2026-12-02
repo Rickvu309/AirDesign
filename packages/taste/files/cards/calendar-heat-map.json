@@ -1,6 +1,7 @@
 {
   "name": "calendar-heat-map",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "grid",
   "job": "Show a daily or seasonal pattern in the familiar rhythm of weekday rows and week columns.",
   "references": [

@@ -1,7 +1,7 @@
 {
   "block": "value-chain",
   "definition": "sha256:236c9b8dc087993d1561486b085a7e547061f5764ba3234e597e8740a888b476",
-  "checklist": "sha256:47ae3d268c4a1b0019c20ca93531fd7d2add04cde14a8b66c6cb0e5ac7a4d264",
+  "checklist": "sha256:466fd3422a0ac8b46d2771bbf21c02f7a3dcf1184c5a11022f1e6ca2b72ca85f",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

@@ -1,7 +1,7 @@
 {
   "block": "callout-box",
   "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
-  "checklist": "sha256:ce1d1ed6c9713887de5821d2aad743934e8d41e581f3dcfc1be79d2d3d36a702",
+  "checklist": "sha256:25669dc65f70152d37becefe614f6e434efac19823808c985bd061953883f08e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

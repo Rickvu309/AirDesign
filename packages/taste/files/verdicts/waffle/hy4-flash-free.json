@@ -1,7 +1,7 @@
 {
   "block": "waffle",
   "definition": "sha256:84ca294ffc56eb2c2c7f392d4420bc69f905891e017e7e55c345d7bd9b4bea60",
-  "checklist": "sha256:651adc1ba5653a3879ab983a27484d9c72fd7eba1673cbfe9cda1e57ae3474cd",
+  "checklist": "sha256:dda8506258bfb5b3a9e31fa5530cef5eb89cdfb7e0c4ad77e8c7a1853e3abbfd",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

@@ -1,7 +1,7 @@
 {
   "block": "treemap",
   "definition": "sha256:75eba34c6e78a1aefc34abf512d8a81f87671a483ca90e6474ddad23ae745f58",
-  "checklist": "sha256:7f833f6547faf114366eabb370641e01cb3cf250774419ebc8bca2bc40d73610",
+  "checklist": "sha256:f00135c5ca9deaaf1acbcc39471e1ef77362b5091fec34547727c9044053b797",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

@@ -1,7 +1,7 @@
 {
   "block": "icon-grid",
   "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
-  "checklist": "sha256:91ae3f54efe68d65142672b99279041bc99e9a8ed4482aeec2cdd7398ee3c433",
+  "checklist": "sha256:ed67f16e195bac28e784dc6d33631cc9cdaa5f8be55382e063c2349636c0343e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

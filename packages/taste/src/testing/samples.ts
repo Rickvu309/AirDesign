@@ -202,15 +202,20 @@ const variantProperties: Readonly<Record<string, string>> = {
   takeaways: "marker",
 }
 const variantPropertyOf = (block: string) => variantProperties[block] ?? "variant"
+const namedDefaultSamples: Readonly<Record<string, string>> = { list: "bullet" }
 
 export function defaultVariantOf(block: string): string | undefined {
   const definition = definitions.get(block)
   const property = variantPropertyOf(block)
   const value = samples[block]?.[property] ?? definition?.props[property]?.default
-  return definition?.variants.find((variant) => variant === value)
+  return variantsOf(block).find((variant) => variant === value)
 }
 
-export const variantsOf = (block: string) => definitions.get(block)?.variants ?? []
+export const variantsOf = (block: string): readonly string[] => {
+  const variants = definitions.get(block)?.variants ?? []
+  const namedDefault = namedDefaultSamples[block]
+  return namedDefault === undefined || variants.includes(namedDefault) ? variants : [namedDefault, ...variants]
+}
 
 export function sampleOf(block: string, variant?: string): Readonly<Record<string, unknown>> {
   const sample = samples[block] ?? {}

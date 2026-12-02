@@ -1,7 +1,7 @@
 {
   "block": "peer-strip",
   "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
-  "checklist": "sha256:f7ed0fd4c04c0192626421dd68ecae9c12e3808d0bcdbf41d6fc45abd405e5a1",
+  "checklist": "sha256:927b284122a03a62dbb475dcb76534736ed30e6ff8ad9899b7ed551ca83b1073",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

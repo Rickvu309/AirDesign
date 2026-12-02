@@ -1,7 +1,7 @@
 {
   "block": "stat-strip",
   "definition": "sha256:c232b2a274365bc40fc0d018f00e659710aac5d4c6f2cd9a77187dc50c2054d3",
-  "checklist": "sha256:9c2dc41b9c1c6c4d5ca42ee84c89f1941c73cd0c24775650d1db8683c996675a",
+  "checklist": "sha256:fe31760f9d8d94e9dc4a393cc5a8e5f8881387ce6c5d0ed89131895a4a00ef3c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

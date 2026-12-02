@@ -1,6 +1,7 @@
 {
   "name": "system-context",
   "kind": "block",
+  "exhibits": ["architecture-diagram", "c4", "technical-figure"],
   "layout": "graph",
   "job": "Introduce one software system through the people who use it and the external systems it directly interacts with.",
   "references": [

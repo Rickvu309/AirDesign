@@ -1,7 +1,7 @@
 {
   "block": "history-timeline",
   "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
-  "checklist": "sha256:d958876c7fcd28c41d29ead1db86c6325bda2f06490c89de422e8020ed34e02a",
+  "checklist": "sha256:3dd1749e72cf608c692ad72db4f298901658f41cfbad351de43f26b99decc0ed",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

@@ -1,7 +1,7 @@
 {
   "block": "resource-plan",
   "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
-  "checklist": "sha256:9e1d0c747a0da6406c7a12e08c6efc97890f09fb1da02a3d42818d6fb06e5558",
+  "checklist": "sha256:f070ae47dc5f8db10c8065a531ba1a9907b5263652965b7b6134f5eb2417efdd",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

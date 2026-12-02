@@ -1,7 +1,7 @@
 {
   "block": "survival-curve",
   "definition": "sha256:b3d6b87ed406593c764d536d157dc3738d6cdeef14f232a6dce96b3b1ff165a4",
-  "checklist": "sha256:e51f8c408be25d3ebb079cb7b95088ce5b38b74b4e6a340b5342072b67962180",
+  "checklist": "sha256:29928adb3d7fb4a4e4aa42563d2c722301a90f3bccc79a3301192187a87b9be6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

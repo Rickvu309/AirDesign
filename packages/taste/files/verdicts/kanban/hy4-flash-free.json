@@ -1,7 +1,7 @@
 {
   "block": "kanban",
   "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
-  "checklist": "sha256:6a49c36946320d1148bfd4067c18978b7205dcf9a21676db97d95de69e606cd7",
+  "checklist": "sha256:1207006debddbd4676b2214087d13dfcb58a1800333ce11800b68684e871cd35",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

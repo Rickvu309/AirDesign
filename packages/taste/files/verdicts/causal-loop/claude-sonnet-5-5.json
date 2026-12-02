@@ -1,7 +1,7 @@
 {
   "block": "causal-loop",
   "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
-  "checklist": "sha256:dc73df482c01d4228d264dc392a23d3166cde190e432bc91dc2aaa8bad2ce330",
+  "checklist": "sha256:e999346fd950b49499e21b9669a5250459bb7729964ec3b8d2bb439279961861",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

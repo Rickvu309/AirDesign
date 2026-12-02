@@ -1,7 +1,7 @@
 {
   "block": "butterfly",
   "definition": "sha256:cae339ea02eb22db9f50a17eca755c42effbfea431fcb77130e0149adc878e59",
-  "checklist": "sha256:8d31b3e10c9f66a0303212eea372b5c0487c0dd7fd93a42d1f7ce406b387de63",
+  "checklist": "sha256:3c3f77c03abae4961448fd6916aa0027980f339b57ed5e0f5920e3ff7c8b8d24",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

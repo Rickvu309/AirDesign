@@ -34,6 +34,7 @@
     },
     {
       "id": "legend-single-series",
+      "scope": ["ibcs"],
       "rule": "In an IBCS chart with one data series, is the series named in the title with no separate legend?",
       "source": {
         "id": "IBCS",
@@ -62,6 +63,7 @@
     },
     {
       "id": "legend-unbroken-entry",
+      "scope": ["ons"],
       "rule": "For an ONS-style chart key, does each legend label stay on one line, moving as an intact entry when space runs out?",
       "source": {
         "id": "ONS-ELEMENTS",

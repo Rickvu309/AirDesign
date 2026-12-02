@@ -43,6 +43,7 @@
     },
     {
       "id": "label-horizontal",
+      "scope": ["statistical-chart"],
       "rule": "Is chart label text horizontal?",
       "source": {
         "id": "AF-C",
@@ -52,6 +53,7 @@
     },
     {
       "id": "label-long-category",
+      "scope": ["statistical-chart"],
       "rule": "If a chart’s category name is very long, is it shortened without obscuring its meaning?",
       "source": {
         "id": "ONS-TEXT",
@@ -71,6 +73,7 @@
     },
     {
       "id": "label-sans-serif",
+      "scope": ["uk-government-chart"],
       "rule": "For a UK government chart, is the category label set in a sans serif typeface?",
       "source": {
         "id": "AF-ACCESS",
@@ -80,6 +83,7 @@
     },
     {
       "id": "label-new-abbreviations",
+      "scope": ["technical-figure"],
       "rule": "For a technical figure, are abbreviations already established in the prose or glossary, with no new abbreviation invented to make the label fit?",
       "source": {
         "id": "GDS",

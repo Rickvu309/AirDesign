@@ -1,6 +1,7 @@
 {
   "name": "bubble",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "A scatter whose point size shows a third measure. Use it when each item has three measures and the third one matters to the message.",
   "references": [

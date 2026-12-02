@@ -1,7 +1,7 @@
 {
   "block": "gap-analysis",
   "definition": "sha256:bb7b78b47f447705b4ae3042e0f0e461ac945aa200bcacfb997e4c34a7c3dd4f",
-  "checklist": "sha256:420d0bc78a287c16f0c633f13877fea0410772d89b2d2541af4de18c2d7420b7",
+  "checklist": "sha256:b32a33dc03f1a588b7f90e6f1bea5252fdab29a3519d6289b375a49730207de1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

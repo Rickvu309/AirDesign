@@ -1,6 +1,7 @@
 {
   "name": "gauge",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "One value on an arc between a minimum and a maximum, with an optional target or bands. Use it to show one measure against fixed limits, such as a score out of 100 or a share of capacity. Several measures, or one measure over time, go to bars or columns.",
   "references": [

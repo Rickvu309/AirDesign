@@ -1,6 +1,7 @@
 {
   "name": "progress bars",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Several tracks filled toward a target. Use it to show how far along several goals are.",
   "references": [

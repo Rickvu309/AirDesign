@@ -1,7 +1,7 @@
 {
   "block": "kpi-with-trend",
   "definition": "sha256:59ece5d2cf0e599033b452a70209acffc5045b1b605bf27aca50776a1332aeab",
-  "checklist": "sha256:c43d4d67ed610d4eda04954935b0522718e76a452850b4ad2f9208ee253f785d",
+  "checklist": "sha256:3b8efa2c4a3a7e43acb91ad6d61c9669fbb03e9b61e909df36a83de5ca23d55d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

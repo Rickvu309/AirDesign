@@ -1,6 +1,7 @@
 {
   "name": "treemap",
   "kind": "block",
+  "exhibits": ["statistical-chart", "urban-institute"],
   "layout": "grid",
   "job": "Boxes sized by value, packed into one rectangle, so the parts of a whole and their groups show at once. Use it for one whole with many parts, one or two levels deep, when the largest parts and rough shares are the point; use a sorted bar chart when parts must be compared exactly, and a stacked bar or columns when the parts have a natural order.",
   "references": [

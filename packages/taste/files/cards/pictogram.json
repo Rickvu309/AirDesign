@@ -1,6 +1,7 @@
 {
   "name": "pictogram",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "grid",
   "job": "Make a count or part-to-whole share concrete with a repeated icon unit.",
   "references": [

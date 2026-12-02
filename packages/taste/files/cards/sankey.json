@@ -1,6 +1,7 @@
 {
   "name": "sankey",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "graph",
   "job": "Trace a conserved quantity through sources, transfers and destinations.",
   "references": [

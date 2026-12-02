@@ -1,6 +1,7 @@
 {
   "name": "api-example",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "grid",
   "job": "Document one API operation by pairing a concrete request with the response it returns.",
   "references": [

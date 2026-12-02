@@ -1,6 +1,7 @@
 {
   "name": "medical-image-panel",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "grid",
   "job": "Show related clinical images and point out the finding with panel labels, a shared caption and calibrated spatial scale where size matters.",
   "references": [

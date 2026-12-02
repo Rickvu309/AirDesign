@@ -1,7 +1,7 @@
 {
   "block": "medical-image-panel",
   "definition": "sha256:f9a267dc2f5a489ea1413208a7a1669cb3c65e0a7e62a5b8f0970eb4e0ab470d",
-  "checklist": "sha256:8e3ae9738613e508a0d6d5da76aa0cb311251383f66feac698e58f31fdd8f582",
+  "checklist": "sha256:969cbe5322cdc634846df75168750b1aec733c80f8f35f96ef4d8eaa63b5de15",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

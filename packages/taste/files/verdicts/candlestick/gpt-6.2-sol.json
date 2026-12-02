@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
   "definition": "sha256:64e1fbdd9aaddd00c1a29d0bdd2f7fa2611448b0e0a4aec268af257872762832",
-  "checklist": "sha256:3ac6e562caa67b39012f0ec3e7fd54b35a09c8a55f8bb8e7fc01d843af2152f3",
+  "checklist": "sha256:a1a4ed798c17b5b0b75238100763d10ff8d1bd3323320e91851918aba5115a1b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

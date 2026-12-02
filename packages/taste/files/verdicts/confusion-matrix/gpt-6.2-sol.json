@@ -1,7 +1,7 @@
 {
   "block": "confusion-matrix",
   "definition": "sha256:06c56b68d13334d00e22ded1b083a377c6bf23f259ea587f4e3c4ded9669fb94",
-  "checklist": "sha256:97c05a6db4b83738b280b0be05b04cc7abccddaa4501e51eed051dc7ca14613d",
+  "checklist": "sha256:4a96f04109eb50dc8ccd61bed2d557d4d0933224acc01e6ee4edd6bfd25a8364",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

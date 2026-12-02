@@ -1,6 +1,7 @@
 {
   "name": "share box",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "One share of a whole as a filled bar with its figure. Use it when a single percentage carries the point.",
   "references": [

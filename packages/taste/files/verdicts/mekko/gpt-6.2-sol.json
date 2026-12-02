@@ -1,7 +1,7 @@
 {
   "block": "mekko",
   "definition": "sha256:8630f67b9b560d9d6efabffe584b694443a39ea7f8d42b8effecfb8edd1df571",
-  "checklist": "sha256:b32d64af15061179b8f8a919f4ad97584e50e92f821c997b86b98b02d8531dfa",
+  "checklist": "sha256:bcbd9c6c47db8506e770115fbf5c1c65a9d857c2c7cb04d777a72eaf557ddb37",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

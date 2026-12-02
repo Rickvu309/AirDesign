@@ -1,7 +1,7 @@
 {
   "block": "priority-buckets",
   "definition": "sha256:59838400b9fd65fe321cc094c58bf7adf11b687971b572a568f7eb095eb0866a",
-  "checklist": "sha256:1ecf10b4fc6d536ff8303b3a0fa6a4dbeb43274e8148dea2d0d4db2c4f645d42",
+  "checklist": "sha256:ae7872ae4d36d7c2dbe0d26ad9229cfd55ce20e99e6d09ab00aaa295720d989e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

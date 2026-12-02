@@ -1,7 +1,7 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
-  "checklist": "sha256:05134d9f20c8a49d82b7e1d04e11493f39e5483060707875a74395b76d5c71b8",
+  "checklist": "sha256:26c3e74d1ba55ed8ef34de7f2b1aef1b30e3f90c4111b1f3df85d85ed7029ced",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

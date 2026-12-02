@@ -1,6 +1,7 @@
 {
   "name": "heat map",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "grid",
   "job": "A grid of cells coloured by one measure across two sets of categories, rows and columns. Use it when the reader should find a pattern, cluster or outlier across many cells; use a table or a bar chart when the point is an exact comparison of a few values.",
   "references": [

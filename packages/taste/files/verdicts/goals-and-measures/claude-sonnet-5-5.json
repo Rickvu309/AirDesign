@@ -1,7 +1,7 @@
 {
   "block": "goals-and-measures",
   "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
-  "checklist": "sha256:367c95aa80c7eb310149e920ce99cdd0b1ffa21568b27ea341ab67f90e6f5e23",
+  "checklist": "sha256:d1ac56e137100aa22170640ccc0e6e82c98b2fdc58ca314978f25f51accdf05d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

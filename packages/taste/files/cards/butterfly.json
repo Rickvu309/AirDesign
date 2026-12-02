@@ -1,6 +1,7 @@
 {
   "name": "butterfly",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Two sets of bars back to back from one shared zero line, one set per group, across the same list of categories. Use it to compare the overall shape of two groups across the same categories, such as a population by age and sex.",
   "references": [

@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "axis-bar-zero",
+      "scope": ["statistical-chart"],
       "rule": "Does a bar, column or area chart use zero as its value baseline?",
       "source": {
         "id": "ONS-AXES",
@@ -70,6 +71,7 @@
     },
     {
       "id": "axis-units",
+      "scope": ["nature-research-figure"],
       "rule": "On a Nature-style research figure, are axes labelled with the measurement unit in parentheses where a unit applies?",
       "source": {
         "id": "FIELD-nature-research-figure-guide",

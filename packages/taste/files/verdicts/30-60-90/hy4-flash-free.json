@@ -1,7 +1,7 @@
 {
   "block": "30-60-90",
   "definition": "sha256:675807ecdeae82a7627c9ad5ae170745b12be64005583a0e107720afd9767c6d",
-  "checklist": "sha256:81f9bcbcff2de3e34bff984da947aa50693837f218fd334b83a80f1077b6ac1f",
+  "checklist": "sha256:f36a7ea96c4b36d535f89b07613ea939a47def09cb81440fc9414ceadfdfaea4",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

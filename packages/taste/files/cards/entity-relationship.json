@@ -1,6 +1,7 @@
 {
   "name": "entity-relationship",
   "kind": "block",
+  "exhibits": ["technical-figure"],
   "layout": "graph",
   "job": "Show the tables or data entities relevant to one question, the fields that distinguish them, and how records can relate.",
   "references": [

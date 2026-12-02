@@ -1,7 +1,7 @@
 {
   "block": "venn",
   "definition": "sha256:fc4c30d58697835846470c8a70394b363d6a9b072c583bdb2994861c4a803441",
-  "checklist": "sha256:a7b122f44506a2128cb8d8f7f50261e8827d8f22e9d771059735da6d4eba2e13",
+  "checklist": "sha256:5e40bdda9c34fbceb81d1892e0d9b23a2cba7fed862e21e24dfb0c8eacb8a91c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

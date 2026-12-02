@@ -1,7 +1,7 @@
 {
   "block": "dot-plot",
   "definition": "sha256:a22d485f1f4017de85294f6362d7049669b49ee3b6bfd9b3f5c12c3e429320ac",
-  "checklist": "sha256:592b6582bc70bd822176a04d61dc8c772fafe423c361fd9c0d3d2232e542bc3d",
+  "checklist": "sha256:726227b9d58f06bd87e1214b1c0f7d5a93c7c7d2eca89bed8a776060d8d36c3a",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

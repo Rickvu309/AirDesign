@@ -1,7 +1,7 @@
 {
   "block": "variance-chart",
   "definition": "sha256:a0ee2c6752be33de046c71e1555396a35b25d0fb47003b3eccf73adee172cc68",
-  "checklist": "sha256:57aa182705c999d013411a410210b7106ad740d87668826823b9847b9b0b8513",
+  "checklist": "sha256:964eb88fcb73b0ee75c47c9e9541835544f717c08cdad84c38f5a138bcf19154",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

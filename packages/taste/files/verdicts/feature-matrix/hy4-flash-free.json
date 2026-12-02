@@ -1,7 +1,7 @@
 {
   "block": "feature-matrix",
   "definition": "sha256:f22f5a8b2e6be707b9878d54d6f795c88a670739de9e678aa205737195ff0b5a",
-  "checklist": "sha256:7d2c9d4483ac4537843bae31ac045abb22e1a211290d50ffcaae4120975a94f1",
+  "checklist": "sha256:d7b47635ece04fb58535d86d87df72c53d08956b80c87095f42af1029a3b4782",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

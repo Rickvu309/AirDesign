@@ -1,7 +1,7 @@
 {
   "block": "tiers",
   "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
-  "checklist": "sha256:545527a66d3441e64a3e71a2f5938ad357daf8353b140a58fab2c3f632523d91",
+  "checklist": "sha256:6f3ca885f51fad1d27e8fae94c447f9b4ddc95eba5d3e929f970996301343176",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

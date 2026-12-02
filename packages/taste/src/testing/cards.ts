@@ -8,6 +8,24 @@ import { type Companion, companionOf, defaultVariantOf, sampleOf, variantsOf } f
 
 export const bases = ["standard", "references", "measured, no published source", "convention"] as const
 const readable = ["full", "summary"]
+const exhibitKinds = [
+  "architecture-diagram",
+  "bpmn",
+  "c4",
+  "carbon",
+  "gov-uk",
+  "ibcs",
+  "nature-research-figure",
+  "ons",
+  "statistical-chart",
+  "technical-figure",
+  "uk-government-chart",
+  "uk-government-table",
+  "urban-institute",
+] as const
+type ExhibitKind = (typeof exhibitKinds)[number]
+
+const isExhibitKind = (value: unknown): value is ExhibitKind => exhibitKinds.some((kind) => kind === value)
 
 export type Source = { readonly id: string; readonly read: string }
 export type Rule = {
@@ -16,6 +34,7 @@ export type Rule = {
   readonly source: { readonly id: string; readonly section: string }
   readonly basis: (typeof bases)[number]
   readonly variants?: readonly string[]
+  readonly scope?: readonly [ExhibitKind, ...ExhibitKind[]]
 }
 export type Measure = {
   readonly id: string
@@ -31,6 +50,7 @@ export type Card = {
   readonly rules: readonly Rule[]
   readonly measures: readonly Measure[]
   readonly instead?: readonly string[]
+  readonly exhibits?: readonly ExhibitKind[]
 }
 export type Check = Pick<Rule, "id" | "rule" | "variants"> & { readonly card: string }
 export type Sheet = {
@@ -63,6 +83,9 @@ const between = (what: string, list: unknown, low: number, high: number) => {
 export function parseCard(name: string, raw: unknown, register: ReadonlyMap<string, Source>): Card {
   const card = raw as Partial<Card>
   if (card.kind !== "block" && card.kind !== "part") throw new CardError(`${name}: kind must be block or part`)
+  const exhibits: unknown = card.exhibits
+  if (exhibits !== undefined && !(card.kind === "block" && Array.isArray(exhibits) && exhibits.every(isExhibitKind)))
+    throw new CardError(`${name}: only blocks declare exhibits from ${exhibitKinds.join(", ")}`)
   between(`${name} references`, card.references, 3, 5)
   for (const rule of between(`${name} rules`, card.rules, 5, 10) as readonly Partial<Rule>[]) {
     const source = register.get(rule.source?.id ?? "")
@@ -81,6 +104,12 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
       !(Array.isArray(variants) && variants.every((variant) => typeof variant === "string" && variant !== ""))
     )
       throw new CardError(`${name} ${rule.id}: variants must be a list of names`)
+    const scope: unknown = rule.scope
+    if (
+      scope !== undefined &&
+      !(card.kind === "part" && Array.isArray(scope) && scope.length > 0 && scope.every(isExhibitKind))
+    )
+      throw new CardError(`${name} ${rule.id}: scope on part rules needs at least one of ${exhibitKinds.join(", ")}`)
   }
   const instead: unknown = card.instead
   if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
@@ -187,24 +216,30 @@ export function checklistOf(
   all: ReadonlyMap<string, Card> = cards(),
   variant?: string,
 ): readonly Check[] {
-  if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
+  const block = all.get(name)
+  if (block === undefined) throw new CardError(`${name} has no card in packages/taste/files/cards`)
   const base = variant === undefined || variant === defaultVariantOf(name)
-  const instead = new Set(all.get(name)?.instead ?? [])
-  const checks = (card: string): readonly Check[] =>
-    (all.get(card)?.rules ?? []).map(({ id, rule, variants }) => ({
-      card,
-      id,
-      rule,
-      ...(variants === undefined ? {} : { variants }),
-    }))
-  const partChecks = partsOf(name, base ? undefined : sampleOf(name, variant))
-    .filter((part) => all.get(part)?.kind === "part")
-    .flatMap(checks)
+  const instead = new Set(block.instead)
+  const exhibits = new Set(block.exhibits)
+  const partRules = partsOf(name, base ? undefined : sampleOf(name, variant)).flatMap((part) => {
+    const card = all.get(part)
+    return card?.kind === "part" ? card.rules.map((rule) => ({ card: part, ...rule })) : []
+  })
   if (base)
     for (const id of instead)
-      if (!partChecks.some((check) => check.id === id))
+      if (!partRules.some((rule) => rule.id === id))
         throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
-  return [...checks(name), ...partChecks.filter(({ id }) => !instead.has(id))]
+  return [
+    ...block.rules.map((rule) => ({ card: name, ...rule })),
+    ...partRules.filter(
+      ({ id, scope }) => !instead.has(id) && (scope === undefined || scope.some((kind) => exhibits.has(kind))),
+    ),
+  ].map(({ card, id, rule, variants }) => ({
+    card,
+    id,
+    rule,
+    ...(variants === undefined ? {} : { variants }),
+  }))
 }
 
 export function sheetOf(

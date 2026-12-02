@@ -1,6 +1,7 @@
 {
   "name": "bubble-map",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Show magnitude by location using area-proportional circles placed on a geographic base.",
   "references": [

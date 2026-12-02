@@ -1,7 +1,7 @@
 {
   "block": "concentric-circles",
   "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
-  "checklist": "sha256:6d008fba26425db5a732fca22b14b1724bfc1812d9e6a76dd19883f2e3afceb8",
+  "checklist": "sha256:20c057215a68219fa69c21fb2be541bd88209485c478750b5bdc8b3d95c5a381",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

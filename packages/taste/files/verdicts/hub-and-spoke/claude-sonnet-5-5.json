@@ -1,7 +1,7 @@
 {
   "block": "hub-and-spoke",
   "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
-  "checklist": "sha256:8f1bfcaeb7a1e7987b1b62ccac2bb5dc8f48c4b8e3397ab2ca20e1b255e88563",
+  "checklist": "sha256:90e1499e4d7cd22a96a6531a938b4778bf3f6a6a27e3f1bcfca60e37553cb87e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

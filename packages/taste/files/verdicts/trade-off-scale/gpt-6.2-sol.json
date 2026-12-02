@@ -1,7 +1,7 @@
 {
   "block": "trade-off-scale",
   "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
-  "checklist": "sha256:4b97e2f9a0a84feb7c994e881cbe4a2de1dab590f642378afe024ad99635e1aa",
+  "checklist": "sha256:4b3d45add76ca8b42d72935d179f4ca4c0b3db2e16efd895e49d12d6ffd8d9fc",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

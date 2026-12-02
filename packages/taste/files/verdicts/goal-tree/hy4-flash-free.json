@@ -1,7 +1,7 @@
 {
   "block": "goal-tree",
   "definition": "sha256:677999dcf4b22857be1002f8506502a7c74ab565ae6d44226da8905d82b14ef1",
-  "checklist": "sha256:5496c9328c2133a3dba1c3f17b3d59eb30616ba104a7405fa8b2eb7a90600def",
+  "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

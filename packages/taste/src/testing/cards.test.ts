@@ -125,12 +125,50 @@ describe("a block's checklist", () => {
     expect(checklistOf("bar").filter(({ card }) => card === "bar")).toHaveLength(cards().get("bar")!.rules.length)
   })
 
+  it("takes a scoped part rule when the block declares any of its exhibit kinds", () => {
+    const all = new Map(cards())
+    const column = all.get("column")!
+    const header = all.get("header")!
+    all.set("header", {
+      ...header,
+      rules: header.rules.map((rule) =>
+        rule.id === "header-present" ? { ...rule, scope: ["statistical-chart", "ibcs"] } : rule,
+      ),
+    })
+    const ids = () => checklistOf("column", all).map(({ id }) => id)
+    all.set("column", { ...column, exhibits: [] })
+    expect(ids()).not.toContain("header-present")
+    expect(ids()).toContain("header-contrast")
+    all.set("column", { ...column, exhibits: ["c4"] })
+    expect(ids()).not.toContain("header-present")
+    all.set("column", { ...column, exhibits: ["ibcs"] })
+    expect(ids()).toContain("header-present")
+  })
+
+  it("keeps C4 checks on the system context and statistical chart checks on a column", () => {
+    const all = cards()
+    const ids = (name: string) => checklistOf(name, all).map(({ id }) => id)
+    expect(ids("system-context")).toEqual(expect.arrayContaining(["header-scope", "node-type"]))
+    expect(ids("system-context")).not.toContain("node-gateway")
+    expect(ids("column")).toEqual(expect.arrayContaining(["header-present", "header-statistical-context"]))
+    expect(ids("column")).not.toContain("header-scope")
+    expect(ids("five-forces")).not.toContain("node-type")
+  })
+
+  it("refuses an empty or unknown scope on a part rule and an unknown block exhibit", () => {
+    for (const scope of [[], ["unknown"]])
+      expect(refused({ ...good, kind: "part", rules: [{ ...good.rules[0], scope }, ...good.rules.slice(1)] })).toThrow(
+        CardError,
+      )
+    expect(refused({ ...good, exhibits: ["unknown"] })).toThrow(CardError)
+  })
+
   it("leaves out the part rules a block card answers instead, and keeps the block rule that replaces them", () => {
     const ids = checklistOf("scorecard").map(({ id }) => id)
     expect(cards().get("scorecard")?.instead).toEqual(["cell-missing"])
     expect(ids).not.toContain("cell-missing")
     expect(ids).toContain("scorecard-complete-ratings")
-    expect(ids).toContain("cell-text-alignment")
+    expect(ids).toContain("cell-contrast")
   })
 
   it("refuses an instead that names no part rule the block draws with", () => {
@@ -231,4 +269,13 @@ it("shows a ranked set of complaints on the numbered list sheet", () => {
       "Late replies from live chat · 14%",
     ],
   })
+})
+
+it("requires the unordered list rule on the bullet sheet and numbering on the numbered sheet", () => {
+  const [bullet, number] = sheetsOf("list")
+  expect(bullet?.variant).toBe("bullet")
+  expect(bullet?.defaultSample).toBe(true)
+  expect(number?.variant).toBe("number")
+  expect(bullet?.rules.find(({ id }) => id === "list-item-unordered")?.variants).toEqual(["list/bullet"])
+  expect(number?.rules.find(({ id }) => id === "list-item-numbering")?.variants).toContain("number")
 })

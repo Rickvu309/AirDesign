@@ -1,6 +1,7 @@
 {
   "name": "target against actual",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "plot",
   "job": "Bars for the actual value with a marker at each item's target. Use it to show performance against plan, budget or a benchmark, item by item.",
   "references": [

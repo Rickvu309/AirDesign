@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "source-line-present",
+      "scope": ["urban-institute"],
       "rule": "For an Urban Institute-style exhibit, does each chart or table with data have a visible source line?",
       "source": {
         "id": "URB",
@@ -43,6 +44,7 @@
     },
     {
       "id": "source-line-organisation",
+      "scope": ["uk-government-chart"],
       "rule": "For a UK government chart using published data, does the attribution name the provider as well as the publication or dataset?",
       "source": {
         "id": "AF-C",
@@ -52,6 +54,7 @@
     },
     {
       "id": "source-line-below",
+      "scope": ["ons"],
       "rule": "For an ONS-style chart, is the attribution directly below the chart?",
       "source": {
         "id": "ONS-TEXT",
@@ -61,6 +64,7 @@
     },
     {
       "id": "source-line-left-aligned",
+      "scope": ["ons"],
       "rule": "For an ONS-style standalone chart, is the source text left-aligned?",
       "source": {
         "id": "ONS-TYPE",

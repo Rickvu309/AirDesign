@@ -1,6 +1,7 @@
 {
   "name": "ranked list",
   "kind": "block",
+  "exhibits": ["ibcs", "statistical-chart"],
   "layout": "grid",
   "job": "Items in order with a figure and a small bar each. Use it to show a top ten.",
   "references": [

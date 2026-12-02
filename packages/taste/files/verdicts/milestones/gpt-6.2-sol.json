@@ -1,7 +1,7 @@
 {
   "block": "milestones",
   "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
-  "checklist": "sha256:0a15814c142e59fcd808f61ee688b9168ae635ff78835c14b8701af3630846d3",
+  "checklist": "sha256:b2fa78bcea992d2b1af4707a6ae1ba9e8351c73fd1469aa0a2714f69f178109d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

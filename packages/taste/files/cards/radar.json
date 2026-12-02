@@ -1,6 +1,7 @@
 {
   "name": "radar",
   "kind": "block",
+  "exhibits": ["statistical-chart"],
   "layout": "plot",
   "job": "Show the profile of one or two subjects on the same ordered set of indicators using a common score scale.",
   "references": [

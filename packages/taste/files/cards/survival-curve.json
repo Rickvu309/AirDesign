@@ -1,6 +1,7 @@
 {
   "name": "survival-curve",
   "kind": "block",
+  "exhibits": ["statistical-chart", "technical-figure"],
   "layout": "plot",
   "job": "Report a time-to-event endpoint as the estimated share still event-free, or the cumulative share with the event, over follow-up, with the number at risk by group.",
   "references": [
