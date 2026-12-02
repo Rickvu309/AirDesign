@@ -1,7 +1,7 @@
 {
   "block": "resource-plan",
   "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
-  "checklist": "sha256:38d5f9089cb0bc65945a8b030118fb7b05596890f69d8efdbf280cd71443a12b",
+  "checklist": "sha256:7301f84bbae446d2079a02484ed6eb43881e0d4a5dc6cc94cba99b07afd7a885",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

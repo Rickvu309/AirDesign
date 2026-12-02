@@ -1,7 +1,7 @@
 {
   "block": "critical-path",
   "definition": "sha256:3721b815ff4fb79fab12b53b79357646b897e33598a0bde16d2ac9887bea4345",
-  "checklist": "sha256:0bf491517867f19b6541aeb1f71fe74011cbadd34e545477dc78a57a9af9a0f4",
+  "checklist": "sha256:bd893e181772d8a34a587e4a7d54f7cf89d58442233372876f17b5bd5fdeda93",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

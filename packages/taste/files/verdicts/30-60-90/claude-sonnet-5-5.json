@@ -1,0 +1,552 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:675807ecdeae82a7627c9ad5ae170745b12be64005583a0e107720afd9767c6d",
+  "checklist": "sha256:f36a7ea96c4b36d535f89b07613ea939a47def09cb81440fc9414ceadfdfaea4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three side-by-side cards headed Days 1–30, Days 31–60, Days 61–90 with no gap or overlap in the ranges."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Headers end in Learn, Decide, Deliver, each a different verb."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every bullet starts with a verb (Meet, Review, Ride, Map; Choose, Set, Agree, Hire; Train, Launch, Track, Report) in the same imperative form."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each card closes with a 'Result' line: baseline agreed, plan approved, delivery live."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four bullets in each window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Equal 30-day windows with day ranges, so it is a first-90-days plan, not phases or now/next/later."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All twelve items are verb-first imperative phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Bullets within a window are not a strict sequence, so plain bullets are fine; the order across windows is in the headers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items use round bullets, not numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under its 'Days X–Y: Verb' header."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a short single phrase with no extra sentences."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All bullets are the same small round dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white card background is clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Days 1–30: Learn' style headers name which window each card covers, and 'Result' marks the outcome line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Result' is used the same way in all three cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All header and label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Headers are short and none is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type for headers and the Result label."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; 'Days' is written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue 'Result' label on white and near-black header on pale grey-blue are both readable."
+      }
+    },
+    "consulting": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Cards read Days 1–30, Days 31–60, Days 61–90, in order and evenly spaced."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "One focus verb per card: Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All actions open with a verb, e.g. 'Meet every store manager', 'Agree the pilot budget', 'Track delivery times weekly'."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each window ends with a bold named result under a 'Result' label."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four actions in every window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Fixed 30/60/90 day ranges show first-90-days framing rather than phases or horizons."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items share the same imperative structure across all three lists."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Actions are unordered within a window and bulleted; no ranking is claimed."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets precede every item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Grey header bars with the window and focus introduce each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a brief phrase, no multi-sentence items."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets carry no trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Same dot bullet on every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Header bars name the day range and focus; 'Result' label points to the bold outcome below."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Result' stays the same word in every card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Everything reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long or truncated labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headers and labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey 'Result' label on white is legible, and the black headers on light grey are strong."
+      }
+    },
+    "editorial": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three beige-headed cards for Days 1–30, 31–60 and 61–90 sit side by side in order."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Focus words Learn, Decide, Deliver are verbs and all different."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All twelve bullets begin with a verb in the same imperative wording style."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "'Result' lines name a baseline, an approved plan and a live delivery."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Each card lists four bullets."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Dated 30-day windows indicate a first-90-days plan, not phases."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet is verb plus object, consistently."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No rank or strict sequence inside windows, so bullets rather than numbers are right."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round dots lead each entry."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Every list is introduced by its header such as 'Days 31–60: Decide'."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Items are short single phrases."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No semicolons, commas or trailing 'and' on any bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical bullet marks throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal text on the cream-white card is clear."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers state the window and focus, 'Result' names the line below it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same word 'Result' labels the outcome in all cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text anywhere."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All labels are short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Type is a grotesque sans throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey 'Result' on the near-white fill and dark headers on beige are readable."
+      }
+    },
+    "midnight": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three dark rounded cards labelled Days 1–30, Days 31–60, Days 61–90 in time order."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Learn, Decide and Deliver, a different verb in each header."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Bullets all start with verbs like 'Hire', 'Launch', 'Ride', in a consistent imperative form."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each card ends with a bold result: 'Cost and delivery baseline agreed', 'Pilot plan approved by the board', 'Two-day delivery live in three stores'."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four bullets per window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Day ranges give a 90-day plan, not named phases or undated horizons."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items share verb-first phrasing."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are not ranked or strictly sequential, so plain bullets are appropriate."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White round bullets on every line."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The slightly lighter navy header band introduces each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same bullet dot is used in all lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on dark navy is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White headers name each window; the grey 'Result' label introduces the outcome line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Result' is consistent across all cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text only."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is cut off or overlong."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Geometric sans serif used for headers and labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations in headers or labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue 'Result' on dark navy and white headers on navy are readable."
+      }
+    },
+    "neutral": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Cards for Days 1–30, 31–60 and 61–90 sit side by side with no gap or overlap in the ranges."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Header focus verbs are Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every bullet leads with a verb ('Meet', 'Choose', 'Train', etc.) in the same imperative form."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "A bold 'Result' outcome ends each window."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four actions per card."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Identical day-range windows show a first-90-days plan."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items consistently follow verb plus object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Neither sequence nor rank matters inside a window, and bullets are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets before each action."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The pale header strip with day range and focus leads into each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Same dot bullet across all twelve items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white is strongly legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Header and 'Result' labels make it clear which window and which outcome are meant."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Result' used identically in each card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels needing shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Clean sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey 'Result' on white and near-black headers on light grey are legible."
+      }
+    },
+    "technical": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three cards titled Days 1–30, Days 31–60, Days 61–90 run left to right with continuous ranges."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Each header names a verb focus: Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All bullets start with a verb in imperative form, such as 'Agree the pilot budget' and 'Report first results to the board'."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each card ends in a bold 'Result' outcome; the third wraps to two lines but is still named."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four actions in each window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Day-range windows make it a 90-day plan, not stages or now/next/later."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Twelve items all share the same verb-first structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Bullets are suitable since no ranking is implied within a window."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small round bullets mark each item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a header like 'Days 61–90: Deliver'."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Items are short single phrases."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "One bullet style used throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white card is strongly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers name the window and focus; 'Result' ties to the bold outcome beneath."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same term 'Result' appears in each card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short; only the third result text wraps, which is body copy rather than a category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "A sans serif face is used throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue 'Result' on white and dark headers on pale grey-blue are clear."
+      }
+    }
+  }
+}
