@@ -18,6 +18,8 @@ export const shelvedFamilies = [
   "Source Serif 4",
 ]
 
+export const paintedFamilies = ["Inter", "Source Sans 3", "Source Serif 4", "Source Code Pro", "Noto Sans Symbols 2"]
+
 export const shelfFolder = join(homedir(), ".cache/airdesign/fonts")
 
 export const fontShelf = (folder) => ({
@@ -45,8 +47,8 @@ export const offShelf = async (input) => {
   return new Response(null, { status: 404 })
 }
 
-export const shelveFonts = async (fonts) => {
-  for (const family of shelvedFamilies) {
+export const shelveFonts = async (fonts, families = shelvedFamilies) => {
+  for (const family of families) {
     const answer = await fonts.family(family).catch((error) => ({ ok: false, refusal: String(error) }))
     if (!answer.ok) throw new Error(`could not shelve the font ${family}: ${answer.refusal}`)
   }

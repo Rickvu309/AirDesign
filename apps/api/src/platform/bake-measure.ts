@@ -5,6 +5,7 @@ import {
   loadFontLayout,
   pickServedFace,
   pinnedOpticalSize,
+  servedFontName,
   servedLayout,
   weightRange,
   type LayoutFace,
@@ -26,6 +27,7 @@ export async function loadMeasure(
   fold: doom.Doom,
   layout: (measure: doom.Measure) => void,
   stopped: () => boolean,
+  { requireFonts = false }: { readonly requireFonts?: boolean } = {},
 ): Promise<doom.Measure | "fonts"> {
   const engine = await loadFontLayout()
   const { language } = doom.deckOf(fold)
@@ -35,6 +37,10 @@ export async function loadMeasure(
   const pins = new Map<string, () => void>()
   let pending = false
   const measure = doom.measureWithLayout((input) => {
+    if (requireFonts) {
+      const unknown = input.runs.find(({ font }) => servedFontName(font) === undefined)
+      if (unknown !== undefined) throw new Error(`No served face for ${unknown.font}`)
+    }
     const shaped = servedLayout(engine, input, input.locale ?? locale, (request) => {
       const key = JSON.stringify(request)
       const face = ready.get(key)
@@ -58,33 +64,45 @@ export async function loadMeasure(
       if (queued.size === 0) break
       const requests = [...queued]
       queued.clear()
-      await Promise.all(
+      const loaded = await Promise.allSettled(
         requests.map(async ([key, { family, weight, italic }]) => {
-          const manifest = await fonts.family(family)
-          if (stopped()) return
-          const file = manifest.ok ? pickServedFace(manifest.faces, weight, italic) : undefined
-          if (file === undefined) {
-            ready.set(key, null)
-            return
+          try {
+            const manifest = await fonts.family(family)
+            if (stopped()) return
+            const file = manifest.ok ? pickServedFace(manifest.faces, weight, italic) : undefined
+            if (file === undefined) {
+              if (requireFonts) throw new Error("No served face available")
+              ready.set(key, null)
+              return
+            }
+            if (!pins.has(file.url)) pins.set(file.url, engine.pinFace(fontRevision, file.url))
+            const [low, high] = weightRange(file)
+            const face = await engine.prepareFace({
+              revision: fontRevision,
+              key: file.url,
+              axes: { wght: Math.min(high, Math.max(low, weight)), opsz: pinnedOpticalSize },
+              read: async () => {
+                const bytes = await fonts.file(family, file.file)
+                if (bytes === undefined) throw new Error("Served face unavailable")
+                return new Uint8Array(bytes)
+              },
+            })
+            ready.set(key, face)
+          } catch (cause) {
+            if (requireFonts)
+              throw new Error(`Unable to load ${family} at weight ${String(weight)}${italic ? " italic" : ""}`, {
+                cause,
+              })
+            throw cause
           }
-          if (!pins.has(file.url)) pins.set(file.url, engine.pinFace(fontRevision, file.url))
-          const [low, high] = weightRange(file)
-          const face = await engine.prepareFace({
-            revision: fontRevision,
-            key: file.url,
-            axes: { wght: Math.min(high, Math.max(low, weight)), opsz: pinnedOpticalSize },
-            read: async () => {
-              const bytes = await fonts.file(family, file.file)
-              if (bytes === undefined) throw new Error("Served face unavailable")
-              return new Uint8Array(bytes)
-            },
-          })
-          ready.set(key, face)
         }),
       )
+      const failed = loaded.find((result) => result.status === "rejected")
+      if (failed !== undefined) throw failed.reason
     }
     return "fonts"
-  } catch {
+  } catch (error) {
+    if (requireFonts) throw error
     return "fonts"
   } finally {
     for (const release of pins.values()) release()

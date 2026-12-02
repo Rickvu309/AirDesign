@@ -62,7 +62,7 @@ export const timeline = defineBlock({
               layout: {
                 mode: "column",
                 gap: "{space.100}",
-                padding: { t: 0, r: "{space.600}", b: 0, l: 0 },
+                padding: { t: 0, r: "{inset.timeline.step}", b: 0, l: 0 },
                 align: "top-left",
               },
             },

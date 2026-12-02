@@ -66,7 +66,10 @@ export default defineConfig({
         test: {
           name: "api",
           include: testFiles.api,
-          globalSetup: ["apps/api/src/testing/postgres-setup.ts"],
+          globalSetup: [
+            "apps/api/src/testing/postgres-setup.ts",
+            "apps/api/src/platform/testing/painted-font-setup.ts",
+          ],
           setupFiles: ["scripts/vitest-api-database.mjs"],
         },
       },
