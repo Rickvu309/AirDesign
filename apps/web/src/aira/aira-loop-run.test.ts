@@ -1,3 +1,4 @@
+import { airaRoutes, readTurn, screenshotsIn } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import { airaChat } from "./aira-loop"
 import { asking, call, deck, edit, ended, scripted } from "./testing/aira-loop-script"
@@ -121,6 +122,42 @@ describe("Aira's Run", () => {
     expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "checking", attempts: 1, looked: false })
     expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
       content: [{ content: expect.stringContaining("did not fit") }],
+    })
+  })
+
+  it("keeps an earlier checked row open if its screenshot was replaced in the same turn", async () => {
+    const link = scripted(
+      [
+        plan("plan", { brief, rows }),
+        {
+          lines: [
+            ended([
+              call("first", "airdesign_plan", { check: "s1", slide }),
+              call("second", "airdesign_plan", { check: "s2", slide }),
+            ]),
+          ],
+        },
+        finished,
+      ],
+      [checked([]), checked([])],
+    )
+    const { done } = await asking(airaChat(deck), "Build the board update", link)
+    const sent = link.sent.filter((one) => one.path === airaRoutes.turn.path).at(-1)
+    const turn = readTurn(sent?.body)
+    expect(turn.ok && screenshotsIn(turn.messages)).toHaveLength(1)
+    expect(done.exchanges[0]?.run?.rows).toMatchObject([
+      { key: "s1", state: "checking", looked: false },
+      { key: "s2", state: "done", looked: true },
+      { key: "s3", state: "planned", looked: false },
+    ])
+    expect(link.turnsSent().at(-1)?.at(-1)).toMatchObject({
+      content: [
+        { tool_use_id: "first", content: expect.stringContaining("Check this slide again") },
+        {
+          tool_use_id: "second",
+          content: [expect.objectContaining({ type: "text" }), expect.objectContaining({ type: "image" })],
+        },
+      ],
     })
   })
 

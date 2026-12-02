@@ -23,6 +23,7 @@ export {
   readTurn,
   sentWithoutScreenshots,
   withoutScreenshots,
+  type AiraRunContext,
   type ModelMessage,
   type ResultBlock,
   type SourceBlock,
@@ -30,6 +31,7 @@ export {
   type ReplyBlock,
   type ToolAnswer,
   type ToolCall,
+  type TurnRead,
 } from "./aira-turn.js"
 export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
 export { browserApiPaths } from "./browser-api-paths.js"

@@ -4,6 +4,7 @@ import {
   airaRoutes,
   readAiraQuestion,
   sentWithoutScreenshots,
+  screenshotsIn,
   type AiraQuestion,
   type ModelMessage,
   type ReplyBlock,
@@ -15,12 +16,12 @@ import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
 import { takeTurn, waitForTurn } from "@/aira/aira-turn"
-import { continueRequest, turnContext, userMessage } from "@/aira/aira-context"
+import { continueRequest, conversationContext, userMessage } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 
-import { callPlan, type PlanEvent } from "@/aira/aira-run"
+import { callPlan, omittedCheckScreenshots, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
@@ -215,6 +216,12 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const run = event.run
       return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
     }
+    case "plan-screenshot-omitted": {
+      const answers = chat.answers.map(
+        (answer) => event.answers.find((replaced) => replaced.tool_use_id === answer.tool_use_id) ?? answer,
+      )
+      return changeLast({ ...chat, answers }, (last) => ({ ...last, run: event.run }))
+    }
     case "landed":
       return changeLast(chat, (last) => ({
         ...last,
@@ -369,13 +376,15 @@ async function converse(
   let continuations = 0
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
+  let screenshot: ReturnType<typeof screenshotsIn>[number] | undefined
   for (;;) {
-    const context = turnContext(chat.history, sent, chat.requestAt ?? 0)
+    const run = chat.exchanges.at(-1)?.run
+    const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run, screenshot)
     if (context === undefined) {
       update({ type: "end", end: "malformed" })
       break
     }
-    const turned = await takeTurn(send, ask, chat.deck, context.messages, signal, update)
+    const turned = await takeTurn(send, ask, chat.deck, context.request, signal, update)
     if (turned.kind === "wait") {
       await waitForTurn(turned.ms, signal)
       if (!signal.aborted) continue
@@ -387,10 +396,11 @@ async function converse(
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
+    if (run !== undefined) screenshot = screenshotsIn(context.request.messages).at(-1) ?? screenshot
     const capped = turned.stop === "max_tokens"
     const content: readonly ReplyBlock[] =
       capped && turned.content.length === 0 ? [{ type: "text", text: "My reply was cut off." }] : turned.content
-    update({ type: "replied", ...context, content, usage: turned.usage })
+    update({ type: "replied", ...context.stored, content, usage: turned.usage })
     const calls = turned.content.filter((block) => block.type === "tool_use")
     if (calls.length === 0 && !capped) {
       update({ type: "end", end: "done" })
@@ -463,7 +473,16 @@ async function converse(
     continuations = capped ? continuations + 1 : 0
     const more = options.added?.()
     if (more !== undefined) update({ type: "add", ...more })
-    sent = userMessage(chat.answers, more ?? (capped ? { text: continueRequest } : undefined))
+    const instruction = more ?? (capped ? { text: continueRequest } : undefined)
+    sent = userMessage(chat.answers, instruction)
+    const updatedRun = chat.exchanges.at(-1)?.run
+    if (updatedRun !== undefined) {
+      const omitted = omittedCheckScreenshots(updatedRun, calls, sent)
+      if (omitted !== undefined) {
+        update(omitted)
+        sent = userMessage(chat.answers, instruction)
+      }
+    }
   }
   const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: chat.deck, once: cut.once })
   if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id })

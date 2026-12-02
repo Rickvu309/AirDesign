@@ -1,4 +1,4 @@
-import { readTurn } from "@airdesign/catalog"
+import { airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
 import { airaChat, askAira, retryAira } from "./aira-loop"
 import {
@@ -92,16 +92,18 @@ describe("long Aira requests", () => {
     const { done } = await asking(airaChat(deck), request, link)
     expect(done.exchanges[0]?.end).toBe("done")
     expect(link.toolsSent()).toHaveLength(count)
-    for (const messages of link.turnsSent()) {
-      expect(readTurn({ deck, messages }).ok).toBe(true)
-      expect(new TextEncoder().encode(JSON.stringify(messages)).length).toBeLessThanOrEqual(262_144)
+    const turns = link.sent.filter((sent) => sent.path === airaRoutes.turn.path)
+    for (const turn of turns) {
+      const parsed = readTurn(turn.body)
+      expect(parsed.ok).toBe(true)
+      if (parsed.ok) expect(airaWordBytes(parsed.messages, parsed.runContext)).toBeLessThanOrEqual(262_144)
     }
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
-    expect(last).toContainEqual({ role: "assistant", content: [plan] })
-    expect(last).toContainEqual({
-      role: "user",
-      content: [{ type: "tool_result", tool_use_id: "plan", content: "Plan saved." }],
+    expect(last).toHaveLength(3)
+    expect(turns.at(-1)?.body.runContext).toMatchObject({
+      outline: expect.stringContaining("The results use consistent units"),
+      progress: expect.stringContaining("Unlisted rows are planned"),
     })
     expect(last?.at(-1)).toMatchObject({ content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }] })
   })

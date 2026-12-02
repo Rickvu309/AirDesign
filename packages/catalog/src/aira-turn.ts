@@ -78,12 +78,19 @@ export type ModelTool = {
   readonly input_schema: Readonly<Record<string, unknown>>
 }
 
+export type AiraRunContext = {
+  readonly outline: string
+  readonly progress: string
+  readonly screenshot?: Extract<ResultBlock, { type: "image" }>
+}
+
 export type TurnRead =
   | {
       readonly ok: true
       readonly deck: DeckId
       readonly messages: readonly ModelMessage[]
       readonly ask: string | undefined
+      readonly runContext?: AiraRunContext
     }
   | { readonly ok: false }
 
@@ -190,16 +197,19 @@ export function screenshotsIn(messages: readonly ModelMessage[]): readonly Image
   )
 }
 
-export function airaWordBytes(messages: readonly ModelMessage[]): number {
+export function airaWordBytes(messages: readonly ModelMessage[], runContext?: AiraRunContext): number {
   return (
     bytesOf(JSON.stringify(messages)) -
-    screenshotsIn(messages).reduce((total, { source }) => total + source.data.length, 0)
+    screenshotsIn(messages).reduce((total, { source }) => total + source.data.length, 0) +
+    (runContext === undefined
+      ? 0
+      : bytesOf(JSON.stringify(runContext)) - (runContext.screenshot?.source.data.length ?? 0))
   )
 }
 
-export function airaInputBytes(messages: readonly ModelMessage[]): number {
+export function airaInputBytes(messages: readonly ModelMessage[], runContext?: AiraRunContext): number {
   return (
-    airaWordBytes(messages) +
+    airaWordBytes(messages, runContext) +
     messages.reduce((total, message) => {
       if (message.role !== "user" || typeof message.content === "string") return total
       return message.content.reduce(
@@ -308,7 +318,7 @@ function replied(raw: unknown): (ModelMessage & { readonly role: "assistant" }) 
 
 export function readTurn(raw: unknown): TurnRead {
   const body = fieldsOf(raw)
-  if (body === undefined || !named(body, ["deck", "messages"], ["ask"])) return { ok: false }
+  if (body === undefined || !named(body, ["deck", "messages"], ["ask", "runContext"])) return { ok: false }
   const ask = body.ask
   if (ask !== undefined && !(typeof ask === "string" && askId.test(ask))) return { ok: false }
   const deck = readDeckId(body.deck)
@@ -325,7 +335,18 @@ export function readTurn(raw: unknown): TurnRead {
         : []
     messages.push(message)
   }
-  return { ok: true, deck: deck.deck, messages, ask }
+  if (body.runContext === undefined) return { ok: true, deck: deck.deck, messages, ask }
+  const context = fieldsOf(body.runContext)
+  if (context === undefined || !named(context, ["outline", "progress"], ["screenshot"])) return { ok: false }
+  const { outline, progress } = context
+  if (typeof outline !== "string" || !outline.trim() || typeof progress !== "string" || !progress.trim())
+    return { ok: false }
+  const screenshot = resultBlock(context.screenshot, true)
+  if (screenshotsIn(messages).length + Number(screenshot !== undefined) > 1) return { ok: false }
+  if (context.screenshot !== undefined && screenshot?.type !== "image") return { ok: false }
+  if (screenshot?.type === "image" && screenshot.source.data.length > airaScreenshotBytes) return { ok: false }
+  const runContext = { outline, progress, ...(screenshot?.type === "image" ? { screenshot } : {}) }
+  return { ok: true, deck: deck.deck, messages, ask, runContext }
 }
 
 function stopCall(raw: unknown): StopCall | undefined {
