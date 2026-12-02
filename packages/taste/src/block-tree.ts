@@ -1,4 +1,4 @@
-import type { TreeNode } from "@airdesign/doom"
+import { sameValue, type TreeNode } from "@airdesign/doom"
 
 type Alias = `{${string}}`
 type WithAliases<T> = T extends readonly (infer Item)[]
@@ -20,7 +20,15 @@ export type TemplateNode = {
 const partNode = Symbol("part")
 const plotPartNode = Symbol("plot part")
 
-export type PartNode = TemplateNode & { readonly [partNode]: readonly string[] }
+type PartDrawing = {
+  readonly type: TemplateNode["type"]
+  readonly props: Readonly<Record<string, unknown>>
+  readonly children: readonly PartDrawing[]
+}
+
+export type PartNode = TemplateNode & {
+  readonly [partNode]: { readonly names: readonly string[]; readonly drawing: PartDrawing }
+}
 
 const layoutFields = ["box", "sizing", "layout", "cell", "plot", "graph", "absolute", "clip"] as const
 const placing: ReadonlySet<string> = new Set(layoutFields)
@@ -38,16 +46,34 @@ export type LayoutFrame = {
 
 export type Place = LayoutProps & { readonly children?: readonly Child[] }
 
+function paintOf(node: TemplateNode) {
+  return Object.fromEntries(Object.entries(node.props ?? {}).filter(([key]) => !placing.has(key)))
+}
+
+function drawingOf(node: TemplateNode): PartDrawing {
+  return { type: node.type, props: paintOf(node), children: (node.children ?? []).map(drawingOf) }
+}
+
 export function markPart(node: TemplateNode, ...names: readonly string[]): PartNode {
-  return { ...node, [partNode]: [...partNamesOf(node), ...names] }
+  return { ...node, [partNode]: { names: [...partNamesOf(node), ...names], drawing: structuredClone(drawingOf(node)) } }
 }
 
 export const isPart = (node: TemplateNode): node is PartNode => partNode in node
 
-export const partNamesOf = (node: TemplateNode): readonly string[] => (isPart(node) ? node[partNode] : [])
+export const partNamesOf = (node: TemplateNode): readonly string[] => (isPart(node) ? node[partNode].names : [])
+
+function checkDrawing(node: TemplateNode, drawing: PartDrawing): void {
+  if (node.type !== drawing.type) throw new Error(`${node.name}: draw ${node.type} with a part`)
+  const paint = paintOf(node)
+  for (const key of new Set([...Object.keys(paint), ...Object.keys(drawing.props)]))
+    if (!sameValue(paint[key], drawing.props[key])) throw new Error(`${node.name}: draw ${key} with a part`)
+  const children = node.children ?? []
+  if (children.length !== drawing.children.length) throw new Error(`${node.name}: draw children with a part`)
+  children.forEach((child, at) => checkDrawing(child, drawing.children[at]!))
+}
 
 export function checkLayout(node: LayoutFrame | PartNode): void {
-  if (isPart(node)) return
+  if (isPart(node)) return checkDrawing(node, node[partNode].drawing)
   const type: string = node.type
   const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
   if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)

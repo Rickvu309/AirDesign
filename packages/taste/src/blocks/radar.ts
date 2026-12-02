@@ -1,7 +1,7 @@
 import { measureWith, textFromMarkdown } from "@airdesign/doom"
 
 import { BlockPropertyError, keysOf, names, type Point, reference, series, text, counts } from "../block-props.js"
-import type { LayoutFrame, PartNode } from "../block-tree.js"
+import type { LayoutFrame } from "../block-tree.js"
 import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
 import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -217,6 +217,7 @@ export const radar = defineBlock({
         box,
         place: { plot: { x: x / dialWidth, y: 1 - y / dialHeight } },
         text,
+        backdrop: "page",
         ...(at === 0 ? { emphasis: "emphasised" } : {}),
         w: roomWidth,
         h: roomHeight,
@@ -340,13 +341,7 @@ export const radar = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: plot,
       },
-      children: [
-        marks,
-        ...labels.map((label): PartNode => ({
-          ...label,
-          props: { ...label.props, fills: [{ kind: "solid", color: { var: "background" } }] },
-        })),
-      ],
+      children: [marks, ...labels],
     }
     return chartFrame(
       "Radar",

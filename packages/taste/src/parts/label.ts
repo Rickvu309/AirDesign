@@ -62,6 +62,7 @@ export const label = definePart({
     side: choice(["none", ...sides], "none"),
     fit: choice(["wrap", "hug"], "wrap"),
     on: choice(["page", "accent"], "page"),
+    backdrop: choice(["none", "page"], "none"),
     lines: level(0, 16),
     lastWords: choice(["apart", "together"], "apart"),
     treatment: choice(["plain", "table heading", "table stub"], "plain"),
@@ -89,10 +90,11 @@ export const label = definePart({
     missing: "—",
     gap: "{part.label.gap}",
     onAccent: { var: "background" },
+    backdrop: "{part.label.backdrop}",
   },
   build: (
-    { size, side, fit, on, lines, lastWords, treatment, table, weight, figures, detail, ...words },
-    { looks, table: treatments, missing, gap, onAccent },
+    { size, side, fit, on, backdrop, lines, lastWords, treatment, table, weight, figures, detail, ...words },
+    { looks, table: treatments, missing, gap, onAccent, backdrop: page },
   ) => {
     if (size === "byline") return byline(words.name, words.text, detail)
     if (treatment !== "plain")
@@ -108,13 +110,17 @@ export const label = definePart({
       ...(figures === "tabular" ? { figures } : {}),
       ...(weight === "bold" ? { bold: true } : {}),
     }
-    return side === "none"
-      ? textLayer(words, {
-          ...look,
-          hug: fit === "hug",
-          lastWordsTogether: lastWords === "together",
-          ...(lines === 0 ? {} : { lines }),
-        })
-      : textBeside(words, look, { ...beside(side, gap), hug: fit === "hug" })
+    const layer =
+      side === "none"
+        ? textLayer(words, {
+            ...look,
+            hug: fit === "hug",
+            lastWordsTogether: lastWords === "together",
+            ...(lines === 0 ? {} : { lines }),
+          })
+        : textBeside(words, look, { ...beside(side, gap), hug: fit === "hug" })
+    return backdrop === "page"
+      ? { ...layer, props: { ...layer.props, fills: [{ kind: "solid", color: page }] } }
+      : layer
   },
 })
