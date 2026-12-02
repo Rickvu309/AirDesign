@@ -31,16 +31,17 @@ export function AiraFileChips({
         return (
           <li
             key={index}
-            className="flex max-w-full min-w-0 items-center gap-2 rounded-lg border border-line bg-white py-1.5 pr-2 pl-2 text-foreground"
+            className={cn(
+              "flex h-7 max-w-full min-w-0 items-center gap-1.5 rounded-md border border-line bg-white pl-2 text-foreground",
+              onRemove === undefined ? "pr-2" : "pr-1",
+            )}
           >
             <Icon size={14} className="shrink-0 text-quiet" aria-hidden="true" />
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="truncate text-xs leading-tight font-medium" title={name}>
+            <span className="flex min-w-0 items-baseline gap-1.5">
+              <span className="max-w-40 truncate text-xs font-medium" title={name}>
                 {name}
               </span>
-              <span className="text-[length:var(--type-caption)] leading-none whitespace-nowrap text-quiet">
-                {fileSize(bytes)}
-              </span>
+              <span className="text-[length:var(--type-caption)] whitespace-nowrap text-quiet">{fileSize(bytes)}</span>
             </span>
             {onRemove === undefined ? null : (
               <Button
