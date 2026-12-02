@@ -11,6 +11,9 @@ const exec = promisify(execFile)
 const verify = fileURLToPath(new URL("../../.agents/skills/verify-airdesign/bin/verify-airdesign.mjs", import.meta.url))
 const journey = fileURLToPath(new URL("./journey.mjs", import.meta.url))
 
+const sessionModelVariables = new Set(["ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN"])
+const stackEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !sessionModelVariables.has(name)))
+
 async function stack(args, options) {
   try {
     const { stdout, stderr } = await exec(process.execPath, [verify, ...args], options)
@@ -52,7 +55,7 @@ export async function runArm({
   ]
   let launched
   try {
-    launched = await stack(args, { signal: stopped.signal })
+    launched = await stack(args, { signal: stopped.signal, env: stackEnv })
     const doctor = await stack(["doctor", launched.run], { signal: stopped.signal })
     const state = readJson(path.join(homedir(), "tmp/verify-airdesign-scratch", launched.run, "state.json"))
     writeJson(path.join(folder, "arm.json"), {
@@ -67,7 +70,7 @@ export async function runArm({
       verifyEvidence: launched.evidence,
       load: doctor.load,
     })
-    const env = { ...process.env }
+    const env = { ...stackEnv }
     if (key) delete env[key]
     delete env.AIRA_EVAL_KEY
     for (const id of briefIds) {
