@@ -1,6 +1,6 @@
 import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 
-import { type Answer, refused, unadmitted } from "./answer.js"
+import { type Answer, refused, told, unadmitted } from "./answer.js"
 import { appStateTool } from "./app-state-tool.js"
 import type { DeckHost } from "./deck-host.js"
 import { executeTool } from "./execute-tool.js"
@@ -34,6 +34,12 @@ export async function callTool(
   switch (op) {
     case "get_app_state":
       return appStateTool(raw, host)
+    case "send_feedback": {
+      const parsed = catalog.send_feedback.read(raw)
+      if (!parsed.ok) return refused("field")
+      const result = await host.sendFeedback(parsed.text, JSON.stringify([session.agent, once]))
+      return told(result.ok, result)
+    }
     case "read_skill":
       return readSkillTool(raw)
     case "get_style":

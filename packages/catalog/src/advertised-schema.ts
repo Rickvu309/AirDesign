@@ -45,7 +45,11 @@ function trimmed(value: unknown, outermost: boolean): unknown {
 }
 
 export function advertisedSchema(schema: Schema): Schema {
-  const { properties, ...rest } = schema
+  const { properties, $schema, ...keywords } = schema
+  const rest =
+    $schema === undefined || $schema === "https://json-schema.org/draft/2020-12/schema"
+      ? keywords
+      : { $schema, ...keywords }
   const top = trimmed(rest, false) as Schema
   if (!plain(properties)) return top
   const fields = Object.entries(properties).map(([name, field]) => [name, trimmed(field, name === "changes")])

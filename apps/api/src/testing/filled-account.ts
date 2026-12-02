@@ -1,6 +1,7 @@
 import { scriptOf } from "@airdesign/agent/testing/evals"
 import { createHash, randomBytes } from "node:crypto"
 import {
+  feedbackRoute,
   accountRoutes,
   airaRoutes,
   countryHeader,
@@ -100,6 +101,7 @@ async function connected(
 export async function fillAccount(served: Served, sql: Sql, email: string): Promise<Filled> {
   const cookie = await signIn(served, email)
   await posted(served, accountRoutes.format.path, { format: "standard" }, cookie)
+  await posted(served, feedbackRoute.path, { text: "Export failed" }, cookie)
   const decks = [await storedDeck(served, cookie), await storedDeck(served, cookie)]
   await posted(served, deckRoutes.trash.path, { deck: decks[1] }, cookie)
   const oauth = await connected(served, cookie)
@@ -118,6 +120,7 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
 
 export const accountTables = [
   ["session.account", "email = $1", "email"],
+  ["session.feedback", "email = $1", "email"],
   ["session.code", "email = $1", "email"],
   ["session.access", "email = $1", "email"],
   ["session.sent", "email = $1", "email"],

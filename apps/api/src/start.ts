@@ -1,6 +1,7 @@
 import type { LayoutComparison } from "@airdesign/fonts"
 import type { Socket } from "node:net"
 
+import { linearFeedback } from "./account/linear-feedback.js"
 import { anthropicTransport } from "./aira/anthropic-transport.js"
 import { DeckListen } from "./platform/listen.js"
 import { sendWithResend } from "./platform/mail.js"
@@ -45,7 +46,9 @@ session.on("error", () => undefined)
 deck.on("error", () => undefined)
 const listen = new DeckListen(listenUrl)
 const originals = r2 === undefined ? undefined : new R2OriginalStore(r2)
+const forwardFeedback = linearFeedback(process.env)
 const server = createApi({
+  ...(forwardFeedback && { forwardFeedback }),
   session,
   deck,
   listen,

@@ -9,6 +9,12 @@ export type StepWords = {
 }
 
 export const airaStepWords: Readonly<Record<AgentOp, StepWords | null>> = {
+  send_feedback: {
+    working: "Sending feedback",
+    done: "Sent feedback",
+    refused: "Couldn't send feedback",
+    stopped: "Stopped sending feedback",
+  },
   execute: {
     working: "Working on slides",
     done: "Worked on slides",

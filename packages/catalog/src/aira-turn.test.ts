@@ -57,6 +57,7 @@ describe("Aira's tools", () => {
       "airdesign_get_app_state",
       "airdesign_get_style",
       "airdesign_read_skill",
+      "airdesign_send_feedback",
       "airdesign_stop_run",
       "airdesign_undo_run",
       "airdesign_todo",

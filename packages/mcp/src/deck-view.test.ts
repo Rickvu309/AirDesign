@@ -139,7 +139,7 @@ describe("the deck view as an MCP App", () => {
       await withHttpClient("2026-07-28", mimeTypes, async (client) => {
         expect(client.getServerCapabilities()?.extensions?.["io.modelcontextprotocol/ui"]).toBeUndefined()
         const { tools } = await client.listTools()
-        expect(tools).toHaveLength(6)
+        expect(tools).toHaveLength(7)
         for (const tool of tools) {
           expect(tool._meta?.ui).toBeUndefined()
           expect(tool._meta?.["ui/resourceUri"]).toBeUndefined()
@@ -162,7 +162,7 @@ describe("the deck view as an MCP App", () => {
           icons: [{ src: `${origin}/favicon-art.svg` }, { src: `${origin}/apple-touch-icon.png` }],
         })
         const { tools } = await client.listTools()
-        expect(tools).toHaveLength(10)
+        expect(tools).toHaveLength(11)
         for (const tool of tools) expect(tool.title, tool.name).toMatch(/^[A-Z][a-z]+(?: [a-z]+)+$/)
       })
     },
@@ -174,7 +174,7 @@ describe("the deck view as an MCP App", () => {
         mimeTypes: ["text/html;profile=mcp-app"],
       })
       const { tools } = await client.listTools()
-      expect(tools).toHaveLength(10)
+      expect(tools).toHaveLength(11)
       expect(
         tools
           .filter((tool) => uiOf(tool)?.visibility?.includes("app"))
@@ -198,7 +198,7 @@ describe("the deck view as an MCP App", () => {
           mimeTypes: [appsHtml],
         })
         const { tools } = await client.listTools()
-        expect(tools).toHaveLength(10)
+        expect(tools).toHaveLength(11)
         expect(uiOf(tools.find((tool) => tool.name === "airdesign_execute") ?? {})).toEqual({ resourceUri: uri })
         expect((await client.readResource({ uri })).contents[0]).toMatchObject({ uri })
       })

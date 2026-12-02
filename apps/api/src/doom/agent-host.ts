@@ -98,7 +98,7 @@ export type AgentHostDeps = {
   readonly deckCreated?: () => void
 }
 
-export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit"> {
+export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFeedback"> {
   const { deck: db, email, fonts } = deps
   const images: ImageStore = { originals: deps.originals, net: deps.imageNet }
   const shots = deps.screenshots

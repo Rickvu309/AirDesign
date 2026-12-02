@@ -12,6 +12,7 @@ describe("run operations in the catalog", () => {
       "get_app_state",
       "get_style",
       "read_skill",
+      "send_feedback",
       "stop_run",
       "undo_run",
     ])
@@ -21,12 +22,13 @@ describe("run operations in the catalog", () => {
 describe("projectTools", () => {
   it("projects the agent tools in name order", () => {
     const tools = projectTools(catalog)
-    expect(tools).toHaveLength(6)
+    expect(tools).toHaveLength(7)
     expect(tools.map((tool) => tool.name)).toEqual([
       "airdesign_execute",
       "airdesign_get_app_state",
       "airdesign_get_style",
       "airdesign_read_skill",
+      "airdesign_send_feedback",
       "airdesign_stop_run",
       "airdesign_undo_run",
     ])
@@ -34,7 +36,10 @@ describe("projectTools", () => {
     expect(tools.find((tool) => tool.op === "stop_run")?.destructiveHint).toBe(false)
     expect(tools.find((tool) => tool.op === "stop_run")?.description).toContain("when your run is finished")
     expect(tools.find((tool) => tool.op === "stop_run")?.description).toContain("closing layers")
-    expect(tools.filter((tool) => tool.openWorldHint).map((tool) => tool.name)).toEqual(["airdesign_execute"])
+    expect(tools.filter((tool) => tool.openWorldHint).map((tool) => tool.name)).toEqual([
+      "airdesign_execute",
+      "airdesign_send_feedback",
+    ])
     expect(tools.find((tool) => tool.name === "airdesign_execute")).toMatchObject({
       op: "execute",
       runsOn: "server",
@@ -66,6 +71,7 @@ describe("projectTools", () => {
       airdesign_get_app_state: "List decks",
       airdesign_get_style: "Read style",
       airdesign_read_skill: "Read guide",
+      airdesign_send_feedback: "Send feedback",
       airdesign_stop_run: "Finish run",
       airdesign_undo_run: "Undo run",
     })
