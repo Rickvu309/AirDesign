@@ -1,7 +1,8 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
-import { type MapBounds, type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
+import { type MapBounds, type MapRegion, ukMapLicence, ukRegions, worldCountries } from "../map-geography.js"
+import { sourceLine } from "./source-line.js"
 import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
 import type { Kit } from "../parts/define-part.js"
 import { type Plotted, plotted } from "../plotted-property.js"
@@ -301,10 +302,17 @@ export const locationMap = defineBlock({
       (insetBounds !== undefined && insetSize !== undefined && needsKey(inset, insetBounds, insetSize, labelRoom))
     const unmapped = items.filter((point) => !located(point)).map(([name]) => name)
     const mapSource = [
-      ...([...regions, ...insetRegions].some((code) => ukCodes.has(code)) ? [ukMapAttribution] : []),
-      ...([...regions, ...insetRegions].some((code) => !ukCodes.has(code)) ? ["Boundaries: Natural Earth."] : []),
+      ...([...regions, ...insetRegions].some((code) => ukCodes.has(code))
+        ? [`Office for National Statistics (UK ITL1 boundaries, Jan 2025), ${ukMapLicence}`]
+        : []),
+      ...([...regions, ...insetRegions].some((code) => !ukCodes.has(code))
+        ? ["Natural Earth, 1:50m Admin 0 Countries (v5.1.2)."]
+        : []),
     ].join(" ")
-    const attribution = [source, mapSource].filter(Boolean).join("\n")
+    const siteSource = source.trim()
+    const attribution = [siteSource, siteSource === "" ? mapSource : `Boundaries: ${mapSource}`]
+      .filter(Boolean)
+      .join("\n")
     const map = mapPlot("Main map", land, bounds, { size: mainSize, padding }, main, keyed, kit)
     const insetFrame: Child[] =
       insetBounds === undefined || insetSize === undefined
@@ -400,7 +408,7 @@ export const locationMap = defineBlock({
             ]
           : [chartHeader({ title, subtitle }, kit)]),
         exhibit,
-        kit.part("label", { name: "Attribution", text: attribution, size: "caption", emphasis: "muted" }),
+        ...sourceLine(kit, attribution, undefined, { name: "Attribution", breaks: "preserve", textSize: "caption" }),
       ],
     }
   },

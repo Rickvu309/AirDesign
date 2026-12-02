@@ -2,13 +2,15 @@ import { emphasis, emphases, filled, text, whole } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
+export const footnoteNumber = whole(1, 999)
+
 export const footnote = definePart({
   name: "footnote",
   group: "text",
   tier: "simple",
   props: {
     name: text("Footnote"),
-    number: whole(1, 999),
+    number: footnoteNumber,
     text: filled("Figures exclude one-time costs."),
     emphasis,
   },

@@ -105,6 +105,7 @@ type Part = {
   readonly props: Readonly<Record<string, { readonly options?: readonly unknown[] }>>
   readonly group: Group
   readonly tier: "simple" | "compound"
+  readonly holds?: true
   readonly build: (props: unknown, kit: Kit, content?: readonly Child[]) => TemplateNode
 }
 
@@ -228,11 +229,14 @@ export function kitFor(
       if (owner.tier === "compound" && part.tier !== "simple")
         throw new Error(`${owner.name}: use a simple part in place of ${name}`)
       const holds = children !== undefined || layout !== undefined
-      if (holds && part.group !== "container") throw new Error(`${owner.name}: ${name} holds no content`)
+      if (holds && part.group !== "container" && part.holds !== true)
+        throw new Error(`${owner.name}: ${name} holds no content`)
       const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
       checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
       used(name, owner.name, props)
       const node = part.build(props, kitFor(part, { variables, used }), children)
+      if (holds && part.holds === true && node.type !== "frame")
+        throw new Error(`${owner.name}: ${name} holds no content in this treatment`)
       if (layout !== undefined && node.props?.layout !== undefined)
         throw new Error(`${owner.name}: ${name} lays out its own content`)
       const own = node.props?.plot

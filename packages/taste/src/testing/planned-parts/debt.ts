@@ -1,7 +1,6 @@
 type DebtEntry = string | { readonly block: string; readonly reason: string }
 
 export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
-  avatar: ["customer-quote", "persona", "quote-wall"],
   axis: [
     "bar",
     "column",
@@ -18,21 +17,15 @@ export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
     "variance-chart",
     "waterfall",
   ],
-  callout: ["annotated-picture", "code-block", "document-excerpt", "medical-image-panel"],
-  caption: ["card-grid", "device-showcase", "picture-grid", "principles", "statement", "team-grid"],
-  "code-mark": ["terminal-output"],
+  caption: ["principles", "statement"],
   definition: ["glossary"],
   gridline: ["radar"],
   header: ["30-60-90", "summary-box"],
-  highlight: ["code-block"],
   "icon-badge": ["callout-box", "message-with-support"],
-  "icon-with-text": ["icon-grid"],
-  "key-value-pair": ["contact"],
   kicker: ["question"],
   label: [
     "assumptions",
     "callout-box",
-    "customer-quote",
     "disclaimer",
     "hypothesis",
     "questions-and-answers",
@@ -60,8 +53,6 @@ export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
   "list-item": ["problem-and-solution", "quiz-question", "references", "takeaways", "the-ask"],
   "marker-number": ["quiz-question", "references"],
   node: ["sankey"],
-  "picture-mask": ["hero-picture"],
-  quote: ["press-mentions"],
   "range-bar": [
     {
       block: "dot-plot",
@@ -90,10 +81,9 @@ export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
     "waterfall",
   ],
   "status-mark": ["hypothesis"],
-  tag: ["persona", "recommendation", "themes"],
+  tag: ["recommendation", "themes"],
   "threshold-label": ["target-against-actual"],
   tick: ["survival-curve"],
-  tile: ["figure-panels", "icon-grid", "picture-grid", "team-grid"],
   "time-axis": ["fan-chart", "survival-curve"],
   "titled-box": ["callout-box", "situation-complication-resolution"],
   "value-label": ["pictogram", "pie", "sankey", "waffle"],

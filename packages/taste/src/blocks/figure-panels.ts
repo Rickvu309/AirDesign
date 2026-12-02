@@ -95,31 +95,33 @@ export const figurePanels = defineBlock({
           padding: flat,
         },
       },
-      children: shown.map(({ image, letter, key }, at) => ({
-        type: "frame",
-        name: `Panel: ${key}`,
-        props: {
-          cell: cellOf(at),
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "column",
-            gap: "{space.100}",
-            padding: at < columns ? flat : { ...flat, t: "{space.200}" },
-            align: "top-left",
-          },
-        },
-        children: [
-          kit.part("marker-number", { name: "Panel letter", letter, size: "large" }),
-          kit.part(
-            "picture-mask",
-            { name: "Panel picture", picture: image, fit: "fit" },
-            {
-              box: panelBox,
-              sizing: { w: "fixed", h: "fixed" },
+      children: shown.map(({ image, letter, key }, at) =>
+        kit.part(
+          "tile",
+          { name: `Panel: ${key}`, surface: "clear" },
+          {
+            cell: cellOf(at),
+            sizing: { w: "fill", h: "hug" },
+            layout: {
+              mode: "column",
+              gap: "{space.100}",
+              padding: at < columns ? flat : { ...flat, t: "{space.200}" },
+              align: "top-left",
             },
-          ),
-        ],
-      })),
+            children: [
+              kit.part("marker-number", { name: "Panel letter", letter, size: "large" }),
+              kit.part(
+                "picture-mask",
+                { name: "Panel picture", picture: image, fit: "fit" },
+                {
+                  box: panelBox,
+                  sizing: { w: "fixed", h: "fixed" },
+                },
+              ),
+            ],
+          },
+        ),
+      ),
     }
     const caption: LayoutFrame = {
       type: "frame",

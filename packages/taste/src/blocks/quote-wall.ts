@@ -3,6 +3,7 @@ import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceLine } from "./source-line.js"
 
 export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
 
@@ -48,6 +49,7 @@ function card(kit: Kit, voice: Voice, key: string, at: number, columns: number):
     person: voice.person,
     role: voice.role,
     size: "small",
+    attribution: "label",
   })
   return kit.part(
     "card",
@@ -116,7 +118,6 @@ export const quoteWall = defineBlock({
     const columns = voices.length === quoteWallRules.square ? 2 : quoteWallRules.columns
     const rows = Math.ceil(voices.length / columns)
     const keys = keysOf(voices.map(({ person, role }) => person || role))
-    const said = source.trim().replace(/^sources?:\s*/i, "")
     return {
       type: "frame",
       name: "Quote wall",
@@ -142,9 +143,7 @@ export const quoteWall = defineBlock({
           },
           children: voices.map((voice, at) => card(kit, voice, keys[at]!, at, columns)),
         },
-        ...(said === ""
-          ? []
-          : [kit.part("label", { name: "Source", text: `Source: ${said}`, size: "caption", emphasis: "muted" })]),
+        ...sourceLine(kit, source),
       ],
     }
   },

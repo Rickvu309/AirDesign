@@ -174,8 +174,9 @@ export const documentExcerpt = defineBlock({
         },
         ...(withPage
           ? excerpts.map(({ name }) =>
-              kit.part("leader-line", {
+              kit.part("callout", {
                 name: `${name} leader`,
+                treatment: "anchored",
                 from: `${name} outline`,
                 to: `${name} enlargement`,
                 fromSite: "r",

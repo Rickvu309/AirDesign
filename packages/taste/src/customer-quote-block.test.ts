@@ -45,13 +45,22 @@ describe("the customer quote", () => {
         expect(drawn({}, id, format, least).problems).toEqual([])
       })
 
-  it("names the company as a wordmark above the words, attributes the person below them, and draws no photo frame without a picture", () => {
+  it("attributes the person, role and company directly below the quote", () => {
     const { layers } = drawn({})
-    expect(chars(layers.get("Company name"))).toBe("Northwind")
-    expect(chars(layers.get("Quote by"))).toBe("Maya Chen\nFinance Director")
-    expect(layers.get("Company")!.resolved.box.y).toBeLessThan(layers.get("Quote")!.resolved.box.y)
+    expect(chars(layers.get("Quote by"))).toBe("Maya Chen\nFinance Director, Northwind")
+    expect(layers.get("Quote by")!.resolved.box.y).toBeGreaterThan(layers.get("Quote words")!.resolved.box.y)
+    expect(layers.has("Company")).toBe(false)
     expect(layers.has("Photo")).toBe(false)
     expect(layers.has("Voice")).toBe(false)
+    expect(layers.has("Title")).toBe(false)
+  })
+
+  it("draws an optional claim above the quote", () => {
+    const title = "The finance team closes the month in four days"
+    const { layers, problems } = drawn({ title })
+    expect(problems).toEqual([])
+    expect(chars(layers.get("Title"))).toBe(title)
+    expect(layers.get("Title")!.resolved.box.y).toBeLessThan(layers.get("Quote")!.resolved.box.y)
   })
 
   it("puts a given photo in a circle beside the words, and a given logo in the company's place", () => {
@@ -62,6 +71,7 @@ describe("the customer quote", () => {
     expect(doom.propOf(face.stored, "fills")?.[0]).toMatchObject({ kind: "image", asset: photo })
     expect(face.resolved.box.x).toBeLessThan(layers.get("Quote")!.resolved.box.x)
     expect(doom.propOf(layers.get("Company mark")!.stored, "fills")?.[0]).toMatchObject({ asset: mark })
+    expect(chars(layers.get("Quote by"))).toBe("Maya Chen\nFinance Director, Northwind")
     expect(layers.has("Company name")).toBe(false)
   })
 

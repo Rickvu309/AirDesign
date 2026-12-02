@@ -1,0 +1,192 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:0c1ec61961f856df7aaca11d45dab6c740bc014e029d6f8eb602b1edb79404fb",
+  "checklist": "sha256:3a305796f241016d2f180104292d2d096233278f4c6c049ea3b3e520bd100252",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Recents shows populated deck tiles, the editor has a Hamburg slide selected, and the presenter shows the finished port slide."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The three browser frames keep horizontal top edges and vertical sides."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "Recents, editor and presenter occupy matching desktop browser frames."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each frame spans roughly y=280 to y=629, about 349 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The same pale gray chrome, three window dots and rounded address field top all three screens."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each frame has a short action label aligned below its left edge."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Find the deck, Edit the slides and Present the deck read left to right."
+      }
+    },
+    "consulting": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The visible Recents browser, editor with thumbnails and notes, and full presentation have specific populated content."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three window fronts face the reader with parallel edges."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three desktop windows share the same width and align at top and bottom."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window runs from about y=280 to y=622, over 340 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three windows repeat a square-edged browser frame with gray controls and a white address field."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Find, edit and present each have a caption below the window, flush left."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The left Recents view leads to the center editing workspace and then to the right presentation."
+      }
+    },
+    "editorial": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Deck tiles, editing controls and the finished Altenwerder slide populate the three AirDesign views."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The cream browser bars and frame sides stay horizontal and vertical, respectively."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three views sit in equal desktop browser rectangles."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "The frames span about 346 px from their top line to their bottom line."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three use the same cream, square-cornered browser shell with gray dots."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each screen has its own action caption at the same left-aligned position below the frame."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Finding the deck is on the left, editing is in the middle, and presenting is on the right."
+      }
+    },
+    "midnight": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The light Recents and AirDesign editor show populated deck views, and the third window shows the finished port presentation."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three rounded windows are upright and seen square-on."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three dark desktop frames have the same width and height."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "The dark frames extend about 347 px vertically."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Each screen has matching rounded navy chrome and the same three controls."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "White step captions sit directly under the left edge of each window."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The populated Recents view precedes the editor and the presentation in left-to-right order."
+      }
+    },
+    "neutral": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The windows show a Recents list with decks, a working editor with filmstrip and Aira, and a rendered Hamburg deck slide."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The browser bars and screenshot content have no visible rotation or perspective skew."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three rounded desktop windows match in both dimensions."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "All three windows are approximately 349 px high."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The rounded light-gray browser shell and window-control placement repeat across the row."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "A short, left-aligned step name appears in the same spot under each browser frame."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The three captions progress from Find through Edit to Present across the slide."
+      }
+    },
+    "technical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Recents includes deck titles, the editor includes the selected ship-to-gate slide, and the presenter shows the Altenwerder title slide."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The side edges of all three blue-gray frames run vertically and their tops run horizontally."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three desktop screenshots are framed at matching widths and heights."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each frame is roughly 351 px tall, including its browser bar."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The common small-radius frames share the same blue-gray browser bar and three gray dots."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Find the deck, Edit the slides and Present the deck sit immediately below their respective frames."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The screenshots read as deck selection, slide editing and presentation from left to right."
+      }
+    }
+  }
+}

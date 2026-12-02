@@ -5,5 +5,6 @@
   "part.avatar.ring": "{stroke.heavy}",
   "part.avatar.size.badge": "{sizing.icon.small}",
   "part.avatar.figure.inset": "{space.125}",
-  "part.avatar.figure.radius": "{radius.full}"
+  "part.avatar.figure.radius": "{radius.full}",
+  "part.avatar.portrait.stroke": "{part.picture-mask.weight}"
 }

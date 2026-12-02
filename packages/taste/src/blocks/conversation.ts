@@ -1,5 +1,6 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock, type Laid } from "./define-block.js"
+import { sourceLine } from "./source-line.js"
 import { none } from "./table.js"
 
 const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
@@ -82,7 +83,7 @@ export const conversation = defineBlock({
           },
           children: [
             kit.part("header", { name: "Title", text: title, size: "small", lastWords: "together" }),
-            kit.part("label", { name: "Source", text: source, size: "caption", emphasis: "muted" }),
+            ...sourceLine(kit, source),
           ],
         },
         {

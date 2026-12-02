@@ -1,5 +1,6 @@
 import { aspect, BlockPropertyError, filled, picture, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
+import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const quoteRules = counts({ mostWords: 43 })
@@ -16,10 +17,11 @@ export const customerQuote = defineBlock({
   need: "show",
   purpose: "Let a customer make the point in their own words, with their name, role and company.",
   guidance:
-    "Cut the words to the sentence that makes the point, at most 30 words, with an ellipsis (…) for any gap. Give person, role and company; for an interview quote without a name, give the role and the kind of organisation in role and leave person and company empty. Give picture only for a real photo of the person quoted, and logo only for the company's own logo with logoRatio its width over its height. One block holds one voice.",
+    "Use title for the claim the quote supports if the slide title does not already state it. Cut the words to the sentence that makes the point, at most 30 words, with an ellipsis (…) for any gap. Give person, role and company; for an interview quote without a name, give the role and the kind of organisation in role and leave person and company empty. Give picture only for a real photo of the person quoted, and logo only for the company's own logo with logoRatio its width over its height. One block holds one voice.",
   layout: "sequence",
   minimum: { w: "{sizing.customerQuote.minimum.w}" },
   props: {
+    title: text("", titleMeaning),
     words: filled(
       "We cut the month-end close from nine days to four, and nobody works the weekend any more.",
       "one person's words on one line; a block holds one voice, so several quotes go in a quote wall",
@@ -32,7 +34,7 @@ export const customerQuote = defineBlock({
     logoRatio: aspect(3),
   },
   variants: [],
-  build: ({ words, person, role, company, picture, logo, logoRatio }, kit) => {
+  build: ({ title, words, person, role, company, picture, logo, logoRatio }, kit) => {
     if (severalQuotes.test(words.trim()))
       refuse(
         "words",
@@ -50,8 +52,8 @@ export const customerQuote = defineBlock({
     const firm = company.trim()
     if (logo !== "" && (!named || firm === ""))
       refuse("logo", "a logo needs the person quoted and their company. Give person and company, or leave logo empty.")
-    const said = named || firm === "" ? role.trim() : [role.trim(), firm].filter((part) => part !== "").join(", ")
-    const quote = kit.part("quote", { name: "Quote", words, person, role: said, size: "large" })
+    const byline = [role.trim(), firm].filter((part) => part !== "").join(", ")
+    const quote = kit.part("quote", { name: "Quote", words, person, role: byline, size: "large", attribution: "label" })
     const voice: Child =
       picture === ""
         ? quote
@@ -64,7 +66,6 @@ export const customerQuote = defineBlock({
             },
             children: [kit.part("avatar", { name: "Photo", person, picture, size: "large" }), quote],
           }
-    const brand = named && firm !== ""
     return {
       type: "frame",
       name: "Customer quote",
@@ -74,7 +75,8 @@ export const customerQuote = defineBlock({
         layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
       },
       children: [
-        ...(brand
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+        ...(logo !== ""
           ? [
               kit.part("logo", {
                 name: "Company",

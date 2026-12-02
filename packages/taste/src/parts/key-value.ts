@@ -10,7 +10,7 @@ export const keyValue = definePart({
     name: text("Pair"),
     key: filled("Founded"),
     value: text("2019"),
-    treatment: choice(["field", "identifier"], "field"),
+    treatment: choice(["field", "identifier", "contact-value"], "field"),
     emphasis,
   },
   variants: emphases,
@@ -21,6 +21,7 @@ export const keyValue = definePart({
     values: { default: "text", emphasised: "accent1", muted: "text2" },
   },
   build: ({ name, key, value, emphasis, treatment }, { style, identifier, keys, values }) => {
+    if (treatment === "contact-value") return textLayer({ name, text: value, emphasis }, { style: identifier })
     if (treatment === "identifier")
       return textLayer({ name, text: value ? `${key}  **${value}**` : key, emphasis }, { style: identifier })
     if (!filled("").accepts(value))

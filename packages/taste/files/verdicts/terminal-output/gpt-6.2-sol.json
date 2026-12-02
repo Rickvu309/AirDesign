@@ -1,6 +1,6 @@
 {
   "block": "terminal-output",
-  "definition": "sha256:e80b1d69b2aed9901c0fc39a76c37596693746d249899a564c4a6276cf4cd7b8",
+  "definition": "sha256:0de23691052431019af62bafa32edb3b9977b7bed29c7d95d37a7e1f195c0512",
   "checklist": "sha256:eec31565460d8c5d381e69db0f67be96059f10eacbbcb368e534bcfb8547d72a",
   "judge": {
     "vendor": "openai",
@@ -11,565 +11,565 @@
     "clinical": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "The df command sits in a short gray panel above a separate results panel and an introductory sentence."
+        "evidence": "The command has its own short panel, and an introductory sentence precedes the separate output panel."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "The single input line begins with $ directly before df."
+        "answer": "n/a",
+        "evidence": "There is one command in its own panel and it already starts with a dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The command precedes the example output, and the instruction to check Use% follows it."
+        "evidence": "Command, FILESYSTEM_TYPE explanation, output and the Use% check appear in that order."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The row mounted at / gives the reader a Use% of 90% to check."
+        "evidence": "The root row shows 90% under Use%, and the note directs the reader to check it."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "Three monospaced periods occupy their own line below the column headers."
+        "evidence": "A line of three individually spaced periods appears between the output header and /dev/sda1."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The entire df invocation fits on one line."
+        "answer": "n/a",
+        "evidence": "The df command fits on one line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "The option uses the literal fields source,pcent,target and takes no replacement value."
+        "evidence": "FILESYSTEM_TYPE is in uppercase and the line immediately below the command explains what to substitute."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The terminal transcript has a visible root-filesystem title and contains no statistical chart."
+        "answer": "n/a",
+        "evidence": "The heading introduces shell output with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states 90% full, as shown on the / row of the transcript."
+        "answer": "n/a",
+        "evidence": "The 90% finding is shown in terminal text with no chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The transcript headline is six words long."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears around the command output."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The root filesystem and its 90% usage appear together in the headline."
+        "answer": "n/a",
+        "evidence": "The root filesystem headline heads a CLI example without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line below the command introduces shell output, with no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The slide has shell example instructions and no statistical chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows shell input and output rather than a C4 diagram."
+        "answer": "n/a",
+        "evidence": "The df example contains no C4 architecture diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline describes local filesystem usage, with no financial exhibit."
+        "answer": "n/a",
+        "evidence": "Disk usage is shown in a terminal example without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large title is dark navy on near-white."
+        "evidence": "The large dark navy title has strong contrast against white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Filesystem, Use% and Mounted on are positioned above the corresponding output columns."
+        "evidence": "Filesystem, Use% and Mounted on align above their corresponding output columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The closing instruction repeats the exact Use% header and refers to the row mounted at /."
+        "evidence": "The check sentence uses the exact output label Use% and repeats mounted at for the mount location."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The terminal column labels read horizontally."
+        "answer": "n/a",
+        "evidence": "The labels are terminal column headers, with no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The output lists filesystem names and paths, with no long chart categories."
+        "answer": "n/a",
+        "evidence": "The body contains filesystem paths with no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The display contains aligned text columns and no horizontal bars."
+        "answer": "n/a",
+        "evidence": "Usage is shown as text percentages and there are no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are shell output, with no UK government chart categories."
+        "answer": "n/a",
+        "evidence": "The slide shows Linux terminal output, with no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The note repeats the native Use% column and the title spells out its meaning as 90% full."
+        "answer": "n/a",
+        "evidence": "The output panel reproduces command text and does not contain a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The output labels are dark navy against the pale blue-gray panel."
+        "evidence": "Dark monospace header text is plainly legible on the pale gray output fill."
       }
     },
     "consulting": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "The short df strip and the larger output box are separated by a sentence introducing the results."
+        "evidence": "The short gray command panel is separate from the larger output panel, which has a lead-in."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "The only command starts with a bare $ prompt."
+        "answer": "n/a",
+        "evidence": "The single df command has its own panel and begins with a dollar sign."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The df line comes first in the example, the table follows, and the check instruction sits below it."
+        "evidence": "The command is followed by the substitution instruction, sample output and the final check."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The output includes /dev/sda1 at 90% with / as its mount point."
+        "evidence": "The output includes /dev/sda1 mounted at / and its 90% value."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "A line containing only ... separates the heading row and the first listed filesystem."
+        "evidence": "The output gap immediately below the headers is marked with a standalone three-period row."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The command and its complete output-field option occupy one line."
+        "answer": "n/a",
+        "evidence": "The full command stays on one line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "The shown df options already specify the three fields to print."
+        "evidence": "The all-caps FILESYSTEM_TYPE is explained below, with squashfs as an example."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A serif root-filesystem headline sits above the terminal transcript, which has no chart."
+        "answer": "n/a",
+        "evidence": "The serif title heads text output rather than a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's 90% figure matches the only row mounted at /."
+        "answer": "n/a",
+        "evidence": "The 90% value comes from a command response with no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The root-filesystem headline contains six words."
+        "answer": "n/a",
+        "evidence": "The disk-usage display has no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the root filesystem and immediately supplies its usage."
+        "answer": "n/a",
+        "evidence": "The headline precedes a terminal example and no ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The only lead-in introduces the df output, with no statistical chart subtitle."
+        "answer": "n/a",
+        "evidence": "The sentence after the command explains a placeholder and no statistical chart is present."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "A filesystem listing fills the exhibit rather than a C4 view."
+        "answer": "n/a",
+        "evidence": "The terminal panels contain no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Use% measures disk space here, with no financial exhibit to title."
+        "answer": "n/a",
+        "evidence": "The slide concerns filesystem capacity without an IBCS report."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif headline is rendered on white."
+        "evidence": "The large near-black serif heading reads clearly on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Use% sits atop the percent column and Mounted on sits atop the paths."
+        "evidence": "The three header fields line up over filesystem names, percentages and mount paths."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The instruction uses Use% and mounted, matching the displayed headings."
+        "evidence": "The note repeats Use% verbatim to point to the column the reader should check."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All three output headings run left to right."
+        "answer": "n/a",
+        "evidence": "The text names terminal columns and there is no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The displayed strings are devices, numeric values and mount paths, with no chart categories."
+        "answer": "n/a",
+        "evidence": "The fields hold native filesystem text with no chart category labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The percentages are monospaced values and have no bars beside them."
+        "answer": "n/a",
+        "evidence": "Percentages are printed numerically and no bar marks appear."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The column headings come from df output rather than a government chart."
+        "answer": "n/a",
+        "evidence": "The command output is not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Use% is the df header referred to in the note, with root usage stated plainly in the title."
+        "answer": "n/a",
+        "evidence": "The exhibit reproduces a shell session with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark terminal headings and values have a pale gray background."
+        "evidence": "Dark column headings remain clear on the light gray output block."
       }
     },
     "editorial": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "Two rectangular beige panels hold the input and output separately, with the output lead-in between them."
+        "evidence": "Two separate beige blocks hold the command and output with explanatory lines between them."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "A dollar sign appears before df on the sole command line."
+        "answer": "n/a",
+        "evidence": "Only one typed command appears in its own block, led by a dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The command strip leads to the introduced output, then to the direction to check the / row."
+        "evidence": "The command precedes the replacement note and sample output, with the check instruction last."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The root row shows 90% beside / for direct comparison with the headline."
+        "evidence": "The percentage to check is 90% in the line mounted at /."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "The gap is printed as three individual dots on a line by themselves."
+        "evidence": "Three monospace periods occupy their own line before the first visible filesystem row."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The source,pcent,target argument ends on the same line as df."
+        "answer": "n/a",
+        "evidence": "The top beige block holds a single-line df command."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "The command specifies literal output fields, with no reader substitution indicated."
+        "evidence": "The uppercase FILESYSTEM_TYPE is explained just below the panel, with squashfs supplied as an example."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The serif title names the root filesystem above a text transcript, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "The heading introduces command-line output and no statistical chart is drawn."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the root usage shown by the 90% result at /."
+        "answer": "n/a",
+        "evidence": "The finding is borne out by terminal text without a chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is a single six-word statement."
+        "answer": "n/a",
+        "evidence": "The two beige terminal panels contain no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase identifies the root filesystem and the rest of the title gives its usage."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a CLI example without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "A sentence introducing command output is the only secondary heading-like text."
+        "answer": "n/a",
+        "evidence": "The supporting lines explain a command and output, with no statistical subtitle or chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide consists of command and result panels, with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The text panels show a shell command without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The displayed measure is filesystem capacity used, with no financial reporting subject."
+        "answer": "n/a",
+        "evidence": "Filesystem usage is shown without IBCS financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title is set on light cream."
+        "evidence": "Large dark serif text stands clearly on warm off-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The monospaced header offsets match the positions of devices, percentages and mounts."
+        "evidence": "The header labels sit immediately above the source names, percentage values and paths they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note points to Use% using the same spelling as the output column."
+        "evidence": "Use% is named exactly the same way in the output header and the instruction below it."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Each column heading is typeset horizontally."
+        "answer": "n/a",
+        "evidence": "The labels are terminal output headers rather than chart labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The terminal listing shows device and mount strings, with no chart categories."
+        "answer": "n/a",
+        "evidence": "Filesystem and mount path values are CLI fields without chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Usage is represented by text percentages, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars accompany the numeric Use% values."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels belong to a shell results table, with no UK government chart."
+        "answer": "n/a",
+        "evidence": "The labels belong to df output without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The note names the literal Use% header and the title characterizes that percentage as fullness."
+        "answer": "n/a",
+        "evidence": "There is literal terminal output, with no technical figure labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black monospaced labels stand out from the warmer beige panel."
+        "evidence": "Dark monospace headers stand out against the pale beige panel."
       }
     },
     "midnight": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "The two rounded navy panels separate df input from the filesystem results, with a lead-in between them."
+        "evidence": "The single command has a dark rounded strip and the output has a separate panel after its introduction."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "The lone input line starts with $ and has no path prefix."
+        "answer": "n/a",
+        "evidence": "The input is an isolated single command with a dollar sign before df."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The input appears above the output lead-in and panel, with the Use% instruction at the bottom."
+        "evidence": "The upper strip shows the command, then the prose explains the replacement, followed by the output and check."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The line for /dev/sda1 supplies the checkable pair 90% and /."
+        "evidence": "The output shows 90% for the root row and the final line tells the reader to check it."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "A standalone ... appears just below the terminal headings."
+        "evidence": "The gap is marked by three separated white periods on a line of their own."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The entire command is visible on the upper panel's only line."
+        "answer": "n/a",
+        "evidence": "No command text wraps past the single line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "The command uses source,pcent,target literally and shows no value to fill in."
+        "evidence": "The uppercase placeholder is followed by a separate replacement sentence that names squashfs."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The dark slide has a bright root-filesystem headline above command output, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "The white headline labels a shell output example without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's 90% matches the bright percentage on the / row."
+        "answer": "n/a",
+        "evidence": "The disk usage number is shown in plain terminal rows and there is no chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title above the prompt is six words."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart in the dark terminal exhibit."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title names the root filesystem and gives its 90% usage in the first line."
+        "answer": "n/a",
+        "evidence": "The heading introduces a shell command without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue-gray intermediate sentence is an output introduction, with no statistical chart subtitle."
+        "answer": "n/a",
+        "evidence": "Explanatory lines refer to the command and there is no statistical chart subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The contents are a shell command and text results, with no C4 scope to name."
+        "answer": "n/a",
+        "evidence": "There are two text panels and no system architecture diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible exhibit is local storage usage and has no financial unit or scenario."
+        "answer": "n/a",
+        "evidence": "Root filesystem capacity is shown without an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large near-white title sits on very dark navy."
+        "evidence": "The large white root-filesystem headline is prominent on deep navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The terminal headings line up with the devices, percentages and paths underneath."
+        "evidence": "White column labels sit directly above device names, percentages and mount points."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The line below the listing echoes Use% and Mounted on in its instruction."
+        "evidence": "The final white sentence repeats Use% exactly and points to the mounted-at row."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The bright output labels share a horizontal baseline."
+        "answer": "n/a",
+        "evidence": "The white column labels belong to terminal output with no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The mount paths are terminal data, with no long chart categories."
+        "answer": "n/a",
+        "evidence": "Mount paths are textual output fields without chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The Use% figures appear in a text column without bars."
+        "answer": "n/a",
+        "evidence": "The dark output panel contains no horizontal data bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The panel shows df output rather than a UK government chart."
+        "answer": "n/a",
+        "evidence": "The terminal example contains no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Use% repeats in the instruction and corresponds to the title's percent-full wording."
+        "answer": "n/a",
+        "evidence": "The slide shows literal CLI fields with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white terminal text contrasts with the navy panel, and the lead-in is light blue-gray on darker navy."
+        "evidence": "White monospace column labels contrast strongly with the navy fill."
       }
     },
     "neutral": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "The command has its own rounded gray strip above a separate rounded output panel."
+        "evidence": "The input is in its own rounded strip and the larger output is introduced separately."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "The command strip begins with $ df, with no directory in the prompt."
+        "answer": "n/a",
+        "evidence": "There is only one input line in a separate panel, beginning with a dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The flow is command, introduced listing, then the instruction for reading it."
+        "evidence": "The df line comes first, then the placeholder explanation, sample output and Use% check note."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The note identifies the / row where a reader can verify 90%."
+        "evidence": "The root entry provides the 90% value the note asks the reader to check."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "Three periods on a dedicated line mark the gap above /dev/sda1."
+        "evidence": "A line with only three separated periods follows the output header."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The df command is fully contained in one line of the upper strip."
+        "answer": "n/a",
+        "evidence": "The complete df command appears on one line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "All three output columns are named in the command without any fill-in fields."
+        "evidence": "The top strip uses FILESYSTEM_TYPE and the next line explains the intended substitution."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline sits above the command/results example, which contains no statistical chart."
+        "answer": "n/a",
+        "evidence": "The heading introduces terminal output without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title describes 90% fullness, the number printed for the root mount."
+        "answer": "n/a",
+        "evidence": "The value in the headline is backed by sample output, with no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold filesystem title runs to six words."
+        "answer": "n/a",
+        "evidence": "The rounded output panel is not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The filesystem subject and its value are visible before the command."
+        "answer": "n/a",
+        "evidence": "The title labels a command example without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The output lead-in introduces the listing and no subtitle describes a statistical chart."
+        "answer": "n/a",
+        "evidence": "The exhibit shows command instructions without a statistical chart or subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There are shell panels and no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The two text blocks contain no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline identifies root disk usage, with no financial exhibit."
+        "answer": "n/a",
+        "evidence": "The filesystem example includes no IBCS financial report."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title text stands on near-white."
+        "evidence": "The large near-black title stands out against white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels are directly above the devices, percent values and mount paths they describe."
+        "evidence": "Filesystem, Use% and Mounted on sit above their matching groups of values."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The closing sentence uses exactly the Use% wording shown in the column heading."
+        "evidence": "The prose below the rounded panel uses the same Use% wording as the output header."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The output headings are all horizontal."
+        "answer": "n/a",
+        "evidence": "The visible labels belong to terminal columns and there is no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The listing uses paths and filesystem identifiers, with no chart category names."
+        "answer": "n/a",
+        "evidence": "There are literal device names and paths, with no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars in the gray output panel."
+        "answer": "n/a",
+        "evidence": "There are no bar marks beside the filesystem rows."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The monospace headings are terminal fields, with no UK government chart."
+        "answer": "n/a",
+        "evidence": "The command output is shown without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The displayed Use% label is reused by name below the output and described as fullness in the title."
+        "answer": "n/a",
+        "evidence": "The slide reproduces CLI output rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark headers and results contrast against light gray."
+        "evidence": "Dark output headers contrast clearly with the very light gray panel."
       }
     },
     "technical": {
       "terminal-output-input-output": {
         "answer": "yes",
-        "evidence": "A pale blue command strip ends before the output introduction and a separate lower panel."
+        "evidence": "The blue-gray command strip and output block are distinct, with an output lead-in between them."
       },
       "terminal-output-prompt": {
-        "answer": "yes",
-        "evidence": "The line begins with a simple dollar prompt followed by df."
+        "answer": "n/a",
+        "evidence": "The one command sits alone and already begins with the dollar prompt."
       },
       "terminal-output-order": {
         "answer": "yes",
-        "evidence": "The output and the instruction to inspect Use% both follow the command in reading order."
+        "evidence": "The command and placeholder explanation precede the sample output, and the check follows it."
       },
       "terminal-output-selective": {
         "answer": "yes",
-        "evidence": "The listing contains the root mount's 90% value, and the note specifies which row to check."
+        "evidence": "The sample gives 90% for /dev/sda1 mounted at /, the specific row the reader is asked to check."
       },
       "terminal-output-omission": {
         "answer": "yes",
-        "evidence": "The line between headers and /dev/sda1 consists of ... alone."
+        "evidence": "Three individual periods mark the omitted lines directly below the column headings."
       },
       "terminal-output-continuations": {
-        "answer": "yes",
-        "evidence": "The blue-gray command panel holds a single complete df line."
+        "answer": "n/a",
+        "evidence": "The df command with both options is a single line."
       },
       "terminal-output-placeholders": {
         "answer": "yes",
-        "evidence": "The command supplies its full --output argument without a variable for the reader."
+        "evidence": "FILESYSTEM_TYPE is marked in uppercase and the next line explains the value to substitute."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title names root fullness above a transcript, with no statistical chart."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a terminal example, without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The 90% headline value can be found in the output line whose mount point is /."
+        "answer": "n/a",
+        "evidence": "The terminal output supports the 90% statement and no finding-led chart is shown."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The root-filesystem title takes six words."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears in the command and output layout."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Root filesystem usage is stated immediately in the heading."
+        "answer": "n/a",
+        "evidence": "The title is for a text output sample without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The sentence above the table introduces command output, with no chart subtitle."
+        "answer": "n/a",
+        "evidence": "The lines after the title are command documentation, with no statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows literal shell output, with no system architecture diagram."
+        "answer": "n/a",
+        "evidence": "The technical subject is disk usage and there is no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subject is disk occupancy and the slide has no IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "The display shows filesystem usage rather than an IBCS reporting exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is deep navy on a near-white blue-gray canvas."
+        "evidence": "The dark navy headline is clearly visible on the near-white cool canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Use% heads the numbers and Mounted on heads / and the other mount paths."
+        "evidence": "The column headers align with filesystem names, percentage values and mount locations."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The note repeats Use% and refers to the mount point shown under Mounted on."
+        "evidence": "The check instruction below the block names Use% exactly as the terminal header does."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Terminal labels read on one horizontal row."
+        "answer": "n/a",
+        "evidence": "The labels name columns of CLI text and no chart is present."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Rows represent filesystems and mount points without chart categories."
+        "answer": "n/a",
+        "evidence": "No chart categories are represented by the output rows."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The listing encodes usage with numbers alone."
+        "answer": "n/a",
+        "evidence": "Numeric disk usage appears without horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The terminal labels are part of command output, with no government chart categories."
+        "answer": "n/a",
+        "evidence": "The terminal output has no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The title gives plain percent-full language and the note explicitly names the Use% column."
+        "answer": "n/a",
+        "evidence": "The exhibit reproduces a command and its text output, with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy column labels and numbers are legible against the pale blue-gray panel."
+        "evidence": "The dark monospace labels read clearly against the pale blue-gray output block."
       }
     }
   }

@@ -1,5 +1,4 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { markPart } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { solidPoint } from "./point.js"
 import { textLayer } from "./text-layer.js"
@@ -7,11 +6,12 @@ import { textLayer } from "./text-layer.js"
 export const highlight = definePart({
   name: "highlight",
   group: "annotation",
-  tier: "compound",
+  tier: "simple",
+  holds: true,
   props: {
     name: text("Highlight"),
     treatment: choice(["area", "point"], "area"),
-    look: choice(["fill", "ring", "signal", "critical-task", "finding"], "fill"),
+    look: choice(["fill", "ring", "signal", "critical-task", "finding", "code-line"], "fill"),
     round: choice(["all", "top", "bottom", "none"], "all"),
     task: text(""),
     taskId: text(""),
@@ -35,13 +35,17 @@ export const highlight = definePart({
     finding: { regular: "body2", small: "caption" },
     nodeTint: "{part.highlight.nodeTint}",
     nodeWeight: "{part.highlight.nodeWeight}",
+    codeLine: "accent1",
   },
   build: (
     { name, look, round, task, taskId, duration, text, size, treatment },
-    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding, point },
+    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding, point, codeLine },
+    children,
     kit,
   ) => {
-    if (treatment === "point") return markPart(solidPoint(name, point))
+    if (treatment === "point") return solidPoint(name, point)
+    if (look === "code-line")
+      return { type: "frame", name, props: { fills: [{ kind: "solid", color: { var: codeLine } }] }, children }
     if (look === "signal")
       return kit.part(
         "point",
@@ -69,12 +73,13 @@ export const highlight = definePart({
       }
     }
     if (look === "finding")
-      return markPart(
-        textLayer({ name, text, emphasis: "default" }, { style: finding[size], bold: true, lastWordsTogether: true }),
+      return textLayer(
+        { name, text, emphasis: "default" },
+        { style: finding[size], bold: true, lastWordsTogether: true },
       )
     const top = round === "all" || round === "top" ? radius : 0
     const bottom = round === "all" || round === "bottom" ? radius : 0
-    return markPart({
+    return {
       type: "shape",
       name,
       props: {
@@ -85,6 +90,6 @@ export const highlight = definePart({
         strokes: look === "ring" ? [{ kind: "solid", color: { var: ring } }] : [],
         stroke: { weight, align: "inside", dash: "solid" },
       },
-    })
+    }
   },
 })

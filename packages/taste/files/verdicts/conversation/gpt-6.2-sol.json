@@ -1,527 +1,671 @@
 {
   "block": "conversation",
-  "definition": "sha256:81b80af27e660394205671e8a84915742a686946b1dcb8ab0f85976371901706",
-  "checklist": "sha256:5506530ebbb41f7fd13732af178bfd686472f1d45021c959f077f9711d874f0e",
+  "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
+  "checklist": "sha256:ec96de9a57fb1c4ab19d32e61d8b8ab54255fb32d5f3171351c397078855e280",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Each of the four bubbles starts with Driver or Dispatch, including the two adjacent Dispatch bubbles."
+        "evidence": "Each bubble starts with a bold Driver or Dispatch label."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "From top to bottom the driver asks for a bay, Dispatch gives Bay 7 and then directions, and the driver acknowledges."
+        "evidence": "The bay problem precedes the bay change, ramp direction and acknowledgment."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "A blue outline singles out the Dispatch turn that assigns Bay 7 while the booking still shows Bay 4."
+        "evidence": "The blue outline surrounds only the Bay 7 reply."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "Checks the slot board is on its own muted line inside double parentheses."
+        "evidence": "The slot-board action uses double parentheses and a muted separate line."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "Illustrative dispatch call appears just under the headline."
+        "evidence": "The AirDesign credit explicitly says fictional dispatch call."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Bay changes come by phone heads a conversation with no statistical chart."
+        "answer": "n/a",
+        "evidence": "The bay-change title heads a dialogue, with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title describes the illustrated call and there is no finding-led statistical chart."
+        "answer": "n/a",
+        "evidence": "Dialogue illustrates the headline without a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart headline is used."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart in the transcript."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The dispatch transcript contains no ONS chart title."
+        "answer": "n/a",
+        "evidence": "The heading introduces a phone exchange with no ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The second line identifies the illustrated call, with no statistical chart subtitle present."
+        "answer": "n/a",
+        "evidence": "The secondary line credits fiction and no statistical chart is shown."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The four speech bubbles do not form a C4 diagram."
+        "answer": "n/a",
+        "evidence": "The four turns form a call without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The call is about dock bays and shows no financial exhibit."
+        "answer": "n/a",
+        "evidence": "The heading describes loading bays and no IBCS reporting exhibit appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and blue-gray provenance line contrast with the nearly white slide."
+        "evidence": "The bold dark-blue headline stands out on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credit labels a fictional call without an Urban Institute-style chart or table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "AirDesign labels the call fictional, with no underlying dataset, publication, survey or analysis to identify."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The credited call appears without a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The credit labels the conversation and there is no ONS chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no standalone ONS chart for the AirDesign credit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate source text reads clearly on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold speaker role is the first line within each turn."
+        "evidence": "Each role label is above the words in its own bubble."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Driver and Dispatch are consistent plain labels for the two sides of the dispatch call."
+        "evidence": "Dispatch uses the same ordinary word as the fictional dispatch call credit."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no chart labels on this transcript."
+        "answer": "n/a",
+        "evidence": "The labels identify speakers and there is no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The role labels are short and the slide has no plotted categories."
+        "answer": "n/a",
+        "evidence": "The two roles are speech labels with no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The shaded text containers are speech bubbles and the slide has no horizontal bar chart."
+        "answer": "n/a",
+        "evidence": "The rectangles contain speech and no horizontal bars are plotted."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart is shown."
+        "answer": "n/a",
+        "evidence": "No UK government chart accompanies the call."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Driver and Dispatch are spelled out and there is no technical figure."
+        "answer": "n/a",
+        "evidence": "The phone transcript contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The speaker labels use dark bold type against pale gray bubble fills."
+        "evidence": "The dark role names are distinct on pale gray."
       }
     },
     "consulting": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Driver and Dispatch each appear twice, once at the top of every respective bubble."
+        "evidence": "The four gray boxes say Driver, Dispatch, Dispatch and Driver."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "The vertical stack moves from the driver's question to two Dispatch replies and then the driver's response."
+        "evidence": "The question comes first, then both Dispatch replies, then the driver's response."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "Only the first Dispatch reply, which reveals the booking mismatch, has a vivid blue border."
+        "evidence": "A bright blue border marks the Bay 7 correction alone."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The slot-board check is enclosed in double parentheses and shown in muted type below the spoken line."
+        "evidence": "The slot-board action is separately set in double parentheses."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "The subheading explicitly reads Illustrative dispatch call."
+        "evidence": "The gray line calls the exchange an AirDesign fictional dispatch call."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title introduces dialogue and no statistical chart appears."
+        "answer": "n/a",
+        "evidence": "The bold title heads a conversation without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The call is presented as an illustration without a statistical chart."
+        "answer": "n/a",
+        "evidence": "The title describes an illustrated phone call with no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart in the exhibit."
+        "answer": "n/a",
+        "evidence": "No ONS chart is shown in the four gray bubbles."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline belongs to a conversation, with no ONS chart title to evaluate."
+        "answer": "n/a",
+        "evidence": "This is a transcript title without an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Illustrative dispatch call labels the excerpt and there is no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The line below the title credits the dialogue and no statistical chart appears."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 model is present among the four turns."
+        "answer": "n/a",
+        "evidence": "Speech turns appear with no C4 architecture diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The dialogue contains no financial reporting title or data."
+        "answer": "n/a",
+        "evidence": "The example is an operational dispatch with no IBCS report."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black title and gray subtitle are clearly distinct from white."
+        "evidence": "The very dark bold title is conspicuous on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The illustrated dialogue has no Urban Institute-style chart or data table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "The AirDesign source identifies a fictional scenario without an underlying research source."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The fictional call has no UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The source accompanies dialogue and no ONS chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no standalone ONS chart in the credited exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray credit has clear contrast on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each role appears inside the bubble it labels, directly above the speaker's words."
+        "evidence": "Both right-hand bubbles are independently labelled Dispatch above their words."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Driver and Dispatch plainly identify the roles heard in the illustrated call."
+        "evidence": "The credit calls it a dispatch call and the replies are labelled Dispatch."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The slide has no chart axis or series labels."
+        "answer": "n/a",
+        "evidence": "The role headings belong to bubbles with no chart labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names appear."
+        "answer": "n/a",
+        "evidence": "The short participant labels have no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The gray boxes contain dialogue turns, with no horizontal bars being labelled."
+        "answer": "n/a",
+        "evidence": "No horizontal data bars appear beside the roles."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There is no UK government statistical chart on the slide."
+        "answer": "n/a",
+        "evidence": "The exchange has no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The speaker identifiers contain no newly shortened terms."
+        "answer": "n/a",
+        "evidence": "The labels are in a conversation without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark names are strongly separated from light gray bubble backgrounds."
+        "evidence": "Bold near-black roles read clearly on light gray."
       }
     },
     "editorial": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "The four beige boxes each identify the speaker in bold as Driver or Dispatch."
+        "evidence": "Every beige turn carries its own bold Driver or Dispatch heading."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "The occupied bay question is above both Dispatch instructions, and the driver's acknowledgment is at the bottom."
+        "evidence": "Bay 4, Bay 7, east ramp and the driver's acknowledgment read downward."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "The rust outline marks only the first Dispatch turn where the new bay and old booking are stated together."
+        "evidence": "A rust outline singles out the Bay 7 reply from the three plain boxes."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The slot board action is set below the spoken line in double parentheses and muted text."
+        "evidence": "The brown line ((Checks the slot board)) marks the action separately."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "Illustrative dispatch call is visible between the title and first turn."
+        "evidence": "The AirDesign line above the transcript explicitly says fictional dispatch call."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The visible headline introduces a dialogue block without a statistical chart."
+        "answer": "n/a",
+        "evidence": "The heading introduces speech without a statistics chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "A dispatch exchange illustrates the headline without a plotted finding."
+        "answer": "n/a",
+        "evidence": "The phone exchange is the exhibit and no finding-led chart appears."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart appears in the beige exhibit."
+        "answer": "n/a",
+        "evidence": "The four beige turns contain no ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The only headline belongs to the call and there is no ONS title."
+        "answer": "n/a",
+        "evidence": "The heading leads into dialogue without an ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The only subtitle names an illustrative exchange and there is no statistical chart."
+        "answer": "n/a",
+        "evidence": "The secondary text credits fiction, without a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no C4 architecture diagram beneath the headline."
+        "answer": "n/a",
+        "evidence": "The slide is a call transcript without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title refers to bay changes and no financial exhibit appears."
+        "answer": "n/a",
+        "evidence": "The topic is loading-bay changes without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is near black and the subtitle is dark brown-gray on warm off-white."
+        "evidence": "The bold dark title contrasts against the warm near-white canvas."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credit serves a fictional exchange without an Urban Institute-style data chart or table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "The AirDesign credit describes an invented call and no underlying study or publication."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The illustrative call has no UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The credit belongs to a transcript and no ONS chart is present."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no standalone ONS chart above or below the credit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown credit stands out on the ivory slide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The role labels are placed inside their own rectangular turns."
+        "evidence": "The Driver and Dispatch labels each sit in their own turn."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Simple role names match the driver seeking directions and the dispatch reply giving them."
+        "evidence": "The role heading Dispatch matches the source description of the call."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "There is no chart label in the exchange."
+        "answer": "n/a",
+        "evidence": "The only headers inside the boxes are speaker roles, with no chart labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The exhibit has participants and no categories on a chart."
+        "answer": "n/a",
+        "evidence": "The roles are dialogue labels with no chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bar chart labels among the dialogue boxes."
+        "answer": "n/a",
+        "evidence": "No horizontal bar marks occur in the beige panels."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government category chart is present."
+        "answer": "n/a",
+        "evidence": "The speaker labels belong to fiction without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All speaker labels and the call caption are written in full words."
+        "answer": "n/a",
+        "evidence": "The call contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark speaker labels are prominent against the cream-tan boxes."
+        "evidence": "Black role labels are distinct on light tan."
       }
     },
     "midnight": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Each navy bubble begins with a bold white Driver or Dispatch role, including the second Dispatch bubble."
+        "evidence": "Each navy turn starts with a bold white Driver or Dispatch label."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "The two Dispatch turns sit one below the other between the opening driver question and the closing driver turn."
+        "evidence": "The driver asks, two Dispatch replies follow, and the driver answers at the bottom."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "A light blue outline marks the reply about Bay 7 and the old booking while the other bubbles have plain fills."
+        "evidence": "Only the reply assigning Bay 7 has a bright blue outline."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "Double parentheses and blue-gray type distinguish Checks the slot board from the dialogue."
+        "evidence": "The muted slot-board note is separated from speech with double parentheses."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "Illustrative dispatch call appears in blue-gray below the headline."
+        "evidence": "The source calls this an AirDesign fictional dispatch call."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The white headline labels an exchange and no statistical chart is visible."
+        "answer": "n/a",
+        "evidence": "The white headline heads a phone exchange with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit shows a call instead of plotted statistics."
+        "answer": "n/a",
+        "evidence": "The body is dialogue and no finding-led chart is shown."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart headline on the dark slide."
+        "answer": "n/a",
+        "evidence": "The dark dialogue stack has no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title appears in the dialogue exhibit."
+        "answer": "n/a",
+        "evidence": "The conversation heading does not title an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The gray-blue subtitle gives the call's provenance and there is no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The secondary line identifies fiction and no statistical chart appears."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There are no C4 system or component boxes on the slide."
+        "answer": "n/a",
+        "evidence": "The layout shows dialogue without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial reporting measure or title appears."
+        "answer": "n/a",
+        "evidence": "The bay allocation scenario contains no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title text and the lighter blue-gray subtitle stand out against deep navy."
+        "evidence": "The white bold heading has strong contrast on deep navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide credits fictional dialogue without an Urban Institute-style chart or table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "The line identifies fiction and makes no claim to an underlying dataset, survey, analysis or publication."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The AirDesign call has no UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The credit serves the call and no ONS-style chart appears."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no ONS standalone chart on the dark slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The credit is light blue-gray against the very dark navy canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The role line appears inside the start of every individual message."
+        "evidence": "Both Dispatch headings sit in the right-offset bubbles above their individual replies."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Driver and Dispatch use the ordinary vocabulary of the scenario named in the subtitle."
+        "evidence": "Dispatch matches the ordinary wording of the source description."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart text is displayed on the dark slide."
+        "answer": "n/a",
+        "evidence": "The role names are dialogue labels with no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The text names speakers and has no chart categories."
+        "answer": "n/a",
+        "evidence": "The speech roles do not represent chart categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four rounded rectangles contain turns and no bar series is present."
+        "answer": "n/a",
+        "evidence": "The navy panels hold speech with no plotted bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart appears."
+        "answer": "n/a",
+        "evidence": "The fictional call contains no UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The role labels use complete words and the exhibit has no technical figure."
+        "answer": "n/a",
+        "evidence": "The role-labelled transcript contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The speaker labels are white on dark blue bubble fills."
+        "evidence": "White role headings stand out on the dark blue bubbles."
       }
     },
     "neutral": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "All four light gray bubbles have their own bold role line, including the consecutive Dispatch turns."
+        "evidence": "All four rounded turns start with a bold role label."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "The eye reads occupied bay, new assignment, directions, and driver acknowledgment in vertical order."
+        "evidence": "The bay problem, consecutive Dispatch replies and the driver's closing response are stacked in order."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "The rounded blue border marks the turn that says the booking still shows Bay 4, and no other turn has a border."
+        "evidence": "The rounded blue border marks just the Bay 7 reply."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The action is written as ((Checks the slot board)) on a separate muted line."
+        "evidence": "((Checks the slot board)) is set apart in double parentheses and gray."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "The subtitle above the first bubble labels the call illustrative."
+        "evidence": "The AirDesign credit names the scene a fictional dispatch call."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The headline identifies the call's subject and the slide has no statistical chart."
+        "answer": "n/a",
+        "evidence": "The title heads rounded dialogue boxes with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title is followed by dialogue without a general-audience finding-led chart."
+        "answer": "n/a",
+        "evidence": "The claim is illustrated by a call without a finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The transcript displays no ONS chart headline."
+        "answer": "n/a",
+        "evidence": "The rounded transcript contains no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart under the title about bay changes."
+        "answer": "n/a",
+        "evidence": "The title introduces an exchange and there is no ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The small line provides provenance for the dialogue and no statistical chart subtitle appears."
+        "answer": "n/a",
+        "evidence": "The line below the heading is a fiction credit and there is no statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The conversational boxes are not connected system components and no C4 diagram appears."
+        "answer": "n/a",
+        "evidence": "Four speech bubbles appear without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No period, financial unit or IBCS exhibit is visible."
+        "answer": "n/a",
+        "evidence": "The illustrated bay change has no IBCS finance content."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and darker gray subtitle sit on white."
+        "evidence": "The near-black heading is clear against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The credited fiction is shown without an Urban Institute-style chart or data table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "The line credits AirDesign's fiction without any underlying research or publication source."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The AirDesign credit accompanies a fictional call without a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The scene has a fiction credit and no ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The dialogue is the credited exhibit and there is no standalone ONS chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-gray credit is plainly readable on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Driver or Dispatch appears at the top of the bubble belonging to that role."
+        "evidence": "Each rounded bubble groups one role heading with its own speech."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The role labels use familiar words that fit the dispatch call and its dialogue."
+        "evidence": "Dispatch repeats the term in the note identifying the fictional call."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels appear in the rounded boxes."
+        "answer": "n/a",
+        "evidence": "The visible labels belong to speakers with no chart."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No plotted category names appear."
+        "answer": "n/a",
+        "evidence": "No chart category names appear in the exchange."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The offsets separate speakers and there is no horizontal bar series."
+        "answer": "n/a",
+        "evidence": "The rounded containers hold text and no horizontal data bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The slide shows no UK government chart categories."
+        "answer": "n/a",
+        "evidence": "Driver and Dispatch are roles in a fictional call without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The call caption and turn labels spell out all their words."
+        "answer": "n/a",
+        "evidence": "The exhibit shows dialogue without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black role lines are clearly separated from the cool gray bubbles."
+        "evidence": "Dark role labels are clear on the pale gray bubbles."
       }
     },
     "technical": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Each pale blue turn begins with Driver or Dispatch in bold, including the second Dispatch reply."
+        "evidence": "Driver heads the outer two turns and each middle turn has its own Dispatch label."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "The driver's question is first, the two Dispatch turns follow, and On my way appears last."
+        "evidence": "The two Dispatch replies stay consecutive between the driver's problem and acknowledgment."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "A dark blue line outlines only the message assigning Bay 7 while the booking still shows Bay 4."
+        "evidence": "The dark blue border picks out only the Bay 7 response."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The described check is in double parentheses on its own blue-gray line."
+        "evidence": "The slot-board action is separately set in muted text and double parentheses."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "The line under the heading reads Illustrative dispatch call."
+        "evidence": "The line credits AirDesign and explicitly calls the exchange fictional."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The title introduces the transcript and no statistical chart appears."
+        "answer": "n/a",
+        "evidence": "The heading belongs to dialogue with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no general-audience chart following the call headline."
+        "answer": "n/a",
+        "evidence": "Speech illustrates the bay-change heading and there is no finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart title is present."
+        "answer": "n/a",
+        "evidence": "The transcript has no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title is over a conversation and no ONS chart is displayed."
+        "answer": "n/a",
+        "evidence": "The heading serves a fictional call without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the nature of the call in a block without a statistical chart."
+        "answer": "n/a",
+        "evidence": "The second line identifies an invented call and no statistical exhibit appears."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no C4 diagram in the exhibit."
+        "answer": "n/a",
+        "evidence": "The panels are speaker turns without C4 diagram notation."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The image contains no financial exhibit."
+        "answer": "n/a",
+        "evidence": "The operational dialogue lacks an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and blue-gray subtitle stand out against the very pale background."
+        "evidence": "The bold navy title stands out on the cool near-white canvas."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The fictional exchange has no Urban Institute-style chart or data table."
+      },
+      "source-line-specific": {
+        "answer": "n/a",
+        "evidence": "The line describes AirDesign's own fictional dialogue without an underlying dataset or publication to cite."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The fictional-call credit appears without a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The line credits the dialogue and no ONS chart is displayed."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no standalone ONS chart on the call slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark desaturated blue source text remains clear on the light canvas."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The role labels sit right above the associated words inside each box."
+        "evidence": "Each bold role label sits at the top of the bubble holding that speaker's words."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Driver and Dispatch are clear names for the two roles in the call."
+        "evidence": "The label Dispatch uses the same term as the source description."
       },
       "label-horizontal": {
-        "answer": "yes",
-        "evidence": "There are no labels for a chart on the slide."
+        "answer": "n/a",
+        "evidence": "There are speaker roles and no chart labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No axis or long chart category is present."
+        "answer": "n/a",
+        "evidence": "No chart categories appear in the dialogue."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The rectangular shapes hold turns and there are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "The staggered boxes hold only conversation, with no data bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart appears in the scene."
+        "answer": "n/a",
+        "evidence": "The AirDesign speaker headings accompany fiction without a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The visible speaker labels use full role names without initialisms."
+        "answer": "n/a",
+        "evidence": "The slide shows a transcript without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy role labels contrast clearly with the pale blue boxes."
+        "evidence": "The bold navy roles have clear contrast on pale blue-gray."
       }
     }
   }

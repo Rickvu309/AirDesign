@@ -1,719 +1,911 @@
 {
   "block": "persona",
   "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
-  "checklist": "sha256:300fbfeda3b21c8971f075a0faa3b31e10e71936ab950a5c76efbe7243b68b88",
+  "checklist": "sha256:a79a4b2d8ef06af1a2f32d7473cce920d13cf2088add3176934fee2d309ae96d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "Mara Ortiz is named beside one portrait and a Warehouse dispatcher role line."
+        "evidence": "One illustrative profile gives Mara Ortiz a name, circular portrait and warehouse dispatcher role."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "The opening sentence says she uses the dock scheduler every shift as part of her job."
+        "evidence": "The introduction says she uses the dock scheduler on every shift as part of her job."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "She needs to see free bays and reroute drivers before arrival, and currently has to look for a bay by radio."
+        "evidence": "The profile names free-bay visibility, pre-arrival reassignment, radio lookup and duplicate team updates."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The profile gives the work role, shift use, bay assignment goals and communication friction."
+        "evidence": "The written detail stays with her job, frequency of use, concrete dispatch goals and process friction."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "Illustrative persona appears above Mara Ortiz."
+        "evidence": "Illustrative persona identifies the profile as an example above the name."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "Warehouse dispatcher sits directly below the name, and Goals and Frustrations head their respective bullets."
+        "evidence": "The category label uses just two words, Illustrative persona."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "Goals heads the desired outcomes and Frustrations heads the dispatch problems in ordinary language."
+        "evidence": "Illustrative persona is fully visible on one line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The card contains no chart labels."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Illustrative persona identifies the profile's provenance and there is no status tag."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart category in the profile."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "No GOV.UK-style status tag appears in the card."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The profile contains no horizontal bars."
+        "evidence": "Illustrative persona explains the category in words above Mara's name."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a dispatcher profile with no UK government chart."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is a single plain provenance label without a group of Carbon-style tags."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The role, headings and list text use full words."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tags appear."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The muted blue-gray illustrative label and dark role text stand out on the pale gray panel."
+        "evidence": "Dark slate provenance text sits on a pale blue-gray card."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The name heads a profile with no statistical chart."
+        "answer": "n/a",
+        "evidence": "A named user profile is shown without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The block presents work goals and frustrations without plotted findings."
+        "answer": "n/a",
+        "evidence": "The exhibit describes a dispatcher without plotting data."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart headline on the card."
+        "answer": "n/a",
+        "evidence": "The persona heading does not title an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading names a person in a profile, with no ONS chart title."
+        "answer": "n/a",
+        "evidence": "Mara Ortiz heads a profile without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The role line belongs to a profile with no statistical chart subtitle."
+        "answer": "n/a",
+        "evidence": "Warehouse dispatcher is a role line in a persona, with no statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No system diagram is shown."
+        "answer": "n/a",
+        "evidence": "The card has no C4 diagram or software architecture content."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial exhibit is shown."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit appears in the user profile."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Mara Ortiz and the bold list headings are dark against a light blue-gray fill."
+        "evidence": "The large dark name and bold dispatcher role sit on a very pale panel."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The job label belongs to Mara, and Goals and Frustrations introduce the appropriate items."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The introduction uses Mara for the same person named Mara Ortiz at the top."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The dispatcher card contains no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The profile has no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Goals and Frustrations are bullet lists without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart in the exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The image is an illustrative persona with no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark role and section labels sit on the light blue-gray panel."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "See and Send begin the goals, while Finding and Relaying begin the frustrations."
+        "evidence": "The goals begin See and Send, and the frustrations begin Finding and Relaying."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The numbered-step rule has no sequence or ranking to apply to in either list."
+        "answer": "n/a",
+        "evidence": "Neither the goals nor the frustrations are presented as a ranked or ordered procedure."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A round bullet precedes each goal and each frustration."
+        "evidence": "Both pairs of independent entries use round bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Goals introduces the first pair and Frustrations introduces the second pair."
+        "evidence": "Goals and Frustrations appear immediately above their lists in bold."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each of the four bullets contains a single short phrase."
+        "answer": "n/a",
+        "evidence": "The bullet lists are part of a persona and do not use GOV.UK guidance styling."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets end in free, arrival, radio and teams without trailing punctuation."
+        "evidence": "The four entries finish at free, arrival, radio and teams without trailing punctuation or conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All four entries use the same dot marker."
+        "answer": "n/a",
+        "evidence": "The entries start with standard bullet dots, with no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The bullet copy and markers are dark on the pale card."
+        "evidence": "The dark bullet text contrasts strongly with the pale panel."
       }
     },
     "consulting": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "One round portrait accompanies the name Mara Ortiz and the role Warehouse dispatcher."
+        "evidence": "The card portrays one illustrative warehouse dispatcher, Mara Ortiz, with a photo and role."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "The line below the role says the scheduler is used on every shift as part of her job."
+        "evidence": "The sentence below Warehouse dispatcher explicitly ties use on every shift to her job."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "Free-bay visibility, notifying drivers before arrival and relaying a change to two teams are specific needs."
+        "evidence": "The goals concern open loading bays and notifying drivers, and the frustrations name radio checks and two-team relay work."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The text stays on dispatch duties, scheduler use and the problems of bay changes."
+        "evidence": "The prose and bullets focus on dispatch tasks and needs that affect scheduler design."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "The first line of the profile says Illustrative persona."
+        "evidence": "The gray heading above the name identifies the entire card as Illustrative persona."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "The illustrative label sits over the named profile and the section labels sit above the relevant entries."
+        "evidence": "The profile category is stated in two words."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "Warehouse dispatcher, Goals and Frustrations use ordinary wording consistent with the dispatch scenario."
+        "evidence": "The gray provenance label is unbroken on one line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart is present to supply rotated labels."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The gray text describes the kind of persona and there is no status tag."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The card contains profile headings and no chart categories."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The gray provenance line is not a GOV.UK-style status tag."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "There are no bars beside the text."
+        "evidence": "The meaning is spelled out as Illustrative persona on the same gray fill as the profile."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The serif name is part of a profile, and no UK government chart appears."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The single category line has no Carbon-style tag peers."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels and descriptions contain no shortened technical terms."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status label in the card."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The dark role and heading labels and gray illustrative label remain distinct on light gray."
+        "evidence": "The gray provenance label has a much lighter gray background."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The card introduces Mara Ortiz, with no statistical chart to title."
+        "answer": "n/a",
+        "evidence": "The slide presents an illustrative profile without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The exhibit is a persona card and presents no chart finding."
+        "answer": "n/a",
+        "evidence": "The name heads a user profile rather than a statistical exhibit."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart title is displayed."
+        "answer": "n/a",
+        "evidence": "The serif name is the persona header and no ONS chart is present."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The serif name heads a persona, with no ONS-style chart in view."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart beneath the name."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Warehouse dispatcher is the person's role line, and no statistical subtitle appears."
+        "answer": "n/a",
+        "evidence": "The role line provides user context without a statistical chart or subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There are no system components or connections to give C4 scope."
+        "answer": "n/a",
+        "evidence": "The portrait and lists do not form a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The text describes dispatch work without financial reporting."
+        "answer": "n/a",
+        "evidence": "The card includes no IBCS financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The serif name and bold section headings are near black on light gray."
+        "evidence": "The large navy serif name and dark role line sit on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dispatcher label is beneath the name and both list headings sit over their bullets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The profile text calls the dispatcher Mara, consistent with the Mara Ortiz heading."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The profile contains no chart annotation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The four entries are bullets without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The persona is outside the UK government chart scope."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure or figure labels appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy section headings and role label stand out from the gray card."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The goals open with simple verbs and the frustrations open with matching -ing forms."
+        "evidence": "Both goal bullets start with base verbs, and both frustration bullets start with gerunds."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Neither pair is framed as steps or a ranking."
+        "answer": "n/a",
+        "evidence": "The two groups describe needs and friction without a stated rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The two independent goals and two frustrations all use dot bullets."
+        "evidence": "The entries under each heading have conventional unordered bullet dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Bold Goals and Frustrations precede the two lists."
+        "evidence": "The headings Goals and Frustrations directly introduce their respective pairs."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one short statement or phrase."
+        "answer": "n/a",
+        "evidence": "The lists belong to a consulting-style profile rather than GOV.UK-style content."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All four lines end on content words."
+        "evidence": "Each bullet ends with its final word and has no hanging punctuation or conjunction."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same small round dot marks every entry."
+        "answer": "n/a",
+        "evidence": "The dark dots are list bullets without individual icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Both sets of bullets use dark ink on the light gray card."
+        "evidence": "All four navy bullet lines have a pale gray background."
       }
     },
     "editorial": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "The beige card shows one portrait with Mara Ortiz and her warehouse dispatcher role."
+        "evidence": "One named warehouse dispatcher, Mara Ortiz, is pictured in the cream illustrative persona card."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "The introductory text ties use of the dock scheduler to every work shift."
+        "evidence": "The card says Mara uses the scheduler every shift as part of her job."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "The lists name bay availability, pre-arrival changes, radio searches and duplicated notifications."
+        "evidence": "The bullets specify bay visibility, pre-arrival driver messages, radio lookups and relaying updates to two teams."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The card gives job context and operational needs without personal backstory."
+        "evidence": "Apart from identity, the content sticks to how she uses the scheduler and specific work needs."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "Illustrative persona is printed immediately above the name."
+        "evidence": "Illustrative persona appears immediately before the name and applies to the whole profile."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "The label above Mara applies to the card, and each bold section heading introduces its own pair of entries."
+        "evidence": "Illustrative persona is a concise two-word category label."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "The Goals and Frustrations headings match the plain-language outcomes and problems listed below them."
+        "evidence": "The brown-gray label above the name stays on one line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The horizontal text belongs to a profile without a chart."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The provenance line identifies an example profile and no status tag is shown."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category axis or category names appear."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The cream card does not show a GOV.UK-style status tag."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The panel contains bullets and no horizontal bars."
+        "evidence": "The words Illustrative persona explicitly identify the profile as illustrative."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No UK government chart categories appear on the beige card."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is only one text label and no Carbon tag group."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Warehouse dispatcher and all other labels are written out."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The profile contains no recurring status tag."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray illustrative line and dark section labels are distinct against beige."
+        "evidence": "The dark warm-gray provenance text contrasts with the cream card."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "Mara Ortiz titles the profile, which contains no statistical chart."
+        "answer": "n/a",
+        "evidence": "The cream card shows a person and project needs, with no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The serif title names the persona and there is no finding-led chart."
+        "answer": "n/a",
+        "evidence": "The profile name and portrait do not present a chart finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart on the slide."
+        "answer": "n/a",
+        "evidence": "The headed exhibit is a persona rather than an ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The only display heading is the persona name rather than a chart title."
+        "answer": "n/a",
+        "evidence": "The named profile has no ONS-style chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The role line is the only text directly beneath the name before the profile begins."
+        "answer": "n/a",
+        "evidence": "The name and dispatcher role describe a persona without chart statistics."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The picture and text form a profile with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The exhibit has no architecture drawing."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial measure or reporting exhibit appears."
+        "answer": "n/a",
+        "evidence": "The profile notes a warehouse role and shows no IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black display text and dark bold subheads stand out on beige."
+        "evidence": "The large dark name and bold role have a warm light backdrop."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Warehouse dispatcher follows Mara's name, and the list labels each sit over their own entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The prose opens with Mara, using the same given name as the profile label."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The persona block has no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The lists describe a person's needs and are not chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart appears under the persona name."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure appears with the profile."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Goals and Frustrations labels have high contrast on the cream panel."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "See and Send pair as verbs, and Finding and Relaying pair as gerunds."
+        "evidence": "See and Send share a base verb form, while Finding and Relaying share an -ing form within their list."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The two groups list needs and problems without a stated priority or sequence."
+        "answer": "n/a",
+        "evidence": "The headings introduce sets of needs and pain points without ranking."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each unranked entry starts with a dark round dot."
+        "evidence": "A round bullet introduces each item in both unordered lists."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Goals and Frustrations each appear on their own line immediately before the bullets."
+        "evidence": "Goals and Frustrations visibly lead into the two groups."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each dot introduces one phrase, with no multi-sentence item."
+        "answer": "n/a",
+        "evidence": "The cream persona lists are not presented in GOV.UK style."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The list lines end without punctuation or conjunctions."
+        "evidence": "Each entry ends cleanly without a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All the entries have identical round markers."
+        "answer": "n/a",
+        "evidence": "Identical round bullets serve as list markers and there is no icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark list copy is clearly distinct from the warm pale background."
+        "evidence": "Near-black list text is drawn on the warm cream card."
       }
     },
     "midnight": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "The dark card pairs Mara Ortiz and Warehouse dispatcher with a single portrait."
+        "evidence": "The dark card shows one illustrative person, Mara Ortiz, with a portrait and warehouse dispatcher role."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "Mara uses the dock scheduler on every shift as part of her job."
+        "evidence": "The first sentence specifies both every shift and as part of her job."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "The goals specify free bays and notifying drivers before arrival, and the problems name radio use and repeat messages."
+        "evidence": "Open bays and advance messages are distinct goals, while radio searching and duplicate relays are named obstacles."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The written details cover work context, bay availability and dispatch communication."
+        "evidence": "The card limits the biography to dispatch work and the specific ways it shapes scheduler use."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "The gray-blue line above Mara's name reads Illustrative persona."
+        "evidence": "The light slate Illustrative persona line flags the profile as an example."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "The role line is attached to Mara's name and the bold headings sit directly above their bullets."
+        "evidence": "The profile category is expressed in two words."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "Goals and Frustrations name what the two groups of everyday dispatch phrases express."
+        "evidence": "Both words fit on one line above Mara Ortiz."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels are present in the dark card."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The only tag-like text identifies provenance rather than a status."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There are no plotted categories to abbreviate."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The dark persona has no GOV.UK-style status tag."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "No horizontal bar chart sits alongside the labels."
+        "evidence": "Illustrative persona identifies the category through explicit wording on the card."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The dark slide is a persona profile without a UK government chart."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "Only one provenance label is present, with no Carbon-style group."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The role and section headings are full words, with no figure abbreviations."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag repeats."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The pale gray-blue illustrative label and white role line are clearly separated from the navy fill."
+        "evidence": "The light blue-gray provenance text is distinct from the dark navy card."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The large white name heads a card containing no statistical chart."
+        "answer": "n/a",
+        "evidence": "The content is an illustrative user profile without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The content is a user description without a finding-led chart."
+        "answer": "n/a",
+        "evidence": "The white Mara Ortiz heading introduces a persona rather than a chart finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS chart headline appears on the navy card."
+        "answer": "n/a",
+        "evidence": "The name heads the dark persona block outside ONS chart scope."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart title to arrange by importance."
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart in the profile."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line under the title gives Mara's role and there is no statistical chart subtitle."
+        "answer": "n/a",
+        "evidence": "The subtitle gives Mara's job and no statistical chart is shown."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4-style diagram is present."
+        "answer": "n/a",
+        "evidence": "A person and two lists appear without C4 architecture notation."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial reporting content accompanies the profile."
+        "answer": "n/a",
+        "evidence": "No financial report or IBCS exhibit appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The name and bold section headings are white against a dark navy panel."
+        "evidence": "The name and role are bright white over a dark navy card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The role is directly attached to the name, and both white list labels sit above the entries they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The name in the heading is carried into the body as Mara."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The card has roles and list headings without chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The profile has no horizontal bars and associated labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a persona without a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No technical figure accompanies the text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The role, Goals and Frustrations are white on deep navy."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The two goals start with See and Send, and the frustrations with Finding and Relaying."
+        "evidence": "The two goals open with active base verbs and each frustration starts with a gerund."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The slide presents independent goals and problems without a rank or process."
+        "answer": "n/a",
+        "evidence": "There is no indication that either list is ranked or ordered."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each of the unordered goals and frustrations has a white bullet."
+        "evidence": "The four items use round white bullets in their respective groups."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Goals and Frustrations each stand above the two entries they introduce."
+        "evidence": "Bold Goals and Frustrations appear just above their pairs of entries."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet holds only one action or problem phrase."
+        "answer": "n/a",
+        "evidence": "The lists use a dark persona card treatment without a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+        "evidence": "The white bullet text ends in free, arrival, radio and teams with no trailing conjunction or punctuation."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The entries share the same white dot marker."
+        "answer": "n/a",
+        "evidence": "The slide uses conventional dots instead of an icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "White bullets and copy have strong contrast against navy."
+        "evidence": "White list text has strong contrast with the navy card."
       }
     },
     "neutral": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "Mara Ortiz appears by one circular portrait with Warehouse dispatcher below her name."
+        "evidence": "Mara Ortiz is the only persona and has a warehouse dispatcher role line and circular portrait."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "The profile explicitly says she uses the scheduler as part of her job on each shift."
+        "evidence": "Mara's introduction makes her shift-by-shift use an explicit job requirement."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "Seeing free bays and sending a new bay before arrival are specific goals, and radio searches and repeated updates are specific obstacles."
+        "evidence": "The goals and frustrations point to timely bay assignments, driver updates, radio searches and repeated communication."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The personal identifiers introduce a work profile focused on shift use and dispatch tasks."
+        "evidence": "Role, work context and the four operational needs make up the profile details."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "Illustrative persona labels the profile above the large name."
+        "evidence": "Illustrative persona appears before the name and qualifies the profile."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "The role sits directly beneath Mara Ortiz and the two section labels are placed at the start of their lists."
+        "evidence": "The category wording, Illustrative persona, is only two words."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "The headings use recognizable words for the desired actions and difficulties they introduce."
+        "evidence": "The provenance label fits on one line within the rounded card."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart text appears inside the rounded gray card."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The label says the profile is illustrative, and no separate status tag appears."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The headings organize a profile and there are no chart category names."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The label is plain profile text rather than a GOV.UK-style status tag."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "No bars appear next to any text."
+        "evidence": "The words expressly identify it as an illustrative persona without a colour cue."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "There are no UK government chart categories on this slide."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "There is no peer group of Carbon-style tags."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All section and role labels use complete words."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The single provenance label has no repeated status tag to compare."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The muted illustrative label and near-black section labels are visually distinct from the light gray fill."
+        "evidence": "The dark gray category label is readable on the pale gray card."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The name heads the card and there is no statistical chart."
+        "answer": "n/a",
+        "evidence": "A dispatcher profile appears without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide contains no general-audience chart to state a finding about."
+        "answer": "n/a",
+        "evidence": "The heading names a user persona and presents no statistical finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "No heading serves as an ONS chart headline."
+        "answer": "n/a",
+        "evidence": "The title belongs to a persona rather than an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The profile name appears in a block with no ONS chart."
+        "answer": "n/a",
+        "evidence": "The card contains no ONS chart under the profile heading."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line below Mara describes her job, and no statistical subtitle appears."
+        "answer": "n/a",
+        "evidence": "Warehouse dispatcher serves as a role line and there is no statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No system diagram is present within the card."
+        "answer": "n/a",
+        "evidence": "There is no C4 system or scope shown."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The card describes a user and has no financial exhibit title."
+        "answer": "n/a",
+        "evidence": "The exhibit is about a dispatcher's work without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Mara Ortiz, Goals and Frustrations appear in near-black on light gray."
+        "evidence": "The large black name and bold black role are on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The role sits below the named person, and the section labels clearly group their own bullets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The brief prose refers to Mara, preserving the name used in the header."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The rounded profile has no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The profile does not contain chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no bar chart beside the role or list labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart in the persona."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The profile has no technical figure with abbreviated labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark role and section labels stand out on the light gray card."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The goals use bare verbs while both frustrations use -ing openings."
+        "evidence": "The goals pair See with Send and the frustrations pair Finding with Relaying."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Neither list shows a sequence or rank that would require numbers."
+        "answer": "n/a",
+        "evidence": "The goals and frustrations are grouped by subject with no explicit rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The four entries are marked with round bullets."
+        "evidence": "Each entry starts with the same small round bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each pair of bullets follows its own bold heading."
+        "evidence": "Bold Goals and Frustrations lead directly into their own lists."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a single short phrase."
+        "answer": "n/a",
+        "evidence": "The lists appear in a persona card without GOV.UK styling."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The endings free, arrival, radio and teams have no attached punctuation or conjunction."
+        "evidence": "The bullets end on content words without commas, semicolons or trailing conjunctions."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All the list markers are identical dark dots."
+        "answer": "n/a",
+        "evidence": "The only item markers are standard round bullets."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark bullet text contrasts strongly with the cool pale background."
+        "evidence": "The near-black bullets and their text are on a pale gray panel."
       }
     },
     "technical": {
       "persona-01": {
         "answer": "yes",
-        "evidence": "The pale blue panel shows one person, Mara Ortiz, with a portrait and warehouse dispatcher role."
+        "evidence": "One named fictional user is shown as Mara Ortiz, warehouse dispatcher, with a circular portrait."
       },
       "persona-02": {
         "answer": "yes",
-        "evidence": "The opening copy says she uses the dock scheduler on every shift as part of her job."
+        "evidence": "The text explicitly says she uses the dock scheduler every shift as part of her job."
       },
       "persona-03": {
         "answer": "yes",
-        "evidence": "The card specifies the need to find an open bay and notify a driver before arrival, with radio searches and duplicate updates as pain points."
+        "evidence": "The needs distinguish open-bay lookup, notifying drivers before arrival and eliminating repetitive radio or team communication."
       },
       "persona-04": {
         "answer": "yes",
-        "evidence": "The details stay on the scheduler's workplace use, bay availability and relaying changes."
+        "evidence": "The role, usage frequency and four task-specific bullets make up the substantive profile."
       },
       "persona-05": {
         "answer": "yes",
-        "evidence": "Illustrative persona appears in blue-gray above the name."
+        "evidence": "The provenance label Illustrative persona sits immediately above Mara Ortiz."
       },
-      "label-identifies-target": {
+      "tag-short": {
         "answer": "yes",
-        "evidence": "Warehouse dispatcher sits next to the portrait under the name, and headings anchor the two bullet groups."
+        "evidence": "The provenance category takes only two words."
       },
-      "label-plain-terms": {
+      "tag-one-line": {
         "answer": "yes",
-        "evidence": "Goals and Frustrations are ordinary labels consistent with the listed actions and obstacles."
+        "evidence": "Illustrative persona renders in a single unbroken line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The card has no chart labels."
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The text describes the example's provenance and no status tag is displayed."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category text appears."
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The provenance label appears as plain text in a technical persona and no GOV.UK-style status tag is shown."
       },
-      "label-bar-category-alignment": {
+      "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The card has no horizontal bar marks."
+        "evidence": "The label says Illustrative persona directly without a status colour legend."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The pale blue profile has no UK government chart."
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "No group of Carbon-style tags appears with the provenance line."
       },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no technical initialisms or shortened category labels in view."
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There are no repeated status tags in the blue-gray profile."
       },
-      "label-contrast": {
+      "tag-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray caption and dark navy role label stand apart from the pale blue panel."
+        "evidence": "The label's slate letters appear against a much lighter blue-gray card."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The large name heads a persona card with no statistical plot."
+        "answer": "n/a",
+        "evidence": "The name is the heading of a dispatcher profile without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart or plotted main finding appears."
+        "answer": "n/a",
+        "evidence": "The exhibit describes an illustrative user rather than a statistical finding."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There is no ONS chart headline in the block."
+        "answer": "n/a",
+        "evidence": "The blue-gray profile contains no ONS chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style title appears alongside the profile content."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart appears under the name and job title."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The role line is a job title and the slide contains no statistical subtitle."
+        "answer": "n/a",
+        "evidence": "The secondary heading gives a role in a persona profile, with no statistical subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The image has a portrait but no C4 system diagram."
+        "answer": "n/a",
+        "evidence": "There is no C4 architecture diagram within the profile."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial reporting unit or exhibit appears."
+        "answer": "n/a",
+        "evidence": "The block gives operational goals for a dispatcher and no IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark blue name and section headings stand out on the pale blue panel."
+        "evidence": "The large name and dark bold role contrast against the pale blue-gray card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The warehouse dispatcher role follows the name, and both bold list labels introduce the bullets they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Mara in the job-context sentence repeats the given name from the profile label."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The technical style contains no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The person and her notes are not chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses bullets rather than a horizontal bar display."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is visible."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The profile has no technical figure or figure glossary."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The section headings and job label are near-black on pale blue-gray."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The paired goals begin See and Send; the frustrations begin Finding and Relaying."
+        "evidence": "The two goals use bare verb phrases and the two frustrations use parallel gerund phrases."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The lists state separate goals and concerns without ranking them or prescribing steps."
+        "answer": "n/a",
+        "evidence": "Neither pair is described as sequential or ranked."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round dots identify all four unranked entries."
+        "evidence": "Both independent pairs use small round bullet marks."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Goals precedes the first pair, and Frustrations precedes the next."
+        "evidence": "Goals and Frustrations appear as bold headings directly before their entries."
       },
       "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet contains one short phrase with no second sentence."
+        "answer": "n/a",
+        "evidence": "The bullet lists are within a technical persona card, not a GOV.UK-style exhibit."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each item ends with an ordinary word and no dangling punctuation."
+        "evidence": "No list entry trails off with a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "A matching dot appears to the left of each entry."
+        "answer": "n/a",
+        "evidence": "All listed entries use basic dot bullets, with no icon-led list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue bullet text and markers stand out on the light blue panel."
+        "evidence": "Dark navy bullets and copy contrast strongly with the pale blue-gray fill."
       }
     }
   }

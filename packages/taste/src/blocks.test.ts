@@ -174,6 +174,15 @@ describe("container parts", () => {
     expect(() => checkLayout(held)).not.toThrow()
   })
 
+  it.each([
+    { part: "picture-mask", frame: { treatment: "backdrop" }, shape: { treatment: "mask" } },
+    { part: "highlight", frame: { look: "code-line" }, shape: { look: "ring" } },
+  ])("keeps editable children in the frame treatment of $part", ({ part, frame, shape }) => {
+    const place = { layout: column, children: [label] }
+    expect(kit.part(part, frame, place)).toMatchObject({ type: "frame", props: { layout: column }, children: [label] })
+    expect(() => kit.part(part, shape, place)).toThrow(`sample: ${part} holds no content in this treatment`)
+  })
+
   it("places a simple part in its parent's layout beside the anchor the part sets for itself", () => {
     const value = kit.part("value-label", { text: "412" }, { plot: { x: 412, y: 0 } })
     expect(value.props).toMatchObject({ plot: { x: 412, y: 0, align: "center-left" } })

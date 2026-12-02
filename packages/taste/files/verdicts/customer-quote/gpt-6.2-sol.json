@@ -1,0 +1,288 @@
+{
+  "block": "customer-quote",
+  "definition": "sha256:4412b69b2803286067ccff5a2ea92f22556670f28c375b63c0ef4e5d64dcab3a",
+  "checklist": "sha256:4e66cee6d352850d78bf30ffdce352861d5f5e695e0f0918e0c7ed93f1e78dd7",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "The speaker credit names Christina Koch and gives her role as Artemis II mission specialist at NASA."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "One short sentence spans two lines and delivers the Orion-as-RV comparison."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "A named NASA astronaut calls Orion 'our RV' on deep space missions, supplying a crew member's perspective for the headline."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The astronaut at left is recognizable as Christina Koch in an orange flight suit, matching the speaker named below the quotation."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "The astronaut headshot at the left is cropped to a circle."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "The credit starts directly beneath the quotation at the same left edge in smaller type, with a bold name above a regular blue-gray role."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two-line Christina Koch credit identifies the only portrait and the speaker of the adjacent quotation."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The speaker's name and mission role appear only in the attribution, so there is no second label for the same person in the accompanying text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The narrow vertical line separates portrait and quote, and there are no horizontal bars or category labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against white, the headline, quote and name measure 14.42:1 and the blue-gray role line measures 6.37:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal heading, quote and speaker name measure 14.42:1 on white, and the smaller blue-gray role line measures 6.37:1."
+      }
+    },
+    "consulting": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "The credit explicitly names Christina Koch, her Artemis II mission role and NASA."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The large serif quote occupies two lines and makes one comparison between Orion and an RV."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "Koch's first-person description of Orion as 'our RV' supports the header's claim that astronauts treat the spacecraft as home."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The recognizable portrait of Koch in a flight suit matches the name credited under the serif quote."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "A circular mask surrounds the astronaut portrait to the left of the gray divider."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "The smaller credit lines align with the left edge just below the serif quotation, and the navy bold name stands out above the gray role."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Christina Koch credit below the quote clearly identifies who is speaking and who appears in the single adjacent headshot."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The prose speaks of astronauts collectively and Koch speaks in the first person, leaving the credit as the sole identification of Koch."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The gray stroke beside the quotation is a vertical divider and there are no horizontal bars with labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline, quote and name measure 17.37:1 on white, and the gray role measures 5.83:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy heading, serif quote and speaker name reach 17.37:1 on white, and the gray NASA attribution reaches 5.83:1."
+      }
+    },
+    "editorial": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "Beneath the quote, Christina Koch is identified as an Artemis II mission specialist with NASA."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The serif excerpt is a single sentence in two large lines, centered on the RV analogy."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "The attributed voice of an Artemis II mission specialist compares Orion to the crew's RV, giving the headline a firsthand illustration."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The close-up shows Koch's recognizable face and orange flight suit alongside the quotation attributed to her."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "The headshot is set in a round crop against the cream slide."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "The smaller credit is left-aligned beneath the quotation, with Christina Koch in bold dark type and the NASA role in regular brown-gray type."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold name and mission-role line attach to the single quote, and the nearby single portrait clearly belongs to the same speaker."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The name and role identify the speaker only in the credit, while the quotation and header offer no second term for Koch specifically."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The thin brown-gray divider is vertical and the layout contains no horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The cream backing gives 15.44:1 to the dark headline, quote and name and 5.98:1 to the brown-gray role."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading, serif quote and name measure 15.44:1 on cream, and the warm-gray role line measures 5.98:1."
+      }
+    },
+    "midnight": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "The white name reads Christina Koch and the next line states Artemis II mission specialist, NASA."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The two bright lines present a single short sentence about what Orion is like during deep space missions."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "Koch's comparison to 'our RV' offers an astronaut's own description of living in Orion, directly backing the home-in-space headline."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The dark-framed headshot shows the recognizable astronaut in a flight suit and the adjoining credit identifies her as Koch."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "The orange suit and dark portrait background follow a circular crop on the navy slide."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "A smaller bold white name sits immediately below the quote, with the role on the next line in muted blue-gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left-aligned white name beneath the quotation tells the reader whose words and portrait are shown."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The header and quotation supply the mission context but the speaker is identified only in the two-line credit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The light vertical divider separates the portrait and quote, with no horizontal bars or labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "On navy, the near-white headline, quote and name measure 16.71:1 and the muted blue-gray role measures 7.35:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The off-white heading, quote and name measure 16.71:1 against dark navy, and the blue-gray mission role measures 7.35:1."
+      }
+    },
+    "neutral": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "The credit gives the full name Christina Koch and spells out her Artemis II mission specialist role and NASA affiliation."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The large sans-serif quote fits in two lines and stays on one RV comparison."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "The NASA mission specialist's quoted description of Orion as 'our RV' supplies a crew member's view of the spacecraft as home."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The visible headshot is recognizable as Koch, whose name and NASA mission role sit next to it."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "The left-hand astronaut photograph has a circular silhouette."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "The credit begins directly below the large quote in smaller type, with a bold near-black name distinct from the regular gray role."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The sole attribution directly below the quotation leaves the single pictured speaker clearly identified as Christina Koch."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The heading refers to astronauts as a group and the quote says 'our', while the credit alone identifies the individual speaker."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The gray rule runs vertically beside the text and there are no horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline, quote and name measure 17.63:1 on white and the gray role line measures 5.96:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading, quote and name reach 17.63:1 on white, and the smaller slate-gray attribution reaches 5.96:1."
+      }
+    },
+    "technical": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "Christina Koch is explicitly named under the quotation and her mission specialist role includes NASA."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "A short two-line excerpt keeps the single RV analogy together in large sans-serif type."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "The slide backs the home-on-missions headline with a named NASA crew member's words about Orion as 'our RV'."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The photo shows Koch's recognizable face and orange flight suit beside the credit naming her."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "The portrait against the pale blue-gray background is visibly circular."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Below the quote, the smaller dark bold name and regular slate role share its left edge and are distinguished by weight and color."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role under the quote identify the speaker, paired with the only headshot to the left."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The role line specifies who is speaking and the other text has no separate label or name for the same person."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The only line beside the text is the vertical separator, and there are no horizontal bar labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the pale blue-gray backing, the dark headline, quote and name measure 15.91:1 and the slate role line measures 7.22:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy heading, quote and name measure 15.91:1 on pale blue, and the slate-blue mission role measures 7.22:1."
+      }
+    }
+  }
+}

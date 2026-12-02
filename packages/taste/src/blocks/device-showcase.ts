@@ -51,7 +51,7 @@ export const deviceShowcase = defineBlock({
         },
       )
     const labelOf = ({ label }: Screen, at: number): Child =>
-      kit.part("label", { name: `Screen: ${keys[at]!} label`, text: label }, { sizing: { w: "fill", h: "hug" } })
+      kit.part("caption", { name: `Screen: ${keys[at]!} label`, text: label, size: "body", ink: "inherit" })
     return {
       type: "frame",
       name: "Device showcase",

@@ -1,0 +1,384 @@
+{
+  "block": "card-grid",
+  "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
+  "checklist": "sha256:f909d714d3f13490a89539ce2e0d2a52d60e4eb080cede959d86b7e78e26b79c",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four gray-backed cards share top and bottom edges and equal widths."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card repeats a full-width photo, bold machine name and smaller line of copy."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card pairs one machine with its job, such as the crane lifting between ship and quay."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The photos show quay cranes, a yellow straddle carrier, a reach stacker lifting a container and a yellow yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photo rectangles are about 402 by 240 px."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Machine names are noun phrases and Lifts, Carries, Stacks and Pulls open similarly short descriptions."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The row follows the header's ship-to-gate movement from crane to tractor."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a grid of machine examples without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The ship-to-gate heading introduces photos and descriptions of machines."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The four equipment cards do not form an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "A machinery photo grid sits beneath the heading, with no ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The header stands alone above the cards without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts physical cargo-handling machinery, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No financial reporting exhibit accompanies the ship-to-gate heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black headline sits on white."
+      }
+    },
+    "consulting": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four pale-gray rectangles occupy equal-width columns from about y=354 to y=771."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "The bold name and regular description sit under a photo in all four gray cards."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "The straddle carrier card describes its move from quay to stack, and each other card sticks to its own machine."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The four photos show the red-and-blue quay crane, yellow carrier, blue reach stacker and yard tractor in title order."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The crops line up in a single 240 px-tall strip of equally wide images."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "The four titles name machines and the descriptions are short verb-led statements, each wrapping to two lines."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The ship-to-shore crane comes first, quay-to-stack carrier and stacking machine follow, and the gate tractor ends the row."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "There are four equipment examples and no statistical plot."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The heading describes a cargo process shown through photos rather than a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The layout is an equipment card grid, outside the ONS chart scope."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline appears over machine cards rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical chart or subtitle appears between the title and cards."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The photos depict port machines and carry no C4 architecture notation."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The display is an equipment walkthrough without financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large heavy navy title is set against white."
+      }
+    },
+    "editorial": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "All four cream cards start along the same photo edge and stop along the same bottom line."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "The same photo-first, bold-name and two-line description layout repeats across the cream cards."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "The reach stacker panel covers one machine and its stacking function, as do the other cards for theirs."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The quay crane, straddle carrier, extended-boom reach stacker and yellow yard tractor are visible above their names."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The square-corner photo crops share common dimensions and align along both horizontal edges."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Every heading is a machine noun phrase, and every description takes two short lines."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Quay unloading starts at the left and the yard tractor taking the box to the gate closes the row."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide shows photographs with equipment captions and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The lead text introduces a four-machine workflow illustrated with photos."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The cream layout displays photo cards, with no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart below the headline."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The workflow headline is followed directly by the photographs."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no system-architecture diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The content explains container handling without financial data."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark, heavy headline contrasts strongly with the warm off-white canvas."
+      }
+    },
+    "midnight": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four navy panels have matching widths and align at their photo tops and panel bottoms."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "A photo above a bold white title and smaller white description repeats in all four panels."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each panel concerns one machine, including the final yard tractor and its trip from stack to gate."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "A quay crane, yellow carrier, boom stacker among containers and yellow tractor appear over the corresponding titles."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The four images fill matching landscape rectangles from about y=349 to y=589."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "The names are equipment noun phrases and the similarly sized descriptions all start with action verbs."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The left-to-right crane, carrier, stacker and tractor sequence tracks ship, quay, stack and gate."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The dark slide features four photo cards without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The title explains the process represented by the four equipment examples."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Nothing on the slide is an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The title governs a row of photo examples rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The white heading is the only line above the cards and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The four pictured entities are port machines, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The ship-to-gate workflow contains no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is bright white on the dark navy canvas."
+      }
+    },
+    "neutral": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four equally wide cards share one top line and one bottom line."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card puts its image above a bold title and a regular-weight description in the gray lower panel."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each panel names a single piece of equipment and gives one concise description of its role."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The four pictures respectively show cranes over a ship, a straddle carrier, a reaching stacker and a yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The landscape photos all have the same visible width and height."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Ship-to-shore crane through Yard tractor are parallel noun phrases above similarly short action descriptions."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The captions trace a box from ship to quay, then to the stack and onward to the gate."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The four columns are equipment photos and captions with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The heading introduces a series of cargo-handling examples."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "This row of equipment examples falls outside the ONS chart scope."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart is shown beneath the heading."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no statistical chart or subtitle attached to the grid."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is photographic and shows no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The cards describe physical actions without financial reporting measures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large dark lettering is drawn directly over a white canvas."
+      }
+    },
+    "technical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four blue-gray cards have equal widths and aligned bottoms under a shared photo top."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card repeats a landscape image, a bold equipment title and a short description in the same positions."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "The crane, carrier, stacker and tractor each receive their own photo and one function statement."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The pictured dock crane, yellow straddle carrier, blue reach stacker and yellow yard tractor match the names below."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All photos occupy the same roughly 402-by-240 px crop."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Each title names a machine and each two-line description begins with a present-tense verb."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The boxes follow the ship-to-gate direction across the four equipment steps."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The pale blue slide displays an equipment grid with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The four-machine claim is illustrated with equipment photos rather than chart data."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The heading belongs to a photo grid without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical subtitle or general-audience chart appears."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The cards depict machinery, with no C4 architecture drawing."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The display describes a logistics workflow without a financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark navy headline has strong contrast on pale blue-gray."
+      }
+    }
+  }
+}

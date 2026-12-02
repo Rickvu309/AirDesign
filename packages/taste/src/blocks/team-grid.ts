@@ -30,41 +30,45 @@ function membersOf(people: readonly Entry[]): readonly Member[] {
 
 function personOf(kit: Kit, member: Member, key: string, at: number, columns: number, size: "large" | "medium"): Child {
   const name = `Person: ${key}`
-  return {
-    type: "frame",
-    name,
-    props: {
+  return kit.part(
+    "tile",
+    { name, surface: "clear" },
+    {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: "{space.300}", padding: flat, align: "top-center" },
-    },
-    children: [
-      kit.part("avatar", { name: `${name} photo`, person: member.name, picture: member.picture, size }),
-      {
-        type: "frame",
-        name: `${name} words`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-center" },
+      children: [
+        kit.part("avatar", { name: `${name} photo`, person: member.name, picture: member.picture, size }),
+        {
+          type: "frame",
+          name: `${name} words`,
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-center" },
+          },
+          children: [
+            kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
+            kit.part("label", {
+              name: `${name} role`,
+              text: member.role,
+              size: "caption",
+              align: "center",
+            }),
+            ...(member.detail === ""
+              ? []
+              : [
+                  kit.part("caption", {
+                    name: `${name} detail`,
+                    text: member.detail,
+                    size: "compact",
+                    align: "center",
+                  }),
+                ]),
+          ],
         },
-        children: [
-          kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
-          kit.part("label", { name: `${name} role`, text: member.role, size: "caption", align: "center" }),
-          ...(member.detail === ""
-            ? []
-            : [
-                kit.part("label", {
-                  name: `${name} detail`,
-                  text: member.detail,
-                  size: "caption",
-                  align: "center",
-                  emphasis: "muted",
-                }),
-              ]),
-        ],
-      },
-    ],
-  }
+      ],
+    },
+  )
 }
 
 export const teamGrid = defineBlock({

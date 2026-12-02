@@ -1,8 +1,38 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
+import type { TemplateNode } from "../block-tree.js"
 import { beside, sides } from "./beside.js"
 import { cellRoles, cellText, cellWeights } from "./cell.js"
 import { definePart } from "./define-part.js"
 import { aligns, textBeside, textLayer } from "./text-layer.js"
+
+export function byline(name: string, person: string, role: string): TemplateNode {
+  const lines = [person.trim(), role.trim()].filter((line) => line !== "")
+  const chars = lines.join("\n")
+  const first = lines[0] ?? ""
+  return {
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "rect" },
+      sizing: { w: "fill", h: "hug" },
+      text: {
+        chars,
+        spans:
+          person.trim() === ""
+            ? [{ end: chars.length, color: { var: "text2" } }]
+            : [
+                { end: first.length, bold: true, color: { var: "text" } },
+                ...(lines.length > 1 ? [{ end: chars.length, color: { var: "text2" } } as const] : []),
+              ],
+        paras: lines.map(() => ({})),
+        style: "body2",
+        resize: "height",
+        alignV: "top",
+        wrap: "words",
+      },
+    },
+  }
+}
 
 export const label = definePart({
   name: "label",
@@ -11,9 +41,21 @@ export const label = definePart({
   props: {
     name: text("Label"),
     text: text(""),
+    detail: text(""),
     emphasis,
     size: choice(
-      ["regular", "small", "caption", "minor", "body2", "heading", "subheading", "heading-compact", "secondary"],
+      [
+        "regular",
+        "small",
+        "caption",
+        "minor",
+        "body2",
+        "heading",
+        "subheading",
+        "heading-compact",
+        "secondary",
+        "byline",
+      ],
       "regular",
     ),
     align: choice(aligns, "left"),
@@ -48,9 +90,10 @@ export const label = definePart({
     onAccent: { var: "background" },
   },
   build: (
-    { size, side, fit, on, lines, treatment, table, weight, figures, ...words },
+    { size, side, fit, on, lines, treatment, table, weight, figures, detail, ...words },
     { looks, table: treatments, missing, gap, onAccent },
   ) => {
+    if (size === "byline") return byline(words.name, words.text, detail)
     if (treatment !== "plain")
       return textLayer(
         { ...words, text: treatment === "table stub" && words.text.trim() === "" ? missing : words.text },

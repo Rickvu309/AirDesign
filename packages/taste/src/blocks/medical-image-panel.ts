@@ -284,8 +284,9 @@ export const medicalImagePanel = defineBlock({
                 }))
                 return [
                   ...anchors,
-                  kit.part("leader-line", {
+                  kit.part("callout", {
                     name: arrow,
+                    treatment: "anchored",
                     from: `${arrow} tail`,
                     to: `${arrow} tip`,
                     end: "arrow",

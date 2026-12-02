@@ -2,7 +2,7 @@ import { propOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { markPart } from "./block-tree.js"
-import { ukMapAttribution, ukRegions } from "./map-geography.js"
+import { ukMapLicence, ukRegions } from "./map-geography.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { locationMap } from "./blocks/location-map.js"
 
@@ -36,7 +36,9 @@ describe("location map", () => {
     )
     expect(marker.y + marker.h).toBeCloseTo(land.y + ((bounds.north - 51.454) / (bounds.north - bounds.south)) * land.h)
     expect(chars(drawn.layer("Pin: Bristol label"))).toBe("Bristol")
-    expect(chars(drawn.layer("Attribution"))).toContain(ukMapAttribution)
+    expect(chars(drawn.layer("Attribution"))).toBe(
+      `Source: Office for National Statistics (UK ITL1 boundaries, Jan 2025), ${ukMapLicence}`,
+    )
     expect(drawn.problems).toEqual([])
   })
 

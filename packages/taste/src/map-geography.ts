@@ -17,5 +17,6 @@ export type MapRegion = {
 
 export const worldCountries: readonly MapRegion[] = world
 export const ukRegions: readonly MapRegion[] = uk
-export const ukMapAttribution =
-  "Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2025."
+export const ukMapLicence =
+  "licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2025."
+export const ukMapAttribution = `Source: Office for National Statistics ${ukMapLicence}`
