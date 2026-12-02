@@ -22,7 +22,7 @@ export {
   type ToolAnswer,
   type ToolCall,
 } from "./aira-turn.js"
-export { feedbackRoute, feedbackTextLimit, type Feedback, type FeedbackResult } from "./feedback.js"
+export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"
 export { readCreateDeck } from "./create-wire.js"

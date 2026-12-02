@@ -2,7 +2,7 @@ import * as z from "zod/v4"
 import { storableText } from "./storable-text.js"
 import { deckInput, inputRefusal, readInput } from "./wire.js"
 
-export const feedbackTextLimit = 4_000
+const feedbackTextLimit = 4_000
 const fields = { text: z.string().trim().min(1).max(feedbackTextLimit).refine(storableText) }
 export const readFeedbackText = readInput(z.strictObject(fields), inputRefusal)
 
