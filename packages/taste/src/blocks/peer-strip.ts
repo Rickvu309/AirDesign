@@ -1,19 +1,9 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  keysOf,
-  reference,
-  rows,
-  text,
-  type Row,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, reference, rows, text, type Row, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
-const rules = blockRules({ ...counts({ least: 2, most: 8 }), w: 920, h: 310 })
+const rules = counts({ least: 2, most: 8 })
 const advice = "Use a dot plot for more peers or a benchmark table for multiple metrics."
 const peerRows = rows([
   ["West hub", 81],
@@ -47,7 +37,7 @@ export const peerStrip = defineBlock({
   guidance:
     "Give each peer as [name, value] on the same metric, unit and period. Use null for an unmeasured peer. Name the focal peer in focus. A benchmark is optional and has its own label.",
   layout: "sequence",
-  minimum: { w: rules.w, h: rules.h },
+  minimum: { w: "{sizing.peerStrip.minimum.w}", h: "{sizing.peerStrip.minimum.h}" },
   props: {
     title: filled("North hub leads in on-time dispatch"),
     metric: filled("On-time dispatch (%) · Q3 2026"),

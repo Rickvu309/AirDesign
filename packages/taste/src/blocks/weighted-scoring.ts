@@ -1,15 +1,10 @@
-import { BlockPropertyError, blockRules, filled, gridMost, keysOf, list, share, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
+import { gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 2, most: 5, fewestCriteria: 2, mostCriteria: 7 }),
-  whole: fixedFacts.percentPerWhole,
-  optionShare: 2.4,
-  totalShare: 1.2,
-})
+const rules = counts({ fewest: 2, most: 5, fewestCriteria: 2, mostCriteria: 7 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const notScored = "Not scored"
@@ -31,7 +26,7 @@ export const weightedScoring = defineBlock({
   guidance:
     "Options as rows, the header first with two to seven criteria after the option names; give each criterion its weight in weights, in percent, adding to 100. Score every option on every criterion on the one scale scale names; an empty score reads Not scored and that option's total reads Incomplete. The block works out each weighted total and orders the options by it, best first. Name the current or do-nothing option in baseline. Set focus to the chosen option, and when it is not the highest total, say why in reason. Keep cost out of the criteria and show it beside the totals elsewhere. Options against criteria with no weights go to the options table; a public spending shortlist with money costs and benefits to cost benefit.",
   layout: "grid",
-  minimum: blockRules({ w: 1000 }),
+  minimum: { w: "{sizing.weightedScoring.minimum.w}" },
   props: {
     rows: list(
       list(text(""), [], gridMost.columns),
@@ -83,7 +78,7 @@ export const weightedScoring = defineBlock({
         `${block}: give one weight for each of the ${String(criteria.length)} criteria.`,
       )
     const sum = weights.reduce((total, weight) => total + weight, 0)
-    if (Math.round(sum) !== rules.whole)
+    if (Math.round(sum) !== fixedFacts.percentPerWhole)
       throw new BlockPropertyError("weights", `${block}: the weights add to ${String(sum)}%. Make them add to 100%.`)
     const options: readonly Option[] = body.map((row) => {
       const scores = row.slice(1).map((cell) => {
@@ -97,7 +92,7 @@ export const weightedScoring = defineBlock({
         return Number(said)
       })
       const total = scores.every((value) => value !== undefined)
-        ? scores.reduce<number>((sum, value, at) => sum + (value! * weights[at]!) / rules.whole, 0)
+        ? scores.reduce<number>((sum, value, at) => sum + (value! * weights[at]!) / fixedFacts.percentPerWhole, 0)
         : undefined
       return { row, scores, ...(total === undefined ? {} : { total }) }
     })
@@ -200,7 +195,15 @@ export const weightedScoring = defineBlock({
           : kit.part("cell", { name: "Score", text: String(Math.round(option.total)), align: "end", weight: "bold" }),
       ]),
     ]
-    const grid = gridOf(shared([rules.optionShare, ...criteria.map(() => 1), rules.totalShare]), 0, underRule)
+    const grid = gridOf(
+      [
+        { fr: "{layout.region.weightedScoring.optionShare}" },
+        ...criteria.map(() => ({ fr: 1 })),
+        { fr: "{layout.region.weightedScoring.totalShare}" },
+      ],
+      0,
+      underRule,
+    )
     return {
       type: "frame",
       name: "Weighted scoring",

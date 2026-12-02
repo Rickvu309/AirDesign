@@ -1,14 +1,9 @@
-import { BlockPropertyError, blockRules, gridMost, items, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, gridMost, items, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
+import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 2, most: 11, mostMeasures: 3 }),
-  barFill: 0.67,
-  nameShare: 1.1,
-  valueShare: 0.25,
-})
+const rules = counts({ fewest: 2, most: 11, mostMeasures: 3 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const figure = /-?\d[\d,]*(?:\.\d+)?/u
@@ -27,7 +22,7 @@ export const benchmarkTable = defineBlock({
   guidance:
     "Items as rows, the header first with one to three measures after the item names, each with its unit. Give each measure its standard in standards, one per measure in the header's order, named for what it is, such as \"England average\", with its value; the block draws it as one line down that measure's rows and labels it. Every item gets a bar on its measure's own scale from zero. Rank the rows by the measure the title is about, or keep a stated natural order. Set focus to the item the title is about to colour only its bars. Write n/a for a missing value: it draws no bar. A different target for each item goes to target against actual; a top ten with no standard to the ranked list.",
   layout: "grid",
-  minimum: blockRules({ w: 912 }),
+  minimum: { w: "{sizing.benchmarkTable.minimum.w}" },
   props: {
     rows: list(
       list(text(""), [], gridMost.columns),
@@ -107,6 +102,7 @@ export const benchmarkTable = defineBlock({
           max: Math.max(level, ...values.flatMap((row) => (row[measure] === undefined ? [] : [row[measure]!]))),
         }) as const,
     )
+    const barFill = kit.number("{layout.region.benchmarkTable.barFill}")
     const plotOf = (measure: number, children: readonly Child[]): Child => ({
       type: "frame",
       name: names[measure + 1] ?? "",
@@ -116,7 +112,12 @@ export const benchmarkTable = defineBlock({
         layout: {
           mode: "plot",
           x: scales[measure]!,
-          y: { kind: "band", count: 1, share: rules.barFill, max: "{chart.columnMax}" },
+          y: {
+            kind: "band",
+            count: 1,
+            share: barFill,
+            max: "{chart.columnMax}",
+          },
           padding: { t: 0, r: gutter, b: 0, l: "{space.100}" },
         },
       },
@@ -221,7 +222,14 @@ export const benchmarkTable = defineBlock({
         ]),
       ]
     }
-    const grid = gridOf(shared([rules.nameShare, ...lines.flatMap(() => [rules.valueShare, 1])]), 0, underRule)
+    const grid = gridOf(
+      [
+        { fr: "{layout.region.benchmarkTable.nameShare}" },
+        ...lines.flatMap<Column>(() => [{ fr: "{layout.region.benchmarkTable.valueShare}" }, { fr: 1 }]),
+      ],
+      0,
+      underRule,
+    )
     return {
       type: "frame",
       name: "Benchmark table",

@@ -25,6 +25,8 @@ export const fixedFacts = facts({
   criticalPathDaySignificantDigits: 12,
   forestIntervalFractionDigits: 2,
   headToHeadSignificantDigits: 3,
+  riskMatrixReviewScore: 8,
+  riskMatrixActScore: 15,
   testResultFractionDigits: 4,
   fundShareFractionDigits: 2,
   valueMapFractionDigits: 4,

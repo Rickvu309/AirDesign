@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, text, counts } from "../block-props.js"
+import { BlockPropertyError, names, text, counts } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -37,7 +37,7 @@ export const prosAndCons = defineBlock({
   guidance:
     'One subject, its points for on the left and against on the right, one point per line, at most six a side. Name the subject once: in subject, or in the slide title with subject set to "". Keep the headings a matched pair such as Advantages and Disadvantages. A side with no points reads None identified. Several options scored on shared criteria go to the options table; advice on what to do goes to do and don\'t.',
   layout: "grid",
-  minimum: blockRules({ w: 880 }),
+  minimum: { w: "{sizing.prosAndCons.minimum.w}" },
   props: {
     subject: text(
       "Moving every service to one cloud provider",

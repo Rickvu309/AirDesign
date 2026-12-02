@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, gridMost, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, gridMost, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, readAnswer } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10 }), labelShare: 0.3 })
+const rules = counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10 })
 const band = "{space.100}"
 const gutter = "{space.200}"
 const words = { has: "Has", partly: "Partly", lacks: "Lacks", unknown: "Not known" } as const
@@ -16,7 +16,7 @@ export const featureMatrix = defineBlock({
   guidance:
     "Features as rows, three to eight products as columns, the header row first with the products' names. Answer every cell with yes, partly or no; leave it empty only where the answer is not known, and it reads as a dash the key explains. The block draws the marks and spells them out once in a key above the table. Name every product, ours included, and set focus to the product the title is about, such as ours, to set its column apart. Past ten features, group them under named headings: a row that carries only a name opens a group. For a pick among a few options use the options table, for ratings the scorecard, for rivals on mixed attributes the competitor grid.",
   layout: "grid",
-  minimum: blockRules({ w: 1080 }),
+  minimum: { w: "{sizing.featureMatrix.minimum.w}" },
   props: {
     rows: list(
       list(text(""), [], gridMost.columns),
@@ -124,7 +124,8 @@ export const featureMatrix = defineBlock({
       ...marked[at]!.map((answer, column) => holder(column + 1, "body", [answerMark(kit, answer)])),
     ]
     const counted = Math.max(products, rules.fewest)
-    const labels = (counted * rules.labelShare) / (1 - rules.labelShare)
+    const labelShare = kit.number("{layout.region.featureMatrix.labelShare}")
+    const labels = (counted * labelShare) / (1 - labelShare)
     const grid = gridOf(shared([labels, ...header.slice(1).map(() => 1)]), 0, underRule)
     const shown: readonly Answer[] = marked.flat()
     return {

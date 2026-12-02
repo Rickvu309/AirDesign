@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, list, text, counts } from "../block-props.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 4, assumptions: 4 }), gutter: 0.06 })
+const rules = counts({ fewest: 2, most: 4, assumptions: 4 })
 const unmodelled = "Not modelled"
 
 export const scenarioComparison = defineBlock({
@@ -12,7 +12,7 @@ export const scenarioComparison = defineBlock({
   guidance:
     "Two to four cases of one plan or forecast, never options to choose between: those go to the options table. Order the cases along the assumption that separates them, such as Downside, Base case, Upside, and name each for the case it is. Every case reports the same measure, named once in measure, with its figure; an empty figure reads Not modelled. Give each assumption a row with one text per case, in the cases' order, so each figure shows what produces it. Give a likelihood to every case or to none. All cases draw at one size: the block never singles out the likely one.",
   layout: "grid",
-  minimum: blockRules({ w: 960 }),
+  minimum: { w: "{sizing.scenarioComparison.minimum.w}" },
   props: {
     measure: filled("Operating profit, 2028", "the measure every case's figure reports, with its unit or year"),
     cases: items(
@@ -92,7 +92,13 @@ export const scenarioComparison = defineBlock({
         ]),
       })),
     ]
-    return cardColumns(kit, { name: "Scenarios", keys, rows, gutter: rules.gutter, joined: false })
+    return cardColumns(kit, {
+      name: "Scenarios",
+      keys,
+      rows,
+      gutter: kit.number("{layout.region.scenarioComparison.gutterShare}"),
+      joined: false,
+    })
   },
   advice: "Keep three or four assumptions per case and move the rest to a note.",
 })

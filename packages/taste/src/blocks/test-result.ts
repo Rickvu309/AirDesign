@@ -1,6 +1,5 @@
 import {
   BlockPropertyError,
-  blockRules,
   choice,
   filled,
   gridMost,
@@ -21,17 +20,7 @@ import { cardColumns } from "./card-columns.js"
 import { chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ guardrails: 2 }),
-  gutter: 0.06,
-  scaleRoom: 0.1,
-  precision: fixedFacts.testResultFractionDigits,
-  markLine: 1,
-  boundsLine: 1.84,
-  zeroLineStart: 0.43,
-  zeroLineEnd: 1.55,
-  zeroLabelLine: 0.13,
-})
+const rules = counts({ guardrails: 2 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const arms = ["Control", "Treatment"] as const
 
@@ -47,10 +36,12 @@ function orderedInterval(values: readonly (number | null)[], effect: number | nu
 }
 
 function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
+  const markLine = kit.number("{layout.region.testResult.markLine}")
+  const boundsLine = kit.number("{layout.region.testResult.boundsLine}")
   const smallest = Math.min(lower, 0)
   const largest = Math.max(upper, 0)
-  const pad = (largest - smallest) * rules.scaleRoom
-  const digits = Math.min(rules.precision, digitsOf([lower, upper]))
+  const pad = (largest - smallest) * kit.number("{layout.region.testResult.scaleRoom}")
+  const digits = Math.min(fixedFacts.testResultFractionDigits, digitsOf([lower, upper]))
   return {
     type: "frame",
     name: "Effect plot",
@@ -76,24 +67,32 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
       kit.part(
         "reference-line",
         { name: "No change", orientation: "vertical" },
-        { plot: { x: 0, y: [rules.zeroLineStart, rules.zeroLineEnd] } },
+        {
+          plot: {
+            x: 0,
+            y: [
+              kit.number("{layout.region.testResult.zeroLineStart}"),
+              kit.number("{layout.region.testResult.zeroLineEnd}"),
+            ],
+          },
+        },
       ),
-      kit.part("whisker", { name: "Interval" }, { plot: { x: [lower, upper], y: rules.markLine } }),
-      kit.part("point", { name: "Estimate" }, { plot: { x: effect, y: rules.markLine } }),
+      kit.part("whisker", { name: "Interval" }, { plot: { x: [lower, upper], y: markLine } }),
+      kit.part("point", { name: "Estimate" }, { plot: { x: effect, y: markLine } }),
       kit.part(
         "label",
         { name: "Zero", text: "No difference", size: "caption", fit: "hug", emphasis: "muted" },
-        { plot: { x: 0, y: rules.zeroLabelLine } },
+        { plot: { x: 0, y: kit.number("{layout.region.testResult.zeroLabelLine}") } },
       ),
       kit.part(
         "value-label",
         { name: "Lower bound", text: signed(lower, digits, ""), side: "left" },
-        { plot: { x: lower, y: rules.boundsLine } },
+        { plot: { x: lower, y: boundsLine } },
       ),
       kit.part(
         "value-label",
         { name: "Upper bound", text: signed(upper, digits, ""), side: "right" },
-        { plot: { x: upper, y: rules.boundsLine } },
+        { plot: { x: upper, y: boundsLine } },
       ),
     ],
   }
@@ -115,7 +114,7 @@ export const testResult = defineBlock({
   guidance:
     "Name the control and treatment and say where and when the test ran. State why it ended. Supply one primary outcome and up to two guardrails, each with results for both arms. The effect is treatment minus control, in the same numerical units. For percentage rates use percentage points for effectUnit. Supply the two interval bounds as absolute differences, and the confidence level separately. Give null for an unknown result or an empty list for unavailable bounds. Use a comparison table or small multiples for three or more arms or more outcomes.",
   layout: "grid",
-  minimum: blockRules({ w: 1064, h: 354 }),
+  minimum: { w: "{sizing.testResult.minimum.w}", h: "{sizing.testResult.minimum.h}" },
   props: {
     title: text("One-step checkout lifted completion", titleMeaning),
     subtitle: filled("US mobile store · 4–17 May 2026", subtitleMeaning),
@@ -168,7 +167,7 @@ export const testResult = defineBlock({
     kit,
   ) => {
     const values = [controlResult, treatmentResult]
-    const digits = Math.min(rules.precision, digitsOf(values))
+    const digits = Math.min(fixedFacts.testResultFractionDigits, digitsOf(values))
     const effect =
       controlResult === null || treatmentResult === null
         ? null
@@ -183,7 +182,7 @@ export const testResult = defineBlock({
       name: "Experiment arms",
       keys: arms,
       joined: false,
-      gutter: rules.gutter,
+      gutter: kit.number("{layout.region.testResult.gutterShare}"),
       rows: [
         {
           name: "Version",

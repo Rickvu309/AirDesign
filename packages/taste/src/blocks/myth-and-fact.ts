@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared, stacked } from "./table.js"
@@ -15,7 +15,7 @@ export const mythAndFact = defineBlock({
   guidance:
     "One to five pairs, each a belief people hold, the fact that replaces it and the reason the belief is wrong: a cause, a figure or a source. The block flags every myth before its words and sets each fact beside it at the same size, so the correction is read last. State the myth once, briefly; write the fact as what is true, never only that the myth is false. Leave out a myth with no settled fact, or say in the fact that the evidence is mixed. Advice on what to do goes to do and don't, points for and against a choice to pros and cons.",
   layout: "grid",
-  minimum: blockRules({ w: 1120 }),
+  minimum: { w: "{sizing.mythAndFact.minimum.w}" },
   props: {
     pairs: items(
       ["myth", "fact", "reason"],

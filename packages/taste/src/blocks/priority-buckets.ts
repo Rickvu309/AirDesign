@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -48,7 +48,7 @@ export const priorityBuckets = defineBlock({
   guidance:
     "Every item of one release or period goes in exactly one bucket: must for what the release is not worth shipping without, should for what hurts to leave out, could for what goes first when time runs short, and wont for what is out of scope this time. Name the release or period the priorities hold for in scope, which the block writes above the buckets. An empty bucket reads None. Keep everything out of Must that the release can ship without; if every item is a Must, the block refuses. List an item whose priority is not agreed yet in undecided, never in a bucket. Up to eight items a bucket; for work sorted by time horizon use now next later, for work by state use kanban.",
   layout: "grid",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.priorityBuckets.minimum.w}" },
   props: {
     scope: filled(
       "Priorities for the first release of online booking",

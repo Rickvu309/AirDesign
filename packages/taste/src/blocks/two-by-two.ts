@@ -1,4 +1,4 @@
-import { blockRules, focusIn, items, text } from "../block-props.js"
+import { focusIn, items, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
@@ -14,7 +14,10 @@ export const twoByTwo = defineBlock({
   guidance:
     "Name each quadrant by the action it calls for. Give quadrants in reading order and put the priority action at top right. A narrow box uses smaller type.",
   layout: "grid",
-  minimum: { regular: blockRules({ w: 488, h: 544 }), compact: blockRules({ w: 392, h: 480 }) },
+  minimum: {
+    regular: { w: "{sizing.twoByTwo.minimum.regular.w}", h: "{sizing.twoByTwo.minimum.regular.h}" },
+    compact: { w: "{sizing.twoByTwo.minimum.compact.w}", h: "{sizing.twoByTwo.minimum.compact.h}" },
+  },
   props: {
     yAxis: text("Market growth"),
     xAxis: text("Our share today"),

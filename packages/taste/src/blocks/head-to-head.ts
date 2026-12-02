@@ -1,33 +1,22 @@
-import {
-  BlockPropertyError,
-  aspect,
-  blockRules,
-  gridMost,
-  keysOf,
-  names,
-  picture,
-  series,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, aspect, gridMost, keysOf, names, picture, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ most: 7 }),
-  bandEdge: 0.28,
-  labelEdge: 0.25,
-  barEnd: 0.81,
-  digits: fixedFacts.headToHeadSignificantDigits,
-})
+const rules = counts({ most: 7 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sides = ["left", "right"] as const
-const figures = new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: rules.digits })
+const figures = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumSignificantDigits: fixedFacts.headToHeadSignificantDigits,
+})
 
 function barsOf(kit: Kit, name: string, key: string, row: number, values: readonly (number | null)[]): Child {
+  const bandEdge = kit.number("{layout.region.headToHead.labelBandShare}")
+  const labelEdge = kit.number("{layout.region.headToHead.labelEdge}")
+  const barEnd = kit.number("{layout.region.headToHead.barEnd}")
   const ceiling = Math.max(...values.map((value) => value ?? 0)) || 1
   return {
     type: "frame",
@@ -47,14 +36,14 @@ function barsOf(kit: Kit, name: string, key: string, row: number, values: readon
       kit.part(
         "label",
         { name: "Measure", text: name, size: "small", align: "center" },
-        { plot: { x: [-rules.labelEdge, rules.labelEdge], y: 0 }, sizing: { w: "fill", h: "hug" } },
+        { plot: { x: [-labelEdge, labelEdge], y: 0 }, sizing: { w: "fill", h: "hug" } },
       ),
       ...sides.flatMap((side, at) => {
         const value = values[at] ?? null
         const left = side === "left"
         const sign = left ? -1 : 1
-        const base = sign * rules.bandEdge
-        const end = base + sign * ((value ?? 0) / ceiling) * (rules.barEnd - rules.bandEdge)
+        const base = sign * bandEdge
+        const end = base + sign * ((value ?? 0) / ceiling) * (barEnd - bandEdge)
         return [
           ...(value === null || value === 0
             ? []
@@ -88,7 +77,7 @@ export const headToHead = defineBlock({
   guidance:
     "Keep one rival on each side. Give two to seven measures as [label, [left value, right value]]. Name the unit in the label and say whether higher or lower is better wherever you name a winner. Each row has its own scale. Use null for an unknown, and zero for a measured zero. Optional logos sit with the rival names. For a wider field use competitor grid, and for signed differences use variance chart.",
   layout: "grid",
-  minimum: blockRules({ w: 1232, h: 320 }),
+  minimum: { w: "{sizing.headToHead.minimum.w}", h: "{sizing.headToHead.minimum.h}" },
   props: {
     title: text("Cedar delivers faster and has a higher renewal rate", titleMeaning),
     subtitle: text("UK parcel delivery, claims and contract renewals · Q2 2026", subtitleMeaning),
@@ -115,6 +104,7 @@ export const headToHead = defineBlock({
   },
   variants: [],
   build: ({ title, subtitle, rivals, leftLogo, rightLogo, leftLogoRatio, rightLogoRatio, rows, focus }, kit) => {
+    const bandEdge = kit.number("{layout.region.headToHead.labelBandShare}")
     if (rivals.length !== sides.length)
       throw new BlockPropertyError("rivals", "Head to head compares two rivals. Use competitor grid for a wider field.")
     if (rows.length < 2 || rows.length > rules.most)
@@ -173,7 +163,7 @@ export const headToHead = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: {
               mode: "grid",
-              columns: [{ fr: 1 }, { fr: (rules.bandEdge / (1 - rules.bandEdge)) * sides.length }, { fr: 1 }],
+              columns: [{ fr: 1 }, { fr: (bandEdge / (1 - bandEdge)) * sides.length }, { fr: 1 }],
               rows: ["hug", ...rows.map(() => "hug" as const)],
               gap: "{space.100}",
               padding: flat,

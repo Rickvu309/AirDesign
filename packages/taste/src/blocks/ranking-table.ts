@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
+import { gridOf, ruledRows, stacked, underRule } from "./table.js"
 
-const rules = blockRules({ ...counts({ fewest: 3, most: 12 }), nameShare: 3, valueShare: 1, changeShare: 1.2 })
+const rules = counts({ fewest: 3, most: 12 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const columns = ["Rank", "Name", "Value", "Change"] as const
@@ -40,7 +40,7 @@ export const rankingTable = defineBlock({
   guidance:
     "Items in rank order, first place first, each with the value its rank rests on and its change in places since the previous edition: +3 for up three, −2 for down two, 0 for no change, new for an item not ranked before. Name the measure with its unit in measure and the edition the change counts from in change. Equal values share a rank and skip the next (3, 3, 5). A missing value reads as a dash and keeps its row. With no earlier edition use the ranked list; for ranks over three or more periods use the bump chart.",
   layout: "grid",
-  minimum: blockRules({ w: 720 }),
+  minimum: { w: "{sizing.rankingTable.minimum.w}" },
   props: {
     name: filled("Store", "the heading of the names column"),
     measure: filled("Net sales 2025, £M", "the measure the rank rests on, with its unit"),
@@ -116,7 +116,16 @@ export const rankingTable = defineBlock({
       holder("Value", "body", [kit.part("cell", { name: "Value", text: value, align: "end" })]),
       holder("Change", "body", [changeOf(change)]),
     ]
-    const grid = gridOf(["hug", ...shared([rules.nameShare, rules.valueShare, rules.changeShare])], 0, underRule)
+    const grid = gridOf(
+      [
+        "hug",
+        { fr: "{layout.region.rankingTable.nameShare}" },
+        { fr: 1 },
+        { fr: "{layout.region.rankingTable.changeShare}" },
+      ],
+      0,
+      underRule,
+    )
     return {
       type: "frame",
       name: "Ranking table",

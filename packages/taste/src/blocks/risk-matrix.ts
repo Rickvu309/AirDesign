@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { plotted } from "../plotted-property.js"
 import { rampFill, rampSteps } from "../ramps.js"
@@ -6,15 +7,16 @@ import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js
 import { defineBlock } from "./define-block.js"
 import { none as flat, tableGrid } from "./table.js"
 
-const rules = blockRules({
-  ...counts({ most: 12, perCell: 3 }),
-  review: 8,
-  act: 15,
-  minWidth: 1176,
-  minHeight: 480,
-  ...counts({ baseRows: 6 }),
-  extraRow: 32,
-})
+const rules = counts({ most: 12, perCell: 3, baseRows: 6 })
+const minimumHeights = [
+  "{sizing.riskMatrix.minimum.h}",
+  "{sizing.riskMatrix.minimum.rows7.h}",
+  "{sizing.riskMatrix.minimum.rows8.h}",
+  "{sizing.riskMatrix.minimum.rows9.h}",
+  "{sizing.riskMatrix.minimum.rows10.h}",
+  "{sizing.riskMatrix.minimum.rows11.h}",
+  "{sizing.riskMatrix.minimum.rows12.h}",
+] as const
 const impacts = ["Catastrophic", "Significant", "Moderate", "Limited", "Minor"]
 const bands = [...rampSteps].reverse()
 const [lightest, , middle, , strongest] = rampSteps
@@ -30,8 +32,8 @@ export const riskMatrix = defineBlock({
     "Give 1 to 12 risks as [name, likelihood, impact], both scores from 1 (lowest) to 5 (highest). State the period for at least one occurrence. Use null for an unassessed score. Use the priority zones only when your method treats products below 8 as Monitor, 8 to 14 as Review, and 15 and above as Act.",
   layout: "grid",
   minimum: ({ risks }) => ({
-    w: rules.minWidth,
-    h: rules.minHeight + Math.max(0, risks.length - rules.baseRows) * rules.extraRow,
+    w: "{sizing.riskMatrix.minimum.w}",
+    h: minimumHeights[Math.max(0, risks.length - rules.baseRows)],
   }),
   props: {
     title: text("Three grocery supply risks need action", titleMeaning),
@@ -141,7 +143,12 @@ export const riskMatrix = defineBlock({
           ...rampSteps.map((likelihood) => {
             const at = `${String(likelihood)} / ${String(impact)}`
             const priority = likelihood * impact
-            const zone = priority >= rules.act ? "Act" : priority >= rules.review ? "Review" : "Monitor"
+            const zone =
+              priority >= fixedFacts.riskMatrixActScore
+                ? "Act"
+                : priority >= fixedFacts.riskMatrixReviewScore
+                  ? "Review"
+                  : "Monitor"
             const ids = cells.get(at) ?? []
             const value = ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" ")
             return kit.part(

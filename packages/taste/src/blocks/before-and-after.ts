@@ -1,9 +1,7 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-
-const rules = blockRules({ aspectShare: 0.36, gutterShare: 0.1, changeShare: 0.34 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
@@ -11,11 +9,11 @@ const unknown = "To be agreed"
 const bare = /^[0-9$€£¥.]/u
 
 const tracks = [
-  { column: "aspect", fr: rules.aspectShare },
+  { column: "aspect", fr: "{layout.region.beforeAndAfter.aspectShare}" },
   { column: "before", fr: 1 },
-  { column: "gutter", fr: rules.gutterShare },
+  { column: "gutter", fr: "{layout.region.beforeAndAfter.gutterShare}" },
   { column: "after", fr: 1 },
-  { column: "change", fr: rules.changeShare },
+  { column: "change", fr: "{layout.region.beforeAndAfter.changeShare}" },
 ] as const
 
 type Column = (typeof tracks)[number]["column"]
@@ -112,7 +110,7 @@ export const beforeAndAfter = defineBlock({
   guidance:
     'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
   layout: "grid",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.beforeAndAfter.minimum.w}" },
   props: {
     earlier: filled("Field service today", "the earlier state's heading, with its date where that matters"),
     later: filled("Field service, target 2028", "the later state's heading, with its date where that matters"),

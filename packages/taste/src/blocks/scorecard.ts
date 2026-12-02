@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  gridMost,
-  list,
-  text,
-  type Values,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { ratingLevels } from "../parts/rating.js"
@@ -249,7 +239,7 @@ export const scorecard = scorecardBlock({
   root: "Scorecard",
   need: "compare",
   purpose: "Rate a field of items.",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { w: "{sizing.scorecard.minimum.w}" },
   guidance:
     'Items as rows, one to three criteria as the columns after the names, every item rated on the same scale. A Harvey ball reads 0 to 4 of 4, written as that number in the cell; with scale "lights" a cell reads + on track, ! at risk or − off track. An empty cell reads Not assessed and n/a reads Not applicable, so no rating is silent. Order the items by their rating, or by a stated order such as time, and put more than ten items into named groups: a row that carries only a name is a group heading. The block draws the scale once in a key above the first row; set key to your own words, best first. For exact values use a table or a bar, to pick one option of a few use the options table, and for two criteria that place each item in a quadrant use the two-by-two.',
   rows: [

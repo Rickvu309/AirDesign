@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 5 }), gutter: 0.06 })
+const rules = counts({ fewest: 2, most: 5 })
 const amount = /\d[\d,]*(?:\.\d+)?/u
 const quoted = (said: string) => JSON.stringify(said)
 
@@ -46,7 +46,7 @@ export const tiers = defineBlock({
   guidance:
     'Two to five levels of the same offer, ordered by price, each with its name, who it is for, its price and, one per line, what it adds over the level before: the block opens each later list with "Everything in <the level before>, plus". Restate every price on the one unit and billing period in unit; a level with no list price says Custom, and a free one $0. Set pick to the recommended level\'s name, or "" for none. Options weighed on criteria go to the options table, features ticked across products to the feature matrix.',
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.tiers.minimum.w}" },
   props: {
     unit: filled("per user a month, billed yearly", "the one unit and billing period every price is on"),
     tiers: items(
@@ -141,7 +141,14 @@ export const tiers = defineBlock({
         cells: levels.map(({ features }, at) => featuresOf(kit, features, at === 0 ? undefined : levels[at - 1]!.name)),
       },
     ]
-    return cardColumns(kit, { name: "Tiers", keys, rows, gutter: rules.gutter, joined: false, picked })
+    return cardColumns(kit, {
+      name: "Tiers",
+      keys,
+      rows,
+      gutter: kit.number("{layout.region.tiers.gutterShare}"),
+      joined: false,
+      picked,
+    })
   },
   advice: "Drop levels few buyers choose, or move the full feature list to a feature matrix.",
 })
