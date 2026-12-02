@@ -1,0 +1,552 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "checklist": "sha256:d44d2402f1cc05d274e800c4146b4715c1afb70ea3e1ae19251d186fd31391ef",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "All four rows pair one action with a named owner and a date on the same line."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The actions start with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions are shown."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three headings are Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates progress from 15 Jan to 29 Jan, 12 Feb and 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "The table has Action, Owner and Due columns only."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action extends over well over half the table, wider than Owner or Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail launch plan with dates rather than government demonstration numeric data."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text fields belong to a plan table outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The due date column contains calendar dates in a business plan."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimal values in the action table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine divider lines and padding separate occupied rows without empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "There are no missing values in the displayed plan."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark action, owner and due text are distinct against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The three headings sit immediately above tasks, names and due dates respectively."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no accompanying prose repeating the action, owner or due labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "These labels head table columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The displayed exhibit is a business action table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The plan contains ordinary task text and familiar month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue-gray column headings have strong contrast on white."
+      }
+    },
+    "consulting": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each action has an owner and due date horizontally aligned with it, such as the staffing agencies action for Jonas by 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price and Bring each introduce the corresponding action."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "There are four distinct actions below the header."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner and Due, 2027 identify the displayed fields."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The January dates come first and the February dates follow in ascending order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status field is displayed."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The space for the action text is roughly three times the width of the owner field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The table shows business tasks and deadlines."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The Action and Owner columns are in a business plan outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No UK government numeric demonstration is shown."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The dates are the only numeric entries and are not decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Dividers separate rows, and all rows and columns show content."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Owners and due dates are present for all actions."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy text appears on white in each row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Owner is just above the names and Due, 2027 just above the dates."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The table is shown without prose restating the field names."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The text labels a plan table rather than plotted marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar marks."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide presents a retail action plan."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The dates and actions are in a business plan table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The medium-dark gray column headings stand out against white."
+      }
+    },
+    "editorial": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Every bold action aligns with one owner and one date, including pricing leases with Lea and 12 Feb."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "All four rows begin with an action verb."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "The table lists four actions, below the cap of seven."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The action, owner and due date each have an explicit header."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The due dates ascend through January and February 2027."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "Only the action, responsible owner and due date appear."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The first column takes most of the table width and exceeds the other columns individually."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a business launch plan rather than a government demonstration."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "These are action and owner fields in a business plan."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The numbers are parts of dates rather than government numeric data."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The table has no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules and padding separate the four populated action rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No action, owner or date value is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text stands out against the cream row backgrounds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each brown-gray heading aligns with its field below."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The slide contains no separate narrative that refers to these field labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit has table labels alone."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no plotted categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The data area contains no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a work plan table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business plan is outside technical-figure scope."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray headings contrast with the ivory background."
+      }
+    },
+    "midnight": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "One task, one owner and one due date appear together across each of the four rows."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price and Bring lead the four action phrases."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four rows of actions appear."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner and Due, 2027 name all three columns."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Dates are arranged earliest to latest, ending 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column follows the dates or occurs elsewhere in the table."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action field occupies the broad left side while Owner and Due are narrower fields."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail action plan with no UK government demonstration data."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The displayed text columns are outside IBCS reporting."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No numeric data column appears outside the due dates."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimal numbers in the action plan."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin dark rules distinguish successive action rows and each column is used."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The plan table contains no missing fields."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White tasks, owners and dates are high contrast on navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The three headings align directly with the task, name and date entries."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The labels have no separate accompanying text that names those fields again."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels name columns rather than chart marks."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category text accompanies bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit presents business actions rather than a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Abbreviations Jan and Feb occur in a business plan rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-blue column labels stand out against the near-black background."
+      }
+    },
+    "neutral": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "The four rows each pair a single action with a name and applicable date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "All action phrases begin with imperative verbs."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "There are four tasks in the table."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "There are headings for the action, owner and 2027 due date."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The Due column reads 15 Jan, 29 Jan, 12 Feb and 26 Feb in order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "The table contains three columns and none is Status."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The task field spans about three fifths of the table before Owner begins."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The plan is a business action table outside the UK government scope."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The columns list actions and owners in a business plan, outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The figures are deadline dates, with no comparable government demonstration values."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint dividers and row padding separate four populated rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "All dates and owners are supplied in the business action table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black cell text and medium-dark header labels stand out against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The headings line up with their particular data fields."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no prose alongside the table using the same field names."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "Only table column headings appear."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No plotted categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The table has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a commercial plan table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The table contains a retail action plan rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray column headings are distinct on white."
+      }
+    },
+    "technical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each bold action is followed on the same row by a single owner and due date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four opening words are Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "The plan presents just four action rows."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner and Due, 2027 name what each column holds."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The displayed 2027 deadlines run from 15 Jan through 26 Feb in ascending order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "The table shows only task, owner and deadline."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The left action column spans far more horizontal space than Owner or Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives work deadlines rather than a UK government numeric demonstration."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text is part of a launch action table outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The date column belongs to a business plan."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal figures appear in the business plan."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light horizontal separators and padding divide filled rows without empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "There are no missing fields in the plan table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy action text and dates stand out on cool near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The labels point to the text beneath, including Due, 2027 over January and February dates."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The slide contains no second reference to these columns in accompanying prose."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels occur in a table rather than a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No categories are plotted."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a business action plan."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business plan uses ordinary month abbreviations rather than technical labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep slate headings contrast with the pale blue-white page."
+      }
+    }
+  }
+}

@@ -1,0 +1,768 @@
+{
+  "block": "risk-register",
+  "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
+  "checklist": "sha256:2696c7c01f439dcfb87ef49c232ee6cf8b0f33e66f3825269da88f715e356278",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each row links a triggering event to an effect, such as missed supplier dates leading to two late store openings."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "High, Medium, Medium and Low are written in the Rating column."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Operations, People, Technology and Finance each own one risk."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "The responses specify a second supplier, training bonuses, a two-store test and weekly sales reporting with a fallback."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "The headings run Risk, Rating, Owner and Response from left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High appears first, then the two Medium rows, then Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risk rows are visible."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Each risk row directly ties an owner to an action."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The register uses written ratings rather than government demonstration numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text columns are in a risk register outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no numeric columns in this register."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal table value appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules and padding separate adjacent risk rows, with no empty row or column."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Every visible risk field is populated in this register."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The row text is dark on white, and the written ratings stand out on their fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Risk, Rating, Owner and Response each sit directly above the corresponding column."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no separate exhibit text renaming any of the table fields."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels belong to a risk table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are drawn."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The layout has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a business risk register."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The register is a business table without abbreviated technical labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray headers are distinct against the white page."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every tag is displayed on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low describe severity."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The badges are house-style risk ratings, without GOV.UK identification."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The rating is spelled out inside every badge."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The rectangular badges do not visibly use Carbon tag styling."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium badges use the same pale gray fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White High stands out on deep blue, with dark Medium and Low lettering on light gray."
+      }
+    },
+    "consulting": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "The four risk statements use so to connect specific events to outcomes, such as app failure causing lost orders."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "There is a spelled-out severity for every risk."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each row names one group in the Owner column, from Operations to Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Every response gives work to do, such as testing the app in two stores for a month."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "The rating follows the risk and the two treatment columns follow the rating."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "The visible order is High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "The table has four risks, within the cap of eight."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "Owner and Response tell who acts and what to do on every row."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The Rating column contains words in a business register."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The table tracks retail risks, outside IBCS styling."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numeric column is displayed."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The register displays no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Four occupied rows and four occupied columns are divided by spacing and fine rules."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "There are no missing values in the shown risk table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy cell text on white and the rating lettering on its badges are distinct."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is directly above the column it identifies."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no accompanying prose using alternate names for the four fields."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart marks carry labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The risk statements are table cells, not chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels appear beside bar marks."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide shows a retail risk table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The register is a business table rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray header labels stay clear on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Every badge uses one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low each fit on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The labels give descriptive severity levels as adjectives."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The blue and gray rating labels are not identified as GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Reading each word is sufficient to identify its rating."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The small rectangular badges are not visibly Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills use the same gray background."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White letters stand out on saturated blue, and the dark letters stand out on gray."
+      }
+    },
+    "editorial": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "All four risk cells name an event and what follows, including crews quitting and stores running short."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Every rating is printed in a word inside a badge."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each of the four lines names one responsible team."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Rows specify alternate sourcing, training bonuses, trial runs or reporting with a fallback."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk and Rating precede Owner and Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "The rust High precedes both Medium entries and then Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "There are four displayed risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The right half of the table assigns an owner and action to each risk."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide is a business risk register with worded ratings."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text columns belong to a retail risk register rather than an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The register has no columns of numeric values."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No fractional decimal cells appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine horizontal rules and row padding create spacing without empty rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "All risk, rating, owner and response fields have values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark row text and darker badge text stand out on cream or beige, with white on the rust badge."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The four headers point to their risk, severity and treatment fields by column position."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The slide presents the labels and cells without separate restatements of field names."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels are table headings."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no chart category axis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no horizontal bar marks."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The figure is a retail business risk register."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The table presents business risks in plain text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray column labels have strong contrast against ivory."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The three rating texts are short single words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every severity appears unwrapped."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low describe the rating directly."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The rust and beige badges are in the exhibit's editorial style."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The severity word is readable on each rectangular badge independently of its color."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The square-cornered filled tags do not visibly use Carbon styling."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two Medium tags have matching beige fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White High stands out against deep rust and the dark ratings stand out against beige."
+      }
+    },
+    "midnight": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk gives a trigger and consequence, including sales missing target and the board delaying Benelux."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "The Rating column spells out High, Medium, Medium and Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each risk identifies one owner, Operations, People, Technology or Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "The response cells specify actions, including a secondary supplier and a dated fallback."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "The four headings run from the risk to its rating, then owner and response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High comes before Medium and Low is last."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks are shown under the header."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The Owner and Response columns pair a named team with its action on each row."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The risk table has no numeric data column and is outside the government scope."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "These are business risk, owner and response text columns outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The table has severity words rather than numeric cells."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal values occur."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin separators and vertical padding divide a contiguous set of populated rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The risk register shows no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on navy, plus the light and dark texts on the rating badges, remain distinct."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The aligned column headings identify the four kinds of information beneath them."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no narrative outside the register referring to the same fields."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "Only table headings appear."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no plotted categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar labels are shown."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a retail risk register, not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "There are no technical-figure labels in the risk table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate heading text is visibly distinct from the near-black page."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each severity label is a short single word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each rating fits on one line in its pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The three words describe the levels of risk."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The dark-mode rating pills are outside identifiable GOV.UK tag styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Each pill contains its severity as readable text."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The rounded badges show a dark theme without distinct Carbon identification."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags have the same dark slate fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy High contrasts with bright blue, while the light Medium and Low letters stand out on dark slate."
+      }
+    },
+    "neutral": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each statement names a cause and outcome, including the supplier missing dates so two stores open late."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "The table provides a written severity for every item."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each row has one team name under Owner."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Every response specifies an action, including paying a bonus to crews who complete training."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "The assessment column sits between the risk statement and the treatment columns."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "The top pill says High, the next two Medium and the last Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Only four risk entries are present."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table emphasizes ownership and actions through two dedicated fields."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The business register uses verbal severity ratings."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The text columns are part of a risk register outside IBCS."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "There are no numeric data columns."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Spacing and horizontal dividers separate filled rows without spacer cells."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "All visible data fields are filled in this risk table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark row text, gray headings and badge labels are distinct against their backgrounds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each header lines up over the relevant field, including Rating over the four severity pills."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no separate text that gives another name to the table fields."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The slide shows a table rather than a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no plotted category labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide holds a retail risk table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure is a business register rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Gray headers and black row labels are distinct on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags use a single short adjective."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All four tags fit on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The status words specify the strength of each rating."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The pill labels do not visibly belong to GOV.UK styling."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The severity is legible in words on every pill."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The rounded risk tags lack a distinct Carbon presentation."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium entries use the same pale gray fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on deep blue and dark gray or black on pale gray provide clear rating text."
+      }
+    },
+    "technical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Every statement pairs a trigger with its consequence, including the app failing at launch and orders being lost."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "All four ratings are expressed as words in badges."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each of Operations, People, Technology and Finance has an individual row."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "All four responses specify concrete work, from alternate shelving sourcing to weekly sales reports."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Risk sits on the left, then Rating, then Owner and Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High occurs first, the Medium entries fill the middle and Low is at the bottom."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four records appear in the table."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table directly associates a team and treatment with each risk."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The table displays business risks with no numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The fields belong to a business register rather than IBCS reporting."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The ratings are words, with no comparable numeric column."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal data is shown in the register."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The rows have padding and horizontal separators with no empty structural rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The entries are complete in this risk register."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy row text on near-white and the tag text on its fills are visually distinct."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The four headings sit over their corresponding table fields."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No text outside the table refers to the same fields using different names."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The labels are table headings rather than chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category marks are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar marks."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a risk register with no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The table presents business risks rather than a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate headers stand out against the pale blue-white page."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each tag uses a short single word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "High, both Medium badges and Low are unwrapped."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The adjectives communicate risk levels."
+      },
+      "tag-sentence-case": {
+        "answer": "n/a",
+        "evidence": "The rounded light-slate badges are not identified as GOV.UK tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The written words communicate severity even when their fills match."
+      },
+      "tag-align-with-peers": {
+        "answer": "n/a",
+        "evidence": "The rounded rectangles do not visibly use Carbon-style tags."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags have identical light slate backgrounds."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The white High text contrasts with dark blue, and the dark Medium and Low text contrasts with light slate."
+      }
+    }
+  }
+}

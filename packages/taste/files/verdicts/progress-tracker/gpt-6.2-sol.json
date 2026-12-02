@@ -1,0 +1,384 @@
+{
+  "block": "progress-tracker",
+  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "checklist": "sha256:56e8f9a81804c792b50532749f0e44c8329c677d27eaef80da6df7932861ab32",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "One horizontal track connects Diagnose, Design, Build and Roll out in order."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four markers appear."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build is bold with a blue mark, completed steps have ticks and Roll out has a plain readable outline."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Diagnose and Design each carry a tick and Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build and Roll out are short verb forms."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 is written above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only a step name and its state appear under each marker."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "In progress sits directly beneath Build and its numbered mark."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No prose gives a second name for any step."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a progress tracker without a chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The line connects steps without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The labels are plain stage names without technical notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate statuses read on white, and the white 3 reads on blue."
+      }
+    },
+    "consulting": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "All four stages follow the same line from Diagnose to Roll out."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "The line links exactly four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "A bright blue 3 and bold Build mark the current step, ticks mark done and a readable outline marks upcoming Roll out."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Both finished marks show white ticks and the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Each stage name is a one- or two-word action."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The caption says Step 3 of 4."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Each stage carries its name and status, with no dates or activities beneath."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The words under each circle align to that stage."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no separate narration restating the step labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts process steps."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The horizontal marks are connectors."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government chart is present."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stages use unabridged everyday words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark stage and status text contrasts on white and the white 3 contrasts on blue."
+      }
+    },
+    "editorial": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "The four circles create one left-to-right Diagnose-to-Roll out track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four labeled stages are visible."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build is bold with a rust badge, two earlier stages have ticks and the last circle is open with readable text."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "The first two steps have white ticks and Done captions."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build and Roll out all use short verb wording."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 is written directly above the marks."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "The tracker shows stage name and status for each mark."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Not started aligns directly under Roll out."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no separate exhibit text rephrasing any named stage."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The picture is a stage tracker."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are connecting lines without bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a progress display outside UK government charts."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stage names are ordinary action words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and brown-gray statuses contrast with cream and the white 3 stands out on rust."
+      }
+    },
+    "midnight": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "A single line links diagnosis, design, build and rollout from left to right."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "The track shows four named steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build combines bold type and a blue disc, while two ticks and an outlined 4 mark the other states."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Both completed stages carry a dark tick in a white circle and a Done label."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "All four names use one or two words in verb form."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The white caption above the first mark reads Step 3 of 4."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Each mark has a name and status only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Build and In progress sit underneath the blue 3."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No separate text restates an individual stage name."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is no chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar appears."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a step tracker."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The action labels are spelled out in plain language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light slate statuses contrast with navy, and the dark 3 contrasts on bright blue."
+      }
+    },
+    "neutral": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build and Roll out follow one horizontal track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "There are four markers."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build is bold and blue-marked, finished stages are checked and Roll out uses a readable outlined marker."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Diagnose and Design both show ticks and Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "The four names are short consistent verb phrases."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "The label above the track states Step 3 of 4."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "The only stage-level text is the name and status."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Status labels stack directly below the associated step names."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The caption states position without repeating any stage name."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a tracker outside charts."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The strokes connect marks without encoding bar values."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The stage labels use ordinary words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark type and medium-dark status text contrast on white and the white 3 contrasts with blue."
+      }
+    },
+    "technical": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "One line joins four ordered steps starting at Diagnose."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "There are four circles and four stage names."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build stands out in bold with a blue 3, ticks signal finished stages and the final stage is plain but dark and readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Ticks and Done appear for both earlier steps."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "All names are short verbs or verb phrases, including Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 appears in text above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Every stage has only a name and state besides its marker."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stage's status aligns beneath the name and circle."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No prose uses alternate names for the tracker steps."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "No chart label appears."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a process tracker."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The display gives unabridged everyday stage names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy stage names and slate statuses contrast with pale gray, and the white 3 sits on dark blue."
+      }
+    }
+  }
+}

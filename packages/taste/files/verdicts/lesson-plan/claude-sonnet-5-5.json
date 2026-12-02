@@ -1,0 +1,888 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:299a36d7af4f436fa2a38dea8fd6d32d5cc20ebe05bb57dda340594e178a848c",
+  "checklist": "sha256:e1da1e27104272ed7654dbf1493f553dc8dee486f4ab78b2806cd63b484d90ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Rows run Introduce, Model, Practice in pairs, Submit exit ticket, Recap: intro, main activities, close."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Every row has a right-hand Duration (5, 5, 25, 5, 5 min)."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Each row is a verb action such as 'Practice a feedback conversation in pairs', not a bare topic."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do to show understanding."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Only activity lengths appear; no clock or elapsed times to distinguish."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length or end time is shown; '45 min total' is only the sum of the rows."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "A table slide, not a statistical chart (it has the bold title 'More than half the workshop is paired practice')."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart; it is a lesson-plan table."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart, though the subtitle reads 'Feedback workshop - Toronto - 2026'."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate subtitle on white, both well above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table (durations are right-aligned anyway)."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table (activity text is left-aligned anyway)."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table and there are no decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin rules and padding, with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit and no value is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; header grey-slate on white is above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings 'Learning activity' and 'Duration' say what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Duration', 'min' and 'total' are used consistently with the title's workshop wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories; the longest activity fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (the text is sans serif anyway)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard unit 'min'; no new abbreviation invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header labels slate on white pass 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS and no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; values are 5 to 45."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Duration values dark on white."
+      }
+    },
+    "consulting": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce, Model, Practice, Submit exit ticket, Recap read in delivery order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each of five rows shows minutes at the right."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows are verb activities, e.g. 'Model a feedback conversation'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case' is a named learner check."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times shown."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length or end time; only a sum '45 min total'."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Table, not a statistical chart (bold title present)."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on white; grey about 5.7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table; no decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding only; no empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; nothing missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white; grey header text about 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings 'Learning activity' and 'Duration' name the columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terms ('min', 'total')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'min'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header labels on white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black duration text on white."
+      }
+    },
+    "editorial": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Order is intro, model, paired practice, exit ticket, recap."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each row ends with minutes (5, 5, 25, 5, 5)."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Verb-led activity rows such as 'Recap the model and name a next step'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row says what learners submit."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length; only the sum 45 min."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Table, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream; both above 4.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules only; no empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, headers brown-grey above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings 'Learning activity' and 'Duration'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'min'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header labels brown-grey on cream above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark durations on cream."
+      }
+    },
+    "midnight": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce, model, practise, exit ticket, recap in order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Minutes shown on every row."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Each row names an action, e.g. 'Practice a feedback conversation in pairs'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case'."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length shown."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Table, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on near-black navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on dark navy, header grey-blue also above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings name the contents."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'min'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue headings on dark navy above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White durations on dark navy."
+      }
+    },
+    "neutral": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Intro, model, pair practice, exit ticket, recap."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Every row carries a minutes value."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Verb-led activities rather than topics."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit-ticket row names what learners submit."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length shown."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Table, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules only, no spacer rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey headers about 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Learning activity' and 'Duration' headings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'min'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headers on white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark durations on white."
+      }
+    },
+    "technical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Introduce, model, practice, exit ticket, recap in delivery order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each activity has its minutes at right."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows start with verbs, e.g. 'Introduce the feedback model'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case' is the check."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times."
+      },
+      "lesson-plan-session": {
+        "answer": "n/a",
+        "evidence": "No session length; only sum of rows."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Table, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules and padding only, no empty rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'min'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headers on near-white above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark durations on near-white."
+      }
+    }
+  }
+}

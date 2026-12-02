@@ -1,0 +1,552 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "checklist": "sha256:d44d2402f1cc05d274e800c4146b4715c1afb70ea3e1ae19251d186fd31391ef",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each row holds one action with its owner (Jonas, Ana, Lea, Ana) and due date (15 Jan to 26 Feb) on the same line."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Actions start with Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions, under seven."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Columns headed Action, Owner and 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Rows run in date order 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "There is no status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column spans roughly 120-1100 px, far wider than Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government demonstration table; dates are not numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table (text is left-aligned anyway)."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers; not a UK government table."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules between rows, no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute exhibit; no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings Action, Owner, 'Due, 2027' say what each column holds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations (Jan, Feb)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on white above 4.5:1."
+      }
+    },
+    "consulting": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "One action per row with owner and date alongside."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner, 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Ordered by due date, 15 Jan to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column is much wider than Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white; grey headers about 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      }
+    },
+    "editorial": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each action sits on one row with owner and date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner, 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Date order 15 Jan to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column is widest by far."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; brown-grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey headings on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "One action per row with owner and date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner, 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Date order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column widest."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy; grey-blue headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue headings on dark navy above 4.5:1."
+      }
+    },
+    "neutral": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "One action per row with owner and date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner, 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Date order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column widest."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white; grey headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings on white above 4.5:1."
+      }
+    },
+    "technical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "One action per row with owner and date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Action, Owner, 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Date order."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column widest."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "Not a UK government table."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines only."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on near-white; slate headers above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings on near-white above 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "block": "budget-table",
+  "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+  "checklist": "sha256:f4e7f0f73c8ea1fa82388ca1f02dec4779705b75694bccc2a8173a4289241fc0",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "2027, 2028 and 2029 head consecutive columns beside four distinct costs."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "The bold Total row gives each annual total and 4,130e overall."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "The four cost lines form a single ungrouped list."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "The first header states $ thousand for all amounts."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "160e, 420e, 740e and 4,130e use the suffix explained below."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Store fit-out, Crew hiring and training, Delivery vans and Software licences are noun phrases."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Each annual column lists planned costs and their sum."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a dollar budget without UK government demo identification."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The table has no IBCS notation or reporting context."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The dollar budget is outside a UK government demonstration."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No amount has a fractional decimal."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Spacing and rules separate populated rows and columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute style is indicated. The missing cell displays a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal amounts and dark slate headings contrast with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns of marks appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The table does not show a variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative IBCS value labels appear."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The values are in table cells."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "The budget numbers are cells without a chart."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row and year headings identify each cost and its period."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No accompanying description repeats the cost categories."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The slide contains a table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a dollar spending table."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The simple budget is outside technical figures and defines e in a note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The period labels are dark slate on white."
+      }
+    },
+    "consulting": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Year columns increase from 2027 to 2029 and one cost is named per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "The final row totals 2,370, 1,020 and 740e by year."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No subgroups are indicated between heading and Total."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "The top left says $ thousand once, with bare numbers below."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "Estimated software and derived totals carry e and the note defines it."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "The four names label purchases or expenditure as noun phrases."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "The table lists annual fit-out, crew, van and software costs."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No UK government demonstration is indicated."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The budget has no IBCS scenario notation."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a generic dollar budget."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "The values are whole amounts."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin separators distinguish rows without any empty spacer structure."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute-style context is visible. Store fit-out shows a dash in 2029."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark body text and dark gray headers contrast with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical bar marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No IBCS or negative values are shown."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "Amounts are printed as table cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Rows name the spending and columns name the years and total."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The only prose explains e and does not repeat a cost name."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart category is visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels sit beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a budget table without a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a spending plan, and the note defines its estimate marker."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray labels and note contrast on white."
+      }
+    },
+    "editorial": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "The year columns run 2027, 2028, 2029 next to individual spending rows."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "A bold grand-total row follows Software licences and gives an amount for every year."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "The four costs are presented without group headings."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "The first cell identifies $ thousand as the table-wide unit."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "The cells marked e are explained in a note below."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "All four left-column items are noun phrases specifying expenditure."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Only four planned costs and their totals are shown."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The cream budget has no UK government demo indication."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The table has no indicated IBCS treatment."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The dollar table is outside a UK government demonstration."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no subunit decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules and padding space all populated rows without blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "The budget has no indicated Urban Institute style, though one cell shows a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black amounts and brown-gray headings contrast with cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar marks appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The numeric columns are table cells."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks appear."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart appears."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The table has no negative IBCS labels."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a budget table."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "The figures are cells rather than chart annotations."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings place each amount at a named cost and year or total."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The only accompanying sentence concerns estimates."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is no chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No chart categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The table has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is an ordinary budget and explains e below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray year labels and dark row names contrast with cream."
+      }
+    },
+    "midnight": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "2027, 2028 and 2029 appear in order above the four cost rows."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "The bold closing Total line shows per-year and overall costs."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "There is one set of costs without separately identified groups."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "The first header gives $ thousand for all cells."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "Software's 160e and the related totals are marked, and the note defines e."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "The cost names, including Delivery vans and Software licences, are noun phrases."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "The rows cover store setup costs by year."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "The illustration is a dollar budget outside UK government demos."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "The dark budget table shows no IBCS conventions."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "No UK government demonstration is apparent."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "Only whole numbers and a dash appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The dark row separators and padding provide spacing without empty rows."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "This is a dark budget table outside any indicated Urban Institute style."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White cell content and pale slate headers contrast on navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical bar marks are shown."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The figures are costs without variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series appears."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negatives and no indicated IBCS conventions."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "The numbers are table values."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year and cost headings identify the axis of each entry."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The footnote defines estimates, without another set of cost labels."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "The text labels a table."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no plotted categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide is a spending plan with one explained estimate mark."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White cost names and pale blue-gray headings contrast with navy."
+      }
+    },
+    "neutral": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Three annual columns from 2027 to 2029 follow the named cost column."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "Total appears on the final row with per-year sums and 4,130e overall."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "No cost groups are shown."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "The header states $ thousand once."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "The visible e suffix is decoded as an estimate by the footnote."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Store fit-out and the other three line names are parallel noun phrases."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "The table contains cost categories and yearly totals."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no identified UK government demonstration."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "No IBCS scenarios or notation mark this table."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The illustration is a generic dollar budget."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "There are no decimals below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Uniform row padding and rules separate the populated table."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute treatment is indicated. The fit-out cell has a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers and headers contrast with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No column marks appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All shown values are positive and outside indicated IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "Only table values are printed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year and category labels identify each figure's row and column."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The footnote has no alternate wording for any category."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There is no chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no chart category."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "There is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a budget and the e mark is explained."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category and year labels are dark on white."
+      }
+    },
+    "technical": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "The columns read 2027 through 2029, with one named line per cost."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "The last row gives Total by year and for the whole plan."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "n/a",
+        "evidence": "The four costs are listed in one group."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "$ thousand appears once at top left as the shared unit."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "The four estimated values carry e and the footer defines the letter."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "All four line names are noun phrases describing expenses."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "The pale table lists spending by year with totals."
+      },
+      "cell-numeric-alignment": {
+        "answer": "n/a",
+        "evidence": "No UK government demo designation is shown."
+      },
+      "cell-text-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no indicated IBCS treatment."
+      },
+      "cell-precision": {
+        "answer": "n/a",
+        "evidence": "The planned dollar costs have no UK government demo context."
+      },
+      "cell-leading-zero": {
+        "answer": "n/a",
+        "evidence": "No decimal smaller than one is shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The populated rows use spacing and horizontal rules without blank spacers."
+      },
+      "cell-missing": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute styling is indicated, although 2029 fit-out shows a long dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and dark slate text stand out on pale gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars are drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No plotted columns are drawn."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There are no line-chart points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The numbers are positive and outside indicated IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "n/a",
+        "evidence": "Figures appear in cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Period, total and cost labels anchor the amounts they describe."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The estimate note does not restate a table category."
+      },
+      "label-horizontal": {
+        "answer": "n/a",
+        "evidence": "There are no chart labels."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit is tabular."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a cost table outside UK government charts."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The budget names use ordinary language and the note spells out e."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All row labels and period headers contrast on the pale field."
+      }
+    }
+  }
+}

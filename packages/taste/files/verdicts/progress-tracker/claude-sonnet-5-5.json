@@ -1,0 +1,384 @@
+{
+  "block": "progress-tracker",
+  "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
+  "checklist": "sha256:56e8f9a81804c792b50532749f0e44c8329c677d27eaef80da6df7932861ab32",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps Diagnose, Design, Build, Roll out sit on one left-to-right track joined by lines."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps, within 3 to 7."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a filled blue disc and bold name; done steps carry dark ticks; Roll out is an outlined disc with readable dark text, not greyed."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Diagnose and Design have tick discs and the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Names are one or two words, verb-led: Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Text Step 3 of 4 sits above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Each step shows only name and status word, no activity lists, dates or percentages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status sit directly under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Status words Done, In progress, Not started are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and slate status text on white above 4.5:1."
+      }
+    },
+    "consulting": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps on one left-to-right track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a bright blue disc and bold name; later step outlined but readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Tick discs plus the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only name and status per step."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and grey status text about 5.3:1 on white."
+      }
+    },
+    "editorial": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps on one left-to-right track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a rust disc and bold name; later step outlined but readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Tick discs plus the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only name and status per step."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and brown-grey status on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps on one left-to-right track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a light blue disc and bold white name; later step outlined and still readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "White tick discs plus the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only name and status per step."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and grey-blue status on navy above 4.5:1."
+      }
+    },
+    "neutral": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps on one left-to-right track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a blue disc and bold name; later step outlined but readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Tick discs plus the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only name and status per step."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and grey status about 5.7:1 on white."
+      }
+    },
+    "technical": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four steps on one left-to-right track."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build has a blue disc and bold name; later step outlined but readable."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Tick discs plus the word Done."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Step 3 of 4 above the track."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Only name and status per step."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and status under each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain status words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and slate status on near-white above 4.5:1."
+      }
+    }
+  }
+}

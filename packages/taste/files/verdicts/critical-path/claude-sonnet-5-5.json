@@ -1,0 +1,1080 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:3721b815ff4fb79fab12b53b79357646b897e33598a0bde16d2ac9887bea4345",
+  "checklist": "sha256:0bf491517867f19b6541aeb1f71fe74011cbadd34e545477dc78a57a9af9a0f4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Blue arrows run A1 Survey site, B1 Order switchgear, D1 Fit switchgear, F1 Commission plant, then to the Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Tasks carry unique IDs A1-F1 and 'N days'; footer states 'Working days (Mon-Fri)'."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Marked tasks 4+8+7+5 = 24 days, equal to the Finish; the unmarked branch C1+E1 (7+4) is shorter."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars; one Mon-Fri working-day basis, so nothing to acknowledge."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical tasks are blue-filled with thick blue borders and blue arrows; C1, E1 are pale grey; key says 'Critical path'."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks plus a finish milestone, under twelve; both routes (via B1/D1 and via C1/E1) reach F1 and the finish."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a schedule network diagram, not a statistical chart (it does carry the title 'Switchgear sets the 24-day finish')."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart for a general audience; it is a task network diagram."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the title is 5 words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the title does lead with 'Switchgear'."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle and not a general-audience statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate title text on white background, far above 4.5:1."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram (task network); each node is nevertheless named, e.g. 'Survey site'."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 container or component diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram; no gateways."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram (blue vs grey is explained by the key anyway)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light blue and on pale grey node fills, comfortably above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or IBCS labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit and no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; durations are small integers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Duration text ('8 days', '24 days') is dark on light fills, high contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The one key 'Critical path' is needed because the highlighted nodes are not otherwise labelled as critical."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart with a data series."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key is a swatch and text at bottom left with no enclosing box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; the single entry is on one line anyway."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Critical nodes also have a heavier outline and a connected arrow chain, not only colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Critical path' is dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each node shows ID, verb name and days, e.g. 'D1 Fit switchgear 7 days'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms are plain and consistent: 'days', 'Critical path', 'Finish'; title and footer use the same wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node and key text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; the longest is 'Plant ready for service', wrapped on three lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (the text is sans serif anyway)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; only A1-F1 node IDs and plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Node and footer text is dark on light backgrounds."
+      }
+    },
+    "consulting": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Bright blue arrows chain A1, B1, D1, F1 and on into the Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Unique IDs A1-F1 each with 'N days'; footer 'Working days (Mon-Fri)'."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "4+8+7+5 = 24 days on the marked chain, matching the 24-day finish; C1+E1 branch is shorter."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing calendars; single working-day basis stated."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical nodes are periwinkle-filled with thick blue outlines and blue arrows; others are grey; key names it."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks and one finish; both routes end at F1 and the finish milestone."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Network diagram, not a statistical chart (title 'Switchgear sets the 24-day finish' is there)."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a general-audience finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle; not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif title on white."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN; no gateways."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on periwinkle and on light grey fills, well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Day counts are dark on light fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The 'Critical path' key explains the highlight, which direct labels do not."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS data chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Swatch and text sit bare at bottom left."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Critical nodes have heavier borders and chained arrows as well as fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 'Critical path' text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every node has ID, name and duration."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words 'days', 'Critical path', 'Finish' used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations invented; only node IDs."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on light backgrounds."
+      }
+    },
+    "editorial": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Rust-coloured arrows run A1, B1, D1, F1 and into the Finish box without a break."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "IDs A1-F1 unique, each 'N days', footer 'Working days (Mon-Fri)'."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Marked 4+8+7+5 = 24 equals the finish; C1/E1 branch sums shorter."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or mixed calendars shown."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical nodes tan-filled with thick rust borders and rust arrows; the rest are pale beige; key present."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks, one finish, both routes reach the finish."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Network diagram, not a statistical chart (serif title is present)."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle; not statistical."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif title on cream, high contrast."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on tan (#d9b3a0-like) and beige fills is well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Day counts dark on tan/beige."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key explains the highlight colour, which nodes do not label themselves."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Swatch and text with no surrounding box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Thick borders and continuous arrow chain mark the path besides fill colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "ID, name and days on each node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms throughout ('days', 'Critical path')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on light fills."
+      }
+    },
+    "midnight": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Light-blue arrows chain A1, B1, D1, F1 to the Finish box on the dark slide."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Unique IDs A1-F1 with 'N days'; footer states working days Mon-Fri."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "4+8+7+5 = 24 for the marked chain; C1+E1 branch only 11 days between A1 and F1."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing calendars."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical nodes have bright blue borders and lighter navy fill with blue arrows; non-critical are darker with grey arrows; key present."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks plus finish; both routes reach it."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Task network, not a statistical chart (title is shown in white)."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black navy."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on mid-navy critical fill (about 8:1) and on dark navy non-critical fill."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Day counts are white on dark navy fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key explains the highlight, which direct labels do not."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Swatch plus text, no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Thick bright borders and the unbroken arrow chain mark critical tasks besides fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each node has ID, name, days."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark fills, high contrast."
+      }
+    },
+    "neutral": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Blue arrows link A1, B1, D1, F1 and the Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Unique IDs A1-F1, 'N days' on each, 'Working days (Mon-Fri)' in footer."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Marked 4+8+7+5 = 24, equals finish; other branch 4+7+4+5 = 20."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or calendar differences."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical nodes lavender-blue with heavy blue borders, others light grey; key 'Critical path'."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks and finish; both routes reach the finish."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Task network, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on lavender and grey fills."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Day counts dark on light fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key is the only way the highlight is explained."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No enclosing box around key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Heavy borders and the arrow chain carry the path besides fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "ID, name and duration on every node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light backgrounds."
+      }
+    },
+    "technical": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Navy arrows connect A1, B1, D1, F1 and the Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Unique IDs, 'N days' on each node, footer 'Working days (Mon-Fri)'."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "4+8+7+5 = 24 on marked tasks; C1/E1 route is shorter."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or calendar differences."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical nodes steel-blue with thick navy borders and arrows; C1, E1 pale grey; key present."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six tasks plus finish; every route ends at the finish."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Task network, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on steel blue (#a3b4d8-like) and pale grey fills, above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Day counts dark on light fills."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key is needed to explain the highlighted path."
+      },
+      "legend-single-series": {
+        "answer": "n/a",
+        "evidence": "Not IBCS."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key has no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Thick borders and arrow chain besides fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "ID, name and days on every node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light fills."
+      }
+    }
+  }
+}
