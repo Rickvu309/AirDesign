@@ -3,9 +3,9 @@ import {
   airaPlanTool,
   airaRoutes,
   readAiraQuestion,
-  sentWithoutScreenshots,
   screenshotsIn,
   type AiraQuestion,
+  type Run,
   type ModelMessage,
   type ReplyBlock,
   type ToolAnswer,
@@ -15,13 +15,15 @@ import { toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
-import { takeTurn, waitForTurn } from "@/aira/aira-turn"
+import { nextTurn } from "@/aira/aira-turn"
 import { continueRequest, conversationContext, userMessage } from "@/aira/aira-context"
-import { calledSteps } from "@/aira/aira-called-steps"
+import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
+import { reviewInstructions, reviewRows, reviewSlides, type CaptureReview } from "@/aira/aira-review"
+export { airaStep } from "@/aira/aira-step"
 
-import { callPlan, omittedCheckScreenshots, type PlanEvent } from "@/aira/aira-run"
+import { callPlan, omittedCheckScreenshots, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
@@ -37,9 +39,13 @@ export type AiraEvent =
   | ({ readonly type: "add" } & AiraRequest)
   | { readonly type: "question"; readonly id: string; readonly question: AiraQuestion }
   | { readonly type: "question-answered"; readonly id: string; readonly text: string }
-  | { readonly type: "text"; readonly text: string }
+  | { readonly type: "text"; readonly text: string; readonly fresh?: true }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | PlanEvent
+  | { readonly type: "continue-run" }
+  | { readonly type: "run-left"; readonly run: Run }
+  | { readonly type: "review-start"; readonly slides: number }
+  | { readonly type: "review-done"; readonly fixes: number; readonly usage: WeekUsage; readonly run: Run }
   | {
       readonly type: "replied"
       readonly messages: readonly ModelMessage[]
@@ -78,179 +84,13 @@ export type AskOptions = {
   readonly after?: Promise<AiraChat | undefined>
   readonly opened?: Promise<unknown>
   readonly pendingFonts?: () => readonly string[]
+  readonly captureReview?: CaptureReview
 }
 
 const continuationLimit = 2
 
 export function airaChat(deck: string): AiraChat {
   return { deck, history: [], answers: [], exchanges: [], usage: null }
-}
-
-function withRun(runs: readonly string[], run: string | undefined): readonly string[] {
-  return run === undefined || runs.includes(run) ? runs : [...runs, run]
-}
-
-function changeLast(chat: AiraChat, change: (exchange: AiraExchange) => AiraExchange): AiraChat {
-  const last = chat.exchanges.at(-1)
-  if (last === undefined) return chat
-  return { ...chat, exchanges: [...chat.exchanges.slice(0, -1), change(last)] }
-}
-
-function said(steps: readonly AiraStep[], text: string): readonly AiraStep[] {
-  const last = steps.at(-1)
-  if (last?.kind !== "text") return [...steps, { kind: "text", text }]
-  return [...steps.slice(0, -1), { kind: "text", text: `${last.text}${text}` }]
-}
-
-function settled(
-  steps: readonly AiraStep[],
-  id: string,
-  state: ToolState,
-  refusal: string | undefined,
-  fontIssue?: FontIssue,
-  bakedLayouts?: readonly string[],
-): readonly AiraStep[] {
-  return steps.map((step) => {
-    if (step.kind !== "tool" || step.id !== id) return step
-    return {
-      kind: step.kind,
-      id: step.id,
-      name: step.name,
-      state,
-      ...(step.summary === undefined ? {} : { summary: step.summary }),
-      ...(step.redo === true ? { redo: true } : {}),
-      ...(state !== "refused" || refusal === undefined ? {} : { refusal }),
-      ...(fontIssue === undefined ? {} : { fontIssue }),
-      ...(bakedLayouts === undefined || bakedLayouts.length === 0 ? {} : { bakedLayouts }),
-    }
-  })
-}
-
-function changeAt(chat: AiraChat, at: number, change: (exchange: AiraExchange) => AiraExchange): AiraChat {
-  return { ...chat, exchanges: chat.exchanges.map((exchange, index) => (index === at ? change(exchange) : exchange)) }
-}
-
-function withoutFailure({ undoFailed: _, ...exchange }: AiraExchange): AiraExchange {
-  return exchange
-}
-
-function ended(steps: readonly AiraStep[]): readonly AiraStep[] {
-  return steps.map((step) => (step.kind === "tool" && step.state === "working" ? { ...step, state: "stopped" } : step))
-}
-
-export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
-  switch (event.type) {
-    case "ask": {
-      const { openingSources: _, ...before } = chat
-      const files = event.files ?? []
-      const exchange: AiraExchange = { asked: event.text, steps: [], end: "working", runs: [] }
-      return {
-        ...before,
-        requestAt: chat.history.length,
-        ...(files.length === 0 ? {} : { openingSources: files.map(({ source }) => source) }),
-        exchanges: [
-          ...chat.exchanges,
-          {
-            ...exchange,
-            ...(files.length === 0 ? {} : { files: files.map(({ details }) => details) }),
-            ...(event.target === undefined ? {} : { target: event.target }),
-            ...(event.pickedUp === true ? { pickedUp: true } : {}),
-          },
-        ],
-      }
-    }
-    case "retry":
-      return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
-    case "add":
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: [
-          ...last.steps,
-          { kind: "added", text: event.text, ...(event.target === undefined ? {} : { target: event.target }) },
-        ],
-      }))
-    case "question":
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: [...last.steps, { kind: "question", id: event.id, question: event.question }],
-      }))
-    case "question-answered":
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: last.steps.map((step) =>
-          step.kind === "question" && step.id === event.id ? { ...step, answer: event.text } : step,
-        ),
-      }))
-    case "text":
-      return changeLast(chat, (last) => ({ ...last, steps: said(last.steps, event.text) }))
-    case "tool":
-      if (event.name === airaPlanTool.name || event.name === airaAskTool.name) return chat
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
-      }))
-    case "replied": {
-      const { openingSources: _, ...before } = chat
-      const next: AiraChat = {
-        ...before,
-        requestAt: event.requestAt,
-        history: [...event.messages.map(sentWithoutScreenshots), { role: "assistant", content: event.content }],
-        answers: [],
-        usage: event.usage,
-      }
-      return changeLast(next, (last) => ({ ...last, steps: calledSteps(last.steps, event.content) }))
-    }
-    case "answered": {
-      const { answer, run, state, refusal, fontIssue, bakedLayouts } = event
-      const next = { ...chat, answers: [...chat.answers, answer] }
-      return changeLast(next, (last) => ({
-        ...last,
-        steps: settled(last.steps, answer.tool_use_id, state, refusal, fontIssue, bakedLayouts),
-        runs: withRun(last.runs, run),
-      }))
-    }
-    case "plan-checking":
-      return changeLast(chat, (last) => ({ ...last, run: event.run }))
-    case "plan-result": {
-      const next = { ...chat, answers: [...chat.answers, event.answer] }
-      const run = event.run
-      return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
-    }
-    case "plan-screenshot-omitted": {
-      const answers = chat.answers.map(
-        (answer) => event.answers.find((replaced) => replaced.tool_use_id === answer.tool_use_id) ?? answer,
-      )
-      return changeLast({ ...chat, answers }, (last) => ({ ...last, run: event.run }))
-    }
-    case "landed":
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: settled(last.steps, event.id, "done", undefined),
-        runs: withRun(last.runs, event.run),
-      }))
-    case "end": {
-      const next = event.usage === undefined ? chat : { ...chat, usage: event.usage }
-      return changeLast(next, (last) => ({ ...last, end: event.end, steps: ended(last.steps) }))
-    }
-    case "undone":
-    case "undo-stays":
-      return changeAt(chat, event.exchange, (exchange) => ({
-        ...withoutFailure(exchange),
-        ...(event.type === "undone" ? { end: "undone" as const } : {}),
-        ...(event.kept.length === 0 ? {} : { kept: event.kept }),
-        ...(event.later === undefined || event.later.length === 0 ? {} : { later: event.later }),
-        ...(event.left.length === 0 ? {} : { left: event.left }),
-        ...(event.waiting.length === 0 ? {} : { waiting: event.waiting }),
-      }))
-    case "undo-refused":
-      return changeAt(chat, event.exchange, (exchange) => ({ ...withoutFailure(exchange), undoRefused: true }))
-    case "undo-failed":
-      return changeAt(chat, event.exchange, (exchange) => ({
-        ...exchange,
-        runs: event.runs,
-        undoFailed: event.reason ?? true,
-      }))
-  }
 }
 
 function untilStopped(work: Promise<unknown>, signal: AbortSignal): Promise<void> {
@@ -384,13 +224,21 @@ async function converse(
       update({ type: "end", end: "malformed" })
       break
     }
-    const turned = await takeTurn(send, ask, chat.deck, context.request, signal, update)
-    if (turned.kind === "wait") {
-      await waitForTurn(turned.ms, signal)
-      if (!signal.aborted) continue
-      update({ type: "end", end: "stopped" })
-      break
+    const planned = run !== undefined
+    let pending = ""
+    const showText = () => {
+      if (pending !== "") update({ type: "text", text: pending, fresh: true })
+      pending = ""
     }
+    const showTurn = (event: AiraEvent) => {
+      if (planned && event.type === "text") {
+        pending += event.text
+        return
+      }
+      showText()
+      update(event)
+    }
+    const turned = await nextTurn(send, ask, chat.deck, context.request, signal, showTurn)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       update({ type: "end", end: turned.end, usage: turned.usage })
@@ -398,11 +246,58 @@ async function converse(
     }
     if (run !== undefined) screenshot = screenshotsIn(context.request.messages).at(-1) ?? screenshot
     const capped = turned.stop === "max_tokens"
+    if (!capped) continuations = 0
     const content: readonly ReplyBlock[] =
       capped && turned.content.length === 0 ? [{ type: "text", text: "My reply was cut off." }] : turned.content
-    update({ type: "replied", ...context.stored, content, usage: turned.usage })
     const calls = turned.content.filter((block) => block.type === "tool_use")
+    if (calls.length > 0 || capped) showText()
+    update({ type: "replied", ...context.stored, content, usage: turned.usage })
     if (calls.length === 0 && !capped) {
+      const exchange = chat.exchanges.at(-1)
+      let run = exchange?.run
+      if (run !== undefined) {
+        const gate = runEndGate(run, exchange?.continuations ?? 0)
+        if (gate.kind === "continue") {
+          update({ type: "continue-run" })
+          sent = userMessage([], { text: gate.text })
+          continue
+        }
+        if (gate.kind === "left") {
+          run = gate.run
+          update({ type: "run-left", run })
+        }
+        const rows = reviewRows(run)
+        if (
+          options.captureReview !== undefined &&
+          rows.length > 0 &&
+          !exchange?.steps.some((step) => step.kind === "review")
+        ) {
+          const reviewed = await reviewSlides({
+            run,
+            rows,
+            capture: options.captureReview,
+            send,
+            ask,
+            deck: chat.deck,
+            signal,
+            update,
+          })
+          if (reviewed.kind === "ended") {
+            if (reviewed.end === "stopped") stopped = stopAsk(send, ask)
+            update({ type: "end", end: reviewed.end, usage: reviewed.usage })
+            break
+          }
+          const { findings, usage } = reviewed
+          const fixes = [...findings.values()].reduce((sum, faults) => sum + faults.length, 0)
+          const checked = fixes === 0 ? run : reopenReviewedRows(run, new Set(findings.keys()))
+          update({ type: "review-done", fixes, usage, run: checked })
+          if (fixes > 0) {
+            sent = userMessage([], { text: reviewInstructions(findings) })
+            continue
+          }
+        }
+      }
+      showText()
       update({ type: "end", end: "done" })
       break
     }
@@ -470,7 +365,7 @@ async function converse(
       update({ type: "end", end: "cut-off" })
       break
     }
-    continuations = capped ? continuations + 1 : 0
+    if (capped) continuations += 1
     const more = options.added?.()
     if (more !== undefined) update({ type: "add", ...more })
     const instruction = more ?? (capped ? { text: continueRequest } : undefined)

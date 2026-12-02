@@ -1,5 +1,5 @@
 import { bytesOf } from "@airdesign/doom"
-import { airaPlanTool } from "./aira-plan.js"
+import { airaPlanTool, readReviewPlan, type ReviewPlan } from "./aira-plan.js"
 import { airaAskTool } from "./aira-ask.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
@@ -71,6 +71,12 @@ export type ToolAnswer = {
 export type ModelMessage =
   | { readonly role: "user"; readonly content: string | readonly UserBlock[] }
   | { readonly role: "assistant"; readonly content: readonly ReplyBlock[] }
+
+export type ModelInput = ModelMessage | { readonly role: "user"; readonly content: readonly ResultBlock[] }
+
+export type ReviewRequest = Readonly<ReviewPlan> & {
+  readonly batches: readonly { readonly keys: readonly string[]; readonly image: ImageBlock }[]
+}
 
 export type ModelTool = {
   readonly name: string
@@ -189,15 +195,15 @@ function screenshotsOf(answer: ToolAnswer): readonly ImageBlock[] {
   return typeof answer.content === "string" ? [] : answer.content.filter((block) => block.type === "image")
 }
 
-export function screenshotsIn(messages: readonly ModelMessage[]): readonly ImageBlock[] {
+export function screenshotsIn(messages: readonly ModelInput[]): readonly ImageBlock[] {
   return messages.flatMap((message) =>
-    message.role === "user" && Array.isArray(message.content)
+    message.role === "user" && typeof message.content !== "string"
       ? message.content.flatMap((block) => (block.type === "tool_result" ? screenshotsOf(block) : []))
       : [],
   )
 }
 
-export function airaWordBytes(messages: readonly ModelMessage[], runContext?: AiraRunContext): number {
+export function airaWordBytes(messages: readonly ModelInput[], runContext?: AiraRunContext): number {
   return (
     bytesOf(JSON.stringify(messages)) -
     screenshotsIn(messages).reduce((total, { source }) => total + source.data.length, 0) +
@@ -207,7 +213,7 @@ export function airaWordBytes(messages: readonly ModelMessage[], runContext?: Ai
   )
 }
 
-export function airaInputBytes(messages: readonly ModelMessage[], runContext?: AiraRunContext): number {
+export function airaInputBytes(messages: readonly ModelInput[], runContext?: AiraRunContext): number {
   return (
     airaWordBytes(messages, runContext) +
     messages.reduce((total, message) => {
@@ -347,6 +353,41 @@ export function readTurn(raw: unknown): TurnRead {
   if (screenshot?.type === "image" && screenshot.source.data.length > airaScreenshotBytes) return { ok: false }
   const runContext = { outline, progress, ...(screenshot?.type === "image" ? { screenshot } : {}) }
   return { ok: true, deck: deck.deck, messages, ask, runContext }
+}
+
+export function readReviewTurn(raw: unknown) {
+  const body = fieldsOf(raw)
+  if (body === undefined || !named(body, ["deck", "review"], ["ask"])) return undefined
+  const ask = body.ask
+  if (ask !== undefined && !(typeof ask === "string" && askId.test(ask))) return undefined
+  const deck = readDeckId(body.deck)
+  const review = fieldsOf(body.review)
+  if (!deck.ok || review === undefined || !named(review, ["brief", "rows", "batches"])) return undefined
+  const plan = readReviewPlan({ brief: review.brief, rows: review.rows })
+  const batches = review.batches
+  if (plan === undefined || !Array.isArray(batches) || batches.length === 0 || batches.length > airaScreenshotCap)
+    return undefined
+  const remaining = new Set(plan.rows.map(({ key }) => key))
+  const content: ResultBlock[] = [{ type: "text", text: JSON.stringify(plan) }]
+  let bytes = 0
+  for (const rawBatch of batches) {
+    const batch = fieldsOf(rawBatch)
+    if (batch === undefined || !named(batch, ["keys", "image"])) return undefined
+    const { keys } = batch
+    if (!Array.isArray(keys) || keys.length === 0 || keys.length > 4) return undefined
+    if (!keys.every((key) => typeof key === "string" && remaining.delete(key))) return undefined
+    const image = resultBlock(batch.image, true)
+    if (image?.type !== "image") return undefined
+    bytes += image.source.data.length
+    if (bytes > airaScreenshotBytes) return undefined
+    content.push({ type: "text", text: JSON.stringify({ keys }) }, image)
+  }
+  return {
+    deck: deck.deck,
+    ask,
+    messages: [{ role: "user", content } satisfies ModelInput],
+    screenshots: { count: batches.length, bytes },
+  }
 }
 
 function stopCall(raw: unknown): StopCall | undefined {

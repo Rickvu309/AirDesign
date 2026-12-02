@@ -256,6 +256,14 @@ function readStep(raw: unknown): AiraStep | undefined {
     return { ...read, refusal: step.refusal, ...(fontIssue === undefined ? {} : { fontIssue }) }
   }
   if (step.kind === "retry") return { kind: "retry" }
+  if (step.kind === "review") {
+    const { state, slides, fixes } = step
+    if (state === "stopped" || state === "refused") return { kind: "review", state }
+    if (state === "working" && typeof slides === "number" && Number.isSafeInteger(slides) && slides > 0)
+      return { kind: "review", state, slides }
+    if (state === "done" && typeof fixes === "number" && Number.isSafeInteger(fixes) && fixes >= 0)
+      return { kind: "review", state, fixes }
+  }
   return undefined
 }
 
@@ -275,6 +283,8 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const run = readAiraRun(exchange.run)
   const files = readFiles(exchange.files)
   const target = readAiraTarget(exchange.target)
+  const continuations =
+    exchange.continuations === 1 || exchange.continuations === 2 ? exchange.continuations : undefined
   const read: AiraExchange = { asked: exchange.asked, steps: steps as AiraStep[], end: exchange.end as AiraEnd, runs }
   return {
     ...read,
@@ -282,6 +292,7 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(run === undefined ? {} : { run }),
     ...(target === undefined ? {} : { target }),
     ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
+    ...(continuations === undefined ? {} : { continuations }),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
     ...(kept.length === 0 ? {} : { kept }),

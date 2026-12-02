@@ -44,6 +44,7 @@ export function AiraPanel({
   hidden,
   opened,
   pendingFonts,
+  captureReview,
   undo: undoRun,
   online = true,
   now = Date.now,
@@ -59,6 +60,7 @@ export function AiraPanel({
   hidden: boolean
   opened?: () => Promise<unknown>
   pendingFonts?: () => readonly string[]
+  captureReview?: AskOptions["captureReview"]
   undo: UndoRun
   online?: boolean
   now?: () => number
@@ -220,6 +222,7 @@ export function AiraPanel({
       after: finishing.current,
       ...(opened === undefined ? {} : { opened: opened() }),
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
+      ...(captureReview === undefined ? {} : { captureReview }),
     })
     finishing.current = asking
     const done = await asking.finally(() => clearTimeout(timer))

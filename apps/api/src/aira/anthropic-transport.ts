@@ -1,9 +1,9 @@
-import { screenshotsIn, type ModelMessage, type ModelTool } from "@airdesign/catalog"
+import { screenshotsIn, type ModelInput, type ModelTool } from "@airdesign/catalog"
 import Anthropic from "@anthropic-ai/sdk"
 
 import type { ModelCall, ModelOpen, Transport } from "./aira.js"
 
-type Block = Exclude<ModelMessage["content"], string>[number]
+type Block = Exclude<ModelInput["content"], string>[number]
 
 function blockParam(block: Block): Anthropic.ContentBlockParam {
   if (block.type !== "tool_result") return block
@@ -11,7 +11,7 @@ function blockParam(block: Block): Anthropic.ContentBlockParam {
   return { ...block, content: typeof content === "string" ? content : content.map((each) => ({ ...each })) }
 }
 
-function messageParam(message: ModelMessage): Anthropic.MessageParam {
+function messageParam(message: ModelInput): Anthropic.MessageParam {
   if (typeof message.content === "string") return { role: message.role, content: message.content }
   return { role: message.role, content: message.content.map(blockParam) }
 }
@@ -57,11 +57,15 @@ export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParams
   return {
     model: call.model,
     max_tokens: call.max_tokens,
-    system: [{ type: "text", text: call.system, cache_control: ephemeral }],
-    tools: call.tools.map(toolParam),
-    ...(call.runContext === undefined
-      ? { messages: call.messages.map(messageParam), cache_control: ephemeral }
-      : { messages: runMessages(call, call.runContext) }),
+    ...(call.tools.length === 0
+      ? { system: call.system, messages: call.messages.map(messageParam) }
+      : {
+          system: [{ type: "text" as const, text: call.system, cache_control: ephemeral }],
+          tools: call.tools.map(toolParam),
+          ...(call.runContext === undefined
+            ? { messages: call.messages.map(messageParam), cache_control: ephemeral }
+            : { messages: runMessages(call, call.runContext) }),
+        }),
     metadata: { user_id: call.metadata.user_id },
     output_config: { effort: call.output_config.effort },
     stream: true,

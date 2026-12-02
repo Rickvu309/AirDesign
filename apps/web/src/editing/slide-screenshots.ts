@@ -10,11 +10,15 @@ function base64(bytes: Uint8Array): string {
   return btoa(text)
 }
 
-async function encoded(canvas: OffscreenCanvas): Promise<string | null> {
-  for (const quality of screenshotQualities) {
+export async function encodeScreenshot(
+  canvas: OffscreenCanvas,
+  limit = screenshotLimit,
+  qualities: readonly number[] = screenshotQualities,
+): Promise<string | null> {
+  for (const quality of qualities) {
     const blob = await canvas.convertToBlob({ type: "image/jpeg", quality })
     const data = base64(new Uint8Array(await blob.arrayBuffer()))
-    if (data.length <= screenshotLimit) return data
+    if (data.length <= limit) return data
   }
   return null
 }
@@ -30,5 +34,5 @@ export async function jpegOf(image: CanvasImageSource, width: number, height: nu
   await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
   context.fillRect(0, 0, width, height)
   context.drawImage(image, 0, 0, width, height)
-  return encoded(canvas)
+  return encodeScreenshot(canvas)
 }

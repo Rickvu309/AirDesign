@@ -11,12 +11,14 @@ if (!named.ok) throw new Error("deck id")
 const deck = {
   deck: named.deck,
   view: () => doom.emptyDoom,
+  server: () => doom.emptyDoom,
   undoRun: async () => ({ ok: false, reason: "nothing" }) as const,
 }
+const assetUrl = () => undefined
 
 describe("the Agent side of the Doom editor", () => {
   it("is today's Aira panel: the empty state and the Ask Aira composer, with no column of its own", () => {
-    const markup = renderToStaticMarkup(<AgentPanel deck={deck} view={doom.emptyDoom} />)
+    const markup = renderToStaticMarkup(<AgentPanel deck={deck} view={doom.emptyDoom} assetUrl={assetUrl} />)
     expect(markup).toContain("data-aira-panel")
     expect(markup).toContain("data-aira-welcome")
     expect(markup).toContain(airaCopy.askAira)
@@ -34,7 +36,9 @@ describe("the Agent side of the Doom editor", () => {
       phase: "start",
     })
     if (doom.isRefusal(edited)) throw new Error(edited.refused)
-    const markup = renderToStaticMarkup(<AgentPanel deck={{ ...deck, view: () => edited }} view={edited} />)
+    const markup = renderToStaticMarkup(
+      <AgentPanel deck={{ ...deck, view: () => edited }} view={edited} assetUrl={assetUrl} />,
+    )
     expect(markup).not.toContain("Claude Code")
     expect(markup).toContain("data-aira-welcome")
   })

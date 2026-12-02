@@ -21,6 +21,34 @@ export type PlanEvent =
   | { readonly type: "plan-screenshot-omitted"; readonly answers: readonly ToolAnswer[]; readonly run: Run }
 
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
+const continuationLimit = 2
+
+function unfinished(row: RunRow): boolean {
+  return row.state !== "done" && row.state !== "left"
+}
+
+export function runEndGate(run: Run, continuations: number) {
+  const keys = run.rows.filter(unfinished).map(({ key }) => key)
+  if (keys.length === 0) return { kind: "complete" } as const
+  if (continuations < continuationLimit) {
+    const text =
+      keys.length === 1
+        ? `Row ${keys[0]} is not checked. Check it, or leave it with a reason.`
+        : `Rows ${keys.join(", ")} are not checked. Check them, or leave them with a reason.`
+    return { kind: "continue", text } as const
+  }
+  const rows = run.rows.map((row): RunRow =>
+    unfinished(row) ? { ...row, state: "left", reason: "not finished" } : row,
+  )
+  return { kind: "left", run: { ...run, rows } } as const
+}
+
+export function reopenReviewedRows(run: Run, keys: ReadonlySet<string>): Run {
+  return {
+    ...run,
+    rows: run.rows.map((row) => (keys.has(row.key) ? { ...row, state: "checking", looked: false } : row)),
+  }
+}
 
 function reviseRun(
   run: Run | undefined,
@@ -48,9 +76,9 @@ function replaceRunRow(run: Run, row: RunRow): Run {
 function runCheckScript(slide: string): string {
   const target = JSON.stringify(slide)
   return [
-    `const { id, kind, measured, problems } = get({ target: ${target} })`,
+    `const { id, kind, measured, problems, children } = get({ target: ${target} })`,
     `if (kind === "slide") { screenshot({ target: ${target} }) }`,
-    "({ id, kind, measured, problems })",
+    "({ id, kind, measured, problems, blank: children.length === 0 })",
   ].join("\n")
 }
 
@@ -82,7 +110,9 @@ function checkedRunRow({
 }): { readonly row: RunRow; readonly answer: ToolAnswer } {
   const result = fieldsOf(outcome?.fields?.result)
   const validSlide = outcome?.ok === true && result?.kind === "slide" && result.id === slide
-  const problems = validSlide ? measuredProblems(result.problems) : undefined
+  const reported = validSlide ? measuredProblems(result.problems) : undefined
+  const problems =
+    reported !== undefined && result?.blank === true ? [...reported, "This slide is blank. Add its content."] : reported
   const measured = problems !== undefined && result?.measured !== false
   const noPainter = outcome?.fields?.screenshotStatus === "no-painter"
   const image = validSlide ? checkImage(outcome, slide) : undefined
@@ -101,7 +131,8 @@ function checkedRunRow({
             : "The slide screenshot did not arrive for this revision. Check again."
   const state = done ? "done" : "checking"
   const attempts = row.attempts + Number(!done)
-  const text = JSON.stringify({ key: row.key, slide, state, attempts, problems, looked: fits, note })
+  const next = !done && attempts >= 3 ? "Fix the row before checking again, or leave it with a reason." : undefined
+  const text = JSON.stringify({ key: row.key, slide, state, attempts, problems, looked: fits, note, next })
   return {
     row: { ...row, slide: validSlide ? slide : row.slide, state, attempts, problems, looked: fits },
     answer: toolAnswer(id, text, validSlide, fits ? [{ type: "text", text }, image] : undefined),
@@ -208,6 +239,8 @@ export async function callPlan({
   }
   if (row.slide !== undefined && row.slide !== input.slide)
     return refuse("Check this row against its original slide ID.")
+  if (previous.rows.some((each) => each.key !== row.key && each.slide === input.slide))
+    return refuse("Use a different slide. This slide already belongs to another row.")
   update({ type: "plan-checking", run: replaceRunRow(previous, { ...row, state: "checking", looked: false }) })
   const outcome = await sendTool(send, rpc, executeTool, { deck, script: runCheckScript(input.slide) }, signal).catch(
     () => undefined,
