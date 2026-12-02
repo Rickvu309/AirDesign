@@ -1,10 +1,11 @@
 import { BlockPropertyError, blockRules, choice, keysOf, names, type Series, series, text } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ apart: 0.05, whole: 100, regular: 0.03, compact: 0.12 })
+const rules = blockRules({ apart: 0.05, whole: fixedFacts.percentPerWhole, regular: 0.03, compact: 0.12 })
 const block = "diverging-bar"
 const half = 1 / 2
 const forms = ["regular", "compact"] as const

@@ -1,13 +1,12 @@
-import { blockRules, filled, items, text } from "../block-props.js"
+import { blockRules, filled, items, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
 const limits = blockRules({
-  wide: 6,
-  standard: 4,
+  ...counts({ wide: 6, standard: 4 }),
   wideWidth: 1400,
-  words: 2,
+  ...counts({ words: 2 }),
   targetShare: 1.08,
   edge: 4,
   outerChannel: 3,

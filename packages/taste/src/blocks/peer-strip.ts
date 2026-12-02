@@ -1,9 +1,19 @@
-import { BlockPropertyError, blockRules, filled, keysOf, reference, rows, text, type Row } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  keysOf,
+  reference,
+  rows,
+  text,
+  type Row,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
-const rules = blockRules({ least: 2, most: 8, w: 920, h: 310 })
+const rules = blockRules({ ...counts({ least: 2, most: 8 }), w: 920, h: 310 })
 const advice = "Use a dot plot for more peers or a benchmark table for multiple metrics."
 const peerRows = rows([
   ["West hub", 81],

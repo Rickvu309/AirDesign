@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 4 })
+const rules = counts({ fewest: 2, most: 4 })
 
 const sizes = ["{sizing.ring.1}", "{sizing.ring.2}", "{sizing.ring.3}", "{sizing.ring.4}"] as const
 const notEstimated = "Not estimated"

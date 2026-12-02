@@ -8,6 +8,7 @@ import {
   type Property,
   series,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -16,7 +17,7 @@ import type { Kit } from "../parts/define-part.js"
 import { chartFrame, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ history: 40, horizons: 24, levels: 4, bandFields: 3, coverage: 90 })
+const rules = blockRules({ ...counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 }), coverage: 90 })
 const bandRamp = (count: number, index: number) => rampFill("sequential", rampSteps[count - index - 1]!)
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
 type Values = readonly (number | null)[]

@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const teamRules = blockRules({ fewest: 2, oneRow: 5, most: 10, listed: 16 })
+export const teamRules = counts({ fewest: 2, oneRow: 5, most: 10, listed: 16 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

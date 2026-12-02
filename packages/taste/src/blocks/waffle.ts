@@ -1,11 +1,27 @@
-import { BlockPropertyError, blockRules, focusIn, keysOf, names, type Series, series, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  focusIn,
+  keysOf,
+  names,
+  type Series,
+  series,
+  text,
+  counts,
+} from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ waffles: 4, roomy: 3, colours: 4, side: 10, whole: 100, least: 624, between: 48 })
+const rules = blockRules({
+  ...counts({ waffles: 4, roomy: 3, colours: 4, side: 10 }),
+  whole: fixedFacts.percentPerWhole,
+  least: 624,
+  between: 48,
+})
 const grids = blockRules({ large: 378, medium: 338, regular: 298, small: 258 })
 const cells = {
   large: "{sizing.waffle.large}",

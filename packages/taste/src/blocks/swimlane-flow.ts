@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, list, filled } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, list, filled, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 6, steps: 8, alongLane: 6, ends: 1 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 }), ends: 1 })
 
 const unknownOwner = "Owner to be agreed"
 

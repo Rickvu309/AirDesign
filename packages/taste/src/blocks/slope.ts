@@ -7,13 +7,14 @@ import {
   type Series,
   text,
   keysOf,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 15, lit: 4, ledFrom: 0.5 })
+const rules = blockRules({ ...counts({ most: 15, lit: 4 }), ledFrom: 0.5 })
 const rooms = blockRules({ regular: 0.075, spread: 0.14 })
 type Form = keyof typeof rooms
 const missing = "n/a"

@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const cardGridRules = blockRules({ fewest: 2, oneRow: 4, most: 6, columnsInTwoRows: 3, listed: 12 })
+export const cardGridRules = counts({ fewest: 2, oneRow: 4, most: 6, columnsInTwoRows: 3, listed: 12 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const

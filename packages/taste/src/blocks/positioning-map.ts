@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import { type Plotted, plotted } from "../plotted-property.js"
@@ -7,7 +7,7 @@ import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { measuresPlot } from "./two-measures.js"
 
-const rules = blockRules({ least: 4, most: 11, slots: 9, clearance: 0.12 })
+const rules = blockRules({ ...counts({ least: 4, most: 11, slots: 9 }), clearance: 0.12 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 type Known = readonly [name: string, x: number, y: number]
 type Position = { readonly x: number; readonly y: number }

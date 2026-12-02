@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, text, counts } from "../block-props.js"
 import { type Answer, answers } from "../tree-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ split: 4, ranks: 5, outcomes: 16, outcomeShare: 1.6 })
+const rules = blockRules({ ...counts({ split: 4, ranks: 5, outcomes: 16 }), outcomeShare: 1.6 })
 
 const undecided = "To be decided"
 

@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, keysOf, rows, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, rows, series, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import {
@@ -13,7 +14,11 @@ import {
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 40, phases: 4, limits: 3, withWarnings: 5, margin: 0.35, half: 0.5 })
+const rules = blockRules({
+  ...counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 }),
+  margin: 0.35,
+  half: fixedFacts.half,
+})
 const gutter = "{sizing.controlGutter}"
 const words = [
   "Lower control\nlimit",

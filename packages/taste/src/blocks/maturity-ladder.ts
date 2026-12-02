@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 6, stepRows: 2 })
+const rules = counts({ fewest: 3, most: 6, stepRows: 2 })
 
 type Level = Item<"name" | "description" | "next">
 

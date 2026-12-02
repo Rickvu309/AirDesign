@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Finding, blockRules, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, type Finding, blockRules, keysOf, text, counts } from "../block-props.js"
 import { type Branch, branches } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -6,7 +6,10 @@ import { defineBlock } from "./define-block.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 
-const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80, leafShare: 3 })
+const rules = blockRules({
+  ...counts({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80 }),
+  leafShare: 3,
+})
 
 const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
 const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const

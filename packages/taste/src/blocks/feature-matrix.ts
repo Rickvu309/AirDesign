@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, gridMost, list, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, list, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, readAnswer } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 
-const rules = blockRules({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10, labelShare: 0.3 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10 }), labelShare: 0.3 })
 const band = "{space.100}"
 const gutter = "{space.200}"
 const words = { has: "Has", partly: "Partly", lacks: "Lacks", unknown: "Not known" } as const

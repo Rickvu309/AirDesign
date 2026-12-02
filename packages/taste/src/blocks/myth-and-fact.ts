@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared, stacked } from "./table.js"
 
-const rules = blockRules({ most: 5 })
+const rules = counts({ most: 5 })
 const sides = ["Myth", "Fact"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const hugged = { sizing: { w: "fill", h: "hug" } } as const

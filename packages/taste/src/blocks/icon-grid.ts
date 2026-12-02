@@ -1,16 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const iconGridRules = blockRules({
-  fewest: 3,
-  oneRow: 7,
-  most: 16,
-  words: 5,
-  narrowColumns: 3,
-  rowsWhenMany: 2,
-})
+export const iconGridRules = counts({ fewest: 3, oneRow: 7, most: 16, words: 5, narrowColumns: 3, rowsWhenMany: 2 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/

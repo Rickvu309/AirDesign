@@ -1,9 +1,20 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, reference, text, whole } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  keysOf,
+  list,
+  reference,
+  text,
+  whole,
+  counts,
+} from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, scaleColumn, scaleTrack, trackCentre } from "./scale-track.js"
 
-const rules = blockRules({ named: 5, points: 7, w: 904, namedW: 984, h: 330 })
+const rules = blockRules({ ...counts({ named: 5, points: 7 }), w: 904, namedW: 984, h: 330 })
 const advice = "Use an options table for more choices or a two-by-two for two dimensions."
 const words = list(filled("Level"), [], rules.named, `up to five named levels in order, including the poles. ${advice}`)
 const pointCount = whole(5, rules.points)

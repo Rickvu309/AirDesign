@@ -1,10 +1,20 @@
-import { BlockPropertyError, blockRules, choice, type Emphasis, focusIn, items, keysOf, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  type Emphasis,
+  focusIn,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "./month-periods.js"
 import type { Places, Span } from "./time-columns.js"
 
-const rules = blockRules({ fewestTeams: 2, mostTeams: 6, markReach: 4, noteReach: 2 })
+const rules = blockRules({ ...counts({ fewestTeams: 2, mostTeams: 6 }), markReach: 4, noteReach: 2 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["regular", "compact"] as const
 const looks = {

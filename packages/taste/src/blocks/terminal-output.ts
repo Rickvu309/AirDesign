@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
 const minimum = blockRules({ w: 1080, h: 469 })
-const limits = blockRules({ input: 2, output: 12, columns: 64 })
+const limits = counts({ input: 2, output: 12, columns: 64 })
 const advice = "Use a relevant excerpt or a separate slide. Use api-example to pair an HTTP request with its response."
 const refuse = (field: string, reason: string): never => {
   throw new BlockPropertyError(field, `terminal-output: ${field}: ${reason}. ${advice}`)

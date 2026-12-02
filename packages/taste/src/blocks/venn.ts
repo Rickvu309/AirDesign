@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 3, nameChars: 12, zoneChars: 14, sideChars: 6 })
+const rules = counts({ fewest: 2, most: 3, nameChars: 12, zoneChars: 14, sideChars: 6 })
 
 type Spot = readonly [number, number]
 type Layout = {

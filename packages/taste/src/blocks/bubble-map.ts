@@ -1,12 +1,17 @@
 import core from "../../files/variables/core.json" with { type: "json" }
-import { BlockPropertyError, blockRules, choice, filled, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, names, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { sized, type Sized } from "../plotted-property.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { flat, geography, mapExtent, mapFrame, mapPlot, mapRules, regionMark, regionsOf } from "./map.js"
 
-const rules = blockRules({ least: 2, most: 30, named: 6, largestShare: 0.115, samplePlaces: 6 })
+const rules = blockRules({
+  ...counts({ least: 2, most: 30, named: 6 }),
+  largestShare: 0.115,
+  samplePlaces: fixedFacts.bubbleMapSampleSignificantDigits,
+})
 const mapSize = blockRules({
   width: 748,
   height: 470,

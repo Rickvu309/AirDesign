@@ -1,13 +1,13 @@
 import type { Resolved } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 
-const stepRules = blockRules({ most: 7, lines: 3 })
+const stepRules = counts({ most: 7, lines: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const noOwner = "Owner to be agreed"
 const noDate = "Date to be agreed"

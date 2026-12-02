@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ main: 6, decisions: 4, eventShare: 0.8, stepShare: 1, decisionShare: 1.6 })
+const rules = blockRules({ ...counts({ main: 6, decisions: 4 }), eventShare: 0.8, stepShare: 1, decisionShare: 1.6 })
 
 type Step = Item<"name" | "kind" | "says">
 type Branch = Item<"from" | "says" | "name" | "to">

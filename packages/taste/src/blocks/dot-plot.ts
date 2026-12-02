@@ -8,13 +8,14 @@ import {
   type Series,
   text,
   keysOf,
+  counts,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 35, joinFrom: 0.06 })
+const rules = blockRules({ ...counts({ most: 35 }), joinFrom: 0.06 })
 const orders = ["value", "gap", "given"] as const
 const joins = ["change", "gap"] as const
 type Order = (typeof orders)[number]

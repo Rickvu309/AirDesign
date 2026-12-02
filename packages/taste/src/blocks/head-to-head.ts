@@ -8,13 +8,21 @@ import {
   picture,
   series,
   text,
+  counts,
 } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 7, bandEdge: 0.28, labelEdge: 0.25, barEnd: 0.81, digits: 3 })
+const rules = blockRules({
+  ...counts({ most: 7 }),
+  bandEdge: 0.28,
+  labelEdge: 0.25,
+  barEnd: 0.81,
+  digits: fixedFacts.headToHeadSignificantDigits,
+})
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sides = ["left", "right"] as const
 const figures = new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: rules.digits })

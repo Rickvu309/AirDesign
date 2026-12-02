@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
 import type { LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const limit = blockRules({ entries: 3 })
+const limit = counts({ entries: 3 })
 const bays = blockRules({ partners: 0, activities: 1, value: 2, relationships: 3, customers: 4 })
 const advice = "Use one model per canvas and a few words per entry. Put alternatives on paired canvases."
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

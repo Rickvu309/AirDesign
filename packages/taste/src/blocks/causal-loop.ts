@@ -1,11 +1,11 @@
-import { blockRules, items, text } from "../block-props.js"
+import { blockRules, items, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
-const rules = blockRules({ variables: 9, loops: 3, links: 12 })
-const rings = blockRules({ triangle: 3, regularNodes: 8, columns: 3, wideColumns: 4, sharedColumns: 5 })
+const rules = counts({ variables: 9, loops: 3, links: 12 })
+const rings = counts({ triangle: 3, regularNodes: 8, columns: 3, wideColumns: 4, sharedColumns: 5 })
 const advice = "Show the dominant feedback loop on its own slide. Use cause-and-effect for a chain without feedback."
 const { refuse, named, joined } = networkRules("causal-loop", advice)
 

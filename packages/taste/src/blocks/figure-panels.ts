@@ -1,4 +1,14 @@
-import { aspect, BlockPropertyError, blockRules, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  aspect,
+  BlockPropertyError,
+  blockRules,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
@@ -6,9 +16,7 @@ import { pictureBox } from "./picture-box.js"
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const letters = "ABCDEF"
 const rules = blockRules({
-  fewest: 2,
-  standard: 4,
-  columns: 3,
+  ...counts({ fewest: 2, standard: 4, columns: 3 }),
   panelShare: 16,
   gutterShare: 1,
   wideOnly: 1280,

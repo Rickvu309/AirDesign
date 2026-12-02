@@ -7,12 +7,14 @@ import {
   series,
   text,
   keysOf,
+  counts,
 } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 20, lit: 4, half: 0.5 })
+const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
 const column = blockRules({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
 type Column = (typeof column)[keyof typeof column]
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

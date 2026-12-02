@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, keysOf, text, counts } from "../block-props.js"
 import { type SubGoal, subgoals } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ split: 4, levels: 3, leaves: 12, rootShare: 1, branchShare: 1.6 })
+const rules = blockRules({ ...counts({ split: 4, levels: 3, leaves: 12 }), rootShare: 1, branchShare: 1.6 })
 
 const unmeasured = "Measure to be set"
 const operators = { plus: "+", times: "×", none: "" } as const

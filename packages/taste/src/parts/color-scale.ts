@@ -1,11 +1,11 @@
-import { blockRules, choice, emphasis, emphases, keysOf, list, text } from "../block-props.js"
+import { choice, emphasis, emphases, keysOf, list, text, counts } from "../block-props.js"
 import { rampFill, ramps, rampSteps } from "../ramps.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
-const limits = blockRules({ bands: 6 })
+const limits = counts({ bands: 6 })
 const swatchOutline = "M0 0L1 0 1 1 0 1Z"
 
 export const colorScale = definePart({

@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, type Item, items, names, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, names, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 
-const rules = blockRules({ mostPerHorizon: 5 })
+const rules = counts({ mostPerHorizon: 5 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const datePattern =
   /\b(19|20)\d{2}\b|\b[qh][1-4]\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bweek\b|\bmonth\b/i

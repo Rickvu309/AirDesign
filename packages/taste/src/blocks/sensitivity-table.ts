@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, list, reference, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, list, reference, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -9,15 +10,13 @@ const rules = blockRules({
   minW: 1000,
   minH: 475,
   rowH: 51,
-  smallRows: 3,
+  ...counts({ smallRows: 3 }),
   wideW: 1214,
-  wideFrom: 7,
-  fewest: 2,
-  most: 7,
+  ...counts({ wideFrom: 7, fewest: 2, most: 7 }),
   stub: 0.2,
-  cents: 2,
-  digits: 20,
-  fractionLimit: 100,
+  cents: fixedFacts.currencyFractionDigits,
+  digits: fixedFacts.sensitivityDisplayFractionDigits,
+  fractionLimit: fixedFacts.numberFormatMaxFractionDigits,
 })
 const advice =
   "Hold other assumptions fixed, split the scenarios across slides, or use a one-variable table for one changing assumption."

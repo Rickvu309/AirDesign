@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, choice, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, text, counts } from "../block-props.js"
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
 const minimum = blockRules({ w: 1200, h: 440 })
-const limits = blockRules({ lines: 14 })
+const limits = counts({ lines: 14 })
 const advice =
   "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
 const refuse = (field: string, reason: string): never => {

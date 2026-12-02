@@ -1,4 +1,15 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, type Property, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  keysOf,
+  list,
+  type Property,
+  text,
+  counts,
+} from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning, valueLabels } from "./chart.js"
@@ -11,19 +22,14 @@ const rules = blockRules({
   groupRoom: 38,
   wrapRoom: 38,
   bodyHeight: 680,
-  labelLetters: 17,
+  ...counts({ labelLetters: 17 }),
   wrapPitch: 10,
-  half: 0.5,
-  usualGroups: 2,
-  maxGroups: 4,
-  maxTimes: 8,
-  compactTimes: 4,
+  half: fixedFacts.half,
+  ...counts({ usualGroups: 2, maxGroups: 4, maxTimes: 8, compactTimes: 4 }),
   countField: 3,
   censorField: 4,
-  maxPoints: 40,
-  maxCensors: 24,
-  fields: 5,
-  percent: 100,
+  ...counts({ maxPoints: 40, maxCensors: 24, fields: 5 }),
+  percent: fixedFacts.percentPerWhole,
   tick: 25,
   maxTime: 10000,
   tailShare: 0.1,

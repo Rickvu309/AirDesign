@@ -1,9 +1,9 @@
-import { blockRules, filled, items, text } from "../block-props.js"
+import { blockRules, filled, items, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
-const limits = blockRules({ entities: 6, across: 3, fields: 5, links: 7, twoEntityTracks: 3, threeEntityTracks: 5 })
+const limits = counts({ entities: 6, across: 3, fields: 5, links: 7, twoEntityTracks: 3, threeEntityTracks: 5 })
 const advice =
   "Show the relevant submodel and link the full schema, or split it by subject. Use a data table for the fields and values of one entity."
 const { refuse, named, joined } = networkRules("entity-relationship", advice)

@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
 const minimum = blockRules({ w: 931, h: 506 })
-const count = blockRules({ min: 2, max: 6 })
+const count = counts({ min: 2, max: 6 })
 const advice = "Split at a meaningful intermediate result and repeat it at the start of the continuation."
 const refuse = (field: string, reason: string): never => {
   throw new BlockPropertyError(field, `worked-example: ${field}: ${reason}. ${advice}`)

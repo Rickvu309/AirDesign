@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, list, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ mostPerBucket: 8 })
+const rules = counts({ mostPerBucket: 8 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: flat, align: "top-left" }) as const
 const quoted = (said: string) => JSON.stringify(said)

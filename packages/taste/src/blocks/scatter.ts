@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, names, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, names, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -7,7 +7,7 @@ import { plotted, type Plotted } from "../plotted-property.js"
 import { defineBlock } from "./define-block.js"
 import { measuresChart, measuresPlot, type Placed, quieterSide } from "./two-measures.js"
 
-const rules = blockRules({ least: 8, most: 500, named: 12 })
+const rules = counts({ least: 8, most: 500, named: 12 })
 
 type Known = Placed
 

@@ -10,6 +10,7 @@ import {
   text,
   level,
   type Property,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -18,11 +19,9 @@ import { defineBlock } from "./define-block.js"
 import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "./table.js"
 
 const rules = blockRules({
-  lines: 12,
-  periods: 6,
-  standardPeriods: 4,
+  ...counts({ lines: 12, periods: 6, standardPeriods: 4 }),
   labelShare: 0.43,
-  precision: 8,
+  ...counts({ precision: 8 }),
   fiveWide: 1320,
   sixWide: 1480,
 })

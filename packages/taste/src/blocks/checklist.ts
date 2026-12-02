@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { answers } from "../parts/tick-box.js"
@@ -6,7 +6,7 @@ import { defineBlock } from "./define-block.js"
 
 type Check = Item<"group" | "check" | "state">
 
-const rules = blockRules({ mostPerGroup: 7 })
+const rules = counts({ mostPerGroup: 7 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const quoted = (said: string) => JSON.stringify(said)
 const wording = answers.map(quoted).join(", ")

@@ -1,14 +1,12 @@
-import { BlockPropertyError, blockRules, filled, gridMost, keysOf, list, share, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, gridMost, keysOf, list, share, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
 
 const rules = blockRules({
-  fewest: 2,
-  most: 5,
-  fewestCriteria: 2,
-  mostCriteria: 7,
-  whole: 100,
+  ...counts({ fewest: 2, most: 5, fewestCriteria: 2, mostCriteria: 7 }),
+  whole: fixedFacts.percentPerWhole,
   optionShare: 2.4,
   totalShare: 1.2,
 })

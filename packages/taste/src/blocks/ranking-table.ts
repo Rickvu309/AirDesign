@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
 
-const rules = blockRules({ fewest: 3, most: 12, nameShare: 3, valueShare: 1, changeShare: 1.2 })
+const rules = blockRules({ ...counts({ fewest: 3, most: 12 }), nameShare: 3, valueShare: 1, changeShare: 1.2 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const columns = ["Rank", "Name", "Value", "Change"] as const

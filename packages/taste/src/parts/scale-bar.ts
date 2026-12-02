@@ -1,15 +1,12 @@
 import { isRefusal, props } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, emphasis, emphases, filled, type Property, text } from "../block-props.js"
+import { BlockPropertyError, emphasis, emphases, filled, type Property, text } from "../block-props.js"
+import { number } from "../number-property.js"
 import { definePart } from "./define-part.js"
 
 const positive = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value > 0
 
-const length: Property<number> = {
-  type: "a positive physical length",
-  default: blockRules({ length: 5 }).length,
-  accepts: positive,
-}
+const length = number(5, "a positive physical length", positive)
 
 const pixelSize: Property<number | null> = {
   type: "a positive physical length per horizontal source pixel in the same unit as length, or null when unknown",

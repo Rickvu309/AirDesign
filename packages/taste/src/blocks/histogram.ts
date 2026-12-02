@@ -1,11 +1,15 @@
-import { BlockPropertyError, blockRules, choice, list, reference, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, list, reference, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { number } from "../number-property.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 5, most: 30, listed: 60, everyEdge: 12, everySecondEdge: 24, fifth: 5, near: 1e-9 })
+const rules = {
+  ...counts({ fewest: 5, most: 30, listed: 60, everyEdge: 12, everySecondEdge: 24, fifth: 5 }),
+  near: fixedFacts.histogramEdgeTolerance,
+}
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const half = 1 / 2
 const opens = ["none", "first", "last", "both"] as const

@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, series, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
@@ -8,16 +9,15 @@ import { heatScale, type HeatScale } from "./heat-scale.js"
 import { none, stacked } from "./table.js"
 
 const rules = blockRules({
-  days: 7,
-  weeks: 53,
-  strips: 2,
-  dayMillis: 86_400_000,
+  days: fixedFacts.daysPerWeek,
+  ...counts({ weeks: 53, strips: 2 }),
+  dayMillis: fixedFacts.millisecondsPerDay,
   minimumW: 1160,
   minimumH: 340,
   regularW: 1248,
   pairedH: 500,
-  precision: 2,
-  dateLength: 10,
+  precision: fixedFacts.calendarSampleFractionDigits,
+  dateLength: fixedFacts.isoDateLength,
 })
 const advice = "Split the years across slides with a common key, or use heat map rows for weekly or monthly totals."
 const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" })

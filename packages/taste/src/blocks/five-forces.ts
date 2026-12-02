@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const singlePoint = blockRules({ w: 1157, h: 666 })
 const twoPoints = blockRules({ w: 1580, h: 580 })
-const limits = blockRules({ evidence: 2 })
+const limits = counts({ evidence: 2 })
 const ratings = ["unassessed", "weak", "strong"] as const
 const pressureRating = (sample: (typeof ratings)[number]) => ({
   ...choice(ratings, sample),

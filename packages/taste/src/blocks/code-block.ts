@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, counts } from "../block-props.js"
 import type { LayoutFrame, PartNode } from "../block-tree.js"
 import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
 const minimum = blockRules({ w: 1000, h: 336 })
-const limits = blockRules({ lines: 12, columns: 80, notes: 2 })
+const limits = counts({ lines: 12, columns: 80, notes: 2 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sample = [
   "function readyJobs(queue) {",

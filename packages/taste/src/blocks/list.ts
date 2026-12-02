@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, choice, list as listOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, list as listOf, text, counts as itemCounts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const counts = blockRules({ fewest: 2, most: 7 })
+const counts = itemCounts({ fewest: 2, most: 7 })
 
 const subPoint = /^\s*[-*•]\s+/u
 

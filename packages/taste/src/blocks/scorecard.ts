@@ -1,4 +1,14 @@
-import { BlockPropertyError, blockRules, choice, filled, gridMost, list, text, type Values } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  gridMost,
+  list,
+  text,
+  type Values,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { ratingLevels } from "../parts/rating.js"
@@ -7,7 +17,7 @@ import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
 
-const scorecardRules = blockRules({ fewest: 3, criteria: 3, ungrouped: 10 })
+const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const
 const notApplicable = "Not applicable"
 const spared = /^n\/a$/iu

@@ -1,10 +1,16 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { calendar, type Dated, insetOf, monthOrQuarter, type Room, roomGrid, roomsOf } from "./time-rooms.js"
 
-const rules = blockRules({ fewest: 3, most: 12, sideReach: 4, midYear: 6, midDecade: 60 })
+const rules = blockRules({
+  ...counts({ fewest: 3, most: 12 }),
+  sideReach: 4,
+  midYear: fixedFacts.monthsPerHalfYear,
+  midDecade: fixedFacts.monthsPerHalfDecade,
+})
 const yearPattern = /^(\d{4})$/
 const decadePattern = /^(\d{3}0)s$/
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

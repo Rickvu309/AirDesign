@@ -1,5 +1,15 @@
 import { nodeId, propOf } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values, keysOf } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  gridMost,
+  list,
+  share,
+  text,
+  type Values,
+  keysOf,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
@@ -205,7 +215,11 @@ export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
   l: 0,
 })
 
-const optionRules = blockRules({ fewest: 2, most: 5, criteriaShare: 0.22, criteriaShareFrom: 3 })
+const optionRules = blockRules({
+  ...counts({ fewest: 2, most: 5 }),
+  criteriaShare: 0.22,
+  ...counts({ criteriaShareFrom: 3 }),
+})
 const marks: Readonly<Record<string, (typeof states)[number]>> = {
   "+": "positive",
   "-": "negative",

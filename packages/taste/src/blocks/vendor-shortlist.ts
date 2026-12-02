@@ -1,11 +1,21 @@
-import { BlockPropertyError, blockRules, filled, gridMost, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  filled,
+  gridMost,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { ratingLevels } from "../parts/rating.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ most: 3, findings: 2, gutter: 0.1 })
+const rules = blockRules({ ...counts({ most: 3, findings: 2 }), gutter: 0.1 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function findingsOf(words: string) {

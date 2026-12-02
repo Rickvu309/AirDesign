@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts as itemCounts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 type Figure = Item<"figure" | "label", "source" | "icon">
 
-const counts = blockRules({ fewest: 3, most: 5 })
+const counts = itemCounts({ fewest: 3, most: 5 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["strip", "compact"] as const
 

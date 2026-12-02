@@ -8,6 +8,7 @@ import {
   names,
   type Property,
   text,
+  counts,
 } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -19,11 +20,9 @@ const rules = blockRules({
   w: 1040,
   h: 460,
   wide: 1280,
-  usual: 6,
-  most: 8,
-  listed: 64,
+  ...counts({ usual: 6, most: 8, listed: 64 }),
   pairShift: 0.23,
-  estimateFields: 3,
+  ...counts({ estimateFields: 3 }),
 })
 const advice = "Shorten the group names or split the estimates into aligned charts with the same value scale."
 const nameOf = filled("")

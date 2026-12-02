@@ -1,10 +1,13 @@
-import { BlockPropertyError, blockRules, gridMost, keysOf, list, text, type Values } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, keysOf, list, text, type Values, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, shared, stacked } from "./table.js"
 
-const budgetRules = blockRules({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8, labelShare: 0.36 })
+const budgetRules = blockRules({
+  ...counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 }),
+  labelShare: 0.36,
+})
 const figure = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(e?)$/u
 const nothing = /^(?:0|[-–—])$/u
 const noSpend = "—"

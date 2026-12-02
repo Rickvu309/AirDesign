@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const rules = blockRules({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
+const rules = counts({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
 const notAssessed = "Not yet assessed"
 
 type Element = Item<"name" | "findings">

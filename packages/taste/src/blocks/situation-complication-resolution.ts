@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ setupSentences: 2, points: 3, gutter: 0.14, labels: 1, words: 3 })
+const rules = blockRules({ ...counts({ setupSentences: 2, points: 3 }), gutter: 0.14, labels: 1, words: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const framework = /^(situation|complication|resolution|s|c|r)\s*[:.]?$/iu

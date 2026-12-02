@@ -1,9 +1,9 @@
-import { blockRules, items, text } from "../block-props.js"
+import { blockRules, items, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules, rankNames } from "./network.js"
 
-const rules = blockRules({ across: 3, most: 12, links: 16 })
+const rules = counts({ across: 3, most: 12, links: 16 })
 const advice = "Keep one focus question and split deeper branches into separate concept maps."
 const { refuse, named, joined, ranked } = networkRules("concept-map", advice)
 

@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { none } from "./table.js"
 
-const limit = blockRules({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
+const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
 const split = "Use a transcript slide or continue the exchange in another conversation block."
 const refuse = (note: string): never => {
   throw new BlockPropertyError("turns", `conversation: ${note} ${split}`)

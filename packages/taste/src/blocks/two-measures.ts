@@ -1,10 +1,11 @@
 import { blockRules } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { acrossLabels, chartHeader, valueLabels } from "./chart.js"
 
-const rules = blockRules({ near: 0.2, half: 0.5 })
+const rules = blockRules({ near: 0.2, half: fixedFacts.half })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export type Placed = { readonly name: string; readonly x: number; readonly y: number; readonly key: string }

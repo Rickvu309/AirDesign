@@ -1,12 +1,16 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { blockRules, filled, items, keysOf, names, text } from "../block-props.js"
+import { blockRules, filled, items, keysOf, names, text, counts } from "../block-props.js"
 import type { LayoutFrame, LayoutProps } from "../block-tree.js"
 import { messageKinds } from "../parts/arrow.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
-const limit = blockRules({ participants: 5, messages: 10, headLines: 2, halfTracksPerGap: 4, roomyMessages: 6 })
+const limit = blockRules({
+  ...counts({ participants: 5, messages: 10, headLines: 2 }),
+  halfTracksPerGap: 4,
+  ...counts({ roomyMessages: 6 }),
+})
 const advice =
   "Show a smaller scenario or split into a second sequence with the same actor names. For static relations use architecture or dependency-map."
 const { refuse, named } = networkRules("sequence-diagram", advice)

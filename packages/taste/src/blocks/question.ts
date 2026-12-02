@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ words: 12 })
+const rules = counts({ words: 12 })
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
 const asks = (said: string) => (said.match(/\?/gu) ?? []).length

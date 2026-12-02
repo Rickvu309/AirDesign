@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, type Property, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, list, type Property, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
@@ -8,11 +8,9 @@ import { groupChart, groupTicks } from "./group-plot.js"
 const rules = blockRules({
   w: 900,
   h: 430,
-  fewest: 2,
-  most: 60,
-  labelled: 4,
+  ...counts({ fewest: 2, most: 60, labelled: 4 }),
   bodyShare: 0.82,
-  fields: 4,
+  ...counts({ fields: 4 }),
   closeIndex: 3,
   scaleInset: 0.04,
 })

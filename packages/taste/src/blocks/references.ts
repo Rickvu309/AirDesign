@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, keysOf, list, text, whole } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, list, text, whole, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const limits = blockRules({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
+const limits = counts({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const split = "Continue numbering in a references block on the next slide."
 

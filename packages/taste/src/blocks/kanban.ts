@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -6,7 +6,7 @@ import { defineBlock } from "./define-block.js"
 type State = Item<"name", "limit">
 type Work = Item<"state" | "name", "owner" | "tag">
 
-const boardRules = blockRules({ fewest: 3, most: 5, cards: 5 })
+const boardRules = counts({ fewest: 3, most: 5, cards: 5 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const whole = /^\d+$/u
 const quoted = (said: string) => JSON.stringify(said)

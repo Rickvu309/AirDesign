@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, list, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { none } from "./table.js"
 
-const limit = blockRules({ fewest: 2, most: 5, words: 20, listed: 16 })
+const limit = counts({ fewest: 2, most: 5, words: 20, listed: 16 })
 const split = "Use takeaways for more findings or the-ask for a separate decision."
 
 export const summaryBox = defineBlock({

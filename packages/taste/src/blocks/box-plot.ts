@@ -1,4 +1,14 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, type Property, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  keysOf,
+  list,
+  type Property,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
@@ -10,11 +20,7 @@ const rules = blockRules({
   h: 440,
   pitch: 165,
   scaleRoom: 160,
-  most: 8,
-  listed: 64,
-  groupFields: 3,
-  summaryFields: 5,
-  outliers: 7,
+  ...counts({ most: 8, listed: 64, groupFields: 3, summaryFields: 5, outliers: 7 }),
   outlierReach: 0.4,
   edgeMedianReach: 0.36,
   fence: 1.5,

@@ -10,6 +10,7 @@ import {
   picture,
   records,
   text,
+  counts,
 } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
@@ -20,8 +21,7 @@ const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const letters = "abcd"
 const rules = blockRules({
-  fewest: 2,
-  standard: 3,
+  ...counts({ fewest: 2, standard: 3 }),
   wideOnly: 1280,
   height: 310,
   threeMinimum: 1140,
@@ -30,8 +30,7 @@ const rules = blockRules({
   pairWidth: 488,
   threeWidth: 312,
   fourWidth: 302,
-  arrowCoordinates: 4,
-  arrowsPerView: 4,
+  ...counts({ arrowCoordinates: 4, arrowsPerView: 4 }),
   scaleLabelRoom: 112,
   scaleHeight: 44,
   inset: 0.015,

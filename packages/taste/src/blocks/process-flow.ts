@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, focusIn, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const row = (gap: `{${string}}`) =>
   ({ mode: "row", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" }) as const
 
-const rules = blockRules({ roomySteps: 4 })
+const rules = counts({ roomySteps: 4 })
 
 export const processFlow = defineBlock({
   name: "process-flow",

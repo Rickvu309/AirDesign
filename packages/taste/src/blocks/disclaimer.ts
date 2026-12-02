@@ -1,7 +1,7 @@
-import { BlockPropertyError, blockRules, items, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, items, keysOf, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const limits = blockRules({ notices: 2, lines: 12 })
+const limits = counts({ notices: 2, lines: 12 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const split = "Use another disclaimer block on a dedicated slide if the required placement permits."
 

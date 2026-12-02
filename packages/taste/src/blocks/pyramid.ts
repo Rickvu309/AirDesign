@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 3, most: 7, apex: 0.3, pyramid: 3, notes: 2 })
+const rules = blockRules({ ...counts({ fewest: 3, most: 7 }), apex: 0.3, pyramid: 3, notes: 2 })
 
 type Tier = Item<"name" | "caption">
 

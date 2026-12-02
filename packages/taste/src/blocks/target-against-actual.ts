@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules, choice, type Emphasis, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, type Emphasis, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type TargetRow, targetRows } from "../target-rows-property.js"
 import { chartFrame, digitsOf, focusMeaning, lit, shown, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ fewest: 2, most: 25, reach: 0.45 })
+const rules = blockRules({ ...counts({ fewest: 2, most: 25 }), reach: 0.45 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const block = "target against actual"
 const noValue = "n/a"

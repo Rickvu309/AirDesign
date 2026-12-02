@@ -1,6 +1,11 @@
-import { BlockPropertyError, blockRules } from "../block-props.js"
+import { BlockPropertyError, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 
-const rules = blockRules({ year: 12, quarter: 3, mostPeriods: 12 })
+const rules = {
+  year: fixedFacts.monthsPerYear,
+  quarter: fixedFacts.monthsPerQuarter,
+  ...counts({ mostPeriods: 12 }),
+}
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const datePattern = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
 

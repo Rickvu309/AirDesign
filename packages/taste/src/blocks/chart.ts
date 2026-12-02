@@ -1,4 +1,4 @@
-import { blockRules, choice, type Emphasis, focusIn, type Row, keysOf } from "../block-props.js"
+import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
@@ -11,7 +11,7 @@ export const suffixMeaning = "text after every value, such as %"
 export const noteMeaning =
   'text under the chart saying why a period has no value, such as "2020: no survey"; needed when a value is null'
 
-const rules = blockRules({ periodNames: 12 })
+const rules = counts({ periodNames: 12 })
 
 export const lastOf = (values: readonly (number | null)[]) => values.findLastIndex((value) => value !== null)
 

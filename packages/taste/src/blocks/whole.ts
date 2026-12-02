@@ -1,7 +1,8 @@
 import { BlockPropertyError, blockRules, choice, type Row } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { digitsOf, ordered, shown } from "./chart.js"
 
-const rules = blockRules({ whole: 100, rounding: 1 })
+const rules = blockRules({ whole: fixedFacts.percentPerWhole, rounding: 1 })
 
 export const partOrder = choice(["ranked", "given"], "ranked")
 

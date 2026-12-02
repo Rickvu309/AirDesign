@@ -1,4 +1,5 @@
-import { blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.js"
+import { blockRules, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
@@ -7,7 +8,7 @@ import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js
 import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
-const rules = blockRules({ parts: 4, ordered: 5, percent: 100, inside: 0.08 })
+const rules = blockRules({ ...counts({ parts: 4, ordered: 5 }), percent: fixedFacts.percentPerWhole, inside: 0.08 })
 const half = 1 / 2
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const bar = { x: 0, y: 0, w: 0, h: "{sizing.progress}", rotation: 0, flipH: false, flipV: false } as const

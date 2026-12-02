@@ -1,11 +1,11 @@
-import { BlockPropertyError, blockRules } from "../block-props.js"
+import { BlockPropertyError, blockRules, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, valueLabels } from "./chart.js"
 
 const half = 1 / 2
-const rules = blockRules({ axisLimit: 1e15, labelledTicks: 4 })
+const rules = blockRules({ axisLimit: 1e15, ...counts({ labelledTicks: 4 }) })
 
 type Group = { readonly name: string; readonly key: string; readonly sampleSize?: string }
 

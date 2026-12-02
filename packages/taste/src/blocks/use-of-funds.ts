@@ -1,4 +1,5 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, row, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, list, row, text, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import type { Kit } from "../parts/define-part.js"
@@ -7,14 +8,13 @@ import { defineBlock } from "./define-block.js"
 import { donutCentre } from "./donut-centre.js"
 
 const rules = blockRules({
-  most: 6,
-  inputLimit: 20,
+  ...counts({ most: 6, inputLimit: 20 }),
   hole: 0.7,
   centre: 0.65,
-  centreChars: 15,
+  ...counts({ centreChars: 15 }),
   smallestSlice: 0.06,
-  percentDigits: 2,
-  radix: 10,
+  percentDigits: fixedFacts.fundShareFractionDigits,
+  radix: fixedFacts.decimalBase,
 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const

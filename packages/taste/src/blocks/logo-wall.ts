@@ -1,10 +1,26 @@
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const logoWallRules = blockRules({ fewest: 4, most: 30, inRow: 5, widest: 0.1, narrowest: 20, listed: 40 })
+export const logoWallRules = blockRules({
+  ...counts({ fewest: 4, most: 30 }),
+  inRow: 5,
+  widest: 0.1,
+  narrowest: 20,
+  ...counts({ listed: 40 }),
+})
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

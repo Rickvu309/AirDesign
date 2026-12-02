@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Row, rows, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Row, rows, text, keysOf, counts } from "../block-props.js"
 import {
   chartFrame,
   digitsOf,
@@ -13,7 +13,7 @@ import {
 import { defineBlock } from "./define-block.js"
 import { orderedStrips } from "./ordered-strips.js"
 
-const rules = blockRules({ fewest: 4, most: 15, smallest: 0.03, aspect: 2.5, gapShare: 0.004 })
+const rules = blockRules({ ...counts({ fewest: 4, most: 15 }), smallest: 0.03, aspect: 2.5, gapShare: 0.004 })
 const inset = { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" } as const
 
 function readParts(given: readonly Row[], note: string): readonly (readonly [string, number])[] {

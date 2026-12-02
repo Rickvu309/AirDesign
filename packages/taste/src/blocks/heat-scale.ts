@@ -1,7 +1,11 @@
-import { blockRules } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { type Ramp, type RampStep, rampSteps } from "../ramps.js"
 
-const rules = blockRules({ decimal: 10, precision: 6, half: 5 })
+const rules = {
+  decimal: fixedFacts.decimalBase,
+  precision: fixedFacts.heatScaleFractionDigits,
+  half: fixedFacts.halfDecimalBase,
+}
 const niceFactors = [1, 2, rules.half] as const
 const bins = rampSteps.length
 const middle = Math.floor(bins / 2)

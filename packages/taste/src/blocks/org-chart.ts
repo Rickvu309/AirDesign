@@ -1,10 +1,10 @@
-import { BlockPropertyError, blockRules, filled, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf, counts } from "../block-props.js"
 import { type Post, posts } from "../org-posts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ posts: 30, ranks: 5 })
+const rules = counts({ posts: 30, ranks: 5 })
 
 type Placed = { readonly post: Post; readonly rank: number; readonly manager: Post | undefined }
 

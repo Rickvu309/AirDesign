@@ -1,15 +1,24 @@
-import { BlockPropertyError, blockRules, keysOf, names, type Point, reference, series, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  keysOf,
+  names,
+  type Point,
+  reference,
+  series,
+  text,
+  counts,
+} from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({
-  fewest: 3,
-  most: 8,
+  ...counts({ fewest: 3, most: 8 }),
   w: 940,
   h: 680,
   score: 100,
-  rings: 4,
+  ...counts({ rings: 4 }),
   dialWidthShare: 352 / 900,
   dialHeightShare: 352 / 440,
 })

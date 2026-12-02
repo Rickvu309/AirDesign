@@ -1,11 +1,10 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text, type Point } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, items, keysOf, text, type Point, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledRows, shared, stacked } from "./table.js"
 
 const rules = blockRules({
-  phases: 5,
-  actions: 3,
+  ...counts({ phases: 5, actions: 3 }),
   laneShare: 0.78,
   phaseShare: 1,
   low: 0.15,
