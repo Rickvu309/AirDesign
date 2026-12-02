@@ -114,6 +114,11 @@ export const lines: readonly Line[] = [
 export const markerSize = 20
 export const at = (line: Line, [x, y]: Spot): Spot => [line.box.x + x * line.box.w, line.box.y + y * line.box.h]
 
+export const erLines = [
+  { x: 250, y: 980, end: 800, arrows: ["exactly-one", "zero-or-many"] },
+  { x: 1120, y: 980, end: 1670, arrows: ["zero-or-one", "one-or-many"] },
+] as const
+
 const parse = (hex: string): Rgb =>
   [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16)) as unknown as Rgb
 const rgb = (picture: Picture, x: number, y: number): Rgb => {
@@ -271,6 +276,30 @@ export function measure(picture: Picture): Measure {
     else dashes[line.name] = dashRuns(picture, line)
   }
   return { seams, interiors, missing: missingSweeps(picture), strokes, dashes }
+}
+
+export function cardinalityFaults(surface: Surface, picture: Picture): readonly string[] {
+  const [first, second] = erLines
+  const stroke = parse(ink)
+  const paper: Rgb = [255, 255, 255]
+  const marks: readonly [string, number, number, Rgb][] = [
+    ["exactly one outer bar", first.x + 9, first.y - 30, stroke],
+    ["exactly one inner bar", first.x + 81, first.y - 30, stroke],
+    ["zero or many upper prong", first.end - 28, first.y - 38, stroke],
+    ["zero or many lower prong", first.end - 28, first.y + 38, stroke],
+    ["zero or many ring", first.end - 139, first.y - 36, stroke],
+    ["zero or many hole", first.end - 139, first.y, paper],
+    ["zero or one bar", second.x + 9, second.y - 30, stroke],
+    ["zero or one ring", second.x + 81, second.y - 36, stroke],
+    ["zero or one hole", second.x + 81, second.y, paper],
+    ["one or many inner bar", second.end - 139, second.y - 30, stroke],
+    ["one or many upper prong", second.end - 28, second.y - 38, stroke],
+    ["one or many lower prong", second.end - 28, second.y + 38, stroke],
+  ]
+  return marks.flatMap(([name, x, y, color]) => {
+    const gap = nearest(picture, x, y, color)
+    return gap > strokeLimit ? [`${surface} ${name} is ${gap.toFixed(1)} from its colour at a sample`] : []
+  })
 }
 
 export type Difference = { readonly mean: number; readonly strong: number }

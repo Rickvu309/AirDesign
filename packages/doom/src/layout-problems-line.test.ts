@@ -57,7 +57,11 @@ describe("layout problems: strokes through words", () => {
     expect(problems).toEqual([{ code: "line-crosses-text", node: ids.Connector, with: ids.Connector }])
   })
 
-  it.each([1, 0])("reports an arrowhead over text in its attached box with shaft opacity %s", (opacity) => {
+  it.each([
+    ["arrow", 1],
+    ["arrow", 0],
+    ["zero-or-many", 0],
+  ] as const)("reports a %s marker over text in its attached box with shaft opacity %s", (marker, opacity) => {
     const { ids, problems } = found([
       {
         ...block("End", 100, 50, { box: spot(300, 100, 100, 50) }),
@@ -73,7 +77,7 @@ describe("layout problems: strokes through words", () => {
             start: { x: 150, y: 125 },
             end: { node: ids.End!, site: "c" },
             route: "straight",
-            arrows: ["none", "arrow"],
+            arrows: ["none", marker],
           },
           strokes: [{ kind: "solid", color: { var: "text" }, opacity }],
           stroke: { weight: 3, align: "center", dash: "solid" },

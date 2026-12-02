@@ -1,4 +1,4 @@
-import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
+import { type ColorVar, type Geometry, type NodeId, textFromMarkdown } from "@airdesign/doom"
 
 import type { Emphasis } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
@@ -59,11 +59,13 @@ type Joins = {
   readonly ends?: (typeof lineEnds)[number]
 }
 
+type LineMark = Extract<Geometry, { kind: "line" }>["arrows"][number]
+
 export type LineLook = {
   readonly colors: Readonly<Record<Emphasis, ColorVar>>
   readonly weights: Readonly<Record<Emphasis, `{${string}}`>>
-  readonly head: "none" | "triangle" | "arrow" | "circle"
-  readonly tail?: "circle"
+  readonly head: LineMark
+  readonly tail?: LineMark
   readonly dash?: "solid" | "dash"
   readonly route?: "straight" | "elbow" | "curve"
   readonly gap?: `{${string}}`

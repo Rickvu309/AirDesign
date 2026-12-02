@@ -230,6 +230,16 @@ describe("readForAgent of a line", () => {
     expect(line).toContain("startArrow=circle")
     expect(line).toContain("arrow=triangle")
   })
+
+  it.each([
+    ["exactly-one", "zero-or-many"],
+    ["zero-or-one", "one-or-many"],
+  ] as const)("changes and reads back %s and %s through the agent fields", (startArrow, arrow) => {
+    const doom = build(richDeck(), change({ op: "update", target: more.line, startArrow, arrow }))
+    const line = lines(readForAgent(doom, "all")).find((each) => each.includes(more.line))
+    expect(line).toContain(`startArrow=${startArrow}`)
+    expect(line).toContain(`arrow=${arrow}`)
+  })
 })
 
 describe.each(["together", "per-slide"] as const)("the board deck brief, sent %s", (mode) => {

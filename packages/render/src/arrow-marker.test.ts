@@ -29,3 +29,16 @@ describe("ArrowMarker", () => {
     expect(head("circle")).toContain('<circle cx="20" cy="20" r="20"')
   })
 })
+
+it("paints a hollow minimum and three-pronged maximum from Doom's marker", () => {
+  const rendered = renderToStaticMarkup(
+    createElement(
+      "svg",
+      null,
+      createElement(ArrowMarker, { id: "head", kind: "zero-or-many", color: swatches.black, weight: 10 }),
+    ),
+  )
+  expect(rendered).toContain('orient="auto-start-reverse"')
+  expect(rendered).toContain('d="M92 0L60 32L92 64M60 32L92 32')
+  expect(rendered).toContain('<circle cx="20" cy="32" r="20" fill="none"')
+})

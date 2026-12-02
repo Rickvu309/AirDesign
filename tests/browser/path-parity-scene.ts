@@ -3,6 +3,7 @@ import paths from "./fixtures/paint-paths.json"
 import { ink, markerColor, nearFullColor, polygonFill, wedgeColors } from "./path-parity-art"
 import {
   at,
+  erLines,
   lines,
   markerSize,
   pies,
@@ -23,7 +24,7 @@ type Made = {
 
 const paint = (color: string) => ({ kind: "solid", color, opacity: 1 })
 
-export function parityNodes(): readonly Made[] {
+export function parityNodes(cardinalities = false): readonly Made[] {
   const root = "parity:1"
   const nodes: Made[] = [
     { id: root, type: "frame", parent: "", props: { name: "Path parity", box: spot(0, 0, slideSize.w, slideSize.h) } },
@@ -88,6 +89,14 @@ export function parityNodes(): readonly Made[] {
           fills: [paint(markerColor)],
         })
       }
+  }
+  for (const { x, y, end, arrows } of cardinalities ? erLines : []) {
+    shape(root, {
+      box: spot(x, y, end - x, 0),
+      geometry: { kind: "line", start: { x, y }, end: { x: end, y }, route: "straight", arrows },
+      strokes: [paint(ink)],
+      stroke: { weight: 18, align: "center", dash: "solid" },
+    })
   }
   return nodes
 }

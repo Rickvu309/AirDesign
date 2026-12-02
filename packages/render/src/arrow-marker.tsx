@@ -8,6 +8,8 @@ export function ArrowMarker(props: {
 }) {
   const { id, kind, color, weight } = props
   const head = arrowhead(kind, weight)
+  const path = (points: readonly { readonly x: number; readonly y: number }[]) =>
+    `M${points.map(({ x, y }) => `${String(x)} ${String(y)}`).join("L")}`
   return (
     <marker
       id={id}
@@ -21,9 +23,16 @@ export function ArrowMarker(props: {
     >
       {head.kind === "circle" ? (
         <circle cx={head.center.x} cy={head.center.y} r={head.radius} fill={color} />
+      ) : head.kind === "cardinality" ? (
+        <g fill="none" stroke={color} strokeWidth={head.stroke} strokeLinecap="round" strokeLinejoin="round">
+          <path d={head.paths.map(path).join("")} />
+          {head.ring === undefined ? null : (
+            <circle cx={head.ring.center.x} cy={head.ring.center.y} r={head.ring.radius} fill="none" />
+          )}
+        </g>
       ) : (
         <path
-          d={`M${head.points.map(({ x, y }) => `${String(x)} ${String(y)}`).join("L")}${head.kind === "triangle" ? "Z" : ""}`}
+          d={`${path(head.points)}${head.kind === "triangle" ? "Z" : ""}`}
           fill={head.kind === "triangle" ? color : "none"}
           stroke={color}
           strokeWidth={head.stroke}

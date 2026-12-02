@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { PNG } from "pngjs"
-import { differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
+import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
 import { pathParityCanvas, pathParityPdf, sampleDeckLines, sampleDeckPdf } from "./pdf-sample.mjs"
 
 const poppler = (name, args) => execFileSync(name, args, { encoding: "latin1" })
@@ -74,7 +74,10 @@ export function pathParityPdfFaults(canvasFile, pdfFile, scratch) {
   ])
   const printed = PNG.sync.read(fs.readFileSync(`${raster}.png`))
   const wanted = measure(canvas)
-  return parityFaults("PDF", measure(printed), wanted, differences(printed, canvas))
+  return [
+    ...parityFaults("PDF", measure(printed), wanted, differences(printed, canvas)),
+    ...cardinalityFaults("PDF", printed),
+  ]
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

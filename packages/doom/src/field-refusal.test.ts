@@ -204,7 +204,10 @@ const readRows: {
     raw: { op: "update", target: "t:3", startArrow: "big" },
     field: "startArrow",
     fault: "form",
-    expect: { code: "one-of", options: ["none", "arrow", "triangle", "circle"] },
+    expect: {
+      code: "one-of",
+      options: ["none", "arrow", "triangle", "circle", "zero-or-one", "exactly-one", "zero-or-many", "one-or-many"],
+    },
   },
   {
     raw: { op: "update", target: "t:3", crop: { sideways: 4 } },
