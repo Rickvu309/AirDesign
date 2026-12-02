@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { block, blocks, formats, problemRules, styles, type Need } from "@airdesign/taste"
-import { loadMeasure } from "./bake-measure.js"
-import { FontSource } from "./font-source.js"
+import { expect, it } from "vitest"
+import { loadMeasure } from "../bake-measure.js"
+import { FontSource } from "../font-source.js"
 
 const local = new FontSource(undefined)
 const offlineFonts: Pick<FontSource, "family" | "file"> = {
@@ -95,13 +96,30 @@ async function findingsAt(
   })
 }
 
-export async function sweep(need: Need): Promise<readonly string[]> {
+type Block = ReturnType<typeof blocks>[number]
+
+async function sweep({ name, minimum }: Block): Promise<readonly string[]> {
   const findings: Finding[] = []
-  for (const { name, minimum } of blocks().filter((entry) => entry.need === need))
-    for (const { id: style, theme } of styles)
-      for (const format of formats) {
-        findings.push(...(await findingsAt(name, theme, style, format, minimum.w)))
-        findings.push(...(await findingsAt(name, theme, style, format, undefined)))
-      }
+  for (const { id: style, theme } of styles)
+    for (const format of formats) {
+      findings.push(...(await findingsAt(name, theme, style, format, minimum.w)))
+      findings.push(...(await findingsAt(name, theme, style, format, undefined)))
+    }
   return findings.map(message)
+}
+
+const filesByNeed: Partial<Record<Need, number>> = { compare: 2, explain: 2, plan: 2, prove: 3 }
+const maxBlocksPerFile = 24
+
+export function testPaintedBlocks(need: Need, file = 1): void {
+  const cases = blocks().filter((entry) => entry.need === need)
+  const files = filesByNeed[need] ?? 1
+  if (cases.length > files * maxBlocksPerFile) throw new Error(`Split the painted ${need} sweep into more files`)
+  it.each(cases.filter((_, index) => (index % files) + 1 === file))(
+    "paints $name with offline fonts at its minimum and default widths",
+    async (entry) => {
+      expect(await sweep(entry)).toEqual([])
+    },
+    60_000,
+  )
 }
