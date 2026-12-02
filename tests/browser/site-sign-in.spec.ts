@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
+import { duringFontSwap } from "./site-fonts"
 import { serveSite, signedOut, type ServedSite } from "./site-server.ts"
 
 let site: ServedSite
@@ -304,7 +305,7 @@ test("the 320px email submit button stays put while sending and after rejection"
   } finally {
     release()
   }
-  await expect(page.getByRole("alert")).toHaveText("Not sent. Check your connection and try again.")
+  await expect(page.getByRole("alert")).toHaveText("Email not sent. Try again.")
   await expect(submit).toBeEnabled()
   expect(await submit.boundingBox(), "after rejection").toEqual(initial)
 })
@@ -328,10 +329,47 @@ test("the 320px code boxes and resend button stay put after code and resend fail
   expect(initial).not.toContain(null)
 
   await input.pressSequentially("000000")
-  await expect(page.getByRole("alert")).toHaveText("That code didn't work. Enter the newest one.")
+  await expect(page.getByRole("alert")).toHaveText("Code didn't work. Try the latest.")
   expect.soft(await positions(), "after the wrong code").toEqual(initial)
 
   await resend.click()
-  await expect(page.getByRole("status")).toHaveText("Not sent. Check your connection and try again.")
+  await expect(page.getByRole("status")).toHaveText("Email not sent. Try again.")
   expect(await positions(), "after resend fails").toEqual(initial)
 })
+
+for (const width of [320, 390, 1440]) {
+  test(`sign-in reserves one stable error line at ${width}px when Geist arrives`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    const error = page.getByRole("alert")
+    const submit = page.getByRole("button", { name: "Continue with email" })
+    const { before, after } = await duringFontSwap(page, `${site.origin}/sign-in`, "geist", async () => ({
+      error: await error.boundingBox(),
+      lineHeight: Number.parseFloat(await error.evaluate((element) => getComputedStyle(element).lineHeight)),
+      submit: await submit.boundingBox(),
+    }))
+    expect(before.error?.height).toBeCloseTo(before.lineHeight, 1)
+    expect(after).toEqual(before)
+  })
+
+  test(`check email reserves one stable line per message at ${width}px when Geist arrives`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.addInitScript(() => sessionStorage.setItem("airdesign.pending-sign-in-email", "ada@example.com"))
+    const messages = page.locator('[data-code-error], [role="status"]')
+    const code = page.getByLabel("Or enter the 6-digit code")
+    const differentEmail = page.getByRole("link", { name: "Use a different email" })
+    const { before, after } = await duringFontSwap(page, `${site.origin}/sign-in/check`, "geist", async () => ({
+      messages: await messages.evaluateAll((elements) =>
+        elements.map((element) => ({
+          height: element.getBoundingClientRect().height,
+          lineHeight: Number.parseFloat(getComputedStyle(element).lineHeight),
+        })),
+      ),
+      code: await code.boundingBox(),
+      differentEmailTop: (await differentEmail.boundingBox())?.y,
+    }))
+    for (const message of before.messages) expect.soft(message.height).toBeCloseTo(message.lineHeight, 1)
+    expect(after).toEqual(before)
+  })
+}

@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
 import { test } from "./deck-test"
+import { duringFontSwap } from "./site-fonts"
 import { serveSite, type ServedSite } from "./site-server.ts"
 
 let site: ServedSite
@@ -63,33 +64,51 @@ test("desktop nav tabs keep their widths as the active tab changes with and with
   }
 })
 
-test("the pricing heading keeps its width when Newsreader arrives", async ({ page }) => {
-  let release = () => {}
-  const font = new Promise<void>((resolve) => {
-    release = resolve
+for (const width of [320, 390]) {
+  test(`landing headings keep their lines and fit at ${width}px when Newsreader arrives`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    const { before, after } = await duringFontSwap(page, site.origin, "newsreader", () =>
+      page.evaluate(() => {
+        const headings = [...document.querySelectorAll("main h1, main h2")]
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          headings: headings.map((heading) => {
+            const section = heading.closest("section")
+            if (!section) throw new Error("missing heading section")
+            const range = document.createRange()
+            range.selectNodeContents(heading)
+            return {
+              title: heading.textContent?.trim(),
+              lines: range.getClientRects().length,
+              overflow: section.scrollWidth - section.clientWidth,
+            }
+          }),
+        }
+      }),
+    )
+    expect(before.overflow).toBe(0)
+    expect(before.headings.every((heading) => heading.overflow === 0)).toBe(true)
+    expect(before.headings.find((heading) => heading.title === "Bring any agent.")?.lines).toBe(1)
+    expect(after).toEqual(before)
   })
-  await page.route(/newsreader-latin-wght-normal\.[^.]+\.woff2$/, async (route) => {
-    await font
-    await route.continue()
-  })
-  const heading = page.locator("#pricing h2")
-  const position = () =>
-    heading.evaluate((element) => ({
-      x: element.getBoundingClientRect().x,
-      width: element.getBoundingClientRect().width,
-    }))
+}
 
+test("the pricing heading text and lead stay in place when Newsreader arrives", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: "reduce" })
-  let before
-  try {
-    await page.goto(`${site.origin}/#pricing`, { waitUntil: "domcontentloaded" })
-    await expect(heading).toBeInViewport()
-    expect(await page.evaluate(() => document.fonts.check('16px "Newsreader Variable"'))).toBe(false)
-    before = await position()
-  } finally {
-    release()
-  }
-  await page.evaluate(() => document.fonts.ready)
-  expect(await page.evaluate(() => document.fonts.check('16px "Newsreader Variable"'))).toBe(true)
-  expect(await position()).toEqual(before)
+  const heading = page.locator("#pricing h2")
+  const { before, after } = await duringFontSwap(page, `${site.origin}/#pricing`, "newsreader", () =>
+    heading.evaluate((element) => {
+      const lead = element.nextElementSibling
+      if (!lead) throw new Error("missing pricing lead")
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      const { x, width } = range.getBoundingClientRect()
+      return { x, width, leadOffset: lead.getBoundingClientRect().top - element.getBoundingClientRect().top }
+    }),
+  )
+  expect(after.leadOffset).toBe(before.leadOffset)
+  expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1)
+  expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(2)
 })
