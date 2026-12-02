@@ -161,6 +161,15 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   "cohort-table": {
     subtitle: "Share of paying subscribers still active, by first-paid month, January to September 2025",
   },
+  conversation: { source: "AirDesign · fictional dispatch call" },
+  "customer-quote": {
+    title: "Astronauts treat Orion as their home on deep space missions",
+    words: "Basically Orion is kind of like our RV, you could say, on these deep space missions.",
+    person: "Christina Koch",
+    role: "Artemis II mission specialist",
+    company: "NASA",
+    picture: samplePictures["artemis-ii-koch.jpg"],
+  },
   "device-showcase": {
     screens: [
       { picture: samplePictures["airdesign-home.png"], label: "Find the deck" },
@@ -278,6 +287,41 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     source: "U.S. EPA and DOE, 2025 Fuel Economy Guide data",
   },
   profile: { picture: samplePictures["artemis-ii-koch.jpg"] },
+  "quote-wall": {
+    title: "Training taught the Artemis II crew to work as a team",
+    quotes: [
+      {
+        words: "I’ve taken so much from Christina, Victor, and Jeremy.",
+        person: "Reid Wiseman",
+        role: "Commander",
+        picture: samplePictures["artemis-ii-wiseman.jpg"],
+      },
+      {
+        words: "You need your crewmates, you need your team on the ground",
+        person: "Christina Koch",
+        role: "Mission specialist",
+        picture: samplePictures["artemis-ii-koch.jpg"],
+      },
+      {
+        words: "I think every debrief, we learn something.",
+        person: "Victor Glover",
+        role: "Pilot",
+        picture: samplePictures["artemis-ii-glover.jpg"],
+      },
+      {
+        words: "If you work well as a team, you can do so much better.",
+        person: "Jeremy Hansen",
+        role: "Mission specialist",
+        picture: samplePictures["artemis-ii-hansen.jpg"],
+      },
+    ],
+    source: "NASA, Houston We Have a Podcast, episodes 283 and 417",
+  },
+  "terminal-output": {
+    command: "df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE",
+    placeholder: "FILESYSTEM_TYPE",
+    placeholderMeaning: "the filesystem type to hide, such as squashfs",
+  },
   video: {
     poster: samplePictures["artemis-ii-clip.jpg"],
     video:

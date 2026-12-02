@@ -1,167 +1,287 @@
 {
   "block": "customer-quote",
-  "definition": "sha256:d7edbe72c3afaeb8fce335323829c8beeefb1ddf42696f5f9cb61dd601f412b1",
-  "checklist": "sha256:6143469845420d34dbaa1766804b1eccd7a45828dfd58cab99ccaf729db0cb03",
+  "definition": "sha256:4412b69b2803286067ccff5a2ea92f22556670f28c375b63c0ef4e5d64dcab3a",
+  "checklist": "sha256:4e66cee6d352850d78bf30ffdce352861d5f5e695e0f0918e0c7ed93f1e78dd7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "'Maya Chen', 'Finance Director' under the quote and 'Northwind' as the organisation above it."
+        "evidence": "Under the quote it reads Christina Koch, Artemis II mission specialist, NASA: a name, a role and an organisation."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "A single sentence over two lines in large semibold sans: nine days to four, no weekend work."
+        "evidence": "One sentence of two lines, 'Basically Orion is kind of like our RV...', readable at a glance."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "It is a named customer's first-person result in quote marks; no separate header is on the slide to conflict with it."
+        "evidence": "A real astronaut's words back the header 'Astronauts treat Orion as their home on deep space missions'; the quote is an outside voice, not an emphasised line."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "No photo anywhere on the white slide, so the rule cannot be broken."
+        "evidence": "The photo is a studio portrait of the named astronaut in an orange flight suit; it reads as an official portrait, not stock or composited."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "No avatar or initials; 'Northwind' is plain bold wordmark text, not forced into a circle."
+        "evidence": "The person's photo is cropped to a circle at the left."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Name and role sit right under the quote inside the same slate rule, smaller; bold dark name against regular blue-grey role."
+        "evidence": "The attribution sits right under the quote, is smaller than the quote text, and the bold dark name is set apart from the lighter slate-blue role line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role line under the quote clearly name the speaker the quote and portrait belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header, quote and role all use the same plain terms: Orion, deep space missions, NASA."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and the slate-blue role line on white are far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and quote and bold name on pure white are far above 4.5:1; the slate-gray role line 'Artemis II mission specialist, NASA' is a mid-dark gray-blue on white and still reads comfortably above 4.5:1."
       }
     },
     "consulting": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "Maya Chen is named with the role Finance Director, and Northwind heads the block."
+        "evidence": "Christina Koch, Artemis II mission specialist, NASA sits under the quote: name, role and organisation."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "The serif quote is one sentence in two lines and reads at a glance."
+        "evidence": "A single two-line sentence about Orion being like an RV; short and quick to read."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "The serif passage is a finance director's own account ('We cut...'), an outside voice rather than a styled slogan; no header is shown."
+        "evidence": "The astronaut's quote supports the header about astronauts treating Orion as home; it is a real outside voice."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "The slide is text and a grey vertical rule only; no photo."
+        "evidence": "The circular photo is a natural studio portrait of the quoted astronaut in a flight suit, not a stock or composite look."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "No person image or initials; the company appears as bare navy text."
+        "evidence": "The portrait is a clean circle at the left edge."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Below the serif quote, a smaller bold navy sans 'Maya Chen' and lighter grey 'Finance Director'."
+        "evidence": "The attribution is directly below the serif quote and smaller than it; the name is bold black and the role is regular mid-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold name plus role line makes clear who the quote and photo name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header and the quote use the same words: Orion and deep space missions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars on this slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white, and the grey role line (about #666) on white is above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and serif quote on white are very high contrast; the neutral mid-gray role line on white is dark enough (roughly 5:1 or better) to stay legible."
       }
     },
     "editorial": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "Attribution reads Maya Chen, Finance Director, with Northwind tracked in bold above."
+        "evidence": "The line under the quote names Christina Koch, Artemis II mission specialist, NASA."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "Two lines of serif on the cream ground carry one result and nothing else."
+        "evidence": "Only one short sentence on two lines is quoted."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "Quote marks, a first-person claim and a named finance director make it testimony; the slide has no header."
+        "evidence": "An astronaut's own words back the header claim about Orion as home on deep space missions."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "No portrait or other picture on the cream slide."
+        "evidence": "The photo is a natural official-looking portrait of the astronaut in an orange suit, not stock."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "Neither avatar nor initials appear; 'Northwind' is unframed text."
+        "evidence": "The person's photo is shown in a circle."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Attribution follows immediately beside the brown rule, smaller than the quote; bold near-black name, regular brown-grey role."
+        "evidence": "The attribution sits right below the serif quote and is smaller; the bold dark name differs from the lighter warm-grey role."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role under the quote tell the reader who is speaking and shown in the portrait."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header, quote and role keep the same terms: Orion, deep space missions, NASA."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream, and the warm-grey role line on cream is about 5.5:1 or better."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline, quote and name on a warm off-white background are high contrast; the brown-gray role line is a medium-dark tone that still clears 4.5:1 on the cream."
       }
     },
     "midnight": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "White 'Maya Chen' with muted 'Finance Director' below, and 'Northwind' above the quote."
+        "evidence": "Christina Koch, Artemis II mission specialist, NASA is printed under the quote."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "One short white sentence on two lines against the dark navy ground."
+        "evidence": "A single two-line sentence; short enough to read at a glance."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "The text is a customer's reported outcome with a named speaker; there is no header it merely decorates."
+        "evidence": "It is the astronaut's real voice backing the header about astronauts treating Orion as home."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "The dark slide shows no photograph."
+        "evidence": "The photo is a believable official portrait of the named astronaut; no stock or composite signs."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "No avatar or logo mark is drawn; the company is white text."
+        "evidence": "The portrait is cropped to a circle."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Name and role directly follow the quote at smaller size; bold white versus regular blue-grey separates them."
+        "evidence": "The attribution sits directly under the quote, smaller than it; the name is bold white and the role is regular light blue-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role line identify the person the quote and photo belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain terms appear in the header and quote: Orion and deep space missions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars on this slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy, and the light blue-grey role line on navy, are well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline, quote and name on dark navy are very high contrast; the muted light blue-gray role line on the navy is still bright enough to exceed 4.5:1."
       }
     },
     "neutral": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "Speaker Maya Chen, Finance Director, and the organisation Northwind are all on the slide."
+        "evidence": "The attribution reads Christina Koch, Artemis II mission specialist, NASA."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "A two-line semibold sentence states the close-time gain without padding."
+        "evidence": "One short sentence across two lines."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "An attributed first-person statement from a finance director, set as testimony; no header is present."
+        "evidence": "An astronaut's own words support the header about Orion as their home; this is an outside voice, not styled emphasis."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "No photo appears on the white slide."
+        "evidence": "The photo is a real-looking studio portrait of the quoted astronaut, not stock or composited."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "No initials or image; 'Northwind' stands as plain black text."
+        "evidence": "The person's photo sits in a circle on the left."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Under the quote, bold black name then grey regular role, both smaller and aligned to the quote's left edge."
+        "evidence": "The attribution is directly beneath the quote and smaller than it; the bold black name is distinct from the grey role."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role under the quote clearly name who is speaking."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header and quote share the terms Orion and deep space missions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white, and the mid-grey role line on white is above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline, quote and name on white are high contrast; the medium-dark gray role line on white is clearly legible and appears above 4.5:1."
       }
     },
     "technical": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "'Maya Chen' and 'Finance Director' are given, with 'Northwind' above in bold."
+        "evidence": "Christina Koch, Artemis II mission specialist, NASA is shown directly under the quote."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "The grotesk quote is compact, two lines, one measurable claim."
+        "evidence": "Just one two-line sentence is quoted."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "A customer's own words about their month-end close with a named source; the slide carries no header."
+        "evidence": "The astronaut's own words back the header that astronauts treat Orion as home; they are an outside voice."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "Only text and a slate rule on the pale blue-white ground; no photo."
+        "evidence": "The photo is an authentic-looking official portrait of the astronaut in her flight suit."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "No avatar circle or logo box; the company name is bare text."
+        "evidence": "The portrait is in a circle."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "Attribution sits just under the quote and is visibly smaller; bold navy name, lighter slate role."
+        "evidence": "The attribution sits right below the quote and is smaller; the bold navy name differs from the lighter slate role line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and role line name the speaker the quote and photo belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Header, quote and role use the same terms: Orion, deep space missions, NASA."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and the slate role line on a near-white pale blue background are well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline, quote and name on a very pale blue-white background are high contrast; the slate role line is dark enough against that near-white to meet 4.5:1."
       }
     }
   }

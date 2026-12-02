@@ -75,22 +75,7 @@ export const persona = defineBlock({
       if (items.length === 0 || items.length > limit.most)
         throw new BlockPropertyError(field, `persona: give one to three ${field}. ${split}`)
     }
-    const portrait = kit.part(
-      "picture-mask",
-      { name: "Portrait", shape: "circle", picture },
-      {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{part.avatar.size.large}",
-          h: "{part.avatar.size.large}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "fixed" },
-      },
-    )
+    const portrait = kit.part("avatar", { name: "Portrait", person, picture, size: "large", appearance: "portrait" })
     return kit.part(
       "card",
       { name: "Persona", corners: "round" },
@@ -129,10 +114,10 @@ export const persona = defineBlock({
                   layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
                 },
                 children: [
-                  kit.part("label", {
+                  kit.part("tag", {
                     name: "Status",
                     text: status === "tentative" ? "Illustrative persona" : "Research-based persona",
-                    size: "caption",
+                    appearance: "inline",
                     emphasis: "muted",
                   }),
                   kit.part("header", { name: "Name", text: person, lastWords: "together" }),

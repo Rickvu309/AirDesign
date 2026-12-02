@@ -53,8 +53,21 @@ function row(
   const tile = ({ picture: shown = "", label = "" }: Entry, at: number): readonly Child[] => {
     const name = `Tile: ${keys[first + at]!}`
     return [
-      kit.part("picture-mask", { name: `${name} picture`, picture: shown, shape }, { cell: { row: 0, col: at } }),
-      kit.part("label", { name: `${name} label`, text: label, size: "small" }, { cell: { row: 1, col: at } }),
+      kit.part(
+        "tile",
+        { name, surface: "clear" },
+        {
+          cell: { row: 0, col: at },
+          sizing: { w: "fill", h: "fill" },
+          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
+          children: [kit.part("picture-mask", { name: `${name} picture`, picture: shown, shape })],
+        },
+      ),
+      kit.part(
+        "caption",
+        { name: `${name} label`, text: label, size: "picture-label", ink: "inherit" },
+        { cell: { row: 1, col: at } },
+      ),
     ]
   }
   return {

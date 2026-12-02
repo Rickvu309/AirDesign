@@ -19,8 +19,8 @@ export const heroPicture = defineBlock({
   variants: [],
   build: ({ picture, kicker, headline, side }, kit) =>
     kit.part(
-      "backdrop",
-      { name: "Hero", picture },
+      "picture-mask",
+      { name: "Hero", picture, treatment: "backdrop" },
       {
         box: { x: 0, y: 0, w: "{layout.slide.w}", h: "{layout.slide.h}", rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },

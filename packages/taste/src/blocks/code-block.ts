@@ -112,7 +112,7 @@ export const codeBlock = defineBlock({
     const notesByLine = new Map(
       annotations.map(({ number, text }) => [
         number,
-        kit.part("footnote", { name: `Line ${String(number)} note`, number, text }),
+        kit.part("callout", { name: `Line ${String(number)} note`, treatment: "line-note", number, text }),
       ]),
     )
 

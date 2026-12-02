@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, emphasis, emphases, list, reference, text, whole } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { markPart, type LayoutProps, type TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -14,7 +14,6 @@ const settings = {
   font: "{font.mono}",
   ink: "text",
   quiet: "text2",
-  highlight: "accent1",
   onHighlight: "background",
 } as const
 
@@ -57,7 +56,7 @@ function codeText(
 export const codeSnippet = definePart({
   name: "code-snippet",
   group: "text",
-  tier: "simple",
+  tier: "compound",
   props: {
     name: text("Code"),
     code: codeExcerpt("if (stock > 0) {\n    reserve(item);\n}"),
@@ -74,7 +73,8 @@ export const codeSnippet = definePart({
   settings,
   build: (
     { name, code, density, numbers, highlight, highlights, note, noteName, noteLine, emphasis },
-    { heights, inset, gap, ink, quiet, highlight: fill, onHighlight },
+    { heights, inset, gap, ink, quiet, onHighlight },
+    kit,
   ) => {
     const height = heights[density]
     const look = { height, compact: density === "compact" }
@@ -96,27 +96,25 @@ export const codeSnippet = definePart({
         const label = `${name} line ${String(n)}`
         const focused = focusedLines.includes(n)
         const annotated = n === noteLine && note.trim() !== ""
-        return {
-          type: "frame",
-          name: label,
-          props: {
-            sizing: { w: "fill", h: "hug", minH: height },
-            layout: {
-              mode: "row",
-              gap,
-              padding: { t: 0, r: inset, b: 0, l: inset },
-              align: annotated ? "top-left" : "center-left",
-            },
-            ...(focused ? { fills: [{ kind: "solid", color: { var: fill } }] } : {}),
+        const at: LayoutProps = {
+          sizing: { w: "fill", h: "hug", minH: height },
+          layout: {
+            mode: "row",
+            gap,
+            padding: { t: 0, r: inset, b: 0, l: inset },
+            align: annotated ? "top-left" : "center-left",
           },
-          children: [
-            ...(numbers === "hide"
-              ? []
-              : [codeText(`${label} number`, String(n), focused ? onHighlight : quiet, "number", look)]),
-            codeText(`${label} text`, line, focused ? onHighlight : emphasis === "muted" ? quiet : ink, "code", look),
-            ...(annotated ? [textLayer({ name: noteName, text: note, emphasis: "muted" }, { style: "caption" })] : []),
-          ],
         }
+        const children = [
+          ...(numbers === "hide"
+            ? []
+            : [codeText(`${label} number`, String(n), focused ? onHighlight : quiet, "number", look)]),
+          codeText(`${label} text`, line, focused ? onHighlight : emphasis === "muted" ? quiet : ink, "code", look),
+          ...(annotated ? [textLayer({ name: noteName, text: note, emphasis: "muted" }, { style: "caption" })] : []),
+        ].map((node) => markPart(node))
+        return focused
+          ? kit.part("highlight", { name: label, look: "code-line" }, { ...at, children })
+          : { type: "frame", name: label, props: at, children }
       }),
     }
   },

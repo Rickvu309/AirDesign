@@ -1,719 +1,671 @@
 {
   "block": "location-map",
-  "definition": "sha256:129d53290f1cb002a8f7950ee1292ed186b6cc98321482bd42f78d45f5f55e5c",
-  "checklist": "sha256:02631526d0a8d0bcb99be254747db4ce10176730d7f419d96cf7f5642feab753",
+  "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
+  "checklist": "sha256:98e6b563143527238046b2598475cf7ed758315f282cad8f68a528db2994fe56",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Four pins carry numbers 1 through 4 that match the four depot names in the key on the right."
+        "evidence": "Four numbered pins link to the matching Birmingham, Norwich, Newport and Plymouth entries."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "Every pin represents a depot and uses the same blue teardrop, so there are no marker categories to distinguish."
+        "answer": "n/a",
+        "evidence": "All pins represent the same depot type, with numbers identifying individual sites."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "The gray coastline and faint internal boundaries sit behind the blue pins without town names, roads or rivers."
+        "evidence": "Muted land, coastline and thin regional boundaries place the sites without road or town layers."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "The key starts with Birmingham, numbered 1, and all four rows represent the same depot marker type."
+        "answer": "n/a",
+        "evidence": "The key lists four sites of a single marker type without a hierarchy."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "All four pins appear well separated inside the main map."
+        "answer": "n/a",
+        "evidence": "The four markers are spread out and fully within the map."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "Each number sits directly above its pin and repeats beside its depot name in the key."
+        "answer": "n/a",
+        "evidence": "There are no crowded markers, and each number is directly above its pin."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The key supplies the full names of the four sites identified by numbers on the map."
+        "answer": "n/a",
+        "evidence": "The numbered key identifies individual sites and does not name data series."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "The exhibit is a site map with numbered pins, with no visible IBCS chart."
+        "answer": "n/a",
+        "evidence": "This is an illustrative depot map without an IBCS data series."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The map contains individual pins and no stacked marks."
+        "answer": "n/a",
+        "evidence": "The four point markers have no stacked segments."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The four key rows sit on the open white slide background with no frame."
+        "answer": "n/a",
+        "evidence": "The unboxed list to the right keys map locations, with no chart key."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each key entry, from Birmingham depot to Plymouth depot, fits on a single line."
+        "answer": "n/a",
+        "evidence": "The labels form a site index for an illustrative map without an ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The numeral 3 above the western pin matches the Newport depot row, and the other pins match their rows the same way."
+        "evidence": "Numerals 1 through 4 above the pins match the numerals in the list."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key uses dark navy names and numerals against white."
+        "evidence": "Dark key text sits on white, and each pin number has a white backing."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line above the map reads ‘Four depots span southern Britain’."
+        "answer": "n/a",
+        "evidence": "The marks show illustrative point locations without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline describes the spread across southern Britain shown by the four pins."
+        "answer": "n/a",
+        "evidence": "The headline introduces a location map of four illustrative depots."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline from ‘Four’ through ‘Britain’ is five words."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a locator map outside the ONS chart scope."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with ‘Four depots’ and immediately states their geographic spread."
+        "answer": "n/a",
+        "evidence": "The exhibit marks sites rather than plotting an ONS statistical chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle provides southern Britain and November 2026, and calls the marked locations illustrative sites."
+        "answer": "n/a",
+        "evidence": "The subtitle identifies illustrative sites and the exhibit is a locator map."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The image shows depot locations on a geographic map, with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The exhibit uses a geographic basemap and no C4 structure."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading describes four depot locations, with no financial measure or IBCS exhibit visible."
+        "answer": "n/a",
+        "evidence": "The map shows no financial measure or IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and slate-blue subtitle are both dark against white."
+        "evidence": "The dark navy heading and slate subtitle appear against white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 2 badge is positioned over the eastern pin and the 2 row identifies it as Norwich depot."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The display is a locator map without an Urban Institute-style data chart or table."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "Every named location in the key uses ‘depot’, the same term used in the headline."
+        "evidence": "The source names Office for National Statistics and UK ITL1 boundaries, Jan 2025."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The map numerals are upright and the key names read on horizontal baselines."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The sites are marked illustrative and the ONS appears as the boundary-data provider only."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Birmingham depot, the longest name in the key, is short enough to appear in full."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The credit accompanies a locator map with illustrative sites rather than an ONS-style statistical chart."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The site names go with map pins, with no horizontal bars present."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The credit belongs to a site map without an ONS-style standalone chart."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The depot names and pin numerals have sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All four site names are written in full and the pin numerals serve as site identifiers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The pin badges use dark digits on white, and the site names use dark text on white."
+        "evidence": "The two-line boundary credit uses dark blue-gray lettering on white."
       }
     },
     "consulting": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "The key lists Birmingham, Norwich, Newport and Plymouth beside the same four numbers used on the pins."
+        "evidence": "The four blue pins use individual numbers that correspond to named depots in the right-hand list."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "The four identical vivid blue pins all denote depots, so the map has one marker type."
+        "answer": "n/a",
+        "evidence": "All four symbols are blue drops for depots of one type."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Muted gray land and fine pale boundary lines provide context while the saturated blue pins stand out."
+        "evidence": "Gray geography shows the coast and region outlines without the visual noise of roads, towns or rivers."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "The rows run from 1 to 4 and each names a depot, with no competing marker types to rank."
+        "answer": "n/a",
+        "evidence": "The 1–4 list indexes sites, and the map distinguishes no types or priorities."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "The sites extend from the southwest peninsula to the eastern coast and all fit in the main map with space between them."
+        "answer": "n/a",
+        "evidence": "Birmingham, Norwich, Newport and Plymouth are separated within a single view."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "The white badges sit over their respective pins, and each badge number is repeated next to its name on the right."
+        "answer": "n/a",
+        "evidence": "All map numbers sit right above their well-separated pins."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The side list resolves four compact map numbers to full depot names."
+        "answer": "n/a",
+        "evidence": "The right-hand list maps site numbers to individual depot names, with no series to name."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "The numbered exhibit shows geographic locations and contains no visible IBCS chart."
+        "answer": "n/a",
+        "evidence": "The illustrative point map has no IBCS data series."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "Each mark is a freestanding map pin, with no stacked segments."
+        "answer": "n/a",
+        "evidence": "No stacks occur in a display of four separate pins."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits directly on the slide to the right of the map without an enclosing rule or panel."
+        "answer": "n/a",
+        "evidence": "The four bare lines are a locator map index and there is no chart key."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Even ‘1 Birmingham depot’ stays on one line, as do the other three entries."
+        "answer": "n/a",
+        "evidence": "These are locator map entries, with no ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The 4 in the key matches the 4 over the southwestern pin independently of the blue fill."
+        "evidence": "The black number above each vivid blue pin repeats in the key."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key numbers and names are near black on the white slide."
+        "evidence": "The list uses dark navy on white and the pin numbers have white chips."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline identifying the four depots appears directly above the subtitle and map."
+        "answer": "n/a",
+        "evidence": "The plot area contains geographic pins for illustrative sites and no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "‘Four depots span southern Britain’ states the distribution visible from the separated pins."
+        "answer": "n/a",
+        "evidence": "The title describes the spread of sample locations on a locator map."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "‘Four depots span southern Britain’ contains five words."
+        "answer": "n/a",
+        "evidence": "The six-word title is on an illustrative site map outside the ONS chart scope."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the number and subject, ‘Four depots’, before stating where they are spread."
+        "answer": "n/a",
+        "evidence": "The exhibit shows the location of depot examples without an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "‘Southern Britain, November 2026’ supplies geography and time, and ‘Illustrative sites’ describes what the pins represent."
+        "answer": "n/a",
+        "evidence": "The date and region describe an illustrative location map rather than statistical measures."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit plots four sites on a coastline and has no C4 systems diagram."
+        "answer": "n/a",
+        "evidence": "The slide shows the geography of southern Britain without a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title is about the locations of depots, with no IBCS financial exhibit shown."
+        "answer": "n/a",
+        "evidence": "Nothing maps a financial reporting measure or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is near black and the subtitle is dark gray, both on white."
+        "evidence": "The large navy heading and dark gray subheading have a white background."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The badge over the southwest pin reads 4 and the matching row names Plymouth depot."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute-style chart or table accompanies the four sites."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "The key repeats the ordinary word ‘depot’ from the headline in all four names."
+        "evidence": "The two-line source cites the January 2025 UK ITL1 boundaries and ONS."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Each name in the right-hand list reads left to right without rotation, and the numbers above the pins are upright."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit marks the depot sites illustrative, with ONS cited only for the boundary data."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All four depot names are compact and appear without truncation."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The data credit is on a point-location map without an ONS-style chart."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only plotted marks are teardrop pins, so there are no horizontal bar labels to align."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source line serves an illustrative map outside the standalone ONS chart scope."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The strokes in labels such as ‘Newport depot’ have no serifs."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key spells out the place names and ‘depot’, and no shortened site names appear on the map."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black site numerals sit on white badges, and the four names are dark on white."
+        "evidence": "The lower source lines use dark gray type on white."
       }
     },
     "editorial": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "The rust-colored pins have badges 1 to 4, with a matching numbered list naming the sites to the right."
+        "evidence": "Numbers on the four terracotta pins match the numbered depot names at right."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "The rust teardrops are a single marker type for sites all named as depots."
+        "answer": "n/a",
+        "evidence": "The map draws all four depots as one terracotta pin type."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "A muted gray landmass and fine boundaries provide context on the cream map while the rust pins stand out."
+        "evidence": "The gray land and fine boundaries on cream leave the terracotta pins as the strongest marks."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "Birmingham is the first numbered row and all rows denote the same type of depot pin."
+        "answer": "n/a",
+        "evidence": "The key lists individual depots only and the map marks no depot as a separate priority type."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "The four rust pins are spaced apart and contained within the main view."
+        "answer": "n/a",
+        "evidence": "All four sites fit comfortably within one map rectangle."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "Each pale number badge is aligned immediately above its pin and matches a number in the side list."
+        "answer": "n/a",
+        "evidence": "The four number chips are close to their individual pins and none is moved to resolve crowding."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The four map badges are compact numerals, and the side key provides the full place-and-depot names they denote."
+        "answer": "n/a",
+        "evidence": "The numbered list is a lookup for four locations, with no data series to label."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "The exhibit is a geographic locator with a site index, with no visible IBCS chart."
+        "answer": "n/a",
+        "evidence": "A site locator map is shown without any IBCS chart."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The dots of interest are separate pins and none is made of stacked segments."
+        "answer": "n/a",
+        "evidence": "The key names individual points rather than stack segments."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key entries appear as four freestanding rows on the cream slide."
+        "answer": "n/a",
+        "evidence": "The four names sit on the cream canvas as a map index rather than a chart key."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "The full ‘4 Plymouth depot’ entry and each of the three rows above it stay on one line."
+        "answer": "n/a",
+        "evidence": "The entries belong to a map index, with no ONS-style chart key."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The pin badges and key entries share the same numbers, including 2 for Norwich, regardless of pin color."
+        "evidence": "Each numbered list entry has a matching number above a pin."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Very dark numerals and names stand out on the warm off-white slide."
+        "evidence": "Near-black lettering is used on cream, and the pin numbers sit on clean light chips."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "The bold headline above the warm-toned map reads ‘Four depots span southern Britain’."
+        "answer": "n/a",
+        "evidence": "This is an illustrative geography map without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline summarizes the wide distribution visible in the four marked locations."
+        "answer": "n/a",
+        "evidence": "The headline accompanies a display of point locations and no statistical chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is five words long."
+        "answer": "n/a",
+        "evidence": "The cream exhibit has no ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words give the count and subject, ‘Four depots’, before the geographic finding."
+        "answer": "n/a",
+        "evidence": "The heading presents illustrative depot geography rather than an ONS chart."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle calls the marks illustrative sites and provides southern Britain and November 2026 as the place and time."
+        "answer": "n/a",
+        "evidence": "The subtitle dates the sample sites in a locator map, with no statistical measure."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows a regional map with four depot pins and no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The display has pins and geographic boundaries with no system diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide presents depot locations and contains no visible IBCS title or financial measures."
+        "answer": "n/a",
+        "evidence": "The title concerns illustrative depots and there is no financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is almost black and the subtitle is dark brown-gray against the warm light background."
+        "evidence": "The black title and brown-gray subtitle sit on warm off-white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The western pin with the 3 badge can be identified as Newport depot using row 3 of the key."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The map has no Urban Institute-style data chart or table."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "The four site names use ‘depot’ consistently with the headline."
+        "evidence": "The source specifies UK ITL1 boundaries, Jan 2025, from the Office for National Statistics."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The numbers sit upright inside their badges and all four key lines are horizontal."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The header marks the depot sites illustrative and the public source is for map boundaries."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each site name is short and fully visible, including ‘Birmingham depot’."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The source credits boundaries for a locator map without an ONS-style chart."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in the locator map."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS-style standalone chart is present."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The letters in ‘Plymouth depot’ and the other site names have sans serif forms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The site labels use full words, with numerals linking the pins to the names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark pin numbers are set on pale badges and the dark depot names on a cream background."
+        "evidence": "The dark brown-gray credit remains clear against the lighter cream background."
       }
     },
     "midnight": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "The four light-blue pins are numbered with light digits on dark badges, matching the four depot names to the right."
+        "evidence": "The index names four depots and matches the white numbers above the four pins."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "All four locations use the same light-blue depot pin, so the map has no category distinctions among marker types."
+        "answer": "n/a",
+        "evidence": "Four matching bright blue pins depict one category of depot."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "Muted gray land and dark internal boundaries underlie the brighter pins, with no visible roads, rivers or town labels."
+        "evidence": "Dark water, muted slate land and subtle regional outlines let the brighter markers lead."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "The key starts at 1 and names four locations of a single depot marker type."
+        "answer": "n/a",
+        "evidence": "The indexed entries all represent the same depot marker type."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "Four widely spaced pins fit inside the dark map panel."
+        "answer": "n/a",
+        "evidence": "Each site is inside the main dark map with ample separation."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "The dark badges are centered over their pins and repeat the numbers printed with the names in the key."
+        "answer": "n/a",
+        "evidence": "The dark number chips sit just above their respective pins, with no displaced label."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The side list supplies the four complete depot names for the numbered markers in the map."
+        "answer": "n/a",
+        "evidence": "The list resolves sites by numeral and does not identify series."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "The slide shows a depot locator map with no visible IBCS chart."
+        "answer": "n/a",
+        "evidence": "No IBCS chart is shown with the four depots."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The bright pins are individual location marks and have no stacked segments."
+        "answer": "n/a",
+        "evidence": "The map has four point symbols rather than ordered stack segments."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The white key text sits directly on the dark slide outside the rectangular map."
+        "answer": "n/a",
+        "evidence": "The white numbered list on navy is a map key without an accompanying chart."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each place name stays on the same line as its number and the word ‘depot’."
+        "answer": "n/a",
+        "evidence": "The list belongs to an illustrative point map outside the ONS-style chart scope."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The light numeral 1 identifies the Birmingham pin and the matching first key row regardless of color."
+        "evidence": "Each white numeral in the list is repeated on a dark chip over its blue pin."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The four key names and their numbers are near white on dark navy."
+        "evidence": "The key is white on navy and on-map numbers are white on very dark chips."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold white heading sits above the dated subtitle."
+        "answer": "n/a",
+        "evidence": "Illustrative point locations are presented without an underlying statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the four depots span southern Britain, consistent with the spread of pins across the landmass."
+        "answer": "n/a",
+        "evidence": "The title describes the distribution of four illustrative locations on a map."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline consists of five words."
+        "answer": "n/a",
+        "evidence": "The exhibit is a depot locator map without an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The lead phrase ‘Four depots’ gives the subject and count before the geographic extent."
+        "answer": "n/a",
+        "evidence": "There is no ONS chart under the white heading."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the geography as southern Britain, dates it November 2026 and describes the sites as illustrative."
+        "answer": "n/a",
+        "evidence": "The subtitle describes illustrative geography and time, with no statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title sits over a geographic map with no software architecture diagram."
+        "answer": "n/a",
+        "evidence": "The dark region drawing is geographic and contains no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading describes the distribution of depot sites and shows no IBCS financial context."
+        "answer": "n/a",
+        "evidence": "The heading and pins contain no IBCS financial subject."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white headline and light slate-blue subtitle stand out against the dark navy slide."
+        "evidence": "White headline text and pale slate subtitle text are strongly differentiated from the navy fill."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 4 above the southwestern pin matches ‘4 Plymouth depot’ in the list."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit is not an Urban Institute-style chart or table."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "The heading uses ‘depots’ and every corresponding location name in the key uses ‘depot’."
+        "evidence": "The credit identifies ONS and its January 2025 UK ITL1 boundary dataset."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The site numbers and all four lines of key text appear upright and unrotated."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The map labels the depots illustrative and identifies ONS as a basemap source."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The depot names are brief, with Birmingham depot fully visible on the first line."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The attribution sits with a site locator map outside the ONS chart scope."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The map displays location pins and no horizontal bars."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no standalone ONS-style chart on the slide."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The light lettering in the depot list has sans serif strokes."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All site names are spelled out, and the map uses numbers as references to those names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The badges have near-white numerals on very dark fills and the key names are near white on navy."
+        "evidence": "The source letters are light blue-gray over a much darker navy background."
       }
     },
     "neutral": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Numbers 1 through 4 sit above the four royal-blue pins and match the names in the adjacent list."
+        "evidence": "The key pairs Birmingham, Norwich, Newport and Plymouth with the 1–4 marker labels."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "There is a single blue marker type, and each keyed location is a depot."
+        "answer": "n/a",
+        "evidence": "All markers are identical blue depot pins and no second type is used."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "The gray base map shows the coastline and faint internal outlines while the blue pins carry the emphasis."
+        "evidence": "Only the coast and fine regional boundaries remain behind the blue pins."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "All four key entries are depots, and the list begins with the site marked 1."
+        "answer": "n/a",
+        "evidence": "The key distinguishes four locations but no categories of differing importance."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "The main map leaves clear space between the four numbered pins from Plymouth in the southwest to Norwich in the east."
+        "answer": "n/a",
+        "evidence": "The markers are visible and separated on the main map."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "White badges sit close above the corresponding blue pins and repeat the numbers by each name."
+        "answer": "n/a",
+        "evidence": "Each white number chip sits immediately above a pin, and there is no crowded cluster."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The numbered key decodes the four numeric map identifiers into full site names."
+        "answer": "n/a",
+        "evidence": "The key links numbers to named sites and there are no chart series."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "The exhibit is a map of illustrative sites, with no visible IBCS chart."
+        "answer": "n/a",
+        "evidence": "The map contains no IBCS series or chart."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The plotted marks are four separate pins, with no stack represented."
+        "answer": "n/a",
+        "evidence": "There are no stacked marks on the map."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key occupies open white space without a visible border or separate background."
+        "answer": "n/a",
+        "evidence": "The freestanding depot index accompanies a map and there is no chart key."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "All four entries fit whole on individual lines from their number to ‘depot’."
+        "answer": "n/a",
+        "evidence": "The list is a key to illustrative map points without an ONS-style chart."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The east-coast pin's 2 badge matches row 2 for Norwich, and all pins use equivalent number matching."
+        "evidence": "The index and the pins are matched by the same four numerals."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The near-black names and numbers appear on white."
+        "evidence": "Dark site names sit on white, as do the dark numerals in their marker chips."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "‘Four depots span southern Britain’ appears in bold above the subtitle."
+        "answer": "n/a",
+        "evidence": "The exhibit displays sample depot locations and no statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The title describes the spread that is visible between the eastern, inland, western and southwestern pins."
+        "answer": "n/a",
+        "evidence": "The heading summarizes point locations without a general-audience finding-led chart."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold headline has five words."
+        "answer": "n/a",
+        "evidence": "The title is for a depot locator map outside the ONS chart scope."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "‘Four depots’ opens the title and the rest of the line gives their extent."
+        "answer": "n/a",
+        "evidence": "No ONS-style chart accompanies the title."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies southern Britain and November 2026, and says the locations are illustrative sites."
+        "answer": "n/a",
+        "evidence": "The region and month belong to the illustrative location map rather than a statistical chart."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide contains a delineated landmass and location pins, with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "There is no C4 diagram among the geographic boundaries and pins."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading names a geographic spread of sites, and no IBCS financial exhibit is visible."
+        "answer": "n/a",
+        "evidence": "The subject is depot geography without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The almost-black heading and dark gray-blue subtitle have a white immediate background."
+        "evidence": "The large black heading and dark-gray subtitle sit on white."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The inland pin immediately below 1 is identified in the first key row as Birmingham depot."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute-style chart or data table is present."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "The key calls each location a ‘depot’, consistent with the headline."
+        "evidence": "The source identifies the Office for National Statistics and the January 2025 UK ITL1 boundaries."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Each depot name reads on a horizontal line and each badge number is upright."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The illustrative depot overlay cites published boundaries, but the exhibit is not a UK government chart."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The concise depot names are shown in full, with no long category name requiring shortening."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The displayed attribution belongs to a locator map rather than an ONS-style chart."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only marks on the map are pins, with no horizontal bars."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "A point map is shown without a standalone ONS chart."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The list of names uses a sans serif font, visible in the letter endings of ‘Norwich depot’."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The depot names are written in full and the numbered badges introduce no letter abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The map digits are dark on white badges and the matching names are dark on white."
+        "evidence": "The credit uses dark gray on the white area under the map."
       }
     },
     "technical": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "The map marks four sites with numbers shown again beside Birmingham, Norwich, Newport and Plymouth in the key."
+        "evidence": "Each numbered blue marker has a matching numbered depot name in the key."
       },
       "location-map-not-colour-only": {
-        "answer": "yes",
-        "evidence": "Each dark-blue teardrop denotes the same category of location, a depot."
+        "answer": "n/a",
+        "evidence": "The four matching pins stand for one depot category without type differences."
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "The pale blue-gray water, muted land and thin internal borders support the dark-blue pins without roads or place labels."
+        "evidence": "A subdued gray outline and very light boundary strokes frame the four darker blue pins, with no street or river layer."
       },
       "location-map-legend-order": {
-        "answer": "yes",
-        "evidence": "The key starts with site 1, and there is only one type of marker across the four entries."
+        "answer": "n/a",
+        "evidence": "No higher-priority type is defined among the four individually indexed depots."
       },
       "location-map-inset": {
-        "answer": "yes",
-        "evidence": "The four pins all fit with clear spacing inside the single map, from Plymouth in the southwest to Norwich in the east."
+        "answer": "n/a",
+        "evidence": "All pins are inside the main map and their annotations are separated."
       },
       "location-map-traceable-label": {
-        "answer": "yes",
-        "evidence": "The white number badges sit just above the pins and link each name back to its pin by the same number."
+        "answer": "n/a",
+        "evidence": "The number bubbles are immediately adjacent to the corresponding pins without displacement from crowding."
       },
       "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "A numbered list gives the full names for all four numbered locations beside the map."
+        "answer": "n/a",
+        "evidence": "The key gives individual locations on the map rather than series names."
       },
       "legend-single-series": {
-        "answer": "yes",
-        "evidence": "This slide shows geographic sites and no recognizable IBCS chart."
+        "answer": "n/a",
+        "evidence": "The blue point markers are not part of an IBCS chart."
       },
       "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The map marks are single pins, with no stacked categories."
+        "answer": "n/a",
+        "evidence": "No chart stacks or segments appear in the locator exhibit."
       },
       "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits on the pale slide background with no decorative border around it."
+        "answer": "n/a",
+        "evidence": "The numbered list keys geographic pins, and no chart key is shown."
       },
       "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each depot name and its leading number take up one line in the list."
+        "answer": "n/a",
+        "evidence": "The entries are for illustrative map points, outside ONS-style chart scope."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Site 3 on the map matches the numbered Newport row, using the same numeral even though all pins are blue."
+        "evidence": "The chip above each pin shows the same numeral as its depot entry."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key is dark navy text against the pale blue-white slide background."
+        "evidence": "Near-black key text and chip numbers sit on very light backgrounds."
       },
       "header-present": {
-        "answer": "yes",
-        "evidence": "A bold line naming the four depots' geographic spread sits above the subtitle and the map."
+        "answer": "n/a",
+        "evidence": "The display uses four qualitative location pins without a statistical chart."
       },
       "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the same spread across southern Britain visible in the four plotted locations."
+        "answer": "n/a",
+        "evidence": "The header describes illustrative site placement on a locator map."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline ‘Four depots span southern Britain’ runs to five words."
+        "answer": "n/a",
+        "evidence": "The heading belongs to a locator map rather than an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The count and subject are the first two words, followed by the geographic observation."
+        "answer": "n/a",
+        "evidence": "The title is above an illustrative point map outside ONS chart scope."
       },
       "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Southern Britain and November 2026 appear in the subtitle along with the description ‘Illustrative sites’."
+        "answer": "n/a",
+        "evidence": "The subtitle gives a date for illustrative locations, and no general-audience statistical chart is present."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a depot locator and contains no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The map depicts southern Britain and no C4 architecture scope."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible title concerns depot locations, with no IBCS financial reporting subject on the slide."
+        "answer": "n/a",
+        "evidence": "There are no financial measures, reporting units or IBCS elements."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is deep navy and the subtitle is dark slate-blue against a pale field."
+        "evidence": "Dark navy heading text and slate subtitle text are set on a very pale blue-gray canvas."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The pin labeled 2 on the east side corresponds to Norwich depot in the second row."
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute-style data chart or table with the locator map."
       },
-      "label-plain-terms": {
+      "source-line-specific": {
         "answer": "yes",
-        "evidence": "The key uses ‘depot’ for each site, matching the headline's word choice."
+        "evidence": "The attribution names Office for National Statistics, UK ITL1 boundaries, and Jan 2025."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The site names stay level from left to right and badge numbers are upright."
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "ONS is credited for the boundaries in a map whose site data is labelled illustrative."
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All four place names and their ‘depot’ suffix fit in full."
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The data credit accompanies a point map outside the scope of ONS-style charts."
       },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars or labels for bars in this map."
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no standalone ONS-style chart."
       },
-      "label-sans-serif": {
+      "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The key lettering and number badges use sans serif forms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key spells out every depot name, and on the map each numeric badge refers to its full name."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The numerals are dark against pale badges and the names remain dark against the pale slide background."
+        "evidence": "Dark slate citation text sits over the light blue-gray slide fill."
       }
     }
   }

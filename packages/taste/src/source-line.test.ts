@@ -48,7 +48,7 @@ const exhibits = [
   "waterfall",
 ]
 
-const debt = ["conversation", "definition", "location-map", "quote-wall", "survival-curve"]
+const debt = ["definition", "survival-curve"]
 
 const citation = "National accounts, 2026"
 const layers = (node: TemplateNode): readonly TemplateNode[] => [node, ...(node.children ?? []).flatMap(layers)]

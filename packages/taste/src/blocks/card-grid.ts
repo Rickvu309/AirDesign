@@ -63,7 +63,7 @@ function cardOf(kit: Kit, example: Example, key: string, at: number, columns: nu
           },
           children: [
             kit.part("header", { name: `${name} title`, text: example.title, size: "small" }),
-            kit.part("label", { name: `${name} line`, text: example.line, size: "caption" }),
+            kit.part("caption", { name: `${name} line`, text: example.line, size: "compact", ink: "inherit" }),
           ],
         },
       ],

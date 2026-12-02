@@ -1,5 +1,6 @@
 import { emphasis, emphases, picture, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { pictureFill } from "./picture-mask.js"
 
 export const backdrop = definePart({
   name: "backdrop",
@@ -13,16 +14,7 @@ export const backdrop = definePart({
     name,
     props: {
       role: "picture",
-      fills: [
-        picture === ""
-          ? { kind: "solid", color: { var: empty } }
-          : {
-              kind: "image",
-              asset: picture,
-              fit: "fill",
-              ...(emphasis === "muted" ? { filters: { saturation: -1 } } : {}),
-            },
-      ],
+      fills: pictureFill(picture, empty, "fill", emphasis === "muted"),
     },
     children: content,
   }),

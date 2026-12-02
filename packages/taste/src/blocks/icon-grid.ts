@@ -87,36 +87,41 @@ export const iconGrid = defineBlock({
     const keys = keysOf(features.map(({ label }) => label))
     const shown = pictured ? roles : roles.slice(1)
     const parts = shown.length
-    const cellOf = (at: number, part: number, content: Child): Child => ({
-      type: "frame",
-      name: `Item: ${keys[at]!} ${shown[part]!} cell`,
-      props: {
-        cell: { row: Math.floor(at / columns) * parts + part, col: at % columns },
-        sizing: { w: "fill", h: "hug" },
-        layout: {
-          mode: "column",
-          gap: 0,
-          padding: {
-            t: part === 0 && at >= columns ? "{gap.section}" : 0,
-            r: "{gap.section}",
-            b: pictured && part === 0 ? "{part.icon-with-text.gap}" : 0,
-            l: 0,
+    const cellOf = (at: number, part: number, content: Child): Child =>
+      kit.part(
+        "tile",
+        { name: `Item: ${keys[at]!} ${shown[part]!} cell`, surface: "clear" },
+        {
+          cell: { row: Math.floor(at / columns) * parts + part, col: at % columns },
+          sizing: { w: "fill", h: "hug" },
+          layout: {
+            mode: "column",
+            gap: 0,
+            padding: {
+              t: part === 0 && at >= columns ? "{gap.section}" : 0,
+              r: "{gap.section}",
+              b: pictured && part === 0 ? "{part.icon-with-text.gap}" : 0,
+              l: 0,
+            },
+            align: "top-left",
           },
-          align: "top-left",
+          children: [content],
         },
-      },
-      children: [content],
-    })
+      )
     const cellsOf = ({ label, detail = "" }: Feature, at: number): readonly Child[] => {
       const name = `Item: ${keys[at]!}`
-      const words = [
-        kit.part("header", { name: `${name} label`, text: label, size: "smaller" }),
-        kit.part("caption", { name: `${name} detail`, text: detail }),
-      ]
-      const drawn = pictured ? [kit.part("icon-badge", { name: `${name} icon`, icon: icons[at]! }), ...words] : words
-      return drawn.flatMap((content, part) =>
-        part === drawn.length - 1 && detail.trim() === "" ? [] : [cellOf(at, part, content)],
-      )
+      return shown.flatMap((piece, part) => {
+        if (piece === "detail" && detail.trim() === "") return []
+        const content = kit.part("icon-with-text", {
+          name,
+          icon: icons[at]!,
+          text: label,
+          detail,
+          align: "left",
+          piece,
+        })
+        return [cellOf(at, part, content)]
+      })
     }
     const rows = Math.ceil(features.length / columns) * parts
     return {

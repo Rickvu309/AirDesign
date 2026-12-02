@@ -7,21 +7,23 @@ import { definePart } from "./define-part.js"
 const sites = choice(["t", "r", "b", "l", "c"], "c")
 const layerNamed = (name: string) => name as never
 
+export const leaderProps = {
+  name: text("Leader"),
+  from: text(""),
+  to: text(""),
+  fromSite: sites,
+  toSite: sites,
+  start: choice(["none", "dot"], "none"),
+  end: choice(["none", "arrow"], "none"),
+  backing: choice(["none", "photo"], "none"),
+  emphasis,
+}
+
 export const leaderLine = definePart({
   name: "leader-line",
   group: "connector",
   tier: "simple",
-  props: {
-    name: text("Leader"),
-    from: text(""),
-    to: text(""),
-    fromSite: sites,
-    toSite: sites,
-    start: choice(["none", "dot"], "none"),
-    end: choice(["none", "arrow"], "none"),
-    backing: choice(["none", "photo"], "none"),
-    emphasis,
-  },
+  props: leaderProps,
   variants: emphases,
   settings: {
     photoInk: "{part.leader-line.photo.ink}",

@@ -240,12 +240,7 @@ const valueAxisDebt = [
   "blocks/tornado.ts: intervalPlot",
 ]
 
-const partSettingsDebt = [
-  "blocks/dot-plot.ts: legend",
-  "blocks/icon-grid.ts: icon-with-text",
-  "blocks/persona.ts: avatar",
-  "blocks/target-against-actual.ts: legend",
-]
+const partSettingsDebt = ["blocks/dot-plot.ts: legend", "blocks/target-against-actual.ts: legend"]
 
 describe("only parts draw layers", () => {
   it("keeps variable data imports out of blocks and parts", () => {
@@ -293,6 +288,9 @@ describe("only parts draw layers", () => {
     const file = "blocks/sample.ts"
     const setting = 'const gap = "{part.legend.gap}"'
     expect(blockSettingsOffenders([{ file, source: setting }])).toEqual([`${file}: legend`])
+    expect(blockSettingsOffenders([{ file, source: String.raw`const gap = "\u007bpart.legend.gap}"` }])).toEqual([
+      `${file}: legend`,
+    ])
     expect(blockSettingsOffenders([{ file, source: 'kit.part("legend", {})' }])).toEqual([])
     expect(blockSettingsOffenders([{ file, source: `${setting}; kit.part("legend", {})` }])).toEqual([])
   })

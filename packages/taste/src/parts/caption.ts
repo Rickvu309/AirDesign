@@ -13,10 +13,13 @@ export const caption = definePart({
     align: choice(aligns, "left"),
     ink: choice(["quiet", "inherit"], "quiet"),
     weight: choice(["regular", "bold"], "regular"),
-    size: choice(["regular", "compact", "label"], "regular"),
+    size: choice(["regular", "compact", "body", "label", "picture-label"], "regular"),
   },
   variants: emphases,
-  settings: { styles: { regular: "body2", compact: "caption" }, color: { var: "text2" } },
+  settings: {
+    styles: { regular: "body2", compact: "caption", body: "body", "picture-label": "label" },
+    color: { var: "text2" },
+  },
   build: ({ size, ink, weight, ...words }, { styles, color }, _content, kit) =>
     size === "label"
       ? kit.part("label", {

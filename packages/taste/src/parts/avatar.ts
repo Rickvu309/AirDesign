@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, filled, picture, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { pictureFill } from "./picture-mask.js"
 import { textLayer } from "./text-layer.js"
 
 export const avatarSizes = ["small", "medium", "large"] as const
@@ -20,7 +21,7 @@ export const avatar = definePart({
     person: filled("Maya Chen", "the person's name"),
     picture: picture(),
     size: choice([...avatarSizes, "badge"], "medium"),
-    appearance: choice(["initials", "person"], "initials"),
+    appearance: choice(["initials", "person", "portrait"], "initials"),
     emphasis,
   },
   variants: emphases,
@@ -37,10 +38,11 @@ export const avatar = definePart({
     figureRadius: "{part.avatar.figure.radius}",
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
+    portraitStroke: "{part.avatar.portrait.stroke}",
   },
   build: (
     { name, person, picture, size, emphasis, appearance },
-    { sizes, initials, ring, figureInset, figureRadius, fills, inks },
+    { sizes, initials, ring, figureInset, figureRadius, fills, inks, portraitStroke },
   ) => {
     const side = sizes[size]
     const circle = {
@@ -48,6 +50,19 @@ export const avatar = definePart({
       box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
     } as const
+    if (appearance === "portrait")
+      return {
+        type: "shape",
+        name,
+        props: {
+          ...circle,
+          role: "picture",
+          radius: 0,
+          fills: pictureFill(picture, fills[emphasis], "fill", emphasis === "muted"),
+          strokes: emphasis === "emphasised" ? [{ kind: "solid", color: { var: "accent1" } }] : [],
+          stroke: { weight: portraitStroke, align: "inside", dash: "solid" },
+        },
+      }
     if (picture !== "")
       return {
         type: "shape",

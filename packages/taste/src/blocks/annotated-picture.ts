@@ -86,8 +86,9 @@ export const annotatedPicture = defineBlock({
                 plot: { ...point, x: x + (x < 1 / 2 ? reach : -reach) },
               },
             ),
-            kit.part("leader-line", {
+            kit.part("callout", {
               name: `${feature} leader`,
+              treatment: "anchored",
               from: target,
               to: marker,
               toSite: x < 1 / 2 ? "l" : "r",

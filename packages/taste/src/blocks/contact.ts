@@ -15,14 +15,17 @@ const refuse = (note: string): never => {
 type Person = {
   readonly name: string
   readonly role: string
-  readonly lines: readonly string[]
+  readonly lines: readonly { readonly key: string; readonly value: string }[]
   readonly picture: string
 }
 
 function personOf(entry: Entry, at: number): Person {
   const name = (entry.name ?? "").trim()
   if (name === "") refuse(`give every person a name; person ${String(at + 1)} has none.`)
-  const lines = [entry.phone, entry.email].map((line) => (line ?? "").trim()).filter((line) => line !== "")
+  const lines = ["phone", "email"].flatMap((key) => {
+    const value = (entry[key] ?? "").trim()
+    return value === "" ? [] : [{ key, value }]
+  })
   if (lines.length === 0)
     refuse(
       `give ${name} a phone number or an email address. A person no one can reach does not belong on a contact slide.`,
@@ -68,8 +71,13 @@ function card(
           sizing: { w: "fill", h: "hug" },
           layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
         },
-        children: person.lines.map((line, index) =>
-          kit.part("label", { name: `${label} line ${String(index + 1)}`, text: line, size: "caption" }),
+        children: person.lines.map(({ key, value }, index) =>
+          kit.part("key-value", {
+            name: `${label} line ${String(index + 1)}`,
+            key,
+            value,
+            treatment: "contact-value",
+          }),
         ),
       },
     ],

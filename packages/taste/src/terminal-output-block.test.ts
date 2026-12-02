@@ -10,7 +10,12 @@ const draw = (props: object = {}) => block("terminal-output", props, { theme, si
 it("separates the literal command and its checked result", () => {
   const layers = layersOf("terminal-output", theme, format)
   const named = (name: string) => layers.find((layer) => layer.name === name)
-  expect(named("Input line 1 text")?.chars).toBe("$ df --output=source,pcent,target")
+  expect(named("Input line 1 text")?.chars).toBe("$ df --output=source,pcent,target --exclude-type=FILESYSTEM_TYPE")
+  expect(named("Placeholder")?.chars).toBe(
+    "Replace FILESYSTEM_TYPE with the filesystem type to hide, such as squashfs.",
+  )
+  expect(named("Placeholder")?.box.y).toBeGreaterThan(named("Input")!.box.y)
+  expect(named("Placeholder")?.box.y).toBeLessThan(named("Output cue")!.box.y)
   expect(named("Output line 1 text")?.chars).toBe("Filesystem     Use% Mounted on")
   expect(named("Output line 2 text")?.chars).toBe("...")
   expect(named("Output line 3 text")?.chars).toMatch(/90% \/$/u)
