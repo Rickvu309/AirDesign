@@ -1,4 +1,4 @@
-const pendingEmailKey = "airdesign.pending-sign-in-email"
+export const pendingEmailKey = "airdesign.pending-sign-in-email"
 
 export function rememberPendingEmail(email: string): void {
   try {
