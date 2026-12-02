@@ -3,9 +3,9 @@ import { withAddress } from "../account/account.js"
 import { readLedger, writeLedger, turnOver } from "./aira-ledger.js"
 import type { Sql } from "../platform/pool.js"
 
-export async function readCredits(db: Sql, email: string): Promise<Credits> {
-  const account = await db.query<{ cents: number; auto_reset: boolean }>(
-    "select cents, auto_reset from session.credits where email=$1",
+export async function readCredits(db: Sql, email: string): Promise<{ credits: Credits; waitlisted: boolean }> {
+  const account = await db.query<{ cents: number; auto_reset: boolean; waitlisted: boolean }>(
+    "select cents, auto_reset, waitlisted from session.credits where email=$1",
     [email],
   )
   const history = await db.query<{ id: string; at: Date; cents: -500 }>(
@@ -13,9 +13,12 @@ export async function readCredits(db: Sql, email: string): Promise<Credits> {
     [email],
   )
   return {
-    cents: account.rows[0]?.cents ?? 0,
-    autoReset: account.rows[0]?.auto_reset ?? false,
-    history: history.rows.map((row) => ({ id: row.id, at: row.at.toISOString(), cents: row.cents, kind: "reset" })),
+    credits: {
+      cents: account.rows[0]?.cents ?? 0,
+      autoReset: account.rows[0]?.auto_reset ?? false,
+      history: history.rows.map((row) => ({ id: row.id, at: row.at.toISOString(), cents: row.cents, kind: "reset" })),
+    },
+    waitlisted: account.rows[0]?.waitlisted ?? false,
   }
 }
 
@@ -48,7 +51,7 @@ export async function resetCredits(db: Sql, email: string, now: number, once: st
       email,
       request,
     ])
-    if (previous.rows.length > 0) return { ok: true as const, credits: await readCredits(client, email) }
+    if (previous.rows.length > 0) return { ok: true as const, ...(await readCredits(client, email)) }
     const stored = await readLedger(client, email, now)
     const ledger = turnOver(stored, now)
     if (ledger !== stored) await writeLedger(client, email, ledger)
@@ -56,16 +59,31 @@ export async function resetCredits(db: Sql, email: string, now: number, once: st
     if (ledger.spent === 0) return { ok: false as const, refusal: "empty" as const }
     if (!(await charge(client, email, now, request))) return { ok: false as const, refusal: "credits" as const }
     await writeLedger(client, email, { ...ledger, spent: 0 })
-    return { ok: true as const, credits: await readCredits(client, email) }
+    return { ok: true as const, ...(await readCredits(client, email)) }
   })
 }
 
-export async function setAutoReset(db: Sql, email: string, enabled: boolean): Promise<Credits> {
+export async function setAutoReset(
+  db: Sql,
+  email: string,
+  enabled: boolean,
+): Promise<{ credits: Credits; waitlisted: boolean }> {
   return withAddress(db, email, async (client) => {
     await client.query(
       `insert into session.credits(email,auto_reset) values ($1,$2)
       on conflict(email) do update set auto_reset=excluded.auto_reset`,
       [email, enabled],
+    )
+    return readCredits(client, email)
+  })
+}
+
+export function joinCreditsWaitlist(db: Sql, email: string) {
+  return withAddress(db, email, async (client) => {
+    await client.query(
+      `insert into session.credits(email,waitlisted) values ($1,true)
+      on conflict(email) do update set waitlisted=true where not credits.waitlisted`,
+      [email],
     )
     return readCredits(client, email)
   })

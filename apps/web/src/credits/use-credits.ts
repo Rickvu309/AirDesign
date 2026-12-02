@@ -14,15 +14,27 @@ function failure(result: CreditsLoad): string {
 
 export function useCredits(onReset: () => Promise<void>) {
   const [loaded, setLoaded] = useState<CreditsLoad | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [changing, setChanging] = useState<CreditsChange["kind"] | null>(null)
+  const [waitlisted, setWaitlisted] = useState(false)
   const [error, setError] = useState("")
+  const [waitlistFailed, setWaitlistFailed] = useState(false)
   const [reset, setReset] = useState<string | null>(null)
   const pending = useRef(false)
   const revision = useRef(0)
 
+  function clearWaitlistError() {
+    setWaitlistFailed(false)
+  }
+
   function keep(result: CreditsLoad) {
     if (result.kind === "signed-out") window.location.assign(signInAddress(window.location))
-    else setLoaded(result)
+    else {
+      setLoaded(result)
+      if (result.kind === "credits") {
+        setWaitlisted(result.waitlisted)
+        if (result.waitlisted) clearWaitlistError()
+      }
+    }
   }
 
   async function refresh() {
@@ -46,8 +58,9 @@ export function useCredits(onReset: () => Promise<void>) {
     if (pending.current) return
     pending.current = true
     revision.current++
-    setBusy(true)
-    setError("")
+    setChanging(command.kind)
+    if (command.kind === "waitlist") clearWaitlistError()
+    else setError("")
     const result = await changeCredits(command)
     if (result.kind === "credits") {
       keep(result)
@@ -57,9 +70,10 @@ export function useCredits(onReset: () => Promise<void>) {
         showStatus(creditsCopy.done, "credits-reset", 5000)
       }
     } else if (result.kind === "signed-out") keep(result)
+    else if (command.kind === "waitlist") setWaitlistFailed(true)
     else setError(failure(result))
     pending.current = false
-    setBusy(false)
+    setChanging(null)
     if (result.kind === "refused") {
       await refresh()
       await onReset()
@@ -68,11 +82,15 @@ export function useCredits(onReset: () => Promise<void>) {
 
   return {
     loaded,
-    busy,
+    busy: changing !== null,
+    joiningWaitlist: changing === "waitlist",
+    waitlisted,
     error,
+    waitlistFailed,
     reset,
     refresh,
     change,
+    clearWaitlistError,
     openReset: () => {
       setError("")
       setReset(crypto.randomUUID())

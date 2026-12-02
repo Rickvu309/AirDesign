@@ -7,7 +7,7 @@ import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
 import type { useCredits } from "@/credits/use-credits"
 
-import { showStatus } from "@/components/ui/page-notice"
+import { CreditsWaitlist } from "./credits-waitlist"
 
 type CreditsState = ReturnType<typeof useCredits>
 
@@ -23,11 +23,7 @@ export function CreditsCards({ state }: { state: CreditsState }) {
         }
         description={creditsCopy.facts}
         align="end"
-        actions={
-          <Button variant="signature" onClick={() => showStatus(creditsCopy.purchases, "credits-purchases", 5000)}>
-            {creditsCopy.add}
-          </Button>
-        }
+        actions={<CreditsWaitlist state={state} />}
       >
         {credits === null && !loading ? (
           <div className="flex items-center justify-between gap-4">

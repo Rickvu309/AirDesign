@@ -129,6 +129,58 @@ function DialogDescription({
   )
 }
 
+function IllustratedDialogContent({
+  image,
+  title,
+  description,
+  finalFocus,
+  children,
+}: {
+  image: string
+  title: string
+  description: string
+  finalFocus: DialogPrimitive.Popup.Props["finalFocus"]
+  children: React.ReactNode
+}) {
+  const close = React.useRef<HTMLButtonElement>(null)
+  return (
+    <DialogPortal>
+      <DialogOverlay className="bg-navy/35 backdrop-blur-xs motion-reduce:transition-none" />
+      <DialogPopup
+        initialFocus={close}
+        finalFocus={finalFocus}
+        className="fixed top-1/2 left-1/2 z-50 isolate max-h-[calc(100dvh-2rem)] w-107.5 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl bg-background shadow-[var(--shadow-confirmation)] ring-1 ring-line outline-none motion-reduce:transition-none"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-43.5">
+          <img src={image} alt="" className="size-full object-cover object-[50%_49%]" />
+          <span className="absolute inset-0 bg-linear-to-b from-transparent from-25% to-background" />
+        </div>
+        <DialogClose
+          render={
+            <Button
+              ref={close}
+              type="button"
+              variant="secondary"
+              size="icon-pill"
+              className="absolute top-3 right-3"
+              aria-label={productCopy.close}
+            />
+          }
+        >
+          <XIcon aria-hidden="true" />
+        </DialogClose>
+        <div className="px-6 pt-31.5 pb-6 max-sm:px-5">
+          <div role="status">
+            <DialogTitle className="text-2xl leading-tight font-semibold tracking-tight">{title}</DialogTitle>
+            <DialogDescription className="mt-2 max-w-[37ch] leading-normal">{description}</DialogDescription>
+          </div>
+          {children}
+        </div>
+      </DialogPopup>
+    </DialogPortal>
+  )
+}
+
 function ConfirmationDialog({
   title,
   body,
@@ -250,4 +302,5 @@ export {
   DialogPortal,
   DialogPopup,
   DialogTitle,
+  IllustratedDialogContent,
 }

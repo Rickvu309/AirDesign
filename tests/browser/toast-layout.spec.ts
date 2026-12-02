@@ -160,6 +160,7 @@ test("error notices match their white pill with a light close button and give th
 })
 
 test("status toasts size to their words within a sensible maximum and stay centered over main", async ({ page }) => {
+  const { creditsRoutes } = await import("../../packages/catalog/src/index.ts")
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.route("**/account/profile", (route) =>
     route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
@@ -169,18 +170,21 @@ test("status toasts size to their words within a sensible maximum and stay cente
       json: {
         ok: true,
         account: { email: "person@example.com" },
-        usage: { used: 0, allowed: 2, resets: "2026-11-30T00:00:00.000Z" },
+        usage: { used: 1, allowed: 2, resets: "2026-11-30T00:00:00.000Z" },
       },
     }),
   )
-  await page.route("**/credits/read", (route) =>
-    route.fulfill({ json: { ok: true, credits: { cents: 0, autoReset: false, history: [] } } }),
+  const credits = { cents: 500, autoReset: false, history: [] }
+  await page.route(`**${creditsRoutes.read.path}`, (route) => route.fulfill({ json: { ok: true, credits } }))
+  await page.route(`**${creditsRoutes.reset.path}`, (route) =>
+    route.fulfill({ json: { ok: true, credits: { ...credits, cents: 0 } } }),
   )
 
   await page.goto("/settings/usage")
-  await page.getByRole("button", { name: creditsCopy.add, exact: true }).click()
+  await page.getByRole("button", { name: creditsCopy.reset, exact: true }).click()
+  await page.getByRole("button", { name: creditsCopy.confirm, exact: true }).click()
   const toast = page.locator("[data-sonner-toast]")
-  await expect(toast).toContainText(creditsCopy.purchases)
+  await expect(toast).toContainText(creditsCopy.done)
 
   const metrics = await page.evaluate((message) => {
     const main = document.querySelector("[data-decks-main]")
@@ -199,7 +203,7 @@ test("status toasts size to their words within a sensible maximum and stay cente
       rightPad: pillBox.right - textBox.right,
       centerDelta: Math.abs(pillBox.left + pillBox.width / 2 - (mainBox.left + mainBox.width / 2)),
     }
-  }, creditsCopy.purchases)
+  }, creditsCopy.done)
 
   expect(metrics.pillWidth).toBeLessThan(280)
   expect(Math.abs(metrics.rightPad - metrics.leftPad)).toBeLessThanOrEqual(2)

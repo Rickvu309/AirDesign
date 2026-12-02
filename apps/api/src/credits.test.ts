@@ -82,12 +82,29 @@ describe("credits and usage resets", () => {
   it("starts empty with auto reset off and requires a session", async () => {
     const user = await account()
     const read = await call(creditsRoutes.read, user.cookie)
-    expect([read.status, read.json]).toEqual([200, { ok: true, credits: { cents: 0, autoReset: false, history: [] } }])
+    expect([read.status, read.json]).toEqual([
+      200,
+      { ok: true, credits: { cents: 0, autoReset: false, history: [] }, waitlisted: false },
+    ])
     expect(read.headers["cache-control"]).toBe("no-store")
     for (const route of Object.values(creditsRoutes)) {
       expect((await call(route)).status).toBe(401)
       expect((await call(route, user.cookie, {}, { authorization: "Bearer not-real" })).status).toBe(401)
     }
+  })
+  it("joins the waitlist once for the signed-in account", async () => {
+    const user = await account()
+    const other = await account()
+    const join = creditsRoutes.waitlist
+    await seed(user.email, 1500, 0, true)
+    expect((await call(join, user.cookie, { email: other.email })).status).toBe(400)
+    const replies = await Promise.all([call(join, user.cookie), call(join, user.cookie)])
+    expect(replies.map((reply) => reply.status)).toEqual([200, 200])
+    expect((await call(creditsRoutes.read, user.cookie)).json).toMatchObject({
+      credits: { cents: 1500, autoReset: true, history: [] },
+      waitlisted: true,
+    })
+    expect((await call(creditsRoutes.read, other.cookie)).json).toMatchObject({ waitlisted: false })
   })
   it("resets for $5 once across concurrent and retried requests, retaining the calendar reset", async () => {
     const user = await account()
@@ -124,6 +141,7 @@ describe("credits and usage resets", () => {
     expect((await call(creditsRoutes.read, other.cookie)).json).toEqual({
       ok: true,
       credits: { cents: 1500, autoReset: false, history: [] },
+      waitlisted: false,
     })
   })
   it("does not charge an empty week, insufficient credits, or an open turn", async () => {
