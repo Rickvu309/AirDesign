@@ -23,10 +23,6 @@ export type PlanEvent =
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
 const continuationLimit = 2
 
-function unfinished(row: RunRow): boolean {
-  return row.state !== "done" && row.state !== "left"
-}
-
 export function runEndGate(run: Run, continuations: number) {
   const keys = run.rows.filter(unfinished).map(({ key }) => key)
   if (keys.length === 0) return { kind: "complete" } as const
@@ -48,6 +44,10 @@ export function reopenReviewedRows(run: Run, keys: ReadonlySet<string>): Run {
     ...run,
     rows: run.rows.map((row) => (keys.has(row.key) ? { ...row, state: "checking", looked: false } : row)),
   }
+}
+
+export function unfinished(row: RunRow): boolean {
+  return row.state === "planned" || row.state === "checking"
 }
 
 function reviseRun(

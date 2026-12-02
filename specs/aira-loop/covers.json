@@ -5,7 +5,7 @@
       "file": "apps/web/src/aira/aira-loop.ts",
       "names": ["askAira", "retryAira", "converse", "stopAsk", "continues", "landedIn"],
       "digest": "39e7ffa4ae09",
-      "blob": "fefcb43fb71cca5ca0551cba2526681eb1c02c3b"
+      "blob": "1d85232ec9077abf9a5a941185cb9589ec53d13f"
     },
     {
       "file": "apps/web/src/aira/aira-tool-call.ts",
@@ -16,8 +16,8 @@
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "35ffb575c271",
-      "blob": "06c04cd4ff7cd4edab33093b5fcaeaf542da3ba2"
+      "digest": "9a04a7f3e33f",
+      "blob": "7c8a215117676edf5af15ffcec0ba74b1533a0f4"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",

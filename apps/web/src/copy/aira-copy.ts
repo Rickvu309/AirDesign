@@ -120,6 +120,12 @@ const englishPlural = new Intl.PluralRules("en")
 export const airaCopy = {
   plan: "Plan",
   rowsDone: (done: number, total: number) => `${String(done)} of ${String(total)} done`,
+  rowsLeft: (left: number, total: number) => `${String(left)} of ${String(total)} left`,
+  buildPaused: "Build paused",
+  continueBuilding: "Continue building",
+  notifyWhenDone: "Notify me when done",
+  finished: "Aira finished",
+  finishedTab: (title: string) => `Aira finished · ${title}`,
   rowState: { planned: "Planned", checking: "Checking", done: "Done", left: "Left" },
   targetSlide: (number: number) => `Slide ${String(number)}`,
   targetSlides: (count: number) => `${String(count)} slides`,

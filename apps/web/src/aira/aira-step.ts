@@ -82,7 +82,11 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       }
     }
     case "retry":
-      return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
+      return changeLast(chat, ({ pageClosed: _, ...last }) => ({
+        ...last,
+        steps: [...last.steps, { kind: "retry" }],
+        end: "working",
+      }))
     case "add":
       return changeLast(chat, (last) => ({
         ...last,
@@ -171,7 +175,12 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       }))
     case "end": {
       const next = event.usage === undefined ? chat : { ...chat, usage: event.usage }
-      return changeLast(next, (last) => ({ ...last, end: event.end, steps: ended(last.steps, event.end) }))
+      return changeLast(next, (last) => ({
+        ...last,
+        end: event.end,
+        steps: ended(last.steps, event.end),
+        ...(event.pageClosed === true ? { pageClosed: true } : {}),
+      }))
     }
     case "undone":
     case "undo-stays":

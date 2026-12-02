@@ -30,6 +30,10 @@ export const screens = {
   [editorRoutes.agentQueue]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.queue }} />,
   [editorRoutes.agentQuestion]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.question }} />,
   [editorRoutes.agentAnswered]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.answered }} />,
+  [editorRoutes.agentResume]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.resumable }} />,
+  [editorRoutes.agentNotify]: () => (
+    <EditorSample start={{ panel: "agent", aira: { ...airaSamples.working, requestNotification: () => undefined } }} />
+  ),
   [editorRoutes.designPanel]: () => <EditorSample start={{ panel: "design", aira: airaSamples.done }} />,
   [editorRoutes.shapes]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.done, shapes: "tray" }} />,
   [editorRoutes.shapesExpanded]: () => (

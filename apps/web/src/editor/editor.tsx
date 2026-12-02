@@ -5,7 +5,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
 import { NotFoundPage } from "@/decks/not-found-page"
-import { tabTitleOf } from "@/copy/product-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { notesWidth, slideRoom, zoomRanges } from "@/editing/canvas-zoom"
 import { Island, PanelHead } from "@/editor/editor-chrome"
@@ -33,6 +32,7 @@ import { usePresent } from "@/present/use-present"
 import { cn } from "@/lib/class-names"
 import { percentOf, scaleOf, type Zoom } from "./canvas-view"
 import { intentWrites } from "./editor-intents"
+import { useAiraTabTitle } from "./use-aira-tab-title"
 import { useAiraTarget } from "./use-aira-target"
 import { AgentPanel } from "./agent-panel"
 import { DesignPanel } from "./design-panel"
@@ -214,6 +214,7 @@ function Editing({
   }
   useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: chooseTarget })
   const title = deckName(view)
+  const finishAiraAway = useAiraTabTitle(title)
   const exporting = useExport(
     {
       name: title,
@@ -232,14 +233,6 @@ function Editing({
     window.addEventListener("online", again)
     return () => window.removeEventListener("online", again)
   }, [id])
-  useEffect(() => {
-    if (title === "") return
-    const before = document.title
-    document.title = tabTitleOf(title)
-    return () => {
-      document.title = before
-    }
-  }, [title])
   const notice = noticeShown(saved.notice, exporting.failed)
   const tryAgain = (failed: ThinNotice) => {
     if (failed === "export-capacity") exporting.control.openDialog()
@@ -454,6 +447,7 @@ function Editing({
               hasSlides={aira.hasSlides}
               assetUrl={assets.assetUrl}
               onWorking={setAiraWorking}
+              onFinishedAway={finishAiraAway}
               {...(start.aira === undefined ? {} : { start: start.aira })}
             />
           </div>

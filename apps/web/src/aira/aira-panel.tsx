@@ -9,6 +9,7 @@ import { UsageRing } from "@/aira/usage-ring"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
+import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
@@ -24,7 +25,9 @@ import { AiraHistoryMenu } from "@/aira/aira-history-menu"
 import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage, type UsageLoad } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
+import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import { readAttachments, type Attachment } from "@/aira/aira-attachments"
+import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 
 export type AiraStart = {
   readonly chat?: AiraChat
@@ -34,6 +37,7 @@ export type AiraStart = {
   readonly queued?: readonly QueuedRequest[]
   readonly target?: AiraTarget
   readonly usage?: () => Promise<UsageLoad>
+  readonly requestNotification?: () => void
 }
 
 const longWaitMs = 10_000
@@ -55,6 +59,7 @@ export function AiraPanel({
   onWorking,
   target: selected,
   hasSlides = false,
+  onFinishedAway,
 }: {
   deck: string
   hidden: boolean
@@ -71,15 +76,14 @@ export function AiraPanel({
   onWorking?: (working: boolean) => void
   target?: AiraTarget | undefined
   hasSlides?: boolean
+  onFinishedAway?: () => void
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(start.draft ?? "")
   const [files, setFiles] = useState(start.files ?? [])
   const [reading, setReading] = useState(false)
   const [fileError, setFileError] = useState<string>()
-  const [dropping, setDropping] = useState(false)
   const readingFiles = useRef<ReturnType<typeof readAttachments> | null>(null)
-  const dragDepth = useRef(0)
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
   const selection = selected ?? start.target
   const selectedKey = selection === undefined ? undefined : targetKey(selection)
@@ -114,6 +118,7 @@ export function AiraPanel({
   const limit = last?.end === "out-of-usage" && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
   const notOffered = !available || last?.end === "country"
   const blocked = notOffered ? airaCopy.unavailable : last?.end === "malformed" ? airaCopy.malformedBlocked : limit
+  const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !reading, attach)
   const empty = chat.exchanges.length === 0
   const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
   const { viewport, content, away, toLatest, onScroll } = useConversationFollow(empty)
@@ -126,6 +131,7 @@ export function AiraPanel({
     empty: () => latest.current.exchanges.length === 0,
   })
   const title = history.current?.title ?? (asked === undefined ? airaCopy.chatsTitle : chatTitle(asked))
+  const requestNotification = start.requestNotification ?? (canAskToNotify() ? askToNotify : undefined)
 
   const malformed = last?.end === "malformed"
 
@@ -210,6 +216,10 @@ export function AiraPanel({
         if (stopper.current !== controller) return
         shown(next)
         if (event !== undefined) setActivity((previous) => airaActivityAfter(previous, event))
+        if (event?.type === "end" && event.end === "done" && document.hidden && isLongRun(next.exchanges.at(-1)?.run)) {
+          onFinishedAway?.()
+          notifyFinished()
+        }
       },
       onToolStart: ({ id, name }) => {
         if (stopper.current === controller)
@@ -290,6 +300,17 @@ export function AiraPanel({
     void run((chat, options) => retryAira(chat, options, request))
   }
 
+  function resume() {
+    if (busy || stopper.current !== null || !online || blocked !== undefined) return
+    toLatest()
+    void run(resumeAira)
+  }
+
+  function offerNotifications() {
+    history.remember(latest.current, true)
+    requestNotification?.()
+  }
+
   function send() {
     if (readingFiles.current === null && ask(draft, target, files)) {
       setDraft("")
@@ -362,42 +383,7 @@ export function AiraPanel({
   }
 
   const agent = (
-    <div
-      ref={panel}
-      className="relative flex min-h-0 flex-1 flex-col"
-      hidden={hidden}
-      data-aira-panel
-      onDragEnter={(event) => {
-        if (!event.dataTransfer.types.includes("Files")) return
-        dragDepth.current += 1
-        if (blocked === undefined && !working && !reading) setDropping(true)
-      }}
-      onDragLeave={(event) => {
-        if (!event.dataTransfer.types.includes("Files")) return
-        dragDepth.current = Math.max(0, dragDepth.current - 1)
-        if (dragDepth.current === 0) setDropping(false)
-      }}
-      onDragOver={(event) => {
-        if (!event.dataTransfer.types.includes("Files")) return
-        event.preventDefault()
-        event.dataTransfer.dropEffect = blocked === undefined && !working && !reading ? "copy" : "none"
-      }}
-      onDrop={(event) => {
-        if (event.dataTransfer.files.length === 0) return
-        event.preventDefault()
-        event.stopPropagation()
-        dragDepth.current = 0
-        setDropping(false)
-        void attach(Array.from(event.dataTransfer.files))
-      }}
-      onPaste={(event) => {
-        const pasted = Array.from(event.clipboardData.files)
-        if (pasted.length === 0) return
-        event.preventDefault()
-        event.stopPropagation()
-        void attach(pasted)
-      }}
-    >
+    <div ref={panel} className="relative flex min-h-0 flex-1 flex-col" hidden={hidden} data-aira-panel {...transfer}>
       <div data-slot="conversation-head" className="flex h-11 shrink-0 items-center justify-between gap-2 pr-3 pl-3">
         <span className="flex min-w-0 flex-1">
           <AiraHistoryMenu
@@ -478,6 +464,9 @@ export function AiraPanel({
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
                   onAnswer={answering && index === chat.exchanges.length - 1 ? answer : undefined}
+                  onResume={
+                    index === chat.exchanges.length - 1 && !busy && online && blocked === undefined ? resume : undefined
+                  }
                   onRetry={
                     index === chat.exchanges.length - 1 && retryable(exchange) && !busy && blocked === undefined
                       ? retry
@@ -509,7 +498,18 @@ export function AiraPanel({
         answering={answering}
         plan={
           latestExchange?.run === undefined || latestExchange.end === "undone" ? null : (
-            <AiraPlanDock key={`${history.openId}-${String(chat.exchanges.length)}`} run={latestExchange.run} />
+            <AiraPlanDock
+              key={`${history.openId}-${String(chat.exchanges.length)}`}
+              run={latestExchange.run}
+              onNotify={
+                working &&
+                isLongRun(latestExchange.run) &&
+                history.current?.notifyAsked !== true &&
+                requestNotification !== undefined
+                  ? offerNotifications
+                  : undefined
+              }
+            />
           )
         }
         draft={draft}

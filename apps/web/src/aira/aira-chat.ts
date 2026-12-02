@@ -54,6 +54,7 @@ export type AiraExchange = {
   readonly run?: Run
   readonly continuations?: number
   readonly end: AiraEnd
+  readonly pageClosed?: true
   readonly runs: readonly string[]
   readonly undoRefused?: true
   readonly undoFailed?: true | "size"
