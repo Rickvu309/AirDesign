@@ -14,7 +14,7 @@ const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airde
 const shots = path.join(repo, "scripts/judge-shots.mjs")
 const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
-  node scripts/judge-blocks.mjs render <folder> [block ...] [--format <wide|standard>] [--variant <name>]
+  node scripts/judge-blocks.mjs render <folder> [block or block--variant ...] [--format <wide|standard>] [--variant <name>]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
   node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model>
@@ -72,6 +72,19 @@ const verifying = (args, env = process.env) =>
     stdio: ["ignore", "pipe", "inherit"],
   })
 
+export function sheetsFor({ selectors, names, variant, sheetOf, sheetsOf }) {
+  const sheets = new Map()
+  for (const selector of selectors.length > 0 ? selectors : names) {
+    const separator = selector.indexOf("--")
+    const name = separator < 0 ? selector : selector.slice(0, separator)
+    const selected = separator < 0 ? variant : selector.slice(separator + 2)
+    if (separator >= 0 && variant !== undefined) throw new Error("Use either block--variant or --variant.")
+    for (const sheet of selected === undefined ? sheetsOf(name) : [sheetOf(name, selected)])
+      sheets.set(sheetName(sheet), sheet)
+  }
+  return [...sheets.values()]
+}
+
 async function render(folder, names, formatName, variant) {
   if (variant !== undefined && names.length === 0) throw new Error("Name a block when selecting a variant.")
   let rendered
@@ -84,9 +97,13 @@ async function render(folder, names, formatName, variant) {
       const { sheetOf, sheetsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
       const size = formatOf(taste.formats, formatName)
       const blocks = new Map(taste.blocks().map((block) => [block.name, block]))
-      const sheets = [...new Set(names.length > 0 ? names : blocks.keys())].flatMap((name) =>
-        variant === undefined ? sheetsOf(name, undefined, size) : [sheetOf(name, undefined, size, variant)],
-      )
+      const sheets = sheetsFor({
+        selectors: names,
+        names: [...blocks.keys()],
+        variant,
+        sheetOf: (name, selected) => sheetOf(name, undefined, size, selected),
+        sheetsOf: (name) => sheetsOf(name, undefined, size),
+      })
       const { format, styles } = sheets[0]
       const env = {
         ...process.env,

@@ -109,6 +109,13 @@ describe("a quality card", () => {
 })
 
 describe("a block's checklist", () => {
+  it("keeps the second cue on categorical legends and scopes it off the calendar's sequential key", () => {
+    const ids = (name: string) => checklistOf(name).map(({ id }) => id)
+    expect(ids("calendar-heat-map")).toContain("legend-contrast")
+    expect(ids("calendar-heat-map")).not.toContain("legend-second-cue")
+    expect(ids("architecture")).toContain("legend-second-cue")
+  })
+
   it("holds the block card's rules, then the rules of the carded parts it draws with", () => {
     const checklist = checklistOf("kpi")
     expect(checklist.filter(({ card }) => card === "kpi").map(({ id }) => id)).toEqual(

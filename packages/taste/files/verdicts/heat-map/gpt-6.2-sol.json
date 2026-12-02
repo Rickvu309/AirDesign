@@ -1,0 +1,528 @@
+{
+  "block": "heat-map",
+  "definition": "sha256:3f812cb260f4100dac5f959ec32e3548b9fe838883f09100b692469892e73082",
+  "checklist": "sha256:b2f446052e2a3d9978e1ea41c6367225570c369fcfda64fd61bf783f9eec844b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "Every regional column darkens as uptake rises down the age groups."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "The two printed 70% cells have the same fill in different rows and columns."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "There is one sequential blue scale and no diverging midpoint."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every coloured cell and overall cell prints its percentage."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age runs from youngest to oldest and the regions read high to low in every row."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "Overall is bold, uncoloured and beyond the shaded grid."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The title describes all age bands and regions without selecting cells."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "Five age rows and six regions plus Overall fit the grid."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age labels line up with rows and region names center over columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The regional and age labels match the subtitle's by-age-and-region framing."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All age, region and scale labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Region names and age-band labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The marks are heat-map cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark row and column labels sit against white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large dark values are used on lighter blues and large white values on darker ones."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold flu-uptake statement is above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says uptake rises with age, and every regional column increases."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure, England and winter 2025–26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and slate subtitle stand out on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the simulated AirDesign flu uptake example by English region and age."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text stands out on white."
+      }
+    },
+    "consulting": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The blue steps reveal the age pattern across all six regions."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "Both occurrences of 70% use the 60–79% blue."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "The key moves in one direction from light to dark."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "All regions and age bands show exact percentages inside the grid."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age bands ascend and regional values descend from South West to London."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The unfilled Overall column sits at the far right."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The headline concerns every region and names no subset."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "There are five ages and seven labeled data columns including Overall."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every region header is directly over its data column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Uptake is described in the subtitle as adults vaccinated against flu, and the grid uses percentages."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column and row labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels for regions and ages stand out on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large dark or white numerals switch with the brightness of the blue fill."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent flu-vaccination headline titles the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every column supports the stated finding of rising uptake with age."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle says adults vaccinated against flu in England, winter 2025–26, in percent."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and gray subtitle contrast with white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the specific simulated English region-by-age flu uptake example."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution contrasts against white."
+      }
+    },
+    "editorial": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The terracotta grid makes the across-region age pattern visible."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "South East's 70% and London's 70% share a terracotta tone."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "The terracotta scale is sequential."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every cell contains an exact percent, such as South West's 46%."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "The age rows increase top to bottom and the columns consistently rank from high to low."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The bold Overall values sit on the cream canvas outside the tinted cells."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The title states the age trend across the whole grid."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid contains five rows and seven headed columns."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The age bands and regions clearly name their corresponding cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row and column terms reflect the subtitle's age and region dimensions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Age bands and regions are on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "South West and 75 and over are already short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark region and age labels sit directly on cream."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large dark figures sit on lighter terracotta and white figures on dark terracotta."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart has an identifiable flu-uptake headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exact numbers increase with age in all six regions, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the vaccine measure, English coverage and the winter period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark heading text stands out on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies AirDesign's worked example for English flu vaccination uptake."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown source line stands out on cream."
+      }
+    },
+    "midnight": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The lightening columns show higher uptake among older age bands."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "Both 70% cells use the same bright blue despite their different positions."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "The blue key increases in lightness without a neutral middle."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "The grid has an exact percentage in each cell."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "The youngest age band is first and each regional row descends across the grid."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall amounts are bold on the unfilled navy canvas."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "No particular rows or columns are picked out by the headline."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "Only five age rows and six regional columns plus Overall appear."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Aligned headers identify six regions, Overall and each age band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels and explanatory subtitle use the same age, region and percentage vocabulary."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every age and region header is unrotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All six region names and the age ranges fit on brief lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels identify rows of cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White age-group and region names stand out on navy."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Lighter cells have dark numbers and darker cells use white numbers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bright opening line is clearly the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The finding about increasing uptake holds across all six columns."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names England, adults vaccinated against flu and winter 2025–26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline and light slate subtitle contrast with navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names the particular simulated flu uptake dataset and breakdown."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate attribution is legible on navy."
+      }
+    },
+    "neutral": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The rows show a broad age pattern across all six regional columns."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "55% and 46% share the same 40–59% fill across the grid."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "One blue ramp is used from low to high."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "All cell values appear as printed percentages."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "The age bands ascend, and the regions descend by uptake in every age band."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column is outside the blue scale and uses bold text."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The headline refers to every region rather than a subset."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "There are five age rows and seven data columns."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row and column heading placements identify the cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are English regions and age groups as named in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The chart labels all read left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The category labels do not require shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Region and age labels belong to a grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black region and age labels are clearly visible against white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The colored cells use large dark or white text according to shade."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold finding appears above the subtitle and key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Each region's values rise from its youngest to oldest group, matching the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The description includes vaccination percentage, England and winter 2025–26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and gray subtitle sit on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the English region-and-age flu vaccine example as simulated."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source uses dark gray on white."
+      }
+    },
+    "technical": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "Sequential shading shows the age gradient across the full grid."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "The key covers all rows and the 70% cells match each other."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "The slate-blue ramp is sequential."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Numbers are printed in all regional and Overall cells."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered by age and columns by their consistently descending uptake."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column is separate and left unshaded."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The headline describes the overall age pattern, with no named subset."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The exhibit has five age rows, six regions and one overall column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names align with columns and age ranges with rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The region and age names consistently label the breakdown described in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All grid and key labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No age band or region name is very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has colored cells, not horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy age and region labels contrast with the pale background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large figures are dark on pale and middle blues and white on the two dark bands."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold flu vaccine headline tops the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's age finding is supported by increasing values in every regional column."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies the percentage of adults vaccinated in England in winter 2025–26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and blue-gray subtitle contrast on the pale slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names AirDesign's simulated uptake example by English region and age."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate source text sits on pale blue-white."
+      }
+    }
+  }
+}

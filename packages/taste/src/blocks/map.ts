@@ -85,7 +85,7 @@ export function mapFrame(
   name: string,
   header: { readonly title: string; readonly subtitle: string },
   map: LayoutFrame,
-  key: LayoutFrame,
+  key: Child,
   geography: Geography,
   source: string,
   kit: Kit,
@@ -146,14 +146,16 @@ export function mapFrame(
             ]
           : [map, key],
       },
-      sourcePart && cited !== ""
-        ? kit.part("source-line", { text: cited, attribution })
-        : kit.part("label", {
-            name: sourcePart ? "Boundaries" : "Source",
-            text: cited === "" ? attribution : `Source: ${cited}.\n${attribution}`,
-            size: "caption",
-            emphasis: "muted",
-          }),
+      !keyFirst && cited !== ""
+        ? kit.part("source-line", { text: cited, boundaryCredit: attribution })
+        : sourcePart && cited !== ""
+          ? kit.part("source-line", { text: cited, attribution })
+          : kit.part("label", {
+              name: sourcePart || !keyFirst ? "Boundaries" : "Source",
+              text: cited === "" ? attribution : `Source: ${cited}.\n${attribution}`,
+              size: "caption",
+              emphasis: "muted",
+            }),
     ],
   }
 }

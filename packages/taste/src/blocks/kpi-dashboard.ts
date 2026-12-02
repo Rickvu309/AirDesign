@@ -18,8 +18,8 @@ function tileOf(history: History, periods: readonly string[], cell: Cell, kit: K
   const change = target === undefined ? sincePrevious : againstTarget
   const against = target === undefined ? `vs ${periods.at(-2)!}` : "vs target"
   return kit.part(
-    "card",
-    { name: `Tile: ${key}` },
+    "tile",
+    { name: `Tile: ${key}`, surface: "neutral" },
     {
       cell,
       sizing: { w: "fill", h: "fill" },

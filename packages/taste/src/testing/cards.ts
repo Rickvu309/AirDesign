@@ -24,6 +24,7 @@ const exhibitKinds = [
   "urban-institute",
 ] as const
 type ExhibitKind = (typeof exhibitKinds)[number]
+type RuleScope = ExhibitKind | "categorical-key"
 
 const isExhibitKind = (value: unknown): value is ExhibitKind => exhibitKinds.some((kind) => kind === value)
 
@@ -34,7 +35,7 @@ export type Rule = {
   readonly source: { readonly id: string; readonly section: string }
   readonly basis: (typeof bases)[number]
   readonly variants?: readonly string[]
-  readonly scope?: readonly [ExhibitKind, ...ExhibitKind[]]
+  readonly scope?: readonly [RuleScope, ...RuleScope[]]
 }
 export type Measure = {
   readonly id: string
@@ -107,9 +108,16 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
     const scope: unknown = rule.scope
     if (
       scope !== undefined &&
-      !(card.kind === "part" && Array.isArray(scope) && scope.length > 0 && scope.every(isExhibitKind))
+      !(
+        card.kind === "part" &&
+        Array.isArray(scope) &&
+        scope.length > 0 &&
+        scope.every((kind) => kind === "categorical-key" || isExhibitKind(kind))
+      )
     )
-      throw new CardError(`${name} ${rule.id}: scope on part rules needs at least one of ${exhibitKinds.join(", ")}`)
+      throw new CardError(
+        `${name} ${rule.id}: scope on part rules needs at least one of categorical-key, ${exhibitKinds.join(", ")}`,
+      )
   }
   const instead: unknown = card.instead
   if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
@@ -222,7 +230,16 @@ export function checklistOf(
   const instead = new Set(block.instead)
   const exhibits = new Set(block.exhibits)
   const sample = sampleOf(name, variant)
-  const partRules = partsOf(name, base && !("source" in sample) ? undefined : sample).flatMap((part) => {
+  const titleOverride = "title" in sample ? { title: sample.title } : undefined
+  let categoricalLegend = false
+  const parts = partsOf(name, base && !("source" in sample) ? titleOverride : sample, (part, props) => {
+    if (
+      part === "legend" &&
+      !(typeof props === "object" && props !== null && "kind" in props && props.kind === "sequential")
+    )
+      categoricalLegend = true
+  })
+  const partRules = parts.flatMap((part) => {
     const card = all.get(part)
     return card?.kind === "part" ? card.rules.map((rule) => ({ card: part, ...rule })) : []
   })
@@ -233,7 +250,12 @@ export function checklistOf(
   return [
     ...block.rules.map((rule) => ({ card: name, ...rule })),
     ...partRules.filter(
-      ({ id, scope }) => !instead.has(id) && (scope === undefined || scope.some((kind) => exhibits.has(kind))),
+      ({ card, id, scope }) =>
+        !instead.has(id) &&
+        (scope === undefined ||
+          scope.some((kind) =>
+            kind === "categorical-key" ? card === "legend" && categoricalLegend : exhibits.has(kind),
+          )),
     ),
   ].map(({ card, id, rule, variants }) => ({
     card,

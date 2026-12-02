@@ -38,7 +38,13 @@ const samplePart = choice(
   "swatch",
 )
 type SampleProps = Readonly<Record<string, Schema[string]["default"]>>
-type EntryNames = { readonly key?: string; readonly label?: string; readonly sample?: string }
+type EntryNames = {
+  readonly key?: string
+  readonly label?: string
+  readonly sample?: string
+  readonly labelEmphasis?: "muted"
+  readonly diameter?: number
+}
 type Entry =
   | ({ readonly part: typeof samplePart.default; readonly words: string; readonly props?: SampleProps } & EntryNames)
   | { readonly part: "text"; readonly words: string; readonly key: string }
@@ -66,8 +72,13 @@ const entry: Property<Entry> = {
       return Object.keys(value).every((field) => ["part", "words", "key"].includes(field)) && words.accepts(value.key)
     return (
       samplePart.accepts(value.part) &&
-      Object.keys(value).every((field) => ["part", "words", "props", "key", "label", "sample"].includes(field)) &&
+      Object.keys(value).every((field) =>
+        ["part", "words", "props", "key", "label", "sample", "labelEmphasis", "diameter"].includes(field),
+      ) &&
       [value.key, value.label, value.sample].every((name) => name === undefined || words.accepts(name)) &&
+      (value.labelEmphasis === undefined || value.labelEmphasis === "muted") &&
+      (value.diameter === undefined ||
+        (typeof value.diameter === "number" && Number.isFinite(value.diameter) && value.diameter > 0)) &&
       (value.props === undefined || (isRecord(value.props) && isValue(value.props)))
     )
   },
@@ -203,6 +214,7 @@ export const legend = definePart({
   tier: "compound",
   props: {
     name: text("Key"),
+    kind: choice(["categorical", "sequential"], "categorical"),
     prose: text(""),
     proseAlign: choice(aligns, "left"),
     entries: list(entry, [entry.default], limits.keys),
@@ -213,7 +225,8 @@ export const legend = definePart({
     allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.row }),
     marker: choice(["none", "numbered"], "none"),
     total: text(""),
-    sampleSize: choice(["square", "diagram"], "square"),
+    sampleSize: choice(["square", "diagram", "cell", "native", "proportional"], "square"),
+    heading: text(""),
     spacing: choice(["standard", "chart"], "standard"),
     emphasis,
   },
@@ -228,6 +241,10 @@ export const legend = definePart({
     siteSample: "{part.legend.siteSample}",
     rangeSampleHeight: "{part.legend.rangeSampleHeight}",
     rangeGap: "{part.legend.rangeGap}",
+    proportional: { w: "{part.legend.proportional.w}", row: "{part.legend.proportional.row}" },
+    cell: "{part.legend.cell}",
+    proportionalGap: "{part.legend.proportionalGap}",
+    proportionalPad: "{part.legend.proportionalPad}",
   },
   build: (
     {
@@ -237,6 +254,7 @@ export const legend = definePart({
       entries,
       flow,
       sampleSize,
+      heading,
       spacing,
       emphasis,
       treatment,
@@ -246,7 +264,21 @@ export const legend = definePart({
       total,
       ...scale
     },
-    { gap, columnGap, chartGap, near, swatch, sample, siteSample, rangeSampleHeight, rangeGap },
+    {
+      gap,
+      columnGap,
+      chartGap,
+      near,
+      swatch,
+      sample,
+      siteSample,
+      rangeSampleHeight,
+      rangeGap,
+      cell,
+      proportional,
+      proportionalGap,
+      proportionalPad,
+    },
     kit,
   ): LayoutFrame | PartNode => {
     if (prose !== "") return kit.part("label", { name, text: prose, size: "caption", align: proseAlign, emphasis })
@@ -260,18 +292,32 @@ export const legend = definePart({
       )
     if (flow === "row" && entries.length > limits.row)
       throw new BlockPropertyError("entries", `legend: use at most ${String(limits.row)} entries in a row.`)
-    const diagram = sampleSize === "diagram"
-    const place: Place = {
-      box: {
-        x: 0,
-        y: 0,
-        w: diagram ? swatch : sample,
-        h: diagram ? 0 : sample,
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-      },
-      sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
+    const box = (w: number | `{${string}}`, h: number | `{${string}}`) =>
+      ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false }) as const
+    const fixed = { w: "fixed", h: "fixed" } as const
+    const marksOf = (entry: Exclude<Entry, { part: "text" }>, name: string) => {
+      const diagram = sampleSize === "diagram"
+      const place: Place = {
+        box: box(diagram ? swatch : sample, diagram ? 0 : sample),
+        sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
+      }
+      if (sampleSize === "native") return sampleOf(entry, name, {}, kit)
+      if (sampleSize === "cell") return sampleOf(entry, name, { box: box(cell, cell), sizing: fixed }, kit)
+      if (sampleSize === "proportional" && entry.diameter !== undefined) {
+        return [
+          {
+            type: "frame" as const,
+            name: `Sample: ${entry.words}`,
+            props: {
+              box: box(proportional.w, 0),
+              sizing: { w: "fixed" as const, h: "fill" as const },
+              layout: { mode: "row" as const, gap: 0, padding: flat, align: "center-center" as const },
+            },
+            children: sampleOf(entry, `Key: ${entry.words}`, { box: box(entry.diameter, entry.diameter) }, kit),
+          },
+        ]
+      }
+      return sampleOf(entry, name, place, kit)
     }
     return {
       type: "frame",
@@ -293,27 +339,42 @@ export const legend = definePart({
                 align: "top-left",
               },
       },
-      children: entries.map((entry) => {
-        const { words: text } = entry
-        if (entry.part === "text")
-          return kit.part("label", {
-            name: `${name}: ${entry.key}`,
+      children: [
+        ...(heading === "" ? [] : [kit.part("header", { name: "Measure", text: heading, size: "smaller" })]),
+        ...entries.map((entry) => {
+          const { words: text } = entry
+          if (entry.part === "text") return kit.part("label", { name: `${name}: ${entry.key}`, text, size: "caption" })
+          const labelName = entry.label ?? `${name}: ${text}`
+          const diameter = sampleSize === "proportional" ? entry.diameter : undefined
+          const sized = diameter !== undefined
+          const label = kit.part("label", {
+            name: labelName,
             text,
             size: "caption",
+            fit: sized ? "wrap" : "hug",
+            emphasis: entry.labelEmphasis ?? "default",
           })
-        return {
-          type: "frame",
-          name: entry.key ?? `${name}: ${text} entry`,
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
-          },
-          children: [
-            ...sampleOf(entry, entry.sample ?? `${name}: ${text} swatch`, place, kit),
-            kit.part("label", { name: entry.label ?? `${name}: ${text}`, text, size: "caption", fit: "hug" }),
-          ],
-        }
-      }),
+          return {
+            type: "frame",
+            name: entry.key ?? (sized ? `Size: ${text}` : `${name}: ${text} entry`),
+            props: {
+              ...(sized
+                ? {
+                    box: box(0, Math.max(diameter + kit.number(proportionalPad), kit.number(proportional.row))),
+                    sizing: { w: "fill", h: "fixed" },
+                  }
+                : { sizing: { w: "hug", h: "hug" } }),
+              layout: {
+                mode: "row",
+                gap: sized ? proportionalGap : near,
+                padding: flat,
+                align: "center-left",
+              },
+            },
+            children: [...marksOf(entry, entry.sample ?? `${name}: ${text} swatch`), label],
+          } satisfies LayoutFrame
+        }),
+      ],
     }
   },
 })

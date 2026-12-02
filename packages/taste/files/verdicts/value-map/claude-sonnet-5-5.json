@@ -1,527 +1,527 @@
 {
   "block": "value-map",
-  "definition": "sha256:704e50ba2f000aebadfd7be06214ce946d5fed6c529bc0114f7996e170abae33",
-  "checklist": "sha256:2fdde737d22ee278937d0a5f34eef1d72a8000bb7e986ddb796506d447bbfcb7",
+  "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+  "checklist": "sha256:02a08f739eb9764431c12a617c38be1de45d7bf1c31d075eb24e7775ebe6469c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title 'Working from home peaks in South East England' names where values run high; dark navy on the south east"
+        "evidence": "Title 'Working from home peaks in South East England' names where values run high; the darkest region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key titled 'Employees, %' so the mapped quantity is a share"
+        "evidence": "Mapped quantity is percent of employees (key 'Employees, %'), a share, not a raw count."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Key shows five ordered bands 15.0 to 19.9% up to 35.0 to 40.0% plus No data"
+        "evidence": "Key shows five ordered bands 15.0-19.9% up to 35.0-40.0% plus a No data swatch."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Single-hue light-to-dark blue sequence, not diverging, so no midpoint needed"
+        "answer": "n/a",
+        "evidence": "Single-hue sequential ramp; colours do not diverge from a middle."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "Shows one year, 2025, not a two-period comparison"
+        "answer": "n/a",
+        "evidence": "Map shows one year (2025), not a comparison of two periods."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top left above the map"
+        "evidence": "Bold title at top-left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline says peak is South East England, which is the darkest region"
+        "evidence": "Title states South East England is the peak, matching the darkest region on the map."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Headline is seven words"
+        "evidence": "Title has 7 words, under 15."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with 'Working from home peaks', the key point"
+        "evidence": "Starts with the subject and finding 'Working from home peaks...' before the place."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (employees mainly working from home), coverage (UK region), period 2025 and unit %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, rule does not apply"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, rule does not apply"
+        "evidence": "Subtitle gives measure (employees mainly working from home), geography (UK region), year 2025 and unit %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and slate-grey subtitle on white are clearly above 4.5:1"
+        "evidence": "Near-black title and slate subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading 'Employees, %' and band labels make clear what the colours mean"
+        "evidence": "Key title 'Employees, %' and band labels plus 'No data' name what each colour means."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key says 'Employees' matching the subtitle's 'Employees'"
+        "evidence": "Key says 'Employees, %' matching the subtitle's 'Employees mainly working from home'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All key and title text is horizontal"
+        "evidence": "All key and title text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; band labels are short"
+        "answer": "n/a",
+        "evidence": "No long category names; band labels are short."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in this image"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations; only '%'"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text on white background"
+        "evidence": "Dark key labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names 'AirDesign worked example: employees working from home by UK region (simulated)' plus ONS boundary licence."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source and boundary lines sit directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white, about 6:1."
       }
     },
     "consulting": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title names South East England as the peak; darkest blue sits there"
+        "evidence": "Title names South East England as the peak; darkest navy region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key 'Employees, %' is a share"
+        "evidence": "Percent of employees, a share."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+        "evidence": "Five ordered bands plus No data in the key."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Sequential blue scale, not diverging"
+        "answer": "n/a",
+        "evidence": "Sequential ramp, no divergence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "Single period 2025 only"
+        "answer": "n/a",
+        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title above the map"
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states peak in South East England, visible as darkest region"
+        "evidence": "South East peak is visible as darkest region."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words"
+        "evidence": "7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with 'Working from home peaks'"
+        "evidence": "Subject and finding come first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, UK region coverage, 2025, %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK region, 2025, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and mid-grey subtitle on white, above 4.5:1"
+        "evidence": "Near-black title, grey subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading and band ranges are clear"
+        "evidence": "Key title and band labels name what each colour means."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Employees' in key matches subtitle"
+        "evidence": "'Employees, %' matches subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black key text on white"
+        "evidence": "Dark key labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names worked example of employees working from home by UK region plus ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "editorial": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title says working from home peaks in South East England; darkest brown there"
+        "evidence": "Title names South East England; darkest brown region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key 'Employees, %' shows a share"
+        "evidence": "Percent of employees."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered brown bands from 15.0 to 19.9% to 35.0 to 40.0%"
+        "evidence": "Five ordered bands plus No data."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Single-hue sequence, not diverging"
+        "answer": "n/a",
+        "evidence": "Sequential ramp, no divergence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "One year, 2025, no two-period comparison"
+        "answer": "n/a",
+        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title on cream background"
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline matches the darkest region shown"
+        "evidence": "South East peak visible as darkest region."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words"
+        "evidence": "7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Subject and verb come first"
+        "evidence": "Subject and finding come first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle lists measure, UK region, 2025, %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK region, 2025, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and dark grey subtitle on cream, well above 4.5:1"
+        "evidence": "Near-black title, warm grey subtitle on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading 'Employees, %' identifies the mapped measure"
+        "evidence": "Key title and band labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Employees' matches subtitle wording"
+        "evidence": "'Employees, %' matches subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text on cream"
+        "evidence": "Dark key labels on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names worked example of employees working from home by UK region plus ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5:1."
       }
     },
     "midnight": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title names South East England as the peak; lightest region on the dark map"
+        "evidence": "Title names South East England; the lightest (highest) region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key 'Employees, %' is a share"
+        "evidence": "Percent of employees."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+        "evidence": "Five ordered bands plus No data; ramp runs dark to light."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Sequential single-hue scale, not diverging"
+        "answer": "n/a",
+        "evidence": "Sequential ramp, no divergence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "One period, 2025"
+        "answer": "n/a",
+        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title on dark navy"
+        "evidence": "White bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the South East peak, shown as the brightest region"
+        "evidence": "South East peak visible as the lightest region."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words"
+        "evidence": "7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Key point opens the title"
+        "evidence": "Subject and finding come first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, UK region, 2025, %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK region, 2025, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on near-black navy, high contrast"
+        "evidence": "White title, light grey-blue subtitle on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading and band ranges identify the measure"
+        "evidence": "Key title and band labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Employees' matches subtitle"
+        "evidence": "'Employees, %' matches subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White key text on dark navy"
+        "evidence": "White key labels on dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names worked example of employees working from home by UK region plus ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy, about 7:1."
       }
     },
     "neutral": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title says peak is in South East England; darkest navy region is there"
+        "evidence": "Title names South East England; darkest navy region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key 'Employees, %' is a share"
+        "evidence": "Percent of employees."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered bands 15.0 to 19.9% through 35.0 to 40.0%"
+        "evidence": "Five ordered bands plus No data."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Sequential blue scale, not diverging"
+        "answer": "n/a",
+        "evidence": "Sequential ramp, no divergence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "Only 2025 shown"
+        "answer": "n/a",
+        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title above the map"
+        "evidence": "Bold title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline matches the visible peak in the south east"
+        "evidence": "South East peak visible as darkest region."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words"
+        "evidence": "7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with the topic and verb"
+        "evidence": "Subject and finding come first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, UK region, 2025, %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK region, 2025, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white"
+        "evidence": "Near-black title, grey subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading identifies the measure"
+        "evidence": "Key title and band labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Employees' matches subtitle"
+        "evidence": "'Employees, %' matches subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text on white"
+        "evidence": "Dark key labels on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names worked example of employees working from home by UK region plus ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white about 5.5:1."
       }
     },
     "technical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "Title names South East England as the peak; darkest navy region is there"
+        "evidence": "Title names South East England; darkest navy region is the south-east."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Key 'Employees, %' is a share"
+        "evidence": "Percent of employees."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+        "evidence": "Five ordered bands plus No data."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "Sequential navy scale, not diverging"
+        "answer": "n/a",
+        "evidence": "Sequential ramp, no divergence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "Single year 2025"
+        "answer": "n/a",
+        "evidence": "One year only."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title above the map"
+        "evidence": "Bold navy title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the South East peak visible on the map"
+        "evidence": "South East peak visible as darkest region."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Seven words"
+        "evidence": "7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Key information opens the title"
+        "evidence": "Subject and finding come first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, UK region, 2025, %"
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram"
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit"
+        "evidence": "Subtitle gives measure, UK region, 2025, %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on near-white"
+        "evidence": "Navy title, slate subtitle on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key heading and ranges identify the measure"
+        "evidence": "Key title and band labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Employees' matches subtitle"
+        "evidence": "'Employees, %' matches subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names"
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations"
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text on near-white"
+        "evidence": "Dark key labels on near-white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names worked example of employees working from home by UK region plus ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on near-white about 6:1."
       }
     }
   }

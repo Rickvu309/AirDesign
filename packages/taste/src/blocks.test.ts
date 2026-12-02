@@ -224,7 +224,10 @@ describe("part settings", () => {
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
   const pairs: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
     "leader-line": [{ backing: "photo", end: "arrow" }],
-    legend: [{ treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] }],
+    legend: [
+      { treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] },
+      { sampleSize: "proportional", flow: "column", entries: [{ part: "bubble", words: "100", diameter: 70 }] },
+    ],
     "status-mark": [
       { treatment: "step-number", stepState: "done" },
       { treatment: "step-dot", stepState: "current" },

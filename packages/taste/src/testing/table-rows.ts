@@ -60,6 +60,8 @@ vi.mock("../blocks/table.js", async (original) => {
     ...actual,
     ruledHeading: (...[kit, ...args]: Parameters<typeof actual.ruledHeading>) =>
       tableFrame(actual.ruledHeading(tableKit(kit), ...args)),
+    plottedRow: (...[kit, ...args]: Parameters<typeof actual.plottedRow>) =>
+      tableFrame(actual.plottedRow(tableKit(kit), ...args)),
     ruledRows: (...[kit, ...args]: Parameters<typeof actual.ruledRows>) =>
       actual.ruledRows(tableKit(kit), ...args).map(tableFrame),
     ruledGrid: (...[kit, ...args]: Parameters<typeof actual.ruledGrid>) =>

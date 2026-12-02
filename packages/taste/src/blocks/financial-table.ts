@@ -59,8 +59,9 @@ const line: Property<Line> = {
 }
 
 function lineLabel({ label, role, unit }: Line, key: string, kit: Kit): Child {
-  const said = kit.part("cell", {
+  const said = kit.part("label", {
     name: `Line: ${key}`,
+    treatment: "table stub",
     text: unit === undefined ? label : `${label} (${unit})`,
     weight: role === "subtotal" ? "bold" : "regular",
   })
@@ -146,10 +147,12 @@ export const financialTable = defineBlock({
       return [
         lineLabel(line, key, kit),
         ...line.values.map((value, col) =>
-          kit.part("cell", {
+          kit.part("value-label", {
             name: `${periods[col]!}: ${key}`,
+            treatment: "table",
+            figures: "tabular",
             text: amount(value),
-            align: "end",
+            align: "right",
             weight: line.role === "subtotal" ? "bold" : "regular",
             emphasis: value === null ? "muted" : "default",
           }),
@@ -179,6 +182,7 @@ export const financialTable = defineBlock({
             ),
             body,
             rowNames: keys,
+            tableRules: true,
             total: lines.at(-1)?.role === "subtotal",
             grid: gridOf(shared([labelFr, ...periods.map(() => 1)]), "{space.200}", (kind) => ({
               ...none,

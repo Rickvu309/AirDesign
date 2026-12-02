@@ -69,7 +69,7 @@ describe("the sparkline table", () => {
     expect(table.has("Latest: Average days to deliver/Status")).toBe(true)
     expect(table.has("Latest: Orders shipped on time/Status")).toBe(false)
     expect(table.has("Latest: Parcels lost/Status")).toBe(false)
-    expect(table.words("Key: misses/Key words")).toBe("Misses its target")
+    expect(table.words("Caution key: Misses its target")).toBe("Misses its target")
     const met = drawn({
       periods: months,
       measures: [three[0], { ...three[1], values: [3.4, 3.3, 3.1, 2.9] }, three[2]],

@@ -74,7 +74,7 @@ describe("the KPI dashboard", () => {
       board.ink("Tile: Orders shipped on time/Change/Delta"),
     )
     expect(board.ink("Tile: Orders shipped on time/Change/Delta")).toEqual(board.ink("Tile: Parcels lost/Change/Delta"))
-    expect(board.words("Key: misses/Key words")).toBe("Misses its target")
+    expect(board.words("Caution key: Misses its target")).toBe("Misses its target")
     expect(board.words("Key/Note")).toBe(
       "Figures for Oct, as of 7 Nov 2025; trends since Jul, each on its own scale, with the target in grey.",
     )

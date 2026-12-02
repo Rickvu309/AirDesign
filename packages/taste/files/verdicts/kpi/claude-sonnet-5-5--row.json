@@ -1,0 +1,289 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:c07ac72f1b365865055b1295f004778e1a7dd71f543a0d7a7c8e7e0ff526694d",
+  "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each figure has '+6 pts vs plan', '+$2M vs plan', '-3 pts vs plan': target comparison with signed direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41%, $18M and 92% carry their unit on the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All three share bold sans numbers, same label and comparison styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large bold numbers outrank labels and comparisons."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its number, far nearer to it than to the next column."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Plain numbers, no gauge or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures in the group, at most four."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Nordics gross margin', 'quarterly revenue', 'renewal rate' name each figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms and 'vs plan' consistently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate comparison text on white."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each figure has a signed vs-plan comparison."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "%, $M units on numbers."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Same serif number and label styles on all three."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large serif numbers dominate each tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Labels directly beneath their numbers."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Numbers only."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Nordics-prefixed labels name each measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and grey comparison text (about 5.7:1) on white."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Signed vs-plan comparison under each figure."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Units on all numbers."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Identical serif numbers and label styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large serif numbers are the most prominent text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Labels directly under their numbers."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name each measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and warm grey comparison on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Signed vs-plan comparison for every figure."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Units shown on numbers."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Same number and label styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large white numbers dominate."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Labels directly beneath their numbers."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name each measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light grey-blue comparison on dark navy."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Signed vs-plan comparison under each number."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "%, $M on numbers."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Same styles across the three."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large black numbers dominate."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Labels directly below numbers."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name each measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels and grey comparison text on white."
+      }
+    },
+    "technical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Signed vs-plan comparison for each figure."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Units on numbers."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Same bold navy numbers and label styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large bold numbers lead each tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Labels directly under numbers."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name each measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and slate comparison on off-white above 4.5:1."
+      }
+    }
+  }
+}

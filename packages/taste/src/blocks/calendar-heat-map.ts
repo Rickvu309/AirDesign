@@ -19,6 +19,7 @@ const rules = {
 }
 const advice = "Split the years across slides with a common key, or use heat map rows for weekly or monthly totals."
 const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" })
+const dateName = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
 const gap = "{space.025}"
 const looks = {
   compact: {
@@ -43,6 +44,10 @@ const looks = {
   },
 } as const
 type Look = (typeof looks)[keyof typeof looks]
+const extrema = [
+  { marker: "low", label: "Low", symbol: "↓" },
+  { marker: "high", label: "High", symbol: "↑" },
+] as const
 const columns = [{ fr: 1 }]
 const dayRows = Array.from({ length: rules.days }, () => ({ fr: 1 }))
 const weekdays = ["Mon", "Wed", "Fri"]
@@ -97,6 +102,7 @@ function strip(
   days: readonly Date[],
   values: readonly (number | null)[],
   scale: HeatScale,
+  marks: ReadonlyMap<number, (typeof extrema)[number]["marker"]>,
   kit: Kit,
   { dayWidth, gridHeight, gutter, weekdays: labelOffsets }: Look,
 ): LayoutFrame {
@@ -116,11 +122,13 @@ function strip(
     children: days.slice(Math.max(0, week * rules.days - offset), (week + 1) * rules.days - offset).map((day) => {
       const at = (day.getTime() - days[0]!.getTime()) / rules.dayMillis
       const value = values[at] ?? null
+      const marker = marks.get(day.getTime())
       return kit.part(
         "heat-cell",
         {
           name: `Day: ${day.toISOString().slice(0, rules.dateLength)}`,
           fill: value === null ? "empty" : rampFill(scale.ramp, scale.stepOf(value)),
+          ...(marker === undefined ? {} : { marker }),
         },
         { cell: { row: day.getUTCDay(), col: 0 } },
       )
@@ -233,6 +241,64 @@ export const calendarHeatMap = defineBlock({
     const format = new Intl.NumberFormat("en-US", { maximumFractionDigits: digits })
     const [low = 0] = scale.ranges[0] ?? []
     const [, high = 0] = scale.ranges.at(-1) ?? []
+    const minimum = Math.min(...observed)
+    const maximum = Math.max(...observed)
+    const extremes =
+      minimum === maximum
+        ? []
+        : extrema.map((extreme) => {
+            const value = extreme.marker === "low" ? minimum : maximum
+            const strip = strips.find(({ values }) => values.includes(value))!
+            return { ...extreme, value, day: strip.days[strip.values.indexOf(value)]! }
+          })
+    const marks = new Map(extremes.map(({ day, marker }) => [day.getTime(), marker]))
+    const notes = [
+      ...(extremes.length === 0
+        ? []
+        : [
+            kit.part("label", {
+              name: "Low and high",
+              text: extremes
+                .map(
+                  ({ value, label, day, symbol }) =>
+                    `${symbol} ${label} ${format.format(value)} on ${dateName.format(day)}`,
+                )
+                .join(" · "),
+              size: "caption",
+            }),
+          ]),
+      ...sourceLine(kit, source),
+    ]
+    const key: LayoutFrame = {
+      type: "frame",
+      name: "Calendar key",
+      props: {
+        sizing: { w: "hug", h: "hug" },
+        layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
+      },
+      children: [
+        kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
+        kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
+        kit.part(
+          "legend",
+          {
+            name: "Missing data key",
+            kind: "sequential",
+            sampleSize: "cell",
+            entries: [
+              {
+                part: "heat-cell",
+                words: "No record",
+                labelEmphasis: "muted",
+                sample: "No record swatch",
+                props: { fill: "empty" },
+              },
+            ],
+          },
+          { sizing: { w: "hug", h: "hug" } },
+        ),
+      ],
+    }
     return {
       type: "frame",
       name: "Calendar heat map",
@@ -247,29 +313,30 @@ export const calendarHeatMap = defineBlock({
       },
       children: [
         chartHeader({ title, subtitle }, kit),
-        ...strips.map(({ year, days, values }) => strip(year, days, values, scale, kit, looks[form])),
-        {
-          type: "frame",
-          name: "Calendar key",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
-          },
-          children: [
-            kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
-            kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
-            kit.part(
-              "heat-cell",
-              { name: "No record swatch", fill: "empty" },
-              {
-                box: { ...box, w: "{sizing.marker.small}", h: "{sizing.marker.small}" },
-                sizing: { w: "fixed", h: "fixed" },
+        ...strips.map(({ year, days, values }) => strip(year, days, values, scale, marks, kit, looks[form])),
+        notes.length === 0
+          ? key
+          : {
+              type: "frame",
+              name: "Calendar footer",
+              props: {
+                sizing: { w: "fill", h: "hug" },
+                layout: { mode: "grid", columns: [{ fr: 1 }, "hug"], rows: ["hug"], gap: "{gap.group}", padding: none },
               },
-            ),
-            kit.part("label", { name: "No record", text: "No record", size: "caption", fit: "hug", emphasis: "muted" }),
-          ],
-        },
-        ...sourceLine(kit, source),
+              children: [
+                { ...key, props: { ...key.props, cell: { row: 0, col: 1 } } },
+                {
+                  type: "frame",
+                  name: "Calendar notes",
+                  props: {
+                    layout: stacked,
+                    sizing: { w: "fill", h: "hug" },
+                    cell: { row: 0, col: 0 },
+                  },
+                  children: notes,
+                },
+              ],
+            },
       ],
     }
   },

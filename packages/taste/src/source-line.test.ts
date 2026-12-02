@@ -48,19 +48,13 @@ const exhibits = [
 ]
 
 const debt = [
-  "bubble-map",
-  "candlestick",
   "conversation",
   "definition",
-  "forest-plot",
-  "heat-map",
   "location-map",
   "org-chart",
   "positioning-map",
   "quote-wall",
-  "stat-strip",
   "survival-curve",
-  "value-map",
 ]
 
 const citation = "National accounts, 2026"
@@ -120,7 +114,9 @@ describe("exhibit sources", () => {
             const placed = nodes.filter((node) => sources.has(node))
             return at % 2 === 0
               ? placed.length > 0
-              : placed.length !== 1 || words(placed[0]!) !== `Source: ${citation}` || nodes.at(-1) !== placed[0]
+              : placed.length !== 1 ||
+                  words(placed[0]!)?.split("\n")[0] !== `Source: ${citation}` ||
+                  nodes.at(-1) !== placed[0]
           }))
       return legacy || missing ? [block.name] : []
     })

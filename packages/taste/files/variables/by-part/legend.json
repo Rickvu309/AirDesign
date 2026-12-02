@@ -11,5 +11,10 @@
   "part.legend.rangeGap": "{part.color-scale.near}",
   "part.legend.allocationPurpose": 326,
   "part.legend.allocationWidth": 668,
-  "part.legend.allocationGap": "{gap.related}"
+  "part.legend.allocationGap": "{gap.related}",
+  "part.legend.cell": "{sizing.marker.small}",
+  "part.legend.proportional.row": 34,
+  "part.legend.proportional.w": "{size.80}",
+  "part.legend.proportionalGap": "{space.150}",
+  "part.legend.proportionalPad": "{space.100}"
 }

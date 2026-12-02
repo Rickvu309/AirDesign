@@ -1,383 +1,455 @@
 {
   "block": "share-box",
-  "definition": "sha256:f0eb52c1efa9d631a3280ad59cac2c38325ff1283d5803a715a1325a4ad23c80",
-  "checklist": "sha256:ff10b8863f058d3fa88746efc5b9595560e5e00585649ab891ba2f8b5b02875f",
+  "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
+  "checklist": "sha256:9c2cb258085f2bb7b58f62a35660c8241f776178e42483c7e4e9a8a5b805901f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of the $20M addressable market: a part of one total."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Track spans 120-1800 px; blue fill ends at 540, exactly 25% (420/1680)."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "One share against the rest; no multi-part breakdown."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "A straight horizontal bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "Title and 'Addressable market: $20M' name the whole."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'Our share: 25%, $5M' sits directly under the filled part."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 6.4:1, above 3:1."
+        "evidence": "Blue #005EB8 fill against pale grey track is about 6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the bar."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'We serve a quarter of the $20M addressable market' matches the 25% fill."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle is used."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark '25%, $5M' on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "'Our share' and 'Addressable market' name the two parts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Title's 'addressable market' matches the label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal labels."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels sit below the bar, not beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 6.4:1 against the background and left label about 14:1, above 4.5:1."
+        "evidence": "Dark and slate labels on white."
       }
     },
     "consulting": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of $20M market."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Fill ends at 540 of 120-1800, exactly 25%."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "Single share versus the rest."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "Straight bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "Whole named in title and right label."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'25%, $5M' printed under the fill."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 5.7:1, above 3:1."
+        "evidence": "Vivid blue on light grey track, about 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the quarter share that the bar shows."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "Our share and Addressable market labelled."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Same wording in title and label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "None."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels under the bar, not beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 5.8:1 against the background and left label about 17:1, above 4.5:1."
+        "evidence": "Black and mid-grey (about 5.7:1) on white."
       }
     },
     "editorial": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of the $20M market."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Rust fill ends at 540 on a 120-1800 track, 25%."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "One share versus rest."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "Straight bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "'Addressable market: $20M' and title."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'25%, $5M' under the filled part."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 5.3:1, above 3:1."
+        "evidence": "Rust #A84C26 on pale beige track is about 4.6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title matches the 25% bar."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "Two labelled parts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Consistent 'addressable market'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "None."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels below, not beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 6.0:1 against the background and left label about 15:1, above 4.5:1."
+        "evidence": "Dark and warm grey on cream, above 4.5:1."
       }
     },
     "midnight": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of $20M market."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Light-blue fill ends at 540 on a 120-1800 track, 25%."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "Single share."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "Straight bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "Whole named in title and label."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'25%, $5M' under the filled part."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 6.7:1, above 3:1."
+        "evidence": "Light blue fill on dark navy track is about 5.8:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the quarter share."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value text on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "Our share and Addressable market named."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "None."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels below, not beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 7.4:1 against the background and left label about 16:1, above 4.5:1."
+        "evidence": "White and grey-blue on dark navy above 4.5:1."
       }
     },
     "neutral": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of $20M market."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Blue fill ends at 540 of 120-1800, 25%."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "One share against the rest."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "Straight bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "Title and right label name the market."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'25%, $5M' under the fill."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 5.9:1, above 3:1."
+        "evidence": "Royal blue on very light grey, well above 3:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title matches the bar."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value text on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "Both labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Same term in title and label."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "None."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels under the bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 6.0:1 against the background and left label about 17:1, above 4.5:1."
+        "evidence": "Black and grey on white."
       }
     },
     "technical": {
       "share-part-of-total": {
         "answer": "yes",
-        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+        "evidence": "$5M of $20M market."
       },
       "share-full-track": {
         "answer": "yes",
-        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+        "evidence": "Fill ends at 540 on 120-1800 track, 25%."
       },
       "share-one-share": {
         "answer": "yes",
-        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+        "evidence": "One share."
       },
       "share-straight": {
         "answer": "yes",
-        "evidence": "The share is drawn as a straight horizontal bar."
+        "evidence": "Straight bar."
       },
       "share-names-whole": {
         "answer": "yes",
-        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+        "evidence": "Whole named in title and label."
       },
       "share-figure": {
         "answer": "yes",
-        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+        "evidence": "'25%, $5M' printed under the fill."
       },
       "share-contrast": {
         "answer": "yes",
-        "evidence": "Fill against the rest of the bar measures about 7.5:1, above 3:1."
+        "evidence": "Deep blue on pale grey-blue track, about 7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the quarter share."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on off-white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value text on off-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+        "evidence": "Two labels clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+        "evidence": "Consistent wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Both labels are horizontal text."
+        "evidence": "Horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both category names are short; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "None."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Labels under the bar, not beside."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Right label measures about 7.2:1 against the background and left label about 15:1, above 4.5:1."
+        "evidence": "Dark and slate on off-white."
       }
     }
   }

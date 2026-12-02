@@ -1,10 +1,10 @@
 import { BlockPropertyError, choice, filled, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
 import { sized, type Sized } from "../plotted-property.js"
 import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { flat, geography, mapExtent, mapFrame, mapPlot, mapRules, regionMark, regionsOf } from "./map.js"
+import { sourceProperty } from "./source-line.js"
+import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionMark, regionsOf } from "./map.js"
 
 const rules = counts({ least: 2, most: 30, named: 6 })
 const printed = new Intl.NumberFormat("en-GB", {
@@ -70,10 +70,7 @@ export const bubbleMap = defineBlock({
     ),
     measure: filled("Parcels, millions", "the measure and unit shown in the size key"),
     suffix: text("", "text after each key value, or empty when the heading gives the unit"),
-    source: text(
-      "Harbor Logistics hub returns, 2025",
-      "the source of the data, or empty for boundary attribution alone",
-    ),
+    source: sourceProperty,
   },
   variants: [],
   build: ({ title, subtitle, geography, areas, sites, named, measure, suffix, source }, kit, form) => {
@@ -199,63 +196,25 @@ export const bubbleMap = defineBlock({
         .filter((value) => diameterOf(value) >= dot),
       ...(missing ? [null] : []),
     ]
-    const keyRowHeight = kit.number("{sizing.bubbleMap.key.row.h}")
-    const key: LayoutFrame = {
-      type: "frame",
-      name: "Size key",
-      props: {
+    const key = kit.part(
+      "legend",
+      {
+        name: "Size key",
+        heading: measure,
+        flow: "column",
+        sampleSize: "proportional",
+        entries: entries.map((value) => ({
+          part: "bubble",
+          words: value === null ? "No data" : `${printed.format(value)}${suffix}`,
+          diameter: diameterOf(value),
+          props: { look: "map", size: value === null ? "unknown" : "known" },
+        })),
+      },
+      {
         box: { x: 0, y: 0, w: "{sizing.bubbleMap.key.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
       },
-      children: [
-        kit.part("header", { name: "Measure", text: measure, size: "smaller" }),
-        ...entries.map((value) => {
-          const said = value === null ? "No data" : `${printed.format(value)}${suffix}`
-          const size = diameterOf(value)
-          return {
-            type: "frame",
-            name: `Size: ${said}`,
-            props: {
-              box: {
-                x: 0,
-                y: 0,
-                w: 0,
-                h: Math.max(size + dot, keyRowHeight),
-                rotation: 0,
-                flipH: false,
-                flipV: false,
-              },
-              sizing: { w: "fill", h: "fixed" },
-              layout: { mode: "row", gap: "{space.150}", padding: flat, align: "center-left" },
-            },
-            children: [
-              {
-                type: "frame",
-                name: `Sample: ${said}`,
-                props: {
-                  box: { x: 0, y: 0, w: circle, h: 0, rotation: 0, flipH: false, flipV: false },
-                  sizing: { w: "fixed", h: "fill" },
-                  layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-                },
-                children: [
-                  kit.part(
-                    "bubble",
-                    {
-                      name: `Key: ${said}`,
-                      look: "map",
-                      size: value === null ? "unknown" : "known",
-                    },
-                    { box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false } },
-                  ),
-                ],
-              },
-              kit.part("label", { name: `Key value: ${said}`, text: said, size: "caption" }),
-            ],
-          } satisfies LayoutFrame
-        }),
-      ],
-    }
+    )
     return mapFrame("Bubble map", { title, subtitle }, map, key, geography, source, kit)
   },
   advice: "Name fewer hubs or split the map by geography.",

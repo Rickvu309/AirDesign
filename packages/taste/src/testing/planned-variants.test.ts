@@ -14,7 +14,6 @@ const planned: readonly (readonly [string, string])[] = [
 ]
 
 const unbuilt = [
-  ["kpi", "row"],
   ["bar", "grouped"],
   ["bar", "stacked"],
   ["column", "grouped"],

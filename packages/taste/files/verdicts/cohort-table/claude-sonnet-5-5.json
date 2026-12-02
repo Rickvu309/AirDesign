@@ -1,551 +1,311 @@
 {
   "block": "cohort-table",
-  "definition": "sha256:afd53961a3947dbab646f56b74f9b8200c8eb2180861e34bcf23e01fa858c9b7",
-  "checklist": "sha256:03b4d25e4e3ee8143740f11964e43719a6b81535ca519047bc684c6674a27466",
+  "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
+  "checklist": "sha256:a01272b05333c35e0afce2d8e9f684b397b48ded75c4253dcf5d9f05eee13253",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says by first-paid month and each row is a month 2025-01 to 2025-06."
+        "evidence": "'First paid' column and subtitle 'by first-paid month' define entry; cohorts 2025-01 to 2025-06 are separate rows."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "Columns M1 to M8 with note M1 = first month after first payment."
+        "evidence": "Columns M1 to M8 with note 'M1 = first month after first payment'."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle and legend name share of paying subscribers still active."
+        "evidence": "Subtitle and key name 'share of paying subscribers still active'."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column prints 428 to 584 per cohort."
+        "evidence": "'Count' column prints cohort sizes 428 to 584."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Unreached cells are blank, forming a triangle; note says Blank = future."
+        "evidence": "Unreached cells are blank, forming a triangle; note 'Blank = future'."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One blue ramp 0% to 100% legend; 77% looks the same in M2 and M3 rows."
+        "evidence": "One 0-100% blue key; 62-79% always dark blue, 40-59% lighter, 80%+ darkest in every row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column and row headers and legend clearly name what they label."
+        "evidence": "Row cohorts, Count and M1-M8 headers identify what each axis shows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend says Subscribers still active, matching title and subtitle wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; labels are short."
+        "evidence": "Title, subtitle and key all say 'subscribers still active'."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 abbreviation is explained in the note below the table."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark blue and dark text on lighter blue cells are legible; grey headers on white fine."
+        "evidence": "Slate headers and dark row labels on white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold title Subscribers still active at month 3 rose from 62% to 77%."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states month 3 retention rose 62% to 77%, matching the M3 column."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the subject Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure and period January to September 2025; no geography applies."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so not applicable."
+        "evidence": "White on strong blue; dark on lighter blue about 4.6:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white are readable."
+        "evidence": "Near-black title and slate subtitle on white."
       }
     },
     "consulting": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says by first-paid month and rows are monthly cohorts 2025-01 to 2025-06."
+        "evidence": "First-paid month defines cohorts, one per row."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "Columns M1 to M8 with note defining M1 as first month after first payment."
+        "evidence": "M1-M8 elapsed months, defined in the note."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle names share of paying subscribers still active; legend repeats it."
+        "evidence": "Names share of paying subscribers still active."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column shows 428 through 584."
+        "evidence": "Count column printed."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Cells beyond observed age are blank in a triangle; Blank = future in note."
+        "evidence": "Blank triangle for unreached periods, noted."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "Single bright blue ramp with one 0% to 100% legend; same value looks the same colour across rows."
+        "evidence": "One 0-100% blue ramp across all cells."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers First paid, Count, M1 to M8 and legend are clear."
+        "evidence": "Headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend Subscribers still active matches title wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent 'still active' wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 is defined in the footnote, nothing new invented."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on saturated blue and dark on lighter periwinkle cells read clearly."
+        "evidence": "Grey headers about 5.7:1 on white."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold title above the table."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states rise from 62% to 77% at month 3, visible in the M3 column."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure and January to September 2025; geography not applicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so not applicable."
+        "evidence": "White on vivid blue about 5.7:1; dark on periwinkle about 5.4:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white are readable."
+        "evidence": "Dark title and grey subtitle on white."
       }
     },
     "editorial": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says first-paid month; six month cohorts in separate rows."
+        "evidence": "First paid defines cohort rows."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "M1 to M8 columns, with M1 defined as first month after first payment."
+        "evidence": "M1-M8 defined in note."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle and legend name subscribers still active as a share of paying subscribers."
+        "evidence": "Share of paying subscribers still active named."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column printed beside each cohort."
+        "evidence": "Count column."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Unreached periods blank, triangle shape, noted as Blank = future."
+        "evidence": "Blank triangle, 'Blank = future'."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One brown ramp across all cells with a single 0% to 100% legend."
+        "evidence": "One brown ramp 0-100%."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row, column and legend labels clearly name their targets."
+        "evidence": "Headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend wording Subscribers still active matches title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 explained in footnote."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark brown and dark text on tan cells are legible against cream background."
+        "evidence": "Warm grey headers on cream above 4.5:1."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title gives the month 3 rise 62% to 77%, which matches the M3 column."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure and period January to September 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so not applicable."
+        "evidence": "White on rust about 5.6:1; dark on tan about 4.9:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and grey subtitle on cream background are readable."
+        "evidence": "Near-black title, warm grey subtitle on cream."
       }
     },
     "midnight": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says first-paid month; each row is a monthly cohort."
+        "evidence": "First-paid cohorts in rows."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "Columns M1 to M8 defined as months after first payment."
+        "evidence": "M1-M8 with note."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle and legend name share of paying subscribers still active."
+        "evidence": "Metric named in subtitle and key."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column shows 428 to 584."
+        "evidence": "Count column printed."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Later periods blank in a triangle with Blank = future note."
+        "evidence": "Blank triangle noted as future."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One blue ramp (dark low to light high) with one legend; 77% in M2 and M3 rows match in colour."
+        "evidence": "One navy-to-light-blue key, light means high; same shade for same value throughout."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers and legend clearly name rows, columns and measure."
+        "evidence": "Headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend Subscribers still active matches title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 defined in footnote."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on muted slate-blue cells and dark text on bright light-blue cells, light text on near-black background are readable."
+        "evidence": "Light grey-blue headers on dark navy."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold white title on dark background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states month 3 rise from 62% to 77%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure and January to September 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so not applicable."
+        "evidence": "White on mid blue about 5.6:1; dark on light blue high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on navy are readable."
+        "evidence": "White title and grey-blue subtitle on dark navy."
       }
     },
     "neutral": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says by first-paid month; six cohort rows."
+        "evidence": "First-paid month rows."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "M1 to M8 columns with footnote defining M1."
+        "evidence": "M1-M8 defined."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle and legend name subscribers still active."
+        "evidence": "Metric named."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column printed per cohort."
+        "evidence": "Count column."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Unobserved cells blank in a triangle; note says Blank = future."
+        "evidence": "Blank triangle noted."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One blue ramp with single 0% to 100% legend across all cells."
+        "evidence": "One blue ramp over all cells."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row, column and legend labels are clear."
+        "evidence": "Headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend wording matches title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 defined in footnote."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark blue and dark on light blue cells legible; grey text on white fine."
+        "evidence": "Grey headers on white about 5.7:1."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold title above table."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states 62% to 77% rise at month 3."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure and January to September 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so not applicable."
+        "evidence": "White on royal blue; dark on periwinkle about 5.7:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and grey subtitle on white read well."
+        "evidence": "Black title and grey subtitle on white."
       }
     },
     "technical": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Subtitle says first-paid month; rows are monthly cohorts."
+        "evidence": "First-paid month rows."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "M1 to M8 columns defined as months after first payment."
+        "evidence": "M1-M8 defined in note."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle and legend name share of paying subscribers still active."
+        "evidence": "Metric named."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "Count column shows each cohort size."
+        "evidence": "Count column."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Unreached cells are blank, triangle visible, noted as future."
+        "evidence": "Blank triangle."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One navy-blue ramp and one legend for the entire table."
+        "evidence": "One navy ramp."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers and legend clearly name what they label."
+        "evidence": "Headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend Subscribers still active matches title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
+        "evidence": "Consistent wording."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "M1 defined in footnote."
+        "answer": "n/a",
+        "evidence": "No bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark navy and dark text on lighter steel-blue cells are legible."
+        "evidence": "Slate headers on off-white above 4.5:1."
       },
-      "header-present": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Bold title above the table."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the month 3 rise 62% to 77%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Subscribers still active."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure and January to September 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so not applicable."
+        "evidence": "White on navy/blue; dark on mid blue-grey about 4.6:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white are readable."
+        "evidence": "Dark title and slate subtitle on off-white."
       }
     }
   }

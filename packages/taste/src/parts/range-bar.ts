@@ -11,11 +11,17 @@ export const rangeBar = definePart({
     mark: choice(["bar", "box"], "bar"),
     edges: choice(["inset", "flush"], "inset"),
     fill: choice(["tint", "solid"], "tint"),
+    candle: choice(["none", "rising", "falling", "flat"], "none"),
     end: choice(["firm", "open"], "firm"),
     emphasis,
   },
   variants: emphases,
   settings: {
+    candle: {
+      color: "accent1",
+      weight: "{part.range-bar.candle.weight}",
+      flatWeight: "{part.range-bar.candle.flatWeight}",
+    },
     gap: "{part.range-bar.gap}",
     radius: "{part.range-bar.radius}",
     tints: {
@@ -26,8 +32,31 @@ export const rangeBar = definePart({
     behind: "background",
     fade: "{part.range-bar.fade.start}",
   },
-  build: ({ name, mark, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }, kit) => {
+  build: (
+    { name, mark, end, edges, fill, candle, emphasis },
+    { gap, radius, tints, behind, fade, candle: look },
+    kit,
+  ) => {
     if (mark === "box") return kit.part("bar", { name, emphasis })
+    if (candle !== "none") {
+      const lit = { kind: "solid" as const, color: { var: look.color } }
+      return markPart({
+        type: "shape",
+        name,
+        props: {
+          geometry: { kind: "rect" },
+          fills: candle === "rising" ? [] : [lit],
+          radius: 0,
+          sizing: { w: "fill", h: candle === "flat" ? "fixed" : "fill" },
+          ...(candle === "rising"
+            ? { strokes: [lit], stroke: { weight: look.weight, align: "inside", dash: "solid" } }
+            : {}),
+          ...(candle === "flat"
+            ? { box: { x: 0, y: 0, w: look.flatWeight, h: look.flatWeight, rotation: 0, flipH: false, flipV: false } }
+            : {}),
+        },
+      })
+    }
     return {
       type: "frame",
       name,

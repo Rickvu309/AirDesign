@@ -1,527 +1,527 @@
 {
   "block": "value-map",
-  "definition": "sha256:704e50ba2f000aebadfd7be06214ce946d5fed6c529bc0114f7996e170abae33",
-  "checklist": "sha256:2fdde737d22ee278937d0a5f34eef1d72a8000bb7e986ddb796506d447bbfcb7",
+  "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+  "checklist": "sha256:02a08f739eb9764431c12a617c38be1de45d7bf1c31d075eb24e7775ebe6469c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The headline locates the peak in South East England, and the strongest blue fill is on the southeast coast."
+        "evidence": "The headline names South East England as the peak, and its patch carries the strongest blue."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The subtitle describes the share of employees mainly working from home, and the key gives percentages."
+        "evidence": "The subtitle describes the percentage of employees mainly working from home."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "The key steps through five separate blue percentage ranges from 15.0–19.9% up to 35.0–40.0%, with a dashed swatch for missing data."
+        "evidence": "Five discrete ranges ascend from 15.0 to 19.9% up to 35.0 to 40.0%, with a separate missing marker."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The blue swatches darken in one direction as the percentage rises."
+        "answer": "n/a",
+        "evidence": "The key orders shades of one blue from low to high."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "The subtitle dates the mapped shares to 2025 alone."
+        "answer": "n/a",
+        "evidence": "The subtitle dates the map to 2025 alone."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold line above the subtitle reads ‘Working from home peaks in South East England’."
+        "evidence": "‘Working from home peaks in South East England’ sits above the map."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names the South East peak and that area carries the darkest, highest-band fill."
+        "evidence": "South East England alone is in the highest blue band, as the headline describes."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline from ‘Working’ through ‘England’ has eight words."
+        "evidence": "‘Working from home peaks in South East England’ is nine words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The opening ‘Working from home peaks’ gives the subject and finding before naming the region."
+        "evidence": "The first five words announce the working-from-home peak before giving the place."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies employees mainly working from home, United Kingdom regions, 2025 and percentages."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is a regional map of employee percentages."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle describe a work-location statistic."
+        "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline and slate-blue subtitle are set on white."
+        "evidence": "The dark headline and slate subtitle stand out on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each percentage range sits beside its matching square, and the dashed square is marked ‘No data’."
+        "evidence": "Each percentage range sits next to its own colour swatch, and ‘No data’ matches the dotted outline."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "‘Employees, %’ uses the same population and unit named in the subtitle."
+        "evidence": "‘Employees, %’ uses the same population and unit as the employee working-from-home subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The key heading, percentages and ‘No data’ all read left to right on level baselines."
+        "evidence": "Key heading and range labels read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The category labels are short percentage ranges and ‘No data’."
+        "answer": "n/a",
+        "evidence": "The key uses compact percentage ranges and ‘No data’."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels sit alongside square colour swatches on a region map."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The key ranges and ‘No data’ use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key spells out ‘Employees’ and ‘No data’ and uses the same percent sign as the subtitle."
+        "answer": "n/a",
+        "evidence": "The marks are geographic regions without bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text for all six key entries sits on white beside the swatches."
+        "evidence": "Dark labels and ranges contrast with white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies AirDesign’s simulated UK-region work-from-home example and credits ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The first source line begins immediately below the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The three source lines share a left margin aligned with the headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate attribution against white remains strongly legible."
       }
     },
     "consulting": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The title singles out South East England, whose coastal region is filled deep indigo."
+        "evidence": "The title names the South East peak, which the darkest region depicts along southern England."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The map shows employees mainly working from home as a percentage of employees."
+        "evidence": "The map key and subtitle present percentage shares of employees."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five labelled percentage bands run from pale periwinkle to deep indigo, followed by a dashed ‘No data’ entry."
+        "evidence": "Five stepped blue swatches carry ascending labelled ranges and an additional outlined no-data symbol."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The scale progresses from pale to deep blue as the bands rise."
+        "answer": "n/a",
+        "evidence": "The scale is a single sequential blue series."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "The chart gives regional employee percentages for the single year 2025."
+        "answer": "n/a",
+        "evidence": "Only 2025 is identified as the data period."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold top line names where working from home peaks."
+        "evidence": "A large bold South East finding titles the map."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "South East England is the headline’s peak and matches the 35.0–40.0% swatch."
+        "evidence": "The 35.0–40.0% darkest class appears in South East England, supporting the title."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "‘Working from home peaks in South East England’ is eight words."
+        "evidence": "The title is nine words long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title opens with working from home and immediately says it peaks."
+        "evidence": "‘Working from home peaks’ leads the title with the measure and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the employee measure, United Kingdom regions, the year 2025 and the percent unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The defined areas are geographic regions filled by survey percentage."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline and its subtitle concern employee work location."
+        "evidence": "The subtitle spells out employees mainly working from home, United Kingdom region, 2025 and %."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline lettering and a dark gray subtitle stand out against white."
+        "evidence": "The near-black headline and dark-grey subtitle are clear on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The right-hand key places one range next to each blue square and ‘No data’ beside the empty square."
+        "evidence": "Percentage text is aligned with swatches, and the dashed missing outline repeats on the map."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The legend’s ‘Employees’ and ‘%’ match the subtitle’s measure and unit."
+        "evidence": "The colour key uses the subtitle’s word ‘Employees’ and the same percent unit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The range text and the missing-data label are horizontal."
+        "evidence": "All key and exhibit labels run left to right."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All key entries are compact numeric ranges or the two-word missing-data label."
+        "answer": "n/a",
+        "evidence": "There are no very long category labels on the map or key."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The map key uses square swatches to identify area fills."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The ranges and ‘No data’ are set in sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels use ordinary percentages and the full phrase ‘No data’."
+        "answer": "n/a",
+        "evidence": "No horizontal bars are shown."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The percentage labels and ‘No data’ are dark navy against the white slide."
+        "evidence": "The key’s words and percentages are near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footnote names AirDesign’s simulated employee work-from-home regional example and identifies the boundary provider."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution follows directly below the map graphic."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "All three attribution lines are flush left under the exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey source and licence text contrast with white."
       }
     },
     "editorial": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The headline puts the peak in South East England, where the map’s deepest brown sits."
+        "evidence": "The title situates the peak in South East England, and the corresponding shape is darkest brown."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "Each brown area fill represents a percentage of employees mainly working from home."
+        "evidence": "The exhibit measures the percent of employees mainly working from home by region."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five distinct tan-to-brown swatches have ascending percentage ranges, with an outlined missing-data entry below."
+        "evidence": "Five labelled peach-to-brown ranges rise from 15.0–19.9% to 35.0–40.0%, plus a separate no-data entry."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The lowest band is pale tan and the highest is dark brown, with stepped shades between them."
+        "answer": "n/a",
+        "evidence": "A sequential warm ramp encodes increasing shares."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "The subtitle assigns all regional percentages to 2025."
+        "answer": "n/a",
+        "evidence": "The map displays the single reference year 2025."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold standalone headline above the map names the working-from-home peak."
+        "evidence": "The bold ‘Working from home peaks in South East England’ heads the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The deepest brown marks the southeast coast, matching the maximum named in the headline."
+        "evidence": "The deepest brown is on the South East region, matching the claim."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The single-line headline has eight words."
+        "evidence": "The title contains nine words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "‘Working from home peaks’ comes before the geographic qualifier."
+        "evidence": "The title leads with the work-from-home peak and immediately names its location."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The supporting line states employees mainly working from home by United Kingdom region, 2025, in percent."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows a UK region map and percentage key."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The statistical subject is employee work location."
+        "evidence": "The subtitle identifies measure, UK geography and the year 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black headline and dark brown-gray subtitle sit on pale cream."
+        "evidence": "Near-black and warm-grey header text contrast with cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each tan or brown square aligns with a percentage band, and the dashed square has its own ‘No data’ label."
+        "evidence": "The key places each numeric interval with its swatch and uses the map’s dotted no-data style."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Both the subtitle and key describe employees and use the percent sign."
+        "evidence": "The key’s ‘Employees, %’ takes its terms from the subtitle’s description of employees working from home."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The key text is level even though the swatches stack vertically."
+        "evidence": "The legend heading and its entries read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The key fits all five ranges and ‘No data’ on short, single lines."
+        "answer": "n/a",
+        "evidence": "The category labels are short ranges and ‘No data’."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels name swatches that correspond to filled geographic regions."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The key labels use a sans serif face, including in ‘No data’."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The chart labels are written as percentages and plain words."
+        "answer": "n/a",
+        "evidence": "There are no labelled horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black percentage text and ‘No data’ are visible against the light cream background."
+        "evidence": "Near-black key text stands out on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The three-line attribution identifies the simulated AirDesign dataset and the ONS boundary source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution comes just beneath the southern edge of the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source and both boundary credit lines begin at the same left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm-grey attribution text has strong contrast on cream."
       }
     },
     "midnight": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The headline names South East England as the peak, and the lightest blue highlights that area."
+        "evidence": "The headline names the South East peak and the corresponding region is in the brightest blue."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The subtitle and ‘Employees, %’ key identify a regional share of employees working mainly from home."
+        "evidence": "The mapped figures are employee percentages, as the subtitle and key say."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "The five numbered bins ascend from 15.0–19.9% to 35.0–40.0%, plus a dashed ‘No data’ symbol."
+        "evidence": "Five ordered ranges run through the key from 15.0–19.9% to 35.0–40.0%, followed by no data."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The blue ramp moves from dark at the low end to pale at the high end."
+        "answer": "n/a",
+        "evidence": "The blue shades progress from dark to light along one sequence."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "Only the 2025 shares are shown in the subtitle and key."
+        "answer": "n/a",
+        "evidence": "The subtitle names 2025 and no other data year."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bright bold line at upper left gives the finding in a standalone title."
+        "evidence": "A large white headline identifies the finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The lightest blue region along the southeast coast matches the highest band and the headline’s peak."
+        "evidence": "The South East uses the lightest, highest-value blue swatch, confirming the headline."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is eight words long."
+        "evidence": "The headline is nine words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title puts ‘Working from home peaks’ ahead of the location."
+        "evidence": "‘Working from home peaks’ puts the subject and result in the first five words."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the measure, United Kingdom regions, 2025 and the percent unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a UK map with survey data applied to regional areas."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible subject is working from home among employees."
+        "evidence": "The subtitle gives the employee work-from-home percentage, United Kingdom regions and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline lettering and light blue-gray subtitle lettering appear on deep navy."
+        "evidence": "White headline and light slate subtitle stand out on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The brightest square is paired with 35.0–40.0%, and the other squares likewise each have a range or a missing-data label."
+        "evidence": "The five range labels line up with their blue swatches, and the outlined no-data square repeats on the map."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key repeats the subtitle’s ‘Employees’ and percent unit."
+        "evidence": "‘Employees, %’ is consistent with the population and unit in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every legend range and the missing-data label reads horizontally."
+        "evidence": "The key text and all header lines read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The legend entries are short ranges and the two-word label ‘No data’."
+        "answer": "n/a",
+        "evidence": "No unusually long categorical names appear."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The key labels refer to square patches of colour for map regions."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All range labels and ‘No data’ are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key uses full words and the percentage symbol already used in the subtitle."
+        "answer": "n/a",
+        "evidence": "The marked areas are map regions, with no bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The key uses bright text on deep navy for both the numerical ranges and ‘No data’."
+        "evidence": "White legend labels stand out on the deep navy canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source distinguishes the AirDesign simulated employee shares by UK region from the ONS boundaries."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source starts immediately below the plotted shapes."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The three attribution lines each start at the left-hand headline margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate source and licence type contrasts with navy."
       }
     },
     "neutral": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "South East England is named as the peak and stands out in dark blue along the southern and eastern coast."
+        "evidence": "The headline identifies the South East peak and the region is shaded deepest blue."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The subtitle identifies a percentage of employees mainly working from home."
+        "evidence": "The percentages represent employees working mainly from home in each region."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "Five labelled steps ascend through the blue scale and a dashed square indicates ‘No data’."
+        "evidence": "The key gives five labelled increasing numeric bands plus a dashed no-data entry."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The bins form a single light-to-dark blue progression as the values rise."
+        "answer": "n/a",
+        "evidence": "The colours are a single light-to-dark blue ramp."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "The subtitle gives one reference year, 2025, and the key lists percentage levels."
+        "answer": "n/a",
+        "evidence": "The only reference year in the subtitle is 2025."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "‘Working from home peaks in South East England’ appears in bold over the map."
+        "evidence": "The bold title identifies the regional work-from-home finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The southeast coast uses the deepest fill for 35.0–40.0%, consistent with the headline."
+        "evidence": "The South East patch is in the top 35.0–40.0% band, as described by the title."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline contains eight words."
+        "evidence": "The headline fits in nine words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with the work-from-home finding before giving the place name."
+        "evidence": "The opening ‘Working from home peaks’ establishes the finding before its geographic detail."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle supplies the employee percentage measure, UK regional coverage and 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure shows statistical data by geographic region."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart’s reporting subject is employee work location."
+        "evidence": "The subtitle identifies what was measured, where and in 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black headline and dark gray subtitle sit against white."
+        "evidence": "Dark heading and subtitle stand out on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each of the five blue squares is paired with one percentage range, and the dashed square says ‘No data’."
+        "evidence": "Each interval is aligned with its swatch, and the no-data text labels the dashed symbol."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key names employees and percent, matching the terms in the subtitle."
+        "evidence": "The legend uses the same employees and percentage terminology as the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The swatch labels and key heading are written in horizontal lines."
+        "evidence": "All key lettering is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The legend contains five terse numeric ranges and a short missing-data label."
+        "answer": "n/a",
+        "evidence": "The only key categories are brief percentage intervals and a short no-data label."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit is a filled map with a square-swatch key."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels next to the swatches are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The label text uses ‘Employees’, percentages and ‘No data’."
+        "answer": "n/a",
+        "evidence": "The exhibit is a geographic map without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "All range text and the missing-data entry are near-black on white."
+        "evidence": "Black legend lettering contrasts with the white canvas."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names a simulated AirDesign UK regional work-from-home example and the ONS boundary source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution block sits directly under the map."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source and boundary attribution lines share one left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark-grey attribution stands out on white."
       }
     },
     "technical": {
       "value-map-place": {
         "answer": "yes",
-        "evidence": "The headline calls out South East England, where the dark navy high band appears on the map."
+        "evidence": "The title identifies a regional peak and the South East area takes the deepest blue."
       },
       "value-map-rate": {
         "answer": "yes",
-        "evidence": "The key uses percentages and the subtitle defines them as employees mainly working from home."
+        "evidence": "The subtitle and key describe a percent of employees, a share."
       },
       "value-map-bands": {
         "answer": "yes",
-        "evidence": "The key shows five ordered blue-gray to navy percentage bins and an outlined missing-data category."
+        "evidence": "Five swatches have separate, ordered ranges between 15.0 and 40.0%, with no data separated."
       },
       "value-map-midpoint": {
-        "answer": "yes",
-        "evidence": "The key darkens from pale blue-gray to navy in a single sequence."
+        "answer": "n/a",
+        "evidence": "A continuous direction of darkening across five discrete blues indicates a sequential scale."
       },
       "value-map-one-period-change": {
-        "answer": "yes",
-        "evidence": "The chart identifies a 2025 snapshot of employee percentages."
+        "answer": "n/a",
+        "evidence": "The map shows a single 2025 snapshot."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline above the map names the peak in working from home."
+        "evidence": "The bold line above the subtitle plainly identifies the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The South East area matches the darkest, highest bin, supporting the headline’s peak."
+        "evidence": "Only the South East region carries the darkest class, as the title says."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The title has eight words, ending with ‘South East England’."
+        "evidence": "The headline contains nine words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with ‘Working from home peaks’ and then says where."
+        "evidence": "The opening five words give the measure and peak, with the region immediately following."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the percentage mainly working from home among employees, United Kingdom regions and 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a regional statistical map with a percentage legend."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline refers to working from home and the unit is a share of employees."
+        "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline and dark blue-gray subtitle sit on a very pale cool background."
+        "evidence": "Navy and slate headers are distinct on light blue-grey."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each number range sits immediately right of its corresponding square, with a separate dashed square for missing data."
+        "evidence": "The key’s text sits with each colour patch or dotted symbol, identifying its target."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The map key’s ‘Employees, %’ repeats the subtitle’s population and unit."
+        "evidence": "The key’s ‘Employees, %’ matches the population and unit stated under the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The heading and every range in the key read horizontally."
+        "evidence": "Headers and key labels read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Numeric bands and ‘No data’ all fit comfortably on one line each."
+        "answer": "n/a",
+        "evidence": "No very long category labels are used."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The displayed categories sit alongside square swatches for map fills."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The legend entries are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key uses full words and the same percent symbol as the subtitle."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The navy legend values and missing-data label sit on a pale blue-gray field."
+        "evidence": "Dark navy legend type stands out against pale blue-grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names AirDesign’s simulated UK-region working-from-home dataset and ONS boundary licensing."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source begins just below the map and continues with boundary credits."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The three credit lines are left-aligned to the same margin as the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate attribution lettering contrasts with the light blue-grey background."
       }
     }
   }

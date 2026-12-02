@@ -1,8 +1,9 @@
 import { BlockPropertyError, filled, list, type Property, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
+import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { sourceProperty } from "./source-line.js"
 import { groupChart, groupTicks } from "./group-plot.js"
 
 const rules = counts({ fewest: 2, most: 60, labelled: 4, fields: 4 })
@@ -54,19 +55,14 @@ function candle([date, prices]: Session, x: number, kit: Kit): Child[] {
   return [
     ...(high > top ? [shadow("High", top, high, "end")] : []),
     ...(low < bottom ? [shadow("Low", low, bottom, "start")] : []),
-    open === close
-      ? kit.part("reference-line", { name: `Flat: ${date}`, emphasis: "emphasised" }, { plot: { x, y: open } })
-      : close > open
-        ? kit.part(
-            "highlight",
-            { name: `Candle: ${date}`, look: "ring", round: "none" },
-            { plot: { x, y: [bottom, top] } },
-          )
-        : kit.part(
-            "bar",
-            { name: `Candle: ${date}` },
-            { sizing: { w: "fill", h: "fill" }, plot: { x, y: [bottom, top] } },
-          ),
+    kit.part(
+      "range-bar",
+      {
+        name: `${open === close ? "Flat" : "Candle"}: ${date}`,
+        candle: open === close ? "flat" : close > open ? "rising" : "falling",
+      },
+      { plot: { x, y: open === close ? open : [bottom, top] } },
+    ),
   ]
 }
 
@@ -83,7 +79,7 @@ export const candlestick = defineBlock({
     subtitle: text("Northbank Grid share price, New York market, June 2025, US dollars", subtitleMeaning),
     cadence: filled("Daily, 2–27 June 2025", "the trading cadence and displayed date range"),
     currency: filled("$", "a currency prefix, such as $ or US$"),
-    sourceLine: text("Illustrative prices for an invented instrument."),
+    source: sourceProperty,
     gapNote: text(""),
     sessions: list(
       session,
@@ -112,10 +108,11 @@ export const candlestick = defineBlock({
       `2 to 60 trading sessions, each ${session.type}. ${advice}`,
     ),
   },
+  renamed: { sourceLine: "source" },
   variants: [],
   forms: ["regular", "compact"],
   advice,
-  build: ({ title, subtitle, cadence, currency, sourceLine, gapNote, sessions }, kit, form) => {
+  build: ({ title, subtitle, cadence, currency, source, gapNote, sessions }, kit, form) => {
     if (sessions.length < rules.fewest) throw new BlockPropertyError("sessions", "Give at least two trading periods.")
     const opens = sessions.flatMap(([date, prices], at) => {
       const time = Date.parse(date)
@@ -151,7 +148,6 @@ export const candlestick = defineBlock({
       "Hollow: closed above open. Filled: closed below open.",
       ...(sessions.some(([, row]) => row !== null && row[0] === row.at(-1)) ? ["Flat: open and close matched."] : []),
       gapNote,
-      sourceLine,
     ]
       .filter(Boolean)
       .join(" ")
@@ -168,31 +164,44 @@ export const candlestick = defineBlock({
         },
       },
       children: [
-        ...valueTicks(prices, kit),
-        kit.part("reference-line", { name: "Baseline" }, { plot: { y: ticks.low } }),
+        kit.part("value-axis", {
+          name: "Price",
+          ticks: prices.at.map((at, i) => ({ at, text: prices.printed[i]! })),
+          gridlines: "nonzero",
+          emphasis: "muted",
+        }),
         ...sessions.flatMap((row, x) => candle(row, x, kit)),
-        ...sessions.flatMap(([date], x) =>
-          labelled.has(x)
-            ? [
-                kit.part(
-                  "label",
-                  {
-                    name: `Session: ${date}`,
-                    text: slideDate.format(new Date(date)),
-                    size: "caption",
-                    side: "below",
-                    fit: "hug",
-                  },
-                  { plot: { x, y: ticks.low } },
-                ),
-              ]
-            : [],
+        kit.part(
+          "time-axis",
+          { name: "Trading sessions", mode: "plot" },
+          {
+            children: [
+              kit.part("reference-line", { name: "Baseline" }, { plot: { y: ticks.low } }),
+              ...sessions.flatMap(([date], x) =>
+                labelled.has(x)
+                  ? [
+                      kit.part(
+                        "label",
+                        {
+                          name: `Session: ${date}`,
+                          text: slideDate.format(new Date(date)),
+                          size: "caption",
+                          side: "below",
+                          fit: "hug",
+                        },
+                        { plot: { x, y: ticks.low } },
+                      ),
+                    ]
+                  : [],
+              ),
+            ],
+          },
         ),
       ],
     }
     return groupChart(
       "Candlestick",
-      { title, subtitle },
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Trading periods",

@@ -12,8 +12,8 @@ const forms = ["regular", "compact"] as const
 type Form = (typeof forms)[number]
 
 const dials = {
-  regular: { w: "{sizing.gauge}", h: "{sizing.gauge.h}", value: "regular" },
-  compact: { w: "{sizing.gauge.small}", h: "{sizing.gauge.small.h}", value: "small" },
+  regular: { w: "{sizing.gauge}", h: "{sizing.gauge.h}", value: "dial" },
+  compact: { w: "{sizing.gauge.small}", h: "{sizing.gauge.small.h}", value: "compact dial" },
 } as const
 
 const notes = { above: "Above range", below: "Below range" } as const
@@ -109,7 +109,7 @@ export const gauge = defineBlock({
     const dial = dials[form]
     const hole = kit.number("{layout.region.gauge.holeShare}")
     const marks: readonly Child[] = [
-      kit.part("slice", { name: "Track", turn: "half", hole, shade: "lightest" }),
+      kit.part("track", { name: "Track", shape: "dial", hole }),
       ...(filled === 0
         ? []
         : [kit.part("slice", { name: "Fill", turn: "half", to: filled, hole, emphasis: "emphasised" })]),
@@ -130,15 +130,15 @@ export const gauge = defineBlock({
       },
       children: [
         kit.part(
-          "big-number",
-          { name: "Value", text: value === null ? unknown : said(value), size: dial.value },
+          "value-label",
+          { name: "Value", text: value === null ? unknown : said(value), treatment: dial.value },
           { sizing: { w: "hug", h: "hug" } },
         ),
-        kit.part("label", {
+        kit.part("threshold-label", {
           name: "Comparison",
+          side: "none",
+          treatment: "key",
           text: `${targetName} ${said(target!)}`,
-          size: "caption",
-          fit: "hug",
         }),
       ],
     }

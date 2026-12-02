@@ -49,7 +49,28 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     ],
     caption: "Three Forks · NASA/JPL-Caltech/MSSS",
   },
-  "calendar-heat-map": pairedCalendarSample,
+  "bubble-map": { source: "AirDesign worked example: UK parcel hub throughput, 2025 (simulated)" },
+  "calendar-heat-map": {
+    ...pairedCalendarSample,
+    source: "AirDesign simulation: Riverside bike rental counts, 2024–2025",
+  },
+  candlestick: { source: "AirDesign worked example: Northbank Grid daily OHLC prices, June 2025 (simulated)" },
+  "financial-table": { source: "AirDesign worked example: Northwind Tools income statement (simulated)" },
+  "forest-plot": {
+    source: "AirDesign worked example: Northlake relapse hazard ratios and pooled analysis (simulated)",
+  },
+  gauge: {
+    title: "Recycling reached 48.2%, 2.7 points short of target",
+    subtitle: "Household waste recycling rate, Buckinghamshire, year to June 2025",
+    value: 48.2,
+    target: 50.9,
+  },
+  "heat-map": { source: "AirDesign worked example: flu vaccine uptake by English region and age (simulated)" },
+  "ranked-list": { source: "AirDesign worked example: European store sales by city, FY26 (simulated)" },
+  "share-box": { title: "We serve a quarter of the $20M addressable market" },
+  "sparkline-table": { source: "AirDesign simulation: contact centre service levels, Nov 2024–Oct 2025" },
+  table: { source: "AirDesign worked example: FY26 revenue and growth by segment (simulated)" },
+  "value-map": { source: "AirDesign worked example: employees working from home by UK region (simulated)" },
   "document-excerpt": { picture: samplePictures["constitution-senate-manual-p569.png"] },
   "figure-panels": {
     panels: [
@@ -221,6 +242,13 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
 }
 
 const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "kpi/row": {
+    figures: [
+      { value: "41%", label: "Nordics gross margin", reference: "+6 pts vs plan" },
+      { value: "$18M", label: "Nordics quarterly revenue", reference: "+$2M vs plan" },
+      { value: "92%", label: "Nordics renewal rate", reference: "−3 pts vs plan" },
+    ],
+  },
   "list/number": {
     heading: "Top complaints by share of customer interviews",
     items: [
@@ -240,7 +268,8 @@ const variantProperties: Readonly<Record<string, string>> = {
   principles: "marker",
   takeaways: "marker",
 }
-const variantPropertyOf = (block: string) => variantProperties[block] ?? "variant"
+const variantPropertyOf = (block: string, variant?: string) =>
+  block === "kpi" && variant === "row" ? "variant" : (variantProperties[block] ?? "variant")
 const namedDefaultSamples: Readonly<Record<string, string>> = { list: "bullet" }
 
 export function defaultVariantOf(block: string): string | undefined {
@@ -259,7 +288,7 @@ export const variantsOf = (block: string): readonly string[] => {
 export function sampleOf(block: string, variant?: string): Readonly<Record<string, unknown>> {
   const sample = samples[block] ?? {}
   if (variant === undefined || variant === defaultVariantOf(block)) return sample
-  const property = variantPropertyOf(block)
+  const property = variantPropertyOf(block, variant)
   if (!variantsOf(block).includes(variant) || definitions.get(block)?.props[property] === undefined)
     throw new Error(`${block}: no sample selector for variant ${variant}`)
   return { ...sample, ...variantSamples[`${block}/${variant}`], [property]: variant }

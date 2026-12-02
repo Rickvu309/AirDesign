@@ -14,7 +14,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { commitFolder, judgingCommit, restamped } from "./judge-blocks.mjs"
+import { commitFolder, judgingCommit, restamped, sheetsFor } from "./judge-blocks.mjs"
 import { judgeText } from "./judge-sheet.mjs"
 
 const roots = []
@@ -142,6 +142,16 @@ const sheets = [
   },
   { ...qualifying, rules: [{ id: "callout.rule", rule: "Does it qualify the chart?" }] },
 ]
+const variants = [sheets[0], { ...sheets[0], variant: "row" }]
+const choices = {
+  names: ["kpi", "callout-box"],
+  sheetsOf: (name) => (name === "kpi" ? variants : [sheets[1]]),
+  sheetOf: (name, variant) => variants.find((sheet) => sheet.block === name && sheet.variant === variant),
+}
+assert.deepEqual(sheetsFor({ ...choices, selectors: ["callout-box", "kpi--row"] }), [sheets[1], variants[1]])
+assert.deepEqual(sheetsFor({ ...choices, selectors: ["kpi", "kpi--row"] }), variants)
+assert.deepEqual(sheetsFor({ ...choices, selectors: ["kpi"], variant: "row" }), [variants[1]])
+
 const judgeIntro = judgeText(sheets).split("## What to do")[0]
 assert.match(judgeIntro, /kpi.*Answer all 3 rules for each of its 2 images: 3 x 2 answers/)
 assert.match(judgeIntro, /callout-box.*Answer all 1 rule for each of its 1 image: 1 x 1 answers/)

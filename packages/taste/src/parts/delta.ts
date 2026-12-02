@@ -1,5 +1,6 @@
 import { choice, emphasis, emphases, magnitude, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { textLayer } from "./text-layer.js"
 
 export const directions = ["up", "down", "flat"] as const
 
@@ -19,14 +20,17 @@ export const delta = definePart({
     better: choice(["up", "down"], "up"),
     mark: choice(["arrow", "sign"], "arrow"),
     size: choice(["regular", "small"], "regular"),
+    comparison: text("", "a complete signed comparison with its reference, written as one caption"),
     emphasis,
   },
   variants: emphases,
   settings: {
+    comparison: { style: "body2", color: { var: "text2" } },
     styles: { regular: "body", small: "label" },
     inks: { good: "{part.delta.good}", bad: "{part.delta.bad}", neutral: "{part.delta.neutral}" },
   },
-  build: ({ name, value, direction, better, mark, size, emphasis }, { styles, inks }) => {
+  build: ({ name, value, direction, better, mark, size, comparison, emphasis }, { styles, inks, comparison: look }) => {
+    if (comparison !== "") return textLayer({ name, text: comparison, emphasis }, look)
     const chars = `${marks[mark][direction]}${value}`
     const meaning = direction === "flat" || emphasis === "muted" ? "neutral" : direction === better ? "good" : "bad"
     return {

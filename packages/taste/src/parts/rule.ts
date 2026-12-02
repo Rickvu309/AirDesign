@@ -7,12 +7,13 @@ export const rule = definePart({
   tier: "simple",
   props: {
     name: text("Rule"),
-    treatment: choice(["boundary", "table-heading"], "boundary"),
+    treatment: choice(["boundary", "table-heading", "table total"], "boundary"),
     side: choice(["top", "bottom"], "top"),
     emphasis,
   },
   variants: emphases,
   settings: {
+    total: { weight: "{part.rule.total.weight}", color: { var: "text" } },
     weight: {
       default: "{part.rule.weight.default}",
       emphasised: "{part.rule.weight.emphasised}",
@@ -21,8 +22,24 @@ export const rule = definePart({
     colors: { default: "text", emphasised: "accent1", muted: "text2" },
     faded: "{part.rule.faded}",
   },
-  build: ({ name, emphasis, side, treatment }, { weight, colors, faded }, content, kit) =>
-    treatment === "table-heading"
+  build: ({ name, emphasis, side, treatment }, { weight, colors, faded, total }, content, kit) => {
+    if (treatment === "table total") {
+      return {
+        type: "frame",
+        name,
+        props: {
+          strokes: [{ kind: "solid", color: total.color }],
+          stroke: {
+            weight: total.weight,
+            align: "inside",
+            dash: "solid",
+            sides: { t: total.weight },
+          },
+        },
+        children: content,
+      }
+    }
+    return treatment === "table-heading"
       ? kit.part("header-row", { name, side, emphasis }, { children: content })
       : {
           type: "frame",
@@ -43,5 +60,6 @@ export const rule = definePart({
             },
           },
           children: content,
-        },
+        }
+  },
 })

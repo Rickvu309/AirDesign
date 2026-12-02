@@ -1,6 +1,7 @@
 {
-  "part.point.size": "{sizing.dot}",
-  "part.point.ring": "{stroke.regular}",
+  "part.point.diamond": "{part.milestone.large}",
   "part.point.edge": "{stroke.thin}",
-  "part.point.muted": "{color.series.muted}"
+  "part.point.muted": "{color.series.muted}",
+  "part.point.ring": "{stroke.regular}",
+  "part.point.size": "{sizing.dot}"
 }

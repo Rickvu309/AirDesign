@@ -1,431 +1,455 @@
 {
   "block": "kpi-dashboard",
-  "definition": "sha256:f63f66ba89a3f6969b55f814b28662dab5d82f6d507a883cd71a25a27f6b2586",
-  "checklist": "sha256:7cccb8d26a334b19667b424ffc1e96344de2eade9789f754c9f65780595bcfb1",
+  "definition": "sha256:f24f3c64ea9bef80e3694eeaf0c3421b35f129ef9cb2e84a87b959774e410721",
+  "checklist": "sha256:0177aabf2e6e9ac60607b6605064b3d15babef7c4920f642f25cc1200575077c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "Each tile stacks the name, current value, target difference and blue line chart in the same positions."
+        "evidence": "All six cards put the name above a large value, target comparison and blue sparkline in that order."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "Six equal rectangles align in three columns and two rows with uniform gaps."
+        "evidence": "The pale cards form a three-by-two grid with aligned edges and equal gaps."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "Every card has one 'vs target' difference, and the grey line plots that same target."
+        "evidence": "Each card has one ‘vs target’ comparison and a horizontal reference for that same target."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "Large dark values such as 87.1% and 214 read before the thin trend lines at the tile bases."
+        "evidence": "Large figures such as 87.1% lead visually above the thin histories."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "Red differences and amber exclamation marks appear only on first-visit fixes and overdue repairs."
+        "evidence": "Red differences and amber exclamations appear only on first-visit fixes and overdue repairs."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The footer repeats the exclamation mark and names it 'Misses its target'."
+        "evidence": "The exclamation on both flagged cards is defined as ‘Misses its target’ immediately below."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "The flagged first-visit repair rate leads at top left, alongside overdue repairs and repair duration."
+        "evidence": "First-visit repair success leads at top left, beside backlog and duration for the same repair operation."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "One footer gives Oct 2025 as the reporting period and 7 Nov 2025 as the data date."
+        "evidence": "The note specifies October 2025 and an as-of date of 7 November 2025."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "There are three tiles on each of two rows, six in total."
+        "evidence": "The dashboard contains six cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 'Average time to finish a repair' heading sits inside the tile with 8.5 days, its difference and its trend."
+        "evidence": "Tile names sit above their own figures and ‘vs target’ directly qualifies each difference."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The difference labels use 'target', the same word used in both the status key and the caption for the grey line."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The tile headings, comparison labels and shared chart caption all read left to right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full heading 'Calls answered within two minutes' fits on one line and retains its time threshold."
+        "evidence": "The words ‘vs target’, ‘Misses its target’ and ‘the target in grey’ name the same threshold."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The six charts use lines and endpoint dots, so there are no horizontal bar labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The measure headings above the charts are sans serif, including the emergency response heading."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The metric names use ordinary words, and 'pts' appears beside differences from percentage figures."
+        "answer": "n/a",
+        "evidence": "The tiles use sparklines and thin reference rules without horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The red deltas measure 4.57:1 on the pale tiles, the muted comparisons 5.75:1 and the footer note 6.37:1."
+        "evidence": "Dark text contrasts with pale cards. The red target deltas are prominent bold text."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Card titles identify trends directly. The small separate key explains the alert, and the note identifies the target."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The dashboard uses unstacked sparklines and target rules."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The status key sits directly on the white slide below the grid."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The exclamation glyph matches both marked tiles, and straight target rules differ from dotted-end trends."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key wording contrasts with white and the white glyph with its dark amber disc."
       }
     },
     "consulting": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "All six cards repeat the top-left heading, large serif figure, target difference and blue sparkline below."
+        "evidence": "Each card repeats top name, large current figure, ‘vs target’ delta, then a sparkline and reference rule."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "The tile edges line up across both rows and all three columns, with even gutters in both directions."
+        "evidence": "Three equal columns and two equal rows share the same gutters."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "Each of the six figures is followed by a single 'vs target' comparison, also shown as the grey reference line."
+        "evidence": "Every figure has a single target comparison, shown as a signed gap and a reference line."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "The dark serif numerals are larger than the other text and sit above thin blue history lines."
+        "evidence": "The serif numbers are much larger than the thin blue trend traces."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "Only the 87.1% and 214 cards use red differences and exclamation badges, and the other four have grey differences."
+        "evidence": "The first two cards alone use the red delta and amber exclamation treatment."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The exclamation marks beside the two figures match the mark beside 'Misses its target' below the tiles."
+        "evidence": "The below-grid key spells out that the repeated exclamation means the tile misses its target."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "First-visit fixes occupy the top-left position, with the overdue count and average repair time beside them."
+        "evidence": "The top row groups first-visit repair performance, overdue work and completion time, with first-visit success leading."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "The shared note says the figures are for Oct 2025 and are current as of 7 Nov 2025."
+        "evidence": "The line below the grid says Oct 2025 and gives 7 Nov 2025 as the data date."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "The grid contains six KPI cards."
+        "evidence": "There are six tiles in two rows of three."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Repairs open past their due date' heads the same card as the count of 214 and its trend."
+        "evidence": "Each title names the underlying figure, and each target delta sits within that tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The tile labels say 'vs target' and the footer refers to the grey benchmark as the 'target'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The titles, deltas and note under the charts are all set on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even 'Repairs open past their due date' fits in its tile as a full, readable heading."
+        "evidence": "The comparison label and key both call the reference a target."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Each chart is a sparkline with a grey reference line, so there are no horizontal bars or adjacent category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The chart headings, including 'Tenants satisfied with their repair', are set in sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The cards spell out the measures and use 'pts' only as a unit on percentage differences."
+        "answer": "n/a",
+        "evidence": "The dashboard uses line trends and horizontal references without bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The red differences measure 4.53:1 against the light grey tiles, with grey comparisons at 5.11:1 and the caption at 5.83:1."
+        "evidence": "Tile titles and comparison labels are dark on pale grey. Red alert numerals use a prominent bold weight."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No separate series list duplicates tile headings. The alert symbol and target reference are explained below."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No tile contains a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The exclamation and text sit in open white space below the cards."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The icon matches by its exclamation, and the target can be found as the straight line without an endpoint dot."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key’s dark words are distinct on white, with the white glyph on dark amber."
       }
     },
     "editorial": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "The six beige tiles all place a heading above a serif figure, a comparison line and a rust-colored sparkline."
+        "evidence": "Every cream card repeats a bold name, serif figure, signed comparison and rust trend in matching positions."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "The beige cards form two straight rows of three equal-width tiles with matching gutters."
+        "evidence": "The six cards occupy an aligned three-column, two-row grid with uniform gutters."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "Each KPI supplies one difference versus its target, and the footer identifies the grey line as that target."
+        "evidence": "Each tile references one target, shown in text and by that target’s flat line."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "The large near-black figures, including 8.5 days and 99.2%, carry more visual weight than the slim rust lines."
+        "evidence": "The large dark serif figures lead above short, thin histories."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "The first two cards alone have red differences and gold exclamation marks, while rust is used consistently for the trend series."
+        "evidence": "Only first-visit fixes and overdue repairs have a red delta and an amber status mark."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The key below the grid labels the same exclamation mark seen in two tiles 'Misses its target'."
+        "evidence": "The amber exclamation appears again in the key next to ‘Misses its target’."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "The first-visit repair result leads the top row, which continues with overdue repairs and time to finish a repair."
+        "evidence": "The leading tile is first-visit repair success, with the two repair timeliness indicators next to it."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "The single footer note states 'Figures for Oct 2025, as of 7 Nov 2025'."
+        "evidence": "The footer specifies figures for October 2025 as of 7 November 2025."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "Six beige tiles make up the dashboard."
+        "evidence": "Six visible cards stay within the 12-tile limit."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each heading is enclosed with its own numbers and chart, as with 'Emergencies made safe in a day' and 99.2%."
+        "evidence": "The titles and signed changes are clearly attached to their own numbers by card boundaries and position."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Target' is used consistently in the comparison labels, the status key and the note explaining the grey line."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The measure headings and the text accompanying the rust sparklines are horizontal throughout."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Tenants satisfied with their repair' fits on one line with the full measure intact."
+        "evidence": "The status key and comparisons consistently call the threshold a target."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The histories are rust-colored line charts, with no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels such as 'Average time to finish a repair' are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The measure headings spell out the terms, and 'pts' is used in the context of differences from percentages."
+        "answer": "n/a",
+        "evidence": "The horizontal reference is a target rule, and the series is a line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Red difference text measures 4.61:1 on beige, the muted tile text 5.21:1 and the note on the slide background 5.98:1."
+        "evidence": "Near-black and warm-grey labels contrast with the pale beige cards. Alerts use bold red lettering."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Tile names label their trends in place. Only the alert and reference line get a shared explanation."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The tiles contain no stacked marks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The symbol key rests on the cream canvas with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The exclamation glyph repeats in the cards and key, and the flat target rule differs geometrically from the trend."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark key label stands out on cream, and the white exclamation stands out on amber."
       }
     },
     "midnight": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "Every dark tile puts the white name and figure above the comparison, with a light-blue line chart at the bottom."
+        "evidence": "All six tiles repeat white name and figure, signed gap and a bottom blue trend with grey reference."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "The six navy rectangles have aligned edges in two rows and three columns, with equal spacing."
+        "evidence": "The dark tiles align in three equal columns and two rows, separated by consistent gutters."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "All six comparisons say 'vs target', and the footer explains that the grey reference in each chart is the target."
+        "evidence": "Each of the six signed deltas explicitly says ‘vs target’, with one target rule per trend."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "Large white values stand out over the narrow blue history lines in every tile."
+        "evidence": "The large white current value dominates its sparkline in each tile."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "Yellow exclamation badges and pink-red deltas are confined to first-visit fixes and overdue repairs."
+        "evidence": "Only the two misses carry pink-red deltas and yellow exclamations."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The exclamation symbol in the flagged tiles is repeated beside 'Misses its target' under the grid."
+        "evidence": "The dark exclamation glyph is repeated in the key and explained with words."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "The first-visit repair rate occupies the first slot, directly beside the other measures of repair delivery."
+        "evidence": "First-visit fixes occupy the lead position, with overdue repairs and repair completion time adjacent."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "Below the dark tile grid, a single note identifies Oct 2025 and the 7 Nov 2025 data date."
+        "evidence": "The note gives Oct 2025 figures as of 7 Nov 2025."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "Two rows of three tiles give six KPIs."
+        "evidence": "The grid shows six tiles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white 'Calls answered within two minutes' heading is directly above 83.6% and its sparkline in the same tile."
+        "evidence": "Each tile’s white heading gives its current value a clear name, and the target deltas sit right below them."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The grey-line caption uses 'target', matching the comparison text within each card."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The chart headings and footer read horizontally across the navy surfaces."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The single-line 'Average time to finish a repair' heading keeps its complete description."
+        "evidence": "The tile comparison, alert text and target-line note all use ‘target’."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The histories are shown as light-blue lines, so there are no category labels beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white measure labels, including 'Repairs fixed on the first visit', use sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headings use full words, and '+3.6 pts' and the other point differences sit below percentage values."
+        "answer": "n/a",
+        "evidence": "The graphic uses line histories and reference rules."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Red text measures 4.70:1 against the dark cards, muted comparisons 6.31:1 and the shared caption 7.35:1."
+        "evidence": "White names and light-slate comparisons stand out on dark tiles. Misses use bold bright red."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Trends are named in their cards and the footer explains the two shared symbols or styles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Nothing is drawn as stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The gold status key sits on the plain navy canvas below the tile edges."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Exclamation shape matches the key, and each flat rule is distinguishable from its changing blue line with a dot."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White status wording and light slate note contrast with navy, and the exclamation is dark on yellow."
       }
     },
     "neutral": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "Each card repeats a dark heading, bold current figure, target difference and blue line chart in that order."
+        "evidence": "Six tiles repeat name, bold current figure, comparison and trend in that order."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "The light grey tiles share the same dimensions and align across three columns separated by even whitespace."
+        "evidence": "The side and row edges line up across a three-by-two arrangement with equal gaps."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "All six cards show exactly one named comparison, the target, with both a numeric difference and the corresponding grey reference."
+        "evidence": "Every tile gives one signed difference versus its target and one line for that same target."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "The heavy black figures have stronger visual emphasis than the shallow blue trend plots beneath them."
+        "evidence": "Figures such as 8.5 days and 83.6% are much larger than the sparkline strokes."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "The only red deltas and amber marks belong to the two cards flagged for missing target."
+        "evidence": "Only first-visit repairs and overdue repairs have red comparison numbers and alert icons."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The footer key identifies the exclamation mark as 'Misses its target'."
+        "evidence": "The footer defines the exclamation as ‘Misses its target’."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "The first-visit fix rate is at top left, with the overdue-repair count and average completion time in the same row."
+        "evidence": "First-visit success heads the grid, and backlog and repair completion time share its row."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "One line under the chart grid states that the figures are for Oct 2025 as of 7 Nov 2025."
+        "evidence": "A single note dates the figures for Oct 2025 as of 7 Nov 2025."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "The dashboard has six tiles, arranged three across."
+        "evidence": "There are six KPI cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Repairs fixed on the first visit' is placed above 87.1% and its history within the upper-left tile."
+        "evidence": "Every metric title is grouped with its own bold figure and target comparison."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The term 'target' appears in the deltas, the status key and the note defining the grey reference."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All six headings and the chart note are horizontal, with no rotated text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The heading 'Emergencies made safe in a day' fits unbroken and keeps the one-day criterion."
+        "evidence": "The figure annotations and below-grid explanation use the same word ‘target’."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The neutral slide uses blue sparklines and has no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The measure names above each chart are set in sans serif, including the calls measure."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All six measure names are written out, with 'pts' used in the familiar context of percentage differences."
+        "answer": "n/a",
+        "evidence": "The charts are line histories without horizontal bar marks."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The red deltas measure 4.61:1 on the light grey tiles, the muted deltas 5.41:1 and the footer note 5.96:1."
+        "evidence": "Black titles and dark-grey labels are distinct on pale grey, and the red differences are set in bold."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The cards identify their own trends. The only shared key explains the alert and the note describes the target rule."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There are no stack segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The exclamation symbol and words have no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The repeated exclamation and distinct straight horizontal reference line supply cues besides hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key words contrast with white and the exclamation is white on dark amber."
       }
     },
     "technical": {
       "dash-one-anatomy": {
         "answer": "yes",
-        "evidence": "The six tiles repeat the left-aligned name, bold figure, comparison text and dark-blue history line in the same positions."
+        "evidence": "Each tile uses the same arrangement for the metric name, large number, signed gap and blue sparkline."
       },
       "dash-one-grid": {
         "answer": "yes",
-        "evidence": "The tiles match in size and line up in two rows of three with consistent gutters."
+        "evidence": "The panels align in two rows of three, with consistent horizontal and vertical spacing."
       },
       "dash-comparison-count": {
         "answer": "yes",
-        "evidence": "Each tile reports one delta 'vs target' and includes the grey line for that same target."
+        "evidence": "All six gap labels identify the target as the sole comparison, repeated by the horizontal references."
       },
       "dash-current-first": {
         "answer": "yes",
-        "evidence": "Bold figures such as 214 and 8.5 days are the dominant text in their tiles, sitting above thin history lines."
+        "evidence": "Bold figures lead above the much thinner histories."
       },
       "dash-exceptions-only": {
         "answer": "yes",
-        "evidence": "Only the two target misses in the upper-left and upper-middle cards are marked with red deltas and amber badges."
+        "evidence": "Red deltas and the alert glyph appear only on the two missed targets at the upper left and centre."
       },
       "dash-status-symbol": {
         "answer": "yes",
-        "evidence": "The exclamation marks next to 87.1% and 214 match the one in the 'Misses its target' key."
+        "evidence": "The exclamation glyph has the readable ‘Misses its target’ explanation in the footer."
       },
       "dash-priority-order": {
         "answer": "yes",
-        "evidence": "First-visit fixes lead at top left, followed by the closely related overdue repair and completion-time measures."
+        "evidence": "First-visit repair success leads, beside the two other immediate repair operations measures."
       },
       "dash-period": {
         "answer": "yes",
-        "evidence": "The single caption beneath the cards identifies the Oct 2025 period and the data date of 7 Nov 2025."
+        "evidence": "The footer states Oct 2025 figures as of 7 Nov 2025."
       },
       "dash-tile-limit": {
         "answer": "yes",
-        "evidence": "There are six light blue-grey tiles."
+        "evidence": "Six tiles are visible, below the cap of twelve."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Tenants satisfied with their repair' appears in the same card as 87.4%, its delta and its history."
+        "evidence": "The enclosure and heading make it clear which measure each current figure and change describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The chart note and the comparison labels both call the reference the 'target'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The headings and explanatory text below the grid are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Calls answered within two minutes' fits in full at the top of its tile."
+        "evidence": "‘Vs target’ and ‘Misses its target’ use the same term as the reference note."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The plots are line charts with endpoint dots, so the slide has no labels beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The measure headings use sans serif, including 'Repairs open past their due date'."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slide spells out the metrics, with 'pts' used for differences below values written as percentages."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear in these tiles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The red deltas measure 4.60:1 on the tile fill, the muted comparisons 6.71:1 and the caption 7.22:1."
+        "evidence": "Dark navy and slate labels contrast with pale blue-grey, with alert deltas set in strong bold red."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Names identify their sparks in place. A shared key is useful for the exclamation and the reference line."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The lines and reference rules do not form stacks."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The footer status key sits free of an enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The exclamation repeats its shape, and the flat reference line differs from the variable trend with an endpoint dot."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy key text is dark on light blue-grey, and the white exclamation is distinct on dark amber."
       }
     }
   }

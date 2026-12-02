@@ -203,7 +203,40 @@ function lab(hex: Hex, seen: readonly (readonly number[])[]): readonly [number, 
 const apart = (one: Hex, two: Hex, seen: readonly (readonly number[])[] = visions.typical) =>
   Math.hypot(...lab(one, seen).map((value, k) => value - lab(two, seen)[k]!))
 
+function sequentialSteps(lightness: readonly number[]) {
+  const direction = Math.sign(lightness.at(-1)! - lightness[0]!)
+  return lightness.slice(1).flatMap((next, i) => {
+    const delta = (next - lightness[i]!) * direction
+    return delta >= 8 ? [] : [`bins ${i + 1}–${i + 2}: ${delta.toFixed(2)} ΔL*`]
+  })
+}
+
 describe("ramps and series colours", () => {
+  it("rejects sequential ramps with a crowded, repeated or backwards step", () => {
+    expect(sequentialSteps([0, 25, 50, 75, 100])).toEqual([])
+    expect(sequentialSteps([100, 75, 50, 25, 0])).toEqual([])
+    expect(sequentialSteps([0, 25, 26, 75, 100])).toEqual(["bins 2–3: 1.00 ΔL*"])
+    expect(sequentialSteps([0, 25, 25, 75, 100])).toEqual(["bins 2–3: 0.00 ΔL*"])
+    expect(sequentialSteps([0, 50, 25, 75, 100])).toEqual(["bins 2–3: -25.00 ΔL*"])
+  })
+
+  it.each(looks)(
+    "keeps every sequential ramp monotonic with at least 8 ΔL* between bins in $label",
+    ({ theme, size }) => {
+      const variables = variablesOf(theme, size)
+      const ramps = Object.keys(variables).filter((name) => name.endsWith(".sequential.1"))
+      expect(ramps).toContain("color.ramp.sequential.1")
+      const faults = ramps.flatMap((first) => {
+        const prefix = first.slice(0, -1)
+        const lightness = rampSteps.map(
+          (step) => lab(painted(variables[`${prefix}${step}`], theme), visions.typical)[0],
+        )
+        return sequentialSteps(lightness).map((problem) => `${prefix} ${problem}`)
+      })
+      expect(faults).toEqual([])
+    },
+  )
+
   it.each(looks)("set each ramp step further from the surface than the one before it in $label", ({ theme, size }) => {
     const variables = variablesOf(theme, size)
     const surface = painted(variables["color.surface.default"], theme)

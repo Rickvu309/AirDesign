@@ -20,7 +20,7 @@ describe("tables for patterns and exact figures", () => {
     expect(layers.some(({ name }) => name === "Day: 2024-02-29")).toBe(true)
     const first = layers.find(({ name }) => name === "Day: 2024-01-01")
     const next = layers.find(({ name }) => name === "Day: 2024-01-08")
-    expect(first?.shape).toBe("rect")
+    expect(next?.shape).toBe("rect")
     expect(first?.stroke).toBeUndefined()
     expect(layers.find(({ name }) => name === "Day: 2024-04-23")?.stroke).toBeGreaterThan(0)
     const { doom } = doomFromTree({ ...deck, slides: [{ children: [single] }] })
@@ -46,6 +46,26 @@ describe("tables for patterns and exact figures", () => {
     expect(next?.box.x).toBeGreaterThan(first!.box.x)
     expect(layers.find(({ name }) => name === "Day: 2023-12-31")).toBeUndefined()
     expect(() => block("calendar-heat-map", { years: [["2025", [1, 2]]] }, deck)).toThrow(/one value per day/i)
+  })
+
+  it.each(styles)("keeps the sourced two-year calendar at its regular cell size in $id", ({ theme }) => {
+    const day = layersOf("calendar-heat-map", theme, format).find(({ name }) => name === "Day: 2024-01-01")
+    expect(day?.box.w).toBe(28)
+  })
+
+  it.each(formats)("marks and names the low and high calendar observations in $name", (format) => {
+    const layers = layersOf("calendar-heat-map", theme, format)
+    expect(layers.find(({ name }) => name === "Low arrow")).toMatchObject({
+      parent: layers.find(({ name }) => name === "Day: 2024-01-01")?.id,
+      shape: "path",
+    })
+    expect(layers.find(({ name }) => name === "High arrow")).toMatchObject({
+      parent: layers.find(({ name }) => name === "Day: 2025-07-26")?.id,
+      shape: "path",
+    })
+    expect(layers.find(({ name }) => name === "Low and high")?.chars).toBe(
+      "↓ Low 0 on Jan 1, 2024 · ↑ High 98 on Jul 26, 2025",
+    )
   })
 
   it("keeps elapsed missing data and measured zero distinct from unelapsed cohort periods", () => {

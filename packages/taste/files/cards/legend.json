@@ -73,6 +73,8 @@
     },
     {
       "id": "legend-second-cue",
+      "scope": ["categorical-key"],
+      "scopeReason": "Owner decision D98 uses shade alone for ordered calendar ramps, as in Figures 2 and 3 from the Chinese Journal of Evidence-Based Medicine and Figure 2 from Anik et al. on the calendar-heat-map card. Sequential ramps have a computed lightness and greyscale check.",
       "rule": "Can the reader match the key entries to the marks using a visible cue beyond colour alone, such as position, direct text, shape or pattern?",
       "source": {
         "id": "WCAG-COLOR",

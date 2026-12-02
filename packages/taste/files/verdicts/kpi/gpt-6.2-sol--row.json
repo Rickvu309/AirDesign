@@ -1,0 +1,289 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:c07ac72f1b365865055b1295f004778e1a7dd71f543a0d7a7c8e7e0ff526694d",
+  "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each tile has a signed comparison, +6 pts, +$2M and −3 pts, all vs plan."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Margin and renewal carry %, and revenue displays $18M."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All figures use the same bold sans-serif treatment and the labels match across tiles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "41%, $18M and 92% are each larger and heavier than their supporting text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each metric name is aligned directly beneath its own value."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "All three KPIs are printed as standalone numbers."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One row contains exactly three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label names what the value immediately above measures."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No separate text restates the metric names outside the tiles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The only horizontal lines are rules above the tiles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate comparisons stand out on white."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "All three numbers have a signed delta versus plan."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The two rates include percent signs and revenue includes the dollar symbol and millions suffix."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The three large serif values and three smaller sans-serif labels use consistent styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large serif numbers take visual priority in each tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The three labels sit right below their own figures, across wide gaps from neighbors."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The displayed metrics are numeric without dial or signal icons."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The row's single group contains three tiles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gross margin, quarterly revenue and renewal rate name the three numeric targets."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The exhibit only has metric labels and their plan comparisons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars sit beside labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark measure labels and gray plan text contrast against white."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The three plan comparisons show two plus signs and a minus sign."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41% and 92% show percentage units and $18M gives currency and scale."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All values use the same large serif and each label the same sans-serif."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large serif figure in each tile dominates its label and comparison."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each metric title is below its number within the same column."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "41%, $18M and 92% are printed directly."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The one group holds 41%, $18M and 92%, three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Named measures align under their specific values."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No heading or prose repeats any metric under another term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide shows numeric tiles without bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark metric names and brown comparison text sit on cream."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each KPI prints both its plan benchmark and the direction of difference."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The rates are percentages and quarterly revenue shows dollars in millions."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The three light figures share one size and weight and the labels share another."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The oversized bright number is the strongest text in every tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The close vertical placement pairs each label with its own figure."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The three values are numbers rather than graphical indicators."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "There are three figures in the group."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Nordics quarterly revenue clearly identifies $18M in the center tile."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is no accompanying prose naming the same three measures."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The metrics are digits with no graphical bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White metric labels and light slate comparisons stand out on navy."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "+6 pts, +$2M and −3 pts are individually labeled vs plan."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Each figure includes either % or $ with M."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All three KPIs use identical number styling and matched labels below."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "All three current values are larger and heavier than the lines of copy below."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each label shares a left edge with the figure directly above it."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The figures are printed directly with no gauges."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group comprises three KPI tiles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name the measures directly beneath the matching values."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "Each metric appears only in its own label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar category labels appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and dark gray vs-plan lines sit on white."
+      }
+    },
+    "technical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The positive and negative differences are printed underneath each tile and named vs plan."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Both rates are marked % and the revenue number shows $ and M."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The dark bold numbers share a size and weight, and the metric labels share a smaller style."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Each oversized bold number is the most prominent text in its tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each label is directly below its own figure and distant from adjacent values."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Only printed values represent each current KPI."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The row displays one group of three figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "41%, $18M and 92% have directly paired metric labels."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The comparison lines give deltas but do not restate the metric names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The rules above each value are dividers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy metric names and dark slate deltas stand out on the pale background."
+      }
+    }
+  }
+}

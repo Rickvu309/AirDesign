@@ -1,6 +1,7 @@
 import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
+import { sourceLine } from "./source-line.js"
 
 type Figure = Item<"figure" | "label", "source" | "icon">
 
@@ -33,7 +34,7 @@ export const statStrip = defineBlock({
         {
           figure: "4.6",
           label: "Average delivery rating out of 5",
-          source: "Customer survey, November 2026 (n=1,240)",
+          source: "Delivery survey, Nov 2026 (n=1,240)",
           icon: "",
         },
       ],
@@ -76,9 +77,7 @@ export const statStrip = defineBlock({
             ...(icons ? [kit.part("icon-badge", { name: `Icon: ${key}`, icon, size: size.icon })] : []),
             kit.part("big-number", { name: `Number: ${key}`, text: figure, size: size.figure }),
             kit.part("label", { name: `Label: ${key}`, text: label, size: size.label }),
-            ...(source.trim() === ""
-              ? []
-              : [kit.part("label", { name: `Source: ${key}`, text: source, size: "caption", emphasis: "muted" })]),
+            ...sourceLine(kit, source),
           ],
         },
       )

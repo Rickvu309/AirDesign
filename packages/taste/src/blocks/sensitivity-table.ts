@@ -137,10 +137,12 @@ export const sensitivityTable = defineBlock({
           const base = row === baseY && col === baseX
           const printed = reading(
             1,
-            kit.part("cell", {
+            kit.part("value-label", {
               name: `Outcome: ${key} / ${columnValues[col]}`,
               text: value === null ? "n/a" : resultNumber.format(value),
-              align: "end",
+              align: "right",
+              treatment: "table",
+              figures: "tabular",
               weight: base ? "bold" : "regular",
             }),
           )
