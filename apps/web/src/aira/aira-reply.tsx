@@ -21,34 +21,19 @@ import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
-import { replyPieces, type ReplyPiece } from "@/aira/aira-steps"
+import { replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
-import type { AttachmentDetails } from "@/aira/aira-attachments"
 import { Asked } from "@/aira/aira-asked"
-
-type Segment =
-  | { readonly from: "user"; readonly text: string; readonly files?: readonly AttachmentDetails[] | undefined }
-  | { readonly from: "assistant"; readonly steps: readonly AiraStep[] }
 
 const cardClass =
   "flex flex-col gap-3 rounded-xl bg-white p-3.5 shadow-[0px_0px_0px_1px_var(--line),0px_1px_2px_var(--black-5)]"
 const cardTitle = "text-[length:var(--type-dense)] leading-ui-tight font-semibold text-foreground"
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
-
-function segments(exchange: AiraExchange): Segment[] {
-  const found: Segment[] = [{ from: "user", text: exchange.asked, files: exchange.files }]
-  for (const step of exchange.steps) {
-    const last = found.at(-1)
-    if (step.kind === "added") found.push({ from: "user", text: step.text })
-    else if (last?.from === "assistant") found[found.length - 1] = { from: "assistant", steps: [...last.steps, step] }
-    else found.push({ from: "assistant", steps: [step] })
-  }
-  return found
-}
 
 const statusOf: Readonly<Record<ToolState, StepStatus | undefined>> = {
   working: "running",
@@ -135,7 +120,16 @@ function StepsLine({
   )
 }
 
-function PieceView({ piece, activeTool }: { piece: ReplyPiece; activeTool: string | undefined }) {
+function PieceView({
+  piece,
+  activeTool,
+  onAnswer,
+}: {
+  piece: ReplyPiece
+  activeTool: string | undefined
+  onAnswer: ((id: string, text: string) => void) | undefined
+}) {
+  if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
   return <MessageResponse>{piece.text}</MessageResponse>
 }
@@ -478,6 +472,7 @@ export function ExchangeView({
   onUndo,
   onRetry,
   onNewChat,
+  onAnswer,
 }: {
   exchange: AiraExchange
   resets: string | undefined
@@ -486,14 +481,17 @@ export function ExchangeView({
   slow?: boolean
   onUndo: (() => void) | undefined
   onNewChat?: (() => void) | undefined
+  onAnswer?: ((id: string, text: string) => void) | undefined
   onRetry: Retry | undefined
 }) {
   const separate = fontRefusal(exchange)
   const steps = remainingSteps(exchange.steps).filter((step) => step !== separate)
   const parts = segments({ ...exchange, steps })
   const ending = endingOf(exchange, resets, onUndo, onRetry, onNewChat)
+  const last = exchange.steps.at(-1)
+  const waiting = last?.kind === "question" && last.answer === undefined
   const activity =
-    exchange.end === "working" || exchange.end === "stopped" ? (
+    (exchange.end === "working" && !waiting) || exchange.end === "stopped" ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null)) {
@@ -503,12 +501,12 @@ export function ExchangeView({
     <>
       {parts.map((part, index) =>
         part.from === "user" ? (
-          <Asked key={index} text={part.text} files={part.files} />
+          <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
         ) : (
           <Message key={index} from="assistant">
             {index === parts.length - 1 ? activity : null}
             {replyPieces(part.steps).map((piece, at) => (
-              <PieceView key={at} piece={piece} activeTool={activeTool} />
+              <PieceView key={at} piece={piece} activeTool={activeTool} onAnswer={onAnswer} />
             ))}
             {index === parts.length - 1 ? ending : null}
           </Message>

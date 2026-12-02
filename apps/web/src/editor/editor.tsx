@@ -33,6 +33,7 @@ import { usePresent } from "@/present/use-present"
 import { cn } from "@/lib/class-names"
 import { percentOf, scaleOf, type Zoom } from "./canvas-view"
 import { intentWrites } from "./editor-intents"
+import { useAiraTarget } from "./use-aira-target"
 import { AgentPanel } from "./agent-panel"
 import { DesignPanel } from "./design-panel"
 import { DoomCanvas, type CanvasCommands, type CaretWords } from "./canvas"
@@ -91,7 +92,7 @@ function Editing({
   const view = useDoomView(client)
   const saved = useSaveShown(client, start.save)
   const editingRuns = useEditingNow(view, Date.now, client.caught)
-  const slides = doom.slidesOf(view).map((each) => each.id)
+  const slides = useMemo(() => doom.slidesOf(view).map((each) => each.id), [view])
   const [slide, showSlide] = useCurrentSlide(slides)
   const measure = useDoomMeasure(view)
   useLayoutEffect(() => {
@@ -107,6 +108,7 @@ function Editing({
   const [panel, setPanel] = useKeptPanel(id, start.panel)
   const [zoom, setZoom] = useState<Zoom>("fit")
   const [grid, setGrid] = useState(start.grid !== undefined)
+  const aira = useAiraTarget({ view, slides, slide, grid, layers: selection.ids })
   useEffect(() => {
     client.reportSelection(grid || slide === undefined ? undefined : { slide, ids: selection.ids })
   }, [client, grid, slide, selection.ids])
@@ -166,7 +168,10 @@ function Editing({
   const scale = scaleOf(zoom, fit, size)
   const percent = percentOf(scale)
   const choose = (next: doom.NodeId) => {
-    if (next !== slide) setSelection(noSelection)
+    if (next !== slide) {
+      setSelection(noSelection)
+      aira.pickSlide(undefined)
+    }
     showSlide(next)
   }
   const assets = useAssetUrls(id, view)
@@ -203,7 +208,11 @@ function Editing({
   })
   usePresentKeys(present.show === null, (from) => present.start(from === "first" ? 0 : strip.current))
   useGridHistoryKeys(grid, client)
-  useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: choose })
+  const chooseTarget = (id: doom.NodeId) => {
+    choose(id)
+    aira.pickSlide(id)
+  }
+  useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: chooseTarget })
   const title = deckName(view)
   const exporting = useExport(
     {
@@ -299,8 +308,10 @@ function Editing({
             deck={id}
             view={view}
             strip={strip}
+            onSlidePicks={aira.onGridPicks}
             onOpen={(index) => {
-              strip.onSelect(index)
+              const id = slides[index]
+              if (id !== undefined) chooseTarget(id)
               closeGrid()
             }}
             hand={tool === "hand"}
@@ -362,7 +373,14 @@ function Editing({
           <div className="contents" onKeyDownCapture={(event) => addAfterKey(event, strip)}>
             <SlideSidebar
               title={title}
-              strip={strip}
+              strip={{
+                ...strip,
+                onSelect: (index) => {
+                  const id = slides[index]
+                  if (id !== undefined) chooseTarget(id)
+                },
+                onSelection: aira.onStripPicks,
+              }}
               save={saved.save}
               onRename={rename}
               arrived={leftGrid}
@@ -432,6 +450,8 @@ function Editing({
             <AgentPanel
               deck={client}
               view={view}
+              target={aira.target}
+              hasSlides={aira.hasSlides}
               onWorking={setAiraWorking}
               {...(start.aira === undefined ? {} : { start: start.aira })}
             />

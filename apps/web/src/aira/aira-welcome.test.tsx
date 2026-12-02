@@ -14,14 +14,16 @@ function shownText(markup: string): string[] {
 }
 
 describe("Aira's welcome", () => {
-  it("shows Aira's name and one line, with nothing to pick", () => {
-    const markup = renderToStaticMarkup(<AiraWelcome />)
-    expect(shownText(markup)).toEqual([productCopy.agentName, airaCopy.welcome])
-    expect(markup).not.toContain("<button")
+  it("shows three starters for the current deck or selection", () => {
+    for (const context of ["empty", "deck", "selection"] as const) {
+      const markup = renderToStaticMarkup(<AiraWelcome context={context} onStarter={() => undefined} />)
+      expect(shownText(markup)).toEqual([productCopy.agentName, airaCopy.welcome, ...airaCopy.starters[context]])
+      expect(markup.match(/<button/g)).toHaveLength(3)
+    }
   })
 
   it("says where Aira is not offered, in place of the line, and that the person can keep editing", () => {
-    expect(shownText(renderToStaticMarkup(<AiraWelcome notOffered />))).toEqual([
+    expect(shownText(renderToStaticMarkup(<AiraWelcome notOffered onStarter={() => undefined} />))).toEqual([
       productCopy.agentName,
       `${airaCopy.notOffered} ${airaCopy.notOfferedBody}`,
     ])

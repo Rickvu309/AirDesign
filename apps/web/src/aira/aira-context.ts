@@ -1,4 +1,5 @@
 import {
+  airaAskTool,
   airaBodyCap,
   airaMessageCap,
   airaPlanTool,
@@ -6,7 +7,9 @@ import {
   type ModelMessage,
   type SourceBlock,
   type ToolAnswer,
+  airaTargetPrefix,
 } from "@airdesign/catalog"
+import type { AiraRequest } from "@/aira/aira-target"
 import { cappedScreenshots } from "@/aira/aira-answers"
 
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
@@ -17,16 +20,24 @@ export const continueRequest =
 
 export function userMessage(
   given: readonly ToolAnswer[],
-  text: string | undefined,
+  request: AiraRequest | undefined,
   sources: readonly SourceBlock[] = [],
 ): ModelMessage {
   const answers = cappedScreenshots(given)
-  if (answers.length === 0 && sources.length === 0) return { role: "user", content: text ?? "" }
-  return {
-    role: "user",
-    content:
-      text === undefined || text === "" ? [...answers, ...sources] : [...answers, ...sources, { type: "text", text }],
-  }
+  const target = request?.target
+  const text = request?.text ?? ""
+  if (answers.length === 0 && sources.length === 0 && target === undefined) return { role: "user", content: text }
+  const context =
+    target === undefined
+      ? []
+      : [
+          {
+            type: "text" as const,
+            text: `${airaTargetPrefix}${JSON.stringify({ slides: target.slides, layers: target.layers })}`,
+          },
+        ]
+  const instruction = text === "" ? [] : [{ type: "text" as const, text }]
+  return { role: "user", content: [...answers, ...sources, ...context, ...instruction] }
 }
 
 function hasInstructions(message: ModelMessage): boolean {
@@ -44,14 +55,14 @@ function resultBytes(answer: ToolAnswer): number {
   return airaWordBytes([{ role: "user", content: [answer] }])
 }
 
-function acceptedPlan(reply: ModelMessage, answer: ModelMessage | undefined): boolean {
+function acceptedCall(name: string, reply: ModelMessage, answer: ModelMessage | undefined): boolean {
   if (reply.role !== "assistant" || answer?.role !== "user" || typeof answer.content === "string") return false
   const results = answer.content
   return reply.content.some(
     (call) =>
       call.type === "tool_use" &&
-      call.name === airaPlanTool.name &&
-      "brief" in call.input &&
+      call.name === name &&
+      (name !== airaPlanTool.name || "brief" in call.input) &&
       results.some((result) => result.type === "tool_result" && result.tool_use_id === call.id && !result.is_error),
   )
 }
@@ -93,13 +104,16 @@ export function turnContext(
   if (first === undefined) return undefined
   const kept: IndexedMessage[] = [{ at: 0, message: first }]
   const older: { at: number; reply: ModelMessage; answer: ModelMessage }[] = []
-  const planAt = messages.findLastIndex((message, at) => at > requestAt && acceptedPlan(message, messages[at + 1]))
+  const planAt = messages.findLastIndex(
+    (message, at) => at > requestAt && acceptedCall(airaPlanTool.name, message, messages[at + 1]),
+  )
   for (let at = 1; at < messages.length; at += 2) {
     const reply = messages[at]
     const answer = messages[at + 1]
     if (reply === undefined || answer === undefined) break
     const active = at + 1 === requestAt || (at + 1 > requestAt && hasInstructions(answer))
-    if (active || at === planAt || at + 1 === history.length) {
+    const question = at >= requestAt && acceptedCall(airaAskTool.name, reply, answer)
+    if (active || question || at === planAt || at + 1 === history.length) {
       kept.push({ at, message: reply }, { at: at + 1, message: answer })
     } else {
       older.push({ at, reply, answer })

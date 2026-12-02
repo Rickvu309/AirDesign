@@ -1,4 +1,4 @@
-import { airaPlanTool, type ReplyBlock, type ToolCall } from "@airdesign/catalog"
+import { airaAskTool, airaPlanTool, type ReplyBlock, type ToolCall } from "@airdesign/catalog"
 import type { AiraStep } from "@/aira/aira-loop"
 
 type ToolStep = Extract<AiraStep, { kind: "tool" }>
@@ -13,7 +13,8 @@ export function stepSummary(raw: unknown): string | undefined {
 
 export function calledSteps(steps: readonly AiraStep[], content: readonly ReplyBlock[]): readonly AiraStep[] {
   const calls = content.filter(
-    (block): block is ToolCall => block.type === "tool_use" && block.name !== airaPlanTool.name,
+    (block): block is ToolCall =>
+      block.type === "tool_use" && block.name !== airaPlanTool.name && block.name !== airaAskTool.name,
   )
   const summaries = new Map(calls.map((block) => [block.id, stepSummary(block.input.summary)]))
   const redos = new Set(

@@ -7,6 +7,8 @@ import {
   airaMessageCap,
   airaTextCap,
   readAiraRun,
+  airaTargetPrefix,
+  readAiraQuestion,
   readTurn,
   sentWithoutScreenshots,
   withoutScreenshots,
@@ -14,6 +16,7 @@ import {
   type ToolAnswer,
 } from "@airdesign/catalog"
 import { turnContext } from "@/aira/aira-context"
+import { readAiraTarget } from "@/aira/aira-target"
 import { fieldsOf } from "@/lib/fields-of"
 import { stepSummary } from "@/aira/aira-called-steps"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
@@ -153,10 +156,12 @@ function withoutFiles(message: ModelMessage): ModelMessage {
   if (!message.content.some((block) => block.type === "image" || block.type === "document")) return message
   const note =
     "The source files from this message are unavailable after reopening the chat. Ask for them again if needed."
-  const original = message.content.find((block) => block.type === "text")
-  const text = original === undefined ? note : `${note}\n\n${original.text}`.slice(0, airaTextCap)
+  const target = message.content.find((block) => block.type === "text" && block.text.startsWith(airaTargetPrefix))
+  const original = message.content.find((block) => block.type === "text" && block !== target)
+  const text = original?.type !== "text" ? note : `${note}\n\n${original.text}`.slice(0, airaTextCap)
   const answers = toolAnswers(message)
-  return { role: "user", content: answers.length === 0 ? text : [...answers, { type: "text", text }] }
+  const context = target === undefined ? answers : [...answers, target]
+  return { role: "user", content: context.length === 0 ? text : [...context, { type: "text", text }] }
 }
 
 function openCalls(chat: AiraChat): readonly ToolAnswer[] {
@@ -213,8 +218,20 @@ export function saveStep(
 function readStep(raw: unknown): AiraStep | undefined {
   const step = fieldsOf(raw)
   if (step === undefined) return undefined
-  if ((step.kind === "text" || step.kind === "added") && typeof step.text === "string") {
-    return { kind: step.kind, text: step.text }
+  if (step.kind === "text" && typeof step.text === "string") return { kind: "text", text: step.text }
+  if (step.kind === "added" && typeof step.text === "string") {
+    const target = readAiraTarget(step.target)
+    return { kind: "added", text: step.text, ...(target === undefined ? {} : { target }) }
+  }
+  if (step.kind === "question" && typeof step.id === "string") {
+    const question = readAiraQuestion(step.question)
+    if (question === undefined) return undefined
+    return {
+      kind: "question",
+      id: step.id,
+      question,
+      ...(typeof step.answer === "string" ? { answer: step.answer } : {}),
+    }
   }
   if (
     step.kind === "tool" &&
@@ -257,11 +274,14 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const waiting = names(exchange.waiting)
   const run = readAiraRun(exchange.run)
   const files = readFiles(exchange.files)
+  const target = readAiraTarget(exchange.target)
   const read: AiraExchange = { asked: exchange.asked, steps: steps as AiraStep[], end: exchange.end as AiraEnd, runs }
   return {
     ...read,
     ...(files.length === 0 ? {} : { files }),
     ...(run === undefined ? {} : { run }),
+    ...(target === undefined ? {} : { target }),
+    ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
     ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
     ...(kept.length === 0 ? {} : { kept }),

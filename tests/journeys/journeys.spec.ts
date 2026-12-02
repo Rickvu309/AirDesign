@@ -40,7 +40,7 @@ async function drive(name: string, page: Page, context: BrowserContext): Promise
 }
 
 test.describe.serial("journeys that play recorded Aira streams, one at a time", () => {
-  for (const name of ["aira-panel", "aira-attachments", "execute-agent", "calendar-undo"]) {
+  for (const name of ["aira-panel", "aira-attachments", "aira-chat-context", "execute-agent", "calendar-undo"]) {
     test(name, async ({ page, context }) => {
       test.slow(name === "calendar-undo", "Two calendar undo and redo cycles and a PDF export")
       await drive(name, page, context)

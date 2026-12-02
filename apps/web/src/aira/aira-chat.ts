@@ -1,13 +1,15 @@
-import type { Run, ModelMessage, SourceBlock, ToolAnswer } from "@airdesign/catalog"
+import type { AiraQuestion, Run, ModelMessage, SourceBlock, ToolAnswer } from "@airdesign/catalog"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
 import type { FontIssue } from "@/aira/aira-answers"
+import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import type { WeekUsage } from "@/aira/aira-wire"
 
 export type ToolState = "working" | "done" | "refused" | "stopped"
 
 export type AiraStep =
   | { readonly kind: "text"; readonly text: string }
-  | { readonly kind: "added"; readonly text: string }
+  | ({ readonly kind: "added" } & AiraRequest)
+  | { readonly kind: "question"; readonly id: string; readonly question: AiraQuestion; readonly answer?: string }
   | {
       readonly kind: "tool"
       readonly id: string
@@ -39,6 +41,8 @@ export type AiraEnd =
 
 export type AiraExchange = {
   readonly asked: string
+  readonly target?: AiraTarget | undefined
+  readonly pickedUp?: true
   readonly files?: readonly AttachmentDetails[]
   readonly steps: readonly AiraStep[]
   readonly run?: Run

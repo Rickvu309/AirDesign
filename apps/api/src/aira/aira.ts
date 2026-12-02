@@ -4,6 +4,7 @@ import {
   airaWordBytes,
   airaScreenshotBytes,
   airaScreenshotCap,
+  airaAskTool,
   airaPlanTool,
   airaTools,
   screenshotTokenCeiling,
@@ -51,8 +52,11 @@ const airaRole =
 
 const airaPlanning = `For long requests, read what you need, then use ${airaPlanTool.name} before editing. Give the audience, answer, style, and sources if available. Plan one row per slide with a stable key, a job, and a title that states the slide's claim. Check each slide right after building it and after any repair. Review the returned screenshot and fix the measured problems. Keep done rows in place when revising, and leave an unfinished row only with a reason. Quick requests can skip the plan.`
 
+const airaConversation = `A message may include a "Selected edit target (stable IDs)" block for the instruction that follows. Edit only those slide IDs, or only the listed layer IDs when present, unless the person explicitly asks for a wider scope. Use the IDs even if slides have moved. If a target is gone, say so and leave other slides and layers alone. A later instruction can supply its own target.
+Use ${airaAskTool.name} by itself, at most once per request, only when the answer would materially change the work and you cannot infer it from the brief or deck. Ask one question with two to four short options. If the person delegates the decision or no question is needed, use your judgment.`
+
 export function airaSystem(deck: string): string {
-  return `${airaRole}\n\n${airaPlanning}\n\nThe deck for this conversation is ${deck}.\n\n${instructions}`
+  return `${airaRole}\n\n${airaPlanning}\n\n${airaConversation}\n\nThe deck for this conversation is ${deck}.\n\n${instructions}`
 }
 
 export const supportedCountries: ReadonlySet<string> = new Set(

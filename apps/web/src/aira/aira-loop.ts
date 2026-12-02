@@ -1,22 +1,25 @@
 import {
+  airaAskTool,
   airaPlanTool,
   airaRoutes,
-  catalog,
-  projectTools,
+  readAiraQuestion,
   sentWithoutScreenshots,
-  type AgentOp,
+  type AiraQuestion,
   type ModelMessage,
   type ReplyBlock,
   type ToolAnswer,
   type ToolCall,
 } from "@airdesign/catalog"
-import { readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
-import { sendTool, type WeekUsage } from "@/aira/aira-wire"
+import { toolAnswer, type FontIssue } from "@/aira/aira-answers"
+import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
 import { takeTurn, waitForTurn } from "@/aira/aira-turn"
 import { continueRequest, turnContext, userMessage } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
+import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
+import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
+
 import { callPlan, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
@@ -24,9 +27,15 @@ import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/air
 export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
 export type AiraEvent =
-  | { readonly type: "ask"; readonly text: string; readonly files?: readonly Attachment[] }
+  | ({
+      readonly type: "ask"
+      readonly files?: readonly Attachment[]
+      readonly pickedUp?: true | undefined
+    } & AiraRequest)
   | { readonly type: "retry" }
-  | { readonly type: "add"; readonly text: string }
+  | ({ readonly type: "add" } & AiraRequest)
+  | { readonly type: "question"; readonly id: string; readonly question: AiraQuestion }
+  | { readonly type: "question-answered"; readonly id: string; readonly text: string }
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | PlanEvent
@@ -61,7 +70,8 @@ export type AskOptions = {
   readonly signal: AbortSignal
   readonly show: (chat: AiraChat, event?: AiraEvent) => void
   readonly onToolStart?: (tool: Pick<ToolCall, "id" | "name">) => void
-  readonly added?: () => string | undefined
+  readonly added?: () => AiraRequest | undefined
+  readonly question?: (id: string, answer: (text: string) => void) => void
   readonly fetch?: typeof fetch
   readonly mint?: () => string
   readonly after?: Promise<AiraChat | undefined>
@@ -69,20 +79,6 @@ export type AskOptions = {
   readonly pendingFonts?: () => readonly string[]
 }
 
-type Called = {
-  readonly answer: ToolAnswer
-  readonly ok: boolean
-  readonly run: string | undefined
-  readonly stopped?: true
-  readonly cut?: string
-  readonly refusal?: string
-  readonly bakedLayouts?: readonly string[] | undefined
-  readonly fontIssue?: FontIssue
-}
-
-const tools = projectTools(catalog)
-const opOf: ReadonlyMap<string, AgentOp> = new Map(tools.map((tool) => [tool.name, tool.op]))
-const stopTool = tools.find((tool) => tool.op === "stop_run")?.name ?? ""
 const continuationLimit = 2
 
 export function airaChat(deck: string): AiraChat {
@@ -153,18 +149,41 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
         ...(files.length === 0 ? {} : { openingSources: files.map(({ source }) => source) }),
         exchanges: [
           ...chat.exchanges,
-          files.length === 0 ? exchange : { ...exchange, files: files.map(({ details }) => details) },
+          {
+            ...exchange,
+            ...(files.length === 0 ? {} : { files: files.map(({ details }) => details) }),
+            ...(event.target === undefined ? {} : { target: event.target }),
+            ...(event.pickedUp === true ? { pickedUp: true } : {}),
+          },
         ],
       }
     }
     case "retry":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
     case "add":
-      return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "added", text: event.text }] }))
+      return changeLast(chat, (last) => ({
+        ...last,
+        steps: [
+          ...last.steps,
+          { kind: "added", text: event.text, ...(event.target === undefined ? {} : { target: event.target }) },
+        ],
+      }))
+    case "question":
+      return changeLast(chat, (last) => ({
+        ...last,
+        steps: [...last.steps, { kind: "question", id: event.id, question: event.question }],
+      }))
+    case "question-answered":
+      return changeLast(chat, (last) => ({
+        ...last,
+        steps: last.steps.map((step) =>
+          step.kind === "question" && step.id === event.id ? { ...step, answer: event.text } : step,
+        ),
+      }))
     case "text":
       return changeLast(chat, (last) => ({ ...last, steps: said(last.steps, event.text) }))
     case "tool":
-      if (event.name === airaPlanTool.name) return chat
+      if (event.name === airaPlanTool.name || event.name === airaAskTool.name) return chat
       return changeLast(chat, (last) => ({
         ...last,
         steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
@@ -227,70 +246,12 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
   }
 }
 
-function interruptedAnswer(call: ToolCall): ToolAnswer {
-  return toolAnswer(
-    call.id,
-    changes(call)
-      ? "The person stopped the run while this call was running. It may have landed: read the deck before relying on it."
-      : "The person stopped the run while this call was running. Nothing changed.",
-    false,
-  )
-}
-
 function untilStopped(work: Promise<unknown>, signal: AbortSignal): Promise<void> {
   if (signal.aborted) return Promise.resolve()
   return new Promise((resolve) => {
     void work.then(() => resolve())
     signal.addEventListener("abort", () => resolve(), { once: true })
   })
-}
-
-function changes(call: ToolCall): boolean {
-  return catalog[opOf.get(call.name) ?? "get_app_state"].kind === "command"
-}
-
-async function callTool(
-  send: typeof fetch,
-  rpc: number,
-  call: ToolCall,
-  signal: AbortSignal,
-  once: string,
-  pendingFonts: AskOptions["pendingFonts"],
-  again = true,
-): Promise<Called> {
-  const sent = changes(call) ? once : undefined
-  try {
-    const outcome = await sendTool(
-      send,
-      rpc,
-      call.name,
-      call.input,
-      signal,
-      sent,
-      sent === undefined ? [] : pendingFonts?.(),
-    )
-    const run = outcome.fields?.runId
-    const edited = outcome.ok && changes(call) && typeof run === "string"
-    const answer = toolAnswer(call.id, outcome.text, outcome.ok, outcome.screenshots)
-    const refusal = outcome.fields?.refusal
-    if (outcome.ok || typeof refusal !== "string") {
-      const bakedLayouts = stringList(outcome.fields?.bakedLayouts)
-      return { answer, ok: outcome.ok, run: edited ? run : undefined, bakedLayouts }
-    }
-    const fontIssue = refusal === "fonts" ? readFontIssue(outcome.fields) : undefined
-    return { answer, ok: false, run: undefined, refusal, ...(fontIssue === undefined ? {} : { fontIssue }) }
-  } catch {
-    if (signal.aborted) {
-      const stopped = { answer: interruptedAnswer(call), ok: false, run: undefined, stopped: true } as const
-      return sent === undefined ? stopped : { ...stopped, cut: sent }
-    }
-    if (sent !== undefined && again) return callTool(send, rpc, call, signal, once, pendingFonts, false)
-    const lost =
-      sent === undefined
-        ? "The call did not reach the server. Nothing landed."
-        : "The call did not reach the server, or its answer was lost. Read the deck before sending it again."
-    return { answer: toolAnswer(call.id, lost, false), ok: false, run: undefined, refusal: "unreached" }
-  }
 }
 
 function stoppedAnswer(call: ToolCall): ToolAnswer {
@@ -311,16 +272,6 @@ async function stopAsk(send: typeof fetch, ask: string, call?: { deck: string; o
   }
 }
 
-async function closeRuns(send: typeof fetch, deck: string, runs: readonly string[], rpc: number): Promise<void> {
-  for (const [index, runId] of runs.entries()) {
-    try {
-      await sendTool(send, rpc + index, stopTool, { deck, runId })
-    } catch {
-      continue
-    }
-  }
-}
-
 function continues(chat: AiraChat, before: AiraChat): boolean {
   return (
     chat.deck === before.deck &&
@@ -337,16 +288,16 @@ function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): Air
 export function askAira(
   start: AiraChat,
   asked: string,
-  options: AskOptions,
+  options: AskOptions & { readonly target?: AiraTarget | undefined; readonly pickedUp?: true },
   files: readonly Attachment[] = [],
 ): Promise<AiraChat> {
-  const first: AiraEvent = files.length === 0 ? { type: "ask", text: asked } : { type: "ask", text: asked, files }
+  const request = { text: asked, target: options.target }
   return converse(
     start,
-    first,
+    { type: "ask", ...request, files, pickedUp: options.pickedUp },
     userMessage(
       start.answers,
-      asked,
+      request,
       files.map(({ source }) => source),
     ),
     options,
@@ -360,12 +311,34 @@ export function retryAira(start: AiraChat, options: AskOptions, request?: string
   const inProgress = start.requestAt !== undefined && start.requestAt < start.history.length && last?.end !== "done"
   const resume = last?.end === "cut-off" ? start.history.length > 0 : !waiting && inProgress
   const retry = waiting && start.openingSources === undefined ? undefined : asked
-  return converse(
-    start,
-    { type: "retry" },
-    userMessage(start.answers, request ?? (resume ? continueRequest : retry), start.openingSources),
-    options,
-  )
+  const text = request ?? (resume ? continueRequest : retry)
+  const opening = text === undefined ? undefined : { text, target: text === continueRequest ? undefined : last?.target }
+  return converse(start, { type: "retry" }, userMessage(start.answers, opening, start.openingSources), options)
+}
+
+async function askQuestion(
+  id: string,
+  question: AiraQuestion,
+  receive: NonNullable<AskOptions["question"]>,
+  signal: AbortSignal,
+  update: (event: AiraEvent) => void,
+): Promise<string | undefined> {
+  update({ type: "question", id, question })
+  if (signal.aborted) return undefined
+  const text = await new Promise<string | undefined>((resolve) => {
+    function finish(answer: string | undefined) {
+      signal.removeEventListener("abort", stop)
+      resolve(answer)
+    }
+    function stop() {
+      finish(undefined)
+    }
+    signal.addEventListener("abort", stop, { once: true })
+    receive(id, finish)
+  })
+  if (text === undefined || signal.aborted) return undefined
+  update({ type: "question-answered", id, text })
+  return text
 }
 
 async function converse(
@@ -429,6 +402,25 @@ async function converse(
         update({ type: "answered", answer: stoppedAnswer(call), state: "stopped", run: undefined })
         continue
       }
+      if (call.name === airaAskTool.name) {
+        const question = readAiraQuestion(call.input)
+        const alreadyAsked = chat.exchanges.at(-1)?.steps.some((step) => step.kind === "question") === true
+        const receive = options.question
+        const valid = question !== undefined && calls.length === 1 && !alreadyAsked && receive !== undefined
+        const text = valid ? await askQuestion(call.id, question, receive, signal, update) : undefined
+        const answer =
+          text !== undefined
+            ? toolAnswer(call.id, text, true)
+            : signal.aborted
+              ? stoppedAnswer(call)
+              : toolAnswer(
+                  call.id,
+                  "Ask one question by itself, at most once per request, with two to four distinct options. Otherwise use your judgment.",
+                  false,
+                )
+        update({ type: "answered", answer, state: text === undefined ? "refused" : "done", run: undefined })
+        continue
+      }
       if (call.name === airaPlanTool.name) {
         await callPlan({
           call,
@@ -470,8 +462,8 @@ async function converse(
     }
     continuations = capped ? continuations + 1 : 0
     const more = options.added?.()
-    if (more !== undefined) update({ type: "add", text: more })
-    sent = userMessage(chat.answers, more ?? (capped ? continueRequest : undefined))
+    if (more !== undefined) update({ type: "add", ...more })
+    sent = userMessage(chat.answers, more ?? (capped ? { text: continueRequest } : undefined))
   }
   const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: chat.deck, once: cut.once })
   if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id })

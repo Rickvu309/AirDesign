@@ -329,7 +329,12 @@ describe("Aira's loop in the browser", () => {
       [edited],
     )
     const extra = ["Make it blue"]
-    const { done } = await asking(airaChat(deck), "Retitle", link, { added: () => extra.shift() })
+    const { done } = await asking(airaChat(deck), "Retitle", link, {
+      added: () => {
+        const text = extra.shift()
+        return text === undefined ? undefined : { text }
+      },
+    })
     expect(link.turnsSent()[1]?.at(-1)).toEqual({
       role: "user",
       content: [done.history[2]?.content.at(0), { type: "text", text: "Make it blue" }],

@@ -24,6 +24,12 @@ export const screens = {
   [editorRoutes.agentLong]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.long }} />,
   [editorRoutes.agentDraftFiles]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.draftFiles }} />,
   [editorRoutes.agentSentFiles]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.sentFiles }} />,
+  [editorRoutes.agentEmptyStarters]: () => <EditorSample empty start={{ panel: "agent" }} />,
+  [editorRoutes.agentDeckStarters]: () => <EditorSample start={{ panel: "agent" }} />,
+  [editorRoutes.agentSelection]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.selection }} />,
+  [editorRoutes.agentQueue]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.queue }} />,
+  [editorRoutes.agentQuestion]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.question }} />,
+  [editorRoutes.agentAnswered]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.answered }} />,
   [editorRoutes.designPanel]: () => <EditorSample start={{ panel: "design", aira: airaSamples.done }} />,
   [editorRoutes.shapes]: () => <EditorSample start={{ panel: "agent", aira: airaSamples.done, shapes: "tray" }} />,
   [editorRoutes.shapesExpanded]: () => (

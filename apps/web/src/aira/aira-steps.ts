@@ -1,5 +1,7 @@
+import type { AiraRequest } from "@/aira/aira-target"
+import type { AttachmentDetails } from "@/aira/aira-attachments"
 import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
-import type { AiraStep, ToolState } from "@/aira/aira-loop"
+import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 import {
   airaFontIssue,
   airaOtherStepWords,
@@ -17,6 +19,7 @@ export type StepLine = {
 }
 
 export type ReplyPiece =
+  | Extract<AiraStep, { kind: "question" }>
   | { readonly kind: "text"; readonly text: string }
   | {
       readonly kind: "steps"
@@ -84,8 +87,29 @@ export function replyPieces(steps: readonly AiraStep[]): readonly ReplyPiece[] {
     }
     pieces.push(...rowsOf(group))
     group = []
-    if (step.kind === "text") pieces.push({ kind: "text", text: step.text })
+    if (step.kind === "text" || step.kind === "question") pieces.push(step)
   }
   pieces.push(...rowsOf(group))
   return pieces
+}
+
+type Segment =
+  | ({
+      readonly from: "user"
+      readonly files?: readonly AttachmentDetails[] | undefined
+      readonly pickedUp?: true | undefined
+    } & AiraRequest)
+  | { readonly from: "assistant"; readonly steps: readonly AiraStep[] }
+
+export function segments(exchange: AiraExchange): Segment[] {
+  const found: Segment[] = [
+    { from: "user", text: exchange.asked, files: exchange.files, target: exchange.target, pickedUp: exchange.pickedUp },
+  ]
+  for (const step of exchange.steps) {
+    const last = found.at(-1)
+    if (step.kind === "added") found.push({ from: "user", text: step.text, target: step.target, pickedUp: true })
+    else if (last?.from === "assistant") found[found.length - 1] = { from: "assistant", steps: [...last.steps, step] }
+    else found.push({ from: "assistant", steps: [step] })
+  }
+  return found
 }

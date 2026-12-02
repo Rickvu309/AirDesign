@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { useState } from "react"
 import type { AiraChat, AiraExchange, AiraStep } from "@/aira/aira-loop"
+import type { AiraTarget } from "@/aira/aira-target"
 import type { AiraStart } from "@/aira/aira-panel"
 import { sampleDeck } from "@/samples/sample-slides"
 import { Editor, type EditorStart } from "./editor"
@@ -93,6 +94,17 @@ const files = [
     },
   },
 ] satisfies NonNullable<AiraStart["files"]>
+const target: AiraTarget = { label: "Slide 1", slides: sampleDeck.slides.slice(0, 1), layers: [] }
+const selected = "Add a results grid to this slide"
+const queued = "Keep it concise."
+const question = {
+  question: "Who will see the deck?",
+  options: ["The board", "The product team"],
+}
+const targeted = (steps: readonly AiraStep[], end: "working" | "done" = "working"): AiraChat => ({
+  ...done,
+  exchanges: [{ asked: selected, target, steps, end, runs: end === "done" ? ["sample-run"] : [] }],
+})
 
 export const airaSamples = {
   working: {
@@ -104,6 +116,33 @@ export const airaSamples = {
     }),
   },
   done: { chat: done },
+  selection: { draft: selected, target },
+  queue: {
+    chat: targeted([{ kind: "text", text: "I will add a results grid to the slide." }, step("execute", 2, "working")]),
+    queued: [{ id: 1, text: queued, target }],
+    target,
+  },
+  question: {
+    chat: targeted([
+      { kind: "text", text: "I will add a results grid to the slide." },
+      step("execute", 2, "done"),
+      { kind: "added", text: queued, target },
+      { kind: "question", id: "sample-question", question },
+    ]),
+  },
+  answered: {
+    target,
+    chat: targeted(
+      [
+        { kind: "text", text: "I will add a results grid to the slide." },
+        step("execute", 2, "done"),
+        { kind: "added", text: queued, target },
+        { kind: "question", id: "sample-question", question, answer: "The board" },
+        { kind: "text", text: "Lead with the claim. Then show the evidence." },
+      ],
+      "done",
+    ),
+  },
   failed: { chat: chatOf({ steps: [said, step("execute", 2, "done")], end: "failed", runs: ["sample-run"] }) },
   overloaded: { chat: chatOf({ steps: [], end: "overloaded", runs: [] }) },
   connectionLost: { chat: chatOf({ steps: [said], end: "connection-lost", runs: [] }) },
@@ -178,8 +217,10 @@ function opened(edit: doom.Edit) {
   return { remote, storage: memoryStorage() }
 }
 
-export function EditorSample({ start }: { readonly start: EditorStart }) {
-  const [open] = useState(() => opened(start.grid === undefined ? sampleDeck.edit : grouped()))
+const blank = doom.doomFromTree({ theme: doom.deckOf(sampleDeck.doom).theme, slides: [{ children: [] }] }).edit
+
+export function EditorSample({ start, empty = false }: { readonly start: EditorStart; readonly empty?: boolean }) {
+  const [open] = useState(() => opened(empty ? blank : start.grid === undefined ? sampleDeck.edit : grouped()))
   return (
     <div className="relative">
       <Editor id={deck} open={open} start={{ ...start, aira: { usage: loadUsage, ...start.aira } }} />

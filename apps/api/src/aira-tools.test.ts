@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 
-import { airaPlanTool, countryHeader, mcpRoutes } from "@airdesign/catalog"
+import { airaAskTool, airaPlanTool, countryHeader, mcpRoutes } from "@airdesign/catalog"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -56,7 +56,7 @@ function modelSees(tool: Listed): boolean {
   return visibility === undefined || visibility.includes("model")
 }
 
-it("gives Aira the model's MCP tools and instructions plus a private plan tool", async () => {
+it("gives Aira the model's MCP tools and instructions plus private plan and question tools", async () => {
   const cookie = await signInByCode(main, mails, `aira${randomBytes(6).toString("hex")}@example.com`)
   const client = new McpClient({ name: "parity", version: "0" })
   await client.connect(
@@ -76,8 +76,9 @@ it("gives Aira the model's MCP tools and instructions plus a private plan tool",
         .filter(modelSees)
         .map(({ name, description, inputSchema }) => ({ name, description, input_schema: inputSchema })),
       airaPlanTool,
+      airaAskTool,
     ])
-    expect(tools.some((tool) => tool.name === airaPlanTool.name)).toBe(false)
+    expect(tools.some((tool) => tool.name === airaPlanTool.name || tool.name === airaAskTool.name)).toBe(false)
     expect(call?.system).toContain(`${deck}.\n\n${instructions}`)
     expect(call?.system).not.toContain("Read the open deck before editing.")
   } finally {

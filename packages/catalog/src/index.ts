@@ -1,5 +1,6 @@
 export { intentsSchema } from "./intent-schema.js"
 export { refusalCopy } from "./refusal-words.js"
+export { airaAskTool, readAiraQuestion, type AiraQuestion } from "./aira-ask.js"
 export { airaPlanTool, readAiraPlan, readAiraRun, type Run, type RunRow, type RunRowState } from "./aira-plan.js"
 export {
   airaBodyCap,
@@ -8,6 +9,7 @@ export {
   airaInputBytes,
   airaMessageCap,
   airaSourceBytes,
+  airaTargetPrefix,
   airaTextCap,
   airaWordBytes,
   airaScreenshotBytes,

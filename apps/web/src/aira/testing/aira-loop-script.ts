@@ -1,5 +1,5 @@
-import { airaRoutes, catalog, mcpRoutes, projectTools, type ReplyBlock } from "@airdesign/catalog"
-import { askAira, type AiraChat } from "../aira-loop"
+import { airaRoutes, catalog, mcpRoutes, projectTools, type ReplyBlock, type ToolCall } from "@airdesign/catalog"
+import { askAira, type AiraChat, type AskOptions } from "../aira-loop"
 
 export const deck = "deck"
 const nameOf = (op: string) => projectTools(catalog).find((tool) => tool.op === op)?.name ?? ""
@@ -25,7 +25,7 @@ export function said(text: string) {
   return { type: "text", text }
 }
 
-export function call(id: string, name: string, input: Record<string, unknown>): ReplyBlock {
+export function call(id: string, name: string, input: Record<string, unknown>): ToolCall {
   return { type: "tool_use", id, name, input }
 }
 
@@ -104,7 +104,7 @@ export async function asking(
   chat: AiraChat,
   text: string,
   link: ReturnType<typeof scripted>,
-  more: { readonly stopOn?: (chat: AiraChat) => boolean; readonly added?: () => string | undefined } = {},
+  more: { readonly stopOn?: (chat: AiraChat) => boolean; readonly added?: AskOptions["added"] } = {},
 ) {
   const stopping = new AbortController()
   const shown: AiraChat[] = []
