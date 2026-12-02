@@ -38,10 +38,10 @@ export async function buildSite(): Promise<void> {
   ;(await siteBuild(repo)).builtSite(repo)
 }
 
-export async function serveSite(): Promise<ServedSite> {
+export async function serveSite(output?: string): Promise<ServedSite> {
   const repo = process.cwd()
   const build = await siteBuild(repo)
-  const { dist } = build.builtSite(repo)
+  const dist = output ?? build.builtSite(repo).dist
   const server = createServer((request, response) => {
     const file = build.siteFile(dist, (request.url ?? "/").split("?")[0] ?? "/")
     if (file === null) {
