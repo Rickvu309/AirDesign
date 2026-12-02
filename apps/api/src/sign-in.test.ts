@@ -220,7 +220,7 @@ describe("sign-in", () => {
       "select count(*)::text as count from session.account where email = $1",
       [email],
     )
-    expect(counted.rows[0]?.count).toBe("1")
+    expect(counted.rows[0]?.count).toBe("0")
   })
 
   it("sends again for the same address and does not say whether it was new", async () => {
@@ -235,7 +235,7 @@ describe("sign-in", () => {
       "select count(*)::text as count from session.account where email = $1",
       [email],
     )
-    expect(counted.rows[0]?.count).toBe("1")
+    expect(counted.rows[0]?.count).toBe("0")
     expect(calls).toEqual([])
   })
 

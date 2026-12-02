@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - apps/api/src/signals
   - apps/api/src/platform
 public:
   runtime: [agent-key.ts, cimd.ts, clients.ts, consent.ts, discovery.ts, grants.ts, tokens.ts]

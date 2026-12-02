@@ -95,6 +95,7 @@ export type AgentHostDeps = {
   readonly imageNet?: PinnedNet
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
+  readonly deckCreated?: () => void
 }
 
 export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit"> {
@@ -156,11 +157,17 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit"> {
       if (!id.ok) return refusal("deck")
       return opened(
         id.deck,
-        await createDoom(db, { deck: id.deck }, email, {
-          ...(name === undefined ? {} : { name }),
-          ...(theme === undefined ? {} : { theme }),
-          ...(format === undefined ? {} : { format }),
-        }),
+        await createDoom(
+          db,
+          { deck: id.deck },
+          email,
+          {
+            ...(name === undefined ? {} : { name }),
+            ...(theme === undefined ? {} : { theme }),
+            ...(format === undefined ? {} : { format }),
+          },
+          deps.deckCreated,
+        ),
       )
     }),
     images: async (deck, names) => storedImages(db, deck, email, names, images),

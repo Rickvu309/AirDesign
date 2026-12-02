@@ -10,14 +10,14 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "f9de004c2645",
-      "blob": "bb36a2a5247412873b62e7ca574fc0dac37441ec"
+      "digest": "16774c2103c2",
+      "blob": "2be23276628345a4ae2667e3d16d025f485a8ac1"
     },
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
-      "digest": "98b9b3035e50",
-      "blob": "5631b5eaaa280056370dadefac5aa4e92f7d3551"
+      "digest": "ce4a562b55f6",
+      "blob": "f25f3c1671012bdeb3aca04c32b42aac29a98939"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -29,7 +29,7 @@
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
       "digest": "03e36ce40a3b",
-      "blob": "14cab653482100155d028d8d2dc58c16f2ace4c0"
+      "blob": "18ca7b819ad1002bf734a57708a2cb0ab905e6af"
     },
     {
       "file": "apps/api/src/account/admit.ts",
@@ -40,26 +40,26 @@
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "24b2a74e9e84",
-      "blob": "e380539193970c788bfac2bf91a7c91ef41a376f"
+      "digest": "dbca28f82519",
+      "blob": "c024968d3ea6f5f2735a7d6aaf83f8ba9216c4c3"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
-      "digest": "bfa3b24277b7",
-      "blob": "0f9b8ea4008de4a4085b6c0e46b67a00fdd002b5"
+      "digest": "a2d81b538131",
+      "blob": "8598e0f6a748f8fa1483d49e6c258b235c88015e"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["lastAgentRead", "personRevs", "rememberAgentRead"],
       "digest": "8337baa545dc",
-      "blob": "c30beed5cb7548f6205c4ef747ab7bad7874b92b"
+      "blob": "4361b0cfc5caad71e29cf7a8553018cb373229fc"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "0156cdd7dfc3",
-      "blob": "e2dd51e1ab6c4e1185f4a3480780e6742dff9a7e"
+      "digest": "e976f534a60a",
+      "blob": "9453a5d59bb969fb63f9b5418466ad62412e4564"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
@@ -70,8 +70,8 @@
     {
       "file": "packages/doom/src/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "4f2810cbce54",
-      "blob": "b06d1e665a3664ba658d0c68d08df9f61c0ef5a7"
+      "digest": "4f1926c1cebe",
+      "blob": "41c2ce24c7f4bc31a654019e88834500aa7a7aaa"
     }
   ]
 }

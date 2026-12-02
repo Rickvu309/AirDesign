@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - apps/api/src/signals
   - apps/api/src/account
   - apps/api/src/platform
 public:

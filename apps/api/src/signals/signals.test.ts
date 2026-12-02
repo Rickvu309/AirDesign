@@ -1,0 +1,79 @@
+import { createHmac } from "node:crypto"
+import { afterEach, expect, expectTypeOf, it, vi } from "vitest"
+import { createSignals, type Signal } from "./signals.js"
+
+const secret = "test-user-secret-not-real"
+const key = "phc_example"
+const email = "owner@example.com"
+const distinct_id = createHmac("sha256", secret).update(email).digest("hex")
+
+const events = [
+  { event: "signed_up", properties: {} },
+  { event: "deck_created", properties: { source: "web" } },
+  { event: "deck_exported", properties: { slides: 7 } },
+  {
+    event: "aira_turn_completed",
+    properties: { outcome: "settled", cost_cents: 0.4, latency_ms: 123, model: "test-model" },
+  },
+  { event: "aira_limit_reached", properties: {} },
+  { event: "credits_waitlist_joined", properties: {} },
+  { event: "mcp_connected", properties: { client: "Example Client" } },
+  { event: "mcp_tool_called", properties: { tool: "airdesign_execute", ok: false, client: "Example Client" } },
+  { event: "feedback_sent", properties: { from: "agent" } },
+] satisfies readonly Signal[]
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+it("sends exactly the nine personless event payloads", () => {
+  const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
+  vi.stubGlobal("fetch", fetch)
+  const timeout = vi.spyOn(AbortSignal, "timeout")
+  const track = createSignals({ key, secret, internalEmails: " another@example.com, OWNER@example.com " })
+  expectTypeOf<Signal["event"]>().toEqualTypeOf<(typeof events)[number]["event"]>()
+  for (const signal of events) track(email, signal)
+  expect(fetch).toHaveBeenCalledTimes(events.length)
+  expect(timeout.mock.calls).toEqual(events.map(() => [2_000]))
+  for (const [index, signal] of events.entries()) {
+    const [url, options] = fetch.mock.calls[index] ?? []
+    expect(url).toBe("https://us.i.posthog.com/i/v0/e/")
+    expect(options).toMatchObject({
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      signal: expect.any(AbortSignal),
+    })
+    expect(JSON.parse(String(options?.body))).toEqual({
+      api_key: key,
+      event: signal.event,
+      distinct_id,
+      properties: { ...signal.properties, internal: true, $process_person_profile: false },
+    })
+  }
+  expect(JSON.stringify(fetch.mock.calls)).not.toContain(email)
+})
+
+it("rejects unlisted names and properties at the send boundary", () => {
+  const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
+  vi.stubGlobal("fetch", fetch)
+  const track = createSignals({ key, secret })
+  expectTypeOf<{ event: "unknown"; properties: {} }>().not.toExtend<Signal>()
+  expectTypeOf<{ event: "signed_up"; properties: { email: string } }>().not.toExtend<Signal>()
+  type UnlistedProperty = { event: "deck_created"; properties: { source: "web"; title: string } }
+  expectTypeOf<UnlistedProperty>().not.toExtend<Parameters<typeof track<UnlistedProperty>>[1]>()
+  Reflect.apply(track, undefined, [email, { event: "unknown", properties: {} }])
+  Reflect.apply(track, undefined, [email, { event: "__proto__", properties: {} }])
+  Reflect.apply(track, undefined, [email, { event: "signed_up", properties: { email } }])
+  Reflect.apply(track, undefined, [email, { event: "deck_created", properties: { source: "web", title: "private" } }])
+  Reflect.apply(track, undefined, [email, { event: "deck_created", properties: { source: "private" } }])
+  Reflect.apply(track, undefined, [email, { event: "deck_created", properties: {} }])
+  expect(fetch).not.toHaveBeenCalled()
+})
+
+it("does nothing without a project key", () => {
+  const fetch = vi.fn<typeof globalThis.fetch>()
+  vi.stubGlobal("fetch", fetch)
+  createSignals({ secret })(email, { event: "signed_up", properties: {} })
+  expect(fetch).not.toHaveBeenCalled()
+})

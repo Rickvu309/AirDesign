@@ -1,9 +1,13 @@
 import { creditsRoutes, readAutoReset, readCreditReset, readNoFields } from "@airdesign/catalog"
 import { sessionBody, type AccountHttp, type AccountVisit } from "../account/account-route.js"
 import { withAddress } from "../account/account.js"
+import type { Track } from "../signals/signals.js"
 import { joinCreditsWaitlist, readCredits, resetCredits, setAutoReset } from "./credits.js"
 
-type CreditsVisit = AccountVisit & { readonly now: () => number }
+type CreditsVisit = AccountVisit & {
+  readonly options: { readonly track: Track }
+  readonly now: () => number
+}
 
 export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<Visit>) {
   return Object.entries(creditsRoutes).map(([name, route]) => ({
@@ -40,10 +44,13 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
           http.sendJson(visit.res, 400, parsed)
           return
         }
-        const result =
-          name === "waitlist"
-            ? await joinCreditsWaitlist(db, session.email)
-            : await withAddress(db, session.email, (client) => readCredits(client, session.email))
+        if (name === "waitlist") {
+          const { joined, result } = await joinCreditsWaitlist(db, session.email)
+          if (joined) visit.options.track(session.email, { event: "credits_waitlist_joined", properties: {} })
+          http.sendJson(visit.res, 200, { ok: true, ...result })
+          return
+        }
+        const result = await withAddress(db, session.email, (client) => readCredits(client, session.email))
         http.sendJson(visit.res, 200, { ok: true, ...result })
       }
     },

@@ -26,32 +26,32 @@
     {
       "file": "apps/api/src/aira/aira-route.ts",
       "names": ["airaRouteList"],
-      "digest": "9658d2536685",
-      "blob": "05d4b9d87ade54691ebf527dce97feeb6fd87358"
+      "digest": "40db81aee29b",
+      "blob": "c7b2c34ab28200eed589b663f416e6b19fc27e62"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
       "digest": "a380352caa2c",
-      "blob": "51ddcea4d33fd3816eb4eb12ede2d0c075480fe8"
+      "blob": "4361b0cfc5caad71e29cf7a8553018cb373229fc"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
-      "digest": "eb7040460cc5",
-      "blob": "79529f93434a2d9f0c74c73023db8efec5ee08e9"
+      "digest": "7fca4981ad69",
+      "blob": "9015be57b7ea655cb5144f611ebb8e95191478e1"
     },
     {
       "file": "packages/mcp/src/http.ts",
       "names": ["createServerHandler"],
-      "digest": "b24679873e79",
-      "blob": "bf39395b48e2e68f79c0003b9642d6c58b80cdde"
+      "digest": "4f946ed7e891",
+      "blob": "3e3614475ee4df021d9fe3c3eea741f2df527dad"
     },
     {
       "file": "packages/mcp/src/server.ts",
       "names": ["createServer"],
-      "digest": "ac8d11f84fdd",
-      "blob": "14a865023e233832ff612be525516481ad8004b7"
+      "digest": "dfd615b81dcc",
+      "blob": "256356aec095da564a7aefd641775c8faf257753"
     },
     {
       "file": "packages/catalog/src/mcp-routes.ts",

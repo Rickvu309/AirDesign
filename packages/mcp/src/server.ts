@@ -1,10 +1,11 @@
-import { catalog, pendingFontsMeta, projectTools, readOnce, toolInputSchema } from "@airdesign/catalog"
+import { catalog, pendingFontsMeta, projectTools, readOnce, toolInputSchema, viewTools } from "@airdesign/catalog"
 import { McpServer } from "@modelcontextprotocol/server"
 
 import { callTool, type DeckHost, instructions, refused, type Session } from "@airdesign/agent"
 
 import { deckView, shownInView, type ViewHost } from "./deck-view.js"
 import { encode } from "./encode.js"
+import { ObservedTools, type ToolCalled } from "./observe-tools.js"
 import { skills } from "./skill-source.js"
 
 export type Origins = { readonly app: string; readonly site: string }
@@ -64,9 +65,25 @@ function listedTools(): readonly RegisteredTool[] {
   }))
 }
 
-export function createServer(session: Session, host: DeckHost, origins: Origins, view?: ViewHost): McpServer {
-  const server = new McpServer(serverInfo(origins), { instructions })
-  for (const tool of listedTools()) {
+export function createServer(
+  session: Session,
+  host: DeckHost,
+  origins: Origins,
+  view?: ViewHost,
+  called?: ToolCalled,
+): McpServer {
+  const info = serverInfo(origins)
+  const tools = listedTools()
+  const server =
+    called === undefined
+      ? new McpServer(info, { instructions })
+      : new ObservedTools(
+          info,
+          instructions,
+          new Set([...tools.map((tool) => tool.name), ...Object.values(viewTools)]),
+          called,
+        )
+  for (const tool of tools) {
     server.registerTool(
       tool.name,
       {

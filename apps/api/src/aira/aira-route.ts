@@ -7,6 +7,7 @@ import type { Closing } from "./aira-closing.js"
 import { filterForwardedHeaders } from "../platform/forward-secret.js"
 import type { Sql } from "../platform/pool.js"
 import { spendOnce } from "../doom/doom-deck.js"
+import type { Track } from "../signals/signals.js"
 
 type AiraVisit = {
   readonly options: {
@@ -15,6 +16,7 @@ type AiraVisit = {
     readonly deck: Sql
     readonly closing: Closing
     readonly forwardSecret?: string
+    readonly track: Track
   }
   readonly now: () => number
   readonly mint: () => string
@@ -75,7 +77,7 @@ export function airaRouteList<Visit extends AiraVisit>(http: AiraHttp<Visit>): r
           return
         }
         const answer = await airaTurn(
-          { settings: options.aira, db: options.session, now, mint, closing: options.closing },
+          { settings: options.aira, db: options.session, now, mint, closing: options.closing, track: options.track },
           email,
           req.headers[countryHeader],
           http.parsedJson(body),

@@ -484,6 +484,7 @@ export function Editor({
   const [request] = useState(() => (id === null ? peekFirstRequest() : undefined))
   const measuring = useRef<doom.Measure | null>(null)
   const opening = useDoomDeck(id, {
+    ...(request === undefined ? {} : { source: "aira" }),
     arrived: (made) => replaceDeckAddress(window.history, window.location, made),
     measure: () => measuring.current,
     ...open,

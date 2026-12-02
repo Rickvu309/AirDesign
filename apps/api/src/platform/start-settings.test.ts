@@ -85,6 +85,20 @@ describe("readStartSettings", () => {
       forwardSecret: undefined,
       aira: { on: false, key: undefined, secret: undefined },
       compareFontLayout: false,
+      signals: { key: undefined, host: undefined, internalEmails: undefined },
+    })
+  })
+
+  it("reads the PostHog settings from the environment", () => {
+    expect(
+      readStartSettings({
+        ...good,
+        POSTHOG_KEY: "phc_example",
+        POSTHOG_HOST: "https://capture.example",
+        INTERNAL_EMAILS: "owner@example.com",
+      }),
+    ).toMatchObject({
+      signals: { key: "phc_example", host: "https://capture.example", internalEmails: "owner@example.com" },
     })
   })
 

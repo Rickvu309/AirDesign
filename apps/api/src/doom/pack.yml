@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - apps/api/src/signals
   - packages/doom#runtime
   - packages/doom#testing
   - packages/agent#runtime

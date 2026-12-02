@@ -15,9 +15,9 @@ import LegalPage from "../legal/legal-page.astro";
     <li>The email address you type to sign in. The same address creates the account. We send the sign-in link and code to it.</li>
     <li>Decks, uploaded files, and the text you type or an agent writes into a deck.</li>
     <li>The Aira transcript for a turn you start: your message, the tool results, and the reply.</li>
-    <li>An opaque id made from your account id, sent to Anthropic with each Aira turn so abuse can be traced to one account. It does not contain your name or email.</li>
+    <li>An opaque ID made from your account ID. We send it to Anthropic with each Aira turn to help trace abuse, and to PostHog to measure how people use AirDesign. It contains neither your name nor your email.</li>
     <li>Your country, from your network address, to check that Aira is offered where you are.</li>
-    <li>Account events we need to run the service, such as a sign-in, a deleted deck, and an abuse signal.</li>
+    <li>Account events, such as a sign-in, deck creation and deletion, reaching your Aira allowance, or connecting an agent.</li>
     <li>The ordinary technical data a host logs to deliver a page, such as an IP address and a time.</li>
   </ul>
   <p>We do not ask for a card. We do not take payment at launch.</p>
@@ -43,13 +43,18 @@ import LegalPage from "../legal/legal-page.astro";
         </tr>
         <tr>
           <td>Run Aira when you ask</td>
-          <td>The turn and the deck material it needs, the opaque id, your country</td>
+          <td>The turn and the deck material it needs, the opaque ID, your country</td>
           <td>Contract with you</td>
         </tr>
         <tr>
           <td>Keep the service up, stop abuse, and fix a break</td>
-          <td>Email, account events, host logs, the opaque id</td>
+          <td>Email, account events, host logs, the opaque ID</td>
           <td>Legitimate interest in running a service that is not abused</td>
+        </tr>
+        <tr>
+          <td>Measure how people use AirDesign and spot problems</td>
+          <td>The opaque ID, event names, counts, timings, costs, and limited details such as the deck creation source, Aira model, or agent client and tool names</td>
+          <td>Legitimate interest in understanding and improving the service</td>
         </tr>
         <tr>
           <td>Keep a record the law requires</td>
@@ -90,6 +95,10 @@ import LegalPage from "../legal/legal-page.astro";
         <tr>
           <td>Anthropic</td>
           <td>Run Aira, only when you use it. Anthropic acts as our processor under its Data Processing Addendum</td>
+        </tr>
+        <tr>
+          <td>PostHog</td>
+          <td>Measure product use. PostHog receives the opaque ID, event names, counts, timings, costs, outcomes, deck creation source, Aira model, agent client and tool names, and a flag for internal accounts. It receives no email addresses, deck content, or prompts and does not create a person profile from these events.</td>
         </tr>
       </tbody>
     </table>

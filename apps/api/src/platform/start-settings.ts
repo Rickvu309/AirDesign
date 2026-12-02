@@ -23,6 +23,11 @@ export type StartSettings = {
   readonly forwardSecret: string | undefined
   readonly compareFontLayout: boolean
   readonly aira: AiraStart
+  readonly signals: {
+    readonly key: string | undefined
+    readonly host: string | undefined
+    readonly internalEmails: string | undefined
+  }
 }
 
 export type AiraStart = {
@@ -115,5 +120,10 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     forwardSecret: nonEmpty(env.FORWARD_SECRET),
     compareFontLayout: env.NODE_ENV === "development" && env.AIRDESIGN_COMPARE_FONT_LAYOUT === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret },
+    signals: {
+      key: nonEmpty(env.POSTHOG_KEY),
+      host: nonEmpty(env.POSTHOG_HOST),
+      internalEmails: nonEmpty(env.INTERNAL_EMAILS),
+    },
   }
 }

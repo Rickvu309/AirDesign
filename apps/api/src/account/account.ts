@@ -36,21 +36,19 @@ with mine as (
   update session.sent
   set delivered = true
   where id = $1::bigint and not exists (select 1 from newer)
-), account as (
-  insert into session.account (email)
-  select mine.email from mine
-  where not exists (select 1 from newer)
-  on conflict (email) do nothing
-  returning email
 )
 insert into session.code (email, code, token, issued, misses)
 select mine.email, mine.code, mine.token, mine.issued, 0
 from mine
 where not exists (select 1 from newer)
-  and (select count(*) from account) >= 0
 on conflict (email) do update
 set code = excluded.code, token = excluded.token, issued = excluded.issued, misses = 0
 `
+
+const makeAccountSql = `
+  insert into session.account (email) select email from removed
+  on conflict (email) do nothing
+  returning email`
 
 const acceptCodeSql = `
 with removed as (
@@ -60,10 +58,10 @@ with removed as (
     and misses < 10
     and issued > now() - make_interval(mins => $4)
   returning email
-), issued as (
+), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
   select $3, removed.email, now() from removed
-  returning token
+  returning token, email
 ), missed as (
   update session.code
   set misses = misses + 1
@@ -75,7 +73,7 @@ with removed as (
     )
   returning email
 )
-select (select token from issued) as token, (select count(*)::int from missed) as counted
+select issued.email, exists (select 1 from fresh) as created from issued
 `
 
 const acceptLinkSql = `
@@ -83,12 +81,12 @@ with removed as (
   delete from session.code
   where token = $1 and issued > now() - make_interval(mins => $3)
   returning email
-), issued as (
+), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
   select $2, removed.email, now() from removed
-  returning token
+  returning token, email
 )
-select token from issued
+select issued.email, exists (select 1 from fresh) as created from issued
 `
 
 export const signInMinutes = 15
@@ -153,23 +151,20 @@ export async function issueMail(db: Sql, email: string, publicOrigin: string, se
   })
 }
 
-export async function acceptCode(db: Sql, email: string, code: string): Promise<string | undefined> {
+type Accepted = { readonly email: string; readonly created: boolean }
+
+export async function acceptCode(db: Sql, email: string, code: string) {
   const token = newToken()
-  const result = await db.query<{ token: string | null }>(acceptCodeSql, [
-    email,
-    digest(code),
-    digest(token),
-    signInMinutes,
-  ])
-  if (typeof result.rows[0]?.token !== "string") return undefined
-  return token
+  const result = await db.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes])
+  const accepted = result.rows[0]
+  return accepted === undefined ? undefined : { ...accepted, token }
 }
 
-export async function acceptLink(db: Sql, linkToken: string): Promise<string | undefined> {
+export async function acceptLink(db: Sql, linkToken: string) {
   const token = newToken()
-  const result = await db.query<{ token: string }>(acceptLinkSql, [digest(linkToken), digest(token), signInMinutes])
-  if (result.rows[0] === undefined) return undefined
-  return token
+  const result = await db.query<Accepted>(acceptLinkSql, [digest(linkToken), digest(token), signInMinutes])
+  const accepted = result.rows[0]
+  return accepted === undefined ? undefined : { ...accepted, token }
 }
 
 const smokeSessionSql = `

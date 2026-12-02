@@ -76,6 +76,7 @@ export type DoomDeck = DoomView & {
 export type Followed = "stopped" | "gone"
 
 export type DoomOptions = {
+  readonly source?: "aira"
   readonly once?: () => string
   readonly client?: string
   readonly storage?: DoomStorage
