@@ -9,7 +9,10 @@ function share(numerator, denominator) {
 function spread(values) {
   const ordered = values.filter((value) => value !== null).sort((a, b) => a - b)
   const at = (p) => ordered[Math.max(0, Math.ceil(p * ordered.length) - 1)] ?? null
-  return { count: ordered.length, min: at(0), p50: at(0.5), p90: at(0.9), max: at(1) }
+  const mid = Math.floor(ordered.length / 2)
+  const median =
+    ordered.length === 0 ? null : ordered.length % 2 === 0 ? (ordered[mid - 1] + ordered[mid]) / 2 : ordered[mid]
+  return { count: ordered.length, min: at(0), p50: median, p90: at(0.9), max: at(1) }
 }
 
 function preserved(slides, expected) {
@@ -149,8 +152,7 @@ function scoreRun({ dir, brief, sample, requirement, slides, timing }) {
       done &&
       (missing ||
         !targetMet ||
-        clean.length < slides.length ||
-        slides.some((slide) => slide.blank) ||
+        slides.some((slide) => slide.blank || slide.problems?.length > 0) ||
         !restyled ||
         ["max_tokens", "model_context_window_exceeded"].includes(stopReason)),
     content: preserved(slides, requirement.preserve ?? []),

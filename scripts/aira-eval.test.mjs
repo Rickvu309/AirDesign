@@ -28,6 +28,7 @@ test("retains exact content per slide and counts a left row with a reason as acc
   assert.equal(metrics.L1.value, 1)
   assert.equal(metrics.L2.value, 0)
   assert.equal(metrics.L4.value, 2 / 3)
+  assert.equal(metrics.D1.measured, 1)
   assert.equal(metrics.C2.value, 0)
   assert.equal(metrics.L5.usdPerCheckedSlide.count, 0)
 })
@@ -69,6 +70,7 @@ test("writes the same run count to the markdown and JSON scoreboards", () => {
     const json = JSON.parse(readFileSync(path.join(folder, "scoreboard.json"), "utf8"))
     assert.match(markdown, /\| All briefs \| 2 \|/)
     assert.equal(json.metrics.count, 2)
+    assert.equal(json.metrics.chargeUsd.p50, 0.015)
     assert.equal(readFileSync(path.join(folder, "scoreboard.md"), "utf8"), markdown)
   } finally {
     rmSync(folder, { recursive: true, force: true })
