@@ -65,6 +65,7 @@ import { region } from "./region.js"
 import { ribbon } from "./ribbon.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
+import { scaleBar } from "./scale-bar.js"
 import { segment } from "./segment.js"
 import { set } from "./set.js"
 import { slice } from "./slice.js"
@@ -162,6 +163,7 @@ export const parts: readonly Part[] = [
   ribbon,
   row,
   rule,
+  scaleBar,
   segment,
   set,
   slice,

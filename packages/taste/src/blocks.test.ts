@@ -219,12 +219,12 @@ describe("part settings", () => {
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
   const named = parts.map(({ name, props }) => {
-    const words = "text" in props ? { text: "Sample words" } : {}
+    const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
     return {
       part: name,
       settings: Object.keys(partVariablesByName[name] ?? {}),
       names: [
-        ...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, { ...words, ...choice })))),
+        ...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, { ...sample, ...choice })))),
       ],
     }
   })

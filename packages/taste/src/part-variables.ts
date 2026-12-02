@@ -59,6 +59,7 @@ import region from "../files/variables/by-part/region.json" with { type: "json" 
 import ribbon from "../files/variables/by-part/ribbon.json" with { type: "json" }
 import row from "../files/variables/by-part/row.json" with { type: "json" }
 import rule from "../files/variables/by-part/rule.json" with { type: "json" }
+import scaleBar from "../files/variables/by-part/scale-bar.json" with { type: "json" }
 import segment from "../files/variables/by-part/segment.json" with { type: "json" }
 import set from "../files/variables/by-part/set.json" with { type: "json" }
 import slice from "../files/variables/by-part/slice.json" with { type: "json" }
@@ -140,6 +141,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   ribbon,
   row,
   rule,
+  "scale-bar": scaleBar,
   segment,
   set,
   slice,

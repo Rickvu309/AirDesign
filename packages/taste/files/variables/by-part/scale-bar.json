@@ -1,0 +1,9 @@
+{
+  "part.scale-bar.ink": "{part.leader-line.photo.ink}",
+  "part.scale-bar.halo": "{part.leader-line.photo.halo}",
+  "part.scale-bar.weight": "{stroke.regular}",
+  "part.scale-bar.outline": "{part.leader-line.photo.cap}",
+  "part.scale-bar.gap": "{space.100}",
+  "part.scale-bar.labelInset": "{space.100}",
+  "part.scale-bar.labelSize": 24
+}
