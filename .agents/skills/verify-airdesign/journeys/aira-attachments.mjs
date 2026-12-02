@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { expect } from "@playwright/test"
-import { airaCopy } from "../bin/product-copy.mjs"
+import { airaCopy, editorCopy } from "../bin/product-copy.mjs"
 
 const ask = "Build a deck for the board from these sources."
 const brief = "# Q3 Results\n\n" + "Revenue reached $4.2M. Customer churn fell to 2.1%.\n".repeat(180)
@@ -38,7 +38,17 @@ export default async function drive(kit) {
   await page.locator("[data-editor-ready]").waitFor()
   const deck = new URL(page.url()).pathname.split("/").at(-1)
   const opened = (await post(doomRoutes.open, { deck }, cookie)).json
-  const slide = Object.values(opened.fold.nodes).find((node) => node.type === "slide").id
+  const firstSlide = Object.values(opened.fold.nodes).find((node) => node.type === "slide").id
+  await page.locator("[data-new-slide-layouts]").click()
+  await page.getByRole("menuitem", { name: editorCopy.slideStarts.blank, exact: true }).click()
+  let slide
+  await expect
+    .poll(async () => {
+      const saved = (await post(doomRoutes.open, { deck }, cookie)).json
+      slide = Object.values(saved.fold.nodes).find((node) => node.type === "slide" && node.id !== firstSlide)?.id
+      return slide
+    })
+    .toBeDefined()
   const side = page.locator("[data-editor-panel]")
   const panel = side.locator("[data-aira-panel]")
   const log = side.getByRole("log")

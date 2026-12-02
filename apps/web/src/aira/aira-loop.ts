@@ -5,7 +5,6 @@ import {
   projectTools,
   sentWithoutScreenshots,
   type AgentOp,
-  type Run,
   type ModelMessage,
   type ReplyBlock,
   type ToolAnswer,
