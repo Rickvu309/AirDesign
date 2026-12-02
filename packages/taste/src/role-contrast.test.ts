@@ -101,6 +101,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.logo.plate.fill", "part.logo.plate.ink", 4.5],
   ["part.logo.plate.inkMuted", "part.logo.plate.fill", 4.5],
   ["part.swimlane.rule", "color.surface.default", 1.2],
+  ["part.step-line.color.emphasised", "color.surface.default", 3],
   ["part.video-placeholder.disc.default", "color.surface.raised", 3],
   ["part.video-placeholder.disc.emphasised", "color.surface.raised", 3],
   ["part.video-placeholder.disc.muted", "color.surface.raised", 3],
