@@ -130,6 +130,7 @@ function scoreRun({ dir, brief, sample, requirement, slides, timing }) {
     brief,
     sample,
     end: exchange.end,
+    answered: turns.length === 0 ? exchange.end === "done" : turns.some((turn) => turn.outcome === "settled"),
     stopReason,
     timedOut: timing.timedOut === true,
     slideCount: slides.length,
@@ -161,11 +162,13 @@ function scoreRun({ dir, brief, sample, requirement, slides, timing }) {
   }
 }
 
-function metricsOf(runs) {
+function metricsOf(all) {
+  const runs = all.filter((run) => run.answered)
   const total = (read) => runs.reduce((sum, run) => sum + read(run), 0)
   const checked = runs.filter((run) => run.checked > 0)
   return {
     count: runs.length,
+    unanswered: all.length - runs.length,
     timedOut: runs.filter((run) => run.timedOut).length,
     L1: share(
       total((run) => Number(run.finished === true)),
@@ -201,7 +204,7 @@ function metricsOf(runs) {
       missing: runs.filter((run) => run.firstSeconds === null).length,
     },
     C2: { value: total((run) => run.mismatches.length), checked: total((run) => run.comparisons.length) },
-    chargeUsd: { total: total((run) => run.chargeUsd), ...spread(runs.map((run) => run.chargeUsd)) },
+    chargeUsd: { total: total((run) => run.chargeUsd), ...spread(all.map((run) => run.chargeUsd)) },
     elapsedSeconds: spread(runs.map((run) => run.elapsedSeconds)),
   }
 }
@@ -228,17 +231,18 @@ export function writeScore(folder, out) {
   const scoreboard = scoreArm(folder)
   writeJson(path.join(out, "scoreboard.json"), scoreboard)
   const header =
-    "| Brief | Runs | L1 | L2 | L4 | L5 USD p50/p90 | L5 sec p50/p90 | D1 | D4 | C1 sec p50/p90 | C2 mismatches/claims |"
+    "| Brief | Runs | USD per run p50/p90 | L1 | L2 | L4 | L5 USD p50/p90 | L5 sec p50/p90 | D1 | D4 | C1 sec p50/p90 | C2 mismatches/claims |"
   const row = (name, m) =>
-    `| ${name} | ${m.count} | ${ratio(m.L1)} | ${ratio(m.L2)} | ${ratio(m.L4)} | ${middle(m.L5.usdPerCheckedSlide)} | ${middle(m.L5.secondsPerCheckedSlide)} | ${ratio(m.D1)} | ${ratio(m.D4)} | ${middle(m.C1.seconds)} | ${m.C2.value}/${m.C2.checked} |`
+    `| ${name} | ${m.count} | ${middle(m.chargeUsd)} | ${ratio(m.L1)} | ${ratio(m.L2)} | ${ratio(m.L4)} | ${middle(m.L5.usdPerCheckedSlide)} | ${middle(m.L5.secondsPerCheckedSlide)} | ${ratio(m.D1)} | ${ratio(m.D4)} | ${middle(m.C1.seconds)} | ${m.C2.value}/${m.C2.checked} |`
   const rows = Object.entries(scoreboard.byBrief).map(([name, metrics]) => row(name, metrics))
   const markdown = [
     header,
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     row("All briefs", scoreboard.metrics),
     ...rows,
     "",
     `Ledger charges: $${display(scoreboard.metrics.chargeUsd.total)} across ${scoreboard.metrics.count} runs.`,
+    `Runs the model never answered, left out of every metric: ${scoreboard.metrics.unanswered}.`,
     `First visible result missing in ${scoreboard.metrics.C1.missing} runs.`,
     "JSON includes min, median, p90, max, claim checks and the per-run results.",
     "",

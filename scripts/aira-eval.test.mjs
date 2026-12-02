@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { mkdtempSync, readFileSync, rmSync } from "node:fs"
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { test } from "node:test"
@@ -31,6 +31,21 @@ test("retains exact content per slide and counts a left row with a reason as acc
   assert.equal(metrics.D1.measured, 1)
   assert.equal(metrics.C2.value, 0)
   assert.equal(metrics.L5.usdPerCheckedSlide.count, 0)
+})
+
+test("leaves a run the model refused out of every metric", () => {
+  const folder = mkdtempSync(path.join(tmpdir(), "aira-eval-refused-"))
+  try {
+    cpSync(path.join(fixture, "example"), path.join(folder, "example"), { recursive: true })
+    const refused = [{ id: "t", request: null, started: null, ended: null, outcome: "released", chargeUsd: 0 }]
+    writeFileSync(path.join(folder, "example", "turns.json"), JSON.stringify(refused))
+    const { metrics } = scoreArm(folder)
+    assert.equal(metrics.count, 0)
+    assert.equal(metrics.unanswered, 1)
+    assert.equal(metrics.D1.denominator, 0)
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
 })
 
 test("unblinds each packet, uses independent pairs for the sign test, and counts action titles", () => {
