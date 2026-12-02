@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  type Emphasis,
-  focusIn,
-  items,
-  names,
-  text,
-  keysOf,
-} from "../block-props.js"
+import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -61,7 +51,7 @@ export const roadmap = defineBlock({
   guidance:
     "Group the items into a few themes and name each theme by its outcome. Give each item a start and an end month as YYYY-MM, the end month included; work that overlaps in time gets its own row in its theme. Choose the period so the plan spans 4 to 12 periods. Milestones are single months on their own track. Set focus to the item or milestone the title is about.",
   layout: "sequence",
-  minimum: blockRules({ w: 960 }),
+  minimum: { w: "{sizing.roadmap.minimum.w}" },
   props: {
     themes: names(["Open new markets", "Grow online sales", "Cut delivery times", "Lower store costs"], {
       min: 1,

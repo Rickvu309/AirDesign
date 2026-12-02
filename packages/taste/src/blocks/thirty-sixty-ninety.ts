@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -75,7 +75,7 @@ export const thirtySixtyNinety = defineBlock({
   guidance:
     "Exactly three windows, days 1–30, 31–60 and 61–90, in that order; the block prints the days. Give each window one focus, a verb that differs from the others (Learn, Decide, Deliver), two to five actions, one a line and each starting with a verb, and the result that closes it: a decision, a deliverable or a milestone. An empty result reads Result to be agreed. For stages of their own lengths use phases, and for horizons without dates use now next later.",
   layout: "grid",
-  minimum: blockRules({ w: 1144 }),
+  minimum: { w: "{sizing.thirtySixtyNinety.minimum.w}" },
   props: {
     windows: items(
       ["focus", "actions", "result"],

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, text, counts } from "../block-props.js"
+import { BlockPropertyError, names, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const trackerRules = counts({ fewest: 3, most: 7 })
@@ -11,7 +11,7 @@ export const progressTracker = defineBlock({
   guidance:
     "Three to seven steps that follow one another in a fixed order, each named in one or two words in the same form (Diagnose, Design, Build, Roll out). Set current to the step the plan is in: the steps before it are marked Done with a tick, the current one In progress, the rest Not started, and the block states the position in words, such as Step 3 of 4. Keep activities to phases, dates to milestones and percentages to progress bars; items done in any order belong in a checklist.",
   layout: "sequence",
-  minimum: blockRules({ w: 696 }),
+  minimum: { w: "{sizing.progressTracker.minimum.w}" },
   props: {
     steps: names(["Diagnose", "Design", "Build", "Roll out"], { min: 1, max: 12 }, "different step names, in order"),
     current: text("Build", "the name of the step the plan is in now"),

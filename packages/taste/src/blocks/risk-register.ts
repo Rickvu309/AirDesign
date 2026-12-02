@@ -1,17 +1,12 @@
-import { BlockPropertyError, blockRules, type Emphasis, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Emphasis, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
+import { gridOf, ruledRows, stacked, underRule } from "./table.js"
 
 type Risk = Item<"risk" | "rating" | "owner" | "response">
 
-const riskRules = blockRules({
-  ...counts({ fewest: 2, most: 8 }),
-  riskShare: 0.25,
-  ratingShare: 0.12,
-  ownerShare: 0.15,
-})
+const riskRules = counts({ fewest: 2, most: 8 })
 const ratings: Readonly<Record<string, Emphasis>> = { High: "emphasised", Medium: "default", Low: "muted" }
 const levels = Object.keys(ratings)
 const heads = ["Risk", "Rating", "Owner", "Response"] as const
@@ -62,8 +57,21 @@ const said = (kit: Kit, words: string, missing: string) =>
     : kit.part("cell", { name: "Words", text: words.trim() })
 
 function registerFrame(risks: readonly (Risk & { readonly level: string })[], kit: Kit): LayoutFrame {
-  const rest = 1 - riskRules.riskShare - riskRules.ratingShare - riskRules.ownerShare
-  const grid = gridOf(shared([riskRules.riskShare, riskRules.ratingShare, riskRules.ownerShare, rest]), 0, underRule)
+  const responseShare =
+    1 -
+    kit.number("{layout.region.riskRegister.riskShare}") -
+    kit.number("{layout.region.riskRegister.ratingShare}") -
+    kit.number("{layout.region.riskRegister.ownerShare}")
+  const grid = gridOf(
+    [
+      { fr: "{layout.region.riskRegister.riskShare}" },
+      { fr: "{layout.region.riskRegister.ratingShare}" },
+      { fr: "{layout.region.riskRegister.ownerShare}" },
+      { fr: responseShare },
+    ],
+    0,
+    underRule,
+  )
   return {
     type: "frame",
     name: "Risks",
@@ -94,7 +102,7 @@ export const riskRegister = defineBlock({
   guidance:
     'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated, Owner to be agreed or Response to be agreed where a field is empty. Eight risks is the most. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',
   layout: "grid",
-  minimum: blockRules({ w: 1144 }),
+  minimum: { w: "{sizing.riskRegister.minimum.w}" },
   props: {
     risks: items(
       ["risk", "rating", "owner", "response"],

@@ -1,16 +1,12 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
+import { gridOf, ruledRows, stacked, underRule } from "./table.js"
 
 type Decision = Item<"decision" | "options" | "decides" | "date">
 
-const decisionRules = blockRules({
-  ...counts({ most: 7, fewestOptions: 2, mostOptions: 4 }),
-  decisionShare: 0.195,
-  metaShare: 0.165,
-})
+const decisionRules = counts({ most: 7, fewestOptions: 2, mostOptions: 4 })
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const gutter = "{space.200}"
 const noDecider = "Decision maker to be confirmed"
@@ -126,13 +122,20 @@ function holder(head: Head, kind: "head" | "body", children: readonly Child[]): 
 }
 
 function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
-  const shares = [
-    decisionRules.decisionShare,
-    1 - decisionRules.decisionShare - 2 * decisionRules.metaShare,
-    decisionRules.metaShare,
-    decisionRules.metaShare,
-  ]
-  const grid = gridOf(shared(shares), 0, underRule)
+  const optionsShare =
+    1 -
+    kit.number("{layout.region.decisionsNeeded.decisionShare}") -
+    2 * kit.number("{layout.region.decisionsNeeded.metaShare}")
+  const grid = gridOf(
+    [
+      { fr: "{layout.region.decisionsNeeded.decisionShare}" },
+      { fr: optionsShare },
+      { fr: "{layout.region.decisionsNeeded.metaShare}" },
+      { fr: "{layout.region.decisionsNeeded.metaShare}" },
+    ],
+    0,
+    underRule,
+  )
   return {
     type: "frame",
     name: "Decisions",
@@ -159,7 +162,7 @@ export const decisionsNeeded = defineBlock({
   guidance:
     "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Seven decisions is the most.",
   layout: "sequence",
-  minimum: blockRules({ w: 1144 }),
+  minimum: { w: "{sizing.decisionsNeeded.minimum.w}" },
   props: {
     decisions: items(
       ["decision", "options", "decides", "date"],

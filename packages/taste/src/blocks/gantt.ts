@@ -1,19 +1,10 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Emphasis,
-  focusIn,
-  type Item,
-  items,
-  keysOf,
-  text,
-} from "../block-props.js"
+import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { calendarOf, type Day, dayOf, periodName, yearsOf } from "./gantt-calendar.js"
+import type { Column } from "./table.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
 
-const rules = blockRules({ markReach: 4, noteReach: 2, names: 2, calendar: 3, owners: 1 })
 const estimate = "~"
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noOwner = "Owner to be agreed"
@@ -37,8 +28,12 @@ const lightOf = (focus: string, label: string): Emphasis =>
 
 const inside = (edge: number, rooms: readonly Span[]) => rooms.some(({ from, to }) => from < edge && edge < to)
 
-function columnsOf(owned: boolean) {
-  return [{ fr: rules.names }, { fr: rules.calendar }, ...(owned ? [{ fr: rules.owners }] : [])]
+function columnsOf(owned: boolean): readonly Column[] {
+  return [
+    { fr: "{layout.region.gantt.namesShare}" },
+    { fr: "{layout.region.gantt.calendarShare}" },
+    ...(owned ? [{ fr: "{layout.region.gantt.ownersShare}" } as const] : []),
+  ]
 }
 
 function rowOf(name: string, owned: boolean, cell: Cell, children: readonly Child[]): LayoutFrame {
@@ -102,7 +97,7 @@ export const gantt = defineBlock({
   guidance:
     'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column. Fifteen tasks is the most: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',
   layout: "plot",
-  minimum: { regular: blockRules({ w: 800 }), dense: blockRules({ w: 800 }) },
+  minimum: { w: "{sizing.gantt.minimum.w}" },
   forms,
   props: {
     tasks: items(
@@ -133,6 +128,7 @@ export const gantt = defineBlock({
   },
   variants: [],
   build: ({ tasks, milestones, today, focus }, kit, form) => {
+    const noteReach = kit.number("{layout.region.gantt.noteReachPeriods}")
     const pitch = pitches[form]
     focusIn("gantt", focus, [...tasks.map(({ task }) => task), ...milestones.map(({ milestone }) => milestone)])
     const groups = [...new Set(tasks.map(({ group }) => group.trim()))]
@@ -270,13 +266,13 @@ export const gantt = defineBlock({
     const milestoneRow = (point: (typeof points)[number], at: number) => (cell: Cell) => {
       const key = milestoneKeys[at]!
       const day = (point.start.at + point.end.at) / 2 - first
-      const reach = months / rules.markReach
+      const reach = months / kit.number("{layout.region.gantt.markReachDivisor}")
       const mark = { from: Math.max(0, day - reach), to: Math.min(total, day + reach) }
       const edge = day - reach < 0 ? "center-left" : day + reach > total ? "center-right" : "center-center"
       const free = (room: Span) =>
         room.from >= 0 && room.to <= total && (now === undefined || !(room.from <= now && now <= room.to))
-      const after = { from: day, to: day + months * rules.noteReach }
-      const before = { from: day - months * rules.noteReach, to: day }
+      const after = { from: day, to: day + months * noteReach }
+      const before = { from: day - months * noteReach, to: day }
       const note = free(after)
         ? { room: after, side: "left" }
         : free(before)
@@ -423,7 +419,7 @@ export const gantt = defineBlock({
       ])
 
     const statusRow = (day: Day, at: number) => (cell: Cell) => {
-      const room = { from: at - months * rules.noteReach, to: at + months * rules.noteReach }
+      const room = { from: at - months * noteReach, to: at + months * noteReach }
       const align = room.from < 0 ? "left" : room.to > total ? "right" : "center"
       const shown = { from: Math.max(0, room.from), to: Math.min(total, room.to) }
       return rowOf("Today", owned, cell, [

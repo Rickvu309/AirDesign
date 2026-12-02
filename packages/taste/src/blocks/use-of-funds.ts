@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, list, row, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
@@ -7,15 +7,7 @@ import { numberedSliceSeries } from "../parts/slice.js"
 import { defineBlock } from "./define-block.js"
 import { donutCentre } from "./donut-centre.js"
 
-const rules = blockRules({
-  ...counts({ most: 6, inputLimit: 20 }),
-  hole: 0.7,
-  centre: 0.65,
-  ...counts({ centreChars: 15 }),
-  smallestSlice: 0.06,
-  percentDigits: fixedFacts.fundShareFractionDigits,
-  radix: fixedFacts.decimalBase,
-})
+const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const unit = { kind: "linear", min: -1, max: 1 } as const
@@ -46,7 +38,7 @@ function allocationOf(given: readonly (readonly [string, number])[], raiseAmount
     trailingZeroDisplay: "stripIfInteger",
   })
   const digits = money.resolvedOptions().maximumFractionDigits!
-  const scale = rules.radix ** digits
+  const scale = fixedFacts.decimalBase ** digits
   const units = (major: number, field: string) => {
     const minor = Math.round(major * scale)
     if (major <= 0 || minor / scale !== major || !Number.isSafeInteger(minor))
@@ -88,6 +80,7 @@ function allocationOf(given: readonly (readonly [string, number])[], raiseAmount
 }
 
 function donut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit): LayoutFrame {
+  const hole = kit.number("{layout.region.useOfFunds.holeShare}")
   let from = 0
   const arcs = parts.map(({ share }, index) => {
     const to = index === parts.length - 1 ? 1 : from + share
@@ -109,14 +102,14 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
           name: `Slice: ${keys[index]!}`,
           from,
           to,
-          hole: rules.hole,
+          hole,
           series: numberedSliceSeries[index]!,
         }),
       ),
-      donutCentre(kit, centre, rules.centre, "Raise"),
+      donutCentre(kit, centre, kit.number("{layout.region.useOfFunds.centreShare}"), "Raise"),
       ...arcs.map(({ from, to, index }) => {
         const angle = (from + to) * Math.PI
-        const distance = (1 + rules.hole) / 2
+        const distance = (1 + hole) / 2
         return kit.part(
           "value-label",
           { name: `Number: ${keys[index]!}`, text: String(index + 1), side: "inside", on: "accent" },
@@ -134,7 +127,7 @@ export const useOfFunds = defineBlock({
   guidance:
     "Give one raise amount in a single currency, and two to six distinct uses as [name, amount] pairs in that currency. Say what each use buys. The remaining amount appears as Unallocated. Name the scenario in the heading when comparing separate raises. Leave valuation and deal terms out. Use the ask for an amount without an allocation.",
   layout: "plot",
-  minimum: blockRules({ w: 1040, h: 505 }),
+  minimum: { w: "{sizing.useOfFunds.minimum.w}", h: "{sizing.useOfFunds.minimum.h}" },
   advice:
     "Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
   props: {
@@ -158,9 +151,13 @@ export const useOfFunds = defineBlock({
     if (terms.test([heading, raiseLabel, ...allocations.map(([name]) => name)].join(" ")))
       refuse("allocations", "Keep valuation and deal terms on their own slide.")
     const { money, parts } = allocationOf(allocations, raiseAmount, currency.trim().toUpperCase())
-    const chart = parts.every(({ share }) => share >= rules.smallestSlice)
+    const smallestSlice = kit.number("{layout.region.useOfFunds.smallestSliceShare}")
+    const chart = parts.every(({ share }) => share >= smallestSlice)
     const keys = keysOf(parts.map(({ name }) => name))
-    const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: rules.percentDigits })
+    const percent = new Intl.NumberFormat("en-US", {
+      style: "percent",
+      maximumFractionDigits: fixedFacts.fundShareFractionDigits,
+    })
     const fullAmount = money.format(raiseAmount)
     const currencyCode = money.resolvedOptions().currency!
     const centreAmount =

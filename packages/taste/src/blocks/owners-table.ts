@@ -1,13 +1,10 @@
-import { BlockPropertyError, blockRules, gridMost, list, text, type Values, counts } from "../block-props.js"
+import { BlockPropertyError, gridMost, list, text, type Values, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
 
-const ownersRules = blockRules({
-  ...counts({ fewestRoles: 2, mostRoles: 6, fewestTasks: 2, mostTasks: 10 }),
-  taskShare: 0.36,
-})
+const ownersRules = counts({ fewestRoles: 2, mostRoles: 6, fewestTasks: 2, mostTasks: 10 })
 const roles = {
   R: "Responsible",
   A: "Accountable",
@@ -150,7 +147,8 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
       }),
     ),
   }
-  const taskFr = (count * ownersRules.taskShare) / (1 - ownersRules.taskShare)
+  const taskShare = kit.number("{layout.region.ownersTable.taskShare}")
+  const taskFr = (count * taskShare) / (1 - taskShare)
   const grid = gridOf([{ fr: taskFr }, ...header.slice(1).map(() => ({ fr: 1 }))], 0, underRule)
   return {
     type: "frame",
@@ -180,7 +178,7 @@ export const ownersTable = defineBlock({
   guidance:
     "Tasks as rows, each an action that starts with a verb, and two to six roles, teams or organisations as columns. In each cell write R for the role that does the work, A for the one role that answers for it, C for a role consulted, I for one kept informed, R/A where the accountable role also does the work, and nothing where the role takes no part. Every task has one A and at least one R; a task with no A yet reads Accountable to be agreed. The block spells out the letters it uses in a key above the table. For one owner and a date per action use the plan table, and for the next few actions use next steps.",
   layout: "grid",
-  minimum: blockRules({ w: 944 }),
+  minimum: { w: "{sizing.ownersTable.minimum.w}" },
   props: ownersProps([
     ["Task", "Operations", "Finance", "People", "Technology"],
     ["Set the pilot budget", "R", "A", "C", "C"],

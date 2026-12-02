@@ -1,6 +1,6 @@
 import type { Resolved } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
@@ -114,7 +114,7 @@ export const nextSteps = defineBlock({
   guidance:
     "Lead with a heading that says what the steps add up to. Write each step as an action, verb first, worded the same way across steps, and give it the owner and the date. Leave an owner or date empty while it is still to be agreed and the block says so. Extra lines in a step are its sub-points, one level deep. To group the steps by organisation, such as the client and the project team, name the party on every step and keep each party's steps together. Seven steps is the most: a full schedule belongs in a plan table or a roadmap.",
   layout: "sequence",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.nextSteps.minimum.w}" },
   props: {
     heading: text("Five steps set up the Benelux launch by March"),
     steps: items(

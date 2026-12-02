@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { answers } from "../parts/tick-box.js"
@@ -83,7 +83,7 @@ export const checklist = defineBlock({
   guidance:
     "Write each item as an action starting with a verb, or each as a question, the same way throughout. Answer each one to do, done or not applicable; an item that does not apply answers not applicable rather than staying unticked. Group the items under short stage headings of at most seven, in the order they are done, and leave the group empty for one ungrouped list.",
   layout: "sequence",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.checklist.minimum.w}" },
   props: {
     items: items(
       ["group", "check", "state"],

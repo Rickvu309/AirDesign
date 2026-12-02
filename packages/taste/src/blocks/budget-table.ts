@@ -1,13 +1,10 @@
-import { BlockPropertyError, blockRules, gridMost, keysOf, list, text, type Values, counts } from "../block-props.js"
+import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, readTable, ruledRows, shared, stacked } from "./table.js"
 
-const budgetRules = blockRules({
-  ...counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 }),
-  labelShare: 0.36,
-})
+const budgetRules = counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 })
 const figure = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(e?)$/u
 const nothing = /^(?:0|[-–—])$/u
 const noSpend = "—"
@@ -135,7 +132,8 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
   const withTotal = (costs: readonly Cost[]) => [...costs, sumOf(costs)]
   const byPeriod = (from: readonly Line[]) =>
     periods.map((_, at) => sumOf(from.map(({ costs }) => costs[at] ?? "unknown")))
-  const labelFr = (columns.length * budgetRules.labelShare) / (1 - budgetRules.labelShare)
+  const labelShare = kit.number("{layout.region.budgetTable.labelShare}")
+  const labelFr = (columns.length * labelShare) / (1 - labelShare)
   const grid = gridOf(shared([labelFr, ...columns.map(() => 1)]), gutter, (kind) => ({
     t: kind === "head" ? 0 : band,
     r: 0,
@@ -234,7 +232,7 @@ export const budgetTable = defineBlock({
   guidance:
     "The header gives the currency and unit, such as $ thousand, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, a dash where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
   layout: "grid",
-  minimum: blockRules({ w: 800 }),
+  minimum: { w: "{sizing.budgetTable.minimum.w}" },
   props: budgetProps([
     ["$ thousand", "2027", "2028", "2029"],
     ["Store fit-out", "1,200", "300", "—"],
