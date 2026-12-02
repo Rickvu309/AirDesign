@@ -143,7 +143,7 @@
     },
     {
       "case": "The causes belong in fixed named categories around a spine",
-      "expected": "Use the fishbone variant. Keep this block for a free set of causes pointing at one result."
+      "expected": "Use the fishbone block to group possible causes around a spine."
     }
   ],
   "measures": [

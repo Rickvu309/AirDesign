@@ -76,6 +76,26 @@ it("keeps the known pieces of an incomplete stack and leaves its total unspecifi
   expect(chart.text("Total: East").chars).toBe("35")
 })
 
+it("draws complete percentage bars to the same endpoint and leaves undefined shares blank", () => {
+  const chart = drawn("bar", {
+    variant: "100%",
+    categories: ["West", "East", "North", "South"],
+    series: [
+      ["Online", [20, 60, 30, 0]],
+      ["Store", [60, 60, null, 0]],
+    ],
+  })
+  const west = chart.at("Segment: Online in West")
+  const east = chart.at("Segment: Online in East")
+  expect(west.w / east.w).toBeCloseTo(0.5)
+  expect(right(chart.at("Segment: Store in West"))).toBeCloseTo(right(chart.at("Segment: Store in East")))
+  expect(chart.text("Total: West").chars).toBe("100%")
+  expect(chart.text("Total: North").chars).toBe("Incomplete")
+  expect(chart.text("Total: South").chars).toBe("No total")
+  expect(chart.has("Segment: Online in North")).toBe(false)
+  expect(chart.has("Segment: Online in South")).toBe(false)
+})
+
 it("keeps both tested outcomes on their true side of the base and skips an incomplete row", () => {
   const placed = block(
     "tornado",

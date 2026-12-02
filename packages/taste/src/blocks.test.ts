@@ -24,13 +24,13 @@ describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (ne
   it.each(definitions.filter((definition) => definition.need === need))(
     "builds $name and its declared variants using only parts and layout frames, with unique sibling names",
     ({ name, props, variants }) => {
-      const draw = (input: Record<string, string>) => block(name, input, { theme, size: wide })
+      const draw = (input: Readonly<Record<string, unknown>>) => block(name, input, { theme, size: wide })
       expect(draw({})).toMatchObject({ type: "frame", props: { origin: { block: name } } })
       for (const variant of variants) {
         const selectors = Object.entries(props).filter(([, { options }]) => options?.includes(variant))
         expect(selectors, `${name} in ${id} / wide: one property must select "${variant}"`).toHaveLength(1)
         const [field] = selectors[0]!
-        const input = { [field]: variant }
+        const input = { ...sampleOf(name, variant), [field]: variant }
         expect(draw(input)).toMatchObject({ type: "frame", props: { origin: { block: name, props: input } } })
       }
     },

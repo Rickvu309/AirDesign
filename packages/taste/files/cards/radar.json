@@ -63,6 +63,7 @@
     },
     {
       "id": "radar-line-key",
+      "variants": ["legend"],
       "rule": "Is each profile named, by a label on its line or a key, and told apart from the other by line style or colour at every crossing?",
       "source": {
         "id": "W3-PROVE-RAD2",

@@ -87,7 +87,7 @@
     },
     {
       "id": "bar-stack-meaning",
-      "variants": ["stacked"],
+      "variants": ["stacked", "100%"],
       "rule": "For a part-to-whole stack, does each segment represent a distinct component of the total stated for its row?",
       "when": "stacked bars",
       "source": {

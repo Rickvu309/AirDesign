@@ -46,6 +46,23 @@ const teams = ["Cash", "Risk", "Budget", "Forecast"]
 const post = (role: string, reports: readonly object[] = [], more: object = {}) => ({ role, ...more, reports })
 
 describe("org chart", () => {
+  it("places current and proposed reporting trees side by side with separate reporting lines", () => {
+    const chart = drawn({
+      variant: "comparison",
+      posts: [post("Finance", [post("Planning")]), post("Finance", [post("Treasury")])],
+    })
+    expect(chart.words("Current structure")).toBe("Current structure")
+    expect(chart.words("Proposed structure")).toBe("Proposed structure")
+    const current = chart.box("Current: Finance")
+    const proposed = chart.box("Proposed: Finance")
+    expect(current.x + current.w).toBeLessThan(proposed.x)
+    expect(current.y).toBeCloseTo(proposed.y)
+    expect(chart.sites("Current: Finance to Current: Planning")).toBe("bt")
+    expect(chart.sites("Proposed: Finance to Proposed: Treasury")).toBe("bt")
+    expect(chart.problems()).toEqual([])
+    expect(() => drawn({ variant: "comparison", posts: [post("Finance")] })).toThrow(/current.*proposed/i)
+  })
+
   it("puts one head on top, each rank on one line, and every box of a rank the same width and height", () => {
     const chart = drawn()
     for (const rank of [directors, teams]) {

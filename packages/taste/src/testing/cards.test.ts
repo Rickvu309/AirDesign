@@ -340,7 +340,7 @@ it("requires the unordered list rule on the bullet sheet and numbering on the nu
   expect(bullet?.defaultSample).toBe(true)
   expect(number?.variant).toBe("number")
   expect(bullet?.rules.find(({ id }) => id === "list-item-unordered")?.variants).toEqual(["list/bullet"])
-  expect(number?.rules.find(({ id }) => id === "list-item-numbering")?.variants).toContain("number")
+  expect(number?.rules.find(({ id }) => id === "list-item-numbering")?.variants).toContain("list/number")
 })
 
 describe("a checklist and the conditions on its rules", () => {

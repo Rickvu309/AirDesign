@@ -3,18 +3,28 @@ import { isText, type Layer, type TextLayer } from "../layers.js"
 type Box = Layer["box"]
 
 function chartOf(layers: readonly Layer[]) {
-  const frame = layers.find(({ name }) => name === "Reporting lines")
+  const trees = new Set(
+    layers
+      .filter(
+        ({ name }) =>
+          name === "Reporting lines" || name === "Current reporting lines" || name === "Proposed reporting lines",
+      )
+      .map(({ id }) => id),
+  )
   const holders = new Set([
-    frame?.id,
-    ...layers.filter(({ parent, shape }) => parent === frame?.id && shape === undefined).map(({ id }) => id),
+    ...trees,
+    ...layers
+      .filter(({ parent, shape }) => parent !== undefined && trees.has(parent) && shape === undefined)
+      .map(({ id }) => id),
   ])
   const posts = layers.filter(
-    (layer): layer is TextLayer => holders.has(layer.parent) && isText(layer) && layer.shape !== "line",
+    (layer): layer is TextLayer =>
+      layer.parent !== undefined && holders.has(layer.parent) && isText(layer) && layer.shape !== "line",
   )
   const boxes = new Map(posts.map(({ name, box }) => [name, box]))
   const reports = new Map<string, Box[]>()
   for (const { name, parent, shape } of layers) {
-    if (parent !== frame?.id || shape !== "line") continue
+    if (parent === undefined || !trees.has(parent) || shape !== "line") continue
     const manager = posts.find((post) => name.startsWith(`${post.name} to `))
     const report = manager === undefined ? undefined : boxes.get(name.slice(`${manager.name} to `.length))
     if (manager === undefined || report === undefined || report.y <= manager.box.y + manager.box.h) continue

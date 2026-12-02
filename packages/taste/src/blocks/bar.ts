@@ -19,6 +19,8 @@ import { defineBlock } from "./define-block.js"
 import { barSeries, preferredPlotWidth, seriesBarWidths, seriesBars, seriesCategories } from "./series-bars.js"
 import { sourceProperty } from "./source-line.js"
 
+const variants = ["single", "grouped", "stacked", "100%"] as const
+
 const seriesPlot = (kit: Kit) => ({
   width: kit.number("{part.bar.seriesPlotWidth}"),
   minMarkWidth: kit.number("{sizing.bar.minimum.w}"),
@@ -75,14 +77,14 @@ export const bar = defineBlock({
     order: order("ranked"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
-    variant: choice(["single", "grouped", "stacked"], "single"),
+    variant: choice(variants, "single"),
     categories: seriesCategories,
     series: barSeries,
   },
-  variants: ["single", "grouped", "stacked"],
+  variants,
   build: ({ source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series }, kit) => {
     if (variant !== "single") {
-      const stacked = variant === "stacked"
+      const stacked = variant !== "grouped"
       const { plot, key } = seriesBars(
         {
           categories,
@@ -97,7 +99,15 @@ export const bar = defineBlock({
         },
         kit,
       )
-      return chartFrame("Bar chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, "", key)
+      return chartFrame(
+        "Bar chart",
+        "{layout.region.body.w}",
+        { title, subtitle, source },
+        plot,
+        kit,
+        variant === "100%" ? "Shares are rounded to the nearest percentage point." : "",
+        key,
+      )
     }
     const emphasis = lit("bar", given, focus)
     const shown = ordered(given, order)

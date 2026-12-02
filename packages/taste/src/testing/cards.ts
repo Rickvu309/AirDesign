@@ -57,6 +57,7 @@ export type Card = {
   readonly itemOrder?: ItemOrder
   readonly name: string
   readonly kind: "block" | "part"
+  readonly variants?: readonly string[]
   readonly references: readonly unknown[]
   readonly rules: readonly Rule[]
   readonly measures: readonly Measure[]
@@ -84,6 +85,9 @@ const registerFolder = "register"
 const registerPath = "packages/taste/files/cards/register"
 const cardsDir = () => nodePath().join(filesDir(), "cards")
 
+const namedVariants = (value: unknown) =>
+  Array.isArray(value) && value.every((variant) => typeof variant === "string" && variant.trim() !== "")
+
 const between = (what: string, list: unknown, low: number, high: number) => {
   if (!Array.isArray(list) || list.length < low || list.length > high)
     throw new CardError(
@@ -95,6 +99,9 @@ const between = (what: string, list: unknown, low: number, high: number) => {
 export function parseCard(name: string, raw: unknown, register: ReadonlyMap<string, Source>): Card {
   const card = raw as Partial<Card>
   if (card.kind !== "block" && card.kind !== "part") throw new CardError(`${name}: kind must be block or part`)
+  const named: unknown = card.variants
+  if (named !== undefined && !(card.kind === "block" && namedVariants(named)))
+    throw new CardError(`${name}: only block cards declare variants by name`)
   const exhibits: unknown = card.exhibits
   if (exhibits !== undefined && !(card.kind === "block" && Array.isArray(exhibits) && exhibits.every(isExhibitKind)))
     throw new CardError(`${name}: only blocks declare exhibits from ${exhibitKinds.join(", ")}`)
@@ -128,10 +135,7 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
     if (rule.when !== undefined && (typeof rule.when !== "string" || rule.when.trim() === ""))
       throw new CardError(`${name} ${rule.id}: when must name a visible condition`)
     const variants: unknown = rule.variants
-    if (
-      variants !== undefined &&
-      !(Array.isArray(variants) && variants.every((variant) => typeof variant === "string" && variant !== ""))
-    )
+    if (variants !== undefined && !namedVariants(variants))
       throw new CardError(`${name} ${rule.id}: variants must be a list of names`)
     const scope: unknown = rule.scope
     if (
