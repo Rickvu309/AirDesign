@@ -2,10 +2,12 @@ import { throws } from "node:assert/strict"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 import { stepsOf } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import {
   ciAlsoRuns,
+  estimatedSeconds,
   refuseUndefinedFolder,
   packagesFor,
   recordedSeconds,
@@ -13,6 +15,7 @@ import {
   testsFor,
   unitSecondsBudget,
 } from "./gate.mjs"
+import { blockScopeFor, testsNamingBlocks } from "./gate-block-scope.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -114,6 +117,48 @@ same(
   }),
   { files: ["tests/edit-replay.test.ts"], reach: 302 },
 )
+const root = fileURLToPath(new URL("..", import.meta.url))
+const taste = "packages/taste"
+const radar = `${taste}/src/blocks/radar.ts`
+const agenda = `${taste}/src/blocks/agenda.ts`
+const prove = `${taste}/src/quality-cards/prove.test.ts`
+const plan = `${taste}/src/quality-cards/plan.test.ts`
+const qualityCards = [plan, prove]
+const radarExample = `${taste}/src/flows-blocks.test.ts`
+same(
+  "a leaf edit relates explicit examples and leaves library-wide sweeps to CI",
+  testsNamingBlocks(root, [radarExample, `${taste}/src/block-overflow.test.ts`], blockScopeFor(root, [radar])),
+  [radarExample],
+)
+const cardTestsFor = (changed) =>
+  testsFor({
+    changed,
+    map: mapOf([`${taste}/`], {}, qualityCards),
+    related: qualityCards,
+    inventory: qualityCards,
+    blockScope: blockScopeFor(root, changed),
+  })
+same("a radar-only edit checks prove locally and leaves plan in CI's reach", cardTestsFor([radar]), {
+  files: [prove],
+  reach: 2,
+})
+same("edits to blocks in different needs check both needs", cardTestsFor([radar, agenda]).files, qualityCards)
+same(
+  "a changed verdict is mandatory for its own need",
+  cardTestsFor([radar, `${taste}/files/verdicts/agenda/claude-sonnet-5-5.json`]).files,
+  qualityCards,
+)
+for (const shared of [
+  "packages/doom/src/measure.ts",
+  "apps/api/src/start.ts",
+  `${taste}/files/cards/line.json`,
+  `${taste}/src/parts/quote.ts`,
+  `${taste}/src/blocks/by-need/prove.ts`,
+  `${taste}/src/blocks/calendar-heat-map.ts`,
+  `${taste}/src/blocks/deleted-block.ts`,
+]) {
+  same(`${shared} keeps all quality cards in the gate`, cardTestsFor([radar, shared]).files, qualityCards)
+}
 same(
   "the end names what only ci runs: the unit files left out and each part the map turned on",
   ciAlsoRuns(mapOf(["packages/document/"], { source: true, browser: true, journeys: true, scripts: false }), 75, 301),
@@ -127,6 +172,27 @@ same("a docs change leaves only the scripts part to ci", ciAlsoRuns(mapOf([], { 
   "every script test and the site build",
 ])
 same("no Vitest cache records nothing", recordedSeconds("/nowhere"), {})
+const timingRoot = mkdtempSync(join(tmpdir(), "gate-seconds-"))
+try {
+  const cache = join(timingRoot, "node_modules/.vite/vitest/project")
+  mkdirSync(cache, { recursive: true })
+  mkdirSync(join(timingRoot, "tests"))
+  writeFileSync(join(timingRoot, "tests/unit-seconds.json"), JSON.stringify({ cold: 32, warm: 12 }))
+  writeFileSync(
+    join(cache, "results.json"),
+    JSON.stringify({ projects: { unit: { files: { warm: { duration: 4000 } } } } }),
+  )
+  same(
+    "a fresh worktree uses the checked-in timings and local measurements take precedence",
+    estimatedSeconds(timingRoot),
+    {
+      cold: 32,
+      warm: 4,
+    },
+  )
+} finally {
+  rmSync(timingRoot, { recursive: true, force: true })
+}
 
 same(
   "each changed app or package folder is built, once, and a root file is not",

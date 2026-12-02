@@ -10,8 +10,9 @@ import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { keepSteps, run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
+import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { timeMetric } from "./metrics.mjs"
-import { unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -22,9 +23,9 @@ const secondsPerFile = 1
 export const packagesFor = (changed) =>
   [...new Set(changed.flatMap((file) => file.match(/^(?:apps|packages)\/[^/]+(?=\/)/)?.[0] ?? []))].sort()
 
-export const testsFor = ({ map, related, inventory, changed, seconds = {}, distance = () => 0 }) => {
+export const testsFor = ({ map, related, inventory, changed, seconds = {}, distance = () => 0, blockScope }) => {
   const reach = unitTestsIn(map.unitTests, inventory)
-  const reached = new Set(reach)
+  const reached = new Set(reach.filter((file) => qualityCardTestIn(file, blockScope)))
   const weight = (file) => secondsPerFile + (seconds[file] ?? 0) / 2
   const mustRun = [...new Set([...changed, ...map.readers])].filter((file) => reached.has(file))
   const near = map.unitTests === "all" ? [] : related.filter((file) => reached.has(file) && !mustRun.includes(file))
@@ -73,6 +74,8 @@ export const recordedSeconds = (folder) => {
   }
   return seconds
 }
+
+export const estimatedSeconds = (folder) => ({ ...readUnitSeconds(folder), ...recordedSeconds(folder) })
 
 const runGateChecks = async ({ later, run: runStep, all, cheap, report }) => {
   const choosing = later().then(
@@ -170,9 +173,17 @@ const node = async (args) => {
   return stdout
 }
 
-const relatedTests = async (base, folder) => {
+const relatedTests = async (base, folder, unitFolders) => {
   const listed = path.join(folder, "related.json")
-  await node(["node_modules/vitest/vitest.mjs", "list", "--filesOnly", `--json=${listed}`, "--changed", base])
+  await node([
+    "node_modules/vitest/vitest.mjs",
+    "list",
+    "--filesOnly",
+    `--json=${listed}`,
+    "--changed",
+    base,
+    ...unitFolders,
+  ])
   return [...new Set(JSON.parse(fs.readFileSync(listed, "utf8")).map((entry) => path.relative(root, entry.file)))]
 }
 
@@ -230,7 +241,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const plan = JSON.parse(await node([prove, "prove", "--plan", "--base", against, "--reads", reads]))
         const map = changeMap(plan.changed, graph)
         const inventory = unitTestFiles(root)
-        const related = map.unitTests === "all" || map.unitTests.length === 0 ? [] : await relatedTests(base, ownTemp)
+        const blockScope = map.everything ? undefined : blockScopeFor(root, plan.changed)
+        const candidates =
+          blockScope === undefined
+            ? map.unitTests
+            : testsNamingBlocks(root, unitTestsIn(map.unitTests, inventory), blockScope)
+        const related =
+          candidates === "all" || candidates.length === 0 ? [] : await relatedTests(base, ownTemp, candidates)
         const workspace = await loadWorkspace(root)
         const distances = affectedDistances(workspace, plan.changed)
         const { files: tests, reach } = testsFor({
@@ -238,7 +255,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           related,
           inventory,
           changed: plan.changed,
-          seconds: recordedSeconds(root),
+          blockScope,
+          seconds: related.length === 0 ? {} : estimatedSeconds(root),
           distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
         })
         left = ciAlsoRuns(map, tests.length, reach)
@@ -247,7 +265,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         console.log(
           `gate: ${String(plan.changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by scripts/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,
         )
-        selection = { base, plan, related, tests, tooling }
+        selection = { base, plan, related, tests, tooling, scopedUnitTests: blockScope && map.unitTests }
         return checkSteps.affectedGateStages({ tests, tooling, packages })
       },
       report: async () => {
