@@ -55,8 +55,8 @@ const descriptions: Readonly<Record<string, string>> = {
   "$defs.change.properties.padding":
     "Space in pixels between a text box and its words or a frame and its children. A number sets all sides. Use t, r, b, l to set individual sides.",
   "$defs.change.properties.icon": fieldForms["named-icon"],
-  "$defs.change.properties.arrow": "End arrowhead. true is arrow, false is none.",
-  "$defs.change.properties.startArrow": "Arrowhead where a line starts.",
+  "$defs.change.properties.arrow": "End marker. true is arrow, false is none. Use cardinalities for ER diagrams.",
+  "$defs.change.properties.startArrow": "Start marker. Use cardinalities for ER diagrams.",
   "$defs.change.properties.from": "Where a line starts: a layer's side, which it then follows, or a point.",
   "$defs.change.properties.from.anyOf.0.properties.side": "Left out: the side facing the other end.",
   "$defs.change.properties.from.anyOf.0.properties.along":

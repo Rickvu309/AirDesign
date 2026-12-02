@@ -1,4 +1,4 @@
-import type { Refusal } from "@airdesign/doom"
+import { lineArrowheads, type Refusal } from "@airdesign/doom"
 
 type Expectation = NonNullable<Refusal["expect"]>
 
@@ -26,7 +26,7 @@ export const fieldForms = {
   padding: "A padding number or t, r, b, l in pixels.",
   "crop-sides": "Percents cut from left, top, right and bottom, each from 0 to 99, leaving some of the picture.",
   "single-line": "One line.",
-  "end-arrow": "true, false, or one of none, arrow, triangle, circle.",
+  "end-arrow": `true, false, or one of ${lineArrowheads.join(", ")}.`,
   "move-nodes": "Layers to move.",
   layer: "A frame or a shape.",
   "unlocked-layer": "This layer is locked. Unlock it or choose another.",

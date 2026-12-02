@@ -229,6 +229,33 @@ describe("selecting", () => {
     expect(marqueeSelection(geometry, rect, { deep: false, locked: (id) => id === ids.plain })).toEqual([])
   })
 
+  it("selects a connector when the click or marquee reaches only its crow's foot", () => {
+    const connector = grow([
+      {
+        type: "shape",
+        name: "relationship",
+        props: {
+          strokes: paint,
+          stroke: { weight: 10, align: "center", dash: "solid" },
+          geometry: {
+            kind: "line",
+            start: { x: 0, y: 100 },
+            end: { x: 400, y: 100 },
+            route: "straight",
+            arrows: ["none", "one-or-many"],
+          },
+        },
+      },
+    ])
+    expect(hitChain(connector.geometry.roots, { x: 395, y: 130 }, 4)?.map(({ id }) => id)).toEqual([
+      connector.ids.relationship,
+    ])
+    const rect = rectBetween({ x: 390, y: 128 }, { x: 399, y: 136 })
+    expect(marqueeSelection(connector.geometry, rect, { deep: false, locked: () => false })).toEqual([
+      connector.ids.relationship,
+    ])
+  })
+
   it("drops ids that are no longer on the slide", () => {
     const { geometry: smaller } = grow([tree[0]])
     expect(kept({ ids: [ids.right], inside: ids.group }, smaller)).toEqual({ ids: [], inside: null })

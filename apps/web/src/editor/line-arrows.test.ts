@@ -100,7 +100,10 @@ describe("a line's arrowheads", () => {
     const end = find(model, "end")
     expect(start.label).toBe(borderCopy["Start arrow"])
     expect(end.label).toBe(borderCopy["End arrow"])
-    expect(start.desc).toEqual({ kind: "choice", options: ["none", "arrow", "triangle", "circle"] })
+    expect(start.desc).toEqual({
+      kind: "choice",
+      options: ["none", "arrow", "triangle", "circle", "zero-or-one", "exactly-one", "zero-or-many", "one-or-many"],
+    })
     expect(end.desc).toEqual(start.desc)
     expect(start.value).toBe("none")
     expect(end.value).toBe("arrow")
@@ -108,6 +111,8 @@ describe("a line's arrowheads", () => {
     expect(end.look.form).toBe("list")
     expect(written(end, "triangle")).toMatchObject({ arrows: ["none", "triangle"] })
     expect(written(start, "circle")).toMatchObject({ arrows: ["circle", "arrow"] })
+    expect(written(end, "zero-or-many")).toMatchObject({ arrows: ["none", "zero-or-many"] })
+    expect(written(start, "exactly-one")).toMatchObject({ arrows: ["exactly-one", "arrow"] })
     expect(written(end, "stealth")).toMatchObject({ arrows: ["none", "arrow"] })
     expect(() => find(modelOf("card"), "start")).toThrow(/no border.start/)
     expect(() => find(modelOf("card"), "end")).toThrow(/no border.end/)

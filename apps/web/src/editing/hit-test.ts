@@ -21,7 +21,14 @@ function bodyHit(placed: Placed, local: Point, reach: number): boolean {
     const plate = geometry.label
     if (plate !== undefined && within(plate, local)) return true
     return (
-      doom.routeDistance(geometry.points, geometry.route === "curve", local) <= Math.max(reach, weight / 2 + reach / 2)
+      doom.routeDistance(geometry.points, geometry.route === "curve", local) <=
+        Math.max(reach, weight / 2 + reach / 2) ||
+      cardinalityHit(placed, {
+        x: local.x - reach,
+        y: local.y - reach,
+        w: 2 * reach,
+        h: 2 * reach,
+      })
     )
   }
   if (!paints(node)) return false
@@ -35,6 +42,25 @@ function bodyHit(placed: Placed, local: Point, reach: number): boolean {
   if (geometry?.kind !== "path") return inBox
   if (inBox && node.text !== null) return true
   return pathHit(node, geometry, local, reach, inBox)
+}
+
+function cardinalityHit(
+  { node }: Placed,
+  rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number },
+  matrix = doom.identityMatrix,
+): boolean {
+  const { geometry, stroke, strokes, box } = node
+  if (
+    geometry?.kind !== "line" ||
+    stroke === null ||
+    stroke.weight <= 0 ||
+    strokes.length === 0 ||
+    (stroke.sides !== undefined && strokes[0]?.kind === "solid") ||
+    !geometry.arrows.some(doom.isCardinality)
+  )
+    return false
+  const place = ({ x, y }: Point) => apply(matrix, { x: box.flipH ? box.w - x : x, y: box.flipV ? box.h - y : y })
+  return doom.placeArrowheads(geometry, stroke.weight, place, true).some((head) => head.overlaps(rect))
 }
 
 let scratch: CanvasRenderingContext2D | null = null
@@ -147,6 +173,14 @@ export function intersects(
 ): boolean {
   const { bounds } = placed
   return (
-    bounds.left <= rect.right && bounds.right >= rect.left && bounds.top <= rect.bottom && bounds.bottom >= rect.top
+    (bounds.left <= rect.right &&
+      bounds.right >= rect.left &&
+      bounds.top <= rect.bottom &&
+      bounds.bottom >= rect.top) ||
+    cardinalityHit(
+      placed,
+      { x: rect.left, y: rect.top, w: rect.right - rect.left, h: rect.bottom - rect.top },
+      placed.matrix,
+    )
   )
 }

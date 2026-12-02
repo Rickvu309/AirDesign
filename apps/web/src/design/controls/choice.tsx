@@ -1,3 +1,4 @@
+import { arrowhead, isCardinality, lineArrowheads } from "@airdesign/doom"
 import { AlignmentGrid } from "@/design/controls/alignment-grid"
 import { controlLabel } from "@/design/controls/control-label"
 import { designCopy } from "@/copy/design-copy"
@@ -6,6 +7,33 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { optionWord, shownWord } from "@/copy/option-copy"
 import type { ControlProps } from "@/design/panel"
+
+function CardinalityIcon({ field, option }: { field: string; option: string }) {
+  if (field !== "start" && field !== "end") return null
+  const kind = lineArrowheads.find((kind) => kind === option)
+  if (kind === undefined || !isCardinality(kind)) return null
+  const weight = 1
+  const head = arrowhead(kind, weight)
+  if (head.kind !== "cardinality") return null
+  const { length, width, stroke, paths, ring } = head
+  return (
+    <svg
+      viewBox={`-${String(weight)} -${String(weight)} ${String(length + 2 * weight)} ${String(width + 2 * weight)}`}
+      className={field === "start" ? "size-4 shrink-0 -scale-x-100" : "size-4 shrink-0"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {paths.map((points, index) => (
+        <polyline key={index} points={points.map(({ x, y }) => `${String(x)},${String(y)}`).join(" ")} />
+      ))}
+      {ring === undefined ? null : <circle cx={ring.center.x} cy={ring.center.y} r={ring.radius} />}
+    </svg>
+  )
+}
 
 function ChoiceList({
   control,
@@ -46,6 +74,7 @@ function ChoiceList({
       <SelectContent data-keeps-format data-keeps-selection>
         {options.map((option) => (
           <SelectItem key={option} variant="panel" value={option}>
+            {control.trait === "border" ? <CardinalityIcon field={control.field} option={option} /> : null}
             {control.choices?.find((choice) => choice.value === option)?.label ?? optionWord(control.field, option)}
           </SelectItem>
         ))}

@@ -28,10 +28,10 @@ it("hands other packs only the Doom names they import", () => {
     bindable boundValue boxMatrix bytesOf categoryOf charsByFace childrenOf colorVariable contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
     flows fontFace fontSamples freeLineEnds freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix
-    intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal labelStyle land landEdit layerKind layoutProblems
+    intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
     mediaSize mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
-    overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems placeBox placeSlide
+    overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems placeArrowheads placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
     readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance routeSpots
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideOf

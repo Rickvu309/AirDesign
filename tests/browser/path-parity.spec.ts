@@ -8,7 +8,7 @@ import { test, type Stack } from "./api-stack"
 import { landNodes, openEditor, type Opened } from "./editor-deck"
 import { pdfPages } from "./pdf-file"
 import { parityNodes } from "./path-parity-scene"
-import { differences, measure, parityFaults, type Picture } from "./path-parity-score"
+import { cardinalityFaults, differences, measure, parityFaults, type Picture } from "./path-parity-score"
 
 test.use({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2 })
 
@@ -24,9 +24,11 @@ async function emptySlide(stack: Stack, opened: Opened): Promise<void> {
   await expect(opened.page.locator("[data-slide-box] [data-node]")).toHaveCount(0)
 }
 
-async function paintScene(page: Page, stack: Stack, opened: Opened): Promise<void> {
+async function paintScene(page: Page, stack: Stack, opened: Opened, cardinalities = false): Promise<void> {
   await emptySlide(stack, opened)
-  const nodes = parityNodes().map((node) => (node.parent === "" ? { ...node, parent: opened.slide } : node))
+  const nodes = parityNodes(cardinalities).map((node) =>
+    node.parent === "" ? { ...node, parent: opened.slide } : node,
+  )
   await landNodes(stack, opened, nodes)
   const last = nodes.at(-1)?.id ?? ""
   await expect(page.locator(`[data-slide-entry="1"] [data-slide-thumb] [data-node="${last}"]`).first()).toBeAttached()
@@ -57,7 +59,7 @@ test("the path scene exports as a PDF beside its canvas for the poppler check @p
   stack,
 }) => {
   const opened = await openEditor(page, context, stack)
-  await paintScene(page, stack, opened)
+  await paintScene(page, stack, opened, true)
   const canvas = await page.locator("[data-slide-box]").screenshot()
   await page.evaluate(() => {
     window.print = () => {}
@@ -70,4 +72,12 @@ test("the path scene exports as a PDF beside its canvas for the poppler check @p
   const { pathParityCanvas, pathParityPdf } = await import("../../scripts/pdf-sample.mjs")
   await writeFile(pathParityCanvas, canvas)
   await writeFile(pathParityPdf, pdf)
+})
+
+test("relationship cardinality paints on the canvas and filmstrip", async ({ page, context, stack }) => {
+  const opened = await openEditor(page, context, stack)
+  await paintScene(page, stack, opened, true)
+  const canvas = picture(await page.locator("[data-slide-box]").screenshot())
+  const thumb = picture(await page.locator('[data-slide-entry="1"] [data-slide-thumb]').screenshot())
+  expect([...cardinalityFaults("canvas", canvas), ...cardinalityFaults("filmstrip", thumb)]).toEqual([])
 })

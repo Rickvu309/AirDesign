@@ -17,7 +17,8 @@ import {
 export type End =
   | { readonly x: Px; readonly y: Px }
   | { readonly node: NodeId; readonly site: "t" | "r" | "b" | "l" | "c"; readonly along?: number }
-export const lineArrowheads = ["none", "arrow", "triangle", "circle"] as const
+export const cardinalities = ["zero-or-one", "exactly-one", "zero-or-many", "one-or-many"] as const
+export const lineArrowheads = ["none", "arrow", "triangle", "circle", ...cardinalities] as const
 export type Arrow = (typeof lineArrowheads)[number]
 export const pathLimit = 4_000
 export const readPathData: Reader<string> = matching(/^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\- ]+$/, pathLimit, {

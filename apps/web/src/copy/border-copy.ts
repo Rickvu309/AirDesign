@@ -9,6 +9,10 @@ export const startArrowLabel = borderCopy["Start arrow"]
 export const endArrowLabel = borderCopy["End arrow"]
 
 export const borderWords: Readonly<Record<string, string>> = {
+  "zero-or-one": "Zero or one",
+  "exactly-one": "Exactly one",
+  "zero-or-many": "Zero or many",
+  "one-or-many": "One or many",
   "border.none": "None",
   "border.solid": "Solid",
   "border.dash": "Dashed",

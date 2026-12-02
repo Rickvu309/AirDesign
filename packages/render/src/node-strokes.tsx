@@ -51,16 +51,24 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
     ...(arrows[1] === "none" ? {} : { markerEnd: `url(#${id}-end)` }),
   }
   const plate = geometry?.kind === "line" ? geometry.label : undefined
+  const rings =
+    geometry?.kind === "line" && arrows.some(doom.isCardinality)
+      ? doom
+          .placeArrowheads(geometry, stroke.weight, (point) => point, true)
+          .flatMap(({ ring }) => (ring === undefined ? [] : [ring]))
+      : []
+  const maskedShaft = plate !== undefined || rings.length > 0
   const reach = stroke.weight * 4
-  const around =
-    plate === undefined
-      ? undefined
-      : {
-          x: Math.min(0, plate.x) - reach,
-          y: Math.min(0, plate.y) - reach,
-          w: Math.max(w, plate.x + plate.w) - Math.min(0, plate.x) + 2 * reach,
-          h: Math.max(h, plate.y + plate.h) - Math.min(0, plate.y) + 2 * reach,
-        }
+  const labelX = Math.min(0, plate?.x ?? 0)
+  const labelY = Math.min(0, plate?.y ?? 0)
+  const labelRight = plate === undefined ? 0 : plate.x + plate.w
+  const labelBottom = plate === undefined ? 0 : plate.y + plate.h
+  const around = {
+    x: labelX - reach,
+    y: labelY - reach,
+    width: Math.max(w, labelRight) - labelX + 2 * reach,
+    height: Math.max(h, labelBottom) - labelY + 2 * reach,
+  }
   if (sides !== undefined && first?.kind === "solid")
     return (
       <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -113,17 +121,15 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
             <path d={shape} fill="black" />
           </mask>
         ) : null}
-        {plate === undefined || around === undefined ? null : (
-          <mask
-            id={`${id}-label`}
-            maskUnits="userSpaceOnUse"
-            x={around.x}
-            y={around.y}
-            width={around.w}
-            height={around.h}
-          >
-            <rect x={around.x} y={around.y} width={around.w} height={around.h} fill="white" />
-            <rect x={plate.x} y={plate.y} width={plate.w} height={plate.h} fill="black" />
+        {!maskedShaft ? null : (
+          <mask id={`${id}-label`} maskUnits="userSpaceOnUse" {...around}>
+            <rect {...around} fill="white" />
+            {plate === undefined ? null : (
+              <rect x={plate.x} y={plate.y} width={plate.w} height={plate.h} fill="black" />
+            )}
+            {rings.map(({ center, radius }, at) => (
+              <circle key={at} cx={center.x} cy={center.y} r={radius} fill="black" />
+            ))}
           </mask>
         )}
         {arrows[0] === "none" ? null : (
@@ -134,7 +140,7 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
         )}
       </defs>
       <g
-        {...(plate !== undefined
+        {...(maskedShaft
           ? { mask: `url(#${id}-label)` }
           : align === "inside"
             ? { clipPath: `url(#${id}-clip)` }
@@ -153,12 +159,12 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
               strokeWidth={weight}
               strokeDasharray={dash.length === 0 ? undefined : dash.join(" ")}
               {...corners}
-              {...(plate === undefined ? markers : {})}
+              {...(maskedShaft ? {} : markers)}
             />
           )),
         )}
       </g>
-      {plate === undefined
+      {!maskedShaft
         ? null
         : outline.stroke.map((d, index) => <path key={index} d={d} fill="none" stroke="none" {...markers} />)}
     </svg>

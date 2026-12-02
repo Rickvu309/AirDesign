@@ -140,8 +140,7 @@ function strokeChange(context: ChangeContext, control: PanelControl, value: unkn
         : []
     case "border.start":
     case "border.end": {
-      const arrow =
-        value === "none" || value === "arrow" || value === "triangle" || value === "circle" ? value : undefined
+      const arrow = doom.lineArrowheads.find((kind) => kind === value)
       if (arrow === undefined) return []
       const atEnd = keyOf(control) === "border.end"
       return setEach(context, "geometry", (id) => {
