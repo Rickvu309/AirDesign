@@ -1,0 +1,126 @@
+{
+  "name": "entity-relationship",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show the tables or data entities relevant to one question, the fields that distinguish them, and how records can relate.",
+  "references": [
+    {
+      "title": "MySQL Employees Sample Database, Employees structure",
+      "url": "https://dev.mysql.com/doc/employee/en/images/employees-schema.png",
+      "what was measured": "Raster. Employees entity blue header y≈257–286, 29 px. Six field rows have black text centres about 28 px apart. Header is about 104% of field pitch."
+    },
+    {
+      "title": "MySQL Workbench, Sakila EER diagram",
+      "url": "https://dev.mysql.com/doc/workbench/en/images/wb-sakila-eer.png",
+      "what was measured": "Raster. Film entity header y≈190–213, 23 px. First three adjacent field ink centres about y=219, 237 and 255, median pitch 18 px. Header is about 128% of field pitch."
+    },
+    {
+      "title": "US Office of Personnel Management, USA Staffing API ERD",
+      "url": "https://drc-usadata.opm.gov/document/getdbfile/0/Interconnections_DataAPIs_Documentation-USA%20Staffing%20API%20ERD.pdf",
+      "page": 1,
+      "what was measured": "PDF vector. Time to Hire header bounds x=672.09–856.34 pt and y=18.25–49.43 pt. Customers and Requests fields repeat at 28.01 pt pitch within the entity. Header is 111.3% of field pitch."
+    }
+  ],
+  "rules": [
+    {
+      "id": "entity-relationship-entity-scope",
+      "rule": "Is each entity drawn as one box labelled with its name, with its attributes listed inside that box?",
+      "source": {
+        "id": "W4R-C-FIPS184-IDEF1X",
+        "section": "3.1.2 Entity Syntax (\"An entity is represented as a box\"; \"Each entity is assigned a label\") and 3.4.2 Attribute Syntax (\"Attributes are shown by listing their names, inside the associated entity box\"). Mermaid, Attributes, agrees."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-cardinality",
+      "rule": "Does each end of every relationship line show both the fewest and the most records that can take part at that end (in crow's-foot marks, the inner mark the minimum and the outer mark the maximum)?",
+      "source": {
+        "id": "W4-EFS-MERMAID-ER",
+        "section": "Relationship Syntax (\"The outermost character represents a maximum value, and the innermost character represents a minimum value\"). FIPS 184 3.5.2 states the same minimum-and-maximum choices in its own marks."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-identity",
+      "rule": "Where the diagram separates identifying from non-identifying relationships, are identifying ones drawn as solid lines and non-identifying ones as dashed lines?",
+      "source": {
+        "id": "W4R-C-FIPS184-IDEF1X",
+        "section": "3.5.2.1 Identifying Relationship Syntax (\"A solid line depicts an identifying relationship\") and 3.5.2.2 (\"A dashed line depicts a non-identifying relationship\"). Mermaid, Identification, agrees."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-label",
+      "rule": "Does every relationship line carry a verb or verb phrase that reads as a sentence from one entity to the other, such as “Customer places Order”?",
+      "source": {
+        "id": "W4R-C-FIPS184-IDEF1X",
+        "section": "3.5.3 Specific Connection Relationship Label (\"A relationship is given a name, expressed as a verb or verb phrase placed beside the relationship line\"; \"a sentence can be formed\"). Mermaid, Entities and Relationships (relationship-label), agrees."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-key-roles",
+      "rule": "Where keys are shown, is each key field marked as primary, foreign or unique (such as PK, FK, UK), with both marks on a field that holds two roles?",
+      "source": {
+        "id": "W4-EFS-MERMAID-ER",
+        "section": "Attribute Keys and Comments (\"Keys can be PK, FK or UK\"; \"To specify multiple key constraints on a single attribute, separate them with a comma (e.g., PK, FK)\"). FIPS 184 3.8.2 and 3.9.2 (primary key above a line, \"(FK)\") agree."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-subset",
+      "rule": "When the field lists leave out foreign keys or other fields, does every association still appear as a relationship line?",
+      "source": {
+        "id": "W4-EFS-MERMAID-ER",
+        "section": "Introduction under the page title (\"often a small subset of attributes is enough\"; in a logical model leave foreign keys out \"because the associative relationships already convey the way that entities are associated\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "entity-relationship-trace",
+      "rule": "Can each relationship be followed between the intended entities without passing through unrelated entity boxes?",
+      "source": {
+        "id": "W4-EFS-MERMAID-ER",
+        "section": "Convention for a presentation excerpt. The syntax describes relationship endpoints and leaves path placement to the renderer."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1200 × 380 px (estimate)",
+      "expected": "Three 304 px entity slots and two 140 px channels. Entity names are bold headers: “PaymentAllocation” is 267 px and “SubscriptionEvent” 260 px at 28 px bold in Geist, so a slot needs 267 + 32 px padding. A relationship label such as “belongs to” is 118 px at 24 px, plus a crow's-foot mark at each end, so a channel is 140 px, not 92. Height holds a 44 px header, five 32 px field rows at 24 px (“PK, FK  allocation_id” is 226 px), a second line for types and the selected-fields note. Refuse a smaller box and name the 1200 × 380 px minimum."
+    },
+    {
+      "case": "Two entities",
+      "expected": "Show just the two tables and their relationship. Use a third entity when an association table actually implements a many-to-many relationship in the physical schema."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Six entities with five fields each, three per rank over two ranks: about 1192 × 584 px (estimate; two 236 px ranks, an 80 px channel and a 32 px note), which fits both 16:9 and 4:3. Keep the key rows and mark a field list as selected when it leaves fields out."
+    },
+    {
+      "case": "Long table or field identifiers",
+      "expected": "Wrap display names on actual word boundaries or give an alias with the original in supporting text. Keep a field identifier whole and move data types to a second line or omit them consistently in a logical view."
+    },
+    {
+      "case": "Missing key or cardinality",
+      "expected": "Leave an unprovided field type off consistently. Refuse a relationship with unknown cardinality in a finished physical diagram and ask for the endpoints and their constraints."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse a schema past six entities or with no legible routing. Show the submodel the question needs, link the full schema, or split it by subject area. Use the data table block when the reader needs one table's fields and values, not the links."
+    }
+  ],
+  "measures": [
+    {
+      "id": "entity-relationship-header-pitch",
+      "what": "Median entity header height as a share of field row pitch",
+      "how": "For each entity with at least two adjacent attribute rows measure header-band height down to the first field region and the median centre-to-centre pitch of the attribute text. Count field rows only and skip wrapped rows. Take the median ratio across eligible entities and multiply by 100.",
+      "min": 103,
+      "max": 128,
+      "unit": "%",
+      "basis": "Measured, no published source. One entity per source. Observed ratios 103.6% and 127.8% (MySQL Employees and Sakila rasters) and 111.3% (OPM vector PDF). On review the OPM figure re-measured at 111.3% from vector geometry (header 18.25–49.43 pt, field rows every 28.01 pt). The two MySQL images could not be reopened: dev.mysql.com served a “Technical Difficulties” page on 2026-12-01."
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "block": "entity-relationship",
+  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "checklist": "sha256:ca6c94ec8aaabc4a91458ca153cae836b56645921ce7b58ada9114d4f71306b2",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line each head a separate outlined box with three field rows inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Places shows double bars at Customer and an inner circle with an outer fork at Order. Contains shows double bars at Order and an inner bar with an outer fork at Order line."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Places is dashed and ends at Order, where customer_id is FK only. Contains is solid and ends at Order line, where order_id is PK and FK."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "The inline verbs read from left to right as Customer places Order and Order contains Order line."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "Customer marks customer_id PK and email_address UK, Order marks order_id PK and customer_id FK, and Order line marks order_id PK and FK and line_number PK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The visible foreign keys customer_id and order_id have corresponding Customer–Order and Order–Order line connectors."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "The dashed connector stays in the left gap between boxes and the solid connector stays in the right gap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The pale header strips name the boxes, and places and contains each sit in the middle of their own connector."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line match the nouns in the headline, which also uses place for the first link."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The entity headers, field names and connector verbs all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three names head entity boxes, and even Order line fits in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal strokes link entity boxes, with no bars encoding category values."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide shows an entity-relationship diagram, and its box headings use sans-serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The Key spells out primary key, foreign key and unique key beside PK, FK and UK."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray lettering measures about 13.02:1 on the tinted box headers and 14.42:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline sits just above the three entity boxes and names the customer, order and order-line model."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that customers place orders made up of order lines, matching the two links the diagram depicts."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The relationship headline above the boxes runs to eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Customers place orders before describing the orders' contents."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The two lines beneath the boxes explain diagram symbols and key roles. The slide presents no statistical measure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title names the three entities in a record model with crow's-foot relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Order and Order line appear as database entities, with fields such as placed_on and quantity shown as schema attributes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold blue-gray headline on white measures about 14.42:1."
+      }
+    },
+    "consulting": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Each of the three gray headers labels a single box, with the corresponding attribute list directly underneath inside it."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Places shows exactly one at Customer and zero to many at Order via two bars and a circle-fork pair. Contains uses two bars at Order and a bar-fork pair at Order line."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The dashed Customer–Order line goes with the FK-only customer_id, while the solid Order–Order line link goes with the PK/FK order_id."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Places completes the Customer-to-Order sentence and contains completes the Order-to-Order line sentence."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "The two customer_id copies carry PK and FK in their respective boxes, email_address carries UK, both order_id copies carry PK, the child copy adds FK, and line_number carries PK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Order.customer_id and Order line.order_id are visible, and each has a connector to its referenced entity."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Both links connect adjacent box edges in straight runs, with Order at the common endpoint."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name appears on its own box's header band and each action word is framed by the strokes it labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's customers, orders and order lines correspond to the singular names on the boxes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The words places and contains are set flat across the slide, as are the box labels and field rows."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The labels Customer, Order and Order line are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has named boxes and two labeled relationships, with no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible names are sans-serif entity headers in a database diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The lower legend expands the three abbreviated field tags PK, FK and UK."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy lettering measures about 15.24:1 on the light-gray entity bands and 17.37:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold navy title above the boxes summarizes the order model."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes the same customer-to-order-to-order-line chain drawn beneath it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible heading, Customers place orders made up of order lines, has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The Customer–Order relationship appears in the opening words Customers place orders."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The headline is followed by an entity diagram, and the text below it is a notation key."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual uses named record boxes and crow's-foot notation for customer and order data."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content shows the structure of order records and attributes rather than a reported financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large navy title has about 17.37:1 contrast against its white background."
+      }
+    },
+    "editorial": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "The square-cornered boxes enclose their attribute rows and have beige name bands for Customer, Order and Order line."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "The left end of each link shows two bars. At the right ends, Order has circle then fork, and Order line has bar then fork."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The dashed places line matches the non-identifying legend entry and the solid contains line matches the identifying entry, consistent with the PK/FK markings."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "The two lines carry the words places and contains, each forming a sentence with the adjacent headers."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "The diagram tags primary fields with PK, Order.customer_id with FK and Customer.email_address with UK. Order line.order_id carries both PK and FK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both foreign keys shown in the lists are backed by a visible association between their child and parent boxes."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Each tan-gray connector crosses only the whitespace between the two square boxes it joins."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The beige strips bind the names to the boxes, and neither inline verb is shared by the two connectors."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title and the headers use customer, order and order line for the same three concepts."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headers, underscored field names and relationship verbs read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All three entity names fit in their beige bands without abbreviating a category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The graphic consists of record boxes and connectors, with no bar chart labels beside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category rule has no UK government chart to apply to, and the box names are visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The second legend line gives the full meanings of PK, FK and UK used in the field lists."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled dark text measures about 13.44:1 on beige header bands and 15.44:1 on the warm slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title is a bold one-line statement above the beige entity headers."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading puts the two modeled actions into prose by saying customers place orders made up of order lines."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading fits on one line and contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Customers place orders leads the title, with the order-line detail following."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The exhibit has cardinality and key definitions under the boxes, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three labeled data entities and their fields establish the scope of this entity-relationship figure."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide depicts an order schema and its keys, with no financial series or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title against the warm off-white slide measures about 15.44:1."
+      }
+    },
+    "midnight": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three rounded boxes each contain their own dark-blue name band and three attribute lines."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "The light strokes show two bars at Customer and at the outgoing side of Order, a circle and fork at the incoming side of Order, and a bar and fork at Order line."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The places link is dashed next to the FK-only child field, and contains is solid next to the child order_id that is both PK and FK."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "The light inline verbs form Customer places Order and Order contains Order line."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "Bold PK, FK and UK roles appear after the relevant field names, with both PK and FK next to Order line.order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The diagram shows both foreign keys and the two links connecting their entities to Customer and Order."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "The pale dashed and solid segments each take a direct path from one rounded box edge to the next."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names sit within the top bands of the dark boxes, and the verbs appear directly in their respective links."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The light heading and entity name bands use the same words for customers, orders and order lines."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels, field rows and two-line key are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest entity heading, Order line, appears in full within its box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The light horizontal lines are relationships, and there are no horizontal data bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The near-white entity names use a sans-serif face on an entity diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The foot legend defines all three uppercase abbreviations appearing in the boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text measures about 14.34:1 on the blue name bands and 16.71:1 on the darker slide field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent near-white title spans the top of the dark-colored diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white title states the order structure shown by places and contains."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible heading uses eight words to describe the order relationships."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Customers place orders appears first in the title, before the composition of each order."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide shows record cardinalities and an explanatory key, with no statistical measure or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide names customer order records and depicts them as attributes and database relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The visible fields are IDs, customer details, an order date and line quantity, presented as a schema."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-white title against dark navy measures about 16.71:1."
+      }
+    },
+    "neutral": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Each round-cornered box has a light-gray band bearing the entity name and three attributes beneath it inside the outline."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both left endpoints have two bars. The places right endpoint has an inner circle and outer fork, and the contains right endpoint has an inner bar and outer fork."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The dashed Customer–Order association uses a foreign key outside the child's primary key, while the solid Order–Order line association uses a field marked as both."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Customer places Order and Order contains Order line can be read straight across the line labels."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "The key roles are next to the fields, including email_address UK, Order.customer_id FK, and both PK and FK on Order line.order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Customer–Order and Order–Order line are drawn as links alongside the foreign keys in Order and Order line."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "The two connectors are confined to the open horizontal gaps between the boxes they join."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The shaded rows identify their own boxes and the verbs split the exact lines they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title uses customers, orders and order lines to refer to the boxes titled Customer, Order and Order line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All connector and box text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each entity name, including the two-word Order line, stays fully visible on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no magnitude bars, and the gray horizontal marks are the two relationship connectors."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The figure is an entity diagram and the three names in the gray bands use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Primary key, foreign key and unique key are spelled out in the Key below the boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark text measures about 16.00:1 on the gray bands and 17.63:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A distinct bold headline appears above the three labeled boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title accurately describes the relationships drawn below it as customers placing orders made up of order lines."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title from Customers through lines is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first three words state who places orders."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only explanatory text below the exhibit is the key to cardinality and key-role notation."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title and field-bearing boxes describe a customer order data model with crow's-foot links."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The visual lists schema fields and models how orders relate to customers and lines, with no reported figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black headline measures about 17.63:1 against white."
+      }
+    },
+    "technical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line each sit at the top of their own lightly tinted box with three field rows inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "The two outgoing connection ends have double bars, with circle then fork at the incoming Order end and bar then fork at the incoming Order line end."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The dashed link leads to a customer_id marked FK in Order. The solid link leads to an order_id marked PK and FK in Order line."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "The two connectors are labeled with the verbs places and contains, yielding readable statements from the left box to the right box."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "The boxes distinguish primary, foreign and unique keys using PK, FK and UK, and the Order line order_id visibly carries two tags."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "The visible references in Order and Order line correspond to the connectors back to Customer and Order."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Places runs between the left and middle boxes, while contains stays between the middle and right boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is within a shaded band attached to one box, and the relationship labels are centered on separate lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The entity names directly match the terms customer, order and order line in the heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The box titles, field identifiers and connector verbs use horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three entity names fit in full in their header bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal strokes link records, with no bars whose category labels need alignment."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The database entity labels use sans-serif lettering in the light-blue bands."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The legend line spells out PK as primary key, FK as foreign key and UK as unique key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy text measures about 14.79:1 on the pale bands and 15.91:1 on the slide field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "One large bold title sits above the entity boxes and summarizes the order model."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading describes the same chain of customers placing orders and orders containing order lines that the diagram shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading above the boxes contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with Customers place orders and then describes what the orders contain."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only secondary text is a notation key for minimums, maximums, line styles and field roles."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The named entities, field identifiers and crow's feet depict a customer order schema."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide shows relationships and field names for order records, with no financial reporting context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large navy title on pale blue-white measures about 15.91:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "block": "entity-relationship",
+  "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+  "checklist": "sha256:ca6c94ec8aaabc4a91458ca153cae836b56645921ce7b58ada9114d4f71306b2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line are each one box with a name header and attribute rows inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Every line end has two marks: bar-bar at Customer, circle plus fork at Order, bar-bar at Order, bar plus fork at Order line."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "places is dashed (non-identifying, customer_id FK only) and contains is solid (order_id is PK, FK in Order line), as the key says."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Lines read 'Customer places Order' and 'Order contains Order line'."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK are marked in bold; order_id in Order line carries both PK, FK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both associations appear as lines between the boxes; no association is missing."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Boxes sit in one row and each short line joins adjacent boxes with no crossing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit on the lines and box headers name each entity clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline and key use the same terms: customers, orders, order lines, places, contains."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; all labels are short and whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this diagram, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK are spelled out in the key line on the slide; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on white is well above 4.5:1; connector labels are dark too."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Customers place orders made up of order lines' above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the structure the diagram shows: customers place orders made of order lines."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Customers, the key subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used, and this is not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white has very high contrast."
+      }
+    },
+    "consulting": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three boxes with grey name headers and attribute lists inside each."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Each line end shows a min and a max mark: bar-bar, circle plus fork, bar-bar, bar plus fork."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "places is dashed for the plain customer_id FK; contains is solid for the PK,FK order_id."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' read as sentences Customer places Order, Order contains Order line."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, UK, FK shown in bold and PK, FK both shown on order_id of Order line."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both relationships are drawn as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Straight short lines join neighbouring boxes only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Entity names in headers and verbs on lines are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and key use same plain terms as the boxes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK/FK/UK are defined in the key line below the diagram."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and black text on white and light grey headers is high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title sits above the boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the diagram shows about customers, orders and order lines."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject Customers comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used; not statistical."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark title on white."
+      }
+    },
+    "editorial": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Each entity is one box with a beige header name and its fields inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of both lines show two marks (bar-bar, circle-fork, bar-bar, bar-fork)."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed places for non-identifying; solid contains for identifying, matching the key."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "places and contains each read as a sentence between entities."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK marked bold; order_id shows PK, FK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both associations drawn as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines run straight between adjacent boxes, no unrelated box crossed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers and line verbs name their targets plainly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms across title, boxes and key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK explained in the key; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream is well above 4.5:1; line labels dark."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says customers place orders made up of order lines, as drawn."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Customers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream is high contrast."
+      }
+    },
+    "midnight": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three rounded boxes each with a header name and attributes inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Each line end has two marks: bar-bar, circle plus fork, bar-bar, bar plus fork."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "places dashed (FK only), contains solid (PK,FK) per the key."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "places and contains read as sentences between the entities."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK/FK/UK in bold, order_id marked PK, FK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both associations appear as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Each line joins directly neighbouring boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names on headers and verbs on lines are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title, boxes and key share the same terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK defined in the key line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy has very high contrast; line verbs are light too."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title matches the structure shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject Customers first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on near-black navy."
+      }
+    },
+    "neutral": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Each entity is a rounded box with name header and attributes listed inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Both ends of each line show min and max marks (bar-bar, circle-fork, bar-bar, bar-fork)."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "Dashed places for non-identifying, solid contains for identifying."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "places and contains read as Customer places Order and Order contains Order line."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK in bold; both PK, FK on order_id."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both associations are drawn as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Straight lines between adjacent boxes only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clearly name the entity or relationship."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms in title, boxes and key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white is high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the diagram shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Customers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white."
+      }
+    },
+    "technical": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Three boxes each with header name and attribute rows inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "Each end has two marks: bar-bar, circle plus fork, bar-bar, bar plus fork."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "places dashed, contains solid, consistent with the key and the PK,FK order_id."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Verbs places and contains read as sentences between the entities."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK bold; order_id shows PK, FK."
+      },
+      "entity-relationship-subset": {
+        "answer": "yes",
+        "evidence": "Both associations drawn as lines."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "Lines join adjacent boxes directly, no crossings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name their targets plainly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title, boxes and key use the same terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK, UK spelled out in the key; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white background is high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title matches the entities and relations drawn."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Customers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      }
+    }
+  }
+}

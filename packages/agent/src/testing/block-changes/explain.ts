@@ -34,6 +34,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     resultNote: "$8.6M a month",
     focus: "",
   },
+  "entity-relationship": { note: "Fields shown are a selection" },
   fishbone: {
     effect: "Why did 12% of repairs miss the two-hour window?",
     categories: [
