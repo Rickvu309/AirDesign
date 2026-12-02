@@ -7,6 +7,8 @@
     "layout.region.formulaBreakdown.w": 1200,
     "layout.region.sequenceDiagram.h": 468,
     "layout.region.sequenceDiagram.w": 1240,
+    "layout.region.workedExample.h": 506,
+    "layout.region.workedExample.w": 1000,
     "sizing.business-model-canvas.customer-share": 1,
     "sizing.business-model-canvas.financial.h": "{space.2000}",
     "sizing.causalLoop.ring": 448,
@@ -42,6 +44,7 @@
     "sizing.status": 170,
     "sizing.step": 136,
     "sizing.venn.h": 574,
+    "sizing.workedExample.equation": 408,
     "sizing.venn.w": 600
   },
   "wide": {

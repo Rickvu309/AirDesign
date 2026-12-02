@@ -1,0 +1,576 @@
+{
+  "block": "api-example",
+  "definition": "sha256:650674fb61f42881f17867395271a0d42670422d7d5ec56138a0ac8b9ee13e14",
+  "checklist": "sha256:6a51004826649f63a3de51767a8aad1223bb210b5c9d4f388946cd357e714ac2",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The left heading names a single POST /v1/shipping-quotes operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request supplies 750 for weightGrams and standard for service."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Both bodies use JSON object syntax and show weightGrams 750 and service standard."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The note beside service gives its optionality, values and default, and deliveryDays is explained as business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The right heading explicitly reads Response 200 OK."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The only case shown is the successful 200 OK shipping quote."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The request panel is on the left and its response is directly beside it under the same headline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A parcel-price headline sits above the API pair, with no statistical chart on the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the same 750 g weight and $6.50 price represented by the returned 750 grams and 650 cents."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The shipping headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The parcel weight and cost are given in the headline before the API detail."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text under the headline labels API panels rather than giving a chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two code panels show a request and response, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The dollar value is one example shipping quote and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline has a near-white immediate background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Request and Response head their respective panels, and each field note starts beside its field."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The service note repeats standard as shown in the field, and the heading expresses the code's grams and cents in familiar units."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and explanatory notes run left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The example contains JSON fields and no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains two code panels and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The panel headings label an API exchange, with no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headers use standard POST and 200 OK notation, and the g in the title is spelled out in weightGrams."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headers and blue-gray field notes appear on pale gray panels."
+      }
+    },
+    "consulting": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "One request is shown and its banner reads POST /v1/shipping-quotes."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The two visible request parameters have the sample values 750 and standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The right-hand JSON returns the same 750 and standard carried by the left-hand JSON."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The left note lists the service choices and default, and the right note gives the basis for counting delivery days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "200 OK appears in bold after Response."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The right panel shows a 200 OK result with normal quote fields."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The two matching gray panels read from Request on the left to Response on the right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A serif shipping-cost title heads an API example with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's $6.50 corresponds to the returned priceCents value of 650 for the 750 g parcel."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The serif parcel-cost headline contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The top line immediately states the parcel weight and shipping cost."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text beneath the headline consists of panel labels and examples, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows one HTTP exchange and no architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The price belongs to an API example for a parcel, with no financial-reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif title is on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The request method labels the left body, 200 OK labels the right body, and notes align to service and deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The field note uses standard verbatim, and the title gives the same price and weight in reader-facing units."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All heading text and annotation lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories in the two JSON examples."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The panel backgrounds enclose code and the example contains no data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The Request and Response labels sit on API examples rather than government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visible shorthand is standard HTTP status and method notation plus g, which corresponds to weightGrams."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark panel headers and dark gray contextual notes sit on light gray."
+      }
+    },
+    "editorial": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "POST /v1/shipping-quotes is the only method and path shown."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The beige request panel lists an actual weight, 750, and the service choice standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The two monospaced JSON objects agree on both weightGrams and service."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The wrapped note next to service gives the choices and default, while the note next to deliveryDays specifies business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The right-hand banner shows 200 OK next to Response."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The single outcome pictured is a successful shipping quote with status 200."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The two tan boxes sit edge to edge with a small gutter, with Request first and Response second."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The serif parcel-price title sits above a code example, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The main statement summarizes the 650-cent result for the 750-gram request."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line claim about shipping cost is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts the parcel's weight and its shipping price above the code."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The lines below the title are HTTP panel headings, with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There are two API code boxes and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title concerns one parcel quote, with no financial report to identify."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The serif headline is nearly black on a light cream canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The service explanation begins on its value's line and the business-day explanation aligns with deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The service note repeats standard from the code, and the headline explains weight and price in familiar units."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both panel headers and all lines of the side notes are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The contents are field names, values and notes rather than chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are two rectangular code backgrounds and no bars of data."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headers identify code panels, with no government chart category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "POST and 200 OK serve their standard protocol roles and weightGrams makes the title's g intelligible."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The labels are dark on beige, with the contextual notes in darker brown-gray."
+      }
+    },
+    "midnight": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The request heading shows one bright POST /v1/shipping-quotes label."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request specifies 750 grams and chooses the standard service."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Both sides use the same JSON notation and the response echoes 750 and standard."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The side notes give the optional service choices and default and clarify that deliveryDays counts business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response heading shows 200 OK in white."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The response is a 200 OK containing a price and delivery estimate."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The matching rounded panels read as input on the left and outcome on the right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The shipping-price title is visible above the API pair, which contains no chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's 750 g and $6.50 correspond to weightGrams 750 and priceCents 650."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline uses eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The parcel and price are immediately visible in the first line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The API headers follow the main title without a statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide depicts a single API call, with no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The quoted amount belongs to a shipping API operation, with no IBCS reporting context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is bright white on the dark navy canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Request and Response sit over their JSON, and each gray note starts level with the field it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Standard appears both as the code value and in the prose options, and the title translates the numeric units."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headers and all wrapped note lines read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide uses code keys but has no long chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The two navy panels contain plain text with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are for the request-response pair, with no government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use standard HTTP forms, and the title's g has its counterpart in the weightGrams key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The panel titles are near-white and the annotations are light blue-gray against dark navy."
+      }
+    },
+    "neutral": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The left rounded box identifies only POST /v1/shipping-quotes."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request example uses the concrete values 750 and standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The right JSON body repeats the request's weight and service exactly."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The optional service and its default are explained by its line, and the response note specifies business days."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "200 OK is explicitly paired with Response."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The only response is a successful 200 with deliveryDays and priceCents."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The gray request panel is immediately to the left of its companion response panel."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title about shipping cost identifies the code pair, with no chart present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title reads out the visible 750-gram, 650-cent quote in everyday units."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The shipping statement takes eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The top line immediately names the shipment weight and price."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The main title leads directly to a request-response example with no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The blocks contain HTTP request and response bodies rather than C4 objects."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is a single API quote for a parcel and shows no financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The thick near-black headline sits on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two panel names identify their bodies, and the notes line up with service and deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The note calls the service option standard just as the code does, and the headline uses familiar price and weight wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The API labels and note text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The examples use field names without chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The example is textual and contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels sit on API panels, with no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The panel labels use the literal HTTP method and status, while g maps directly to weightGrams."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headers and gray explanatory lines appear on light gray panel fills."
+      }
+    },
+    "technical": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The API heading specifies exactly one POST /v1/shipping-quotes operation."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The left body gives weightGrams as 750 and service as standard."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The returned JSON agrees with the input JSON on weightGrams and service."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "The notes beside the JSON explain the service choices, optionality and default and the delivery-day convention."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The Response header includes the numeric 200 code and OK."
+      },
+      "api-example-error-case": {
+        "answer": "yes",
+        "evidence": "The only displayed endpoint outcome is 200 OK."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The two matching blue-gray boxes group the left request next to the right response."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A navy shipping-price headline is visible over the API code, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title summarizes the response's 650 cents for the request's 750 grams."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title fits in a single line of eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The weight and cost appear together in the top headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Under the headline are HTTP panel labels rather than a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is a method, endpoint and response body, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cost is the result of one shipping operation, with no IBCS exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy title appears on a nearly white blue-gray background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "POST labels the request, 200 OK labels the response, and the field explanations stay on the corresponding lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The familiar units in the headline match the code fields, and the service note repeats the verbatim choice standard."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The panel and note labels run horizontally even when the service note wraps."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The visible labels are code fields and explanatory notes, with no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are used in the paired code boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The panels are an API exchange, with no government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headings use standard HTTP vocabulary and the code spells out grams for the title's g."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headers and darker blue-gray notes appear on the pale panels."
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "terminal-output",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show one terminal command with the output that lets a reader understand or verify what happened.",
+  "references": [
+    {
+      "title": "Google developer documentation style guide, adb devices example",
+      "url": "https://developers.google.com/style/code-syntax#prompt",
+      "what was measured": "Public documentation exhibit. At a 1920 × 1080 browser viewport, command code box y=2074–2150 CSS px and output code box y=2206–2322. The 56 px gap spans 2.80 of the output’s 20 px line pitches."
+    },
+    {
+      "title": "Kubernetes, Hello Minikube, View the Deployment",
+      "url": "https://kubernetes.io/docs/tutorials/hello-minikube/#create-a-deployment",
+      "what was measured": "Public documentation exhibit. At 1920 × 1080, command code box y≈2886–2941 CSS px and matching two-line output y≈3013–3089. Gap 72 px over 21 px line pitch = 3.43."
+    },
+    {
+      "title": "Kubernetes, Debug Running Pods, Check pod status",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "what was measured": "Public documentation exhibit. At 1920 × 1080, command code box y≈1593–1648 CSS px and the three-line output y≈1680–1777. Gap 32 px over 21 px line pitch = 1.52."
+    },
+    {
+      "title": "Red Hat supplementary style guide, Commands in code blocks, rendered example (virsh net-list)",
+      "url": "https://redhat-documentation.github.io/supplementary-style-guide/",
+      "what was measured": "Public style-guide exhibit, rendered in headless Chromium at 1920 × 1080 on 2026-12-01. Command block y=21856–21905 CSS px, output block y=21926–22010, line height 17.4 px. Gap 21 px = 1.21 line pitches, with no introductory phrase between the blocks."
+    }
+  ],
+  "rules": [
+    {
+      "id": "terminal-output-input-output",
+      "rule": "Is the typed command set apart from its output, in its own block or behind an introductory line such as “The output is similar to the following:”?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Command prompt (\"we recommend using separate code blocks for input and output\") and Output from commands (\"use one of the following introductory phrases to separate the command from the output\"). Red Hat SSG, Commands in code blocks (\"Separate a command and its related example output into individual code blocks\"), agrees."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-prompt",
+      "rule": "Where input and output share one panel, or the input runs to several commands, does each typed input line start with the prompt symbol (such as $), with no directory path before it?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Command prompt (\"start each line of input with the prompt symbol\"; \"Don't show the current directory path before the prompt\"; for a one-line command the prompt \"is optional\"). Red Hat SSG, Shell prompts in code blocks, drops prompts from runnable blocks but shows one for \"an interactive shell session\", which is \"illustrative rather than runnable\", as a slide is."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-order",
+      "rule": "Does the block read in the order the step runs: the command, then any placeholder explanation, then the output, then what the output shows?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-PROCEDURES",
+        "section": "Order of multiple components in a step (\"List a command\"; \"Explain any placeholders\"; \"List the output of the command\"; \"In a separate paragraph, explain the result of an action, or any output\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-selective",
+      "rule": "Does the output shown give the reader a value to copy or to check?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Output from commands (\"Add output only if it adds value—for example, if the reader needs to copy a value from the output or if they need to verify a value in the output\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-omission",
+      "rule": "Where output lines are left out, does a line holding only three periods (...) mark the gap, rather than the … character?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Output from commands (\"use three dots and no spaces (...) on a separate line. Do not use the ellipsis character (…)\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-continuations",
+      "rule": "When the command runs over several lines, does every line but the last end with the continuation character ( \\ in a Linux shell), with the following lines indented?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Format a command (\"each line except the last line must end with the command-continuation character\"; \"indent each line by four spaces\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "terminal-output-placeholders",
+      "rule": "If the reader must supply a value, is the placeholder marked as one and explained after the command, not by callouts on the code?",
+      "source": {
+        "id": "W4-EFS-GOOGLE-CLI",
+        "section": "Format a command (\"Format placeholder text with placeholders\"; \"Follow the command line with a descriptive list of the placeholders\"). Red Hat SSG, Explanation of commands and variables (\"do not use callouts ... follow the code block with the relevant explanation\"), agrees."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1080 × 344 px (estimate)",
+      "expected": "Geist Mono, the theme's mono face, advances 14.4 px per character at 24 px (measured). 64 columns take 922 px, plus 158 px for the prompt gutter, padding and insets. Height: a command and six output lines at 30 px pitch (210 px), a gap of at least 1.2 line pitches (36 px), an intro or output label line (30 px) and 48 px of insets come to about 324 px of 344. Refuse a smaller box and name the 1080 × 344 px minimum."
+    },
+    {
+      "case": "Two visible lines",
+      "expected": "Show one command and one output line with a clear input/output changeover."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Allow up to two command rows and 12 output lines in a 680 px body, including any omission marks. Keep the table header when showing a tabular result."
+    },
+    {
+      "case": "Long command or value",
+      "expected": "Break a command at a valid shell boundary. Keep significant paths, column alignment and tokens intact in output. Use an accurately marked excerpt when a wider box would still be too narrow."
+    },
+    {
+      "case": "Missing output",
+      "expected": "State explicitly when the command produces no output. If the output is unknown, ask for a transcript or label a verified illustration as an example."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse the oversized transcript and ask for a relevant excerpt or a separate slide. Use the API example block when the purpose is to compare an HTTP request and its response payload."
+    }
+  ],
+  "measures": [
+    {
+      "id": "terminal-output-transcript-gap",
+      "what": "Command-to-output gap in multiples of the output line pitch",
+      "how": "Measure the vertical gap from the command region’s lower edge to the output region’s upper edge. Include any intervening output cue in the gap. Divide by the output’s line height, using its text style for a one-line output.",
+      "min": 1.2,
+      "max": 3.5,
+      "unit": "×",
+      "basis": "Measured, no published source. Four documentation exhibits from three publishers, re-measured in headless Chromium at 1920 × 1080 on 2026-12-01: Google adb 56/20 = 2.80, Kubernetes Hello Minikube 72/21 = 3.43, Kubernetes Debug Running Pods 32/21 = 1.52, Red Hat SSG 21/17.4 = 1.21. The Red Hat pair has no intro phrase between the blocks, which sets the floor."
+    }
+  ]
+}

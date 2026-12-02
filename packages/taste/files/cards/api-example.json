@@ -1,0 +1,125 @@
+{
+  "name": "api-example",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Document one API operation by pairing a concrete request with the response it returns.",
+  "references": [
+    {
+      "title": "Stripe API Reference, Retrieve a customer",
+      "url": "https://docs.stripe.com/api/customers/retrieve",
+      "what was measured": "Public API docs. At 1920 × 1080, the active retrieval example has a cURL code region x=1122–1813 CSS px and the matching response region x=1122–1813, both 691 px wide. Width balance 100%. The docs stack the pair in the example column."
+    },
+    {
+      "title": "Twilio API Reference, Messages resource, Fetch a Message resource",
+      "url": "https://www.twilio.com/docs/messaging/api/message-resource#fetch-a-message-resource",
+      "what was measured": "Public API docs. The initial fetch example renders both its request and response code regions at x≈464–1343 CSS px at 1920 × 1080, about 879 px each. Width balance 100%."
+    },
+    {
+      "title": "DigitalOcean API Reference, Account, Get User Information",
+      "url": "https://docs.digitalocean.com/reference/api/reference/account/",
+      "what was measured": "Public API docs. At 1920 × 1080, request code x=288–1872 CSS px (1584 px) and the 200 response code x=1092–1872 (780 px). The response is beside its schema. Smaller/larger width = 49.24%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "api-example-one-operation",
+      "rule": "Does the example show one operation, named by its HTTP method and endpoint path?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Endpoints and methods (\"list all of the endpoints\"; \"list the methods applicable to the API you’re documenting\") and Example requests and responses (\"For each endpoint, you should provide an example request\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-request-input",
+      "rule": "Does the request carry concrete example values for the parameters the operation takes?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Example requests and responses (\"an example request, with example parameters (if they are available for that endpoint)\") and Parameters and arguments (\"give relevant examples\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-matched-response",
+      "rule": "Is the response the one this request returns, in the same language or format, with any value shown on both sides matching?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Example requests and responses (\"in the same programming language as the example request. It should show the exact response a user can expect from the example request\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-field-context",
+      "rule": "Where a field's meaning, whether it is optional, or its limits are not clear from the example, is a short explanation shown beside the pair?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Example requests and responses (\"your examples will not tell your user what the fields mean ... consider including explanations alongside your example\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-status",
+      "rule": "Is the response labelled with its HTTP status code, such as 200 or 404?",
+      "source": {
+        "id": "W4R-C-OAS-311",
+        "section": "4.8.16 Responses Object (\"The container maps a HTTP response code to the expected response\"; \"documentation is expected to cover a successful operation response and any known errors\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-error-case",
+      "rule": "When the example shows an error, is its status code shown with what it means for this endpoint?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Error response codes (\"Even if you only expect standard responses such as 400 or 200, you should interpret their specific meaning to your API\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "api-example-pair-order",
+      "rule": "Can the reader find the request first and its response second within one clearly grouped pair?",
+      "source": {
+        "id": "W4-EFS-GDS-API",
+        "section": "Convention. The examples in this guidance are paired by operation. The slide uses side-by-side panels when they fit."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1200 × 440 px (estimate)",
+      "expected": "Two 580 px panels with a 40 px gap. Geist Mono advances 14.4 px per character at 24 px (measured), so 36 columns take 519 px and leave 61 px for padding. Height: a heading line with method, path or status (40 px), ten code lines at 32 px (320 px), one 30 px context line and 48 px of insets come to 438 px. The draft's 484 px for twelve lines was 18 px short once the heading and context line are counted. Refuse a smaller box and name the 1200 × 440 px minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show one request and one response. Make the two roles explicit and show the method and path even if the request body is empty."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "One request and response pair with up to 14 code lines in either panel on a full-height body: 448 + 40 heading + 48 insets + two 30 px context lines = about 596 px. Show a second outcome, such as an error, as its own pair."
+    },
+    {
+      "case": "Long endpoint, field or resource names",
+      "expected": "Keep identifiers whole. Put the base URL in adjacent context, use a conventional shell continuation where needed, and put a long body on a continuation slide if it cannot be excerpted faithfully."
+    },
+    {
+      "case": "Missing value or empty body",
+      "expected": "Use an explicit placeholder for supplied example values. For an empty response, state the applicable status and show that it has no body. Ask for a verified example if the response is unknown."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse several endpoints or a pair that cannot fit. Split into one pair per operation, or narrow the request and response to the named fields and label the excerpt. Use the terminal output block for a command-line call, and the sequence diagram block for an exchange of several calls."
+    }
+  ],
+  "measures": [
+    {
+      "id": "api-example-code-width-balance",
+      "what": "Narrower code region as a share of the wider region",
+      "how": "Divide the smaller width of the request and response code regions by the larger width. Exclude headers extending outside the code region, separate schema, and notes. Use the code-region boxes whether the layout stacks the pair or places it side by side.",
+      "min": 49,
+      "max": 100,
+      "unit": "%",
+      "basis": "Measured, no published source. Three public API references from three publishers at 1920 × 1080. The 49% end comes from a response with the schema alongside it. For a pair with equivalent roles, the two dedicated code regions have equal widths in the Stripe and Twilio examples."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "worked-example",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Teach one method by showing a specific problem, the ordered operations that solve it, and the result.",
+  "references": [
+    {
+      "title": "Education Endowment Foundation / Neil Randall, Worked Examples in KS3 Mathematics",
+      "url": "https://d2tic4wvo1iusb.cloudfront.net/production/documents/Maths_worked_examples_Neil_Randall_v0.5.pdf",
+      "page": 1,
+      "what was measured": "Right-hand rearranging example. On the PDF, the operation and equation rows have median centre pitch about 29.7 pt, with representative numeral ink height about 9 pt on the 72 dpi render. Pitch ratio ≈3.30."
+    },
+    {
+      "title": "IES Regional Educational Laboratory, Algebra Toolkit Participant Workbook",
+      "url": "https://ies.ed.gov/ncee/rel/algebra-middle-and-high-school/pdf/Introduction_PW.pdf",
+      "page": 23,
+      "what was measured": "Anne’s worked solution, an intentionally flawed example used for discussion. Native 453 × 170 px embedded image. Five successive work rows have ink centres about 15.5, 51, 85.5, 121 and 155 px. Median pitch about 35 px and representative digit ink height 13 px. Ratio ≈2.69."
+    },
+    {
+      "title": "IES What Works Clearinghouse, Algebra Practice Guide, Example 3.2",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC_Algebra_PG_Revised_02022018.pdf",
+      "page": 35,
+      "what was measured": "Devon’s solution in the upper table. Equation rows repeat at 15 pt (PDF text boxes). Representative digit ink about 6 px on the one-pixel-per-point render. Ratio ≈2.50."
+    }
+  ],
+  "rules": [
+    {
+      "id": "worked-example-problem",
+      "rule": "Is the problem, including what is being solved for, visible before the solution is read?",
+      "source": {
+        "id": "W4-EFS-WWC-ALGEBRA",
+        "section": "Recommendation 1, Definition and example of a solved problem"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "worked-example-progression",
+      "rule": "Does the visible sequence carry the starting problem through intermediate work to a result the reader can find?",
+      "source": {
+        "id": "W4-EFS-WWC-ALGEBRA",
+        "section": "Recommendation 1, Definition and example of a solved problem"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "worked-example-reasoning",
+      "rule": "Can the reader match each operation note to the transformation it explains?",
+      "source": {
+        "id": "W4-EFS-WWC-ALG-LABELS",
+        "section": "Recommendation 3, Example 3.2, Solution steps and Labeled steps columns"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "worked-example-validity",
+      "rule": "If the example presents a wrong step for discussion, does a visible prompt ask the learner to examine the error or explain why it changes the answer?",
+      "source": {
+        "id": "W4-EFS-WWC-ALGEBRA",
+        "section": "Recommendation 1, How to carry out the recommendation, point 2: “students should explain why identified errors led to an incorrect answer”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "worked-example-focus",
+      "rule": "Does the sequence teach the stated method through one problem, with any other method shown as a distinct example?",
+      "source": {
+        "id": "W4-EFS-WWC-ALGEBRA",
+        "section": "Recommendation 3, How to carry out the recommendation, point 3: “Use solved problems showing two strategies side by side”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "worked-example-numbers",
+      "rule": "When the slide uses step numbers, can the reader follow one continuous sequence from the first operation to the result?",
+      "source": {
+        "id": "W4-EFS-WWC-ALG-LABELS",
+        "section": "Convention. The source labels operations rather than numbering them."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 930 × 438 px (estimate)",
+      "expected": "Measured Geist at 28 px gives 310 px for “Multiply both sides by 6” and 287 px for “10(y + 2) = 6(y + 2) + 16”. Budget 320 px for a short operation note, 430 px for the equation, 48 px for step numbering and 132 px for insets and channels. Six 52 px work rows plus 126 px for the prompt and internal spacing. A 52 px row at 28 px is 1.86× the font size, inside 1.6-2.6× (2.6× Geist's 20 px numeral height, inside the measured 2.5-3.4×). A longer note such as “Subtract 6(y + 2) on both sides” (397 px) wraps to two lines. Refuse a smaller box and name the 930 × 438 px minimum."
+    },
+    {
+      "case": "Two steps",
+      "expected": "Show both transformations, then make the resulting value or statement easy to find. Combine the result with the second step when it already ends there."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Use up to six operations in one block. At full body, one concise verification can follow if it fits."
+    },
+    {
+      "case": "Long names or expressions",
+      "expected": "Wrap the note before widening the equation column. Break multi-line equations at a meaningful operation and align continuation rows."
+    },
+    {
+      "case": "Missing given value or result",
+      "expected": "Keep a defined variable symbolic if that is the intended problem. Ask for the missing given or use an explicitly titled practice question if the solution is intentionally withheld."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse work that cannot fit with readable equation and note sizes. Split at a meaningful intermediate result and repeat that result at the opening of the continuation."
+    }
+  ],
+  "measures": [
+    {
+      "id": "worked-example-work-row-pitch",
+      "what": "Median pitch of the work rows relative to their font size",
+      "how": "Measure centre-to-centre distance between adjacent rows of mathematical work, including an operation row if drawn on its own. Omit the prompt, headers, blank rows and separate verification section. Divide the median pitch by the median font size of those rows.",
+      "min": 1.6,
+      "max": 2.6,
+      "unit": "×",
+      "basis": "Measured, no published source. Three teaching examples measured 2.5-3.4 times the visible numeral height. Converted to font size with lining numerals of 0.66-0.75 em (Times to Arial range): 2.5 × 0.66 = 1.65, rounded down to 1.6; 3.4 × 0.75 = 2.55, rounded up to 2.6. The drawing has font sizes, not ink boxes, so the measure divides by font size. The ratio is unchanged by proportional fitting to 1920 × 1080."
+    }
+  ]
+}
