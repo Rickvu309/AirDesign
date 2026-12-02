@@ -13,6 +13,7 @@ export const segment = definePart({
     emphasis,
     shade: choice(shades, "darkest"),
     ramp: choice(["none", ...rampFills], "none"),
+    fill: choice(["solid", "outline"], "solid"),
     on: choice(["zero", "segment"], "zero"),
     orientation: choice(["vertical", "horizontal"], "vertical"),
   },
@@ -29,20 +30,26 @@ export const segment = definePart({
     gap: { weight: "{part.segment.gap}", color: "background" },
     ramps: fillSettings("segment"),
   },
-  build: ({ name, emphasis, shade, ramp, on, orientation }, { lit, rest, shades, gap, ramps }) => ({
+  build: ({ name, emphasis, shade, ramp, fill, on, orientation }, { lit, rest, shades, gap, ramps }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "rect" },
       sizing: orientation === "vertical" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
       radius: 0,
-      ...(ramp !== "none"
-        ? { fills: [{ kind: "solid", color: ramps[ramp] }] }
-        : {
-            fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
-            ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
-          }),
-      ...(on === "segment"
+      ...(fill === "outline"
+        ? {
+            fills: [],
+            strokes: [{ kind: "solid", color: { var: rest } }],
+            stroke: { weight: gap.weight, align: "inside", dash: "solid" },
+          }
+        : ramp !== "none"
+          ? { fills: [{ kind: "solid", color: ramps[ramp] }] }
+          : {
+              fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
+              ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
+            }),
+      ...(fill === "solid" && on === "segment"
         ? {
             strokes: [{ kind: "solid", color: { var: gap.color } }],
             stroke: {

@@ -1,6 +1,7 @@
-import { rows, text, keysOf } from "../block-props.js"
+import { choice, rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
+  zeroAxis,
   focusMeaning,
   lit,
   order,
@@ -12,6 +13,7 @@ import {
   valueScale,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { barSeries, seriesBars, seriesCategories } from "./series-bars.js"
 import { sourceProperty } from "./source-line.js"
 
 export const bar = defineBlock({
@@ -36,9 +38,30 @@ export const bar = defineBlock({
     order: order("ranked"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
+    variant: choice(["single", "grouped", "stacked"], "single"),
+    categories: seriesCategories,
+    series: barSeries,
   },
-  variants: [],
-  build: ({ source, title, subtitle, rows: given, focus, order, suffix }, kit) => {
+  variants: ["single", "grouped", "stacked"],
+  build: ({ source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series }, kit) => {
+    if (variant !== "single") {
+      const stacked = variant === "stacked"
+      const { plot, key } = seriesBars(
+        {
+          categories,
+          series,
+          suffix,
+          orientation: "horizontal",
+          mode: variant,
+          groupShare: kit.number(stacked ? "{chart.stackShare}" : "{layout.region.seriesBars.groupShare}"),
+          gapShare: stacked ? 0 : kit.number("{layout.region.seriesBars.innerGapShare}"),
+          labelledShare: kit.number("{layout.region.seriesBars.labelledShare}"),
+          maxNameWidth: "{layout.region.barNames.w}",
+        },
+        kit,
+      )
+      return chartFrame("Bar chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, "", key)
+    }
     const emphasis = lit("bar", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
@@ -91,11 +114,7 @@ export const bar = defineBlock({
               ),
             ]
           }),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "vertical" },
-            { plot: { x: 0, align: "center-right" } },
-          ),
+          zeroAxis(kit, "vertical"),
         ],
       },
       kit,

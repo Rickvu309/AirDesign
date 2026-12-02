@@ -66,6 +66,38 @@ describe("the stacked column block", () => {
     expect(chart.text("Part: Cloud").spans).toEqual([{ end: 5, bold: true }])
   })
 
+  it("normalises different totals to a common height and directly names the parts beside the last stack", () => {
+    const chart = drawn("stacked-column", {
+      variant: "100%",
+      periods: ["2025", "2026"],
+      parts: [
+        ["Cloud", [15, 40]],
+        ["Services", [10, 60]],
+      ],
+    })
+    const top = chart.at("Segment: Services in 2025").y
+    const bottom = chart.at("Zero line").y
+    expect(chart.at("Segment: Services in 2026").y).toBeCloseTo(top)
+    expect(chart.at("Segment: Cloud in 2025").h / (bottom - top)).toBeCloseTo(0.6)
+    expect(chart.text("Value: Cloud in 2026").chars).toBe("40%")
+    expect(chart.text("Total: 2025").chars).toBe("100%")
+    expect(chart.has("Key")).toBe(false)
+    expect(middle(chart.at("Part: Services"))).toBeCloseTo(middle(chart.at("Segment: Services in 2026")))
+    expect(middle(chart.at("Part: Cloud"))).toBeCloseTo(middle(chart.at("Segment: Cloud in 2026")))
+  })
+
+  it("keeps at most three significant digits in values and totals", () => {
+    const chart = drawn("stacked-column", {
+      periods: ["2025", "2026"],
+      parts: [
+        ["Cloud", [1.173, 1.336]],
+        ["Retail", [0.878, 0.972]],
+      ],
+    })
+    expect(chart.text("Value: Cloud in 2025").chars).toBe("1.17")
+    expect(chart.text("Total: 2026").chars).toBe("2.31")
+  })
+
   it("refuses one part, six parts, a negative or missing value and a focus that is not a part", () => {
     expect(() => drawn("stacked-column", { parts: [["Cloud", [1, 2, 3, 4, 5]]] })).toThrow(
       /stacked-column: parts must be a list of 2 to 5/,

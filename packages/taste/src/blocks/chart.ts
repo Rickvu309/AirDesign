@@ -4,6 +4,9 @@ import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { sourceLine } from "./source-line.js"
 
+export const plotLabelHeight = (kit: Kit) =>
+  kit.number("{layout.region.body.h}") * kit.number("{layout.region.chart.labelPlotShare}")
+
 export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
 export const titleMeaning = 'text in bold stating the finding, or "" if the slide title already does'
 export const subtitleMeaning = "text naming the measure, scope, period and unit"
@@ -12,7 +15,7 @@ export const suffixMeaning = "text after every value, such as %"
 export const noteMeaning =
   'text under the chart saying why a period has no value, such as "2020: no survey"; needed when a value is null'
 
-const rules = counts({ periodNames: 12 })
+const rules = counts({ periodNames: 12, printedDigits: 3, fullCountLimit: 10_000 })
 
 export const lastOf = (values: readonly (number | null)[]) => values.findLastIndex((value) => value !== null)
 
@@ -53,6 +56,17 @@ export const chartValueAxis = (ticks: Ticks, kit: Kit) =>
     ticks: axisTicks(ticks),
     gridlines: "nonzero",
     emphasis: "muted",
+  })
+
+export const zeroAxis = (kit: Kit, orientation: "vertical" | "horizontal") =>
+  kit.part("value-axis", {
+    name: "Zero axis",
+    ticks: [],
+    side: orientation === "vertical" ? "left" : "bottom",
+    baseline: "default",
+    baselineAt: 0,
+    baselineName: "Zero line",
+    baselineAlign: orientation === "vertical" ? "before" : "after",
   })
 
 export const valueLabels = (ticks: Ticks, kit: Kit) => ticks.at.map((tick, i) => tickLabel(ticks, tick, i, kit))
@@ -114,6 +128,27 @@ export const digitsOf = (values: readonly (number | null)[]) =>
 
 export const shown = (value: number, digits: number, suffix: string) =>
   `${value < 0 ? minus : ""}${Math.abs(value).toFixed(digits)}${suffix}`
+
+const conciseFigures = new Intl.NumberFormat("en", {
+  maximumSignificantDigits: rules.printedDigits,
+  notation: "compact",
+})
+
+export const conciseValue = (value: number, suffix = "") =>
+  `${value < 0 ? minus : ""}${conciseFigures.format(Math.abs(value))}${suffix}`
+
+export function conciseTotal(total: number, largestPart: number, suffix: string): string {
+  const extraDigits = total === 0 ? 0 : Math.floor(Math.log10(total)) - Math.floor(Math.log10(largestPart))
+  const figures = new Intl.NumberFormat("en", { maximumSignificantDigits: rules.printedDigits + extraDigits })
+  return `${figures.format(total)}${suffix}`
+}
+
+const wholeCounts = new Intl.NumberFormat("en", { maximumFractionDigits: 0 })
+
+export const countValue = (value: number) =>
+  Number.isInteger(value) && Math.abs(value) < rules.fullCountLimit
+    ? `${value < 0 ? minus : ""}${wholeCounts.format(Math.abs(value))}`
+    : conciseValue(value)
 
 export const signed = (value: number, digits: number, suffix: string) =>
   `${value < 0 ? "" : "+"}${shown(value, digits, suffix)}`
@@ -223,6 +258,7 @@ export type ExhibitText = {
   readonly title: string
   readonly subtitle: string
   readonly source?: string
+  readonly sourceBeforeNote?: true
 }
 
 export function chartFrame(
@@ -234,6 +270,9 @@ export function chartFrame(
   note = "",
   key?: Child,
 ): LayoutFrame {
+  const source = () => sourceLine(kit, exhibit.source)
+  const notes = () =>
+    note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]
   return {
     type: "frame",
     name,
@@ -254,8 +293,7 @@ export function chartFrame(
       chartHeader(exhibit, kit),
       ...(key === undefined ? [] : [key]),
       plot,
-      ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
-      ...sourceLine(kit, exhibit.source),
+      ...(exhibit.sourceBeforeNote ? [...source(), ...notes()] : [...notes(), ...source()]),
     ],
   }
 }

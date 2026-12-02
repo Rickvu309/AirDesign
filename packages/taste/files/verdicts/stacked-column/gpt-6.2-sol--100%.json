@@ -1,0 +1,913 @@
+{
+  "block": "stacked-column",
+  "variant": "100%",
+  "definition": "sha256:3094e070a3192e108bc85a67263e999af85dff16a93e974f08fa772e48759398",
+  "checklist": "sha256:0e9d35ccd6297eddb5744311f9ea37656fc2d788e2ce1be685178a955fc9ba5e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate department letters and dark outcome labels are on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Totals are dark on white, and segment values are dark on gray or white on deep blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black and slate header text sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate citation sits against white."
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The right-side outcome names and bottom letters contrast with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values use near-black on white and gray, and white in the vivid deep blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and dark gray subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution is set on white."
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark department and outcome labels are placed on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark rejected and total values sit on gray and cream, with white over dark rust for admitted."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and dark brown-gray subtitle sit on the cream field."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray source text stands against cream."
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light department letters and white outcome labels are set on near-black navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value pairings are white on navy or dark gray, and near-black on light blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light blue-gray header text contrast against navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-gray attribution sits on near-black navy."
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray department letters and near-black outcome names are on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on royal blue and dark on gray or white separate the values from their backgrounds."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and dark gray subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray source lettering is dark on white."
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Every department's applicants are divided into mutually exclusive Admitted and Rejected shares."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six stacks represent departments A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has two exhaustive outcomes."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is on the shared baseline and Rejected above it in all six columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are normalized and each is labeled 100%."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected appear to the right of F at their respective segment midpoints."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "Both outcome shares are nonnegative in each department."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The six stacks have matching bases and tops and each is marked 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A–F sit under their columns and the two outcome names align with the segments at right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted matches the headline and the outcome names directly describe the admissions outcomes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters, outcome names and percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Departments have single-letter identifiers and outcomes have one-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Department letters sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide concerns US university admissions."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit uses A–F as department identifiers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate department labels and dark outcome names sit on pale gray-blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Marks are stacked vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The outside totals belong to a university admissions composition chart."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentage labels are outcome shares within departments."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Shares are drawn as stacked columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed outcome shares are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a historical admissions chart showing rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values sit on light gray-blue or medium gray, with white values on deep blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent finding appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A and B show 64% and 63% admitted, and C through F are below 50%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The UC Berkeley exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the university admissions exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is UC Berkeley admissions outcomes."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is share of graduate applicants by admissions outcome."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle sit on pale gray-blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The admissions exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses published University of California admissions data."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this admissions exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded university admissions exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The attribution uses slate lettering on pale gray-blue."
+      }
+    }
+  }
+}

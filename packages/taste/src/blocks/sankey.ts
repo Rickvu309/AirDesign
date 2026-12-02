@@ -1,7 +1,8 @@
 import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
+import { flowTones } from "../parts/ribbon.js"
 import type { Child } from "../block-tree.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
+import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -156,9 +157,15 @@ export const sankey = defineBlock({
         })
       }),
     )
+    const origins = new Map(byStage[0]!.map(({ name }, at) => [name, new Set([flowTones[at]!])]))
+    const toneOf = (name: string) => {
+      const from = origins.get(name)
+      return from?.size === 1 ? [...from][0]! : "accent1"
+    }
     const sent = new Map<string, number>()
     const received = new Map<string, number>()
     const ribbons = links.map(({ from, to, value }) => {
+      origins.set(to, new Set([...(origins.get(to) ?? []), ...(origins.get(from) ?? [])]))
       const source = bands.get(from)!
       const target = bands.get(to)!
       const before = sent.get(from) ?? 0
@@ -176,29 +183,29 @@ export const sankey = defineBlock({
           from: fromTop,
           to: toTop,
           share: drawn,
+          tone: toneOf(from),
           emphasis: "emphasised",
         },
         { plot: { x: [source.x + bar, target.x], y: [0, 1] } },
       )
     })
-    const digits = digitsOf(links.map(({ value }) => value))
     const marks = nodes.flatMap(({ name }): readonly Child[] => {
       const { key, x, y, h, value } = bands.get(name)!
       const align = x === stageLeft(0) ? "left" : x === stageLeft(stages.length - 1) ? "right" : "center"
       const labelAt = x + (align === "left" ? bar + labelInset : align === "right" ? -labelInset : bar / 2)
       return [
         kit.part(
-          "segment",
-          { name: `Node: ${key}`, emphasis: "emphasised" },
+          "node",
+          { name: `Node: ${key}`, tone: "flow", flowTone: toneOf(name) },
           { plot: { x: [x, x + bar], y: [1 - y - h, 1 - y] }, sizing: { w: "fill", h: "fill" } },
         ),
         kit.part(
-          "label",
+          "value-label",
           {
             name: `Node label: ${key}`,
-            text: `${name}  **${shown(value, digits, "")}**`,
+            text: `${name}  **${countValue(value)}**`,
             side: "above",
-            size: "caption",
+            fit: "wrap",
           },
           { plot: { x: labelAt, y: 1 - y, align: `bottom-${align}` }, sizing: { w: "hug", h: "hug" } },
         ),

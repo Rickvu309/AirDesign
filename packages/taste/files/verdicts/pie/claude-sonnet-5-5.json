@@ -1,599 +1,912 @@
 {
   "block": "pie",
-  "definition": "sha256:7c6345e2c04a718794f18aa1145c7eb844b676f887c56fd16bfb5a085cd7a938",
-  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
+  "variant": "donut",
+  "definition": "sha256:61e3ba6b5b48d2a62fb97b8c691affafb2fa4862faa050ed2a48af11e4e371bb",
+  "checklist": "sha256:62e2a02bb6edfa7534f3e6922c251842a1a610b24cfcecfcb6f1e6463b0404f5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Cloud 54, Licences 21, Services 15 and Support 10 add to 100% of $240M revenue."
+        "evidence": "Slices 40.2 + 32.1 + 14.8 + 12.9 sum to 100.0% of the 2,201 people aboard, no rate and no category left out"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The donut has four slices: one blue and three grey."
+        "evidence": "Four slices, at most five, no Other needed"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The blue Cloud slice at 54% is more than twice the next, Licences at 21%."
+        "evidence": "Crew at 40.2% is clearly dominant over Second class at 12.9%, large differences between slices"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Blue Cloud starts at 12 o'clock, then clockwise 21%, 15% and 10% back to the top."
+        "evidence": "Crew starts at 12 o'clock and slices run clockwise 40.2, 32.1, 14.8, 12.9, largest to smallest"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Each of the four names sits beside its slice on a leader line; there is no key."
+        "evidence": "Each slice named by a leader-line label such as 12.9% Second class, no colour key"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "54%, 21%, 15% and 10% are each printed with the slice name."
+        "evidence": "Every slice has its percentage printed beside it"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre reads $240M revenue and the subtitle says group revenue, 2026, %."
+        "evidence": "Donut centre reads 2,201 people aboard, April 1912: total, unit and period"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "Only one donut appears on the slide."
+        "evidence": "One donut only"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every leader line ends on one slice, including the angled line to the small Support slice."
+        "evidence": "Each label's leader line points to its slice"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Cloud and revenue are worded the same in the headline, labels and centre."
+        "evidence": "Crew, First class, Second class, Third class match the subtitle's ticket class or crew status"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All slice labels and centre text run horizontally."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are single short words, so nothing needed shortening."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here; the three left labels also share a right edge."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; labels are around a donut"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a humanist sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Names are spelled out; only the usual M for million and % appear."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black slice labels on white are far above 4.5:1."
+        "evidence": "Near-black labels on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values such as 40.2% have three digits; centre total 2,201 is a plain whole number"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black values on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title, Cloud is now over half of revenue, sits above the donut."
+        "evidence": "Bold title Crew were the largest group aboard the Titanic"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's over half matches the 54% Cloud slice."
+        "evidence": "Title states the finding the donut shows: crew at 40.2% is the biggest slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 8 words)"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Cloud, the subject of the finding."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives share of group revenue by product line, group coverage and 2026."
+        "evidence": "Subtitle gives measure (share of all people aboard by ticket class or crew status) and population; April 1912 is in the donut centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group, revenue share in % and 2026 are all readable in the header."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate-blue subtitle both read clearly on white, above 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 7:1"
       }
     },
     "consulting": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Four product-line shares, 54+21+15+10, make exactly 100%."
+        "evidence": "40.2 + 32.1 + 14.8 + 12.9 = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices are drawn, one bright blue and three greys."
+        "evidence": "Four slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The bright blue 54% slice covers over half the ring and clearly leads."
+        "evidence": "Bright blue Crew at 40.2% dominates against 12.9% to 14.8% slices"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "From the top clockwise the slices shrink: Cloud, Licences, Services, Support."
+        "evidence": "Starts at 12 o'clock with Crew then clockwise 32.1, 14.8, 12.9"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names are tied to slices by short grey leader lines with no colour key."
+        "evidence": "Leader-line labels name every slice, no key"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each label carries its bold percentage."
+        "evidence": "Percentages beside every slice"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Centre shows $240M revenue; subtitle adds product line, 2026 and %."
+        "evidence": "Centre reads 2,201 people aboard, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "A single donut is the only exhibit."
+        "evidence": "One donut"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The four leaders land on four different slices without crossing."
+        "evidence": "Leader lines tie each label to its slice"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The label Cloud and the centre word revenue repeat the headline's terms."
+        "evidence": "Class names match the subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No label is rotated."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Licences and Services are the longest names and fit in full."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The chart is a donut, so bar label alignment does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All label type is sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No category is abbreviated."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels and centre text on white are very high contrast."
+        "evidence": "Near-black on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values such as 40.2%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark values on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Large bold navy title is at the top left of the block."
+        "evidence": "Bold navy title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states Cloud passed half, which the 54% slice shows."
+        "evidence": "Title states crew were the largest group, matching the 40.2% slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words in the title, under fifteen."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud, the key item, is the first word."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle names measure, group coverage and year 2026."
+        "evidence": "Subtitle names the measure and population; April 1912 in centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so this cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Header identifies group revenue by product line in % for 2026."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey subtitle on white is still above 4.5:1 and the title is near black."
+        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "editorial": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The rust and three grey slices total 100% of the revenue named in the centre."
+        "evidence": "Four shares sum to 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "There are four slices, within the limit of five."
+        "evidence": "Four slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Rust Cloud at 54% dwarfs the 21, 15 and 10% parts."
+        "evidence": "Rust Crew slice at 40.2% dominates"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Rust slice begins at 12 o'clock and sizes fall clockwise."
+        "evidence": "Crew from 12 o'clock then clockwise 32.1, 14.8, 12.9"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Brown leader lines connect each name to its slice; no legend."
+        "evidence": "Leader-line labels name each slice, no key"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "All four labels print a percentage in bold."
+        "evidence": "Percent printed beside each slice"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "$240M revenue in the hole states the total."
+        "evidence": "Centre reads 2,201 people aboard, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One donut on a cream slide."
+        "evidence": "One donut"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Support, Services, Licences and Cloud leaders each touch their own arc."
+        "evidence": "Leader lines connect labels to slices"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording for Cloud and revenue is consistent across header and chart."
+        "evidence": "Class names match subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Text on both sides of the donut is level."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name occurs."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a clean grotesque sans."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Product lines are written out in full."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black warm text on cream is well above 4.5:1."
+        "evidence": "Near-black on cream"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values such as 40.2%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on cream"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title appears above the subtitle and chart."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Over half in the title is borne out by 54%."
+        "evidence": "Title states the finding shown by the 40.2% slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title has seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It leads with Cloud."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states group revenue share, product line breakdown and 2026."
+        "evidence": "Subtitle names measure and population; April 1912 in centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a statistical donut, not C4."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Unit group, measure revenue %, period 2026 are present."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey subtitle on cream stays above 4.5:1; title is near black."
+        "evidence": "Near-black title and warm grey subtitle on cream"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5.5:1"
       }
     },
     "midnight": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Shares of 54, 21, 15 and 10% complete one revenue total."
+        "evidence": "40.2 + 32.1 + 14.8 + 12.9 = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices: light blue plus three dark greys."
+        "evidence": "Four slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The light blue half-plus slice stands out in size and colour."
+        "evidence": "Bright blue Crew slice at 40.2% dominates"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Blue starts at the top and the greys follow clockwise in descending size."
+        "evidence": "Crew from 12 o'clock then clockwise 32.1, 14.8, 12.9"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Pale leader lines join each name to its slice with no key."
+        "evidence": "Leader-line labels name each slice"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each of the four names has its percentage beside it."
+        "evidence": "Percent printed beside each slice"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "White $240M revenue fills the donut centre."
+        "evidence": "Centre reads 2,201 people aboard, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "Just one donut is drawn."
+        "evidence": "One donut"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Leaders reach the arcs and separators keep the dark grey slices distinct enough to follow."
+        "evidence": "Leader lines connect labels to slices"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Cloud in the label matches Cloud in the title."
+        "evidence": "Class names match the subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short category words need no truncation."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Donut chart; the bar rule has nothing to test."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels are sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No coined abbreviations in any label."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on deep navy are very legible."
+        "evidence": "White labels on dark navy"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values such as 40.2%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white on dark navy"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold headline sits over the chart."
+        "evidence": "White bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline gives the visible finding that Cloud exceeds half."
+        "evidence": "Title states the finding shown by the 40.2% slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven-word headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud is first in the headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle reads share of group revenue by product line, 2026, %."
+        "evidence": "Subtitle names measure and population; April 1912 in centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not applicable to a donut chart."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group revenue, percent unit and 2026 are identified."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey-blue subtitle on navy is comfortably above 4.5:1."
+        "evidence": "White title, light blue-grey subtitle on dark navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 8:1"
       }
     },
     "neutral": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The four percentages sum to 100 with no missing category."
+        "evidence": "Four shares sum to 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "One blue and three grey slices, four in all."
+        "evidence": "Four slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Cloud takes 54%, clearly the biggest."
+        "evidence": "Blue Crew slice at 40.2% dominates"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Clockwise from the top: 54, 21, 15, 10."
+        "evidence": "Crew from 12 o'clock then clockwise 32.1, 14.8, 12.9"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names stand next to the ring on leader lines, without a legend."
+        "evidence": "Leader-line labels name each slice"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Percentages are printed for all slices."
+        "evidence": "Percent printed beside each slice"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre states $240M revenue."
+        "evidence": "Centre reads 2,201 people aboard, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "Only a single breakdown is shown."
+        "evidence": "One donut"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each grey leader points at one slice, even Support's longer diagonal one."
+        "evidence": "Leader lines connect labels to slices"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use the same plain words as the header."
+        "evidence": "Class names match the subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Nothing is set at an angle."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are brief and complete."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bar labels exist in this image."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Inter-like sans serif is used."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only M and % are used as symbols; no new short forms."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on white."
+        "evidence": "Near-black on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values such as 40.2%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Black bold title heads the block."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The ring shows Cloud over half, as the title says."
+        "evidence": "Title states the finding shown by the 40.2% slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title counts seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The subject Cloud comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, group scope and 2026 are in the grey subtitle."
+        "evidence": "Subtitle names measure and population; April 1912 in centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No architecture diagram, so the rule is moot."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group revenue share by product line, %, 2026 is stated."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey subtitle on white is above 4.5:1."
+        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "technical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Cloud, Licences, Services and Support shares total 100%."
+        "evidence": "Four shares sum to 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices in dark blue and greys."
+        "evidence": "Four slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Dark blue Cloud slice at 54% dominates."
+        "evidence": "Dark blue Crew slice at 40.2% dominates"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Dark blue opens at 12 o'clock and the rest shrink clockwise."
+        "evidence": "Crew from 12 o'clock then clockwise 32.1, 14.8, 12.9"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Slate leader lines attach each name to its slice."
+        "evidence": "Leader-line labels name each slice"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "54, 21, 15 and 10% all appear in the labels."
+        "evidence": "Percent printed beside each slice"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Hole text $240M revenue plus subtitle define the whole."
+        "evidence": "Centre reads 2,201 people aboard, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "There is one donut only."
+        "evidence": "One donut"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Leader endpoints sit mid-arc on four separate slices."
+        "evidence": "Leader lines connect labels to slices"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Cloud and revenue are used identically in title and chart."
+        "evidence": "Class names match the subtitle"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Labels read left to right, unrotated."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No name is long or cut off."
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Rule is for bars; this is a donut."
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Grotesque sans serif labels."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No category abbreviation was invented."
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy text on off-white is high contrast."
+        "evidence": "Near-black on near-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Three-digit values such as 40.2%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on near-white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title is above the chart."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "54% Cloud supports the over half claim."
+        "evidence": "Title states the finding shown by the 40.2% slice"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title starts on Cloud."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names revenue share, group, product line and 2026."
+        "evidence": "Subtitle names measure and population; April 1912 in centre"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4, so answered as inapplicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reporting group, revenue in % and year 2026 can all be read."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Slate subtitle on off-white clears 4.5:1."
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1"
       }
     }
   }

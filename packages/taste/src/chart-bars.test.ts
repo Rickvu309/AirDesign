@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "./index.js"
+import { bottom, drawn, right } from "./testing/drawn-chart.js"
 import { layersOf } from "./testing/layers.js"
 
 const wide = formats[0]!
@@ -9,11 +10,11 @@ const { theme } = styles[0]!
 it("gives Mekko groups their total width and components their share of the full height", () => {
   const layers = layersOf("mekko", theme, wide)
   const tile = (name: string) => layers.find((layer) => layer.name === name)!.box
-  const east = tile("Segment: Home goods in East")
-  const west = tile("Segment: Home goods in West")
-  expect(east.w / west.w).toBeCloseTo(480 / 320)
-  expect(east.h / west.h).toBeCloseTo(240 / 480 / (128 / 320))
-  expect(east.x + east.w).toBeCloseTo(west.x)
+  const first = tile("Segment: Survived in First class")
+  const second = tile("Segment: Survived in Second class")
+  expect(first.w / second.w).toBeCloseTo(325 / 285)
+  expect(first.h / second.h).toBeCloseTo(203 / 325 / (118 / 285))
+  expect(first.x + first.w).toBeCloseTo(second.x)
   expect(() =>
     block(
       "mekko",
@@ -27,6 +28,52 @@ it("gives Mekko groups their total width and components their share of the full 
       { theme, size: wide.size },
     ),
   ).toThrow(/incomplete/i)
+})
+
+it("keeps grouped values on the correct side of zero and preserves a gap for a missing value", () => {
+  const props = {
+    variant: "grouped",
+    categories: ["West", "East"],
+    series: [
+      ["Actual", [24, -10]],
+      ["Plan", [null, 15]],
+    ],
+  }
+  const bar = drawn("bar", props)
+  const zero = right(bar.at("Zero line"))
+  expect(bar.at("Segment: Actual in West").x).toBeCloseTo(zero)
+  expect(right(bar.at("Segment: Actual in East"))).toBeCloseTo(zero)
+  expect(bar.has("Segment: Plan in West")).toBe(false)
+  expect(bar.text("Value: Plan in West").chars).toBe("No data")
+  expect(bar.text("Series: Plan").chars).toBe("Plan")
+
+  const column = drawn("column", props)
+  expect(bottom(column.at("Segment: Actual in West"))).toBeCloseTo(column.at("Zero line").y)
+  expect(column.at("Segment: Actual in East").y).toBeCloseTo(column.at("Zero line").y)
+  const actual = column.at("Segment: Actual in East")
+  const reference = column.at("Reference: Plan in East")
+  expect(reference.w).toBeCloseTo(actual.w)
+  expect(bottom(reference)).toBeCloseTo(column.at("Zero line").y)
+  expect(reference.x - right(actual)).toBeLessThan(actual.w / 4)
+  expect(column.fill("Reference: Plan in East")).toBeUndefined()
+  expect(doom.propOf(column.node("Reference: Plan in East")!, "strokes")).toHaveLength(1)
+  expect(column.has("Reference: Plan in West")).toBe(false)
+})
+
+it("keeps the known pieces of an incomplete stack and leaves its total unspecified", () => {
+  const chart = drawn("bar", {
+    variant: "stacked",
+    categories: ["West", "East"],
+    series: [
+      ["Online", [20, 15]],
+      ["Store", [null, 20]],
+    ],
+  })
+  expect(chart.text("Total: West").chars).toBe("Incomplete")
+  expect(chart.has("Segment: Online in West")).toBe(true)
+  expect(chart.has("Segment: Store in West")).toBe(false)
+  expect(right(chart.at("Segment: Online in East"))).toBeCloseTo(chart.at("Segment: Store in East").x)
+  expect(chart.text("Total: East").chars).toBe("35")
 })
 
 it("keeps both tested outcomes on their true side of the base and skips an incomplete row", () => {

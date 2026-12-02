@@ -1,599 +1,912 @@
 {
   "block": "pie",
-  "definition": "sha256:7c6345e2c04a718794f18aa1145c7eb844b676f887c56fd16bfb5a085cd7a938",
-  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
+  "variant": "donut",
+  "definition": "sha256:61e3ba6b5b48d2a62fb97b8c691affafb2fa4862faa050ed2a48af11e4e371bb",
+  "checklist": "sha256:62e2a02bb6edfa7534f3e6922c251842a1a610b24cfcecfcb6f1e6463b0404f5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The ring splits group revenue into 54%, 21%, 15% and 10%, which add to 100%."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four named wedges fill the ring, including the smallest, Support at 10%."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The blue Cloud wedge is 54%, more than twice the next share of 21%."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The blue wedge begins at the top, followed clockwise by Licences, Services and Support in descending size."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Each product-line name sits outside the ring with a line to its wedge."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "The four callouts print 54%, 21%, 15% and 10% beside their wedges."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre says $240M revenue and the subtitle identifies the group and 2026."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One donut shows the group revenue breakdown."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The right-hand Cloud leader ends on the blue wedge and the three left leaders end on separate grey wedges."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Cloud is named the same way in the headline and the 54% callout."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The side callouts and the two centre lines all read horizontally."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Cloud, Licences, Services and Support each fit as a single word."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The product names label donut wedges."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The product-line names are visibly sans serif."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Each product line is written in full and $240M uses standard currency and magnitude notation."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The side labels and centre total use dark ink on white."
+        "evidence": "Dark names and center text stand on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark percentages and 2,201 are on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold finding headline sits above the subtitle and ring."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline says Cloud is over half of revenue and its wedge is labelled 54%."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words name Cloud and immediately say its share is over half."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies percentage share of group revenue by product line in 2026."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a revenue donut."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the reporting group, revenue share in percent and 2026."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title and slate subtitle both sit on white."
+        "evidence": "The title is blue-black and the subtitle slate on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate citation text sits on white."
       }
     },
     "consulting": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Cloud 54%, Licences 21%, Services 15% and Support 10% account for 100% of group revenue."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The ring has four slices, with a distinct 10% Support slice."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The vivid blue 54% slice takes up more than half of the ring."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "From the top seam clockwise, the values read 54%, 21%, 15% and 10%."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names appear next to their wedges at the ends of grey leader lines."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "A bold percentage appears in every product callout."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The donut centre gives $240M revenue and the subtitle places the group total in 2026."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "There is one ring and one revenue total."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The diagonal leader reaches Support and each horizontal leader reaches its own wedge."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The emphasized Cloud label repeats the product name from the headline."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The product callouts and centre total all use level text."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even Licences, the longest product name shown, fits on one line."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "This is a ring with slice callouts."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The product labels use sans serif letterforms."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The slice names are full words and the centre uses conventional $ and M notation."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy category text and centre text appear against white."
+        "evidence": "The names around the blue and gray ring use near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All numeric callouts and the center number are dark on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large dark headline above the plot reads 'Cloud is now over half of revenue'."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's over-half claim is borne out by the blue 54% slice."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline runs to seven words."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud and the over-half result lead the headline."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the group revenue share, the product-line breakdown, 2026 and percent."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The title introduces a statistical revenue breakdown."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group, revenue share, percent and 2026 appear together in the subtitle."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy title and dark grey subtitle stand out against white."
+        "evidence": "Dark title and gray subtitle sit against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution is set on white."
       }
     },
     "editorial": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The rust wedge and three grey wedges account for 54 + 21 + 15 + 10 = 100% of revenue."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four product lines occupy the ring, down to Support at 10%."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The rust Cloud wedge occupies 54% while each grey wedge takes 21% or less."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The rust wedge starts at twelve and gives way clockwise to wedges of 21%, 15% and 10%."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "The four names are printed around the donut beside their leader lines."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Every outside product label begins with its slice percentage."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "$240M revenue sits in the cream centre and the header places it in 2026."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One four-part donut appears beneath the heading."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The brown lines connect individual product labels to their respective slice edges."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The wording 'Cloud' matches between the headline and the right callout."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All percentage and product text stays level, including the callout on the diagonal leader."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All four category names are brief single words."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels flank a donut rather than a series of bars."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category names have plain sans serif strokes."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category labels use whole words and $240M is standard financial notation."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The callouts and centre label are near-black on the cream background."
+        "evidence": "The dark slice names and inside caption are on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold percentages and the center total stand on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold Cloud headline appears at the top left of the exhibit."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's main finding matches the 54% printed beside the rust Cloud slice."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The bold title is seven words long."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the product and follows immediately with its over-half share."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle says the chart gives share of group revenue by product line in 2026, in percent."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading describes a revenue finding above a donut."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the group as the reporting unit and gives the measure, unit and year."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and dark brown-grey subtitle contrast with the cream field."
+        "evidence": "Black and dark brown-gray title text stands out on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray citation lettering is set on cream."
       }
     },
     "midnight": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The 54%, 21%, 15% and 10% revenue shares cover the entire donut and total 100%."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The ring contains four wedges, including the small upper-left Support wedge."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The light blue 54% wedge takes up over half the donut and towers over the next 21% share."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The light blue wedge starts at the top and the remaining wedges descend clockwise through 21%, 15% and 10%."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Light leader lines run from the four outside names to the four wedges."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "All four product callouts show a percentage immediately before the name."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre shows $240M revenue and the subtitle identifies the group and the year 2026."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One donut and one centre total are visible."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cloud points to the blue slice and the three left callouts point to distinct grey slices."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline and the label to the right of the ring both call the product Cloud."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white callouts and centre text all have horizontal baselines."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "None of the four single-word product names needs shortening."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "All category labels sit around a donut."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The light labels around the donut are sans serif."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Cloud, Licences, Services and Support are written out, with conventional notation for the monetary total."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white callouts and centre text stand out on the dark navy ground."
+        "evidence": "The white names and center caption sit on near-black navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white bold percentages and 2,201 sit on navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent white headline sits above the muted subtitle."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 54% Cloud callout confirms the headline's claim that Cloud accounts for over half."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline contains seven words."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud comes first and the over-half result follows in the same short line."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies group revenue share by product line, the year 2026 and percent."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows a single statistical donut of group revenue."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The group, revenue share in percent and period are all visible in the subtitle."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-white headline and light blue-grey subtitle both contrast strongly with dark navy."
+        "evidence": "White title and pale blue-gray subtitle stand on the navy slide."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Pale blue-gray source text sits on navy."
       }
     },
     "neutral": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The four named revenue shares of 54%, 21%, 15% and 10% sum to a full 100%."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "There are four wedges, with the smallest visibly labelled Support."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The blue Cloud slice makes up 54% of the ring and all other slices are at most 21%."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Starting at the vertical top seam, the clockwise order is Cloud, Licences, Services and Support."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Four names sit around the donut at the ends of their own leaders."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Percentages precede all four names in the outside callouts."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre identifies the $240M revenue total and the subtitle provides the group scope and year."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "The slide contains one revenue ring."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each straight leader meets only the wedge named by its callout."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 54% wedge and the finding headline use the same name, Cloud."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All four outside labels and the centre text are horizontal."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The product lines are named in one word apiece."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels refer to circular wedges."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All four product names use sans serif type."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All four category names are spelled out and the total uses a standard M suffix."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The text around and inside the ring is near-black against white."
+        "evidence": "Dark slice names are on white outside the wedges."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The callout percentages and center total are near-black on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The first line above the chart is a bold, identifiable Cloud headline."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title reports that Cloud exceeds half, and the blue wedge carries 54%."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has seven words."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase names Cloud and states its share relative to half."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the revenue-share measure, group scope, product-line grouping and 2026 period."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart presents product-line revenue shares in a donut."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle names group revenue share, expresses it in percent and dates it to 2026."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and dark grey subtitle are both on white."
+        "evidence": "The title is near-black and the subtitle dark gray on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray source lettering is dark against white."
       }
     },
     "technical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The labels put 54%, 21%, 15% and 10% into one fully occupied group revenue ring."
+        "evidence": "Crew and the three ticket classes partition people aboard, and 40.2 + 32.1 + 14.8 + 12.9 = 100.0."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The donut is divided into four named slices, including the 10% upper-left slice."
+        "evidence": "Four slices cover Crew, Third class, First class and Second class."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The dark blue 54% wedge is visibly larger than any grey wedge, whose maximum is 21%."
+        "evidence": "Crew at 40.2% is visibly largest, and the smallest class is 12.9%."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The blue wedge begins at noon, and the percentages fall from 54 to 21 to 15 to 10 clockwise."
+        "evidence": "From twelve o'clock clockwise the slices read 40.2%, 32.1%, 14.8%, 12.9%."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Leader lines place Licences, Services and Support by their grey slices and Cloud by the blue slice."
+        "evidence": "A leader joins each of the four names to its wedge."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each of the four outside labels prints its percentage next to its product name."
+        "evidence": "Each outside callout prints its slice's percentage."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The centre shows $240M revenue and the subtitle calls it group revenue in 2026."
+        "evidence": "The center reads 2,201 people aboard, April 1912, with Titanic named in the title."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "A single donut displays the product-line split."
+        "evidence": "One donut presents the whole shipboard population."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each leader meets its own wedge edge, including the angled line from Support."
+        "evidence": "Leader lines connect each name-value pair to the corresponding slice."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The dark blue slice uses the same label, Cloud, as the headline."
+        "evidence": "Crew uses the title's word and class labels follow the subtitle's ticket-class terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All product names, percentages and centre text read left to right on level lines."
+        "evidence": "All four callouts and the center lines are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category, Licences, fits in full."
+        "answer": "n/a",
+        "evidence": "The class names and Crew are short and fit in full."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The exhibit has wedge labels around a circular plot."
+        "answer": "n/a",
+        "evidence": "Names label donut wedges."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The product-line names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The historical Titanic slide cites a British inquiry as its source."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The names are written in full and the only shorthand in the total is the standard $ and M notation."
+        "answer": "n/a",
+        "evidence": "The callouts use ordinary passenger-class and crew names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels sit on the pale blue-grey field, including inside the ring."
+        "evidence": "Dark names and center wording use the pale gray-blue field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Values sit outside wedges in a donut."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The data are shown as wedges."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are shares of people aboard."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only lines around the donut are callout leaders."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All four shares and the total are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The center gives the exact headcount for a historical voyage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold values are blue-black against pale gray-blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold seven-word Cloud headline is clearly distinguished above the subtitle."
+        "evidence": "A bold headline above the plot identifies the largest group aboard the Titanic."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The text's over-half claim is visible in both the 54% figure and the width of the blue arc."
+        "evidence": "Crew takes 40.2%, the largest of the four slices."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is seven words long."
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with Cloud and its over-half share."
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical Titanic slide."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle spells out percentage share of group revenue by product line and dates it to 2026."
+        "evidence": "The subtitle defines the share of all people aboard the Titanic, with April 1912 dated in the center."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The header and image describe a revenue statistic in a donut."
+        "answer": "n/a",
+        "evidence": "This chart shows passengers and crew aboard Titanic."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The header identifies the reporting group, percentage of revenue and 2026 period."
+        "answer": "n/a",
+        "evidence": "The measure is people aboard, shown as a headcount and shares."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and dark slate subtitle contrast with the pale blue-grey background."
+        "evidence": "Navy title and slate subtitle sit on pale gray-blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The board appears in a historical citation for this Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate attribution text has a pale gray-blue background."
       }
     }
   }

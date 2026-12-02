@@ -144,7 +144,7 @@ export const butterfly = defineBlock({
     return chartFrame(
       "Butterfly",
       "{layout.region.stack.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",

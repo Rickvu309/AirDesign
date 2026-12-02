@@ -1,767 +1,911 @@
 {
   "block": "column-with-line",
-  "definition": "sha256:1b44815104726761decaed1df18af79ca2d2ddd98555b0597f9d103dbfc6b108",
-  "checklist": "sha256:c61e4b5fc1c9d434a45bb6dd032c66a3e6b0d75f888c3e1653ba8f0ea14b229b",
+  "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+  "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "The dark line shows operating margin while the blue columns show revenue for the same years."
+        "evidence": "Passenger counts are paired with their annual percentage growth over the same five years."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "The 14.2% start, 9.8% trough and 18.9% end sit directly over the 2018, 2020 and 2025 column centers."
+        "evidence": "The 1958 trough and the other points are centred above their own columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The right-side names distinguish operating margin in percent from revenue in millions of dollars."
+        "evidence": "The two implicit scales are named Annual growth, % and Passengers, millions."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "The columns share an unbroken bottom line, and their heights are proportional to values such as 412 and 768."
+        "evidence": "Columns share an unbroken baseline and the 3.94 and 5.71 heights are proportional to their values."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "One dark polyline runs above the blue columns."
+        "evidence": "A single dark line runs above the blue column series."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "The chart names “Operating margin, %” and “Revenue, $M” at the right."
+        "evidence": "The series are named Annual growth, % and Passengers, millions on the right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line marks 14.2% at the start, 9.8% at the low and 18.9% at the finish and high."
+        "evidence": "1956 is both first and highest at 15.6%, 1958 is lowest at 3.4%, and 1960 last at 11.2%."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The shared categories are calendar years 2018 through 2025."
+        "evidence": "The categories are yearly periods from 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The blue bars stand vertically, with no horizontal bars present."
+        "answer": "n/a",
+        "evidence": "The exhibit has vertical columns and a line."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All eight positive revenue values, from 412 over the first column to 768 over the last, are above their column tops."
+        "answer": "n/a",
+        "evidence": "The vertical series belongs to a historical public-data chart without IBCS reporting identified."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks are annual revenue columns and an operating-margin line, with no variance marker shown."
+        "answer": "n/a",
+        "evidence": "Annual percentages are line values, with no separately plotted variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only the starting margin, trough and final peak carry point labels."
+        "answer": "n/a",
+        "evidence": "The growth line appears in a general-audience historical exhibit."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every displayed revenue and operating margin value is positive."
+        "answer": "n/a",
+        "evidence": "The historical chart contains no negative labels."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Revenue is scaled to millions and shown as three digits, and margins use at most three digits."
+        "answer": "n/a",
+        "evidence": "The historical series appears in a general-audience chart."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The column values and line percentages appear in dark text against near-white."
+        "evidence": "Dark numbers beside the line and above the bars all sit on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each revenue number sits immediately above its own column and each percentage hugs the corresponding point."
+        "evidence": "Years, passenger values and line values align with the marks they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The series names Revenue and Operating margin use the same terms as the headline and subtitle."
+        "evidence": "Passengers and Annual growth repeat the two measures named in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The years, values and right-side series names all read horizontally."
+        "evidence": "All years, values and series names run horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories are four-digit years that fit without shortening."
+        "answer": "n/a",
+        "evidence": "The categories are four-digit years."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only bars are vertical blue revenue columns."
+        "answer": "n/a",
+        "evidence": "Years are centred below columns."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a group financial exhibit and its year labels are sans serif."
+        "answer": "n/a",
+        "evidence": "The international traffic exhibit is not identified as a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The measures are named in full and $M is the conventional unit for millions of dollars."
+        "answer": "n/a",
+        "evidence": "The exhibit is general-audience and the series names are spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy series labels and blue-gray year ticks stand out on near-white."
+        "evidence": "Year labels are dark slate and series names dark navy on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold sentence beginning “Revenue grew 86%” identifies the title."
+        "evidence": "A bold headline about airline traffic sits above the plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue rises from 412 to 768, about 86%, and margin rebounds from the 9.8% low to 18.9%."
+        "evidence": "Column labels increase every year and the growth line reaches its 3.4% trough in 1958."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eleven words."
+        "answer": "n/a",
+        "evidence": "There is no identifiable ONS styling on the exhibit."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with 86% revenue growth and follows with the margin recovery."
+        "answer": "n/a",
+        "evidence": "The standalone exhibit has no identified ONS layout."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue and operating margin by year from 2018 to 2025, with the group defining the scope."
+        "evidence": "The subtitle states international passenger totals and annual growth for 1956–1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows financial time series and no C4 system diagram."
+        "answer": "n/a",
+        "evidence": "This is a statistical airline chart."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit identifies Group revenue and operating margin for 2018–2025, with $M and % on the series labels."
+        "answer": "n/a",
+        "evidence": "The exhibit reports historical airline statistics without an IBCS context."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and dark slate subtitle both sit on a near-white field."
+        "evidence": "The title is deep navy and the subtitle slate on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No recognizable Urban Institute styling is indicated."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "No UK government chart or data publication is identified."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS style is identifiable on this exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no identified ONS-style context."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The attribution uses dark blue-grey on white."
       }
     },
     "consulting": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Company revenue appears as blue dollar columns and operating margin as a navy percent line for those same years."
+        "evidence": "The blue columns show passenger volume and the line its annual growth."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "The navy line starts over the center of the first column, dips over the third and ends over the eighth."
+        "evidence": "Line bends and endpoints align over the five column centres."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The right-side series labels identify dollar millions for columns and percent for the line."
+        "evidence": "The line and columns use different units and both right-hand series labels specify them."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "The blue columns rise from a single continuous line and 768 is plotted at about 1.86 times the height of 412."
+        "evidence": "The 3.94 and 5.71 columns rise from the same intact baseline, with proportionate heights."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "A single navy line stretches above the eight blue columns."
+        "evidence": "Only one line appears over the five bars."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled in $M and operating margin in %."
+        "evidence": "Both right-side labels include the measure and its unit."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line prints 14.2% at its first point, 9.8% at its trough and 18.9% at its highest and last point."
+        "evidence": "15.6%, 3.4% and 11.2% label the first and peak, trough, and last points."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The eight column and line positions run from 2018 to 2025 by year."
+        "evidence": "The shared axis is marked 1956 through 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Revenue is shown as vertical columns and no horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "There are no horizontal IBCS bars."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Values including 398 and 702 sit directly above the positive column ends."
+        "answer": "n/a",
+        "evidence": "The chart is an airline statistic without identifiable IBCS presentation."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "All marks represent actuals by year, with no separate variance marker."
+        "answer": "n/a",
+        "evidence": "The exhibit contains no IBCS variance mark."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Three point labels mark the opening value, trough and final high of the margin line."
+        "answer": "n/a",
+        "evidence": "No IBCS style or reporting context is identified on the line."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The only visible values are positive revenue and margin figures."
+        "answer": "n/a",
+        "evidence": "All the printed counts and growth values are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The exhibit uses three digits for every revenue amount, and either two or three digits for labeled margins."
+        "answer": "n/a",
+        "evidence": "No IBCS framework is indicated."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The values above the blue columns and beside the line are dark navy against white."
+        "evidence": "Dark figures stand on the white background around both series."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The right labels align with the line and columns respectively, and each printed value is positioned by its mark."
+        "evidence": "The measure names are at each band's height and values sit next to their marks."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The exact measure names from the subtitle appear again as Revenue and Operating margin."
+        "evidence": "Series labels preserve the subtitle's terminology."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The annual labels, dollar amounts and margin labels are horizontal."
+        "evidence": "The chart text sits on horizontal baselines."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Four-digit years are the only x-axis categories."
+        "answer": "n/a",
+        "evidence": "All five categories have short year labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "All eight bars are upright columns."
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with side labels."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This business chart uses sans serif text for the year labels."
+        "answer": "n/a",
+        "evidence": "The source names the AirPassengers series and no UK government publisher."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Both measures are spelled out beside conventional $M and % units."
+        "answer": "n/a",
+        "evidence": "The plot uses plain names with standard numeric units in a public exhibit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Gray year ticks and dark navy measure names appear over white."
+        "evidence": "Dark grey years and black series labels stand out on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold dark navy headline states the chart's finding above the subtitle."
+        "evidence": "The first bold line is the chart title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The columns grow from 412 to 768 and the line recovers from 9.8% to 18.9%, as the headline says."
+        "evidence": "The passenger columns rise throughout while the line makes its deepest dip in 1958."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses eleven words."
+        "answer": "n/a",
+        "evidence": "The chart is a generic historical exhibit."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The 86% revenue growth appears at the beginning of the title."
+        "answer": "n/a",
+        "evidence": "The style is generic public statistics rather than an identified ONS format."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies Group revenue and operating margin for 2018–2025, with Group as the reporting scope."
+        "evidence": "The measure, international coverage and period appear in the subtitle."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart shows group financial performance by year and no C4 components."
+        "answer": "n/a",
+        "evidence": "The exhibit has no C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies Group and 2018–2025 while the right labels supply the two measures and units."
+        "answer": "n/a",
+        "evidence": "The slide shows no IBCS reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline and charcoal subtitle contrast with the white background."
+        "evidence": "The near-black title and dark grey subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The airline chart has no identifiable Urban Institute treatment."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation identifies the AirPassengers series and its authors."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The data are attributed to Box, Jenkins and Reinsel via R datasets."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no distinct ONS styling."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The generic airline exhibit is standalone without identifiable ONS styling."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey source text sits on white."
       }
     },
     "editorial": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "The rust columns report revenue and the line reports operating margin for the same series of annual dates."
+        "evidence": "The rust columns show millions of passengers and the line shows related annual growth."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "The line begins over the 412 column, reaches its lowest point over 398 and ends over 768."
+        "evidence": "Each line vertex shares the horizontal position of its labelled year and column."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The operating-margin series is marked percent and the revenue series dollar millions."
+        "evidence": "The separate line band is in percent and the rust columns are in millions of passengers, as labelled."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "All rust columns begin at the same unbroken baseline and the 768 column is nearly twice as tall as the 398 column."
+        "evidence": "The uninterrupted baseline and the rust column heights agree with a zero origin."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "A single dark line runs above the rust series."
+        "evidence": "One growth line sits above the group of rust columns."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "The right-side text gives the names and units as “Operating margin, %” and “Revenue, $M”."
+        "evidence": "The side labels give annual growth in percent and passenger totals in millions."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line labels its first value at 14.2%, its minimum at 9.8% and its final maximum at 18.9%."
+        "evidence": "The line labels its first and highest 1956 point, its lowest 1958 point, and its 1960 endpoint."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The x-axis names eight calendar years, 2018 through 2025."
+        "evidence": "Five successive years are printed below the baseline."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The rust marks are vertical, with no horizontal bars present."
+        "answer": "n/a",
+        "evidence": "The passenger bars are vertical."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All eight positive revenue labels sit above the column ends with a visible gap."
+        "answer": "n/a",
+        "evidence": "The columns describe historical passenger totals, with no IBCS context shown."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The graphic shows actual revenue and margin observations, with no standalone change mark."
+        "answer": "n/a",
+        "evidence": "The line shows year-over-year rates outside an IBCS variance exhibit."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The only labeled line points are the starting margin, low and ending high that show the recovery."
+        "answer": "n/a",
+        "evidence": "The line depicts public historical growth outside IBCS."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The revenue and percentage labels all represent positive values."
+        "answer": "n/a",
+        "evidence": "No negative label appears."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The column values are rounded to whole millions in three digits and the margin percentages show one decimal place with at most three digits."
+        "answer": "n/a",
+        "evidence": "The chart reports historical traffic rather than identified IBCS figures."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "All column numbers and line percentages are near-black on cream."
+        "evidence": "The amount and rate labels use near-black text on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The black line aligns with the operating margin name and each printed percentage is adjacent to one point."
+        "evidence": "The right-side labels identify the two bands and the years label the columns individually."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Revenue and operating margin are named the same way in the subtitle and at the right of the marks."
+        "evidence": "The label names use Passengers and Annual growth, as in the subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The category, series and point labels all run horizontally."
+        "evidence": "Both labels at right and all plotted text are unrotated."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The categories are only four-digit years."
+        "answer": "n/a",
+        "evidence": "1956 through 1960 fit without shortening."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal category alignment applies to the eight upright columns."
+        "answer": "n/a",
+        "evidence": "The labels sit below vertical columns."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a business exhibit and the years are in sans serif type."
+        "answer": "n/a",
+        "evidence": "The historical series is not shown as government output."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The full measure names accompany the conventional units $M and %."
+        "answer": "n/a",
+        "evidence": "This is a public historical figure with ordinary names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray year labels and near-black series names contrast with the pale cream background."
+        "evidence": "The dates and the dark series names contrast with cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold headline beginning “Revenue grew 86%” is identifiable above the graph."
+        "evidence": "The prominent line above the subtitle states the trend."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 412 and 768 columns support 86% growth and the line rises from 9.8% to 18.9% after the trough."
+        "evidence": "3.94 to 5.71 rises every year in the columns, and the growth low is 3.4% in 1958."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The finding is expressed in eleven words."
+        "answer": "n/a",
+        "evidence": "No distinct ONS treatment is identified."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with the revenue growth figure before the margin comparison."
+        "answer": "n/a",
+        "evidence": "The title has no identifiable ONS style context."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names Group revenue and operating margin and the 2018–2025 period, with the Group defining coverage."
+        "evidence": "The subtitle gives international airline passengers, annual growth and 1956–1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a financial chart of annual values with no C4 diagram."
+        "answer": "n/a",
+        "evidence": "No architecture appears."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the Group and period, and the series labels specify the two measures in $M and %."
+        "answer": "n/a",
+        "evidence": "The title reports a public historical traffic trend."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and warm gray subtitle sit on a light cream background with strong contrast."
+        "evidence": "The title and subtitle are dark on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The historical airline exhibit is generically styled."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "AirPassengers is named as the particular series in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The source is a statistical series without government attribution."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS format is identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no ONS treatment identified."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is dark brown-grey on cream."
       }
     },
     "midnight": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "The white line measures operating margin and the light blue columns measure revenue over the same years."
+        "evidence": "The white line shows growth in the passenger series shown by the blue columns."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "The line's 2020 dip and 2025 high are centered over the corresponding light blue columns."
+        "evidence": "The 1956 and 1960 endpoints and interior bends align with their column centres."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The white series labels assign % to operating margin and $M to revenue, distinct scales for the two measures."
+        "evidence": "Annual growth is labelled in percent and the columns are labelled in millions of passengers."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "All column bottoms share one line, and the heights of the 398 and 768 columns follow their values proportionally."
+        "evidence": "The first and last bar heights are proportional to 3.94 and 5.71 above the same baseline."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "The plot has one white line above its columns."
+        "evidence": "One white line spans all five columns."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "The white labels at right spell out Operating margin and Revenue and append % and $M respectively."
+        "evidence": "The white side labels name the line in percent and count in millions."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The starting 14.2%, trough 9.8% and ending high 18.9% are all printed at their points."
+        "evidence": "The white line shows labels at the peak at left, the 1958 trough and the right endpoint."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "Each category on the bottom axis is a year from 2018 through 2025."
+        "evidence": "All five categories are years."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The revenue marks are vertical columns with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Every white revenue number is placed in the navy space above its positive column."
+        "answer": "n/a",
+        "evidence": "This is a public historical time series without IBCS reporting."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "There is no separate variance mark among the annual columns and margin line."
+        "answer": "n/a",
+        "evidence": "No variance marks appear in the historical line and column chart."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The margin labels are limited to the opening point, low and final high."
+        "answer": "n/a",
+        "evidence": "The growth series is a public-data line, with no IBCS context."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The white value labels show only positive figures."
+        "answer": "n/a",
+        "evidence": "The lowest plotted growth label is positive 3.4%."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The columns show three-digit millions and the line labels use at most three digits in percentages."
+        "answer": "n/a",
+        "evidence": "The values are historical statistics outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white values are fully in the navy field, above the blue columns or alongside the white line."
+        "evidence": "Near-white percentages and passenger values sit against navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each percentage is next to a distinct margin point, and each revenue figure is centered over its bar."
+        "evidence": "Each percentage is by its vertex, and the count labels are above the relevant bars."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The right labels repeat the headline's words Revenue and operating margin."
+        "evidence": "The names at right match the subtitle's passengers and annual growth."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The year ticks, percentages and series names are all horizontal."
+        "evidence": "All chart labels read left to right across the canvas."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The four-digit year categories fit easily under their columns."
+        "answer": "n/a",
+        "evidence": "No category name is longer than a year."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The only bars are the upright light blue revenue marks."
+        "answer": "n/a",
+        "evidence": "The chart has no horizontal bar categories."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This group financial chart uses sans serif year labels."
+        "answer": "n/a",
+        "evidence": "No UK government chart identification is visible."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Both measures are written out and the only abbreviated notation is the familiar $M and % units."
+        "answer": "n/a",
+        "evidence": "No technical glossary applies to the public growth chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The light slate year labels and white series names stand out against the dark navy canvas."
+        "evidence": "Series labels are white and the years light slate against navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white headline above the group subtitle identifies the chart."
+        "evidence": "A large white headline heads the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The revenue labels show 412 rising to 768, and the late line climbs back from 9.8% to 18.9%."
+        "evidence": "The headline matches the sequence of rising columns and the obvious centre trough."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline contains eleven words."
+        "answer": "n/a",
+        "evidence": "The dark combo chart has no visible ONS style designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase identifies revenue growth of 86% and the second gives the margin recovery."
+        "answer": "n/a",
+        "evidence": "No ONS formatting is identifiable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies Group revenue and operating margin by year for 2018–2025."
+        "evidence": "Both measures, the international scope and the five-year period are stated."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The plot is a financial chart without any C4 diagram or system boundaries."
+        "answer": "n/a",
+        "evidence": "The chart is a time series."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The reporting scope is Group for 2018–2025 and the series labels give both measures and their units."
+        "answer": "n/a",
+        "evidence": "No IBCS exhibit is identified."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold white headline and light slate subtitle have strong contrast on deep navy."
+        "evidence": "The white title and light slate subtitle stand out on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute-style exhibit is identified."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the three authors and their AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The attribution is to research authors and an R dataset."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The dark statistical figure has no identifiable ONS layout."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "This standalone chart has no identifiable ONS style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate citation is on navy."
       }
     },
     "neutral": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Blue columns show annual revenue and the separate black line tracks operating margin over those years."
+        "evidence": "The two series show passenger volume and its year-to-year growth for matching years."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Line bends and endpoints sit centered over their years' columns, including the dip over 2020."
+        "evidence": "The line points sit on the same five year positions as the columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The right margin text names the percent measure and the right column text names the dollar-millions measure."
+        "evidence": "The distinct growth and volume scales are identified by percentage and millions labels."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "The columns start from an uninterrupted common baseline and their heights scale with 398 through 768."
+        "evidence": "The columns start on one continuous baseline and visible height grows in proportion to the values."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "One black line runs above the blue revenue columns."
+        "evidence": "There is one growth trace above the passenger columns."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "Operating margin has a percent sign as its unit and Revenue has $M."
+        "evidence": "The labels at the right identify growth (%) and passengers (millions)."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The 2018 start and 2020 low are marked 14.2% and 9.8%, and the highest point is the 2025 endpoint at 18.9%."
+        "evidence": "15.6% labels the first and highest point, 3.4% the trough, and 11.2% the last point."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The chart categories are consecutive calendar years from 2018 to 2025."
+        "evidence": "The columns are keyed to annual time periods."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All bars are vertical blue columns."
+        "answer": "n/a",
+        "evidence": "Passenger counts use columns."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The values sit above the eight column tops, including 412 above 2018 and 768 above 2025."
+        "answer": "n/a",
+        "evidence": "The exhibit shows statistical airline counts rather than identified IBCS columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The graphic shows revenue and operating margin by year with no separate variance mark."
+        "answer": "n/a",
+        "evidence": "The exhibit shows a growth line rather than IBCS variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The line labels only the opening comparison value, trough and finishing peak."
+        "answer": "n/a",
+        "evidence": "The chart reports historical airline statistics and has no identified IBCS treatment."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear in the column or line labels."
+        "answer": "n/a",
+        "evidence": "The two quantitative series have no negative labels."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The dollar values are displayed in millions with three digits, and the margin labels have up to three digits."
+        "answer": "n/a",
+        "evidence": "This is an airline statistics exhibit without IBCS reporting."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The black value figures are placed on white, clear of the colored columns and the line."
+        "evidence": "All printed values are dark on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each percentage is next to its line point, and every revenue number is centered above its column."
+        "evidence": "Annual growth, % sits level with the line, and Passengers, millions with the columns."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle and right-side labels both use “revenue” and “operating margin”."
+        "evidence": "The header and the plot both identify passengers and annual growth."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All series names, year ticks and values read left to right."
+        "evidence": "The year and series text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each x-axis label is a short four-digit year."
+        "answer": "n/a",
+        "evidence": "The time categories have compact labels."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The x-axis labels sit below vertical columns and there are no horizontal bars."
+        "answer": "n/a",
+        "evidence": "The dates belong to an axis under columns."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The years are set in sans serif type on this group financial chart."
+        "answer": "n/a",
+        "evidence": "This is a generic historical airline chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The series use full names with standard $M and % unit notation."
+        "answer": "n/a",
+        "evidence": "The chart addresses a general audience using plain labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The axis years are dark gray and the right-side measure names nearly black on white."
+        "evidence": "The date and measure text has dark ink on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold black sentence beginning with revenue growth is clearly the title."
+        "evidence": "The trend statement is clearly the headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The increase from 412 to 768 is about 86%, and the black line climbs from 9.8% to 18.9% following the dip."
+        "evidence": "Passenger values rise from 3.94 to 5.71 and 1958 has the labelled 3.4% slowdown."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There are eleven words in the title."
+        "answer": "n/a",
+        "evidence": "No identifiable ONS styling is shown."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with 86% revenue growth since 2018."
+        "answer": "n/a",
+        "evidence": "The airline exhibit is generically styled."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Group revenue and operating margin and the years 2018–2025 are visible together in the subtitle."
+        "evidence": "The subtitle identifies the international scope, passenger and growth measures, and year range."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The plot shows financial data over time and no C4 structure."
+        "answer": "n/a",
+        "evidence": "The title is for a statistical exhibit."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group is identified in the subtitle with the period, and the side labels specify Revenue in $M and Operating margin in %."
+        "answer": "n/a",
+        "evidence": "The chart's content is public airline data."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and dark gray subtitle both have strong contrast on white."
+        "evidence": "Both dark header lines contrast with the white background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The AirPassengers exhibit does not show identifiable Urban Institute styling."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footline identifies AirPassengers (R datasets) and the cited authors."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is an academic data exhibit with no UK government provenance indicated."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The slide has generic statistical styling."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source is on a generically styled airline chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The citation is dark grey on the white backdrop."
       }
     },
     "technical": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "The dark blue columns show revenue and the navy line shows operating margin for the same annual categories."
+        "evidence": "Both series cover 1956–1960, with growth as the companion rate to passenger counts."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "The line starts above the 2018 center, dips above 2020 and ends above the 2025 center."
+        "evidence": "The shared run of years is centred under both the line vertices and the columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "The right labels identify the line as a percentage and the columns as dollar millions, with distinct units."
+        "evidence": "The two right-side series labels specify percent for growth and millions for the count."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "The blue columns rise from an unbroken horizontal baseline, with heights proportional to the printed revenue values."
+        "evidence": "There is no break, and column heights match the printed passenger amounts from the common baseline."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "There is one navy polyline above the revenue columns."
+        "evidence": "One continuous blue-black line runs across the plot above the columns."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "The chart spells out both series at the right with their units, % for margin and $M for revenue."
+        "evidence": "Both direct series labels include measure and unit."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line prints 14.2% at the first point, 9.8% at the lowest point and 18.9% at the final and highest point."
+        "evidence": "The visible 15.6%, 3.4% and 11.2% cover both endpoints and the global high and low."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The only categories are the consecutive years 2018–2025."
+        "evidence": "The category labels run consecutively from 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The bars are vertical revenue columns, with no horizontal bars present."
+        "answer": "n/a",
+        "evidence": "The quantitative marks are a line and upright columns."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All positive values, including 398 above 2020 and 768 above 2025, are above the respective column ends."
+        "answer": "n/a",
+        "evidence": "No IBCS reporting context accompanies the passenger series."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The visible marks represent annual levels of revenue and margin, with no variance glyph."
+        "answer": "n/a",
+        "evidence": "No IBCS variance series is identified."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The only margin values printed are the start, minimum and final maximum supporting the recovery finding."
+        "answer": "n/a",
+        "evidence": "The airline growth line is not identified as an IBCS exhibit."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The visible numbers and percentages are all positive."
+        "answer": "n/a",
+        "evidence": "The public exhibit shows positive totals and growth rates."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Revenue uses three-digit figures in millions and the percentage labels have at most three digits."
+        "answer": "n/a",
+        "evidence": "The series are public-facing historical statistics."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy figures sit outside the fills on a pale blue-gray field."
+        "evidence": "The numeric labels are navy on the pale background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The revenue numbers sit above individual columns, and each margin percentage is next to one point on the line."
+        "evidence": "The years and numbers are aligned to their marks, and each series name is on its own band."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The side labels repeat the terms Revenue and Operating margin from the subtitle."
+        "evidence": "The short series names use the same terms as the explanatory subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The years, numerical values and names all read horizontally."
+        "evidence": "No values, dates or series names are rotated."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each bottom category is a compact four-digit year."
+        "answer": "n/a",
+        "evidence": "Only four-digit years label the categories."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Year labels sit below upright columns, with no horizontal bars."
+        "answer": "n/a",
+        "evidence": "The year labels sit beneath their columns."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The group financial plot uses sans serif years."
+        "answer": "n/a",
+        "evidence": "The citation identifies an R dataset, with no UK government chart indicated."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Revenue and Operating margin are fully named, and $M and % are standard unit notation."
+        "answer": "n/a",
+        "evidence": "The exhibit uses ordinary statistical terms for a general audience."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate dates and navy series labels have clear contrast on the pale blue-gray canvas."
+        "evidence": "Dark blue-grey years and navy series labels stand out on the pale field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large bold line about 86% revenue growth is the chart headline."
+        "evidence": "The bold first line identifies the airline traffic finding."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The revenue labels rise from 412 to 768, and the margin line recovers from 9.8% to an endpoint at 18.9%."
+        "evidence": "Growth bottoms at 3.4% in 1958 despite the increase from 4.42 to 4.57 million."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is eleven words."
+        "answer": "n/a",
+        "evidence": "The historical time series is shown in a generic chart style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the 86% revenue increase, then states the operating margin recovery."
+        "answer": "n/a",
+        "evidence": "An ONS-style presentation is not identifiable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle defines the group measures and the 2018–2025 period."
+        "evidence": "The line names the two measures, international traffic and the 1956–1960 period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a group finance chart with time on the horizontal axis and no C4 diagram."
+        "answer": "n/a",
+        "evidence": "Passenger counts and their growth are the subject."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle gives Group and 2018–2025, and the plot labels identify Revenue in $M and Operating margin in %."
+        "answer": "n/a",
+        "evidence": "The headline concerns passenger levels and growth in a historical exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy headline and dark slate subtitle sit on a pale blue-gray background."
+        "evidence": "The navy title and blue-grey subtitle appear on the pale slide."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute treatment is apparent."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The visible attribution names the exact series, its collection and authors."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart is sourced to AirPassengers in R datasets."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart is identifiable."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No specific ONS style is identified on the slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The bottom source uses dark slate on a pale background."
       }
     }
   }

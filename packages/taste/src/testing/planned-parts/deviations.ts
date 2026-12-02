@@ -94,14 +94,21 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
     scatter: "Each selected point has its name directly beside it.",
   },
   legend: {
+    bar: "Grouped and stacked bars name the series on the first group that has room. The legend is the fallback.",
+    mekko: "The components are named directly in the first column with room. The legend is the fallback.",
+    pictogram: "Captions beside the marks directly name the two outcomes.",
+    "stacked-column":
+      "The stack names its parts beside the last column when they fit. The legend is the fallback for shares.",
+    waffle: "A single series named in the title needs no key. Multiple categories keep the key.",
     butterfly: "Each of the two mirrored halves is named directly.",
+    column:
+      "The first paired group names actual and reference marks directly when they fit. The legend is the fallback.",
     "column-with-line": "The two measures and their units are named directly at the series.",
     line: "Each line carries its name directly at the end.",
     "maturity-assessment": "The marks say Current and Target, and the columns name the levels.",
     pie: "Each slice is named directly, as pie-direct-names asks.",
     "range-chart": "Each interval names its method and basis directly.",
     scatter: "Accent highlights individually named points. The block has no colour-coded groups.",
-    "stacked-column": "A name alongside each segment works for both totals and percentages.",
   },
   "list-item": {
     "do-and-dont": "Each do and its matching don't share a row and a divider.",

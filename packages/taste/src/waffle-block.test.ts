@@ -109,10 +109,7 @@ describe("the waffle block", () => {
       expect(chart.at(`Share: ${waffle}`).x).toBeCloseTo(first.x)
     }
     expect(chart.at("Cell: Towns 1").y).toBe(chart.at("Cell: Cities 1").y)
-    expect(chart.text("Category: Full fibre")).toBe("Full fibre")
-    expect(chart.text("Category: No full fibre")).toBe("No full fibre")
-    expect(chart.swatch("Full fibre")).toBe("part.segment.sequential.4")
-    expect(chart.swatch("No full fibre")).toBe(empty)
+    expect(chart.has("Key")).toBe(false)
     expect(chart.text("Name: Rural areas")).toBe("Rural areas")
     expect(chart.spans("Name: Rural areas")).toEqual([{ end: 11, bold: true }])
     expect(chart.spans("Share: Rural areas")[0]).toMatchObject({ color: { var: "accent1" } })
@@ -270,7 +267,7 @@ describe("the waffle block", () => {
     expect(cell(sized(3, formats[1]!))).toBe(36)
     expect(cell(sized(4))).toBe(24)
     expect(cell(sized(4, formats[1]!))).toBe(24)
-    expect(cell(sized(3, formats[0]!, { note: "Towns: survey not run in 2026" }))).toBe(32)
+    expect(cell(sized(3, formats[0]!, { note: "Towns: survey not run in 2026" }))).toBe(36)
     for (const format of formats)
       for (const count of [1, 2, 3, 4]) {
         const chart = sized(count, format)

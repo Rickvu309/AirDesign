@@ -1,527 +1,1031 @@
 {
   "block": "sankey",
-  "definition": "sha256:a5b6d96f3aba85bc32e30a76d1f4e42de09c83152c1f55bbdd5d300e529dcb64",
-  "checklist": "sha256:d03158346969e494c964c3f3c27153f5ed4a3003e6980a63642c1a6ef007bff8",
+  "definition": "sha256:68ea1af81eef0a501170cbecfe6daa4415ff823d4250a1b13f4fde2804498f37",
+  "checklist": "sha256:025163dee6004dd22b2dbd7bdde27f35e350ca6e2bfa179e833e658214ad0dad",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "The subtitle specifies megawatt-hours, and the two named heat sources feed the loop and its three named exits."
+        "evidence": "People aboard are counted from passenger and crew origins to survived and died outcomes."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The 70-unit boiler ribbon is wider than the 30-unit pump ribbon, and the exit widths descend from 65 to 25 to 10."
+        "evidence": "The destination ribbons decrease in width from 817 to 673 to 499 to 212 people."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Boilers 70 and Heat pumps 30 fill the 100-unit loop, which splits into 65, 25 and an explicit 10 for pipe loss."
+        "evidence": "499 + 817 = 1,316 passengers and 212 + 673 = 885 crew, with a visible split for each."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Heat sources are at left, Distribution is in the middle, and Heat destinations are at right."
+        "evidence": "All ribbons run from People aboard on the left to Survival outcome on the right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "Both blue inputs visibly reach the Heat loop, and each of its three uncrossed outputs reaches its labeled exit."
+        "evidence": "The four blue and green branches separate without crossing and reach their labeled ends."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The nodes represent people and outcomes in a statistical flow."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The diagram has statistical flow endpoints rather than C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Passengers and crew are counted populations, with no C4 responsibilities."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "There are no C4 containers or components in the survival flow."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Rectangular endpoints mark Sankey flows, outside C4 notation."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The splits are quantity partitions in a Sankey and there is no BPMN notation."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Blue and green distinguish people aboard, with no C4 role."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark passenger, crew and survival endpoint names sit directly on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The numbers label Sankey endpoints and there are no IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The diagram has ribbons and no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The counts are levels of a population and there is no IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The curved marks are ribbons in a flow, with no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "This is a historical survival Sankey outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit displays historical person counts in a Sankey outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark counts such as 1,316 and 817 are on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heat loop 100 is centered above the middle node and the exit labels sit immediately above their respective ends."
+        "evidence": "Each origin and outcome label sits just above its own rectangular endpoint."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The upper exit uses the headline's term Space heating, and the other labels use everyday heat-system terms."
+        "evidence": "Passengers, crew and survival terms agree with the headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Stage headings, node names and values all read horizontally."
+        "evidence": "The stage titles and endpoint labels read left to right on horizontal baselines."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even the longest stage heading, Heat destinations, fits clearly on one line."
+        "answer": "n/a",
+        "evidence": "The longest endpoint name, Passengers who survived, fits on one line without compression."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The blue bands join vertical Sankey nodes and there are no horizontal bars with category labels."
+        "answer": "n/a",
+        "evidence": "The labels sit over Sankey endpoints and there is no horizontal bar chart."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category names Boilers and Heat pumps use sans serif letterforms."
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit cites historical UK data and has no UK government publication identification."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The unit is written as megawatt-hours and the node names are spelled out."
+        "answer": "n/a",
+        "evidence": "The exhibit is a general-audience account of Titanic survival."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark node text and darker slate stage headings are on white outside the blue ribbons."
+        "evidence": "Dark blue-gray stage headings and nearly black endpoint labels are on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold sentence above the subtitle identifies the chart's title."
+        "evidence": "A bold title about Titanic deaths sits above the diagram."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Space heating is the headline subject and takes 65 of the 100 megawatt-hours shown."
+        "evidence": "Deaths exceed survivals for both passengers (817 vs 499) and crew (673 vs 212)."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains eight words."
+        "answer": "n/a",
+        "evidence": "The exhibit is a clinical Sankey without an identified ONS style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words, Space heating used most, name the outcome up front."
+        "answer": "n/a",
+        "evidence": "The general historical exhibit carries no ONS framing."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names district heat supplied and delivered, East Wharf, winter 2025 and megawatt-hours."
+        "evidence": "The subtitle identifies survival by status, aboard the Titanic, April 1912, in people."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows heat flows and has no C4 diagram."
+        "answer": "n/a",
+        "evidence": "The title describes Titanic mortality and there is no C4 scope."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The quantities are physical heat in megawatt-hours, and the exhibit is not a financial report."
+        "answer": "n/a",
+        "evidence": "The subject is survival in a historical event rather than financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black headline and slate subtitle both sit on white."
+        "evidence": "The deep navy headline and slate subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The historical Sankey shows a citation without Urban Institute exhibit framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is cited as a data source and the exhibit itself has no UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no identified ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source belongs to a general historical flow exhibit with no ONS identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate source text is on the white footer."
       }
     },
     "consulting": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "District heat in megawatt-hours can be followed from Boilers and Heat pumps through the Heat loop to uses and loss."
+        "evidence": "The subtitle specifies people and the bands connect passengers and crew to named survival outcomes."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The bright-blue links follow the amount ordering 70, 65, 30, 25, 10 from widest to narrowest."
+        "evidence": "The band for 817 is thicker than 673, which is thicker than 499, which is thicker than 212."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "The displayed inputs, 70 plus 30, match the three outputs, 65 plus 25 plus 10, with the last labeled Pipe loss."
+        "evidence": "The blue split accounts for 499 + 817 = 1,316 and the navy split for 212 + 673 = 885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "All five blue ribbons lead rightward between the ordered columns, even where they curve up or down."
+        "evidence": "The two origin bars are left of all four outcome bars and each band progresses right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "The two source bands converge at the blue center bar and separate exit bands lead to Space heating, Hot water and Pipe loss without crossings."
+        "evidence": "Both royal blue branches remain above the navy branches and all four are individually traceable."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The endpoints are historical survival counts, outside architecture diagrams."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The nodes name populations and outcomes outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Passenger and crew origins are statistical groups in a Sankey."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No C4 container or component is present among the flow endpoints."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The blue endpoint rectangles are Sankey bars outside C4 notation."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The two splits represent survival outcome counts outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Royal blue and navy mark population groups in the flow rather than C4 semantics."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black endpoint names stand on white above the bands."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The exterior numbers belong to flow endpoints outside horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "It is a flow diagram without IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The numbers are survival counts outside IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The bands convey amounts in a Sankey outside IBCS line charts."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The historical passenger and crew counts are outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The Titanic population flow is outside IBCS reporting."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black numbers at both ends use the white background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Boilers 70 and Heat pumps 30 sit above the upper and lower left links respectively, and the right labels sit by the corresponding endpoints."
+        "evidence": "Each outcome name is directly above the right end of the band it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Space heating appears verbatim in the headline and by the largest destination ribbon."
+        "evidence": "Crew and passengers in the labels use the same terms as the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The center label and both outer stacks of labels have level baselines."
+        "evidence": "Origin, outcome and stage text all read horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Heat destinations and Space heating are written in full with space around them."
+        "answer": "n/a",
+        "evidence": "All four outcome names fit on single lines with their counts."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The flow network uses curved ribbons and vertical terminal marks, with no horizontal bar categories."
+        "answer": "n/a",
+        "evidence": "The rectangular ends are parts of the Sankey, with no standalone horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The compact label letters in Hot water have no serifs."
+        "answer": "n/a",
+        "evidence": "No UK government identity is applied to the exhibit."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Distribution, Heat loop and megawatt-hours appear as full words."
+        "answer": "n/a",
+        "evidence": "The subject is presented for general readers as Titanic survival."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-black node labels and dark gray stage headings have white immediately behind them."
+        "evidence": "Dark gray stage labels and near-black population labels have a white field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold top line reads Space heating used most of the heat supplied."
+        "evidence": "The large bold heading at the upper left identifies the subject."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names the largest use, represented by the 65-unit exit compared with 25 and 10."
+        "evidence": "The most-died claim matches deaths of 817 versus 499 survivors among passengers and 673 versus 212 among crew."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The main headline is eight words long, within the 15-word limit."
+        "answer": "n/a",
+        "evidence": "The Titanic flow shows no ONS-style designation."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with the leading destination, Space heating, and immediately states that it used most."
+        "answer": "n/a",
+        "evidence": "The consulting-styled survival flow is outside identified ONS exhibits."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line beneath the headline gives the district heat measure in megawatt-hours at East Wharf in winter 2025."
+        "evidence": "The subtitle gives survival by role, the Titanic as the setting, April 1912 and people as the unit."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a Sankey of heat sources and destinations, so C4 scope does not apply."
+        "answer": "n/a",
+        "evidence": "The main heading is a historical finding outside C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit shows district heat volumes with no financial measure or scenario."
+        "answer": "n/a",
+        "evidence": "The header reports Titanic deaths in people, outside IBCS exhibits."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and dark gray context line contrast with the white slide."
+        "evidence": "Nearly black and dark gray header text rests on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The diagram is not identified as an Urban Institute-style exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer specifies the British Board of Trade inquiry of 1912 and the R datasets Titanic table."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The UK Board of Trade appears as a source for a general historical diagram."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The diagram includes a footer source without ONS chart framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no identification as an ONS standalone figure."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is written in dark gray against white at the bottom."
       }
     },
     "editorial": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "The rust ribbons carry a single measure of district heat, in megawatt-hours, from two named sources to three named exits."
+        "evidence": "People are the stated unit for the passenger and crew flows ending at named survival outcomes."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The boiler band marked 70 is slightly thicker than the space-heating band marked 65 and much thicker than the pipe-loss band marked 10."
+        "evidence": "The 817 terracotta branch is widest, then the 673 green, 499 terracotta and 212 green branches."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "The middle node accounts for its full 100 with the labeled 65 to Space heating, 25 to Hot water and 10 to Pipe loss."
+        "evidence": "The passenger branches total 499 + 817 = 1,316 and the crew branches total 212 + 673 = 885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "The two left sources feed Distribution, and all exits from Distribution run toward the right column."
+        "evidence": "The warm red and green bands move from the left population stage to the right outcome stage."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "The rust bands lead into the distinct center node and fan out toward separate right-side terminal nodes without crossing."
+        "evidence": "The terracotta and green bands occupy distinct lanes and each split opens to two visible destinations."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The nodes are survival categories in a historical Sankey."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The endpoints are statistical categories outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains population and outcome nodes outside C4 architecture."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The Titanic flow has no C4 component or container."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The rectangular bars are endpoints for quantities outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The passenger and crew ribbons split by outcome outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Terracotta and green identify population origins, outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Endpoint names are almost black against the cream canvas."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Counts sit beside Sankey node names rather than IBCS bar marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The flow diagram contains no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The numbers describe people with no IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS line series in the diagram."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The totals are historical survival data outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart is a historical Sankey outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold person counts sit on cream throughout."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The names and bold values are beside the relevant nodes, including Pipe loss 10 by the thin bottom endpoint."
+        "evidence": "The crew death label is directly above the lower green band and the other outcomes follow the same placement."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The upper right node repeats Space heating from the headline, and the labels for the other exits say Hot water and Pipe loss."
+        "evidence": "The endpoint labels keep the passenger, crew, survival and death wording of the surrounding text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The dark names and numbers sit on horizontal baselines above the ribbons."
+        "evidence": "Both stage labels and all six endpoint labels are set horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names such as Heat pumps and Heat destinations fit without clipped or shortened words."
+        "answer": "n/a",
+        "evidence": "Even Passengers who survived fits comfortably in one line with its count."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The straight Hot water band is part of a linked flow, and the exhibit has no horizontal bar chart."
+        "answer": "n/a",
+        "evidence": "This is a ribbon diagram without horizontal bar categories."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Heat loop and the other categories use unadorned sans serif letters."
+        "answer": "n/a",
+        "evidence": "The cream editorial exhibit carries no UK government chart framing."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The text uses fully written names, including Heat pumps and the unit megawatt-hours."
+        "answer": "n/a",
+        "evidence": "The labels describe an event for general readers, outside a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The node labels are near-black and the stage captions are dark brown-gray against pale cream."
+        "evidence": "Brown-gray stage text and near-black endpoint text contrast with cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The dark bold headline sits above the smaller context line and the chart."
+        "evidence": "The bold upper-left line is the exhibit title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The top exit marked Space heating 65 receives more than half of the total of 100, matching the title."
+        "evidence": "The deaths dominate both splits, matching the title's claim about most passengers and crew."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "There are eight words in the title above the context line."
+        "answer": "n/a",
+        "evidence": "The cream editorial chart has no identified ONS style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Space heating used most leads the headline before it describes the supplied heat."
+        "answer": "n/a",
+        "evidence": "This historical editorial chart has no identified ONS style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies district heat supplied and delivered, East Wharf, winter 2025 and megawatt-hours."
+        "evidence": "The line under the title gives survival, status aboard the Titanic, April 1912 and people."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This diagram maps district heat flows, so it has no C4 scope to name."
+        "answer": "n/a",
+        "evidence": "The heading concerns survival rather than a C4 system or scope."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle reports heat in megawatt-hours, outside the financial exhibit rule."
+        "answer": "n/a",
+        "evidence": "The heading concerns historical deaths outside IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold headline and dark brown-gray subtitle are legible on the cream field."
+        "evidence": "The near-black title and dark brown-gray subtitle sit on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source is part of an editorial Titanic exhibit outside identified Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the Board of Trade inquiry, its year and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The Board of Trade is a historical citation here and the chart has no UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The brown footer appears on an editorial exhibit without ONS identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart is outside the identified ONS standalone exhibit type."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer is dark brown-gray text on cream."
       }
     },
     "midnight": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Named origin and destination nodes are linked by bands of district heat, with megawatt-hours stated under the title."
+        "evidence": "The named passenger and crew origins lead to survived and died counts stated in people."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The 70 and 65 links are thick, 30 and 25 are intermediate, and the 10-unit loss is the thinnest."
+        "evidence": "The blue 817 band is thickest and the teal 212 band thinnest, with 673 then 499 between them."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "The center node labeled 100 receives 70 and 30 and sends 65, 25 and a visible loss branch of 10."
+        "evidence": "The marked blue outcomes sum to 1,316 (499 + 817) and the teal ones to 885 (212 + 673)."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "The blue paths start with the left-side Boilers and Heat pumps, enter the central loop, and finish on the right."
+        "evidence": "The blue and teal source blocks are left of all outcome blocks and every band extends right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "Dark gaps separate the two blue inputs before the central merge and the three outputs as they fan out to the labeled right-side nodes."
+        "evidence": "The light blue passenger and teal crew bands diverge cleanly to separate right-hand labels."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The exhibit diagrams counts by Titanic survival status outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The left and right stage blocks are statistical endpoints outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The nodes describe populations and outcomes outside the C4 model."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The Sankey contains no software containers or components."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The thin rectangular endpoints are flow marks outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The left splits are statistical splits outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Blue and teal identify population origins without C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The white names above the node ends sit on deep navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The values name Sankey ends outside horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS columns in the ribbon diagram."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The diagram gives person counts without an IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Curving ribbons convey flow volume outside IBCS line charts."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The dark exhibit is a historical Sankey outside IBCS reporting."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The Sankey shows historical counts outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white bold counts contrast strongly against the deep navy field."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Hot water 25 is just above the straight middle exit, and its position is distinct from the upper and lower exits."
+        "evidence": "Every endpoint name is placed above its own dark-background gap at the end of a band."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Space heating is written the same way by the top output and in the title."
+        "evidence": "Passenger and crew labels use the same nouns as the headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Each light label sits on a level line even when the nearby ribbon curves."
+        "evidence": "The white endpoint labels and the gray-blue stage labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All source, loop and destination terms fit in full within their label space."
+        "answer": "n/a",
+        "evidence": "Each outcome name fits alongside its count on one line."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars to align with category labels in the flow network."
+        "answer": "n/a",
+        "evidence": "The labels identify flow endpoints rather than categories of horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The pale Heat sources and Heat destinations headings are visibly sans serif."
+        "answer": "n/a",
+        "evidence": "The dark Titanic slide has no UK government publisher framing."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels spell out the category names and the subtitle spells out megawatt-hours."
+        "answer": "n/a",
+        "evidence": "This is a historical exhibit for general readers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White node names and light slate column labels are set on dark navy away from the blue bands."
+        "evidence": "White endpoint names and light slate stage names sit on deep navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold white line at top left is identifiable as the title."
+        "evidence": "The large white Titanic headline anchors the top of the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names space heating, which takes the widest exit ribbon at 65 compared with the loop's 100."
+        "evidence": "Both died bands exceed the survived band for the same origin, matching the majority-deaths headline."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline has eight words."
+        "answer": "n/a",
+        "evidence": "The dark historical exhibit has no ONS style identification."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Space heating used most appears at the start of the headline."
+        "answer": "n/a",
+        "evidence": "The dark Titanic Sankey is outside identified ONS chart framing."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The light slate subtitle names district heat supplied and delivered, East Wharf, winter 2025 and megawatt-hours."
+        "evidence": "The subtitle names survival by status, aboard the Titanic in April 1912, measured in people."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The chart shows physical heat distribution, and the C4 title condition does not apply."
+        "answer": "n/a",
+        "evidence": "The white title reports a finding on the Titanic outside C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit reports heat in energy units and has no financial subject."
+        "answer": "n/a",
+        "evidence": "The header describes survival in a historical event outside IBCS."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white title and pale slate subtitle sit against the same dark navy field."
+        "evidence": "White headline text and light slate subtitle text sit on deep navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source appears in a midnight historical exhibit outside identified Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The light-text footer names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The cited inquiry is British and the slide is outside UK government chart framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style identification on the historical flow chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The slide is outside identified ONS standalone chart framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate source text sits on a deep navy footer."
       }
     },
     "neutral": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Boilers and Heat pumps send the same quantity of district heat, measured in megawatt-hours, through Heat loop to named exits."
+        "evidence": "The stated unit is people, moving from named roles aboard to named survival outcomes."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The broad boiler link corresponds to 70, the pump link to 30, and the exit links step down in thickness from 65 to 25 to 10."
+        "evidence": "The blue 817 flow is widest, followed by teal 673, blue 499 and teal 212."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "The two source labels add to the Heat loop's 100, and the right-side 65, 25 and Pipe loss 10 add to the same total."
+        "evidence": "499 and 817 exhaust the 1,316 passengers, while 212 and 673 exhaust the 885 crew."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Heat sources, Distribution and Heat destinations read left to right in the direction of every ribbon."
+        "evidence": "The stage headings place origins on the left and final outcomes on the right above forward-running ribbons."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "The links meet only at their common Heat loop node, and the three outgoing blue paths separate visibly before reaching their labeled ends."
+        "evidence": "The blue branches stay above the teal branches and reach four separate end bars."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The pictured flow concerns people aboard, outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The rectangles are statistical flow endpoints outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "There are no C4 responsibilities among the six survival flow endpoints."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The flow shows survival categories with no C4 container or component."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "The endpoint rectangles are quantitative Sankey marks outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The branches split statistical outcomes outside BPMN notation."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Blue and teal encode origin in a Sankey rather than C4 roles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The passenger and crew node names and the named outcomes appear near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The person counts sit beside nodes in a Sankey outside IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart has bands and endpoint rectangles, with no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Each number counts a group, with no IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The curves are population bands, outside IBCS line graphs."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The historical Sankey lies outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The numerical labels are counts for a general historical flow outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold values above end bars are near-black on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Heat loop 100 is directly over Distribution's single node, and the outer labels align with the individual starts and ends."
+        "evidence": "The left labels begin beside their source bars and the right labels end beside their outcome bars."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title and exit label both say Space heating, while Hot water and Pipe loss are given in full."
+        "evidence": "Passenger and crew roles and survival outcomes are worded consistently in the top and plot text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels for both columns and the center read straight across."
+        "evidence": "The stage headings and the six endpoint labels lie on horizontal baselines."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Heat destinations is the longest stage heading and fits fully on one clear line."
+        "answer": "n/a",
+        "evidence": "The endpoint labels use short phrases that each fit on one line."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The graphic presents left-to-right ribbons with vertical node bars, so the horizontal bar label rule does not apply."
+        "answer": "n/a",
+        "evidence": "The exhibit labels two Sankey stages without a horizontal bar chart."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The Heat pumps category and the accompanying node labels are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The chart carries no UK government exhibit identification."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The image spells out the heat sources and destinations and introduces no abbreviated unit."
+        "answer": "n/a",
+        "evidence": "The chart is a general historical exhibit with plain population and outcome labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names and values and darker gray stage labels all sit on white."
+        "evidence": "Dark gray stage labels and dark endpoint text are on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The larger bold line above the gray subtitle is a clear chart title."
+        "evidence": "A prominent dark title above the subtitle reports the Titanic outcome."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The largest destination, Space heating, is labeled 65 out of the 100 entering the loop, supporting the headline."
+        "evidence": "Both death bands are larger than their paired survival bands, as the title says."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is an eight-word sentence."
+        "answer": "n/a",
+        "evidence": "There is no indication that the general historical Sankey uses an ONS style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Space heating used most, giving the finding before the measure's context."
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS identification."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "District heat supplied and delivered is specified for East Wharf in winter 2025 in megawatt-hours."
+        "evidence": "The subtitle states survival by passenger or crew status aboard the Titanic, April 1912, in people."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The content is a Sankey of district heat and does not present a C4 architecture diagram."
+        "answer": "n/a",
+        "evidence": "The title is about Titanic survival outside C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle describe physical heat delivery and use, with no financial reporting exhibit."
+        "answer": "n/a",
+        "evidence": "The heading identifies a historical event outside IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title type and a dark gray subtitle are rendered on the white background."
+        "evidence": "The near-black title and charcoal subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The footer belongs to a historical chart outside identified Urban Institute exhibit style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The citation names a UK provider for a slide outside UK government chart framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS style is identified on the Sankey."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The image is a historical slide without ONS standalone chart framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text is charcoal gray against the white footer."
       }
     },
     "technical": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "The common unit megawatt-hours covers heat moving from the named sources, into the loop, and out to the named destinations or loss."
+        "evidence": "The subtitle supplies people as the unit, with passengers and crew flowing to named survival outcomes."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "The Boilers 70 flow is marginally wider than Space heating 65, and Heat pumps 30 is wider than Hot water 25 and Pipe loss 10."
+        "evidence": "Across both colors the wider-to-narrower order is 817, 673, 499 and 212 people."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Under Distribution, the node connects two inputs totaling 100 to outgoing amounts 65, 25 and 10, including the labeled loss."
+        "evidence": "The blue origin divides into 499 + 817 = 1,316 and the dark teal one into 212 + 673 = 885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "The dark blue links advance from inputs on the left to the loop in the middle and endpoints on the right."
+        "evidence": "People aboard sits above the two left origins and Survival outcome above the four right destinations."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "The boiler and pump bands terminate at the visibly darker Heat loop node and three uncrossed ribbons emerge toward independent labeled endpoints."
+        "evidence": "The two blue flows and the two deep teal flows separate into labeled endpoints without crossing."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "The node names describe a population count exhibit outside architecture."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "The population and survival endpoints are outside C4."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "The nodes count people by role and outcome outside C4."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Rectangular endpoint shapes belong to a statistical Sankey outside C4."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "The two visible branching flows split counts outside BPMN."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "The blue and teal mark colors distinguish populations outside C4."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy node names stand out against the pale blue-gray field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The labels count people at ribbon endpoints outside horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The statistical diagram has no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The diagram has count labels without an IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS line series in the flow diagram."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart reports historical population counts outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart is a historical flow exhibit outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy counts are on a very pale blue-gray background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The lowest right ribbon ends just below Pipe loss 10, while the middle and top endpoints have their own nearby labels."
+        "evidence": "The two origins and four outcome names sit directly above the ends they identify."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Space heating in the headline is the same wording used for the top destination, and the other names are similarly direct."
+        "evidence": "Passenger, crew and survival wording remains consistent between the title block and endpoints."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All three stage names and all six node labels use horizontal text."
+        "evidence": "The category names, numbers and stage headings are horizontally set."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The full category labels fit with room around them, including the two-word Heat destinations heading."
+        "answer": "n/a",
+        "evidence": "All six category names are short enough to fit alongside their values."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The marked endpoints belong to ribbons, and no category labels sit beside a set of horizontal bars."
+        "answer": "n/a",
+        "evidence": "Category labels belong to Sankey nodes outside horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The node words and numerals are visibly set in sans serif type."
+        "answer": "n/a",
+        "evidence": "The pale blue-gray statistical slide has no UK government exhibit framing."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The technical slide spells out megawatt-hours and uses full names such as Heat loop and Pipe loss."
+        "answer": "n/a",
+        "evidence": "The labels narrate Titanic survival for general readers."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The very dark navy labels and slate stage names have a pale blue-gray background."
+        "evidence": "Navy endpoint labels and dark slate stage labels sit on pale blue-gray."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent navy headline identifies the display above the context line."
+        "evidence": "A bold line above the chart identifies the finding about Titanic deaths."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Space heating accounts for 65 of 100 and is the widest destination, as the headline says."
+        "evidence": "Both source groups send a majority to the died outcomes as claimed in the title."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Counting the words on the bold line gives eight."
+        "answer": "n/a",
+        "evidence": "The exhibit has no identified ONS style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The leading use, Space heating, is the first phrase in the title."
+        "answer": "n/a",
+        "evidence": "The historical exhibit is outside identified ONS framing."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The context line gives the measured heat, megawatt-hours, East Wharf and winter 2025."
+        "evidence": "The subtitle states the measure and unit, Titanic setting and April 1912 period."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is an energy flow exhibit and the C4 diagram rule does not apply."
+        "answer": "n/a",
+        "evidence": "The heading covers a historical finding outside C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measure is district heat rather than a financial reporting measure."
+        "answer": "n/a",
+        "evidence": "The headline reports survival outside financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title in dark navy and subtitle in slate both stand against pale blue-gray."
+        "evidence": "The navy title and dark slate subtitle sit on pale blue-gray."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the British Board of Trade inquiry, dated 1912, and the R datasets Titanic table."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British inquiry is a citation and the exhibit carries no UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The Sankey has no ONS style identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The historical Sankey is outside identified ONS standalone charts."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate source text is set against the pale blue-gray footer."
       }
     }
   }

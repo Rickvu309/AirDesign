@@ -1,743 +1,887 @@
 {
   "block": "variance-chart",
-  "definition": "sha256:a0ee2c6752be33de046c71e1555396a35b25d0fb47003b3eccf73adee172cc68",
-  "checklist": "sha256:964eb88fcb73b0ee75c47c9e9541835544f717c08cdad84c38f5a138bcf19154",
+  "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+  "checklist": "sha256:f27a43ea9a29fffc9e8dc788b7052af6cc085c91cc74e3f2cbe433af65aa1142",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "variance-reference-named": {
         "answer": "yes",
-        "evidence": "Headline says beat their revenue plan and the subtitle reads Revenue against plan by market, so the reference is plan."
+        "evidence": "Subtitle says 'above or below the median state rate' and the source line says 'against the median of all 50 states'."
       },
       "variance-one-zero-line": {
         "answer": "yes",
-        "evidence": "All seven bars start from one vertical zero line at x about 1158; the four gains go right and three shortfalls go left on the same scale."
+        "evidence": "All seven bars start from one vertical zero line at x about 938; gains grow right, shortfalls grow left."
       },
       "variance-labels-outside": {
         "answer": "yes",
-        "evidence": "+8.2, +5.1, +2.6, +0.9 sit right of their bar ends and −1.8, −4.3, −9.6 sit left of theirs."
+        "evidence": "+178 sits past the right end of its bar and -103 past the left end of Iowa's bar."
       },
       "variance-plus-sign": {
         "answer": "yes",
-        "evidence": "Gains carry a + sign and shortfalls a true − sign on every label."
+        "evidence": "Positives read +178, +176, +141, +117 and negatives -103, -44, -39 with a true minus."
       },
       "variance-impact-colour": {
         "answer": "yes",
-        "evidence": "Revenue above plan is dark green and below plan is red, matching good and bad."
+        "evidence": "Red for rates above the median (worse), dark green for below (better)."
       },
       "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are dollar millions, not percentages of the reference, so pins are not needed."
+        "answer": "n/a",
+        "evidence": "Variances are absolute arrests per 100,000, not percentages of a reference."
       },
       "variance-order": {
         "answer": "yes",
-        "evidence": "Rows run from largest gain (Germany +8.2) down to largest shortfall (United Kingdom −9.6), sorted by gap."
+        "evidence": "Sorted by gap from +178 down to -39, no total row needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bar is named at the left: Germany, Nordics, France, Benelux, Spain, Italy, United Kingdom."
+        "evidence": "State names sit left of each bar row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Market names in the labels match the headline and subtitle wording (markets, United Kingdom)."
+        "evidence": "'Median' is used the same way in title, subtitle and source."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All category and value labels read horizontally."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest, United Kingdom, fits in one line without shortening and is clear."
+        "answer": "n/a",
+        "evidence": "Longest is 'North Carolina', not very long."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Category names share one right edge at about x 393 beside the bars."
+        "evidence": "All seven state labels end at the same right edge, x about 393."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations beyond the conventional $M and FY26."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category names on white, high contrast."
+        "evidence": "Near-black labels on white."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Positive labels are to the right of bar ends and negative labels to the left."
+        "evidence": "Positive values right of bar ends, negative values left of bar ends."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Bars are horizontal, so the column rule does not apply."
+        "answer": "n/a",
+        "evidence": "Horizontal bars, no columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Every value label is outside its bar, past the end in the direction of change."
+        "evidence": "Each value label sits outside its bar in the direction of the change."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is shown."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All three negatives use the same leading minus sign (−1.8, −4.3, −9.6)."
+        "evidence": "All three negatives use a leading minus: -103, -44, -39."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "One decimal place at most two digits before the point, scaled in $M."
+        "evidence": "Labels are at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white next to the bars, high contrast."
+        "evidence": "Near-black values on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline sits at the top of the chart."
+        "evidence": "Bold title 'North Carolina and Florida were furthest above the median'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Four green bars (Germany, Nordics, France, Benelux) beat plan and the longest red bar is the United Kingdom at −9.6, as the headline says."
+        "evidence": "The two longest red bars are North Carolina +178 and Florida +176."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has 13 words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style (title is 10 words anyway)."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It begins Four markets beat their revenue plan, the key result."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle: Revenue against plan by market, Europe, FY26, $M gives measure, coverage and period."
+        "evidence": "Subtitle gives measure (assault arrests vs median), coverage (selected US states), year 1973 and per 100,000 residents."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Reader can see the unit (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan)."
+        "evidence": "Title and subtitle give unit (states), measure with unit (assault arrests per 100,000), period (1973) and reference (median)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate headline and slate-blue subtitle on white pass AA."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style; a source is shown anyway."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the USArrests dataset in R datasets and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source on white."
       }
     },
     "consulting": {
       "variance-reference-named": {
         "answer": "yes",
-        "evidence": "Both headline (their revenue plan) and subtitle (Revenue against plan by market) name plan as the reference."
+        "evidence": "Subtitle 'above or below the median state rate'; source 'against the median of all 50 states'."
       },
       "variance-one-zero-line": {
         "answer": "yes",
-        "evidence": "A single grey zero line at x about 1158; green bars extend right and red bars left from it, same scale."
+        "evidence": "All bars grow from one zero line, right for above, left for below."
       },
       "variance-labels-outside": {
         "answer": "yes",
-        "evidence": "Positive values are just beyond the right ends of the green bars, negatives just beyond the left ends of the crimson bars."
+        "evidence": "Labels sit past each bar end in the direction of change."
       },
       "variance-plus-sign": {
         "answer": "yes",
-        "evidence": "+8.2, +5.1, +2.6, +0.9 carry plus signs and −1.8, −4.3, −9.6 carry minus signs."
+        "evidence": "+178, +176, +141, +117 and -103, -44, -39 with a true minus."
       },
       "variance-impact-colour": {
         "answer": "yes",
-        "evidence": "Above-plan revenue is deep green and below-plan revenue is crimson red."
+        "evidence": "Red for above the median (worse), dark green for below (better)."
       },
       "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are $M differences, not percentages, so the pin rule does not apply."
+        "answer": "n/a",
+        "evidence": "Absolute values, not percentages."
       },
       "variance-order": {
         "answer": "yes",
-        "evidence": "Sorted by size of gap from Germany +8.2 down to United Kingdom −9.6."
+        "evidence": "Sorted by gap from +178 to -39."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every bar has a market name at its row, Germany through United Kingdom."
+        "evidence": "State names left of each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names match the exhibit text, which speaks of markets and the United Kingdom."
+        "evidence": "'Median' consistent across title, subtitle and source."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest label and still sits on one line, fully readable."
+        "answer": "n/a",
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All market names are right-aligned to the same edge near x 393."
+        "evidence": "State labels share a right edge at x about 393."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not UK government."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No coined abbreviations; $M and FY26 are standard."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy category text on a white background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Gains to the right of bar ends, shortfalls to the left."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns here, so the rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each variance label lies outside its bar in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart appears."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negatives share the same leading minus format."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are rounded to one decimal in millions, two digits at most before the point."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white beside the bars, high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy headline above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Four green bars against plan and the long crimson UK bar at −9.6 confirm the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline has 13 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Four markets beat their revenue plan."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure (revenue against plan), coverage (Europe), period (FY26) and unit ($M)."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title and subtitle give reporting scope (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy headline and grey subtitle on white both pass AA."
-      }
-    },
-    "editorial": {
-      "variance-reference-named": {
-        "answer": "yes",
-        "evidence": "Headline and subtitle both say plan, so the reference the gaps are measured against is named."
-      },
-      "variance-one-zero-line": {
-        "answer": "yes",
-        "evidence": "One thin zero line at x about 1158; dark olive-green bars go right, crimson bars go left."
-      },
-      "variance-labels-outside": {
-        "answer": "yes",
-        "evidence": "Each label sits past its bar end: plus values right of green bars, minus values left of red bars."
-      },
-      "variance-plus-sign": {
-        "answer": "yes",
-        "evidence": "All four gains show +, all three shortfalls show a true minus."
-      },
-      "variance-impact-colour": {
-        "answer": "yes",
-        "evidence": "Gains in dark green, shortfalls in crimson, which fits revenue where above plan is good."
-      },
-      "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are in $M, not percentages, so pins do not apply."
-      },
-      "variance-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap size from +8.2 for Germany to −9.6 for the United Kingdom."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Market names label each row: Germany, Nordics, France, Benelux, Spain, Italy, United Kingdom."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Names agree with the headline and subtitle which talk about markets."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom stays on one line in full and is clear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Market labels end on a shared right edge at roughly x 393."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard $M and FY26 appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black category text on the cream slide."
+        "evidence": "Near-black labels on white."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
         "evidence": "Positives right of bar ends, negatives left."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Horizontal bars only, so the column rule does not apply."
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Value labels are placed outside the marks in the direction of change."
+        "evidence": "Labels outside the mark in the direction of change."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is shown."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "Negative labels all use the same leading minus."
+        "evidence": "All negatives use a leading minus."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Rounded to one decimal in $M, at most two digits before the point."
+        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on cream, high contrast."
+        "evidence": "Near-black values on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black headline stands at the top."
+        "evidence": "Bold title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Chart shows four gains and the UK bar at −9.6, supporting the headline."
+        "evidence": "North Carolina +178 and Florida +176 are the longest bars."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 13 words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It leads with Four markets beat their revenue plan."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (revenue against plan by market), Europe, FY26 and $M."
+        "evidence": "Subtitle gives measure, selected US states, 1973, per 100,000 residents."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Reporting scope (markets, Europe), measure with unit (revenue, $M), period FY26 and scenario plan are all stated."
+        "evidence": "Unit (states), measure with unit, period 1973 and median reference are all stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and warm grey subtitle on cream both pass AA."
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "USArrests (R datasets) and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source on white, about 5.7:1."
+      }
+    },
+    "editorial": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Subtitle 'above or below the median state rate'; source names the 50-state median."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All bars grow from one zero line."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Labels sit past each bar end in the direction of change."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "+178 to +117 and -103 to -39 with a true minus."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Crimson for above the median (worse), dark olive-green for below (better)."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Absolute values, not percentages."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Sorted by gap from +178 to -39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names left of each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Median' consistent throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x about 393."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positives right of bar ends, negatives left."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Labels outside in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives use a leading minus."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black values on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title and subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida have the longest bars."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, selected US states, 1973, per 100,000 residents."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not C4."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit, measure with unit, period 1973 and median reference stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title, brown-grey subtitle on cream (about 5:1)."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "USArrests (R datasets) and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey source on cream, about 5:1."
       }
     },
     "midnight": {
       "variance-reference-named": {
         "answer": "yes",
-        "evidence": "White headline mentions their revenue plan and subtitle says Revenue against plan by market."
+        "evidence": "Subtitle 'above or below the median state rate'; source names the 50-state median."
       },
       "variance-one-zero-line": {
         "answer": "yes",
-        "evidence": "One pale zero line at x about 1158 with mint bars growing right and coral bars growing left on one scale."
+        "evidence": "All bars grow from one zero line."
       },
       "variance-labels-outside": {
         "answer": "yes",
-        "evidence": "White value labels sit just beyond bar ends: right of mint bars, left of coral bars."
+        "evidence": "Labels sit past each bar end in the direction of change."
       },
       "variance-plus-sign": {
         "answer": "yes",
-        "evidence": "Gains are written +8.2, +5.1, +2.6, +0.9 and shortfalls −1.8, −4.3, −9.6."
+        "evidence": "+178 to +117 and -103 to -39 with a true minus."
       },
       "variance-impact-colour": {
         "answer": "yes",
-        "evidence": "Above-plan revenue is mint green and below-plan revenue is coral red."
+        "evidence": "Coral red for above the median (worse), mint green for below (better)."
       },
       "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are $M, not percentages, so the pin rule does not apply."
+        "answer": "n/a",
+        "evidence": "Absolute values, not percentages."
       },
       "variance-order": {
         "answer": "yes",
-        "evidence": "Rows descend by gap size from Germany to United Kingdom."
+        "evidence": "Sorted by gap from +178 to -39."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bar carries its market name at the left in white."
+        "evidence": "State names left of each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Market names fit the headline and subtitle wording."
+        "evidence": "'Median' consistent throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest and still sits fully on one line."
+        "answer": "n/a",
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Names share a right edge at about x 393."
+        "evidence": "State labels share a right edge at x about 393."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not UK government."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M and FY26 appear; no coined abbreviations."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white category names on a near-black navy background, very high contrast."
+        "evidence": "White labels on dark navy."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Positive values are right of bar ends and negatives left."
+        "evidence": "Positives right of bar ends, negatives left."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Horizontal bars only, so the column rule does not apply."
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Every label is outside its mark in the direction of change."
+        "evidence": "Labels outside in the direction of change."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is shown."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All negatives use the same leading minus."
+        "evidence": "All negatives use a leading minus."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "One decimal, scaled to $M, two digits at most."
+        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on the dark navy slide, far above 4.5:1."
+        "evidence": "White values on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white headline sits above the chart."
+        "evidence": "Bold white title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Four mint bars beat plan and the longest coral bar is the United Kingdom at −9.6, as the headline says."
+        "evidence": "North Carolina and Florida have the longest bars."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Thirteen words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It starts with the key result, Four markets beat their revenue plan."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle lists the measure, Europe, FY26 and the $M unit."
+        "evidence": "Subtitle gives measure, selected US states, 1973, per 100,000 residents."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Scope (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan) can all be read."
+        "evidence": "Unit, measure with unit, period 1973 and median reference stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and soft grey-blue subtitle on near-black clear AA."
+        "evidence": "White title and light grey-blue subtitle on dark navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "USArrests (R datasets) and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source on dark navy, about 8:1."
       }
     },
     "neutral": {
       "variance-reference-named": {
         "answer": "yes",
-        "evidence": "Plan is named in both the headline and the subtitle Revenue against plan by market."
+        "evidence": "Subtitle 'above or below the median state rate'; source names the 50-state median."
       },
       "variance-one-zero-line": {
         "answer": "yes",
-        "evidence": "All bars grow from one grey vertical zero line; dark teal-green bars rightward, red bars leftward."
+        "evidence": "All bars grow from one zero line."
       },
       "variance-labels-outside": {
         "answer": "yes",
-        "evidence": "+8.2 to +0.9 sit right of the green bar ends and −1.8 to −9.6 sit left of the red bar ends."
+        "evidence": "Labels sit past each bar end in the direction of change."
       },
       "variance-plus-sign": {
         "answer": "yes",
-        "evidence": "Every gain has a + and every shortfall a − sign."
+        "evidence": "+178 to +117 and -103 to -39 with a true minus."
       },
       "variance-impact-colour": {
         "answer": "yes",
-        "evidence": "Gains are dark green, shortfalls red, which matches revenue effect."
+        "evidence": "Red for above the median (worse), dark green for below (better)."
       },
       "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are in $M, not percentages of the reference, so no pins are needed."
+        "answer": "n/a",
+        "evidence": "Absolute values, not percentages."
       },
       "variance-order": {
         "answer": "yes",
-        "evidence": "Sorted by gap size from +8.2 at the top to −9.6 at the bottom."
+        "evidence": "Sorted by gap from +178 to -39."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Market names at the left of each bar make the target clear."
+        "evidence": "State names left of each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names agree with the plain wording of the headline and subtitle."
+        "evidence": "'Median' consistent throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is complete on one line and easy to read."
+        "answer": "n/a",
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Right edges of the names line up near x 393."
+        "evidence": "State labels share a right edge at x about 393."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels use a sans serif."
+        "answer": "n/a",
+        "evidence": "Not UK government."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the conventional $M and FY26."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category labels on white."
+        "evidence": "Near-black labels on white."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Positive labels right of bar ends, negative left."
+        "evidence": "Positives right of bar ends, negatives left."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns, so the column rule does not apply."
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Value labels sit outside their bars in the direction of change."
+        "evidence": "Labels outside in the direction of change."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There is no line chart."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "Negatives consistently use a leading minus."
+        "evidence": "All negatives use a leading minus."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "One decimal in $M, at most two digits before the point."
+        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on white, high contrast."
+        "evidence": "Near-black values on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black headline across the top."
+        "evidence": "Bold title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Four green bars beat plan and the UK red bar is the longest at −9.6, matching the headline."
+        "evidence": "North Carolina and Florida have the longest bars."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Thirteen words in the headline."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Four markets beat their revenue plan."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle covers measure, Europe, FY26 and $M."
+        "evidence": "Subtitle gives measure, selected US states, 1973, per 100,000 residents."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Market scope, revenue in $M, FY26 and plan scenario are all stated."
+        "evidence": "Unit, measure with unit, period 1973 and median reference stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and grey subtitle on white pass AA."
+        "evidence": "Near-black title, grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "USArrests (R datasets) and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source on white, about 5.7:1."
       }
     },
     "technical": {
       "variance-reference-named": {
         "answer": "yes",
-        "evidence": "Headline says their revenue plan and the subtitle says Revenue against plan by market."
+        "evidence": "Subtitle 'above or below the median state rate'; source names the 50-state median."
       },
       "variance-one-zero-line": {
         "answer": "yes",
-        "evidence": "A thin zero line at about x 1157; deep teal bars go right, red bars go left on the same scale."
+        "evidence": "All bars grow from one zero line."
       },
       "variance-labels-outside": {
         "answer": "yes",
-        "evidence": "Each label is beyond its bar end, positives on the right and negatives on the left."
+        "evidence": "Labels sit past each bar end in the direction of change."
       },
       "variance-plus-sign": {
         "answer": "yes",
-        "evidence": "Gains show + and shortfalls show − on every label."
+        "evidence": "+178 to +117 and -103 to -39 with a true minus."
       },
       "variance-impact-colour": {
         "answer": "yes",
-        "evidence": "Positive revenue variance is dark teal-green and negative is red."
+        "evidence": "Red for above the median (worse), dark teal-green for below (better)."
       },
       "variance-percent-pins": {
-        "answer": "yes",
-        "evidence": "Values are $M, not percentages, so pins do not apply."
+        "answer": "n/a",
+        "evidence": "Absolute values, not percentages."
       },
       "variance-order": {
         "answer": "yes",
-        "evidence": "Rows are ordered by gap, largest gain first and largest shortfall last."
+        "evidence": "Sorted by gap from +178 to -39."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bar has its market named at left, from Germany to United Kingdom."
+        "evidence": "State names left of each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Market names fit the headline and subtitle wording."
+        "evidence": "'Median' consistent throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is shown in full on one line."
+        "answer": "n/a",
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All market names end on a shared right edge near x 393."
+        "evidence": "State labels share a right edge at x about 393."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not UK government."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations; $M and FY26 are standard."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category names on the pale blue-white background."
+        "evidence": "Near-black labels on near-white."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Positive labels right of the bar end, negatives left."
+        "evidence": "Positives right of bar ends, negatives left."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Horizontal bars only, so the column rule does not apply."
+        "answer": "n/a",
+        "evidence": "No columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Labels sit outside the marks, past each end in the direction of change."
+        "evidence": "Labels outside in the direction of change."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart present."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All three negatives use a leading minus."
+        "evidence": "All negatives use a leading minus."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "One decimal in $M, two digits at most."
+        "evidence": "At most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on a pale background, high contrast."
+        "evidence": "Near-black values on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy headline sits above the chart."
+        "evidence": "Bold navy title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Four teal bars beat plan and the UK bar is the largest red one at −9.6, as the headline claims."
+        "evidence": "North Carolina and Florida have the longest bars."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 13 words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with the main result, Four markets beat their revenue plan."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, Europe, FY26 and $M."
+        "evidence": "Subtitle gives measure, selected US states, 1973, per 100,000 residents."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Market scope, revenue with $M unit, FY26 period and plan scenario are all readable."
+        "evidence": "Unit, measure with unit, period 1973 and median reference stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate-blue subtitle on near-white clear AA."
+        "evidence": "Navy title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not Urban Institute-style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "USArrests (R datasets) and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source on near-white, about 7:1."
       }
     }
   }

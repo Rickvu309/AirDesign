@@ -1,11 +1,11 @@
 import { BlockPropertyError, type Row, rows, text, keysOf, counts } from "../block-props.js"
 import {
   chartFrame,
-  digitsOf,
+  conciseTotal,
+  conciseValue,
   focusMeaning,
   lit,
   noteMeaning,
-  shown,
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
@@ -81,7 +81,6 @@ export const treemap = defineBlock({
   build: ({ source, title, subtitle, rows: given, focus, suffix, note }, kit) => {
     const parts = readParts(given, note, kit.number("{layout.region.treemap.smallestShare}"))
     const light = lit("treemap", given, focus)
-    const digits = digitsOf(parts.map(([, value]) => value))
     const total = parts.reduce((sum, [, value]) => sum + value, 0)
     const keys = keysOf(parts.map(([name]) => name))
     const aspect = kit.number("{layout.region.treemap.aspect}")
@@ -91,12 +90,12 @@ export const treemap = defineBlock({
       aspect,
       1,
     )
-    const totalLine = `Total ${shown(total, digits, suffix)}`
+    const totalLine = `Total ${conciseTotal(total, parts[0]![1], suffix)}`
     const half = (gapShare * aspect) / 2
     return chartFrame(
       "Treemap",
       "{layout.region.stack.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",
@@ -122,7 +121,7 @@ export const treemap = defineBlock({
               layout: { mode: "column", gap: 0, padding: inset, align: "top-left" },
               children: [
                 kit.part("label", { name: "Name", text: name, size: "small", on }),
-                kit.part("value-label", { name: "Value", text: shown(value, digits, suffix), side: "none", on }),
+                kit.part("value-label", { name: "Value", text: conciseValue(value, suffix), side: "none", on }),
               ],
             },
           )

@@ -1,0 +1,912 @@
+{
+  "block": "treemap",
+  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "checklist": "sha256:03e3a092d46184045279cb48db97bc36fa58d62c7aae4ba2568ce48912d577ac",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The subtitle defines the whole as the seven largest US states’ land area, all seven values are positive, and the footnote states a total of 1,475 thousand square miles."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The title calls out Alaska’s 38% and the blue area makes its roughly two-fifths share the visual focus."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Top row values fall from 566 to 262 to 156, then bottom row values fall from 146 to 121 to 113 to 110."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The most elongated tile is Montana at about 2.5:1, with no labelled tile near 4:1."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each tile contains a full state name and number, including Nevada 110 in the smallest tile."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The seven state tiles form one flat level without nested group rectangles."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Alaska, the state singled out in the headline, is blue and all six other tiles share a muted blue-gray fill."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The states are nominal geographic categories and can be packed by size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits within its own clearly bounded rectangle, immediately above its value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The highlighted tile says Alaska, matching the headline, and the other labels also use full state names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names and values all read left to right, including those in tall California."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All state names are short enough to fit, including New Mexico."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses packed tiles with internal labels and contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The chart covers US states and credits a US agency, with no indication of UK government publication."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide is a general-audience land-area graphic and uses unabbreviated state names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Alaska text on blue measures 6.38:1 and dark names on muted tiles measure 13.02:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The values sit inside treemap tiles and there are no horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical IBCS columns with outside value labels."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "All values describe absolute land areas and no mark encodes a variance."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The slide has rectangular area marks and no line or plotted points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All seven land-area labels are positive and the exhibit has no IBCS reporting structure."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a geographic treemap with no IBCS reporting format."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 566 has 6.38:1 contrast and the dark values on light tiles have 13.02:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold sentence about Alaska’s 38% share titles the treemap."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies Alaska’s 38% share, supported by 566 out of the stated 1,475 total."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding headline above the separate statistical subtitle is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with Alaska and its 38% share before naming the comparison set."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies land area in thousands of square miles for the seven largest US states in a single geographic snapshot."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a statistical treemap of states and has no C4 software architecture elements."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title reports a share of state land area in a geographic exhibit, without an IBCS reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against white, the title measures 14.42:1 and the subtitle 6.37:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone headline, statistical subtitle and below-chart attribution provide no Urban Institute-specific context."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the Statistical Abstract of the United States and explicitly points to state.x77 in R."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart has a US subject and agency attribution, with no indication that it is a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution is the first line below the tile grid, above the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The attribution starts at the left edge shared by the headline and chart block."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray source text measures 6.37:1 against white."
+      }
+    },
+    "consulting": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Seven positive state areas fill the rectangle, and the slide names the seven-state land-area whole and gives its total as 1,475."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The headline and single bright blue tile communicate Alaska’s approximate share, with close values among smaller states peripheral to the message."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Alaska, Texas and California fill the top row in descending area, and the bottom row declines from Montana to Nevada."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Montana is the widest relative to its height at about 2.5:1, below the rule’s 4:1 limit."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Seven names and their corresponding values appear in the upper-left corners of the seven tiles."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "All state rectangles are peers, with no nested groups or group headings."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Bright blue singles out Alaska as named in the headline, and every other tile uses the same light gray."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The categories are individual states with no inherent sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label Texas and its 262 are enclosed by the same tile, as are the other name-value pairs."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Alaska is spelled the same in the title and tile, and the remaining tiles use familiar full state names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every category and value label is set horizontally across its rectangle."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even California and New Mexico fit at full length, so no very long category label needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The labels are internal to treemap rectangles and there are no adjacent bar categories."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This chart names US states and a US source, with no UK government publisher indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure presents a general-audience geographic finding with full state names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white name on blue measures 5.69:1 and dark names on light gray measure 15.24:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no horizontal IBCS bars or exterior values."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Each value is inside an area tile, and the exhibit contains no vertical IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The rectangles indicate state land area without a change or variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line series or point value label."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All values are positive land areas and no IBCS report is shown."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a finding-led geographic treemap without IBCS reporting notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The contrast of the numerals is 5.69:1 in Alaska and 15.24:1 in the gray rectangles."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold Alaska finding appears above the subtitle and tile grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Alaska accounts for 38%, consistent with the dominant 566 tile and total of 1,475."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The standalone takeaway headline contains 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening phrase immediately names Alaska and the 38% result."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single area comparison."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The content describes state areas and contains no C4 systems or containers."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header makes a geographic finding with no IBCS reporting scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is 17.37:1 and the gray subtitle is 5.83:1 on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart has a generic statistical presentation without an Urban Institute identifier."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source text gives the publication name and names the state.x77 dataset in R."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The attribution identifies a US federal agency and the slide gives no UK government publishing context."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source follows directly under the chart, with the total and rounding note lower down."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts level with the left margin of the title and chart block."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Gray attribution text against the white slide measures 5.83:1."
+      }
+    },
+    "editorial": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The subtitle names the combined land area of the seven largest US states, all values are positive and the note states 1,475."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The rusty Alaska tile makes a roughly two-fifths share conspicuous, matching the headline’s focus on the largest part."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Alaska anchors the upper left at 566, and the two rows descend across to the smallest tile, Nevada at 110."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The longest aspect ratio is about 2.5:1 in the Montana tile, and even the tall California tile is well within 4:1."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Every tile displays its state name with its numeric value immediately beneath, including the small bottom-row tiles."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "All divisions are individual states at the same level, with no subtiles or group headings."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Rust marks the headline’s Alaska tile and the other six rectangles all share a muted beige fill."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The state names are distinct places without a natural progression imposed on the layout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each state name is fully contained in the tile whose area and value it identifies."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The accent tile repeats Alaska from the headline, and the kinds of entities being compared are plainly named states."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All tile names and values are upright on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The full state names fit comfortably and there is no very long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains area tiles with internal labels and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source and geography are American, and no UK government authorship is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit has a general-audience headline and spells out the category names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the rust tile measures 5.31:1, and dark labels on beige measure 13.44:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no horizontal IBCS bars, and every number is inside its tile."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS columns or external column-end labels."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Each tile gives an absolute area and none depicts a variance or direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The layout contains no line chart, so there are no point labels to select."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed land-area values are positive and are outside an IBCS exhibit."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The slide reports geographic area in a general-audience treemap, without IBCS structure."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 566 in rust measures 5.31:1 and the numbers on beige measure 13.44:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Alaska sentence above the smaller descriptive subtitle serves as the visible title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the 38% finding behind the highlighted Alaska tile, which shows 566 of the stated 1,475."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The 38% finding is stated in an 11-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Alaska and 38% come before the description of the seven-state land-area total."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies land area, its thousands-of-square-miles unit and the seven largest US states for the static comparison."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic contains geographic categories and no software diagram type or architecture scope."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The chart title addresses US state area without an IBCS reporting subject or period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures 15.44:1 and the subtitle 5.98:1 against the warm off-white background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The finding-led chart and below-chart source give no specific indication of Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution cites the Statistical Abstract of the United States and names state.x77 in R."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart credits the U.S. Department of Commerce and gives no indication of UK government publication."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits immediately beneath the treemap and before the total note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text is flush left with the headline and subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray source text on off-white measures 5.98:1."
+      }
+    },
+    "midnight": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The stated whole is land area of the seven largest US states, the total is given as 1,475 and every tile value is positive."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The largest tile is by far the most prominent, underscoring the headline’s roughly two-fifths share for Alaska."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "The upper row reads 566, 262 and 156, and the lower row continues with 146, 121, 113 and 110."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Montana is the most elongated labelled tile at about 2.5:1, below the 4:1 benchmark."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "All seven rectangles contain both lines of their labels, down to Nevada 110 at bottom right."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The treemap consists of one level of state tiles and has no nested group containers."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "One light blue rectangle highlights Alaska and six matching dark blue-gray rectangles recede."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The layout compares named states, which have no inherent sequential order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The upper-left name-value pair on each rectangle falls entirely within that rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The highlight uses Alaska in both the tile and the title, and all remaining tile names are written in full."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The light and dark labels all run horizontally within their tiles."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "None of the full state names, including New Mexico, needs shortening to fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The category labels appear in treemap boxes and no horizontal bar chart is present."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This US state chart with US federal attribution has no indication of UK government publication."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide presents a plain-language geographic comparison with no technical category terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Alaska lettering on light blue measures 6.68:1, and the light names on dark tiles measure 14.34:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The treemap has no horizontal IBCS bars and shows values within the marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical IBCS columns with outside labels."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Land-area tiles are absolute marks and no tile depicts signed change."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The figure has no IBCS line chart or labelled points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit is outside IBCS and the seven land areas contain no negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The values belong to a general-audience geographic treemap without IBCS notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 566 on light blue has 6.68:1 contrast, and pale values on dark tiles have 14.34:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bright bold Alaska sentence is the identifiable title at the top of the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the main finding that Alaska accounts for 38%, supported by its 566 area and the stated 1,475 total."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline above the statistical subtitle has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with Alaska’s 38% and follows it with the geographic comparison context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The muted subtitle states land area in thousands of square miles and identifies the seven largest US states in the comparison."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graph has state-area tiles and no C4 diagram elements."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title describes an area share of US states without an IBCS reporting entity or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the dark navy background, the headline measures 16.71:1 and the subtitle 7.35:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The dark geographic treemap has no Urban Institute branding or editorial context."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line specifies the Statistical Abstract of the United States and the state.x77 dataset in R."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The US agency attribution and US state measure provide no UK government publishing context."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The muted source line occupies the first position beneath the grid."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text and the title start on the same left edge as the chart block."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The muted blue-gray attribution has 7.35:1 contrast against dark navy."
+      }
+    },
+    "neutral": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The subtitle defines the combined land area of the seven largest US states, the tile values are all positive and the footnote gives a total of 1,475."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The prominent Alaska box and 38% headline direct attention to the largest share of the total."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "The top-left Alaska tile is largest, the rows decline in area in reading order and Nevada is smallest in the bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The longest shape is roughly 2.5 times as wide as it is high in Montana, comfortably within the limit."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each of the seven tiles has room for its full category and its value, including 110 inside Nevada."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The chart uses an unnested level of seven states without any intermediate heading or group."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Blue identifies Alaska as the headline’s subject, while every other state uses the same pale gray."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The states are nominal categories and the slide shows no time or process sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The name and value appear together within each corresponding rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title and the largest tile both say Alaska, and the remaining names are ordinary state names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text in each tile runs horizontally, regardless of the tile’s orientation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All displayed state names fit without truncation or compression."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with adjacent category labels."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The source credits the U.S. Department of Commerce, and no UK government publication is identified."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a general-audience statistical graphic with fully spelled-out categories."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white Alaska label measures 5.90:1 against blue, and the dark category labels measure 16.00:1 against pale gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "All values are internal to area tiles, and there are no horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The marks are packed rectangles with no IBCS columns or outside column labels."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels give absolute state areas and there are no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart uses filled rectangles with no line series or point marks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative area values or IBCS report elements."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The finding-led treemap does not use an IBCS chart format."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Alaska’s white 566 measures 5.90:1 and the values in pale tiles measure 16.00:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence beginning with Alaska is separated from the chart by a smaller subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline conveys that Alaska makes up 38%, which matches its visually dominant tile and 566 out of 1,475."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold sentence is 11 words, within the ONS-style headline limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Alaska and its percentage precede the geographic scope of the measure."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies land area in thousands of square miles and defines coverage as the seven largest US states for this snapshot."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title captions a statistical chart and there is no C4 diagram of a software system."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title expresses a geographic finding, with no indication of an IBCS reporting scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline on white measures 17.63:1, and the gray subtitle measures 5.96:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The figure is a standalone US land-area exhibit with no distinct Urban Institute presentation."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line gives the name of the Statistical Abstract and the specific R dataset state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart gives a US federal source and does not identify a UK government publisher."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line falls directly below the plot and above the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The attribution is aligned flush left with the chart block and exhibit text."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Attribution text in gray against white measures 5.96:1."
+      }
+    },
+    "technical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The named whole is the land area of the seven largest US states, the seven areas are positive and the stated total is 1,475."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The deepest blue and largest rectangle draw attention to Alaska’s approximate 38% share."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "The top row descends from Alaska to California, and the smaller areas in the bottom row descend from Montana to Nevada."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The most elongated rectangle is Montana, about 2.4:1 in this slide, below the rule’s 4:1 cutoff."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "The seven rectangles each contain a complete state name and numeric value on separate lines."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The chart has one level with seven state rectangles and no grouping frames."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Deep blue picks out Alaska, the state named in the title, and a single pale blue-gray fill is used everywhere else."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The US states have no inherent sequence and the tiles reflect their relative areas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each upper-left label is visually attached to the rectangle that encloses it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The tile label Alaska reproduces the headline’s name, and the other six tiles use full state names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The category names and the values below them are all on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No state name is long enough to require shortening in its rectangle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The labels sit in area tiles with no horizontal bars beside them."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The chart credits an American federal agency and has no indication of UK government authorship."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide gives a general-audience area comparison with fully spelled-out category names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light name on deep blue measures 7.46:1 and the dark labels on pale tiles measure 14.79:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The slide contains no horizontal IBCS bars with values outside the ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical IBCS columns, and the area values are internal to each tile."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The chart shows land area by state and contains no IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The treemap has neither an IBCS line nor point value labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains positive area values only, with no IBCS reporting context."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The graphic is a cross-sectional area comparison with no IBCS chart notation."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 566 on deep blue measures 7.46:1, and the digits in the pale tiles measure 14.79:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark bold sentence above the statistical subtitle clearly titles the treemap."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading gives Alaska’s 38% share, which follows from 566 out of the stated 1,475 total."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The takeaway headline contains 11 words before the separate subtitle."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline identifies Alaska first and gives 38% before describing the full comparison set."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the land-area measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single comparison."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit compares state areas and has no C4 diagram type or scope."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title is thematic geography and there is no financial or other IBCS reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures 15.91:1 and the subtitle 7.22:1 on the light blue-white slide."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The geographic exhibit shows no Urban Institute-specific identity or context."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names the Statistical Abstract of the United States and locates the data as state.x77 in R."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This US-sourced area chart gives no indication of publication by the UK government."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source appears directly under the treemap and before the note about rounding."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the same left margin as the headline and treemap block."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source lettering measures 7.22:1 against the pale blue-white background."
+      }
+    }
+  }
+}

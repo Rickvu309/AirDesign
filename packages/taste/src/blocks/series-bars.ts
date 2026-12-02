@@ -1,0 +1,186 @@
+import { BlockPropertyError, keysOf, names, series, type Series } from "../block-props.js"
+import type { LayoutFrame, PartNode } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import type { LegendAnchor } from "../parts/legend.js"
+import { rampFill, rampSteps, isStrong } from "../ramps.js"
+import { digitsOf, shown, plotLabelHeight, valueScale, zeroAxis } from "./chart.js"
+
+export const seriesCategories = names(
+  ["North", "Central", "South"],
+  { min: 2, max: 8 },
+  "category names in display order",
+)
+export const barSeries = series(
+  [
+    ["Actual", [28, 18, 14]],
+    ["Plan", [21, 20, 13]],
+  ],
+  { min: 2, max: 4 },
+  "2 to 4 [series name, [values]] pairs, one value per category, or null if unavailable",
+)
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const half = 1 / 2
+const [lightest, light, , dark, darkest] = rampSteps
+const ramps = [darkest, light, dark, lightest].map((step) => rampFill("sequential", step))
+
+type Input = {
+  readonly categories: readonly string[]
+  readonly series: readonly Series[]
+  readonly suffix: string
+  readonly orientation: "vertical" | "horizontal"
+  readonly mode: "grouped" | "stacked"
+  readonly groupShare: number
+  readonly gapShare: number
+  readonly labelledShare?: number
+  readonly maxNameWidth?: `{${string}}`
+}
+
+export function seriesBars(
+  { categories, series, suffix, orientation, mode, groupShare, gapShare, labelledShare = 0, maxNameWidth }: Input,
+  kit: Kit,
+) {
+  const vertical = orientation === "vertical"
+  const stacked = mode === "stacked"
+  const comparison = vertical && series.length === 2
+  if (series.some(([, values]) => values.length !== categories.length))
+    throw new BlockPropertyError("series", "Give each series one value per category. Use null for a missing value.")
+  if (stacked && series.some(([, values]) => values.some((value) => value !== null && value < 0)))
+    throw new BlockPropertyError("series", "Use grouped bars for negative values.")
+  const digits = digitsOf(series.flatMap(([, values]) => values))
+  const rows = categories.map((name, at) => {
+    const values = series.map(([, values]) => values[at] ?? null)
+    const total = stacked ? values.reduce<number>((sum, value) => sum + (value ?? 0), 0) : 0
+    if (!Number.isFinite(total))
+      throw new BlockPropertyError("series", "Use a larger unit to keep stack totals finite.")
+    return { name, values, total }
+  })
+  const scale = valueScale(
+    rows.flatMap(({ name, values, total }) =>
+      stacked ? [[name, total] as const] : values.map((v) => [name, v] as const),
+    ),
+  )
+  const band = { kind: "band", count: categories.length, share: "{chart.barShare}" } as const
+  const width = stacked ? groupShare : (groupShare - (series.length - 1) * gapShare) / series.length
+  const groupKeys = keysOf(categories)
+  const seriesKeys = keysOf(series.map(([name]) => name))
+  const centreOf = (i: number, at: number) =>
+    stacked ? i : i - groupShare * half + (width + gapShare) * at + width * half
+  const bodyW = kit.number("{layout.region.body.w}")
+  const bodyH = kit.number("{layout.region.body.h}")
+  const plotW = vertical ? bodyW : bodyW - kit.number("{layout.region.barNames.w}")
+  const seriesHeight = (plotLabelHeight(kit) * groupShare) / rows.length / (stacked ? 1 : series.length)
+  const segments = series.map(([words], at) => ({
+    part: "segment" as const,
+    words,
+    props: { ramp: ramps[at]!, fill: comparison && at === 1 ? "outline" : "solid" },
+  }))
+  const { group, key, labels } = kit.legendNames(
+    segments,
+    rows.map(({ values }, i): LegendAnchor[] => {
+      let start = 0
+      return values.flatMap((value, at): LegendAnchor[] => {
+        if (value === null || (!vertical && value === 0)) return []
+        const from = stacked ? start : 0
+        start = from + value
+        const centre = centreOf(i, at)
+        return [
+          {
+            place: { plot: vertical ? { x: centre, y: value } : { x: (from + start) * half, y: centre } },
+            w: vertical ? (plotW * width) / rows.length : (Math.abs(value) * plotW) / (scale.max - scale.min),
+            h: vertical ? bodyH / rows.length : seriesHeight,
+            ...(vertical || stacked ? { text: `${series[at]![0]}  ${shown(value, digits, suffix)}` } : {}),
+            side: vertical ? "above" : "inside",
+            on: vertical || !isStrong(ramps[at]!) ? "page" : "accent",
+          },
+        ]
+      })
+    }),
+  )
+  const children = rows.flatMap(({ name, values, total }, i): readonly PartNode[] => {
+    const key = groupKeys[i]!
+    const groupSpan = [i - half, i + half] as const
+    const placed = (along: number | readonly [number, number], value: number | readonly [number, number]) =>
+      vertical ? { x: along, y: value } : { x: value, y: along }
+    let start = 0
+    return [
+      ...values.flatMap((value, at) => {
+        const from = stacked ? start : 0
+        const end = from + (value ?? 0)
+        start = end
+        const centre = centreOf(i, at)
+        const categorySpan = [centre - width * half, centre + width * half] as const
+        const ramp = ramps[at]!
+        const mark = `${seriesKeys[at]!} in ${key}`
+        const inside = stacked && value !== null && value > 0 && value >= scale.max * labelledShare
+        const side = inside ? "inside" : vertical ? (end < 0 ? "below" : "above") : end < 0 ? "left" : "right"
+        return [
+          ...(value === null || value === 0
+            ? []
+            : [
+                kit.part(
+                  "segment",
+                  {
+                    name: segments[at]!.props.fill === "outline" ? `Reference: ${mark}` : `Segment: ${mark}`,
+                    ...segments[at]!.props,
+                    orientation,
+                    on: stacked && at > 0 ? "segment" : "zero",
+                  },
+                  { plot: placed(categorySpan, [from, end]) },
+                ),
+              ]),
+          ...((inside || !stacked) && (!(vertical || stacked) || group !== i)
+            ? [
+                kit.part(
+                  "value-label",
+                  {
+                    name: `Value: ${mark}`,
+                    text: value === null ? "No data" : shown(value, digits, suffix),
+                    side,
+                    on: inside && isStrong(ramp) ? "accent" : "page",
+                    emphasis: value === null ? "muted" : "default",
+                  },
+                  { plot: placed(centre, inside ? (from + end) * half : end) },
+                ),
+              ]
+            : []),
+        ]
+      }),
+      ...(stacked
+        ? [
+            kit.part(
+              "value-label",
+              {
+                name: `Total: ${key}`,
+                text: values.includes(null) ? "Incomplete" : shown(total, digits, suffix),
+                side: "right",
+              },
+              { plot: { x: total, y: i } },
+            ),
+          ]
+        : []),
+      kit.part(
+        "label",
+        { name: `Name: ${key}`, text: name, size: "caption", side: vertical ? "below" : "left", emphasis: "muted" },
+        vertical
+          ? { plot: { x: groupSpan, y: "end" } }
+          : {
+              plot: { x: "start", y: i },
+              sizing: { w: "hug", h: "hug", ...(maxNameWidth === undefined ? {} : { maxW: maxNameWidth }) },
+            },
+      ),
+    ]
+  })
+  return {
+    plot: {
+      type: "frame",
+      name: "Plot",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: { mode: "plot", x: vertical ? band : scale, y: vertical ? scale : band, padding: flat },
+      },
+      children: [...children, zeroAxis(kit, vertical ? "horizontal" : "vertical"), ...labels],
+    } satisfies LayoutFrame,
+    key,
+  }
+}

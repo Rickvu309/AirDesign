@@ -3,7 +3,7 @@ import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill, type RampStep, rampSteps } from "../ramps.js"
-import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
+import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ waffles: 4, roomy: 3, colours: 4, side: 10 })
@@ -124,10 +124,11 @@ function under(kit: Kit, key: string, waffle: Waffle, categories: readonly strin
       layout: { mode: "column", gap: 0, padding: { ...flat, t: "{gap.related}" }, align: "top-left" },
     },
     children: [
-      kit.part("big-number", {
+      kit.part("value-label", {
         name: `Share: ${key}`,
         text: first === undefined ? "No data" : percent(first),
-        size: "small",
+        size: "headline",
+        side: "none",
         emphasis: first === undefined ? "muted" : lit ? "emphasised" : "default",
       }),
       kit.part("label", { name: `Name: ${key}`, text: lit ? `**${waffle.name}**` : waffle.name, size: "caption" }),
@@ -199,17 +200,16 @@ export const waffle = defineBlock({
     const cell = cells[formFor(waffles.length, form)]
     const keys = keysOf(waffles.map(({ name }) => name))
     const kinds = keysOf([...categories, ...(remainder ? [rest] : [])])
-    const key = swatchKey(
-      kinds.map((kind, k) => ({
-        key: kind,
-        words: k < categories.length ? categories[k]! : rest,
-        name: `Category: ${kind}`,
-        ...(k < categories.length
-          ? { swatch: { ramp: rampFill("sequential", steps[k]!) } }
-          : { swatch: { fill: "empty" }, mark: "heat-cell" as const }),
-      })),
-      kit,
-    )
+    const entries = kinds.map((key, k) => ({
+      key,
+      label: `Category: ${key}`,
+      ...(k < categories.length
+        ? { part: "segment" as const, words: categories[k]!, props: { ramp: rampFill("sequential", steps[k]!) } }
+        : { part: "heat-cell" as const, words: rest, props: { fill: "empty" } }),
+    }))
+    const comparable = (text: string) => text.toLowerCase().replace(/[-‐‑–—]/g, " ")
+    const named = categories.length === 1 && comparable(title).includes(comparable(categories[0]!))
+    const { key } = kit.legendNames(entries, named ? "named" : [])
     const frame = chartFrame(
       "Waffle",
       "{layout.region.body.w}",

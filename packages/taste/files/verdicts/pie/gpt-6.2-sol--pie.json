@@ -1,8 +1,8 @@
 {
   "block": "pie",
   "variant": "pie",
-  "definition": "sha256:5a74ef89ba0be226592ca69a690de0dc3905a5767604bc4579bb6c64dfa72169",
-  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
+  "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+  "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -12,589 +12,709 @@
     "clinical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "54%, 21%, 15% and 10% account for all group revenue."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The circle has four wedges including the smallest, Support at 10%."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The blue Cloud wedge covers more than half the circle."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "From the top boundary clockwise the values are 54%, 21%, 15%, 10%."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Cloud is written at right and the other three product names sit to the left with leaders."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each name has a percentage printed immediately before it."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The subtitle defines the whole as 2026 group revenue by product line in percent."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "There is one solid pie below the subtitle."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The upper-left angled leader connects Support to the top-left wedge."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The blue wedge uses Cloud, the name in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All four callouts read straight across, including the one with a slanted leader."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "Product names are single words, with Services and Licences fitting in full."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "Wedge callouts appear around a circle with no horizontal bars."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The subject is company product revenue with no UK government context."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The revenue exhibit uses full product names and standard percent notation."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy callouts sit on white ground clear of the slices."
+        "evidence": "Both bold dark percentages are on white beyond the wedges."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title about Cloud revenue appears above the subtitle."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 54% Cloud slice substantiates the headline’s claim of more than half."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Cloud and puts its majority share in the same short sentence."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue share by product line, percent and 2026. The scope is the group."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "The exhibit consists of revenue slices with no architecture scope."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "The slide presents a finding-led product split without an IBCS reporting format."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and slate subtitle both stand out on white."
+        "evidence": "Blue-black title and slate subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source lettering sits against white."
       }
     },
     "consulting": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Cloud 54%, Licences 21%, Services 15% and Support 10% close the 100% split."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four distinct segments are shown and Support remains visible at 10%."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Bright blue Cloud at 54% is over twice the 21% runner-up."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud begins at noon before Licences, Services and Support clockwise."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Leaders put all four names at the edges of the pie without a colour key."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "The callouts show 10%, 15%, 21% and 54% beside their slices."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The subtitle specifies group revenue, product lines, 2026 and the percent unit."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "The exhibit contains one circle divided into four shares."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The right-hand leader joins the 54% Cloud text to the bright blue wedge."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Cloud is named the same way in the title and the right callout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The three callouts at left and Cloud at right all use horizontal text."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "Support, Services, Licences and Cloud already fit as short labels."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "There are four pie wedges and no bar axis."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The slide concerns group sales with no government context shown."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "A general revenue breakdown uses full names and percent signs."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black values and names sit on a white field."
+        "evidence": "The dark blue-black percentages sit on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold Cloud headline sits on its own above the subtitle."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The largest wedge is labelled 54% Cloud, matching the majority-share title."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title about Cloud and revenue is seven words long."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud and the over-half finding come before the product-line detail below."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subhead places the measure at group level and states the breakdown, 2026 and percent."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "The slide shows product-line revenue rather than architecture."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "The title and subtitle follow an editorial finding-and-context structure without IBCS notation."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and dark gray subtitle contrast against white."
+        "evidence": "Near-black title and dark gray subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution sits on white."
       }
     },
     "editorial": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The four percentages are shares of one group total and sum to 100%."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "There are four named parts, including a separate 10% Support wedge."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The rust Cloud slice occupies 54%, well ahead of gray Licences at 21%."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Rust Cloud starts from the upright divider and the remaining wedges descend in size clockwise."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "All product names are set outside the circle with lines to the wedges."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Cloud, Licences, Services and Support each have a printed percent."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The subtitle identifies group revenue by product line as a percentage in 2026."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "Only one revenue pie appears on the cream slide."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The lowest leader on the left points 21% Licences into the lower-left wedge."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline and rust-slice callout both say Cloud."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even the topmost Support name has level letters despite its angled line."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "All product names take a single short word each."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "The illustration is a pie without horizontal bars."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Group revenue by product line gives no UK government context."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The labels contain complete product-line names without technical abbreviations."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black callouts contrast with the light warm background."
+        "evidence": "Dark 32.3% and 67.7% both sit on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The heavy Cloud revenue line above the pie serves as title."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rust wedge labelled 54% Cloud makes the stated majority visible."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Cloud is now over half of revenue is seven words."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first word is Cloud and the finding precedes the smaller context line."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group-level revenue share by product line and states 2026 and %."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "No system, container or component architecture appears in the pie."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "The slide uses a finding-led pie with no IBCS exhibit convention visible."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and brown-gray subtitle remain distinct against cream."
+        "evidence": "The title is near-black and the subtitle dark brown-gray on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray footer contrasts against cream."
       }
     },
     "midnight": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The four shares printed in white add up to 100% of group revenue."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "There are four wedges and the smallest is explicitly labelled 10% Support."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The light-blue Cloud wedge occupies 54%, exceeding all three darker wedges combined."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The upright split opens on Cloud clockwise and the values step down to 10% at the top left."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Slice names are adjacent to the circle with light leaders directly to their wedges."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Every label includes a percentage, from 10% Support to 54% Cloud."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The header’s second line gives group revenue share by product line in 2026, measured in percent."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One pie sits against the dark field with no comparison pie."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The short line from the right edge lands at 54% Cloud, and three separate lines identify the gray portions."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Both the opening word of the title and the blue wedge’s name are Cloud."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The slice labels all read left to right on level baselines."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "Each product line is a brief single-word name."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "The chart has angular slices, with no bars to align against."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The exhibit gives a business group’s revenue without identifying a government publisher."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "Cloud, Licences, Services and Support are written in full on this general chart."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White names and percentages are drawn against deep navy."
+        "evidence": "White value callouts sit outside the pie on navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white finding above the pie gives the exhibit a title."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue 54% Cloud slice shows the over-half share cited in the headline."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline is seven words long."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title begins with Cloud and gives the takeaway before the smaller context line."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The pale subtitle specifies percent of group revenue by product line, 2026, at group scope."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "The slide concerns revenue categories and contains no C4 architecture diagram."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "The slide uses a general finding-led title and shows no IBCS reporting notation."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and light blue-gray subtitle contrast with midnight navy."
+        "evidence": "The white title and light blue-gray subtitle are readable on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate attribution stands against near-black navy."
       }
     },
     "neutral": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The labelled product shares of 54%, 21%, 15% and 10% add to 100%."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The pie shows four parts and retains the 10% Support share."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Cloud’s cobalt wedge takes up more than half, with Licences next at 21%."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "The top division starts the 54% slice, with 21%, 15% and 10% following clockwise."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Cloud sits at the right of its slice and the left side groups three directly linked names."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each wedge has an external callout with a numeric share and percent sign."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The text under the headline names the group-revenue whole, year and percentage unit."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "The four wedges form the only pie on the slide."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each callout connects to a distinct wedge, with Services pointing to the middle-left gray one."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label Cloud repeats the headline term exactly."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All four names and their numbers are horizontal."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "The four category names fit without shortening."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No horizontal bars appear in the revenue split."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Revenue for a group is shown without any UK governmental attribution."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The product names are written out, with only percent signs as notation."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels sit on a plain near-white field."
+        "evidence": "The two dark percentages appear on the white field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The headline above the subtitle identifies the pie’s subject and finding."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Cloud’s 54% share exceeds half as stated in the title."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title uses seven words."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The Cloud finding occupies the first line and context follows below."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies the measure as % share of group revenue by product line and gives 2026."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "The picture divides sales by product line and does not depict software systems."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "No IBCS convention identifies this general-audience finding-led pie."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black title and dark gray subtitle are distinct against the pale background."
+        "evidence": "Near-black and dark gray header lines stand on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The gray citation is dark against white."
       }
     },
     "technical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "The four group revenue percentages printed around the circle total 100%."
+        "evidence": "The two survival outcomes partition all people aboard and 67.7% + 32.3% = 100.0%."
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "The circle shows four separate product lines, including Support at 10%."
+        "evidence": "Died and Survived are the two exhaustive outcome slices."
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "The 54% dark blue slice is dominant and covers more area than the grays together."
+        "evidence": "The 67.7% Died slice is visibly more than twice the 32.3% Survived slice."
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Clockwise from the vertical top radius the slices run 54%, 21%, 15% and 10%."
+        "evidence": "The Died wedge starts at twelve o'clock and runs clockwise to the smaller Survived wedge."
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Each of the four outside names is connected to its own wedge."
+        "evidence": "Leaders connect Survived and Died to their wedges on opposite sides of the pie."
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Value and name appear together on all four callouts."
+        "evidence": "32.3% and 67.7% are printed beside their wedges."
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "The subtitle gives one 2026 group revenue total, expressed as percentage shares by product line."
+        "evidence": "The subtitle identifies all 2,201 people aboard Titanic in April 1912."
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One solid pie appears under the dark-blue headline."
+        "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The leader from 21% Licences reaches the lower-left segment, distinct from the higher Services leader."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The right-hand label uses Cloud as the headline does."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The four external callouts all sit on horizontal baselines."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "Cloud, Licences, Services and Support are short and visibly fit."
+        "evidence": "Outside labels refer to pie wedges."
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "This revenue exhibit has pie wedges instead of horizontal bars."
+        "evidence": "This chart uses wedges."
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No UK government institution or context is visible."
+        "evidence": "The labels show shares of people aboard."
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The chart uses plain product names and standard percentages without new abbreviated labels."
+        "evidence": "The lines are callout leaders from the pie wedges."
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Both percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives historical survival shares and the full headcount."
+      },
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black type is legible on the pale blue-gray surround."
+        "evidence": "Dark percent callouts sit on pale gray-blue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The dark bold title directly above the subtitle identifies the chart."
+        "evidence": "A bold Titanic mortality finding is printed above the pie."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue wedge’s 54% value gives the majority stated in the headline."
+        "evidence": "The Died slice is 67.7%, approximately two thirds."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The finding fits in a seven-word title."
+        "answer": "n/a",
+        "evidence": "The Titanic chart has no ONS framing."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cloud and its majority share are given before the group revenue breakdown."
+        "answer": "n/a",
+        "evidence": "The chart is presented as an unbranded historical exhibit."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states group revenue share by product line in 2026 and includes the % unit."
+        "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Technical styling surrounds a revenue pie with no architecture type or scope."
+        "evidence": "The graphic depicts historical survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "The visible exhibit follows a general statistical headline and has no IBCS convention to assess."
+        "evidence": "The title gives the share of people aboard who died."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline and slate subhead both contrast with the pale blue-gray field."
+        "evidence": "Navy title and slate subtitle have a pale gray-blue background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic attribution appears without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate attribution stands on pale gray-blue."
       }
     }
   }

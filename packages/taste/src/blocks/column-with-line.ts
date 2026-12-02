@@ -1,6 +1,7 @@
 import { BlockPropertyError, names, series, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
+  zeroAxis,
   digitsOf,
   lastOf,
   noteMeaning,
@@ -95,7 +96,7 @@ export const columnWithLine = defineBlock({
     return chartFrame(
       "Column with line chart",
       "{layout.region.body.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",
@@ -120,11 +121,7 @@ export const columnWithLine = defineBlock({
                   ),
                 ],
           ),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "horizontal" },
-            { plot: { y: 0, align: "top-center" } },
-          ),
+          zeroAxis(kit, "horizontal"),
           kit.part("line", {
             name: "Line",
             on: "columns",

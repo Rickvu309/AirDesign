@@ -1,0 +1,936 @@
+{
+  "block": "butterfly",
+  "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+  "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "Female and Male head opposite halves of the same four rows."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "The 5% left bar is about one tenth the 50% right bar."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "Blue and green meet at a central rule and class labels sit to the far left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "First, Second and Third class are sequential, followed by Crew."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "Ticket classes and crew status are categories."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "The subtitle says share of each sex and the bars show percentages."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "Each percentage is a class or crew share within its sex."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "Every row has one blue and one green unsegmented bar."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The title contrasts a spread across passenger classes with concentration in crew and third class."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each class label sits level with its bar pair and each end has its own value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Crew and Third class use the headline's words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Class names, sex headings and percentages are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Second class is among the longest category names and fits easily."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew end at the same left-side guide."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The Board of Trade is credited as a historical data source on this slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The Titanic chart uses everyday labels for sex and class."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark row names and group headings sit on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The mirrored bars compare sex shares in a historical exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "All marks are horizontal."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are group shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses bars throughout."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All eight printed shares are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart shows historical composition with whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 42% and 50% labels sit on white beyond the bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold two-line Titanic finding sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Male shares of 50% crew and 29% third class support the stated concentration."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The slide is a historical Titanic exhibit with no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The British inquiry is a source for the Titanic exhibit, with no ONS framing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the population aboard Titanic, the categories and the share denominator."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The subject is the Titanic passenger and crew distribution."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline concerns people aboard the Titanic."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue-black title and slate subtitle stand against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The historical exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the 1912 Board of Trade inquiry and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The historical Board of Trade credit identifies where the slide's data came from."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is presented as a Titanic slide without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate attribution text is readable against its white background."
+      }
+    },
+    "consulting": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "Female is named over the left bars and Male over the right, with four shared rows."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "Roughly 350 pixels for 42% left and 416 for 50% right give the same scale."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "The opposing bars touch at the center rule and class names sit outside left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "Ticket class proceeds First through Third, with Crew after passenger classes."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "First, Second, Third and Crew are statuses rather than numeric bands."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "The subtitle defines share of each sex and each end is labeled with a percent."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "The percentages divide each sex among ticket classes and crew."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "A bright blue bar and a navy bar occupy each row without segmentation."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The headline describes female and male distributions across all rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Female and Male sit over their halves and 50% sits beside the Male Crew bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's crew and third class appear as Crew and Third class rows."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Sex headings, the class list and all values read left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All category names are one or two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Crew and the three class names align on their right edge."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The chart is a historical Titanic slide citing a government inquiry."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart labels use familiar words like Male and Crew."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black chart labels sit on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The paired bars are a Titanic passenger and crew exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The marks extend horizontally from the middle."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels give percentages of each sex."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only line is a vertical central reference."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Each of the printed shares is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This historical share chart shows rounded percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All end values are dark text beyond the bars on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold title spans two lines above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The male half peaks at Crew and Third class as the title says."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "This is an unbranded historical finding slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies people aboard the Titanic by class or crew status as a share of each sex."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The chart shows a population breakdown."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title describes the distribution of people by class or crew status."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A near-black title and dark gray subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide has no Urban Institute attribution or framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Both the 1912 British Board of Trade inquiry and the Titanic table are named."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "A British government inquiry appears as historical provenance for the slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart carries no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic slide has no ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray source is on a white background."
+      }
+    },
+    "editorial": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "The rust half says Female and the olive half says Male, sharing the class and crew rows."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "The left Third class and right Crew bars have approximately the expected 42-to-50 length ratio."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "The two fills meet at the hairline and the four categories appear to the left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "First, Second and Third class precede Crew."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "The four rows are class and crew categories."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies each sex as its own denominator."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "The two halves split people into percentage shares of their respective sex."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "Each row contains a solid rust bar left and a solid olive bar right."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The title describes spread among classes for females and cluster locations for males."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The labels above the halves and beside the four rows locate each percentage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels Crew and Third class repeat the headline terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The class labels, sex headings and numbers are upright and horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The row names fit at full length, including Second class."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four row label endings line up at the left of the chart."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is a historical slide drawing on a British inquiry."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Sex and status are labeled in everyday terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black group and class labels are set on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The mirrored marks are for Titanic shares in a historical comparison."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart has horizontal marks only."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The values are composition percentages."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The lowest printed share is positive, 5%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The figures are historical percentage shares."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark percentages sit on cream beyond the rust and olive bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold spread-versus-cluster headline is prominent above the marks."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Female bars of 31%, 23% and 42% support spread across the three passenger classes."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The cream Titanic slide has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The exhibit presents a historical comparison without ONS framing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives share by sex and status for people aboard the Titanic."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit depicts the ship's passengers and crew by group."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is the composition of people on a ship."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and dark brown-gray subtitle stand out on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The cream historical slide has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the Titanic table in R datasets and the 1912 inquiry."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The inquiry is credited as a source for a Titanic slide."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the historical slide."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray citation is legible on cream."
+      }
+    },
+    "midnight": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "Female and Male head the four shared rows."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "The left 5% bar measures about one tenth of the right 50% bar."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "The halves meet at the light hairline with categories at far left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "First through Third class appear in order before Crew."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "Class and crew status are discrete categories."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies the denominator as each sex."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "Each bar gives a share of people by ticket class or crew status."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "Four solid blue bars face four solid turquoise bars."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The title compares concentration across the two distributions."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The row and half names locate each bar, and values sit just past its end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Crew and Third class match the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every class name, half name and percent reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four category names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four category labels end at a common left-side edge."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The dark historical slide credits a UK inquiry as its data source."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The names Female, Male and Crew are everyday words on a public chart."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White class and sex labels stand against navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The bars represent historical shares by sex."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The marks run sideways."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "End labels give shares of each sex."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The plot uses a pair of bars per row."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Neither half contains a negative value."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This historical chart prints whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 42% and 50% labels are on the dark field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The main finding is a high-set bold white title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The longest male bars correspond to Crew and Third class."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The historical Titanic exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the voyage population and measure, share of each sex."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "This is a chart of people by sex and status."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is Titanic passengers and crew."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is white and the subtitle light blue-gray on navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This historical slide has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit identifies the 1912 inquiry and Titanic table."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The slide cites the British Board of Trade as historical provenance."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "This historical slide carries no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS framing accompanies the source credit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-gray source lettering stands against dark navy."
+      }
+    },
+    "neutral": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "Female and Male name the halves sharing First class through Crew."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "The 42% blue bar is roughly 84% as wide as the 50% teal bar."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "Blue and teal meet at the center line and the class names sit at left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "The three ticket classes are ordered before the separate Crew row."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "The rows are statuses, with no numeric intervals."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "Values are percentages and the subtitle says share of each sex."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "The values split each sex among ticket classes and crew."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "Each pair has one solid blue and one solid teal bar."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The title contrasts spread across passenger classes with clustering in two rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The percent at each tip belongs to the named half and labeled row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Third class and Crew match the names in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row names, headings and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even Second class fits with spare space."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four row names align at their right edges."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This unbranded historical slide credits a government inquiry."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The historical exhibit labels use ordinary words such as Crew."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black group and row names sit on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The mirrored bars depict historical demographic shares."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are only horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels give shares of each sex."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No lines carry a data series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All eight percentages are greater than zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The numbers are rounded shares in a historical chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark end labels are positioned on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The male concentration matches 50% Crew and 29% Third class."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on the Titanic slide."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart is an unbranded historical exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies people aboard the Titanic and the share of each sex by status."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic compares two Titanic populations."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The population shares are historical demographic data."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and gray subtitle stand out on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Both the year of the Board of Trade inquiry and the R dataset table are printed."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade is the historical source cited."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears around the exhibit."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The Titanic slide has no ONS designation."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray citation sits on white."
+      }
+    },
+    "technical": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "The Female and Male halves share four class and crew rows."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "The 350-pixel left 42% and 416-pixel right 50% imply the same scale."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "The centered rule anchors both halves and category names are outside left."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "First class, Second class and Third class precede Crew."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "The rows are class or crew status categories."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "Each sex has its own denominator per the subtitle."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "The values are percentage breakdowns of the two populations."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "A plain blue bar and a plain teal bar fill each row."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "The title describes the overall spread and concentration by sex."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The sex headings and category rows identify each marked percentage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Crew and Third class in the plot echo the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names and all percentages read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Class and crew names use at most two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The row labels share their right edge on the left side."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit cites an old UK inquiry as a historical data source."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The historical exhibit names groups and statuses in everyday terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black labels sit on pale gray-blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The mirrored bars show historical sex shares."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "All eight bars are horizontal."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The percentages are within-sex shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The data marks are bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All printed percentages are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The values are historical shares printed as whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark end values sit on the pale gray-blue field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold two-line finding tops the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three passenger-class shares on the left dwarf the female Crew share of 5%."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The chart uses no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The Titanic exhibit is unbranded."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the Titanic population, status categories and denominator."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The exhibit charts a shipboard population."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline concerns people by sex aboard the Titanic."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and subtitle lettering contrast with pale gray-blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The Titanic slide has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source gives the 1912 Board of Trade inquiry and the exact R table."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "A historical UK inquiry is named as the source."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "There is no ONS framing on this historical slide."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "There is no ONS designation on the exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate attribution sits on a very light field."
+      }
+    }
+  }
+}

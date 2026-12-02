@@ -1,3 +1,4 @@
+import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -72,6 +73,34 @@ export const pictogram = defineBlock({
       throw new BlockPropertyError("denominator", `pictogram: give a whole denominator from 2 to 100. ${advice}`)
     const paired = groups.length === 2
     const keys = keysOf(groups.map(([name]) => name))
+    const entries = [
+      { part: "pictogram-unit" as const, words: affected, label: "Affected", props: { shape, emphasis: "emphasised" } },
+      { part: "pictogram-unit" as const, words: remaining, label: "Remaining", props: { shape, emphasis: "muted" } },
+    ]
+    const labelW = kit.number("{sizing.pictogram.caption}")
+    const labelH = kit.number("{sizing.pictogram.minimum.h}")
+    const anchors = groups.map(([, [count]]): LegendAnchor[] =>
+      count == null
+        ? []
+        : [
+            {
+              place: {},
+              w: labelW,
+              h: labelH,
+              part: "value-label",
+              text: `**${String(count)} in ${String(denominator)}**  ${affected}`,
+            },
+            {
+              place: {},
+              w: labelW,
+              h: labelH,
+              part: "value-label",
+              text: `**${String(denominator - count)}**  ${remaining}`,
+            },
+          ],
+    )
+    const names = anchors.map((group) => (group.length === 0 ? undefined : kit.legendNames(entries, [group])))
+    const chartKey = names.find((each) => each?.key !== undefined)?.key
     const panels = groups.map(([name, values], at): LayoutFrame => {
       const [count] = values
       const key = keys[at]!
@@ -96,32 +125,34 @@ export const pictogram = defineBlock({
           kit.part("label", { name: "Population", text: `**${name}**`, size: "caption" }),
           ...(count === null
             ? [kit.part("label", { name: "Unavailable", text: "Count unavailable", size: "caption" })]
-            : paired
-              ? [
-                  kit.part("label", {
-                    name: "Frequency",
-                    text: `**${String(count)} in ${String(denominator)}**  ${affected}`,
-                    size: "caption",
-                  }),
-                  kit.part("label", {
-                    name: "Remaining",
-                    text: `**${String(denominator - count)}**  ${remaining}`,
-                    size: "caption",
-                  }),
-                ]
-              : [
-                  kit.part("big-number", {
-                    name: "Frequency",
-                    text: `${String(count)} in ${String(denominator)}`,
-                    size: "small",
-                  }),
-                  kit.part("label", { name: "Affected", text: affected, size: "caption" }),
-                  kit.part("label", {
-                    name: "Remaining",
-                    text: `**${String(denominator - count)}**  ${remaining}`,
-                    size: "caption",
-                  }),
-                ]),
+            : names[at]?.key === undefined && chartKey === undefined
+              ? (names[at]?.labels ?? [])
+              : paired
+                ? [
+                    kit.part("value-label", {
+                      side: "none",
+                      name: "Frequency",
+                      text: `**${String(count)} in ${String(denominator)}**`,
+                    }),
+                    kit.part("value-label", {
+                      side: "none",
+                      name: "Remaining",
+                      text: `**${String(denominator - count)}**`,
+                    }),
+                  ]
+                : [
+                    kit.part("value-label", {
+                      side: "none",
+                      name: "Frequency",
+                      text: `${String(count)} in ${String(denominator)}`,
+                      size: "headline",
+                    }),
+                    kit.part("value-label", {
+                      side: "none",
+                      name: "Remaining",
+                      text: `**${String(denominator - count)}**`,
+                    }),
+                  ]),
         ],
       }
       return {
@@ -139,42 +170,7 @@ export const pictogram = defineBlock({
         children: count === null ? [caption] : [arrayOf(kit, key, count, denominator, shape), caption],
       }
     })
-    const key: LayoutFrame | undefined = groups.every(([, values]) => values[0] === null)
-      ? undefined
-      : {
-          type: "frame",
-          name: "Mark key",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left", wrap: true },
-          },
-          children: [
-            ...(
-              [
-                { emphasis: "emphasised", label: affected },
-                { emphasis: "muted", label: remaining },
-              ] as const
-            ).map(({ emphasis, label }): LayoutFrame => ({
-              type: "frame",
-              name: `Key: ${emphasis}`,
-              props: {
-                sizing: { w: "hug", h: "hug" },
-                layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-              },
-              children: [
-                kit.part("pictogram-unit", { name: `Key mark: ${emphasis}`, shape, emphasis }),
-                kit.part("label", { name: "Meaning", text: label, size: "caption", fit: "hug" }),
-              ],
-            })),
-            kit.part("label", {
-              name: "Unit",
-              text: `Each mark is 1 in ${String(denominator)} ${unit}`,
-              size: "caption",
-              emphasis: "muted",
-              fit: "hug",
-            }),
-          ],
-        }
+    const markUnit = `Each mark represents one of the ${String(denominator)} ${unit}`
     const frame = chartFrame(
       "Pictogram",
       "{layout.region.body.w}",
@@ -192,8 +188,8 @@ export const pictogram = defineBlock({
         children: panels,
       },
       kit,
-      "",
-      key,
+      markUnit,
+      chartKey,
     )
     return {
       ...frame,

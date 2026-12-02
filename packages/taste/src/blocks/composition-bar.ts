@@ -4,7 +4,7 @@ import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
-import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
@@ -76,13 +76,20 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
   }
 }
 
-function keyUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
-  return swatchKey(
-    parts.map((part, k) => {
-      const key = look.keys[k]!
-      return { key, words: wordsOf(part, look), name: `Name: ${key}`, swatch: fillOf(part, look, k).fill }
-    }),
-    kit,
+function keyUnder(parts: readonly Part[], look: Look, kit: Kit) {
+  return kit.part(
+    "legend",
+    {
+      spacing: "series",
+      entries: parts.map((part, k) => ({
+        part: "segment",
+        words: wordsOf(part, look),
+        key: look.keys[k]!,
+        label: `Name: ${look.keys[k]!}`,
+        props: fillOf(part, look, k).fill,
+      })),
+    },
+    { sizing: { w: "fill", h: "hug" } },
   )
 }
 

@@ -1,139 +1,283 @@
 {
   "block": "sankey",
-  "definition": "sha256:a5b6d96f3aba85bc32e30a76d1f4e42de09c83152c1f55bbdd5d300e529dcb64",
-  "checklist": "sha256:d03158346969e494c964c3f3c27153f5ed4a3003e6980a63642c1a6ef007bff8",
+  "definition": "sha256:68ea1af81eef0a501170cbecfe6daa4415ff823d4250a1b13f4fde2804498f37",
+  "checklist": "sha256:025163dee6004dd22b2dbd7bdde27f35e350ca6e2bfa179e833e658214ad0dad",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Boilers 70 and Heat pumps 30 flow into Heat loop 100, then to Space heating 65, Hot water 25, Pipe loss 10; subtitle gives megawatt-hours."
+        "evidence": "Two origins (Passengers 1,316, Crew 885) flow to four named outcomes; subtitle states unit 'people'."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Boilers ribbon is about twice the Heat pumps ribbon; Space heating is widest of the outputs and Pipe loss the thinnest, consistent across the network."
+        "evidence": "Origin bars are about 96px for 1,316 and 65px for 885 (same px per person); 817 ribbon is visibly wider than 499, 673 wider than 212."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Heat loop takes in 70+30=100 and sends out 65+25+10, with the loss shown as its own Pipe loss ribbon."
+        "evidence": "499+817=1,316 and 212+673=885, so each origin's outflows equal its inflow with no unlabelled loss."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Columns read left to right: Heat sources, Distribution, Heat destinations; no ribbon runs backwards."
+        "evidence": "People aboard on the left, Survival outcome on the right; every ribbon runs left to right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "Ribbons do not cross; each source and destination ribbon runs cleanly to the Heat loop node and out."
+        "evidence": "Blue ribbons for Passengers and green for Crew never cross and each ends at a labelled outcome node."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram; it is a sankey of passenger flows."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram; no containers or components."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark near-black node labels on white; bold values equally dark, well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars; values sit beside sankey nodes."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns in this exhibit."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All values (499, 817, 212, 673, 1,316, 885) are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact people counts are shown, up to 1,316."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black values on white background, high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label (Boilers 70, Hot water 25) sits directly above its node or ribbon edge."
+        "evidence": "Each label sits at its node, e.g. 'Crew who died 673' above the lowest destination bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Node labels use plain words, and the subtitle's 'heat supplied and delivered' matches the headline's 'heat supplied'."
+        "evidence": "Labels say Passengers, Crew, survived, died, matching the title 'passengers and crew died' and subtitle 'Survival'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and column headings are horizontal."
+        "evidence": "All node and column-heading text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; longest is 'Heat destinations', short and complete."
+        "answer": "n/a",
+        "evidence": "No very long name; longest is 'Passengers who survived' and nothing is shortened."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with side labels; destination labels share a right edge anyway."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
+        "evidence": "Labels are set in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear; units are written out as megawatt-hours."
+        "evidence": "No abbreviations in any label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white background, well above 4.5:1; muted column headings are still dark slate."
+        "evidence": "Black labels and slate-grey stage headings on white, above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Space heating used most of the heat supplied' at top left."
+        "evidence": "Bold title 'Most passengers and crew died in the Titanic sinking' at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the finding and the Space heating ribbon (65 of 100) is visibly the widest output."
+        "evidence": "Title states the finding; 817 of 1,316 passengers and 673 of 885 crew died, a majority in both."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title is 8 words."
+        "evidence": "Title is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Title opens with the key subject, 'Space heating used most'."
+        "evidence": "Opens with 'Most passengers and crew died', the key message."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (heat supplied and delivered), place (East Wharf), time (winter 2025) and unit (megawatt-hours)."
+        "evidence": "Subtitle: 'Survival by passenger or crew status aboard the Titanic, April 1912, people' gives measure, coverage, period, unit."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit; the subtitle still names measure, unit and period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white, comfortably above 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white, both above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the inquiry and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Provider British Board of Trade named alongside the dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source text sits directly under the diagram at y about 944."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source starts at the same left margin as the title (x=120)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey text on white, about 7:1."
       }
     },
     "consulting": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Boilers 70 and Heat pumps 30 flow via Heat loop 100 to Space heating 65, Hot water 25, Pipe loss 10, in megawatt-hours."
+        "evidence": "Passengers 1,316 and Crew 885 trace to four named survival outcomes; unit 'people' in subtitle."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Ribbon thickness scales with the numbers: 70 about twice 30, 65 widest output, 10 thinnest."
+        "evidence": "Origin bars about 94px (1,316) vs 64px (885); 817 ribbon wider than 499, 673 wider than 212."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Inputs 70+30 equal the Heat loop 100, outputs 65+25+10 include a visible Pipe loss ribbon."
+        "evidence": "499+817=1,316 and 212+673=885; outflows equal each origin."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Sources on the left, Distribution in the middle, destinations on the right."
+        "evidence": "People aboard left, Survival outcome right; all ribbons run left to right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "No ribbons cross and each runs plainly into or out of the Heat loop node."
+        "evidence": "Bright blue Passengers and navy Crew ribbons never cross and reach their labelled outcomes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black node labels on white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values shown."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact people counts shown."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black values on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels sit directly above the node they name."
+        "evidence": "Each label is adjacent to its node, e.g. 'Passengers 1,316' above the left bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain terms consistent with the headline and subtitle."
+        "evidence": "Passengers, Crew, survived, died match title and subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names appear."
+        "answer": "n/a",
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels."
       },
       "label-sans-serif": {
         "answer": "yes",
@@ -145,85 +289,169 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on white; grey column headings are dark enough for 4.5:1."
+        "evidence": "Dark labels and mid-grey headings on white, above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy-black title at the top left."
+        "evidence": "Bold navy title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Space heating used most of the heat supplied' matches the widest 65 ribbon."
+        "evidence": "'Most passengers and crew died' matches 817/1,316 and 673/885 deaths."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with 'Space heating used most'."
+        "evidence": "Key point 'Most passengers and crew died' comes first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, East Wharf, winter 2025 and megawatt-hours."
+        "evidence": "Subtitle gives measure (survival), coverage (Titanic), period (April 1912), unit (people)."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; not applicable."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and mid-grey subtitle on white, above 4.5:1."
+        "evidence": "Navy title and grey subtitle on white, above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "British Board of Trade named as provider."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the diagram."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at left margin x=120 like the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey text on white, about 5.7:1."
       }
     },
     "editorial": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Terracotta ribbons carry heat from Boilers and Heat pumps through the Heat loop to three named destinations, units in megawatt-hours."
+        "evidence": "Rust Passengers 1,316 and green Crew 885 flow to four named outcomes; unit people in subtitle."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Widths match values: Boilers 70 thick, Heat pumps 30 thinner, Pipe loss 10 thinnest."
+        "evidence": "Origin bars about 96px vs 64px for 1,316 vs 885; ribbon thickness follows counts (817 over 499, 673 over 212)."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Heat loop 100 equals 70+30 in and 65+25+10 out, loss shown as Pipe loss."
+        "evidence": "499+817=1,316; 212+673=885, nothing lost."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Left to right from sources to destinations, nothing runs backwards."
+        "evidence": "Origins left, outcomes right, no backward ribbon."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "Ribbons stay separate and meet only at the Heat loop node."
+        "evidence": "Rust and olive ribbons stay separate and end at labelled outcome bars."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on cream (#faf6f0-like) background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact counts shown."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black values on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits right above its node."
+        "evidence": "Labels sit beside their nodes, e.g. 'Crew who survived 212' above the thin green end bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms match the title and subtitle."
+        "evidence": "Passengers, Crew, survived, died echo title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long categories."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with labels beside them."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif typeface on every label."
+        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -231,167 +459,335 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on cream, brown-grey headings still dark enough."
+        "evidence": "Black labels and brown-grey stage headings on cream, above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top left."
+        "evidence": "Bold black title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states space heating used most, visible as the widest output ribbon."
+        "evidence": "Title 'Most passengers and crew died' matches the 817 and 673 death figures."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Leads with 'Space heating used most'."
+        "evidence": "Starts with the key finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, East Wharf, winter 2025, megawatt-hours."
+        "evidence": "Subtitle names measure, Titanic, April 1912 and people."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and mid-brown-grey subtitle on cream, above 4.5:1."
+        "evidence": "Black title and warm grey subtitle on cream, above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "British Board of Trade named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly beneath the diagram."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge at x=120, aligned with title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, roughly 5.5:1 or better."
       }
     },
     "midnight": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Blue ribbons trace heat from Boilers and Heat pumps to Space heating, Hot water and Pipe loss in megawatt-hours."
+        "evidence": "Passengers 1,316 and Crew 885 trace to four named outcomes in people."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Ribbon widths follow values (70, 30, 65, 25, 10)."
+        "evidence": "Origin bars about 95px vs 65px; 817 ribbon thicker than 499, 673 thicker than 212."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Heat loop 100 in and out, with Pipe loss 10 as the visible exit."
+        "evidence": "499+817=1,316 and 212+673=885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Three columns ordered sources, distribution, destinations."
+        "evidence": "Left to right from People aboard to Survival outcome."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "No crossings; each ribbon is easily followed to its node."
+        "evidence": "Periwinkle and teal ribbons do not cross and end at labelled nodes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White node labels on dark navy background, above 15:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact counts."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white values on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels sit directly above their nodes."
+        "evidence": "Each label sits at its node, e.g. 'Passengers who died 817'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match the title and subtitle."
+        "evidence": "Same words as title and subtitle (passengers, crew, died, survived)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif text."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels on navy; grey-blue column headings still clearly above 4.5:1."
+        "evidence": "White and light grey-blue headings on dark navy, above 7:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title top left."
+        "evidence": "White bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states space heating used most, matching the widest output ribbon."
+        "evidence": "Title matches majority deaths shown (817 and 673)."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with the key subject."
+        "evidence": "Key message opens the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, place, season and unit."
+        "evidence": "Subtitle gives measure, Titanic, April 1912, people."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy, high contrast."
+        "evidence": "White title and grey-blue subtitle on navy, subtitle about 7:1."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "British Board of Trade named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly beneath the diagram."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120 like title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy, about 7:1."
       }
     },
     "neutral": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Heat flows from two named sources via Heat loop to three named uses, in megawatt-hours."
+        "evidence": "Origins Passengers and Crew to four named survival outcomes, unit people."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Ribbon thickness proportional to 70, 30, 65, 25, 10."
+        "evidence": "Left bars about 96px (1,316) vs 65px (885); ribbons scale the same."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Loop of 100 splits into 65, 25 and a Pipe loss of 10, so the loss is accounted for."
+        "evidence": "499+817=1,316; 212+673=885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Left-to-right order of sources, distribution, destinations."
+        "evidence": "Sources left, outcomes right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "Ribbons do not tangle and meet cleanly at the node."
+        "evidence": "Blue and teal ribbons separate, uncrossed, each ending at a labelled node."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black node labels on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact counts."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black values on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels are placed right above each node."
+        "evidence": "Labels sit at their nodes, e.g. 'Crew 885' above the lower-left bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms consistent with title and subtitle."
+        "evidence": "Same plain words as title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with labels."
       },
       "label-sans-serif": {
         "answer": "yes",
@@ -399,85 +795,169 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on white, grey headings dark enough."
+        "evidence": "Black labels and grey headings (about 5.7:1) on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top left."
+        "evidence": "Bold black title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states the finding shown by the widest 65 ribbon."
+        "evidence": "Title matches majority deaths in both groups."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with 'Space heating used most'."
+        "evidence": "Key finding first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, East Wharf, winter 2025, megawatt-hours."
+        "evidence": "Subtitle gives measure, Titanic, April 1912, people."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and grey subtitle on white, above 4.5:1."
+        "evidence": "Black title, mid-grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "British Board of Trade named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the diagram."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white, about 5.7:1."
       }
     },
     "technical": {
       "sankey-applicability": {
         "answer": "yes",
-        "evidence": "Dark-blue ribbons trace heat from Boilers and Heat pumps to Space heating, Hot water, Pipe loss in megawatt-hours."
+        "evidence": "Passengers 1,316 and Crew 885 trace to four named outcomes; unit people."
       },
       "sankey-width": {
         "answer": "yes",
-        "evidence": "Widths scale with 70/30/65/25/10."
+        "evidence": "Left bars about 98px (1,316) vs 65px (885); ribbon thickness proportional."
       },
       "sankey-balance": {
         "answer": "yes",
-        "evidence": "Heat loop 100 matches inputs and outputs, Pipe loss 10 shown as a separate exit."
+        "evidence": "499+817=1,316; 212+673=885."
       },
       "sankey-progression": {
         "answer": "yes",
-        "evidence": "Sources left, Distribution middle, destinations right."
+        "evidence": "People aboard left to Survival outcome right."
       },
       "sankey-trace": {
         "answer": "yes",
-        "evidence": "No crossings; ribbons clearly connect to nodes."
+        "evidence": "Blue and teal ribbons do not cross and end at labelled nodes."
+      },
+      "node-name": {
+        "answer": "n/a",
+        "evidence": "Not an architecture diagram."
+      },
+      "node-type": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "n/a",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on very light blue-white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; exact counts."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy values on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits above the node it names."
+        "evidence": "Labels sit at their nodes, e.g. 'Passengers who survived 499'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match title and subtitle."
+        "evidence": "Same words as title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
         "evidence": "All text horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
+        "answer": "n/a",
+        "evidence": "No long names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars."
+        "answer": "n/a",
+        "evidence": "No horizontal bars with labels."
       },
       "label-sans-serif": {
         "answer": "yes",
@@ -485,43 +965,67 @@
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on near-white background, slate headings above 4.5:1."
+        "evidence": "Dark labels and slate headings on near-white, above 7:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top left."
+        "evidence": "Bold navy title top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states space heating used most, visible in the widest output ribbon."
+        "evidence": "Title matches majority deaths in both groups."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Eight words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Key information first."
+        "evidence": "Key finding first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle includes measure, place, period, unit."
+        "evidence": "Subtitle gives measure, Titanic, April 1912, people."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title and slate subtitle on near-white, above 4.5:1."
+        "evidence": "Navy title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line at bottom left."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names inquiry (1912) and Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "British Board of Trade named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the diagram."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text on near-white, about 7:1."
       }
     }
   }

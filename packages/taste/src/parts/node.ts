@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
+import { flowTones } from "./ribbon.js"
 import { definePart } from "./define-part.js"
 import { aligns, textAfter, textLayer } from "./text-layer.js"
 import { markPart, partNamesOf, type TemplateNode } from "../block-tree.js"
@@ -20,7 +21,8 @@ export const node = definePart({
     text: text(""),
     emphasis,
     weight: choice(["default", "regular"], "default"),
-    tone: choice([...tones, "plain", "soft"], "quiet"),
+    tone: choice([...tones, "plain", "soft", "flow"], "quiet"),
+    flowTone: choice(flowTones, "accent1"),
     kind: choice(kinds, "step"),
     outline: choice(outlines, "solid"),
     size: choice(["regular", "small", "detail", "participant"], "regular"),
@@ -37,7 +39,12 @@ export const node = definePart({
   },
   variants: [...emphases, ...kinds],
   settings: {
-    fills: { quiet: "background2", light: lightNode.color, soft: lightNode.color, plain: "background" },
+    fills: {
+      quiet: "background2",
+      light: lightNode.color,
+      soft: lightNode.color,
+      plain: "background",
+    },
     light: lightNode.opacity,
     soft: "{part.node.soft}",
     outline: lightNode.color,
@@ -80,6 +87,7 @@ export const node = definePart({
       size,
       inset,
       tone,
+      flowTone,
       kind,
       outline: line,
       emphasis,
@@ -114,6 +122,17 @@ export const node = definePart({
     content,
     kit,
   ) => {
+    if (tone === "flow")
+      return {
+        type: "shape",
+        name: words.name,
+        props: {
+          geometry: { kind: "rect" },
+          sizing: { w: "fill", h: "fill" },
+          radius: 0,
+          fills: [{ kind: "solid", color: { var: flowTone } }],
+        },
+      }
     if (treatment === "card") return cardLayer({ name: words.name, emphasis }, card, content)
     if (treatment === "panel")
       return panelLayer(

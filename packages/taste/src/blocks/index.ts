@@ -254,7 +254,7 @@ export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }
 
 function drawing(definition: Definition, raw: unknown, deck: Deck) {
   const variables = variablesOf(deck.theme, deck.size)
-  const kit = kitFor(definition, { variables })
+  const kit = kitFor(definition, { theme: deck.theme, variables })
   return (form: string): TreeNode => {
     const { frame, props } = definition.build(raw, kit, form)
     const advice = definition.bodyWidthAdvice

@@ -76,11 +76,7 @@ function keysIn(node: Placed, insideKey = false): readonly string[] {
 }
 
 const debt = [
-  { file: "composition-bar.ts", blocks: ["composition-bar"], reason: "swatchKey names the ordered segment fills." },
-  { file: "diverging-bar.ts", blocks: ["diverging-bar"], reason: "swatchKey names the diverging ramp's responses." },
-  { file: "mekko.ts", blocks: ["mekko"], reason: "swatchKey names component fills." },
   { file: "tornado.ts", blocks: ["tornado"], reason: "swatchKey identifies the two scenario tones." },
-  { file: "waffle.ts", blocks: ["waffle"], reason: "swatchKey names the categories and keys the empty remainder." },
   {
     file: "dot-plot.ts",
     blocks: ["dot-plot"],
@@ -92,7 +88,6 @@ const debt = [
     reason: "The side key pairs each prediction band fill with its coverage.",
   },
   { file: "radar.ts", blocks: ["radar"], reason: "The profile key names solid and dashed lines." },
-  { file: "pictogram.ts", blocks: ["pictogram"], reason: "The mark key explains what a unit represents." },
   {
     file: "survival-curve.ts",
     blocks: ["survival-curve"],
@@ -144,4 +139,18 @@ it("recognizes repeated inline samples even when their frame names omit key", ()
   expect(keysIn(row("Value key", [part("color-scale"), part("label")]))).toEqual([])
   expect(keysIn(row("Text key", [part("label"), part("label")]))).toEqual([])
   expect(keysIn(row("Photo key", [part("marker-number"), part("note")]))).toEqual([])
+})
+
+it("names a series in the first group with clearance and uses the key when no group fits", () => {
+  const entries = [{ part: "segment", words: "Revenue", label: "Revenue name" }] as const
+  const kit = kitFor({ name: "Chart" })
+  const tight = [{ w: 12, h: 24, place: { plot: { x: 0, y: 0 } } }]
+  const clear = [{ w: 200, h: 60, place: { plot: { x: 1, y: 0 } } }]
+  const direct = kit.legendNames(entries, [tight, clear])
+  expect(direct.key).toBeUndefined()
+  expect(direct.labels).toHaveLength(1)
+  expect(direct.labels[0]?.props?.plot).toMatchObject({ x: 1, y: 0 })
+  const fallback = kit.legendNames(entries, [tight])
+  expect(fallback.key?.name).toBe("Key")
+  expect(fallback.labels).toEqual([])
 })

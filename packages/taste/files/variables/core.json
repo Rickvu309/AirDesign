@@ -133,6 +133,7 @@
   "opacity.900": 0.9,
   "blur.soft": 8,
   "blur.strong": 24,
+  "layout.region.chart.labelPlotShare": 0.65,
   "layout.region.timeRooms.leastColumnShare": 0.01,
   "chart.barShare": 0.6,
   "chart.barMax": 64,

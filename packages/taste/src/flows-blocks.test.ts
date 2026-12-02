@@ -17,6 +17,12 @@ describe("sankey", () => {
   ]
   const incoming = { from: "Supply", to: "Plant", amount: "10" }
 
+  it("shows short headcounts in full with the same unit at both ends", () => {
+    const labels = layersOf("sankey", theme, format)
+    expect(labels.find(({ name }) => name === "Node label: Passengers")?.chars).toMatch(/1,316$/)
+    expect(labels.find(({ name }) => name === "Node label: Passengers who survived")?.chars).toMatch(/499$/)
+  })
+
   it("requires a named exit for any unaccounted transfer", () => {
     expect(
       refusal("sankey", { stages, nodes, flows: [incoming, { from: "Plant", to: "Demand", amount: "9" }] }).message,

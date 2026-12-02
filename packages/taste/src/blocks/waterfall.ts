@@ -1,5 +1,5 @@
 import { BlockPropertyError, row, rows, text, keysOf } from "../block-props.js"
-import { chartFrame, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
+import { chartFrame, zeroAxis, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -120,11 +120,7 @@ export const waterfall = defineBlock({
               ),
             ]
           }),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "horizontal" },
-            { plot: { y: 0, align: "top-center" } },
-          ),
+          zeroAxis(kit, "horizontal"),
         ],
       },
       kit,

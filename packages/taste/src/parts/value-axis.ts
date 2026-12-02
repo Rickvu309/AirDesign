@@ -54,7 +54,7 @@ export const valueAxis = definePart({
     baselineAt: reference(null, "a cross-axis baseline position, or null to follow the ticks"),
     baselineSpan: span,
     baselineName: text(""),
-    baselineAlign: choice(["center", "below"], "center"),
+    baselineAlign: choice(["center", "below", "before", "after"], "center"),
     spacing: choice(tickSpacing, "outside"),
     mark: choice(tickMarks, "none"),
     emphasis,
@@ -114,6 +114,20 @@ export const valueAxis = definePart({
     if (baseline !== "none") {
       const cross = baselineAt ?? edge
       const along = baselineSpan === null ? {} : vertical ? { y: baselineSpan } : { x: baselineSpan }
+      const align =
+        baselineAlign === "center"
+          ? {}
+          : baselineAlign === "below"
+            ? { align: "top-center" as const }
+            : {
+                align: vertical
+                  ? baselineAlign === "before"
+                    ? ("center-right" as const)
+                    : ("center-left" as const)
+                  : baselineAlign === "before"
+                    ? ("bottom-center" as const)
+                    : ("top-center" as const),
+              }
       children.push(
         kit.part(
           "reference-line",
@@ -124,11 +138,7 @@ export const valueAxis = definePart({
           },
           {
             box: { x: 0, y: 0, w: baselineWeight, h: baselineWeight, rotation: 0, flipH: false, flipV: false },
-            plot: {
-              ...along,
-              ...(vertical ? { x: cross } : { y: cross }),
-              ...(baselineAlign === "below" ? { align: "top-center" } : {}),
-            },
+            plot: { ...along, ...align, ...(vertical ? { x: cross } : { y: cross }) },
           },
         ),
       )

@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import type { TemplateNode } from "./block-tree.js"
+import { partNamesOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
+import { cards, checklistOf } from "./testing/cards.js"
+import { proveChartSamples } from "./testing/prove-chart-samples.js"
+import { sampleOf, variantsOf } from "./testing/samples.js"
 
 const exhibits = [
   "area",
@@ -69,6 +72,16 @@ describe("exhibit sources", () => {
     })
   })
 
+  it("includes attribution rules on each sourced chart sample", () => {
+    const all = cards()
+    for (const name of Object.keys(proveChartSamples)) {
+      for (const variant of [undefined, ...variantsOf(name)]) {
+        expect(sampleOf(name, variant).source, `${name}/${variant ?? "default"}`).toMatch(/\S/)
+        expect(checklistOf(name, all, variant).map(({ id }) => id)).toContain("source-line-specific")
+      }
+    }
+  })
+
   it("uses the source-line part for attribution, up to the listed debt", () => {
     expect(exhibits.filter((name) => !definitions.some((block) => block.name === name))).toEqual([])
     const offenders = definitions.flatMap((block) => {
@@ -109,7 +122,7 @@ describe("exhibit sources", () => {
               ? placed.length > 0
               : placed.length !== 1 ||
                   words(placed[0]!)?.split("\n")[0] !== `Source: ${citation}` ||
-                  nodes.at(-1) !== placed[0]
+                  nodes.slice(nodes.indexOf(placed[0]!) + 1).some((node) => !partNamesOf(node).includes("note"))
           }))
       return legacy || missing ? [block.name] : []
     })

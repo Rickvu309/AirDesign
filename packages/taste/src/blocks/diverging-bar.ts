@@ -1,14 +1,20 @@
+import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, type Series, series, text } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
+import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const block = "diverging-bar"
 const half = 1 / 2
 const forms = ["regular", "compact"] as const
+const minimumWidth = {
+  regular: "{sizing.divergingBar.minimum.regular.w}",
+  compact: "{sizing.divergingBar.minimum.compact.w}",
+} as const
+const namesWidth = "{layout.region.divergingBar.names.w}"
 const orders = ["positive", "negative", "given"] as const
 const rounding = "Figures may not sum to 100% due to rounding."
 const neutralStep = rampSteps[Math.floor(rampSteps.length / 2)]!
@@ -74,11 +80,11 @@ export const divergingBar = defineBlock({
   need: "prove",
   purpose: "Show survey answers on one scale, from disagree to agree.",
   guidance:
-    'Give the answers in scale order, most negative first, with as many negative answers as positive and at most five in all; name a neutral or "Don\'t know" answer in neutral to draw it grey, set apart at the right. Each row gives one share in percent per answer. Rows sort by their positive share unless order is "given"; name a row that totals the others in total to draw it first, set apart. Two rows of one question read better as a composition bar.',
+    'Give the answers in scale order, most negative first, with as many negative answers as positive and at most five in all; name a neutral or "Don\'t know" answer in neutral to draw it grey in its scale position. Each row gives one share in percent per answer. Rows sort by their positive share unless order is "given"; name a row that totals the others in total to draw it first, set apart. Two rows of one question read better as a composition bar.',
   layout: "plot",
   minimum: {
-    regular: { w: "{sizing.divergingBar.minimum.regular.w}" },
-    compact: { w: "{sizing.divergingBar.minimum.compact.w}" },
+    regular: { w: minimumWidth.regular },
+    compact: { w: minimumWidth.compact },
   },
   forms,
   props: {
@@ -92,7 +98,7 @@ export const divergingBar = defineBlock({
       { min: 2, max: 5 },
       "answers in scale order, most negative first; combine a longer scale into at most five groups",
     ),
-    neutral: text("Neither", 'the neutral or "Don\'t know" answer, drawn grey and set apart at the right, or ""'),
+    neutral: text("Neither", 'the neutral or "Don\'t know" answer, drawn grey at its scale position, or ""'),
     rows: series(
       [
         ["All staff", [6, 13, 21, 41, 19]],
@@ -122,14 +128,19 @@ export const divergingBar = defineBlock({
     const answerKeys = keysOf(answers)
     const rowKeys = keysOf(rows.map(([name]) => name))
     const digits = digitsOf(rows.flatMap(([, shares]) => shares))
-    const left = Math.max(...rows.map(([, shares]) => sumOf(shares, scale.negatives)))
-    const right = Math.max(...rows.map(([, shares]) => sumOf(shares, scale.positives)))
+    const neutralAt = scale.neutral
+    const centered = neutralAt !== undefined && neutralAt > 0 && neutralAt < answers.length - 1
+    const neutralShare = (shares: readonly number[]) => (neutralAt === undefined ? 0 : shares[neutralAt]!)
+    const neutralHalf = (shares: readonly number[]) => (centered ? neutralShare(shares) * half : 0)
+    const left = Math.max(...rows.map(([, shares]) => sumOf(shares, scale.negatives) + neutralHalf(shares)))
+    const right = Math.max(...rows.map(([, shares]) => sumOf(shares, scale.positives) + neutralHalf(shares)))
     const apart = (left + right) * kit.number("{layout.region.divergingBar.neutralGapShare}")
-    const neutralFrom = right + apart
-    const widest =
-      scale.neutral === undefined ? right : neutralFrom + Math.max(...rows.map(([, s]) => s[scale.neutral!]!))
+    const neutralMax = Math.max(...rows.map(([, shares]) => neutralShare(shares)))
+    const outside = neutralAt === undefined || centered ? 0 : apart + neutralMax
+    const smallest = neutralAt === 0 ? -left - outside : -left
+    const widest = neutralAt === answers.length - 1 ? right + outside : right
     const least =
-      (widest + left) *
+      (widest - smallest) *
       kit.number(
         form === "regular"
           ? "{layout.region.divergingBar.regular.labelRoomShare}"
@@ -137,11 +148,40 @@ export const divergingBar = defineBlock({
       )
     const spans = (shares: readonly number[]) => {
       const placed = new Map<number, readonly [number, number]>()
-      scale.negatives.toReversed().reduce((end, at) => (placed.set(at, [end - shares[at]!, end]), end - shares[at]!), 0)
-      scale.positives.reduce((start, at) => (placed.set(at, [start, start + shares[at]!]), start + shares[at]!), 0)
-      if (scale.neutral !== undefined) placed.set(scale.neutral, [neutralFrom, neutralFrom + shares[scale.neutral]!])
+      const offset = neutralHalf(shares)
+      scale.negatives
+        .toReversed()
+        .reduce((end, at) => (placed.set(at, [end - shares[at]!, end]), end - shares[at]!), -offset)
+      scale.positives.reduce((start, at) => (placed.set(at, [start, start + shares[at]!]), start + shares[at]!), offset)
+      if (neutralAt !== undefined) {
+        const from = centered ? -offset : neutralAt === 0 ? smallest : right + apart
+        placed.set(neutralAt, [from, from + neutralShare(shares)])
+      }
       return placed
     }
+    const entries = answers.map((words, at) => ({
+      part: "segment" as const,
+      words,
+      key: answerKeys[at]!,
+      label: `Answer: ${answerKeys[at]!}`,
+      props: { ramp: rampFill("diverging", scale.steps[at]!) },
+    }))
+    const first = spans(rows[0]![1])
+    const span = widest - smallest || 1
+    const plotW = kit.number(minimumWidth[form]) - kit.number(namesWidth)
+    const roomFor = (share: number) => (share * plotW) / span
+    const labelGap = kit.number("{gap.related}")
+    const { key, labels } = kit.legendNames(entries, [
+      answers.map((_, at): LegendAnchor => {
+        const [from, to] = first.get(at)!
+        return {
+          place: { plot: { x: (from + to) * half, y: -half } },
+          w: roomFor(to - from),
+          h: kit.number("{gap.group}") + kit.labelSize("M").h,
+          side: "above",
+        }
+      }),
+    ])
     const ends = new Set([scale.negatives[0], scale.positives[0], scale.neutral])
     const bars: readonly Child[] = rows.flatMap(([, shares], i) =>
       [...spans(shares)].flatMap(([at, [from, to]]) => {
@@ -149,6 +189,7 @@ export const divergingBar = defineBlock({
         if (value === 0) return []
         const place = `${answerKeys[at]!} in ${rowKeys[i]!}`
         const ramp = rampFill("diverging", scale.steps[at]!)
+        const words = shown(value, digits, suffix)
         return [
           kit.part(
             "segment",
@@ -160,14 +201,14 @@ export const divergingBar = defineBlock({
             },
             { plot: { x: [from, to], y: i } },
           ),
-          ...(value < least
+          ...(value < least || kit.labelSize(words).w + labelGap > roomFor(to - from)
             ? []
             : [
                 kit.part(
                   "value-label",
                   {
                     name: `Value: ${place}`,
-                    text: shown(value, digits, suffix),
+                    text: words,
                     side: "inside",
                     on: isStrong(ramp) ? "accent" : "page",
                   },
@@ -177,21 +218,11 @@ export const divergingBar = defineBlock({
         ]
       }),
     )
-    const running = [...scale.negatives, ...scale.positives, ...(scale.neutral === undefined ? [] : [scale.neutral])]
-    const key = swatchKey(
-      running.map((at) => ({
-        key: answerKeys[at]!,
-        words: answers[at]!,
-        name: `Answer: ${answerKeys[at]!}`,
-        swatch: { ramp: rampFill("diverging", scale.steps[at]!) },
-      })),
-      kit,
-    )
     const sums = rows.some(([, shares]) => shares.reduce((sum, each) => sum + each, 0) !== fixedFacts.percentPerWhole)
     return chartFrame(
       "Diverging bar chart",
       "{layout.region.body.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",
@@ -199,7 +230,7 @@ export const divergingBar = defineBlock({
           sizing: { w: "fill", h: "fill" },
           layout: {
             mode: "plot",
-            x: { kind: "linear", min: -left, max: widest > -left ? widest : 1 },
+            x: { kind: "linear", min: smallest, max: smallest + span },
             y: { kind: "band", count: rows.length, share: "{chart.divergingShare}", max: "{chart.barMax}" },
             padding: { t: 0, r: 0, b: 0, l: 0 },
           },
@@ -214,12 +245,13 @@ export const divergingBar = defineBlock({
                 size: "caption",
                 side: "left",
               },
-              { plot: { x: "start", y: i }, sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } },
+              { plot: { x: "start", y: i }, sizing: { w: "hug", h: "hug", maxW: namesWidth } },
             ),
           ),
+          kit.part("reference-line", { name: "Middle line", orientation: "vertical" }, { plot: { x: 0 } }),
           ...bars,
           ...(total === "" ? [] : [kit.part("gridline", { name: "Total rule" }, { plot: { y: half } })]),
-          kit.part("reference-line", { name: "Middle line", orientation: "vertical" }, { plot: { x: 0 } }),
+          ...labels,
         ],
       },
       kit,

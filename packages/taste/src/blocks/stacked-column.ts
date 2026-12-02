@@ -1,6 +1,17 @@
-import { BlockPropertyError, names, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, choice, names, series, text, keysOf } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
+import type { LegendAnchor } from "../parts/legend.js"
 import { shades } from "../parts/segment.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
+import {
+  chartFrame,
+  zeroAxis,
+  conciseValue,
+  plotLabelHeight,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -30,9 +41,10 @@ export const stackedColumn = defineBlock({
     focus: text("Cloud", "the part the title is about, drawn on the zero line in the accent"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
+    variant: choice(["absolute", "100%"], "absolute"),
   },
-  variants: [],
-  build: ({ source, title, subtitle, periods, parts: given, focus, suffix }, kit) => {
+  variants: ["absolute", "100%"],
+  build: ({ source, title, subtitle, periods, parts: given, focus, suffix, variant }, kit) => {
     if (
       given.some(
         ([, values]) => values.length !== periods.length || values.some((value) => value === null || value < 0),
@@ -55,15 +67,61 @@ export const stackedColumn = defineBlock({
     const partKeys = stack.map((each) => keyed[given.indexOf(each)]!)
     const periodKeys = keysOf(periods)
     const amounts = stack.map(([, values]) => values.map((value) => value!))
+    const totals = periods.map((_, i) => amounts.reduce((sum, values) => sum + values[i]!, 0))
+    const normalised = variant === "100%"
+    if (totals.some((total) => !Number.isFinite(total) || (normalised && total === 0)))
+      throw new BlockPropertyError(
+        "parts",
+        normalised
+          ? "Give each period a finite, positive total to calculate its shares."
+          : "Use a larger unit to keep period totals finite.",
+      )
     const below = (k: number, i: number) => amounts.slice(0, k).reduce((sum, values) => sum + values[i]!, 0)
-    const totals = periods.map((_, i) => below(stack.length, i))
-    const digits = digitsOf(amounts.flat())
-    const top = Math.max(...totals)
+    const height = (value: number, i: number) => (normalised ? value / totals[i]! : value)
+    const top = normalised ? 1 : Math.max(...totals)
     const last = periods.length - 1
+    const color = (name: string, k: number) => ({
+      emphasis: name === focus ? "emphasised" : "default",
+      shade: shades[k - 1] ?? "darkest",
+    })
+    const entries = stack
+      .map(([words], k) => ({
+        part: "segment" as const,
+        words,
+        label: `Part: ${partKeys[k]!}`,
+        props: color(words, k),
+      }))
+      .reverse()
+    const plotH = plotLabelHeight(kit)
+    const nameW = kit.number("{layout.region.barNames.w}")
+    const labelCentre = (k: number) => height(below(k, last) + amounts[k]![last]! * half, last)
+    const { key, labels } = normalised
+      ? kit.legendNames(
+          entries,
+          [last].map((i) =>
+            stack
+              .map(([name], k): LegendAnchor => ({
+                place: { plot: { x: "end", y: labelCentre(k) } },
+                text: name === focus ? `**${name}**` : name,
+                w: nameW,
+                h:
+                  amounts[k]![i] === 0
+                    ? 0
+                    : plotH *
+                      Math.min(
+                        k === 0 ? 1 : labelCentre(k) - labelCentre(k - 1),
+                        k === stack.length - 1 ? 1 : labelCentre(k + 1) - labelCentre(k),
+                      ),
+                side: "right",
+              }))
+              .reverse(),
+          ),
+        )
+      : { key: undefined, labels: [] }
     return chartFrame(
       "Stacked column chart",
       "{layout.region.stack.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",
@@ -83,7 +141,8 @@ export const stackedColumn = defineBlock({
               ...stack.flatMap(([name], k) => {
                 const value = amounts[k]![i]!
                 if (value === 0) return []
-                const from = below(k, i)
+                const from = height(below(k, i), i)
+                const to = height(below(k + 1, i), i)
                 const lit = name === focus
                 const place = `${partKeys[k]!} in ${key}`
                 return [
@@ -91,32 +150,33 @@ export const stackedColumn = defineBlock({
                     "segment",
                     {
                       name: `Segment: ${place}`,
-                      emphasis: lit ? "emphasised" : "default",
-                      shade: shades[k - 1] ?? "darkest",
+                      ...color(name, k),
                       on: k === 0 ? "zero" : "segment",
                     },
-                    { plot: { x: i, y: [from, from + value] } },
+                    { plot: { x: i, y: [from, to] } },
                   ),
-                  ...(value < top * labelledShare
+                  ...(to - from < top * labelledShare
                     ? []
                     : [
                         kit.part(
                           "value-label",
                           {
                             name: `Value: ${place}`,
-                            text: shown(value, digits, suffix),
+                            text: normalised
+                              ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, "%")
+                              : conciseValue(value, suffix),
                             side: "inside",
                             on: lit ? "accent" : "page",
                           },
-                          { plot: { x: i, y: from + value * half } },
+                          { plot: { x: i, y: (from + to) * half } },
                         ),
                       ]),
                 ]
               }),
               kit.part(
                 "value-label",
-                { name: `Total: ${key}`, text: shown(totals[i]!, digits, suffix), side: "above" },
-                { plot: { x: i, y: totals[i]! } },
+                { name: `Total: ${key}`, text: normalised ? "100%" : conciseValue(totals[i]!, suffix), side: "above" },
+                { plot: { x: i, y: height(totals[i]!, i) } },
               ),
               kit.part(
                 "label",
@@ -125,26 +185,27 @@ export const stackedColumn = defineBlock({
               ),
             ]
           }),
-          ...stack.map(([name], k) =>
-            kit.part(
-              "label",
-              {
-                name: `Part: ${partKeys[k]!}`,
-                text: name === focus ? `**${name}**` : name,
-                size: "caption",
-                side: "right",
-              },
-              { plot: { x: "end", y: below(k, last) + amounts[k]![last]! * half }, sizing: { w: "hug", h: "hug" } },
-            ),
-          ),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "horizontal" },
-            { plot: { y: 0, align: "top-center" } },
-          ),
+          ...(normalised
+            ? []
+            : stack.map(([name], k) =>
+                kit.part(
+                  "label",
+                  {
+                    name: `Part: ${partKeys[k]!}`,
+                    text: name === focus ? `**${name}**` : name,
+                    size: "caption",
+                    side: "right",
+                  },
+                  { plot: { x: "end", y: below(k, last) + amounts[k]![last]! * half }, sizing: { w: "hug", h: "hug" } },
+                ),
+              )),
+          zeroAxis(kit, "horizontal"),
+          ...labels,
         ],
       },
       kit,
+      normalised ? "Shares are rounded to the nearest percentage point." : "",
+      key,
     )
   },
 })

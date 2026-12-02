@@ -1,743 +1,887 @@
 {
   "block": "diverging-bar",
-  "definition": "sha256:5e7702a1d7583a17a9dc1647a52dd31ce6e0edff5e61c1132736369d94168f7d",
-  "checklist": "sha256:7267a8ffbb2654dce41d83475bd4404785a8ec7158d64f361e23f79eb8be659e",
+  "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+  "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Left to right: Strongly disagree, Disagree | middle line | Agree, Strongly agree, so negatives sit left and positives right of the line."
+        "evidence": "Disagree (red) left, Neither (grey) centred, Agree (blue) right: one ordered scale, negative left of the middle line."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "Dark red at far left fading to salmon at the line; pale blue at the line deepening to navy at the right end; red and blue are different hues."
+        "evidence": "One red group on the left and one blue group on the right, different hues; with a single segment per side there is no gradation to break."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "The Neither answer is a light grey bar set apart at the far right of every row, with its value, not dropped."
+        "evidence": "Neither shown in light grey, centred on the middle line (28%, 22%, 25%, 31%, 36%)."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "A thin vertical middle line runs through all rows, and the key names the red answers (disagree) and blue answers (agree) that sit either side."
+        "evidence": "Thin vertical middle line at x=1376 with header 'Neither' above it, 'Disagree' over the red side and 'Agree' over the blue."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five answer groups in the key: Strongly disagree, Disagree, Agree, Strongly agree, Neither."
+        "evidence": "Three answer groups only."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "All staff total sits at top with a rule under it; directorates run Digital to Customer service by rising disagree share, ending on the row the headline is about."
+        "evidence": "Age bands follow fixed order 16-29 to 70 and over; 'All adults' total row is bold, at the top, with a rule beneath."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key reads Strongly disagree, Disagree, Agree, Strongly agree, Neither, the same order as the bar segments left to right."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Percent labels sit inside the segments; there are no outside bar-end labels, so the rule does not apply."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns in this chart, rule does not apply."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks in this chart, rule does not apply."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart here, rule does not apply."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive shares (6%, 13%, 41% and so on); no negative numbers appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Every label is a whole percent of at most two digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark red and navy and dark text on salmon, light blue and grey all measure about 6:1 or more."
+        "evidence": "Headers read Disagree, Neither, Agree left to right, the same order as the bar segments."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels All staff, Digital, Finance, Planning, Housing, Customer service sit beside their own bars; the subtitle says by directorate."
+        "evidence": "Row labels name the age groups; column headers name the answers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row names are plain words and match the subtitle's 'directorate' and 'staff'; key uses the survey's own agree wording."
+        "evidence": "Disagree/Agree match subtitle's 'Agreement that children will have a better future'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All category labels and the key text are set horizontally."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category, Customer service, is short and shown in full; nothing is truncated."
+        "answer": "n/a",
+        "evidence": "Row names are short (16-29, 70 and over)."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels are right-aligned and all end at the same edge, about x=292, next to the bars."
+        "evidence": "Row labels right-aligned, all ending at x about 236."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Row labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear in the labels."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate row labels on white are about 14:1."
+        "evidence": "Near-black labels on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "All percentages are inside segments; there are no outside bar labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All values positive shares."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; labels are two-digit percentages anyway."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark red (#a31f14-like) and dark blue, dark text on light grey, all above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title sits above the chart: 'Customer service staff are the least likely to recommend the council as an employer'."
+        "evidence": "Bold title at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the finding, and the Customer service row does show the widest red and the shortest blue."
+        "evidence": "Disagree is 65% and 64% for 16-29 and 30-49 vs 57% and 52% for older groups, supporting the headline."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "It opens with the subject and result: 'Customer service staff are the least likely...'."
+        "evidence": "Opens with who and the finding: 'Adults under 50 were more pessimistic'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (recommend the council as a place to work, % of staff), the year (2026) and the grouping (directorate)."
+        "evidence": "Subtitle names the measure (agreement), Great Britain and 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on white is about 14:1 and the grey-blue subtitle on white is about 6.4:1."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the bars at y about 889."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white, about 7:1."
       }
     },
     "consulting": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Strongly disagree and Disagree run left of the middle line, Agree and Strongly agree run right, in scale order."
+        "evidence": "Disagree left, Neither centred, Agree right."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "Deep crimson at far left to pink at the line; periwinkle at the line to strong royal blue at the right end; red and blue hues differ."
+        "evidence": "Crimson left, royal blue right: different hues, one tone per side."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "Neither is a pale grey bar at the far right of each row, separate from the red and blue."
+        "evidence": "Neither in grey centred on the middle line."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "A vertical line marks the middle and the key shows red for the disagree answers and blue for the agree ones."
+        "evidence": "Vertical middle line at x=1376 labelled 'Neither', with Disagree and Agree headers over each side."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five groups in the key, four answers and Neither."
+        "evidence": "Three groups."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "All staff total is on top with a divider; the rest run from the least to the most disagree, ending on Customer service."
+        "evidence": "Fixed age order; bold 'All adults' total set apart at top with a rule."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key order Strongly disagree, Disagree, Agree, Strongly agree, Neither matches the left-to-right bar order."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Labels are inside the segments, no outside labels, so this does not apply."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns in this chart."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks in this chart."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart in this slide."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Only positive percentages appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All labels are whole percents of one or two digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on crimson and royal blue and dark navy on pink, periwinkle and grey all measure above 7:1."
+        "evidence": "Headers Disagree, Neither, Agree match segment order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each directorate name is placed beside its own bar, with All staff in bold for the total."
+        "evidence": "Age-band row labels and answer headers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row names are plain and consistent with the subtitle's 'by directorate'."
+        "evidence": "Disagree/Agree match subtitle's 'Agreement'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Row labels and key text are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name; Customer service fits in full."
+        "answer": "n/a",
+        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels share a right edge at about x=292."
+        "evidence": "Row labels share right edge x about 236."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations used."
+        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy labels on white, about 17:1."
+        "evidence": "Near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percentages are inside segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on crimson and on #1a3fc0-like blue, dark on light grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline with a grey subtitle sits at the top of the chart."
+        "evidence": "Bold navy title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Customer service staff are the least likely to recommend...' matches the widest red and shortest blue bars in the bottom row."
+        "evidence": "Under-50s disagree 65% and 64% vs 57% and 52% older."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Subject and finding come first in the title."
+        "evidence": "Leads with the group and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the survey statement, staff survey 2026, % of staff by directorate."
+        "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, does not apply."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title on white about 17:1; grey subtitle on white about 5.8:1."
+        "evidence": "Navy title, grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white, about 5.7:1."
       }
     },
     "editorial": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Strongly disagree and Disagree sit left of the line, Agree and Strongly agree right of it, in order."
+        "evidence": "Disagree left, Neither centred, Agree right."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "Dark rust to light terracotta toward the line on the left; light steel blue to deep teal-navy outward on the right; brown and blue are different hues."
+        "evidence": "Rust left, teal-blue right: different hues, one tone per side."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "Neither is a light grey bar set apart at the right end of each row."
+        "evidence": "Neither in warm grey centred on the line."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "A vertical middle line is drawn and the key colours show brown for disagree and blue for agree on either side."
+        "evidence": "Middle line at x=1377 labelled 'Neither' with Disagree and Agree headers either side."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five groups in the key."
+        "evidence": "Three groups."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "All staff total on top set off by a rule; directorates then rise in disagree share down to Customer service."
+        "evidence": "Fixed age order, bold 'All adults' total at top with rule beneath."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key runs Strongly disagree, Disagree, Agree, Strongly agree, Neither, same as the bars left to right."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Labels are inside the segments, no outside labels, rule does not apply."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No column chart here."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks here."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart here."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are whole percents of at most two digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Cream on rust and deep teal, dark brown on terracotta, steel blue and grey all measure about 6.9:1 or more."
+        "evidence": "Headers Disagree, Neither, Agree match segment order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Directorate names sit next to their rows, with the total in bold."
+        "evidence": "Row labels and answer headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain row names match the subtitle's directorate wording."
+        "evidence": "Disagree/Agree match subtitle's 'Agreement'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Customer service is short enough to show in full."
+        "answer": "n/a",
+        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels all end at about x=304, a shared right edge."
+        "evidence": "Row labels share right edge x about 243."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations present."
+        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on cream, about 15:1."
+        "evidence": "Near-black on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percentages inside segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark rust (#7f3a1f-like) and deep teal, dark on warm grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline and subtitle at the top."
+        "evidence": "Bold black title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline says Customer service staff are least likely to recommend, and that row has the biggest disagree bars and smallest agree."
+        "evidence": "Disagree 65% and 64% for under-50s vs 57% and 52% older."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "It leads with who and the result."
+        "evidence": "Leads with group and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure, year 2026 and the directorate breakdown."
+        "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on cream about 15:1; brown-grey subtitle about 6:1."
+        "evidence": "Black title, warm grey subtitle on cream."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream, about 5.5:1."
       }
     },
     "midnight": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Strongly disagree and Disagree left of the middle line, Agree and Strongly agree right, in order."
+        "evidence": "Disagree left, Neither centred, Agree right."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "On the dark background the extremes are the bright ones (coral red far left, bright blue far right) and the answers by the line are muted dark red and dark blue; red and blue differ."
+        "evidence": "Coral red left, periwinkle blue right: different hues, one tone per side."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "Neither is a dark slate grey bar at the far right of each row, labelled."
+        "evidence": "Neither in slate grey centred on the line."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "A thin vertical middle line is drawn and the key shows red for disagree and blue for agree sides."
+        "evidence": "Middle line at x=1378 labelled 'Neither', Disagree and Agree headers over each side."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five key entries only."
+        "evidence": "Three groups."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "Total row All staff on top with a divider; directorates sorted by rising disagree, Customer service last."
+        "evidence": "Fixed age order, bold 'All adults' total on top with rule."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key order Strongly disagree, Disagree, Agree, Strongly agree, Neither matches the bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All labels are inside the segments, no outside labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns in this chart."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks in this chart."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart in this slide."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values shown."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percents, two digits at most."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on coral and bright blue and near-white text on dark red, mid blue and slate all measure above 5.4:1."
+        "evidence": "Headers Disagree, Neither, Agree match segment order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Directorate names are beside their own rows, total in bold."
+        "evidence": "Row labels and answer headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain names consistent with the subtitle."
+        "evidence": "Disagree/Agree match subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; Customer service is whole."
+        "answer": "n/a",
+        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels share a right edge at about x=307."
+        "evidence": "Row labels share right edge x about 245."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels use a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-white labels on the navy-black background, about 16.7:1."
+        "evidence": "White labels on dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percentages inside segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on coral (about 5.3:1) and periwinkle, white on slate grey (about 8:1)."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white headline with a subtitle above the chart."
+        "evidence": "Bold white title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline names Customer service as least likely to recommend and its row shows the most disagree."
+        "evidence": "Disagree 65% and 64% for under-50s vs 57% and 52% older."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Subject and result open the title."
+        "evidence": "Leads with group and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states the survey statement, 2026 and % of staff by directorate."
+        "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title on dark navy about 16.7:1; grey-blue subtitle about 7.4:1."
+        "evidence": "White title, grey-blue subtitle on navy."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on navy, about 7:1."
       }
     },
     "neutral": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Disagree answers run left of the line and agree answers right, in scale order."
+        "evidence": "Disagree left, Neither centred, Agree right."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "Dark red outside to salmon at the line; periwinkle at the line to deep blue outside; two distinct hues."
+        "evidence": "Dark red left, cobalt blue right: different hues, one tone per side."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "Neither is a grey bar set apart at the right end of every row."
+        "evidence": "Neither in light grey centred on the line."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "Middle line is drawn through the rows; key colours tell red is disagree and blue is agree."
+        "evidence": "Middle line at x=1377 labelled 'Neither', with Disagree and Agree headers."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five groups in the key."
+        "evidence": "Three groups."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "All staff on top with a rule beneath it; the directorates then go from lowest to highest disagree, Customer service last."
+        "evidence": "Fixed age order, bold 'All adults' on top with rule beneath."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key order is the same as the left-to-right bar order."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Labels are inside segments, no outside labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percents with at most two digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark red and blue, dark text on salmon, periwinkle and grey, all about 7.5:1 or more."
+        "evidence": "Headers Disagree, Neither, Agree match segment order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names sit beside their bars."
+        "evidence": "Row labels and answer headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain names that match the subtitle's wording."
+        "evidence": "Disagree/Agree match subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; Customer service shown in full."
+        "answer": "n/a",
+        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels end on a common right edge at about x=304."
+        "evidence": "Row labels share right edge x about 243."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Sans serif labels."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations."
+        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on white, about 17.6:1."
+        "evidence": "Black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percentages inside segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark red and cobalt, dark on light grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title and subtitle appear above the key."
+        "evidence": "Bold black title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's finding on Customer service is visible in the bottom row."
+        "evidence": "Disagree 65% and 64% for under-50s vs 57% and 52% older."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with the subject and result."
+        "evidence": "Leads with group and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure, year 2026 and the directorate split."
+        "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on white about 17.6:1; grey subtitle about 6:1."
+        "evidence": "Black title, mid-grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey on white, about 5.7:1."
       }
     },
     "technical": {
       "diverging-one-ordered-scale": {
         "answer": "yes",
-        "evidence": "Strongly disagree and Disagree left of the line, Agree and Strongly agree right, in scale order."
+        "evidence": "Disagree left, Neither centred, Agree right."
       },
       "diverging-colour-ramp": {
         "answer": "yes",
-        "evidence": "Dark red to salmon toward the line on the left; greyish periwinkle to deep navy outward on the right; red versus blue hues."
+        "evidence": "Dark red left, navy right: different hues, one tone per side."
       },
       "diverging-neutral-shown": {
         "answer": "yes",
-        "evidence": "A light grey Neither bar is set apart at the far right of every row."
+        "evidence": "Neither in light grey centred on the line."
       },
       "diverging-middle-named": {
         "answer": "yes",
-        "evidence": "A visible vertical middle line, and the key shows red for disagree and blue for agree."
+        "evidence": "Middle line at x=1379 labelled 'Neither', with Disagree and Agree headers."
       },
       "diverging-answer-limit": {
         "answer": "yes",
-        "evidence": "Five answer groups listed in the key."
+        "evidence": "Three groups."
       },
       "diverging-row-order": {
         "answer": "yes",
-        "evidence": "Total row All staff is on top under a hairline rule; directorates follow in rising disagree share to Customer service."
+        "evidence": "Fixed age order, bold 'All adults' on top with rule beneath."
       },
       "diverging-key-order": {
         "answer": "yes",
-        "evidence": "Key reads Strongly disagree, Disagree, Agree, Strongly agree, Neither, matching the bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Labels are inside the bars; no outside labels exist."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers appear."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Whole percents of one or two digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark red and navy, dark navy on salmon, grey-blue and grey, all about 6.8:1 or more."
+        "evidence": "Headers Disagree, Neither, Agree match segment order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each directorate name is beside its bar row."
+        "evidence": "Row labels and answer headers clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain row names match the subtitle's directorate wording."
+        "evidence": "Disagree/Agree match subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Customer service is short and unshortened."
+        "answer": "n/a",
+        "evidence": "Short row names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row labels end together at about x=312."
+        "evidence": "Row labels share right edge x about 249."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels use a sans serif face."
+        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations present."
+        "evidence": "None."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on pale background, about 15.9:1."
+        "evidence": "Black on near-white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Percentages inside segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; two-digit percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark red and navy, dark on light grey."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline with subtitle above the chart."
+        "evidence": "Bold navy title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline says Customer service staff are least likely to recommend, and its row shows the widest disagree."
+        "evidence": "Disagree 65% and 64% for under-50s vs 57% and 52% older."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is 14 words."
+        "evidence": "9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Subject and finding come first."
+        "evidence": "Leads with group and finding."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the statement, staff survey 2026 and % of staff by directorate."
+        "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
+        "answer": "n/a",
+        "evidence": "Not a financial IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title on pale background about 15.9:1; slate subtitle about 7.2:1."
+        "evidence": "Navy title, slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at x=120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white, about 7:1."
       }
     }
   }
