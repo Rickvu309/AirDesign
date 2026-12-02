@@ -345,6 +345,16 @@ export const proveChartVariantSamples = {
     ],
     source: titanic,
   },
+  "bar/100%": {
+    title: "Most first-class passengers survived the Titanic sinking",
+    subtitle: "People aboard the Titanic by ticket class or crew status and survival outcome, April 1912",
+    categories: classes,
+    series: [
+      ["Survived", [203, 118, 178, 212]],
+      ["Died", [122, 167, 528, 673]],
+    ],
+    source: titanic,
+  },
   "column/grouped": {
     title: "Summer air travel rose in every month from 1959 to 1960",
     subtitle: "International airline passengers, June to August 1960, actual versus prior year, thousands",

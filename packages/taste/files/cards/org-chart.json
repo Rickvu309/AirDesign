@@ -2,7 +2,8 @@
   "name": "org-chart",
   "kind": "block",
   "layout": "graph",
-  "job": "Show people or units in a reporting tree. Use it to say who reports to whom, how many layers there are, and where a role sits; the current and proposed variants put two structures side by side.",
+  "variants": ["comparison"],
+  "job": "Show people or units in a reporting tree. Use the comparison variant to put the current and proposed reporting structures side by side.",
   "references": [
     {
       "title": "BCG for the Icelandic Ministry of Welfare, Iceland healthcare system: final report (extended version), New Ministry of Welfare formed 1st January 2011",

@@ -1,5 +1,7 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
+import { fixtureVariants, type Sample } from "./fixture-variants.js"
+import { orgChartComparisonSample } from "./org-chart-comparison-sample.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
 import { stateSamples, stateVariantSamples } from "./state-samples.js"
@@ -17,7 +19,7 @@ export const nearbyOfferings = {
   ],
 }
 
-const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+const samples: Readonly<Record<string, Sample>> = {
   "30-60-90": {
     title: "The new operations lead brings two-day delivery to three stores by day 90",
     windows: [
@@ -365,9 +367,10 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
 }
 
-const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+const variantSamples: Readonly<Record<string, Sample>> = {
   ...proveChartVariantSamples,
   ...stateVariantSamples,
+  "org-chart/comparison": orgChartComparisonSample,
   "kpi/row": {
     figures: [
       { value: "41%", label: "Nordics gross margin", reference: "+6 pts vs plan" },
@@ -431,18 +434,22 @@ export function defaultVariantOf(block: string): string | undefined {
 }
 
 export const variantsOf = (block: string): readonly string[] => {
-  const variants = definitions.get(block)?.variants ?? []
+  const variants = [...(definitions.get(block)?.variants ?? []), ...Object.keys(fixtureVariants[block] ?? {})]
   const namedDefault = namedDefaultSamples[block]
   return namedDefault === undefined || variants.includes(namedDefault) ? variants : [namedDefault, ...variants]
 }
 
-export function sampleOf(block: string, variant?: string): Readonly<Record<string, unknown>> {
+export function sampleOf(block: string, variant?: string): Sample {
   const sample = samples[block] ?? {}
   if (variant === undefined || variant === defaultVariantOf(block)) return sample
-  const property = variantPropertyOf(block, variant)
-  if (!variantsOf(block).includes(variant) || definitions.get(block)?.props[property] === undefined)
-    throw new Error(`${block}: no sample selector for variant ${variant}`)
-  return { ...sample, ...variantSamples[`${block}/${variant}`], [property]: variant }
+  if (variantsOf(block).includes(variant)) {
+    const fixture = fixtureVariants[block]?.[variant]
+    if (fixture !== undefined) return { ...sample, ...fixture }
+    const property = variantPropertyOf(block, variant)
+    if (definitions.get(block)?.props[property] !== undefined)
+      return { ...sample, ...variantSamples[`${block}/${variant}`], [property]: variant }
+  }
+  throw new Error(`${block}: no sample selector for variant ${variant}`)
 }
 
 export type Companion = {

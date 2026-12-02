@@ -29,7 +29,7 @@ export function posts(fallback: readonly Post[]): Property<readonly Post[]> {
   }
   const isList = (value: unknown): value is readonly Post[] => Array.isArray(value) && value.every(isPost)
   return {
-    type: "a list holding one post, the head; each post is { role, person?, vacant?, staff?, reports? }: role names the role or unit, person the person in it, vacant true for an empty post, staff true for an adviser drawn beside its manager, reports the posts under it",
+    type: "a list holding one head post, or two heads in current and proposed order for comparison. Each post is { role, person?, vacant?, staff?, reports? }: role names the role or unit, person the person in it, vacant true for an empty post, staff true for an adviser drawn beside its manager, reports the posts under it",
     default: fallback,
     accepts: (value): value is readonly Post[] =>
       isList(value) && value.length > 0 && bytesOf(JSON.stringify(value)) <= limits.valueBytes,

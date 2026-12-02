@@ -34,7 +34,7 @@
     },
     {
       "id": "list-item-numbering",
-      "variants": ["number"],
+      "variants": ["list/number", "takeaways/number"],
       "rule": "If items are sequential or ranked, does numbering show that order?",
       "when": "ordered",
       "source": {

@@ -1,6 +1,6 @@
-import { BlockPropertyError, filled, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, counts } from "../block-props.js"
 import { type Post, posts } from "../org-posts.js"
-import type { Child } from "../block-tree.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -110,15 +110,76 @@ function slot(kit: Kit, { post, rank }: Placed, keyOf: KeyOf): Child {
   }
 }
 
+function reportingTree(kit: Kit, head: Post, structure?: "Current" | "Proposed"): LayoutFrame {
+  const all = placed(head)
+  const keyed = keysOf(
+    all.map(({ post }) => (structure === undefined ? roleOf(post) : `${structure}: ${roleOf(post)}`)),
+    (at) => `Post ${String(at + 1)}`,
+    ["Organisation", "Reporting lines", "Source"],
+  )
+  const keys = new Map(all.map(({ post }, at) => [post, keyed[at]!]))
+  const keyOf = (post: Post) => keys.get(post)!
+  const slots = all.filter(({ post }) => post.staff !== true).map((each) => slot(kit, each, keyOf))
+  const lines = all.flatMap(({ post, manager }) =>
+    manager === undefined
+      ? []
+      : [
+          kit.part("branch", {
+            name: `${keyOf(manager)} to ${keyOf(post)}`,
+            from: keyOf(manager),
+            to: keyOf(post),
+            direction: post.staff === true ? "right" : "down",
+          }),
+        ],
+  )
+  return {
+    type: "frame",
+    name: structure === undefined ? "Reporting lines" : `${structure} reporting lines`,
+    props: {
+      sizing: { w: "hug", h: "hug" },
+      layout: {
+        mode: "graph",
+        direction: "down",
+        arrange: "tree",
+        rankGap: "{space.600}",
+        gap: "{gap.group}",
+        padding: flat,
+      },
+    },
+    children: [...slots, ...lines],
+  }
+}
+
+function structurePanel(kit: Kit, head: Post, structure: "Current" | "Proposed"): LayoutFrame {
+  const heading = `${structure} structure`
+  return {
+    type: "frame",
+    name: `${structure} tree`,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "column", gap: "{space.500}", padding: flat, align: "top-center" },
+    },
+    children: [
+      kit.part(
+        "header",
+        { name: heading, text: heading, size: "smaller", align: "center" },
+        { sizing: { w: "fill", h: "hug" } },
+      ),
+      reportingTree(kit, head, structure),
+    ],
+  }
+}
+
 export const orgChart = defineBlock({
   name: "org-chart",
   need: "explain",
   purpose: "Show who reports to whom in a reporting tree.",
   guidance:
-    "Give one head post and nest each post's reports under it, up to five ranks and thirty posts. Name a person in every post of a rank or in none. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",
+    "Give one head post, or select comparison and give two heads in current, then proposed order. Nest reports under each head, up to five ranks and thirty posts per tree. Name a person in every post of a rank or in none. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",
   layout: "graph",
   minimum: { w: "{sizing.orgChart.minimum.w}" },
   props: {
+    variant: choice(["single", "comparison"], "single"),
     organisation: filled("Halden Foods finance function", "the organisation the chart shows, on one line"),
     date: filled("from 1 January 2027", "when the structure applies, on one line, such as from 1 January 2027"),
     source: filled(
@@ -152,35 +213,29 @@ export const orgChart = defineBlock({
       },
     ]),
   },
-  variants: [],
+  variants: ["comparison"],
   advice:
     'Collapse repeated peers into one post that states the count, such as "+4 regional managers", or show the top ranks here and expand a branch on its own slide.',
-  build: ({ organisation, date, source, posts: heads }, kit) => {
-    if (heads.length > 1)
+  build: ({ organisation, date, source, posts: heads, variant }, kit) => {
+    const [head, proposed] = heads
+    if (variant === "comparison" && heads.length !== 2)
+      refuse("give two heads, one for the current structure and one for the proposed structure, in that order")
+    if (variant === "single" && heads.length > 1)
       refuse(
         `${heads.map(roleOf).join(" and ")} both head the chart: add the post they report to, or draw one chart for each`,
       )
-    const all = placed(heads[0]!)
-    const keyed = keysOf(
-      all.map(({ post }) => roleOf(post)),
-      (at) => `Post ${String(at + 1)}`,
-      ["Organisation", "Reporting lines", "Source"],
-    )
-    const keys = new Map(all.map(({ post }, at) => [roleOf(post), keyed[at]!]))
-    const keyOf = (post: Post) => keys.get(roleOf(post))!
-    const slots = all.filter(({ post }) => post.staff !== true).map((each) => slot(kit, each, keyOf))
-    const lines = all.flatMap(({ post, manager }) =>
-      manager === undefined
-        ? []
-        : [
-            kit.part("branch", {
-              name: `${keyOf(manager)} to ${keyOf(post)}`,
-              from: keyOf(manager),
-              to: keyOf(post),
-              direction: post.staff === true ? "right" : "down",
-            }),
-          ],
-    )
+    const trees: LayoutFrame =
+      proposed === undefined
+        ? reportingTree(kit, head!)
+        : {
+            type: "frame",
+            name: "Structure comparison",
+            props: {
+              sizing: { w: "fill", h: "hug" },
+              layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
+            },
+            children: [structurePanel(kit, head!, "Current"), structurePanel(kit, proposed, "Proposed")],
+          }
     return {
       type: "frame",
       name: "Org chart",
@@ -195,22 +250,7 @@ export const orgChart = defineBlock({
           { name: "Organisation", text: `${organisation.trim()}, ${date.trim()}`, size: "small" },
           { sizing: { w: "fill", h: "hug" } },
         ),
-        {
-          type: "frame",
-          name: "Reporting lines",
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: {
-              mode: "graph",
-              direction: "down",
-              arrange: "tree",
-              rankGap: "{space.600}",
-              gap: "{gap.group}",
-              padding: flat,
-            },
-          },
-          children: [...slots, ...lines],
-        },
+        trees,
         kit.part(
           "source-line",
           { text: source.trim().replace(/^source:\s*/i, "") },
