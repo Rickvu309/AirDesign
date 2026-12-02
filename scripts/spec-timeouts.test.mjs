@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
@@ -9,6 +10,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 
 const withTempRepo = (files, run) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-spec-timeouts-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
   try {
     for (const [relative, content] of Object.entries(files)) {
       const full = path.join(root, relative)

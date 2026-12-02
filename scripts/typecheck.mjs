@@ -1,25 +1,20 @@
 import { spawnSync } from "node:child_process"
-import { existsSync, readdirSync, statSync } from "node:fs"
+import { existsSync, statSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript-api"
-import { comparePaths, referenceFolders, workspaceRoot } from "./reference-order.mjs"
+import { referenceFolders, workspaceRoot } from "./reference-order.mjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const typescriptFile = /\.(?:ts|tsx|mts|cts)$/
 export const projectConfig = /(?:^|\/)tsconfig[^/]*\.json$/
 
 export const typecheckProjects = (root) => [
   ".",
-  ...referenceFolders
-    .flatMap((folder) => {
-      const parent = path.join(root, folder)
-      if (!existsSync(parent)) return []
-      return readdirSync(parent, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory())
-        .map((entry) => `./${folder}/${entry.name}`)
-    })
-    .filter((project) => existsSync(path.join(root, project, "tsconfig.json")))
-    .sort(comparePaths),
+  ...worktreeFiles(
+    root,
+    referenceFolders.map((folder) => `:(glob)${folder}/*/tsconfig.json`),
+  ).map((file) => `./${path.posix.dirname(file)}`),
 ]
 
 const parseHost = { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} }
@@ -59,14 +54,9 @@ export const leftOut = (root, tracked) => {
   ]
 }
 
-export const trackedFiles = (root) =>
-  spawnSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 64 * 2 ** 20 })
-    .stdout.split("\0")
-    .filter((file) => file !== "")
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = workspaceRoot(path.dirname(fileURLToPath(import.meta.url)))
-  const missed = leftOut(root, trackedFiles(root))
+  const missed = leftOut(root, worktreeFiles(root))
   if (missed.length > 0) {
     console.error(
       `${missed.join("\n")}\nGive it a tsconfig.json under apps/ or packages/, or add it to the include of the root tsconfig.json.`,

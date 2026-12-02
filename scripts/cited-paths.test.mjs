@@ -93,6 +93,7 @@ same(
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "cited-paths-"))
 try {
+  execFileSync("git", ["init", "-q"], { cwd: folder })
   fs.mkdirSync(path.join(folder, "specs", "turn"), { recursive: true })
   fs.writeFileSync(
     path.join(folder, "specs", "turn", "covers.json"),

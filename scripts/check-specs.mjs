@@ -4,6 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const tlaHash = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
 
@@ -248,13 +249,11 @@ export const chosenTopics = (list, names) => {
 export const dumpSpec = (directory, java, jar, spec, config) => cachedDump(directory, java, jar, spec, config)
 
 export const topics = (root) => {
-  const directory = path.join(root, "specs")
-  if (!fs.existsSync(directory)) return []
+  const filesByTopic = Map.groupBy(worktreeFiles(root, [":(glob)specs/*/*"]), (file) => file.split("/")[1])
   const found = []
-  for (const name of fs.readdirSync(directory)) {
-    const topic = path.join(directory, name)
-    if (!fs.statSync(topic).isDirectory()) continue
-    const files = fs.readdirSync(topic)
+  for (const [name, paths] of filesByTopic) {
+    const topic = path.join(root, "specs", name)
+    const files = paths.map((file) => path.basename(file))
     const spec = files.find((file) => file.endsWith(".tla"))
     if (!spec) continue
     const module = spec.slice(0, -".tla".length)

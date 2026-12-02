@@ -184,10 +184,13 @@ describe("readFacts", () => {
     const testFixtures = path.join(repo, "tests")
     mkdirSync(path.join(testFixtures, "browser"), { recursive: true })
     for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
-    copyFileSync(
-      new URL("../../../../scripts/spec-replays.mjs", import.meta.url),
-      path.join(repo, "scripts/spec-replays.mjs"),
-    )
+    for (const name of ["git-files", "spec-replays"]) {
+      const file = `scripts/${name}.mjs`
+      copyFileSync(new URL(`../../../../${file}`, import.meta.url), path.join(repo, file))
+    }
+    writeFileSync(path.join(repo, ".gitignore"), "/scripts/generated.test.mjs\n")
+    writeFileSync(path.join(repo, "scripts/generated.test.mjs"), 'import { changed } from "./changed.mjs"')
+    writeFileSync(path.join(repo, "scripts/source.test.mjs"), 'import { changed } from "./changed.mjs"')
     writeFileSync(
       path.join(repo, "scripts/test-reads.mjs"),
       'export const testReads = () => { throw new Error("already scanned") }',
@@ -198,6 +201,13 @@ describe("readFacts", () => {
     const reads = { "scripts/rule-table.test.mjs": ["AGENTS.md"] }
     const facts = await readFacts(repo, "HEAD", { reads })
     expect(facts.reads).toBe(reads)
+    expect(facts.scripts).toHaveProperty(["scripts/source.test.mjs"], ["scripts/changed.mjs"])
+    expect(facts.scripts).not.toHaveProperty(["scripts/generated.test.mjs"])
+    git("add", "-f", "scripts/generated.test.mjs")
+    expect((await readFacts(repo, "HEAD", { reads })).scripts).toHaveProperty(
+      ["scripts/generated.test.mjs"],
+      ["scripts/changed.mjs"],
+    )
   })
 })
 

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
@@ -9,6 +10,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 
 const withTempRepo = (files) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-hook-heavy-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
   for (const [relative, content] of Object.entries(files)) {
     const full = path.join(root, relative)
     fs.mkdirSync(path.dirname(full), { recursive: true })

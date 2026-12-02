@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const ceilingFile = "scripts/doom-never-knows.json"
 
@@ -104,10 +105,8 @@ export function offences(file, source) {
 
 export function doomOffences(root) {
   const src = path.join(root, "packages/doom/src")
-  const files = fs
-    .readdirSync(src, { recursive: true })
-    .map((file) => String(file).replaceAll("\\", "/"))
-    .toSorted()
+  const folder = "packages/doom/src"
+  const files = worktreeFiles(root, [folder]).map((file) => file.slice(folder.length + 1))
   const found = files
     .filter((file) => /\.json$/.test(file) && !supportFiles.test(file))
     .map((file) => ({ file, line: 1, kind: "taste", what: "a data file of design values" }))

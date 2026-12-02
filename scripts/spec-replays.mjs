@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const unreplayed = {
   turn: "no Doom code holds a turn: nothing closes an element to agent writes until the turn ends",
@@ -8,27 +9,15 @@ export const unreplayed = {
 
 const testFolders = ["tests", "apps", "packages"]
 
-const testFiles = (folder) => {
-  if (!fs.existsSync(folder)) return []
-  const found = []
-  for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === "dist") continue
-    const full = path.join(folder, entry.name)
-    if (entry.isDirectory()) found.push(...testFiles(full))
-    else if (/\.test\.(ts|tsx|mjs)$/.test(entry.name)) found.push(full)
-  }
-  return found
-}
-
 export const replays = (root, reasons = unreplayed) => {
-  const specs = path.join(root, "specs")
-  const names = fs
-    .readdirSync(specs, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort()
-  const files = testFolders.flatMap((folder) => testFiles(path.join(root, folder)))
-  const texts = files.map((file) => ({ file: path.relative(root, file), text: fs.readFileSync(file, "utf8") }))
+  const names = [
+    ...new Set(worktreeFiles(root, ["specs"]).flatMap((file) => file.match(/^specs\/([^/]+)\//)?.[1] ?? [])),
+  ]
+  const files = worktreeFiles(root, testFolders).filter(
+    (file) =>
+      /\.test\.(ts|tsx|mjs)$/.test(file) && !file.split("/").some((part) => part === "node_modules" || part === "dist"),
+  )
+  const texts = files.map((file) => ({ file, text: fs.readFileSync(path.join(root, file), "utf8") }))
   return names.map((name) => {
     const by = texts
       .filter(({ text }) => text.includes(`specGraph("${name}"`) || text.includes(`topic.name === "${name}"`))

@@ -1,9 +1,10 @@
 import { spawnSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { browserModuleSystemFaults, describeFault } from "./browser-module-systems.mjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 const root = path.resolve(process.argv[2] ?? ".")
 const temporary = mkdtempSync(path.join(os.tmpdir(), "browser-imports-config-"))
@@ -11,17 +12,19 @@ const config = path.join(temporary, "tsconfig.json")
 const compiler = fileURLToPath(new URL("../node_modules/typescript/bin/tsc", import.meta.url))
 const importErrors = new Set([1192, 2305, 2306, 2307, 2459, 2498, 2613, 2614, 2724])
 try {
-  for (const folder of ["apps", "packages"]) {
-    const parent = path.join(root, folder)
-    if (!existsSync(parent)) continue
-    for (const entry of readdirSync(parent, { withFileTypes: true })) {
-      const source = path.join(parent, entry.name, "src")
-      if (!entry.isDirectory() || !existsSync(source)) continue
-      const target = path.join(temporary, folder, entry.name)
-      mkdirSync(target, { recursive: true })
-      symlinkSync(source, path.join(target, "dist"), "dir")
-    }
+  const sourceFolders = new Set(
+    worktreeFiles(root, ["apps", "packages"]).flatMap(
+      (file) => file.match(/^(?:apps|packages)\/[^/]+\/src(?=\/)/)?.[0] ?? [],
+    ),
+  )
+  for (const source of sourceFolders) {
+    const target = path.join(temporary, path.dirname(source))
+    mkdirSync(target, { recursive: true })
+    symlinkSync(path.join(root, source), path.join(target, "dist"), "dir")
   }
+  const files = worktreeFiles(root, ["tests/browser", ".agents/skills/verify-airdesign"])
+    .filter((file) => /\.(?:[cm]?[jt]s|[jt]sx)$/.test(file))
+    .map((file) => path.join(root, file))
   writeFileSync(
     config,
     JSON.stringify({
@@ -38,7 +41,7 @@ try {
         jsx: "react-jsx",
         paths: { "@airdesign/*": [path.join(root, "packages/*/src/index.ts")] },
       },
-      include: ["tests/browser/**/*", ".agents/skills/verify-airdesign/**/*"].map((folder) => path.join(root, folder)),
+      files,
     }),
   )
   const checked = spawnSync(process.execPath, [compiler, "--project", config, "--pretty", "false"], {

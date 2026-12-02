@@ -81,6 +81,7 @@ if (resting.product !== 2000 || resting.over) {
 }
 
 const plugin = sample()
+track(plugin)
 const rules = "tooling/oxlint-plugin-airdesign/rules"
 write(plugin, `${rules}/no-comments.js`, "export default {}\n")
 write(plugin, "tooling/oxlint-plugin-airdesign/index.js", 'import rule from "./rules/no-comments.js"\n')

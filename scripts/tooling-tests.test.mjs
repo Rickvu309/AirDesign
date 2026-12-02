@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -10,6 +11,7 @@ const same = (name, actual, expected) => {
 }
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-tooling-tests-"))
+execFileSync("git", ["init", "-q"], { cwd: root })
 try {
   fs.mkdirSync(path.join(root, "scripts"))
   for (const name of ["zeta.test.mjs", "alpha.test.mjs", "alpha.mjs", "beta.test.ts"]) {

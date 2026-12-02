@@ -24,3 +24,4 @@ minimumReleaseAgeExclude:
 
 patchedDependencies:
   harfbuzzjs@1.6.4: patches/harfbuzzjs@1.6.4.patch
+  ts-packwerk@0.1.5: patches/ts-packwerk@0.1.5.patch

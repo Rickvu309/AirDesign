@@ -1,0 +1,38 @@
+import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { worktreeFiles } from "./git-files.mjs"
+
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "git-files-"))
+try {
+  const git = (...args) => execFileSync("git", args, { cwd: root })
+  const put = (file, contents = "source") => fs.writeFileSync(path.join(root, file), contents)
+  git("init", "-q")
+  git("config", "core.excludesFile", path.join(root, "global-ignore"))
+  put("global-ignore", "*.global\n")
+  fs.appendFileSync(path.join(root, ".git/info/exclude"), "*.local\n")
+  fs.mkdirSync(path.join(root, "app"))
+  put("app/.gitignore", "*.generated\n")
+  put("app/output.generated")
+  put("app/output.local")
+  put("app/output.global")
+  put("app/kept.generated")
+  put("app/removed.ts")
+  put("app/space and\nnewline.ts")
+  put("app/new.ts")
+  git("add", "-f", "--", "app/kept.generated")
+  git("add", "--", "app/removed.ts", "app/space and\nnewline.ts")
+  fs.rmSync(path.join(root, "app/removed.ts"))
+  put("app/kept.generated", "unstaged change")
+  assert.deepEqual(worktreeFiles(root, ["app"]), [
+    "app/.gitignore",
+    "app/kept.generated",
+    "app/new.ts",
+    "app/space and\nnewline.ts",
+  ])
+  assert.deepEqual(worktreeFiles(root, [":(glob)app/*.ts"]), ["app/new.ts", "app/space and\nnewline.ts"])
+} finally {
+  fs.rmSync(root, { recursive: true, force: true })
+}

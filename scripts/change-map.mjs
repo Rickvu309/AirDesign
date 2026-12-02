@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -7,6 +6,7 @@ import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "
 import { readersOf, testReads } from "./test-reads.mjs"
 import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { worktreeFiles } from "./git-files.mjs"
 
 export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]
 
@@ -206,7 +206,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
   }
 }
 
-const workspaceDirs = (root) => {
+const workspaceDirs = (root, files) => {
   const patterns = []
   let inPackages = false
   for (const line of fs.readFileSync(path.join(root, "pnpm-workspace.yaml"), "utf8").split("\n")) {
@@ -214,25 +214,22 @@ const workspaceDirs = (root) => {
     const entry = inPackages && line.match(/^\s+-\s+["']?([^"'\s]+)/)
     if (entry) patterns.push(entry[1])
   }
-  return patterns.flatMap((pattern) =>
-    pattern.endsWith("/*")
-      ? fs.readdirSync(path.join(root, pattern.slice(0, -2))).map((name) => `${pattern.slice(0, -2)}/${name}`)
-      : [pattern],
-  )
+  return files
+    .filter((file) => file.endsWith("/package.json"))
+    .map((file) => path.posix.dirname(file))
+    .filter((dir) => patterns.some((pattern) => path.posix.matchesGlob(dir, pattern)))
 }
 
-const readPackages = (root) =>
-  workspaceDirs(root)
-    .filter((dir) => fs.existsSync(path.join(root, dir, "package.json")))
-    .map((dir) => {
-      const manifest = JSON.parse(fs.readFileSync(path.join(root, dir, "package.json"), "utf8"))
-      const deps = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies }
-      return {
-        name: manifest.name,
-        dir,
-        deps: Object.keys(deps).filter((dep) => String(deps[dep]).startsWith("workspace:")),
-      }
-    })
+const readPackages = (root, files) =>
+  workspaceDirs(root, files).map((dir) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, dir, "package.json"), "utf8"))
+    const deps = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies }
+    return {
+      name: manifest.name,
+      dir,
+      deps: Object.keys(deps).filter((dep) => String(deps[dep]).startsWith("workspace:")),
+    }
+  })
 
 const rootConfig = /^[^/]+\.(ts|mts|mjs)$/
 const quotedPath = /["'`]((?:\.{1,2}\/)*[\w@.-]+(?:\/[\w@.-]+)*\/?)["'`]/g
@@ -323,10 +320,8 @@ const readImports = (root, files, packages) => {
 }
 
 export const readChangeGraph = (root) => {
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
-    .split("\n")
-    .filter((file) => file && fs.existsSync(path.join(root, file)))
-  const packages = readPackages(root)
+  const files = worktreeFiles(root)
+  const packages = readPackages(root, files)
   const browserSpecs = files.filter(browserSpec)
   return {
     browserSpecs,

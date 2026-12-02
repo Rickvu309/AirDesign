@@ -6,19 +6,12 @@ import { changesFrom, unitShardVariable } from "./check-steps.mjs"
 import { knowsMain } from "./checked.mjs"
 import { titleLimit } from "./title.mjs"
 import { readRun } from "./vitest-metrics.mjs"
-
-const browserSpecs = (root) => {
-  const tests = path.join(root, "tests")
-  if (!fs.existsSync(tests)) return []
-  return fs
-    .readdirSync(tests, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".spec.ts"))
-    .map((entry) => path.join(entry.parentPath, entry.name))
-}
+import { worktreeFiles } from "./git-files.mjs"
 
 export const browserFaults = (root) =>
-  browserSpecs(root).reduce(
-    (sum, file) => sum + (fs.readFileSync(file, "utf8").match(/\btest\.(fail|fixme|skip)\(/g) ?? []).length,
+  worktreeFiles(root, [":(glob)tests/**/*.spec.ts"]).reduce(
+    (sum, file) =>
+      sum + (fs.readFileSync(path.join(root, file), "utf8").match(/\btest\.(fail|fixme|skip)\(/g) ?? []).length,
     0,
   )
 

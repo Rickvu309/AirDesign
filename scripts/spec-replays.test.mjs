@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -5,7 +6,11 @@ import { replays } from "./spec-replays.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-replays-"))
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }))
-for (const name of ["kept", "named", "bare"]) fs.mkdirSync(path.join(root, "specs", name), { recursive: true })
+execFileSync("git", ["init", "-q"], { cwd: root })
+for (const name of ["kept", "named", "bare"]) {
+  fs.mkdirSync(path.join(root, "specs", name), { recursive: true })
+  fs.writeFileSync(path.join(root, "specs", name, "Model.tla"), "")
+}
 fs.mkdirSync(path.join(root, "tests"))
 fs.mkdirSync(path.join(root, "apps", "api", "src"), { recursive: true })
 fs.writeFileSync(path.join(root, "tests", "spec-replay.test.ts"), 'if (topic.name === "kept") replayKept()\n')
