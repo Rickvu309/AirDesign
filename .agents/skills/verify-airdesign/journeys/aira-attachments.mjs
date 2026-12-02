@@ -52,6 +52,7 @@ export default async function drive(kit) {
   const side = page.locator("[data-editor-panel]")
   const panel = side.locator("[data-aira-panel]")
   const log = side.getByRole("log")
+  const fileError = panel.locator('[aria-live="assertive"]')
   const composer = side.getByRole("textbox", { name: airaCopy.askAira })
   await expect(composer).toBeEnabled()
 
@@ -62,7 +63,7 @@ export default async function drive(kit) {
     { name: "Budget.docx", mimeType: "application/octet-stream", buffer: Buffer.from("Not supported") },
     { name: "Board brief.md", mimeType: "text/markdown", buffer: Buffer.from(brief) },
   ])
-  await expect(side.getByRole("alert")).toHaveText(airaCopy.fileRefusal.type)
+  await expect(fileError).toHaveText(airaCopy.fileRefusal.type)
   await expect(side.getByRole("button", { name: airaCopy.removeFile("Board brief.md") })).toBeVisible()
   await capture("attachment-refused")
 
@@ -70,7 +71,7 @@ export default async function drive(kit) {
   const dropped = await transfer(page, "Q3 board review.pdf", "application/pdf", pdf.toString("base64"))
   await panel.dispatchEvent("drop", { dataTransfer: dropped })
   await expect(side.getByRole("button", { name: airaCopy.removeFile("Q3 board review.pdf") })).toBeVisible()
-  await expect(side.getByRole("alert")).toHaveText("")
+  await expect(fileError).toHaveText("")
 
   const pasted = await transfer(page, "Reference.png", "image/png", png)
   await paste(composer, pasted)
