@@ -1,5 +1,6 @@
 {
   "part.track.thickness": "{stroke.heavy}",
   "part.track.radius": "{radius.full}",
-  "part.track.faded": "{opacity.300}"
+  "part.track.faded": "{opacity.300}",
+  "part.track.stepThickness": "{part.step-indicator.weight}"
 }

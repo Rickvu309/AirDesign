@@ -4,5 +4,12 @@
   "part.legend.gap": "{space.400}",
   "part.legend.near": "{space.100}",
   "part.legend.sample": "{part.swatch.size}",
-  "part.legend.swatch": "{space.600}"
+  "part.legend.swatch": "{space.600}",
+  "part.legend.siteSample": "{part.color-scale.width.key}",
+  "part.legend.allocationMarkerWidth": "{part.marker-number.size}",
+  "part.legend.rangeSampleHeight": "{part.color-scale.height}",
+  "part.legend.rangeGap": "{part.color-scale.near}",
+  "part.legend.allocationPurpose": 326,
+  "part.legend.allocationWidth": 668,
+  "part.legend.allocationGap": "{gap.related}"
 }

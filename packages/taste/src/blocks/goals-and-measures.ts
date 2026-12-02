@@ -225,8 +225,8 @@ export const goalsAndMeasures = defineBlock({
       return inline("Track", [
         kit.part("progress-bar", { name: "Bar", share: value / goalRules.whole, emphasis: "emphasised", size: "thin" }),
         kit.part(
-          "cell",
-          { name: "Value", text: `${String(Math.round(value))}%`, align: "end" },
+          "value-label",
+          { name: "Value", text: `${String(Math.round(value))}%`, table: "body", align: "right" },
           { box: valueBox, sizing: { w: "fixed", h: "hug" } },
         ),
       ])
@@ -249,7 +249,7 @@ export const goalsAndMeasures = defineBlock({
     const measureKeys = keysOf(measures.map(({ measure }) => measure))
     let at = 0
     const rowOf = (goal: (typeof goals)[number]): readonly Child[] => [
-      holder("goal", 0, "body", [kit.part("cell", { name: "Words", text: goal.goal, weight: "bold" })]),
+      holder("goal", 0, "body", [kit.part("label", { name: "Words", text: goal.goal, table: "body", weight: "bold" })]),
       {
         type: "frame",
         name: "Measures",

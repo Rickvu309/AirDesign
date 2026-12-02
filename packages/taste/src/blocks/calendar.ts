@@ -227,8 +227,8 @@ export const calendar = defineBlock({
             } as const
             if (!open) return { type: "frame", name, props: place, children: [] }
             return kit.part(
-              "card",
-              { name },
+              "cell",
+              { name, role: "calendar" },
               {
                 ...place,
                 children: [

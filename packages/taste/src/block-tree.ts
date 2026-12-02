@@ -20,7 +20,7 @@ export type TemplateNode = {
 const partNode = Symbol("part")
 const plotPartNode = Symbol("plot part")
 
-export type PartNode = TemplateNode & { readonly [partNode]: string | true }
+export type PartNode = TemplateNode & { readonly [partNode]: readonly string[] | true }
 
 const layoutFields = ["box", "sizing", "layout", "cell", "plot", "graph", "absolute", "clip"] as const
 const placing: ReadonlySet<string> = new Set(layoutFields)
@@ -39,14 +39,13 @@ export type LayoutFrame = {
 export type Place = LayoutProps & { readonly children?: readonly Child[] }
 
 export function markPart(node: TemplateNode, name: string | true = true): PartNode {
-  return { ...node, [partNode]: name }
+  return { ...node, [partNode]: name === true ? true : [...partNamesOf(node), name] }
 }
 
 export const isPart = (node: TemplateNode): node is PartNode => partNode in node
 
-export function partNameOf(node: TemplateNode): string | undefined {
-  const name = isPart(node) ? node[partNode] : undefined
-  return typeof name === "string" ? name : undefined
+export function partNamesOf(node: TemplateNode): readonly string[] {
+  return isPart(node) && node[partNode] !== true ? node[partNode] : []
 }
 
 export function checkLayout(node: LayoutFrame | PartNode): void {

@@ -232,7 +232,8 @@ export function testTableRows(need: Need) {
         part: (name, props, place) => {
           const node = base.part(name, props, place)
           const isHeading = name === "header" || (name === "cell" && props?.role === "head")
-          return Object.assign(node, { [partName]: name }, isHeading ? { [heading]: true } : {})
+          const identifiesRule = name !== "row" || props?.rule !== "none"
+          return Object.assign(node, identifiesRule ? { [partName]: name } : {}, isHeading ? { [heading]: true } : {})
         },
       }
       for (const form of block.forms) {

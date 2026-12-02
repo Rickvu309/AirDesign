@@ -1,20 +1,28 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
-import { textLayer } from "./text-layer.js"
+import { aligns, textLayer } from "./text-layer.js"
 
 export const bigNumber = definePart({
   name: "big-number",
   group: "text",
   tier: "simple",
-  props: { name: text("Number"), text: text(""), emphasis, size: choice(["regular", "medium", "small"], "regular") },
+  props: {
+    name: text("Number"),
+    text: text(""),
+    emphasis,
+    size: choice(["regular", "medium", "small", "donut-centre"], "regular"),
+    align: choice(aligns, "left"),
+  },
   variants: emphases,
   settings: {
     looks: {
       regular: { style: "bigNumber" },
       medium: { style: "bigNumber", size: "{part.big-number.medium}" },
       small: { style: "heading" },
+      "donut-centre": { style: "caption" },
     },
     figures: "tabular",
   },
-  build: ({ size, ...words }, { looks, figures }) => textLayer(words, { ...looks[size], figures }),
+  build: ({ size, ...words }, { looks, figures }) =>
+    textLayer(words, { ...looks[size], ...(size === "donut-centre" ? {} : { figures }) }),
 })

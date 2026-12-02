@@ -27,12 +27,7 @@ type Details<S extends PartSchema, Settings> = {
 
 type Simple<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly tier: "simple"
-  readonly build: (
-    props: Values<S>,
-    settings: Settings,
-    content: readonly Child[],
-    kit: Pick<Kit, "number">,
-  ) => TemplateNode
+  readonly build: (props: Values<S>, settings: Settings, content: readonly Child[], kit: Kit) => TemplateNode
 }
 
 type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {

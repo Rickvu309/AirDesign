@@ -1,5 +1,6 @@
 import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { calendarOf, type Day, dayOf, periodName, yearsOf } from "./gantt-calendar.js"
 import type { Column } from "./table.js"
@@ -36,17 +37,16 @@ function columnsOf(owned: boolean): readonly Column[] {
   ]
 }
 
-function rowOf(name: string, owned: boolean, cell: Cell, children: readonly Child[]): LayoutFrame {
+function rowPlace(owned: boolean, cell: Cell) {
   return {
-    type: "frame",
-    name,
-    props: {
-      cell,
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "grid", columns: columnsOf(owned), rows: ["hug"], gap: 0, padding: none },
-    },
-    children,
-  }
+    cell,
+    sizing: { w: "fill", h: "hug" },
+    layout: { mode: "grid", columns: columnsOf(owned), rows: ["hug"], gap: 0, padding: none },
+  } as const
+}
+
+function rowOf(kit: Kit, name: string, owned: boolean, cell: Cell, children: readonly Child[]): Child {
+  return kit.part("row", { name, rule: "none" }, { ...rowPlace(owned, cell), children })
 }
 
 function laneOf(
@@ -214,7 +214,7 @@ export const gantt = defineBlock({
     const taskRow = (task: (typeof dated)[number], at: number) => (cell: Cell) => {
       const key = taskKeys[at]!
       const span = { from: task.from - first, to: task.to - first }
-      return rowOf(`Task: ${key}`, owned, cell, [
+      return rowOf(kit, `Task: ${key}`, owned, cell, [
         nameCell(key, [
           kit.part("label", { name: `Name: ${key}`, text: task.task, size: "caption", align: "right" }),
           ...(task.estimated
@@ -279,7 +279,7 @@ export const gantt = defineBlock({
           ? { room: before, side: "right" }
           : undefined
       const rooms = [mark, ...(note === undefined ? [] : [note.room])]
-      return rowOf(`Milestone: ${key}`, owned, cell, [
+      return rowOf(kit, `Milestone: ${key}`, owned, cell, [
         nameCell(key, [
           kit.part("label", { name: `Name: ${key}`, text: point.milestone, size: "caption", align: "right" }),
         ]),
@@ -332,11 +332,11 @@ export const gantt = defineBlock({
 
     const headingRow = (group: string, at: number) => (cell: Cell) => {
       const key = groupKeys[at]!
-      const { props, children } = rowOf(`Group: ${key}`, owned, cell, [
+      const children = [
         nameCell(key, [kit.part("label", { name: `Heading: ${key}`, text: group, size: "small" })], pitch.heading),
         laneOf(`Lane: ${key}`, [], total, open([]), (places) => [...gridlines(key, [], places)]),
-      ])
-      return kit.part("rule", { name: `Group: ${key}` }, { ...props, children })
+      ]
+      return kit.part("rule", { name: `Group: ${key}` }, { ...rowPlace(owned, cell), children })
     }
 
     const years = yearsOf(calendar)
@@ -345,56 +345,55 @@ export const gantt = defineBlock({
       total,
     )
     const header = (cell: Cell) =>
-      rowOf("Header", owned, cell, [
-        {
-          type: "frame",
-          name: "Calendar",
-          props: {
+      rowOf(kit, "Header", owned, cell, [
+        kit.part(
+          "time-axis",
+          { name: "Calendar", mode: "schedule" },
+          {
             cell: { row: 0, col: 1 },
             sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.050}", padding: { ...none, b: "{space.100}" }, align: "top-left" },
-          },
-          children: [
-            {
-              type: "frame",
-              name: "Years",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "grid", columns: yearColumns.columns, rows: ["hug"], gap: 0, padding: none },
-              },
-              children: years.map(({ year, span }) =>
-                kit.part(
-                  "label",
-                  { name: `Year: ${year}`, text: year, size: "small" },
-                  { cell: yearColumns.places.cell(span) },
-                ),
-              ),
-            },
-            {
-              type: "frame",
-              name: "Periods",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: {
-                  mode: "grid",
-                  columns: Array.from({ length: count }, () => ({ fr: 1 })),
-                  rows: ["hug"],
-                  gap: 0,
-                  padding: none,
+            children: [
+              {
+                type: "frame",
+                name: "Years",
+                props: {
+                  sizing: { w: "fill", h: "hug" },
+                  layout: { mode: "grid", columns: yearColumns.columns, rows: ["hug"], gap: 0, padding: none },
                 },
+                children: years.map(({ year, span }) =>
+                  kit.part(
+                    "label",
+                    { name: `Year: ${year}`, text: year, size: "small" },
+                    { cell: yearColumns.places.cell(span) },
+                  ),
+                ),
               },
-              children: Array.from({ length: count }, (_, at) =>
-                kit.part("label", {
-                  name: `Period ${String(at + 1)}`,
-                  text: periodName(calendar, at),
-                  size: "caption",
-                  emphasis: "muted",
-                  align: "center",
-                }),
-              ),
-            },
-          ],
-        },
+              {
+                type: "frame",
+                name: "Periods",
+                props: {
+                  sizing: { w: "fill", h: "hug" },
+                  layout: {
+                    mode: "grid",
+                    columns: Array.from({ length: count }, () => ({ fr: 1 })),
+                    rows: ["hug"],
+                    gap: 0,
+                    padding: none,
+                  },
+                },
+                children: Array.from({ length: count }, (_, at) =>
+                  kit.part("label", {
+                    name: `Period ${String(at + 1)}`,
+                    text: periodName(calendar, at),
+                    size: "caption",
+                    emphasis: "muted",
+                    align: "center",
+                  }),
+                ),
+              },
+            ],
+          },
+        ),
         ...(owned
           ? [
               {
@@ -422,7 +421,7 @@ export const gantt = defineBlock({
       const room = { from: at - months * noteReach, to: at + months * noteReach }
       const align = room.from < 0 ? "left" : room.to > total ? "right" : "center"
       const shown = { from: Math.max(0, room.from), to: Math.min(total, room.to) }
-      return rowOf("Today", owned, cell, [
+      return rowOf(kit, "Today", owned, cell, [
         laneOf("Lane: Today", [shown], total, [], ({ cell }) => [
           {
             type: "frame",

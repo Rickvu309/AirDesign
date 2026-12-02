@@ -143,7 +143,9 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
     children: ruledRows(kit, {
       header: heads.map((head) => holder(head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })])),
       body: decisions.map((decision, index) => [
-        holder(statementHead, "body", [kit.part("cell", { name: "Words", text: decision.decision, weight: "bold" })]),
+        holder(statementHead, "body", [
+          kit.part("label", { name: "Words", text: decision.decision, table: "body", weight: "bold" }),
+        ]),
         optionsFrame(decision, index + 1, kit),
         holder(deciderHead, "body", [kit.part("cell", { name: "Words", text: deciderOf(decision) })]),
         holder(dateHead, "body", [kit.part("cell", { name: "Words", text: dateOf(decision) })]),

@@ -12,5 +12,11 @@
   "part.status-mark.tall": "{space.150}",
   "part.status-mark.gap": "{space.050}",
   "part.status-mark.radius": "{radius.full}",
-  "part.status-mark.faded": "{opacity.300}"
+  "part.status-mark.faded": "{opacity.300}",
+  "part.status-mark.step.dot": "{part.step-indicator.dot}",
+  "part.status-mark.step.current": "{part.step-indicator.current}",
+  "part.status-mark.step.number": "{part.step-indicator.number}",
+  "part.status-mark.step.tick": "{part.step-indicator.tick}",
+  "part.status-mark.step.weight": "{part.step-indicator.weight}",
+  "part.status-mark.step.radius": "{part.step-indicator.radius}"
 }

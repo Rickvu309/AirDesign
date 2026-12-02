@@ -192,23 +192,27 @@ export const criticalPath = defineBlock({
             },
           },
           children: [
-            ...ordered.map((task) =>
-              kit.part(
-                "node",
-                {
-                  name: nameOf(task),
-                  text: task.name,
-                  context: task.id,
-                  does: daysOf(task.days),
-                  size: "detail",
-                  inset: "compact",
-                  tone: status(task) === "critical" ? "light" : "quiet",
-                  emphasis: status(task) === "critical" ? "emphasised" : "default",
-                  outline: status(task) === "near" ? "dashed" : "solid",
-                },
-                { graph: { rank: task.rank }, sizing: task.id === alignedTask ? finishSizing : nodeSizing },
-              ),
-            ),
+            ...ordered.map((task) => {
+              const at = { graph: { rank: task.rank }, sizing: task.id === alignedTask ? finishSizing : nodeSizing }
+              const name = nameOf(task)
+              const duration = daysOf(task.days)
+              return status(task) === "critical"
+                ? kit.part("highlight", { name, look: "critical-task", task: task.name, taskId: task.id, duration }, at)
+                : kit.part(
+                    "node",
+                    {
+                      name,
+                      text: task.name,
+                      context: task.id,
+                      does: duration,
+                      detail: "duration",
+                      size: "detail",
+                      inset: "compact",
+                      outline: status(task) === "near" ? "dashed" : "solid",
+                    },
+                    at,
+                  )
+            }),
             {
               type: "frame",
               name: "Finish rank",
@@ -230,6 +234,7 @@ export const criticalPath = defineBlock({
                     text: finish.trim(),
                     context: "Finish",
                     does: daysOf(total),
+                    detail: "duration",
                     size: "detail",
                     align: "center",
                   },

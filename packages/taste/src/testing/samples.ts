@@ -163,6 +163,10 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
       { label: "Get delay alerts", detail: "A message arrives when a crane falls behind.", icon: "bell-ring" },
     ],
   },
+  "rollout-map": {
+    sites: [["London", -0.128, 51.507]],
+    source: "UK outpatient letters rollout schedule (AirDesign demo, 2027)",
+  },
   "number-with-picture": { picture: samplePictures["straddle-carrier.jpg"] },
   "picture-and-text": { picture: samplePictures["koper-container-ship.jpg"] },
   "team-grid": {

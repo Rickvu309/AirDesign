@@ -143,16 +143,7 @@ const debt = [
     blocks: ["bubble-map"],
     reason: "The size key explains bubble diameters with example values.",
   },
-  {
-    file: "rollout-map.ts",
-    blocks: ["rollout-map"],
-    reason: "The optional launch site key places a pin sample below the phase scale.",
-  },
 ]
-const extraSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
-  "rollout-map": { sites: [["London", -0.128, 51.507]] },
-}
-
 it("lays out a key with the legend part, up to the listed debt", () => {
   const found = new Map<string, Set<string>>()
   for (const block of definitions) {
@@ -164,7 +155,7 @@ it("lays out a key with the legend part, up to the listed debt", () => {
       },
     }
     for (const form of block.forms) {
-      for (const props of [{}, sampleOf(block.name), extraSamples[block.name]].filter((props) => props !== undefined)) {
+      for (const props of [{}, sampleOf(block.name)]) {
         for (const key of keysIn(block.build(props, tracked, form).frame)) {
           const names = found.get(block.name) ?? new Set<string>()
           names.add(key)

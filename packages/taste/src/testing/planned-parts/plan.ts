@@ -204,7 +204,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   "risk-matrix": ["cell", "heat-cell", "axis", "point", "label"],
   "risk-register": ["header-row", "row", "cell", "label", "status-mark", "tag"],
   roadmap: ["time-axis", "band", "range-bar", "milestone", "label"],
-  "rollout-map": ["region", "legend", "label", "tag"],
+  "rollout-map": ["region", "legend", "label", "tag", "source-line"],
   sankey: ["header", "node", "ribbon", "label", "value-label", "source-line"],
   scatter: [
     "header",

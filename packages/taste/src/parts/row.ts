@@ -1,11 +1,11 @@
-import { emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
 export const row = definePart({
   name: "row",
   group: "container",
   tier: "simple",
-  props: { name: text("Row"), emphasis },
+  props: { name: text("Row"), rule: choice(["bottom", "none"], "bottom"), emphasis },
   variants: emphases,
   settings: {
     weight: "{part.row.weight}",
@@ -15,13 +15,17 @@ export const row = definePart({
       muted: { color: "{part.row.color}", opacity: "{part.row.faded}" },
     },
   },
-  build: ({ name, emphasis }, { weight, inks }, content) => ({
+  build: ({ name, emphasis, rule }, { weight, inks }, content) => ({
     type: "frame",
     name,
-    props: {
-      strokes: [{ kind: "solid", ...inks[emphasis] }],
-      stroke: { weight, align: "inside", dash: "solid", sides: { b: weight } },
-    },
+    ...(rule === "none"
+      ? {}
+      : {
+          props: {
+            strokes: [{ kind: "solid" as const, ...inks[emphasis] }],
+            stroke: { weight, align: "inside" as const, dash: "solid" as const, sides: { b: weight } },
+          },
+        }),
     children: content,
   }),
 })

@@ -1,5 +1,8 @@
 {
   "part.time-axis.height": "{sizing.marker.small}",
   "part.time-axis.weight": "{sizing.rule}",
-  "part.time-axis.faded": "{opacity.200}"
+  "part.time-axis.faded": "{opacity.200}",
+  "part.time-axis.calendarInset": "{space.1400}",
+  "part.time-axis.scheduleGap": "{space.050}",
+  "part.time-axis.scheduleBottom": "{space.100}"
 }

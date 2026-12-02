@@ -143,10 +143,11 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
   const cellsOf = (name: string, costs: readonly Cost[], bold: boolean) => [
     kit.part("cell", { name: "Name", text: name, weight: bold ? "bold" : "regular" }),
     ...costs.map((cost, at) =>
-      kit.part("cell", {
+      kit.part("value-label", {
         name: columns[at]!,
         text: wordsOf(cost),
-        align: "end",
+        table: "body",
+        align: "right",
         weight: bold ? "bold" : "regular",
         emphasis: cost === "unknown" ? "muted" : "default",
       }),
@@ -217,6 +218,7 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
         body: [...entries.map(({ cells }) => cells), cellsOf(totalName, total, true)],
         rowNames: [...entries.map(({ name }) => name), totalName],
         total: true,
+        headingRule: "rule",
         grid,
         heading: (at) => entries[at]?.heading === true,
       }),

@@ -22,7 +22,7 @@ function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
       layout: { mode: "row", gap: "{space.250}", padding: flat, align: "top-left" },
     },
     children: [
-      kit.part("tick-box", { name: "Mark", state }),
+      kit.part("status-mark", { name: "Mark", treatment: "checkbox", answer: state }),
       {
         type: "frame",
         name: "Item",
@@ -31,7 +31,7 @@ function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
           layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
         },
         children: [
-          kit.part("label", { name: "Check", text: check, emphasis: open ? "default" : "muted" }),
+          kit.part("list-item", { name: "Check", text: check, marker: "none", emphasis: open ? "default" : "muted" }),
           ...(state === "not applicable"
             ? [kit.part("label", { name: "Answer", text: "Not applicable", size: "small", emphasis: "muted" })]
             : []),

@@ -61,9 +61,7 @@ const detail = (
     name: `Detail: ${key}`,
     props: { sizing: { w: "fill", h: "hug" }, layout: under },
     children: [
-      ...(line === ""
-        ? []
-        : [kit.part("label", { name: `Standing: ${key}`, text: line, size: "small", emphasis: "muted" })]),
+      ...(line === "" ? [] : [kit.part("caption", { name: `Standing: ${key}`, text: line, size: "label" })]),
       kit.part("list-item", {
         name: `Activities: ${key}`,
         text: activities.trim() === "" ? toBeDefined : activities,

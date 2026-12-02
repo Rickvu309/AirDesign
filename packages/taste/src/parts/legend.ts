@@ -5,13 +5,17 @@ import {
   emphasis,
   emphases,
   list,
+  keysOf,
+  items,
+  type Item,
   text,
   type Property,
   type Schema,
 } from "../block-props.js"
-import { aligns } from "./text-layer.js"
-import type { LayoutFrame, PartNode, Place } from "../block-tree.js"
+import type { Child, LayoutFrame, PartNode, Place } from "../block-tree.js"
+import { scaleKey, scaleKeyProps } from "./color-scale.js"
 import { definePart, type Kit } from "./define-part.js"
+import { aligns } from "./text-layer.js"
 
 const samplePart = choice(
   [
@@ -84,6 +88,115 @@ function sampleOf(entry: Exclude<Entry, { part: "text" }>, name: string, place: 
   ]
 }
 
+type Allocation = Item<"label" | "amount">
+const allocationSettings = {
+  purpose: "{part.legend.allocationPurpose}",
+  width: "{part.legend.allocationWidth}",
+  gap: "{part.legend.allocationGap}",
+  markerWidth: "{part.legend.allocationMarkerWidth}",
+} as const
+const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
+const hug = { w: "hug", h: "hug" } as const
+
+function allocationKey(
+  name: string,
+  rows: readonly Allocation[],
+  numbered: boolean,
+  total: string,
+  kit: Kit,
+): LayoutFrame {
+  const { purpose, width, gap, markerWidth } = allocationSettings
+  const rowLayout = {
+    sizing: { w: "fill", h: "hug" },
+    layout: { mode: "row", gap, padding: flat, align: "top-left" },
+  } as const
+  const purposePlace = {
+    box: { ...origin, w: purpose },
+    sizing: { w: "fixed", h: "hug" },
+  } as const
+  const figures = (amount: string, bold = false): LayoutFrame => ({
+    type: "frame",
+    name: "Amount column",
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: 0, padding: flat, align: "top-right" },
+    },
+    children: [
+      kit.part("label", {
+        name: "Amount and share",
+        text: bold ? `**${amount}**` : amount,
+        align: "right",
+        size: "caption",
+        fit: "hug",
+      }),
+    ],
+  })
+  const keys = keysOf(rows.map(({ label }) => label))
+  return {
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "fill", h: "hug", maxW: width },
+      layout: { mode: "column", gap, padding: flat, align: "top-left" },
+    },
+    children: [
+      ...rows.map(({ label, amount }, at): Child => ({
+        type: "frame",
+        name: `Use: ${keys[at]!}`,
+        props: rowLayout,
+        children: [
+          ...(numbered ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
+          kit.part("list-item", { name: "Purpose", text: label, marker: "none", size: "caption" }, purposePlace),
+          figures(amount),
+        ],
+      })),
+      kit.part(
+        "rule",
+        { name: "Total rule" },
+        {
+          ...rowLayout,
+          layout: { ...rowLayout.layout, padding: { ...flat, t: gap } },
+          children: [
+            ...(numbered
+              ? [
+                  {
+                    type: "frame" as const,
+                    name: "Marker space",
+                    props: { box: { ...origin, w: markerWidth }, sizing: { w: "fixed" as const, h: "fixed" as const } },
+                    children: [],
+                  },
+                ]
+              : []),
+            kit.part("label", { name: "Total", text: "**Total**", size: "caption" }, purposePlace),
+            figures(total, true),
+          ],
+        },
+      ),
+    ],
+  }
+}
+
+function siteKey(name: string, site: string, width: `{${string}}`, gap: `{${string}}`, kit: Kit): LayoutFrame {
+  return {
+    type: "frame",
+    name,
+    props: { sizing: hug, layout: { mode: "row", gap, padding: flat, align: "center-left" } },
+    children: [
+      {
+        type: "frame",
+        name: "Pin swatch",
+        props: {
+          box: { ...origin, w: width },
+          sizing: { w: "fixed", h: "hug" },
+          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+        },
+        children: [kit.part("map-pin", { name: "Key pin", label: "" })],
+      },
+      kit.part("label", { name: "Launch site name", text: `Launch site · ${site}`, size: "caption", fit: "hug" }),
+    ],
+  }
+}
+
 export const legend = definePart({
   name: "legend",
   group: "annotation",
@@ -94,6 +207,12 @@ export const legend = definePart({
     proseAlign: choice(aligns, "left"),
     entries: list(entry, [entry.default], limits.keys),
     flow: choice(["row", "column"], "row"),
+    treatment: choice(["samples", "allocations", "map-site", "scale"], "samples"),
+    ...scaleKeyProps,
+    site: text(""),
+    allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.row }),
+    marker: choice(["none", "numbered"], "none"),
+    total: text(""),
     sampleSize: choice(["square", "diagram"], "square"),
     spacing: choice(["standard", "chart"], "standard"),
     emphasis,
@@ -106,13 +225,39 @@ export const legend = definePart({
     gap: "{part.legend.gap}",
     columnGap: "{part.legend.columnGap}",
     near: "{part.legend.near}",
+    siteSample: "{part.legend.siteSample}",
+    rangeSampleHeight: "{part.legend.rangeSampleHeight}",
+    rangeGap: "{part.legend.rangeGap}",
   },
   build: (
-    { name, prose, proseAlign, entries, flow, sampleSize, spacing, emphasis },
-    { gap, columnGap, chartGap, near, swatch, sample },
+    {
+      name,
+      prose,
+      proseAlign,
+      entries,
+      flow,
+      sampleSize,
+      spacing,
+      emphasis,
+      treatment,
+      site,
+      allocations,
+      marker,
+      total,
+      ...scale
+    },
+    { gap, columnGap, chartGap, near, swatch, sample, siteSample, rangeSampleHeight, rangeGap },
     kit,
   ): LayoutFrame | PartNode => {
     if (prose !== "") return kit.part("label", { name, text: prose, size: "caption", align: proseAlign, emphasis })
+    if (treatment === "allocations") return allocationKey(name, allocations, marker === "numbered", total, kit)
+    if (treatment === "map-site") return siteKey(name, site, siteSample, rangeGap, kit)
+    if (treatment === "scale")
+      return scaleKey(
+        { name, ...scale, keyed: true },
+        { height: rangeSampleHeight, keyWidth: siteSample, near: rangeGap },
+        kit,
+      )
     if (flow === "row" && entries.length > limits.row)
       throw new BlockPropertyError("entries", `legend: use at most ${String(limits.row)} entries in a row.`)
     const diagram = sampleSize === "diagram"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { partNameOf, type TemplateNode } from "./block-tree.js"
+import { partNamesOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
 import { movesInFamilyPr } from "./testing/planned-parts/debt.js"
@@ -40,6 +40,7 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
     },
   ],
   bubble: [{ named: ["Training"] }],
+  "resource-plan": [{ bars: "show" }],
 }
 
 function missingParts() {
@@ -50,8 +51,7 @@ function missingParts() {
     const used = new Set<string>()
     const kit = kitFor(definition)
     function visit(node: TemplateNode) {
-      const name = partNameOf(node)
-      if (name !== undefined) used.add(name)
+      for (const name of partNamesOf(node)) used.add(name)
       node.children?.forEach(visit)
     }
     for (const sample of [{}, ...variantSamples(definition), ...(additionalInputs[name] ?? [])])

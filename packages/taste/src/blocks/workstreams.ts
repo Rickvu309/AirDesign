@@ -8,7 +8,7 @@ const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const forms = ["regular", "compact"] as const
 const looks = {
-  regular: { band: "wide", corner: "{part.swimlane.band.wide}", gap: "{space.1400}" },
+  regular: { band: "wide", corner: "{part.swimlane.band.wide}", gap: "{part.time-axis.calendarInset}" },
   compact: { band: "regular", corner: "{part.swimlane.band}", gap: 0 },
 } as const
 const inset = "{part.swimlane.inset}"
@@ -287,29 +287,28 @@ export const workstreams = defineBlock({
             layout: { mode: "column", gap: 0, padding: { ...none, r: inset, l: inset }, align: "top-left" },
           },
           children: [
-            {
-              type: "frame",
-              name: "Axis",
-              props: {
+            kit.part(
+              "time-axis",
+              { name: "Axis", mode: form === "regular" ? "inset-calendar" : "calendar" },
+              {
                 sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: { ...none, l: look.gap }, align: "top-left" },
-              },
-              children: [
-                periodGrid(
-                  "Periods",
-                  count,
-                  Array.from({ length: count }, (_, at) =>
-                    kit.part("label", {
-                      name: `Period ${String(at + 1)}`,
-                      text: periodName(period, first + at * months, at === 0),
-                      size: "caption",
-                      emphasis: "muted",
-                      align: "center",
-                    }),
+                children: [
+                  periodGrid(
+                    "Periods",
+                    count,
+                    Array.from({ length: count }, (_, at) =>
+                      kit.part("label", {
+                        name: `Period ${String(at + 1)}`,
+                        text: periodName(period, first + at * months, at === 0),
+                        size: "caption",
+                        emphasis: "muted",
+                        align: "center",
+                      }),
+                    ),
                   ),
-                ),
-              ],
-            },
+                ],
+              },
+            ),
           ],
         },
       ],
