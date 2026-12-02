@@ -1,0 +1,5 @@
+{
+  "part.connector.weight.default": "{stroke.regular}",
+  "part.connector.weight.emphasised": "{stroke.heavy}",
+  "part.connector.weight.muted": "{stroke.thin}"
+}

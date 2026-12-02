@@ -1,0 +1,6 @@
+{
+  "part.growth-arrow.gap": "{space.100}",
+  "part.growth-arrow.weight.default": "{stroke.regular}",
+  "part.growth-arrow.weight.emphasised": "{stroke.heavy}",
+  "part.growth-arrow.weight.muted": "{stroke.thin}"
+}

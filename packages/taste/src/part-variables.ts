@@ -18,13 +18,17 @@ import chevron from "../files/variables/by-part/chevron.json" with { type: "json
 import codeMark from "../files/variables/by-part/code-mark.json" with { type: "json" }
 import codeSnippet from "../files/variables/by-part/code-snippet.json" with { type: "json" }
 import colorScale from "../files/variables/by-part/color-scale.json" with { type: "json" }
+import connector from "../files/variables/by-part/connector.json" with { type: "json" }
 import cycleArc from "../files/variables/by-part/cycle-arc.json" with { type: "json" }
 import definition from "../files/variables/by-part/definition.json" with { type: "json" }
 import delta from "../files/variables/by-part/delta.json" with { type: "json" }
 import deviceFrame from "../files/variables/by-part/device-frame.json" with { type: "json" }
+import differenceArrow from "../files/variables/by-part/difference-arrow.json" with { type: "json" }
 import equation from "../files/variables/by-part/equation.json" with { type: "json" }
+import flowArrow from "../files/variables/by-part/flow-arrow.json" with { type: "json" }
 import footnote from "../files/variables/by-part/footnote.json" with { type: "json" }
 import gridline from "../files/variables/by-part/gridline.json" with { type: "json" }
+import growthArrow from "../files/variables/by-part/growth-arrow.json" with { type: "json" }
 import header from "../files/variables/by-part/header.json" with { type: "json" }
 import headerRow from "../files/variables/by-part/header-row.json" with { type: "json" }
 import heatCell from "../files/variables/by-part/heat-cell.json" with { type: "json" }
@@ -103,13 +107,17 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "code-mark": codeMark,
   "code-snippet": codeSnippet,
   "color-scale": colorScale,
+  connector,
   "cycle-arc": cycleArc,
   definition,
   delta,
   "device-frame": deviceFrame,
+  "difference-arrow": differenceArrow,
   equation,
+  "flow-arrow": flowArrow,
   footnote,
   gridline,
+  "growth-arrow": growthArrow,
   header,
   "header-row": headerRow,
   "heat-cell": heatCell,
