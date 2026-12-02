@@ -47,6 +47,13 @@ test.describe.serial("journeys that play recorded Aira streams, one at a time", 
   }
 })
 
+test.describe("feedback on a device set to dark", () => {
+  test.use({ colorScheme: "dark" })
+  test("send-feedback", async ({ page, context }) => {
+    await drive("send-feedback", page, context)
+  })
+})
+
 for (const name of [
   "deck-list-trash",
   "connected-agents",
@@ -58,7 +65,6 @@ for (const name of [
   "path-seams",
   "usage-page",
   "account-name",
-  "send-feedback",
   "slide-size",
   "sign-in-mail",
   "sign-in-pages",

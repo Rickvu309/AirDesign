@@ -9,7 +9,7 @@ export const editorCopy = {
   removeMask: "Remove mask",
   alignLeft: "Align left",
   alignCenter: "Align center",
-  paintKinds: { solid: "Solid", gradient: "Gradient", image: "Image" },
+  paintKinds: { image: "Image" },
   textTool: "Text",
   moveTools: "Move tools",
   toolMoveKey: "V",

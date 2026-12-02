@@ -1,5 +1,5 @@
 import { act } from "react"
-import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
+import { afterAll, afterEach, expect, it, vi } from "vitest"
 import { shortcutCopy } from "@/copy/shortcut-copy"
 
 const copy = {
@@ -11,30 +11,28 @@ const copy = {
   failed: "Unable to send. Try again.",
 }
 const { Enter, Escape } = shortcutCopy.keyNames
-let window: Window & typeof globalThis
 let root: import("react-dom/client").Root
-let createRoot: typeof import("react-dom/client").createRoot
-let FeedbackDialog: typeof import("./feedback-dialog").FeedbackDialog
 let host: HTMLDivElement
 
-beforeAll(async () => {
-  const module = "jsdom"
-  const { JSDOM } = await import(module)
-  window = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true }).window
-  for (const [name, value] of Object.entries({
-    window,
-    document: window.document,
-    HTMLElement: window.HTMLElement,
-    Element: window.Element,
-    Node: window.Node,
-    MutationObserver: window.MutationObserver,
-    requestAnimationFrame: window.requestAnimationFrame.bind(window),
-    cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
-    IS_REACT_ACT_ENVIRONMENT: true,
-  }))
-    vi.stubGlobal(name, value)
-  createRoot = (await import("react-dom/client")).createRoot
-})
+const module = "jsdom"
+const { JSDOM } = await import(module)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+}).window
+for (const [name, value] of Object.entries({
+  window,
+  document: window.document,
+  HTMLElement: window.HTMLElement,
+  Element: window.Element,
+  Node: window.Node,
+  MutationObserver: window.MutationObserver,
+  requestAnimationFrame: window.requestAnimationFrame.bind(window),
+  cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+  IS_REACT_ACT_ENVIRONMENT: true,
+}))
+  vi.stubGlobal(name, value)
+const { createRoot } = await import("react-dom/client")
+const { FeedbackDialog } = await import("./feedback-dialog")
 
 afterEach(async () => {
   if (root) await act(async () => root.unmount())
@@ -57,7 +55,6 @@ const button = (name: string) => {
 
 async function open(send: typeof fetch) {
   vi.stubGlobal("fetch", send)
-  FeedbackDialog = (await import("./feedback-dialog")).FeedbackDialog
   host = window.document.createElement("div")
   window.document.body.append(host)
   root = createRoot(host)
@@ -133,17 +130,23 @@ it("keeps the report and lets it be retried after a failure", async () => {
   expect(window.document.querySelector("[role='status']")?.textContent).toBe(copy.sent)
 })
 
-it("shows a daily-limit refusal in place and keeps the report", async () => {
+it("shows the reset in the device's clock and keeps the report", async () => {
+  const retry = new Date()
+  retry.setDate(retry.getDate() + 1)
+  retry.setHours(16, 29, 8, 0)
+  const time = retry.toLocaleTimeString(undefined, { timeStyle: "short" })
   const note = "You can send feedback again on 2026-12-03 at 15:45:00 UTC."
   const send = vi
     .fn<typeof fetch>()
     .mockResolvedValue(
-      Response.json({ ok: false, refusal: "limit", note, retryAt: "2026-12-03T15:45:00.000Z" }, { status: 429 }),
+      Response.json({ ok: false, refusal: "limit", note, retryAt: retry.toISOString() }, { status: 429 }),
     )
   const { box, input, click } = await open(send)
   await input("Keep this")
   await click(copy.send)
-  expect(window.document.querySelector("[role='alert']")?.textContent).toBe(note)
+  expect(window.document.querySelector("[role='alert']")?.textContent).toBe(
+    `You’ve reached the daily feedback limit. You can send another at ${time} ${retry.toDateString() === new Date().toDateString() ? "today" : "tomorrow"}.`,
+  )
   expect(box.value).toBe("Keep this")
   expect(button(copy.send).disabled).toBe(false)
 })

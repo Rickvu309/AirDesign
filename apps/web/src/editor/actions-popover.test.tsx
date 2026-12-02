@@ -1,5 +1,5 @@
 import { act, createElement } from "react"
-import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { afterAll, expect, it, vi } from "vitest"
 
 const picked = vi.hoisted(() => ({ current: null as ((file: File) => void) | null }))
 
@@ -9,34 +9,30 @@ vi.mock("./picture-picker", () => ({
   },
 }))
 
-let window: Window & typeof globalThis
-let createRoot: typeof import("react-dom/client").createRoot
-let ActionsPanel: typeof import("./actions-popover").ActionsPanel
-let editorCopy: typeof import("@/copy/editor-copy").editorCopy
-
-beforeAll(async () => {
-  const module = "jsdom"
-  const { JSDOM } = await import(module)
-  window = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true }).window
-  for (const [name, value] of Object.entries({
-    window,
-    document: window.document,
-    HTMLElement: window.HTMLElement,
-    HTMLInputElement: window.HTMLInputElement,
-    Element: window.Element,
-    Node: window.Node,
-    MouseEvent: window.MouseEvent,
-    MutationObserver: window.MutationObserver,
-    requestAnimationFrame: window.requestAnimationFrame.bind(window),
-    cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
-    getComputedStyle: window.getComputedStyle.bind(window),
-    IS_REACT_ACT_ENVIRONMENT: true,
-  }))
-    vi.stubGlobal(name, value)
-  createRoot = (await import("react-dom/client")).createRoot
-  ActionsPanel = (await import("./actions-popover")).ActionsPanel
-  editorCopy = (await import("@/copy/editor-copy")).editorCopy
-})
+const module = "jsdom"
+const { JSDOM } = await import(module)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+}).window
+for (const [name, value] of Object.entries({
+  window,
+  document: window.document,
+  HTMLElement: window.HTMLElement,
+  HTMLInputElement: window.HTMLInputElement,
+  Element: window.Element,
+  Node: window.Node,
+  MouseEvent: window.MouseEvent,
+  MutationObserver: window.MutationObserver,
+  requestAnimationFrame: window.requestAnimationFrame.bind(window),
+  cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+  getComputedStyle: window.getComputedStyle.bind(window),
+  IS_REACT_ACT_ENVIRONMENT: true,
+}))
+  vi.stubGlobal(name, value)
+const { createRoot } = await import("react-dom/client")
+const { ActionsPanel } = await import("./actions-popover")
+const { EditorToolbar } = await import("./editor-toolbar")
+const { editorCopy } = await import("@/copy/editor-copy")
 
 afterAll(() => {
   vi.unstubAllGlobals()
@@ -303,7 +299,6 @@ it("lays the icon grid out in the same number of columns the arrow keys step by"
 })
 
 it("opens Send feedback from the editor's Actions panel", async () => {
-  const { EditorToolbar } = await import("./editor-toolbar")
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)

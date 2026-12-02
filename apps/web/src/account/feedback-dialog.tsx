@@ -59,6 +59,7 @@ export function FeedbackDialog({
       <FeedbackContent
         state={state}
         text={text}
+        theme={source.page === "home" ? "system" : "light"}
         returnFocus={returnFocus}
         onChange={(next) => {
           setText(next)
@@ -76,20 +77,23 @@ export function FeedbackContent({
   onChange,
   onSubmit,
   returnFocus,
+  theme = "system",
 }: {
   state: FeedbackState
   text: string
   onChange?: (text: string) => void
   onSubmit?: () => void
   returnFocus?: RefObject<HTMLButtonElement | null> | undefined
+  theme?: "light" | "system"
 }) {
   const id = useId()
   const box = useRef<HTMLTextAreaElement>(null)
   const sending = state.kind === "sending"
   const sent = state.kind === "sent"
-  const error = state.kind === "limit" ? state.note : state.kind === "failed" ? feedbackCopy.failed : ""
+  const error =
+    state.kind === "limit" ? feedbackCopy.limit(state.retryAt) : state.kind === "failed" ? feedbackCopy.failed : ""
   return (
-    <DialogPortal>
+    <DialogPortal data-feedback-theme={theme}>
       <DialogOverlay variant="dimmed" />
       <DialogPopup data-feedback-dialog variant="form" initialFocus={sent ? false : box} finalFocus={returnFocus}>
         <DialogTitle variant="section" className={sent ? "sr-only" : undefined}>
