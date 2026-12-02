@@ -64,6 +64,21 @@ describe("readStartSettings", () => {
     }
   })
 
+  it("enables Linear delivery only with the key, team, triage state and both labels", () => {
+    const env = {
+      LINEAR_API_KEY: "key",
+      LINEAR_TEAM_ID: "team",
+      LINEAR_TRIAGE_STATE_ID: "triage",
+      LINEAR_FEEDBACK_LABEL_ID: "feedback",
+      LINEAR_AGENT_LABEL_ID: "agent",
+    }
+    expect(readStartSettings({ ...good, ...env })).toMatchObject({
+      linear: { key: "key", teamId: "team", stateId: "triage", feedback: "feedback", agent: "agent" },
+    })
+    for (const name of Object.keys(env))
+      expect(readStartSettings({ ...good, ...env, [name]: "" })).toMatchObject({ linear: undefined })
+  })
+
   it("returns every setting the entry needs", () => {
     expect(
       readStartSettings({ ...good, PORT: "8080", COOKIE_DOMAIN: "link.example", API_HOSTS: " A.example, ,b.example " }),
@@ -79,6 +94,7 @@ describe("readStartSettings", () => {
       hosts: ["a.example", "b.example"],
       commit: undefined,
       smokeToken: undefined,
+      linear: undefined,
       resendKey: good.RESEND_API_KEY,
       resendFrom: good.RESEND_FROM,
       r2: undefined,
