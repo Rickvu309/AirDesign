@@ -116,6 +116,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     current: "Managed",
     target: "",
   },
+  "participant-flow": { heading: "The trial analysed 104 participants" },
   pipeline: { focus: "", split: [], from: "", to: "", workload: "", parallelWorkload: "" },
   "process-flow": {
     steps: [
@@ -165,6 +166,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
       { lane: "Patient", step: "Pays the bill" },
     ],
   },
+  "system-context": { description: "Manages renewals" },
   "value-chain": {
     stages: [
       { name: "Mining", detail: "Dig the ore", value: "8% of the price" },

@@ -1,6 +1,8 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import { blockRules, choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
-import { directions, lineEnds, lineLayer } from "./line-layer.js"
+import { directions, landings, lineEnds, lineLayer } from "./line-layer.js"
+
+const ports = blockRules({ thirds: 3 })
 
 export const messageKinds = ["call", "signal", "reply"] as const
 
@@ -17,6 +19,9 @@ export const arrow = definePart({
     heads: choice(["one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
+    route: choice(["elbow", "straight"], "elbow"),
+    departure: choice(landings, "middle"),
+    landing: choice(landings, "middle"),
     message: choice(["", ...messageKinds], ""),
     external: choice(["none", "start", "end"], "none"),
   },
@@ -30,10 +35,12 @@ export const arrow = definePart({
     },
     head: "triangle",
     gap: "{part.arrow.gap}",
+    landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
   },
-  build: ({ message, external, ...props }, look) =>
+  build: ({ message, external, route, ...props }, look) =>
     lineLayer(props, {
       ...look,
+      route,
       ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
       head: external === "end" ? "circle" : message === "signal" || message === "reply" ? "arrow" : look.head,
       ...(external === "start" ? { tail: "circle" } : {}),

@@ -2,5 +2,8 @@
   "part.avatar.size.small": "{sizing.avatar.small}",
   "part.avatar.size.medium": "{sizing.avatar.medium}",
   "part.avatar.size.large": "{sizing.avatar.large}",
-  "part.avatar.ring": "{stroke.heavy}"
+  "part.avatar.ring": "{stroke.heavy}",
+  "part.avatar.size.badge": "{sizing.icon.small}",
+  "part.avatar.figure.inset": "{space.125}",
+  "part.avatar.figure.radius": "{radius.full}"
 }

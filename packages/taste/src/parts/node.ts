@@ -16,7 +16,8 @@ export const node = definePart({
     name: text("Node"),
     text: text(""),
     emphasis,
-    tone: choice([...tones, "plain"], "quiet"),
+    weight: choice(["default", "regular"], "default"),
+    tone: choice([...tones, "plain", "soft"], "quiet"),
     kind: choice(kinds, "step"),
     outline: choice(outlines, "solid"),
     size: choice(["regular", "small", "detail"], "regular"),
@@ -29,8 +30,9 @@ export const node = definePart({
   },
   variants: [...emphases, ...kinds],
   settings: {
-    fills: { quiet: "background2", light: lightNode.color, plain: "background" },
+    fills: { quiet: "background2", light: lightNode.color, soft: lightNode.color, plain: "background" },
     light: lightNode.opacity,
+    soft: "{part.node.soft}",
     outline: lightNode.color,
     weight: lightNode.weight,
     border: "text2",
@@ -45,13 +47,17 @@ export const node = definePart({
       start: { kind: "ellipse" },
       end: { kind: "ellipse" },
     },
-    insets: { regular: "{part.node.inset}", small: "{part.node.inset}", detail: "{part.node.inset.detail}" },
+    insets: {
+      regular: "{part.node.inset}",
+      small: "{part.node.inset}",
+      detail: "{part.node.inset.detail}",
+    },
     compactInset: "{part.node.inset.compact}",
     styles: { regular: "body", small: "body2", detail: "caption" },
   },
   build: (
-    { size, inset, tone, kind, outline: line, emphasis, context, type, technology, does, ...words },
-    { fills, light, outline, weight, border, borders, shapes, insets, compactInset, styles },
+    { size, inset, tone, kind, outline: line, emphasis, weight: inkWeight, context, type, technology, does, ...words },
+    { fills, light, soft, outline, weight, border, borders, shapes, insets, compactInset, styles },
   ) => {
     const kindOf = [type, technology].filter((each) => each !== "").join(": ")
     const detail = [kindOf === "" ? "" : `[${kindOf}]`, does].filter((each) => each !== "")
@@ -64,7 +70,7 @@ export const node = definePart({
       { ...said, emphasis: emphasis === "muted" ? "muted" : "default" },
       {
         style: styles[size],
-        bold: plain,
+        bold: plain && inkWeight === "default",
         alignV: "center",
         ...(step ? { inset: inset === "compact" ? compactInset : insets[size] } : {}),
       },
@@ -83,7 +89,13 @@ export const node = definePart({
       props: {
         ...layer.props,
         ...(step ? {} : { geometry: shapes[kind] }),
-        fills: [{ kind: "solid", color: { var: fills[tone] }, ...(tone === "light" ? { opacity: light } : {}) }],
+        fills: [
+          {
+            kind: "solid",
+            color: { var: fills[tone] },
+            ...(tone === "light" ? { opacity: light } : tone === "soft" ? { opacity: soft } : {}),
+          },
+        ],
         strokes: ringed === undefined ? [] : [{ kind: "solid", color: { var: ringed.color } }],
         stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },

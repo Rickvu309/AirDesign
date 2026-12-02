@@ -1,0 +1,768 @@
+{
+  "block": "system-context",
+  "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+  "checklist": "sha256:d48f5d792d703d6c253984917f6f06c56a5bcb967656c0957f83b3c093ac6b06",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans is the blue-outlined centre box with member, librarian, catalogue and email service around it."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "All four neighbours have a line straight to Library Loans; none connect to each other."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only two Person and three Software System boxes; no technologies, protocols or internals."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Each box has bold name, [Person] or [Software System] and a short line such as Lists books."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title reads System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key line explains tinted box, plain box, person icon and arrow; no unknown acronyms."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "Four single-headed arrows with specific labels like Renews books in, reading along the arrow."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box shows a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Each node shows its type in square brackets."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each node has a short responsibility line, e.g. Tracks book loans."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No containers or components shown, so no technology needed."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Tinted box vs plain box and person icon are all explained in the key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; no gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue tint only on the system in scope; all others the same pale grey."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey or light blue fills reads clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title is above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; the title is a plain diagram title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with System Context diagram, the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Title names diagram type System Context and scope Library Loans."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each relationship label sits on its own line, clearly next to one arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same names as boxes, e.g. Library catalogue."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; labels wrap on two lines at most."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on white background, clearly legible."
+      }
+    },
+    "consulting": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans in the centre with a bright blue border and four neighbours around it."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "Each of the four neighbours is joined by a line to Library Loans."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only people and software systems; no technologies or internals."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Each box carries name, [Person] or [Software System] and a description."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key explains tinted box, plain box, person icon and arrow."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "One-way arrows with specific labels such as Sends due dates to."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node has a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type in brackets on every node."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Short description line on every node."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No container or component nodes in this diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Tint, border and icon meanings are listed in the key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue only for the scoped system; others uniform grey."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey and pale blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven-word title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with diagram type and system."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Names System Context and Library Loans."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is on its own arrow line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match the box names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on white."
+      }
+    },
+    "editorial": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans with a rust outline sits in the centre, neighbours around it."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "All four neighbours link directly to Library Loans."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only people and systems; no technology or internal parts."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Every box has name, bracketed type and description."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key covers tinted box, plain box, person icon and arrow."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "Four one-way arrows with specific verb-phrase labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names on all boxes."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "[Person] or [Software System] on all boxes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each box has a short description."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Tinted vs plain boxes and icon explained in key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No gateways, not BPMN."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Rust tint only on scoped system; others beige."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on beige and pale rust fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Diagram type comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Names diagram type and Library Loans."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on cream background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits on its arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms as box names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, clearly legible."
+      }
+    },
+    "midnight": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans with bright blue border is the centre, four neighbours around."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "Each neighbour has a line directly to Library Loans."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only people and software systems shown."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Name, [type] and description in every box."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key explains tinted box, plain box, person icon and arrow."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "One-way arrows with specific labels like Records returns in."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold white names in all boxes."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Types in brackets on all nodes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Description line on every node."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No container or component nodes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Key explains tint, icon and arrow."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Only the scoped system has the blue-tinted fill; others dark navy."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy boxes, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with diagram type."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Names type and Library Loans."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit on their own arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match box names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on near-black background."
+      }
+    },
+    "neutral": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans in blue-bordered centre box with four neighbours around."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "All four neighbours connect directly to Library Loans."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only people and systems; no technology."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Name, bracketed type and description on all boxes."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key lists tinted box, plain box, person icon and arrow."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "One-way arrows with specific labels like Queries stock in."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold name in every box."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Type in brackets on every node."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Description on every node."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Key explains tint and icon."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue tint only on scoped system."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey and pale blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Diagram type first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Type and scope named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit on their arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match box names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "technical": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans in the centre with a blue border, neighbours around."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "Every neighbour has a direct line to Library Loans."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only people and software systems shown."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Each box has name, [type] and description."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "Title System Context diagram for Library Loans."
+      },
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Key explains tinted box, plain box, icon and arrow."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "One-way arrows with specific labels such as Renews books in."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names in all boxes."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Bracketed type on all nodes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Short description on each node."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No container or component nodes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Key explains tint, icon, arrow."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue tint only on system in scope."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not finding-led."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Diagram type first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Type and scope named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit on their arrows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match box names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      }
+    }
+  }
+}

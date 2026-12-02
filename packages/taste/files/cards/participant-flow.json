@@ -1,0 +1,116 @@
+{
+  "name": "participant-flow",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Trace the number of participants from study entry through allocation, follow-up and the primary analysis, so readers can account for what happened in each trial group.",
+  "references": [
+    {
+      "title": "Providing open-label placebos remotely, PLOS One, Fig 1",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0248367.g001",
+      "what was measured": "Clinical trial CONSORT figure with four arms. Raster allocation boxes are about 303 px wide on a 344 px centre pitch. Mean adjacent allocation width over pitch is 88.1%."
+    },
+    {
+      "title": "Effects of telephone-based health coaching, PLOS One, Fig 1",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0236861.g001",
+      "what was measured": "CONSORT trial figure. At the initial allocation split, intervention box x≈423–898 and control x≈1237–1780. Widths 475 and 543 px, centre pitch 848 px, ratio 60.0%. The intervention later divides by treatment acceptance."
+    },
+    {
+      "title": "Decision aids for choosing discharge destinations after stroke, PLOS One, Fig 1",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0272115.g001",
+      "what was measured": "CONSORT trial figure. Allocation boxes x≈107–965 and 1130–2062. Widths 858 and 932 px on a 1060 px centre pitch, ratio 84.4%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "participant-flow-entry",
+      "rule": "If screening was recorded, does the flow show the number assessed for eligibility and the number excluded before randomisation, with their reasons (not meeting inclusion criteria, declined to participate, other)?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 22a, p. 9"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "participant-flow-allocation",
+      "rule": "Does the flow show the number randomly assigned to each labelled trial group?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 22a, p. 9"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "participant-flow-intervention",
+      "rule": "For each trial group, does the flow show how many received the intervention as allocated and how many completed it?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 22a, p. 9"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "participant-flow-follow-up",
+      "rule": "For each trial group, does the flow show how many completed follow-up as planned and how many were lost to follow-up?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 22a, p. 9 and Item 22b, p. 10"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "participant-flow-analysis",
+      "rule": "For each trial group, does the flow show how many were included in the primary analysis, and how many were excluded from it with a specific reason (not only \"protocol deviation\")?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 22a, p. 9 and Item 22b, p. 10"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "participant-flow-trace",
+      "rule": "Can each trial group be followed along its own path through the named phases (enrolment, allocation, follow-up, analysis), with each loss shown in that group at the phase where it happened?",
+      "source": {
+        "id": "W4R-D-CONSORT-2025-STATEMENT",
+        "section": "Fig 1, CONSORT 2025 flow diagram (phases enrolment, intervention allocation, follow-up and data analysis; one column per group)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1200 × 640 px (estimate)",
+      "expected": "Two arms at 24 px with 29 px leading and 20 px box padding: two 500 px arm columns, a 160 px centre channel that holds the phase names as in the CONSORT 2025 template (bold Allocation is 123 px), 20 px insets. Geist at 24 px: Received allocated intervention (n = 51) is 436 px plus a 24 px indent and fits the 468 px text width; Did not receive allocated intervention (n = 3) is 491 px and wraps. Heights: enrolment 136 (trunk left of centre so the excluded box is 540 px wide and its four lines stay single), split 32, allocation 165 (five lines), join 24, follow-up 136 (four lines), join 24, analysis 107 (three lines), total 624 px. Refuse a smaller box and name the 1200 × 640 px minimum; on a narrower box use a data table of counts by group and phase instead."
+    },
+    {
+      "case": "Two trial groups",
+      "expected": "Give each group its own column from allocation to analysis, as in the CONSORT 2025 template. Show losses and their reasons inside the group's box for that phase."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Three arms fill the 16:9 body, estimate 1680 × 660: a 160 px phase-name gutter, two 48 px channels and three 461 px arm columns. Received allocated intervention (n = 51) wraps at 461 px, so the allocation box grows to six lines; keep each loss to one reason line. Two arms on 4:3. Four or more arms: split by phase across slides with the group names and totals repeated, or use a data table of counts by group and phase."
+    },
+    {
+      "case": "Long group names or reasons",
+      "expected": "Wrap within the phase box. Give a specific reason with its count on each line. Put a full group name in the caption when a short name is used in the box."
+    },
+    {
+      "case": "Missing counts",
+      "expected": "Keep a known zero as n = 0. CONSORT 2025 E&E notes that the number assessed for eligibility may not be known; then say \"not recorded\" rather than dropping the box. Omit the discontinued line only where the design rules it out (the E&E names surgery and vaccination). Refuse a claim of complete CONSORT reporting when allocation, follow-up or analysis counts are missing, and name the counts needed."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse counts that do not add up from one phase to the next, and more arms, reason lines or follow-up rounds than fit the placed box. Ask to reconcile the counts, or split by phase across slides with the group totals repeated, or use a data table of counts by group and phase."
+    }
+  ],
+  "measures": [
+    {
+      "id": "participant-flow-arm-slot-fill",
+      "what": "Allocation box width relative to adjacent arm pitch",
+      "how": "For each adjacent pair at initial allocation take the mean width of its two allocation boxes divided by the distance between their horizontal centres. Exclude stage and exclusions boxes. Take the median across adjacent pairs and multiply by 100.",
+      "min": 60,
+      "max": 89,
+      "unit": "%",
+      "basis": "Measured, no published source. Widths and pitches read from raster box edges, rechecked by pixel scan: coaching 475 and 543 px on an 848 px pitch (60.0%), stroke 858 and 932 px on 1060 (84.4%), placebos 303 px on 344 (88.1%). The CONSORT 2025 template itself (PLOS Medicine Fig 1) measures 1829 and 1799 px on a 2557 px pitch, 70.9%, inside the range. The coaching figure's low value comes from its intervention arm splitting into two columns below allocation."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "name": "system-context",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Introduce one software system through the people who use it and the external systems it directly interacts with.",
+  "references": [
+    {
+      "title": "Simon Brown, Internet Banking System context diagram",
+      "url": "https://c4model.com/images/examples/SystemContext.png",
+      "what was measured": "Raster node outlines. Target box 458 px wide. The person body and two external systems are about 408, 458 and 458 px wide. Target divided by median peer width is 100%.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Simon Brown, Spring PetClinic context diagram",
+      "url": "https://c4model.com/images/spring-petclinic-system-context.png",
+      "what was measured": "Raster node outlines. The system box is 452 px wide and the clinic employee body is 402 px wide. Target divided by median peer width is 112.4%.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Decidim developer documentation, System Context diagram",
+      "url": "https://docs.decidim.org/en/develop/develop/_images/diag-47b70d1c7c8f687ddaf5ea3a3fcd9531a956e8e9.svg",
+      "what was measured": "SVG rectangles. Decidim is 218.77 units wide. The seven surrounding rectangles measure 194.15, 201.07, 203.48, 212.75, 213.45, 216.43 and 218.45, median 212.75 units. Target divided by median peer width is 102.8%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "system-context-one-system",
+      "rule": "Does the diagram show one software system as its subject, with its users and the other systems it interacts with drawn around it?",
+      "source": {
+        "id": "W4-EFS-C4-CONTEXT",
+        "section": "Opening paragraph (\"Draw a diagram showing your system as a box in the centre, surrounded by its users and the other systems that it interacts with\") and Scope (\"A single software system\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-direct-neighbours",
+      "rule": "Is every person and external system on the diagram directly connected to the system in scope?",
+      "source": {
+        "id": "W4-EFS-C4-CONTEXT",
+        "section": "Supporting elements (\"People ... and software systems (external dependencies) that are directly connected to the software system in scope\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-level",
+      "rule": "Does the drawing show only people and software systems, with no technologies, protocols or internal parts of the system in scope?",
+      "source": {
+        "id": "W4-EFS-C4-CONTEXT",
+        "section": "Opening paragraph (\"The focus should be on people ... and software systems rather than technologies, protocols and other low-level details\"). The page has no Introduction heading."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-element-type",
+      "rule": "Does every person and system show its type (such as Person or Software System) and a short description of what it does?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements (\"The type of every element should be explicitly specified\"; \"Every element should have a short description, to provide an “at a glance” view of key responsibilities\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-scope-title",
+      "rule": "Does the title name the diagram type and the system in scope, as in “System Context diagram for Internet Banking System”?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams (\"Every diagram should have a title describing the diagram type and scope\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-key",
+      "rule": "Does one key explain the notation used on the drawing (shapes, colours, border styles, line types, arrowheads), and any acronym a general reader would not know?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams (\"Every diagram should have a key/legend explaining the notation being used\"; acronyms \"explained in the diagram key/legend\") and Diagram key/legend"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "system-context-relationship",
+      "rule": "Does every line run one way and carry a label that states the intent of the relationship, reads in the direction of the arrow, and is more specific than a single word such as “Uses”?",
+      "source": {
+        "id": "C4N",
+        "section": "Relationships (\"Every line should represent a unidirectional relationship\"; \"Every line should be labelled ... ideally avoiding single words like, “Uses”\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 860 × 520 px (estimate)",
+      "expected": "Two columns of 320 px nodes with a 220 px channel between them, holding the system in scope and up to three neighbours (a person above it, two external systems in the second column), as in the Internet Banking example. Geist widths: “Personal Banking Customer” is 388 px at 28 px bold, so it wraps to two lines in a 288 px text width; “[Software System]” is 211 px at 24 px. A node with a two-line name, a type line and a two-line description is about 194 px tall. Two ranks plus an 80 px channel come to 468 px, and a 24 px key line brings the box to about 520 px. A specific two-line relationship label such as “Gets account data / from” needs about 200 px, so a horizontal channel is 220 px, not 100. Refuse a smaller box and name the 860 × 520 px minimum."
+    },
+    {
+      "case": "Two neighbours",
+      "expected": "Show the system in scope with one person and one external system, each joined by its own labelled one-way line. Draw a line between the two neighbours only when it is a relationship the reader needs."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Six neighbours on a 16:9 body: three columns by three ranks, about 1400 × 600 px (estimate), with one-line names and one-line descriptions (node about 128 px tall; 3 × 128 + 2 × 80 channels + key = about 590 px). Two-line descriptions push three ranks past 680 px, so they fit only four neighbours in two ranks. On 4:3 (about 1246 px) two columns hold four neighbours."
+    },
+    {
+      "case": "Long role or system names",
+      "expected": "Wrap at a word boundary and keep the element type line visible. Explain an abbreviation in the key."
+    },
+    {
+      "case": "Missing relationship intent or target",
+      "expected": "Ask for the actual interaction before drawing a line; never label it with a bare “Uses”. Leave out a neighbour whose link to the system in scope is unknown, and say so outside the diagram."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse more than six neighbours, or a layout whose labelled lines cannot fit. Suggest one system context per audience, the hub and spoke block when the neighbours need no labelled interactions, or the architecture block to show how the system is built inside."
+    }
+  ],
+  "measures": [
+    {
+      "id": "system-context-target-width",
+      "what": "Width of the system in scope relative to the typical neighbour",
+      "how": "Divide the width of the target node body by the median width of all surrounding person bodies and external-system boxes. Omit avatars, keys, labels outside the boxes and arrowheads. Multiply by 100.",
+      "min": 100,
+      "max": 113,
+      "unit": "%",
+      "basis": "Measured, no published source. Three proportionally measured C4 diagrams, including one single-actor diagram. The ratio uses the same units before and after a 1920 × 1080 fit."
+    }
+  ]
+}
