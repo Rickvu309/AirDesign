@@ -238,6 +238,8 @@
     "sizing.radar.minimum.h": 680,
     "sizing.radar.minimum.w": 940,
     "sizing.radar.profileLabelGap": "{space.100}",
+    "sizing.radar.segmentDivisions": 3,
+    "sizing.radar.spokeLabelClearance": 2,
     "sizing.rangeChart.minimum.h": 464,
     "sizing.rangeChart.minimum.w": 1128,
     "sizing.rangeRow": "{space.900}",

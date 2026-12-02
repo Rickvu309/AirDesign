@@ -2,7 +2,6 @@ import { address, choice, emphasis, emphases, picture, text } from "../block-pro
 import { definePart } from "./define-part.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const arrow = "M0.385 0.3 L0.731 0.5 L0.385 0.7 Z"
 
 export const videoPlaceholder = definePart({
   name: "video-placeholder",
@@ -17,6 +16,7 @@ export const videoPlaceholder = definePart({
   },
   variants: emphases,
   settings: {
+    arrowPath: "M0.385 0.3 L0.731 0.5 L0.385 0.7 Z",
     plays: {
       small: "{part.video-placeholder.play.small}",
       regular: "{part.video-placeholder.play.regular}",
@@ -31,7 +31,7 @@ export const videoPlaceholder = definePart({
     glyph: "{part.video-placeholder.glyph}",
     empty: "background2",
   },
-  build: ({ name, poster, video, size, emphasis }, { plays, radius, discs, glyph, empty }) => ({
+  build: ({ name, poster, video, size, emphasis }, { arrowPath, plays, radius, discs, glyph, empty }) => ({
     type: "frame",
     name,
     props: {
@@ -80,7 +80,7 @@ export const videoPlaceholder = definePart({
             type: "shape",
             name: `${name} play glyph`,
             props: {
-              geometry: { kind: "path", d: arrow },
+              geometry: { kind: "path", d: arrowPath },
               sizing: { w: "fill", h: "fill" },
               fills: [{ kind: "solid", color: glyph }],
             },

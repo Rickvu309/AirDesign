@@ -51,6 +51,9 @@ export const axis = definePart({
           }),
         ],
       }
+    const halfStem = kit.number(weight) / kit.number(arrow) / 2
+    const inner = String(1 / 2 - halfStem)
+    const outer = String(1 / 2 + halfStem)
     return {
       type: "frame",
       name,
@@ -63,7 +66,10 @@ export const axis = definePart({
           type: "shape",
           name: "Corner",
           props: {
-            geometry: { kind: "path", d: "M0.4375 0 L0.5625 0 L0.5625 0.4375 L1 0.4375 L1 0.5625 L0.4375 0.5625 Z" },
+            geometry: {
+              kind: "path",
+              d: `M${inner} 0 L${outer} 0 L${outer} ${inner} L1 ${inner} L1 ${outer} L${inner} ${outer} Z`,
+            },
             box: at(arrow, arrow),
             sizing: { w: "fixed", h: "fixed" },
             fills,
