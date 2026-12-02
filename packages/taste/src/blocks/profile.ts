@@ -1,15 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  filled,
-  type Item,
-  items,
-  keysOf,
-  picture,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, filled, type Item, items, keysOf, picture, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -62,7 +51,7 @@ export const profile = defineBlock({
   purpose: "Introduce one person or one organisation with its picture and a few key facts as labels and values.",
   guidance: `Give one subject: a person (subjectKind person, shown in a circle) or an organisation (subjectKind organisation, shown by its logo). Give picture only for a real photo of the person or the organisation's own logo; without one, a person shows initials and an organisation its name. Give three to ${String(profileRules.most)} facts that help the audience judge the subject for this slide, each a short label and its value with its unit or currency ("Revenue 2025", "€4.2bn"), and the year or "as of" date for a figure that changes. A fact with no value is dropped. Seven or more facts sit in two columns. For several people use team-grid.`,
   layout: "grid",
-  minimum: blockRules({ w: 880 }),
+  minimum: { w: "{sizing.profile.minimum.w}" },
   props: {
     subject: filled("Christina Koch", "the person's or organisation's name"),
     subjectKind: choice(["person", "organisation"], "person"),

@@ -1,6 +1,6 @@
 import {
+  aspect,
   BlockPropertyError,
-  blockRules,
   type Entry,
   filled,
   keysOf,
@@ -15,12 +15,8 @@ import { joinLastWords } from "../last-words.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const pressRules = blockRules({
-  ...counts({ fewest: 3, oneColumn: 4, most: 8, mostWords: 23 }),
-  widest: 0.1,
-  narrowest: 20,
-  ...counts({ listed: 17 }),
-})
+const pressRules = counts({ fewest: 3, oneColumn: 4, most: 8, mostWords: 23, listed: 17 })
+const pictureRatio = aspect(1)
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const opening = /^["'“‘«]/u
@@ -48,8 +44,8 @@ function mentionsOf(mentions: readonly Entry[]): readonly Mention[] {
         `mentions.${String(at)}.line`,
         `mention ${String(at + 1)} runs to ${String(counted(said))} words. Cut it to the headline, or the sentence that makes the claim, with an ellipsis (…) for any gap.`,
       )
-    const given = ratio.trim() === "" ? 1 : Number(ratio)
-    if (!(given >= pressRules.widest && given <= pressRules.narrowest))
+    const given = ratio.trim() === "" ? pictureRatio.default : Number(ratio)
+    if (!pictureRatio.accepts(given))
       refuse(
         `mentions.${String(at)}.ratio`,
         `give masthead ${String(at + 1)}'s ratio as its width over its height, such as 5.2.`,
@@ -88,7 +84,7 @@ export const pressMentions = defineBlock({
   purpose: "Show outside recognition as publication marks, each with the line it printed.",
   guidance: `Give three to ${String(pressRules.most)} mentions that back the claim in the title, each from a named publication or rater: its name, optionally the https address of its masthead with ratio, its width over its height, as text such as "5.2", and line, its own words: the headline as printed, a passage of at most ${String(pressRules.mostWords)} words with an ellipsis (…) for any gap, or the name of the award. Never reword a line. Lines print in quotation marks. When any mention is more than a year old, put the year in every line's publication name, such as "NPR, 2024". Four mentions or fewer sit in one column, more in two.`,
   layout: "grid",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.pressMentions.minimum.w}" },
   props: {
     title: text("Seven outlets called Artemis II a historic, record-breaking flight", titleMeaning),
     mentions: records(

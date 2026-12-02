@@ -1,18 +1,8 @@
 import { propOf, readNodeId, type Resolved } from "@airdesign/doom"
 
-import {
-  aspect,
-  blockRules,
-  BlockPropertyError,
-  choice,
-  filled,
-  keysOf,
-  picture,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { aspect, BlockPropertyError, choice, filled, keysOf, picture, records, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 
@@ -20,22 +10,12 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const letters = "abcd"
-const rules = blockRules({
-  ...counts({ fewest: 2, standard: 3 }),
-  wideOnly: 1280,
-  height: 310,
-  threeMinimum: 1140,
-  threeHeight: 252,
-  fourHeight: 252,
-  pairWidth: 488,
-  threeWidth: 312,
-  fourWidth: 302,
-  ...counts({ arrowCoordinates: 4, arrowsPerView: 4 }),
-  scaleLabelRoom: 112,
-  scaleHeight: 44,
-  inset: 0.015,
-})
-const minimum = blockRules({ w: 1000, h: 648 })
+const rules = counts({ fewest: 2, standard: 3, arrowCoordinates: 4, arrowsPerView: 4 })
+const viewLimits = {
+  pair: { w: "{layout.region.medicalImagePanel.pair.view.w}", h: "{layout.region.medicalImagePanel.pair.view.h}" },
+  three: { w: "{layout.region.medicalImagePanel.three.view.w}", h: "{layout.region.medicalImagePanel.three.view.h}" },
+  four: { w: "{layout.region.medicalImagePanel.four.view.w}", h: "{layout.region.medicalImagePanel.four.view.h}" },
+} as const
 const split = "Split the views across two slides and repeat the finding in each caption."
 const sample = [
   {
@@ -105,7 +85,7 @@ function calibrationOf(
 type Point = { readonly x: number; readonly y: number }
 type Arrow = readonly [Point, Point]
 
-function arrowsOf(raw: string, letter: string): readonly Arrow[] {
+function arrowsOf(raw: string, letter: string, inset: number): readonly Arrow[] {
   const lines = raw
     .split("\n")
     .map((line) => line.trim())
@@ -124,7 +104,7 @@ function arrowsOf(raw: string, letter: string): readonly Arrow[] {
       y === undefined ||
       tipX === undefined ||
       tipY === undefined ||
-      coords.some((at) => !Number.isFinite(at) || at < rules.inset || at > 1 - rules.inset) ||
+      coords.some((at) => !Number.isFinite(at) || at < inset || at > 1 - inset) ||
       (x === tipX && y === tipY)
     )
       throw new BlockPropertyError(
@@ -144,10 +124,14 @@ function scaleSpot(
   arrows: readonly Arrow[],
   side: string,
   letter: string,
+  inset: number,
+  kit: Kit,
 ) {
-  const width = (calibration.length / calibration.pixelSize) * calibration.imageScale + rules.scaleLabelRoom
+  const labelRoom = kit.number("{layout.region.medicalImagePanel.scaleLabelRoom}")
+  const scaleHeight = kit.number("{layout.region.medicalImagePanel.scaleHeight}")
+  const width = (calibration.length / calibration.pixelSize) * calibration.imageScale + labelRoom
   const { w, h } = box
-  const left = rules.inset
+  const left = inset
   const right = 1 - left
   const corners = [
     { x: left, y: right, align: "top-left", left: true, top: true },
@@ -158,17 +142,14 @@ function scaleSpot(
   const best = corners
     .map((corner) => {
       const x = (corner.left ? left : right) * w - (corner.left ? 0 : width)
-      const y = (corner.top ? left : right) * h - (corner.top ? 0 : rules.scaleHeight)
+      const y = (corner.top ? left : right) * h - (corner.top ? 0 : scaleHeight)
       const distance = Math.min(
         ...arrows.map(([start, end]) => {
           const left = Math.min(start.x, end.x) * w
           const right = Math.max(start.x, end.x) * w
           const top = Math.min(start.y, end.y) * h
           const bottom = Math.max(start.y, end.y) * h
-          return Math.hypot(
-            Math.max(left - x - width, x - right, 0),
-            Math.max(top - y - rules.scaleHeight, y - bottom, 0),
-          )
+          return Math.hypot(Math.max(left - x - width, x - right, 0), Math.max(top - y - scaleHeight, y - bottom, 0))
         }),
       )
       return { corner, distance }
@@ -188,9 +169,13 @@ export const medicalImagePanel = defineBlock({
     "Give two to four comparable views on 16:9 or up to three on 4:3. Crop the views to the same aspect ratio and keep the relevant anatomy. Remove patient identifiers, institution names and vendor logos before uploading. Give clearance as cleared after checking de-identification and reuse rights. State the finding first, then give each view's modality, plane, and sequence or contrast phase where applicable. Name what the arrows point to in mark. Add R or L when the side matters. Supply calibrated horizontal pixel spacing, the cropped source width and a bar length in millimetres to draw a scale bar. Give the measured size in the caption when calibration is unavailable, or state that the scale is unavailable. Set sizeMatters to yes if the reader must judge size. Use annotated-picture for one view.",
   layout: "grid",
   minimum: ({ views }) => ({
-    ...minimum,
+    h: "{sizing.medicalImagePanel.minimum.h}",
     w:
-      views.length > rules.standard ? rules.wideOnly : views.length === rules.standard ? rules.threeMinimum : minimum.w,
+      views.length > rules.standard
+        ? "{sizing.medicalImagePanel.minimum.wide.w}"
+        : views.length === rules.standard
+          ? "{sizing.medicalImagePanel.minimum.three.w}"
+          : "{sizing.medicalImagePanel.minimum.w}",
   }),
   props: {
     title: filled("Three landmarks define the Frankfurt plane"),
@@ -228,19 +213,14 @@ export const medicalImagePanel = defineBlock({
   build: ({ title, finding, aspect, views, sizeMatters, size, credit }, kit) => {
     if (views.length < rules.fewest)
       throw new BlockPropertyError("views", "Give at least two comparable views. Use annotated-picture for one view.")
-    const maxWidth =
+    const limit =
       views.length === rules.fewest
-        ? rules.pairWidth
+        ? viewLimits.pair
         : views.length === rules.standard
-          ? rules.threeWidth
-          : rules.fourWidth
-    const maxHeight =
-      views.length === rules.fewest
-        ? rules.height
-        : views.length === rules.standard
-          ? rules.threeHeight
-          : rules.fourHeight
-    const box = pictureBox(aspect, { w: maxWidth, h: maxHeight })
+          ? viewLimits.three
+          : viewLimits.four
+    const box = pictureBox(aspect, { w: kit.number(limit.w), h: kit.number(limit.h) })
+    const inset = kit.number("{layout.region.medicalImagePanel.annotationInset}")
     const keys = keysOf(
       views.map(
         ({ picture, modality, plane, sequence }) => picture || [modality, plane, sequence].filter(Boolean).join(" "),
@@ -269,7 +249,7 @@ export const medicalImagePanel = defineBlock({
           "views",
           `Remove patient, institution and vendor identifiers from view ${letter} and confirm permission to reuse it before marking its clearance as cleared.`,
         )
-      const arrows = arrowsOf(arrow, letter)
+      const arrows = arrowsOf(arrow, letter, inset)
       const mark = explanation.trim()
       if (arrows.length > 0 && mark === "")
         throw new BlockPropertyError("views", `Say what the arrow in view ${letter} points to.`)
@@ -360,7 +340,7 @@ export const medicalImagePanel = defineBlock({
                         "scale-bar",
                         { name: `${name} scale`, ...calibration },
                         {
-                          plot: scaleSpot(box, calibration, arrows, side, letter),
+                          plot: scaleSpot(box, calibration, arrows, side, letter, inset, kit),
                         },
                       ),
                     ]),

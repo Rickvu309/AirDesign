@@ -1,4 +1,4 @@
-import { blockRules, choice, filled, picture, text } from "../block-props.js"
+import { choice, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const heroPicture = defineBlock({
@@ -9,7 +9,7 @@ export const heroPicture = defineBlock({
     "Place it on its own slide. Give picture the https address of a sharp photo at least 1920 px wide of the place, product or people the headline names. Keep the headline to two lines; the kicker is optional. Set side to top when the picture's subject sits low.",
   layout: "grid",
   fills: "slide",
-  minimum: blockRules({ w: 1440, h: 830 }),
+  minimum: { w: "{sizing.heroPicture.minimum.w}", h: "{sizing.heroPicture.minimum.h}" },
   props: {
     picture: picture(),
     kicker: text("Hamburg terminal visit"),

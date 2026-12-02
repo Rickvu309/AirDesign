@@ -1,4 +1,4 @@
-import { aspect, BlockPropertyError, blockRules, filled, picture, text, counts } from "../block-props.js"
+import { aspect, BlockPropertyError, filled, picture, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -18,7 +18,7 @@ export const customerQuote = defineBlock({
   guidance:
     "Cut the words to the sentence that makes the point, at most 30 words, with an ellipsis (…) for any gap. Give person, role and company; for an interview quote without a name, give the role and the kind of organisation in role and leave person and company empty. Give picture only for a real photo of the person quoted, and logo only for the company's own logo with logoRatio its width over its height. One block holds one voice.",
   layout: "sequence",
-  minimum: blockRules({ w: 560 }),
+  minimum: { w: "{sizing.customerQuote.minimum.w}" },
   props: {
     words: filled(
       "We cut the month-end close from nine days to four, and nobody works the weekend any more.",

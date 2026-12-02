@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { none } from "./table.js"
 
@@ -23,7 +23,7 @@ export const conversation = defineBlock({
   guidance:
     "Give two speakers and two to six turns. Use four turns at most if a message takes two lines. Name the speaker on every turn. Give each turn a short key if it needs to retain hand edits when its words change. Name a key (or its exact words if no key) in focus to outline the turn. Use note for transcriber descriptions, omissions and redactions. State whether the exchange is illustrative or identify its source.",
   layout: "sequence",
-  minimum: blockRules({ w: 856, h: 400 }),
+  minimum: { w: "{sizing.conversation.minimum.w}", h: "{sizing.conversation.minimum.h}" },
   props: {
     title: filled("Bay changes come by phone"),
     source: filled("Illustrative dispatch call"),

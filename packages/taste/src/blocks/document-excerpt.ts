@@ -1,7 +1,6 @@
 import {
   aspect,
   BlockPropertyError,
-  blockRules,
   filled,
   fraction,
   keysOf,
@@ -15,10 +14,9 @@ import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 
 const minimum = {
-  regular: blockRules({ w: 1040, h: 680 }),
-  compact: blockRules({ w: 1040, h: 380 }),
-}
-const photoWidth = blockRules({ regular: 396, compact: 396 })
+  regular: { w: "{sizing.documentExcerpt.minimum.regular.w}", h: "{sizing.documentExcerpt.minimum.regular.h}" },
+  compact: { w: "{sizing.documentExcerpt.minimum.compact.w}", h: "{sizing.documentExcerpt.minimum.compact.h}" },
+} as const
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
@@ -125,7 +123,10 @@ export const documentExcerpt = defineBlock({
                 name: "Page detail",
                 props: {
                   cell: { row: 0, col: 0 },
-                  box: pictureBox(aspect, { w: photoWidth[form], h: minimum[form].h }),
+                  box: pictureBox(aspect, {
+                    w: kit.number("{layout.region.documentExcerpt.photo.w}"),
+                    h: kit.number(minimum[form].h),
+                  }),
                   sizing: { w: "fixed", h: "fixed" } as const,
                   layout: { mode: "plot", x: unit, y: unit, padding: flat } as const,
                 },

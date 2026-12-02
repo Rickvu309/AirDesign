@@ -1,9 +1,8 @@
-import { BlockPropertyError, blockRules, filled, items, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, counts } from "../block-props.js"
 import type { LayoutFrame, PartNode } from "../block-tree.js"
 import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
-const minimum = blockRules({ w: 1000, h: 336 })
 const limits = counts({ lines: 12, columns: 80, notes: 2 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sample = [
@@ -64,7 +63,7 @@ export const codeBlock = defineBlock({
     'Introduce the excerpt with one sentence that says what to look for. Use a language or file name as the code label. Preserve indentation and show omissions with a comment in the language’s syntax. Break lines at syntactically valid points before they reach 80 characters or run past the box. Give up to two notes, each with its visible line number as text, such as { line: "8", text: "Low numbers first." }.',
   layout: "sequence",
   forms: ["beside", "below"],
-  minimum,
+  minimum: { w: "{sizing.codeBlock.minimum.w}", h: "{sizing.codeBlock.minimum.h}" },
   props: {
     introduction: filled("the function returns ready jobs in ascending priority order."),
     file: filled("queue.js", "the language or file name"),

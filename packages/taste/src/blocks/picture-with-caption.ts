@@ -1,4 +1,4 @@
-import { blockRules, choice, filled, picture } from "../block-props.js"
+import { choice, filled, picture } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const pictureWithCaption = defineBlock({
@@ -8,7 +8,7 @@ export const pictureWithCaption = defineBlock({
   guidance:
     "Give picture the https address of a sharp photo at least as wide as the block. Write the caption as one sentence of up to three lines that says what the picture shows, where and when, and name anyone in it or the credit it needs. Use picture-grid for two or more pictures.",
   layout: "grid",
-  minimum: blockRules({ w: 408, h: 340 }),
+  minimum: { w: "{sizing.pictureWithCaption.minimum.w}", h: "{sizing.pictureWithCaption.minimum.h}" },
   props: {
     picture: picture(),
     caption: filled(

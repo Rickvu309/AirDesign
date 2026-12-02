@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  type Entry,
-  filled,
-  keysOf,
-  picture,
-  records,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, type Entry, filled, keysOf, picture, records, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -38,7 +28,7 @@ export const deviceShowcase = defineBlock({
   purpose: "Show a product’s flow as two or three real screens in device outlines, each labelled.",
   guidance: `Say the point in the slide title. Give two or ${String(deviceShowcaseRules.most)} screens in the order of the flow, each the https address of a real screenshot of the product in use, with any real person's data replaced, and a short label that says what the screen shows; labels in one form. Every screen sits in the same outline at one size: browser for web pages, laptop for desktop windows. For one screen use screenshot; for more, pick the steps that make the point or use picture-grid.`,
   layout: "grid",
-  minimum: blockRules({ w: 1040, h: 336 }),
+  minimum: { w: "{sizing.deviceShowcase.minimum.w}", h: "{sizing.deviceShowcase.minimum.h}" },
   props: {
     device: choice(desktops, "browser"),
     screens: records(

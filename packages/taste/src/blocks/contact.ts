@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Entry,
-  filled,
-  picture,
-  records,
-  text,
-  keysOf,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, type Entry, filled, picture, records, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -111,7 +101,7 @@ export const contact = defineBlock({
   purpose: "Close a deck with the people to contact, each with role, phone and email.",
   guidance: `Give each person a name, a role and at least a phone number or an email address, every phone number in one style. Give picture only for a real photo of that person; others show their initials. List at most ${String(contactRules.most)} people, and nine or more only on a wide slide; for more, give the team's shared address as one entry.`,
   layout: "grid",
-  minimum: blockRules({ w: 900 }),
+  minimum: { w: "{sizing.contact.minimum.w}" },
   props: {
     people: records(
       { name: filled("Maya Chen"), role: text(""), email: text(""), phone: text(""), picture: picture() },

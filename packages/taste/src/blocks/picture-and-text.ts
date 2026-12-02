@@ -1,4 +1,4 @@
-import { blockRules, choice, filled, list, picture, text } from "../block-props.js"
+import { choice, filled, list, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -10,7 +10,7 @@ export const pictureAndText = defineBlock({
   guidance:
     "Give picture the https address of a sharp photo. Write three to five points, one sentence each, about what the picture shows, in one grammatical form. Leave the header empty to drop it. Put the picture on the left when the slide before had it on the right.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.pictureAndText.minimum.w}" },
   props: {
     picture: picture(),
     header: text("Koper had no queue"),

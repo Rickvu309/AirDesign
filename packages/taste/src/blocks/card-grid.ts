@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Entry,
-  filled,
-  keysOf,
-  picture,
-  records,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
@@ -88,7 +78,7 @@ export const cardGrid = defineBlock({
   guidance:
     "Give two to six cards in the order the title implies, each a sharp photo's https address of the example its title names, a title of a few words, and a line of one short sentence; titles in one form and lines of about one length. Every picture is cropped to the same frame; a card without a picture keeps its place with a plain fill. Two to four cards sit in one row, five or six in three columns of two rows. For pictures with titles alone use picture-grid.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.cardGrid.minimum.w}" },
   props: {
     title: text("Four machines carry each box from the ship to the gate", titleMeaning),
     cards: records(

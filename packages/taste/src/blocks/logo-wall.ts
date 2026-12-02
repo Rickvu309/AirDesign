@@ -1,6 +1,6 @@
 import {
+  aspect,
   BlockPropertyError,
-  blockRules,
   type Entry,
   filled,
   keysOf,
@@ -14,13 +14,8 @@ import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-export const logoWallRules = blockRules({
-  ...counts({ fewest: 4, most: 30 }),
-  inRow: 5,
-  widest: 0.1,
-  narrowest: 20,
-  ...counts({ listed: 40 }),
-})
+const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, listed: 40 })
+const pictureRatio = aspect(1)
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
@@ -39,8 +34,8 @@ function marksOf(logos: readonly Entry[]): readonly Mark[] {
       `${String(logos.length)} logos are too many to read. Keep the ${String(logoWallRules.most)} that matter, or split them into labelled walls.`,
     )
   return logos.map(({ company = "", picture = "", ratio = "" }, at) => {
-    const given = ratio.trim() === "" ? 1 : Number(ratio)
-    if (!(given >= logoWallRules.widest && given <= logoWallRules.narrowest))
+    const given = ratio.trim() === "" ? pictureRatio.default : Number(ratio)
+    if (!pictureRatio.accepts(given))
       refuse(
         `logos.${String(at)}.ratio`,
         `give logo ${String(at + 1)}'s ratio as its width over its height, such as 3.4.`,
@@ -75,7 +70,7 @@ export const logoWall = defineBlock({
   purpose: "Show customers, partners or investors as logos of equal weight on an even grid.",
   guidance: `Give four to ${String(logoWallRules.most)} logos, each the company's name, the https address of its own logo (a PNG with a clear background, whole and unaltered) and ratio, its width over its height as text such as "3.4". Every logo gets the same area, so a wide wordmark and a round badge weigh the same, at most five to a row. A logo without a picture shows the company's name. Give the version of each logo made for a light background: on a dark style every logo sits on its own light tile. Say in the title what the logos are: customers, partners or investors. One call fetches at most ten new pictures: for more logos, insert the wall with ten, then update it with every logo, giving the first ten as the hashes its origin props now hold. For more than thirty, keep the ones that matter or split them into labelled walls.`,
   layout: "grid",
-  minimum: blockRules({ w: 1216 }),
+  minimum: { w: "{sizing.logoWall.minimum.w}" },
   props: {
     title: text("AirDesign is built with these thirteen tools and standards", titleMeaning),
     logos: records(

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, picture, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, picture, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -31,7 +31,7 @@ export const persona = defineBlock({
   guidance:
     "Name one realistic fictional user and their role. Say what brings them to the product. Give up to three specific goals and three frustrations that would affect what you build. Add a portrait only when you have one for the persona. Use tentative for an illustrative persona. Use research-based when research supports it. Use findings-and-implications for more needs.",
   layout: "grid",
-  minimum: blockRules({ w: 904, h: 400 }),
+  minimum: { w: "{sizing.persona.minimum.w}", h: "{sizing.persona.minimum.h}" },
   props: {
     person: filled("Mara Ortiz"),
     role: filled("Warehouse dispatcher"),
