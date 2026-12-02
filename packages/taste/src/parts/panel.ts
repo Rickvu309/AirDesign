@@ -9,12 +9,12 @@ export const panel = definePart({
   props: {
     name: text("Panel"),
     title: text("Revenue streams"),
-    density: choice(["regular", "compact"], "regular"),
+    density: choice(["regular", "compact", "flow"], "regular"),
     emphasis,
   },
   variants: emphases,
   settings: {
-    titleStyles: { regular: "body2", compact: "caption" },
+    titleStyles: { regular: "body2", compact: "caption", flow: "caption" },
     inset: "{part.panel.inset}",
     gap: "{part.panel.gap}",
     compactInset: "{part.panel.inset.compact}",
@@ -29,7 +29,7 @@ export const panel = definePart({
     { titleStyles, inset, gap, compactInset, compactGap, radius, weight, fill, outline },
     content,
   ) => {
-    const compact = density === "compact"
+    const compact = density !== "regular"
     const padding = compact ? compactInset : inset
     return {
       type: "frame",
@@ -38,11 +38,11 @@ export const panel = definePart({
         sizing: { w: "fill", h: "hug" },
         layout: {
           mode: "column",
-          gap: compact ? compactGap : gap,
+          gap: density === "flow" ? 0 : compact ? compactGap : gap,
           padding: { t: padding, r: padding, b: padding, l: padding },
           align: "top-left",
         },
-        radius,
+        radius: density === "flow" ? 0 : radius,
         fills: [{ kind: "solid", color: { var: fill } }],
         ...(emphasis === "emphasised"
           ? {

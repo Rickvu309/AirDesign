@@ -7,5 +7,6 @@
   "part.node.inset": "{inset.text}",
   "part.node.inset.compact": "{space.100}",
   "part.node.inset.detail": "{space.150}",
+  "part.node.soft": "{opacity.200}",
   "part.node.weight": "{stroke.regular}"
 }

@@ -26,6 +26,7 @@ import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
 import { orgChart } from "../org-chart.js"
+import { participantFlow } from "../participant-flow.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
@@ -34,6 +35,7 @@ import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
 import { swot } from "../swot.js"
+import { systemContext } from "../system-context.js"
 import { valueChain } from "../value-chain.js"
 import { venn } from "../venn.js"
 import { workedExample } from "../worked-example.js"
@@ -67,6 +69,7 @@ export const explain = [
   logicModel,
   maturityLadder,
   orgChart,
+  participantFlow,
   pipeline,
   processFlow,
   pyramid,
@@ -75,6 +78,7 @@ export const explain = [
   stakeholderMap,
   swimlaneFlow,
   swot,
+  systemContext,
   valueChain,
   venn,
   workedExample,
