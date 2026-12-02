@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -43,7 +43,7 @@ export const framework = defineBlock({
   purpose: "Apply a named model to a subject, one box per element.",
   guidance: `Name the model and its subject in model. Give every element of the model, in the model's own order, each with up to ${String(rules.points)} findings for this subject, one a line; an element with no finding yet reads ${notAssessed}. Put an element that spans all the others, such as an enabler, in enabler: it draws as one band under them. For strengths, weaknesses, opportunities and threats use the SWOT block.`,
   layout: "grid",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.framework.minimum.w}" },
   props: {
     model: filled(
       "PESTLE: what drives UK heat pump demand to 2028",

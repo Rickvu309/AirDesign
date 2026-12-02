@@ -1,4 +1,4 @@
-import { blockRules, filled, items, text, counts } from "../block-props.js"
+import { filled, items, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
@@ -24,7 +24,7 @@ export const entityRelationship = defineBlock({
     'Give each entity a name with fields on separate lines. Append PK (primary), FK (foreign) or UK (unique) to key fields, with comma-separated roles for a shared key. Keep identifiers whole, using display aliases in the box and explaining them in the note. Order up to six entities along two rows in a snake: left to right, then right to left. Link adjacent boxes only, with a verb and a known multiplicity at each end (0..1, 1..1, 0..*, or 1..*). Set identity to "identifying" if the parent key forms part of the child primary key, or "non-identifying" otherwise.',
   advice,
   layout: "graph",
-  minimum: blockRules({ w: 1200, h: 380 }),
+  minimum: { w: "{sizing.entityRelationship.minimum.w}", h: "{sizing.entityRelationship.minimum.h}" },
   variants: [],
   props: {
     heading: filled("Customers place orders made up of order lines"),

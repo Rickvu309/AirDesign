@@ -1,26 +1,10 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  focusIn,
-  type Item,
-  items,
-  keysOf,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, focusIn, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { stateOf } from "./phases.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 3, most: 8, perStage: 3 }),
-  gateAfter: 2,
-  ...counts({ halves: 2 }),
-  threeStages: 930,
-  more: 1136,
-})
+const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 })
 
 type Stage = Item<"name" | "activities">
 type Gate = Item<"name" | "criteria">
@@ -151,7 +135,12 @@ export const stageGate = defineBlock({
   guidance:
     'List three to eight stages in time order, each named in the same form, with its activities one per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. Give one gate between each pair of stages, named by the decision it takes ("Budget approval"), with criteria that say what must be shown to pass; a gate whose criteria are open reads Criteria to be agreed. Every gate is a go or no-go decision. Set current to the stage the project is in now: the stages before it read Done and the gates before it Passed. Use phases when there are no decisions between stages, a flowchart when a decision sends work down different paths, and decisions needed when the point is the decisions themselves.',
   layout: "sequence",
-  minimum: ({ stages }) => ({ w: stages.length > rules.fewest ? rules.more : rules.threeStages }),
+  minimum: ({ stages }) => ({
+    w:
+      stages.length > rules.fewest
+        ? "{sizing.stageGate.minimum.moreStages.w}"
+        : "{sizing.stageGate.minimum.threeStages.w}",
+  }),
   props: {
     stages: items(
       ["name", "activities"],

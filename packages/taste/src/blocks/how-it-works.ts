@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -101,7 +101,7 @@ export const howItWorks = defineBlock({
   guidance:
     "Give three to five steps in the order they happen: a short label in the same grammatical form, and a caption of one or two lines saying what happens. Icons are optional: give every step one or none. For two states use before-and-after; for six or more steps use process-flow; for work with owners and dates use next-steps. A narrow box runs the steps top to bottom without icons.",
   layout: "sequence",
-  minimum: { across: blockRules({ w: 1200 }), down: blockRules({ w: 624 }) },
+  minimum: { across: { w: "{sizing.howItWorks.minimum.across.w}" }, down: { w: "{sizing.howItWorks.minimum.down.w}" } },
   props: {
     steps: items(
       ["label", "caption"],

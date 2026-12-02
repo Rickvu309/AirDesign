@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 5, mostParts: 5, groups: 3 }), name: 1.2, held: 3, stack: 6 })
+const rules = counts({ fewest: 2, most: 5, mostParts: 5, groups: 3 })
 
 type Band = Item<"name" | "parts" | "gives">
 type Group = Item<"name" | "from" | "to">
@@ -101,7 +101,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
       cell: { row: at, col: 0 },
       layout: {
         mode: "grid",
-        columns: [{ fr: rules.name }, { fr: rules.held }],
+        columns: [{ fr: "{layout.region.layers.nameShare}" }, { fr: "{layout.region.layers.heldShare}" }],
         rows: gives.trim() === "" ? ["hug"] : ["hug", "hug"],
         gap: "{gap.related}",
         padding: inset,
@@ -138,7 +138,7 @@ export const layers = defineBlock({
   guidance:
     "List the bands top to bottom, with the foundation last; give each band one kind of part and say, in gives, what it gives to the band above. Keep two to five levels: group finer levels as parts inside one band. Groups put a bracket beside neighbouring bands, such as the ones one team runs.",
   layout: "sequence",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.layers.minimum.w}" },
   props: {
     bands: items(
       ["name", "parts", "gives"],
@@ -181,7 +181,10 @@ export const layers = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "grid",
-          columns: brackets.length === 0 ? [{ fr: 1 }] : [{ fr: rules.stack }, { fr: 1 }],
+          columns:
+            brackets.length === 0
+              ? [{ fr: 1 }]
+              : [{ fr: "{layout.region.layers.stackShare}" }, { fr: "{layout.region.layers.bracketShare}" }],
           rows: bands.map(() => "hug"),
           gap: "{space.100}",
           padding: none,

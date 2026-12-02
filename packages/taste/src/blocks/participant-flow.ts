@@ -1,13 +1,9 @@
-import { blockRules, filled, items, text, counts } from "../block-props.js"
+import { filled, items, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
-const limits = blockRules({
-  ...counts({ arms: 3, standard: 2 }),
-  wideWidth: 1592,
-  ...counts({ exclusions: 3, reasons: 2 }),
-})
+const limits = counts({ arms: 3, standard: 2, exclusions: 3, reasons: 2 })
 const advice = "Reconcile the counts, split by phase, or use a data table of counts by group and phase."
 const { refuse, named } = networkRules("participant-flow", advice)
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
@@ -49,7 +45,10 @@ export const participantFlow = defineBlock({
   advice,
   bodyWidthAdvice: { field: "arms", note: "Use two arms on a 4:3 slide. " + advice },
   layout: "graph",
-  minimum: ({ arms }) => blockRules({ w: arms.length > limits.standard ? limits.wideWidth : 1200, h: 640 }),
+  minimum: ({ arms }) => ({
+    w: arms.length > limits.standard ? "{sizing.participantFlow.minimum.wide.w}" : "{sizing.participantFlow.minimum.w}",
+    h: "{sizing.participantFlow.minimum.h}",
+  }),
   variants: [],
   props: {
     heading: filled("104 of 108 randomised participants were analysed"),
@@ -144,7 +143,7 @@ export const participantFlow = defineBlock({
       )
     const link = (from: string, to: string, direction: "right" | "down", routes = "elbow") =>
       kit.part("arrow", { name: `${from} to ${to}`, from, to, direction, route: routes, ends: "touch" })
-    const rows = blockRules({ eligibility: 0, split: 1, allocation: 2, followUp: 3, analysis: 4 })
+    const rows = counts({ eligibility: 0, split: 1, allocation: 2, followUp: 3, analysis: 4 })
     const finalCol = (arms.length - 1) * 2 + 1
     const entrySpan = arms.length > limits.standard ? 2 : 1
     const splitAt = (name: string, col: number, colSpan = 1): LayoutFrame => ({

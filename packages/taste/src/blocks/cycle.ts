@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, keysOf, names, text, counts } from "../block-props.js"
+import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
@@ -55,7 +55,7 @@ export const cycle = defineBlock({
   guidance:
     "Name three to ten steps in the same grammatical form, in the order they run; the last leads back to the first. Use the hub to name what the loop is about.",
   layout: "grid",
-  minimum: blockRules({ w: 720 }),
+  minimum: { w: "{sizing.cycle.minimum.w}" },
   props: {
     steps: names(["More sellers join", "Choice widens", "More buyers come", "Sales per seller rise"], {
       min: 2,

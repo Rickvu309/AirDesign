@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -14,68 +14,47 @@ type Layout = {
   readonly shared: Readonly<Record<string, Spot>>
 }
 
-const two = blockRules({
-  wide: 1.5,
-  high: 1,
-  left: 0.5,
-  right: 1,
-  middle: 0.5,
-  leftOwn: 0.25,
-  rightOwn: 1.25,
-  both: 0.75,
-})
-const three = blockRules({
-  wide: 1.5,
-  high: 1.433,
-  centre: 0.75,
-  top: 0.5,
-  left: 0.5,
-  right: 1,
-  low: 0.933,
-  topOwn: 0.3,
-  leftOwn: 0.26,
-  rightOwn: 1.24,
-  lowOwn: 1.04,
-  leftPair: 0.38,
-  rightPair: 1.12,
-  pair: 0.54,
-  lowPair: 1.05,
-  core: 0.88,
-})
-
-const pair: Layout = {
-  height: "{sizing.set}",
-  domain: [two.wide, two.high],
-  centres: [
-    [two.left, two.middle],
-    [two.right, two.middle],
-  ],
-  own: [
-    [two.leftOwn, two.middle],
-    [two.rightOwn, two.middle],
-  ],
-  shared: { "0+1": [two.both, two.middle] },
+const pair = (kit: Kit): Layout => {
+  const middle = kit.number("{layout.region.venn.pair.middle}")
+  return {
+    height: "{sizing.set}",
+    domain: [kit.number("{layout.region.venn.pair.wide}"), kit.number("{layout.region.venn.pair.high}")],
+    centres: [
+      [kit.number("{layout.region.venn.pair.left}"), middle],
+      [kit.number("{layout.region.venn.pair.right}"), middle],
+    ],
+    own: [
+      [kit.number("{layout.region.venn.pair.leftOwn}"), middle],
+      [kit.number("{layout.region.venn.pair.rightOwn}"), middle],
+    ],
+    shared: { "0+1": [kit.number("{layout.region.venn.pair.both}"), middle] },
+  }
 }
 
-const trio: Layout = {
-  height: "{sizing.venn.h}",
-  domain: [three.wide, three.high],
-  centres: [
-    [three.centre, three.top],
-    [three.left, three.low],
-    [three.right, three.low],
-  ],
-  own: [
-    [three.centre, three.topOwn],
-    [three.leftOwn, three.lowOwn],
-    [three.rightOwn, three.lowOwn],
-  ],
-  shared: {
-    "0+1": [three.leftPair, three.pair],
-    "0+2": [three.rightPair, three.pair],
-    "1+2": [three.centre, three.lowPair],
-    "0+1+2": [three.centre, three.core],
-  },
+const trio = (kit: Kit): Layout => {
+  const centre = kit.number("{layout.region.venn.trio.centre}")
+  const low = kit.number("{layout.region.venn.trio.low}")
+  const pairHeight = kit.number("{layout.region.venn.trio.pair}")
+  return {
+    height: "{sizing.venn.h}",
+    domain: [kit.number("{layout.region.venn.trio.wide}"), kit.number("{layout.region.venn.trio.high}")],
+    centres: [
+      [centre, kit.number("{layout.region.venn.trio.top}")],
+      [kit.number("{layout.region.venn.trio.left}"), low],
+      [kit.number("{layout.region.venn.trio.right}"), low],
+    ],
+    own: [
+      [centre, kit.number("{layout.region.venn.trio.topOwn}")],
+      [kit.number("{layout.region.venn.trio.leftOwn}"), kit.number("{layout.region.venn.trio.lowOwn}")],
+      [kit.number("{layout.region.venn.trio.rightOwn}"), kit.number("{layout.region.venn.trio.lowOwn}")],
+    ],
+    shared: {
+      "0+1": [kit.number("{layout.region.venn.trio.leftPair}"), pairHeight],
+      "0+2": [kit.number("{layout.region.venn.trio.rightPair}"), pairHeight],
+      "1+2": [centre, kit.number("{layout.region.venn.trio.lowPair}")],
+      "0+1+2": [centre, kit.number("{layout.region.venn.trio.core}")],
+    },
+  }
 }
 
 type Set = Item<"name">
@@ -103,7 +82,7 @@ export const venn = defineBlock({
   purpose: "Show what two or three groups share.",
   guidance: `Name two or three sets, each in a few words, and say in zones what sits where they overlap: in names the sets, joined by " + ", such as "Online + In store". A zone you leave out reads None. Keep set names to ${String(rules.nameChars)} characters and zone words short; with three sets a zone between two of them holds about ${String(rules.sideChars)} characters. Use a two-by-two for two yes-or-no criteria.`,
   layout: "graph",
-  minimum: blockRules({ w: 640 }),
+  minimum: { w: "{sizing.venn.minimum.w}" },
   props: {
     sets: items(
       ["name"],
@@ -123,7 +102,7 @@ export const venn = defineBlock({
       if (name.length > rules.nameChars)
         refuse("sets", `"${name}" is longer than ${String(rules.nameChars)} characters; name the set in fewer words`)
     })
-    const layout = named.length === rules.most ? trio : pair
+    const layout = named.length === rules.most ? trio(kit) : pair(kit)
     const said = new Map<string, string>()
     for (const { in: inside, says } of zones as readonly Zone[]) {
       const members = inside.split("+").map((each) => each.trim())

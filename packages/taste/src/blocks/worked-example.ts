@@ -1,9 +1,8 @@
-import { BlockPropertyError, blockRules, filled, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
 
-const minimum = blockRules({ w: 931, h: 506 })
 const count = counts({ min: 2, max: 6 })
 const advice = "Split at a meaningful intermediate result and repeat it at the start of the continuation."
 const refuse = (field: string, reason: string): never => {
@@ -29,7 +28,7 @@ export const workedExample = defineBlock({
   guidance:
     "Name what to solve for in heading and give the starting expression in problem. Supply two to six steps with equation and operation text. Put each new equation beside the operation that produces it. Use a new line only for a meaningful continuation of a long equation. The last step gives the result. Use check for a brief verification. Add errorStep only to show a wrong expression for discussion.",
   layout: "sequence",
-  minimum,
+  minimum: { w: "{sizing.workedExample.minimum.w}", h: "{sizing.workedExample.minimum.h}" },
   advice,
   props: {
     heading: filled("Solve for y by keeping both sides equal"),

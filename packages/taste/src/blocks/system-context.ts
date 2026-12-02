@@ -1,29 +1,24 @@
-import { blockRules, filled, items, text, counts } from "../block-props.js"
+import { filled, items, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
-const limits = blockRules({
-  ...counts({ wide: 6, standard: 4 }),
-  wideWidth: 1400,
-  ...counts({ words: 2 }),
-  targetShare: 1.08,
-  edge: 4,
-  outerChannel: 3,
-})
+const limits = counts({ wide: 6, standard: 4, words: 2 })
 const advice =
   "Split the system context by audience. Use hub and spoke for unlabelled links or architecture to show internal parts."
 const { refuse, named } = networkRules("system-context", advice)
 
+const neighbourShare = "{layout.region.systemContext.neighbourShare}"
+const tracks = counts({ edge: 4, outerChannel: 3 })
 const slots = {
   top: { row: 0, col: 2, direction: "down", reverse: "up", port: "middle" },
   left: { row: 2, col: 0, direction: "right", reverse: "left", port: "middle" },
-  right: { row: 2, col: limits.edge, direction: "left", reverse: "right", port: "middle" },
-  bottom: { row: limits.edge, col: 2, direction: "up", reverse: "down", port: "middle" },
+  right: { row: 2, col: tracks.edge, direction: "left", reverse: "right", port: "middle" },
+  bottom: { row: tracks.edge, col: 2, direction: "up", reverse: "down", port: "middle" },
   topLeft: { row: 0, col: 0, direction: "down", reverse: "up", port: "first-third" },
-  topRight: { row: 0, col: limits.edge, direction: "down", reverse: "up", port: "last-third" },
-  bottomLeft: { row: limits.edge, col: 0, direction: "up", reverse: "down", port: "first-third" },
-  bottomRight: { row: limits.edge, col: limits.edge, direction: "up", reverse: "down", port: "last-third" },
+  topRight: { row: 0, col: tracks.edge, direction: "down", reverse: "up", port: "last-third" },
+  bottomLeft: { row: tracks.edge, col: 0, direction: "up", reverse: "down", port: "first-third" },
+  bottomRight: { row: tracks.edge, col: tracks.edge, direction: "up", reverse: "down", port: "last-third" },
 } as const
 
 export const systemContext = defineBlock({
@@ -35,10 +30,13 @@ export const systemContext = defineBlock({
   advice,
   bodyWidthAdvice: { field: "neighbours", note: "Use up to four neighbours on a 4:3 slide. " + advice },
   layout: "graph",
-  minimum: (props) =>
-    props.neighbours.length > limits.standard
-      ? blockRules({ w: limits.wideWidth, h: 520 })
-      : blockRules({ w: 1140, h: 520 }),
+  minimum: ({ neighbours }) => ({
+    w:
+      neighbours.length > limits.standard
+        ? "{sizing.systemContext.minimum.wide.w}"
+        : "{sizing.systemContext.minimum.w}",
+    h: "{sizing.systemContext.minimum.h}",
+  }),
   variants: [],
   props: {
     system: filled("Library Loans"),
@@ -189,13 +187,19 @@ export const systemContext = defineBlock({
               mode: "grid",
               gap: 0,
               padding: flat,
-              columns: [{ fr: 1 }, "hug", { fr: limits.targetShare }, "hug", { fr: 1 }],
+              columns: [
+                { fr: neighbourShare },
+                "hug",
+                { fr: "{layout.region.systemContext.targetShare}" },
+                "hug",
+                { fr: neighbourShare },
+              ],
               rows: ["hug", "hug", "hug", "hug", "hug"],
             },
           },
           children: [
             gridTrack("Left channel", { row: 2, col: 1 }, { w: channel, h: 0 }),
-            gridTrack("Right channel", { row: 2, col: limits.outerChannel }, { w: channel, h: 0 }),
+            gridTrack("Right channel", { row: 2, col: tracks.outerChannel }, { w: channel, h: 0 }),
             ...(neighbours.length <= 2
               ? []
               : [
@@ -210,7 +214,7 @@ export const systemContext = defineBlock({
               : [
                   gridTrack(
                     "Lower channel",
-                    { row: limits.outerChannel, col: 2 },
+                    { row: tracks.outerChannel, col: 2 },
                     { w: 0, h: "{sizing.systemContext.rankGap}" },
                   ),
                 ]),

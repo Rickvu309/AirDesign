@@ -1,4 +1,4 @@
-import { blockRules, items, text, counts } from "../block-props.js"
+import { items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules } from "./network.js"
 
@@ -14,7 +14,7 @@ export const dependencyMap = defineBlock({
     'Name the focus item and place up to twelve items in ranks "1" to "4", up to three per rank. Each link goes from the dependent to its prerequisite. List both directions for mutual dependence. To group items in boundaries, give all items in each rank the same layer name. Mark a known unresolved item with status "unresolved".',
   advice,
   layout: "graph",
-  minimum: blockRules({ w: 840, h: 568 }),
+  minimum: { w: "{sizing.dependencyMap.minimum.w}", h: "{sizing.dependencyMap.minimum.h}" },
   props: {
     focus: text("Booking portal"),
     items: items(

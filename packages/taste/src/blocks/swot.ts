@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, text, counts as itemCounts } from "../block-props.js"
+import { BlockPropertyError, text, counts as itemCounts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -38,7 +38,7 @@ export const swot = defineBlock({
   guidance:
     "The four groups are fixed. Strengths and weaknesses hold only what the subject controls, opportunities and threats only forces outside it, and what to do about them belongs in another block. Cut each group to the points that decide the position. Name the subject, or leave subject empty where the slide title names it. A group with nothing in it keeps its cell and reads None identified.",
   layout: "grid",
-  minimum: { regular: blockRules({ w: 1248 }), compact: blockRules({ w: 960 }) },
+  minimum: { regular: { w: "{sizing.swot.minimum.regular.w}" }, compact: { w: "{sizing.swot.minimum.compact.w}" } },
   forms: ["regular", "compact"],
   props: {
     subject: text("Westport Haulage, FY26", 'the subject these groups are about, or "" where the slide title names it'),

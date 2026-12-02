@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -146,7 +146,7 @@ export const maturityLadder = defineBlock({
   guidance:
     "List three to six levels from the most basic up, each named in the same form, with a description of what is true at that level and, in next, what it takes to reach the level above (the top level has no next). Set current to the level the subject is at today and target to the level it aims for; both are marked in words. Steps are equal, so no level looks bigger than it is. Use a pyramid when levels rank without building on each other, phases when the steps are time, and a stage gate when they need approvals.",
   layout: "sequence",
-  minimum: blockRules({ w: 1016, h: 640 }),
+  minimum: { w: "{sizing.maturityLadder.minimum.w}", h: "{sizing.maturityLadder.minimum.h}" },
   props: {
     levels: items(
       ["name", "description", "next"],

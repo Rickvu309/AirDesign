@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -36,7 +36,7 @@ export const hubAndSpoke = defineBlock({
   guidance:
     "Name in hub what the items share, not one of the items. Give three to eight items of one kind, each a name and an optional detail of one or two lines; they carry no order, so no numbers. When the items follow each other use a cycle, and when they link to each other use a stakeholder map.",
   layout: "graph",
-  minimum: blockRules({ w: 1104 }),
+  minimum: { w: "{sizing.hubAndSpoke.minimum.w}" },
   props: {
     hub: text("Customer data platform"),
     detail: text("One record for every customer"),

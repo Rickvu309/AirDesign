@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  choice,
-  focusIn,
-  type Item,
-  items,
-  keysOf,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, choice, focusIn, type Item, items, keysOf, text, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -89,7 +79,7 @@ export const valueChain = defineBlock({
   guidance:
     "List three to ten stages in the order value is added, first input first, each named in the same form, with what happens there as detail, one item per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. When the point is where value is added or lost, give every stage its value, cost or share; a stage left without one reads Not measured. Put anything that spans every stage, such as a support activity or a cross-cutting issue, in support: it is drawn as one band across the chain, not as a stage. Set focus to the stage the title is about. Use a process flow for one team's steps, phases for a programme in time, and a stage gate when decisions sit between the stages.",
   layout: "sequence",
-  minimum: blockRules({ w: 1140 }),
+  minimum: { w: "{sizing.valueChain.minimum.w}" },
   props: {
     stages: items(
       ["name", "detail", "value"],

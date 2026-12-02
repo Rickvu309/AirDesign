@@ -1,7 +1,7 @@
-import { blockRules, filled, keysOf, list, text, counts } from "../block-props.js"
+import { filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ minWidth: 1210, minHeight: 560, ...counts({ entries: 4 }), assumptionsRow: 3 })
+const rules = counts({ entries: 4, assumptionsRow: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const advice = "Keep one model per programme. Use a pipeline for recurring work stages."
 
@@ -23,7 +23,7 @@ export const logicModel = defineBlock({
   guidance:
     "State the expected change in the heading. Write up to four short entries per stage. Inputs are resources. Activities are the work. Outputs are the direct products or services delivered. Outcomes are the intended changes for people. Add impact only for a distinct longer-term change and put conditions the programme relies on in assumptions. For a single cause and effect, use cause and effect.",
   layout: "sequence",
-  minimum: { w: rules.minWidth, h: rules.minHeight },
+  minimum: { w: "{sizing.logicModel.minimum.w}", h: "{sizing.logicModel.minimum.h}" },
   advice,
   props: {
     heading: filled("Retrofit grants aim to cut fuel poverty"),

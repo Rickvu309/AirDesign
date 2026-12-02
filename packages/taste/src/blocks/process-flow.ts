@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, focusIn, items, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, focusIn, items, keysOf, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const row = (gap: `{${string}}`) =>
@@ -13,7 +13,7 @@ export const processFlow = defineBlock({
   guidance:
     "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done.",
   layout: "sequence",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { w: "{sizing.processFlow.minimum.w}" },
   props: {
     steps: items(
       ["name", "how"],

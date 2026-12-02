@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, list, filled, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 }), ends: 1 })
+const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
 
 const unknownOwner = "Owner to be agreed"
 
@@ -18,7 +18,7 @@ export const swimlaneFlow = defineBlock({
   purpose: "Show who does each step of a process.",
   guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named "${unknownOwner}". Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
   layout: "grid",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.swimlaneFlow.minimum.w}" },
   props: {
     lanes: list(filled("Lane", "an owner: a role, team or system"), ["Customer", "Store team", "Finance"], rules.most),
     steps: items(
@@ -72,7 +72,10 @@ export const swimlaneFlow = defineBlock({
         layout: {
           mode: "grid",
           columns: Array.from({ length: columns }, (_, column) => ({
-            fr: column === 0 || column === columns - 1 ? rules.ends : 1,
+            fr:
+              column === 0 || column === columns - 1
+                ? "{layout.region.swimlaneFlow.endShare}"
+                : "{layout.region.swimlaneFlow.stepShare}",
           })),
           rows: ["hug"],
           gap: "{space.300}",
