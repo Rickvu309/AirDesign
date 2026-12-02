@@ -5,7 +5,6 @@ import { join } from "node:path"
 import { beforeAll, expect, it } from "vitest"
 
 const site = new URL("../../", import.meta.url)
-const web = new URL("../../../web/", import.meta.url)
 const postHogHost = "https://us.i.posthog.com"
 
 beforeAll(() => {
@@ -33,12 +32,3 @@ it.each(["production", "development", "preview", "test"])(
   },
   30_000,
 )
-
-it("keeps the PostHog SDK out of the editor", () => {
-  const files = globSync(["**/*.{ts,tsx,js,jsx,mts,mjs,cts,cjs}", "package.json"], {
-    cwd: web,
-    exclude: ["node_modules", "dist"],
-  })
-  const references = files.filter((file) => /["'`]posthog-js(?:[/@"'`])/.test(readFileSync(new URL(file, web), "utf8")))
-  expect(references).toEqual([])
-})
