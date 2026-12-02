@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { proofPlan } from "../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
 import { readFacts } from "../.agents/skills/verify-airdesign/bin/prove.mjs"
 import { suitesFor } from "../.agents/skills/verify-airdesign/bin/suites.mjs"
-import { testFilesByProject } from "./unit-test-files.mjs"
+import { testFilesByProject, unitTestsIn } from "./unit-test-files.mjs"
 import { toolingTests } from "./tooling-tests.mjs"
 
 const sorted = (files) => [...new Set(files)].sort()
@@ -160,9 +160,16 @@ export const affectedReport = async ({ root = process.cwd(), base, head = "HEAD"
           : step("unit-tests")?.tests === "all"
             ? step("unit-tests").because
             : undefined
-    const picked = broad ? "all" : sorted([...related, ...changed.filter((file) => inventory.files.includes(file))])
+    const picked = gate?.scopedUnitTests
+      ? unitTestsIn(gate.scopedUnitTests, inventory.files)
+      : broad
+        ? "all"
+        : sorted([...related, ...changed.filter((file) => inventory.files.includes(file))])
+    const reason = gate?.scopedUnitTests
+      ? "CI change map for a scoped block edit"
+      : (broad ?? "Vitest graph and added tests")
     report.unit = {
-      ...family(inventory.files, picked, broad ?? "Vitest graph and added tests", run, cachedTimings(root)),
+      ...family(inventory.files, picked, reason, run, cachedTimings(root)),
     }
     report.unit.prerequisites = plan.steps.filter((step) => step.kind === "model-check")
     const tooling = toolingTests(root)

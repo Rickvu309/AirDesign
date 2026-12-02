@@ -250,15 +250,15 @@ export const findStale = ({
   const stale = []
   for (const worktree of others) {
     if (worktree.locked || worktree.path === undefined || worktree.head === undefined) continue
-    const commits = ownCommits(root, worktree.head, base)
     const touched = now - lastTouched(worktree.path)
+    if (touched < recentFor) continue
     const detached = worktree.branch === undefined
     const pull = detached ? undefined : pulls.get(worktree.head)
+    const commits = pull === undefined ? ownCommits(root, worktree.head, base) : undefined
     const facts = {
       commits,
       gone: upstreamGone(root, worktree.branch),
       idle: touched > idleBefore,
-      recent: touched < recentFor,
       detached,
       pull,
       scratch: detached && path.dirname(worktree.path) === scratchRoot,
@@ -369,37 +369,46 @@ export const removeForPull = ({
   return removed
 }
 
-const branchReason = (root, branch, base, pulls) => {
-  const tip = git(root, ["rev-parse", branch])?.trim()
-  const pull = tip === undefined ? undefined : pulls.get(tip)
-  if (pull !== undefined) return pullReason(pull)
-  return ownCommits(root, branch, base)?.unlanded === 0 ? "it holds nothing main lacks" : undefined
-}
-
 export const staleBranches = ({ root, base = "origin/main", pulls = new Map() }) =>
   staleBranchReasons({ root, base, pulls }).map(({ branch }) => branch)
 
 const staleBranchReasons = ({ root, base = "origin/main", pulls = new Map() }) => {
   const listed = git(root, ["worktree", "list", "--porcelain"])
-  const named = git(root, ["for-each-ref", "--format=%(refname)", "refs/heads"])
+  const named = git(root, ["for-each-ref", "--format=%(refname) %(objectname)", "refs/heads"])
   if (listed === undefined || named === undefined) return []
   const held = new Set(readWorktrees(listed).map((worktree) => worktree.branch))
   const kept = new Set(["refs/heads/main", `refs/heads/${deployBranch}`])
+  const reasons = new Map()
   return named
+    .trim()
     .split("\n")
-    .filter((branch) => branch.length > 0 && !kept.has(branch) && !held.has(branch))
-    .map((branch) => ({ branch: branch.replace("refs/heads/", ""), reason: branchReason(root, branch, base, pulls) }))
+    .map((line) => line.split(" "))
+    .filter(([branch]) => branch.length > 0 && !kept.has(branch) && !held.has(branch))
+    .map(([branch, tip]) => {
+      if (!reasons.has(tip)) {
+        const pull = pulls.get(tip)
+        const reason =
+          pull !== undefined
+            ? pullReason(pull)
+            : ownCommits(root, tip, base)?.unlanded === 0
+              ? "it holds nothing main lacks"
+              : undefined
+        reasons.set(tip, reason)
+      }
+      return { branch: branch.replace("refs/heads/", ""), tip, reason: reasons.get(tip) }
+    })
     .filter(({ reason }) => reason !== undefined)
     .sort((left, right) => left.branch.localeCompare(right.branch))
 }
 
 export const removeStaleBranches = ({ root, say = console.log, apply = true, ...options }) => {
   const removed = []
-  for (const { branch, reason } of staleBranchReasons({ root, ...options })) {
+  for (const { branch, tip, reason } of staleBranchReasons({ root, ...options })) {
     if (!apply) {
       say(`would delete branch ${branch}, because ${reason}`)
       continue
     }
+    if (git(root, ["rev-parse", "--verify", `refs/heads/${branch}`])?.trim() !== tip) continue
     if (git(root, ["branch", "-D", branch]) === undefined) continue
     say(`deleted branch ${branch}, because ${reason}`)
     removed.push(branch)

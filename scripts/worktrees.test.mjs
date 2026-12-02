@@ -103,6 +103,25 @@ same(
   names(findStale({ root, base: "main", busy: isBusy, pulls })),
   [],
 )
+const trace = path.join(folder, "sweep-git-trace.json")
+process.env.GIT_TRACE2_EVENT = trace
+try {
+  const recent = findStale({ root, base: "origin/main", busy: isBusy, pulls })
+  const commands = fs
+    .readFileSync(trace, "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line))
+    .filter(({ event }) => event === "start")
+    .map(({ argv }) => argv[1])
+  same(
+    "recent worktrees can be ruled out before checking git history or the remote",
+    [recent, commands],
+    [[], ["worktree"]],
+  )
+} finally {
+  delete process.env.GIT_TRACE2_EVENT
+}
 same(
   "only clean, idle work that is done counts as stale",
   names(findStale({ root, base: "main", busy: isBusy, pulls, now: later, scratchRoot })),

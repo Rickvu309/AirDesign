@@ -103,6 +103,18 @@ try {
   assert.deepEqual(chosen(), before, "reporting cannot change gate steps")
   assert.equal(local.browser.reached, "all")
   assert.match(local.browser.reason, /ci/)
+  const scoped = await affectedReport({
+    root: folder,
+    base,
+    head: "HEAD",
+    gate: { plan, related: [], tests: [], tooling: [], scopedUnitTests: ["packages/a/"] },
+  })
+  assert.deepEqual(scoped.unit.leftOut, [
+    "packages/a/src/a.test.ts",
+    "packages/a/src/b.test.ts",
+    "packages/a/src/new.test.ts",
+  ])
+  assert.match(scoped.unit.reason, /CI change map/)
   write(
     "test-results/affected-unit-results.json",
     JSON.stringify({
