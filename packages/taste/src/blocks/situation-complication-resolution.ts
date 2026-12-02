@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, filled, keysOf, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ setupSentences: 2, points: 3 }), gutter: 0.14, labels: 1, words: 3 })
+const rules = counts({ setupSentences: 2, points: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const framework = /^(situation|complication|resolution|s|c|r)\s*[:.]?$/iu
@@ -69,7 +69,10 @@ export const situationComplicationResolution = defineBlock({
   guidance:
     "Write the situation as facts the audience already accepts, with no recommendation in it; the complication as what changed or is at risk, the reason to act now; and the resolution as an action someone can take. Keep the first two to two sentences each; the resolution carries the most words and the accent. Label the parts with plain roles or their own one-line messages, never Situation, Complication and Resolution. Up to three short points, one a line, may stand in for a part's sentences. The parts run left to right from 1248 px and top to bottom in narrower boxes.",
   layout: "sequence",
-  minimum: { across: blockRules({ w: 1248 }), down: blockRules({ w: 752 }) },
+  minimum: {
+    across: { w: "{sizing.situationComplicationResolution.minimum.across.w}" },
+    down: { w: "{sizing.situationComplicationResolution.minimum.down.w}" },
+  },
   forms: ["across", "down"],
   props: {
     situationLabel: filled("Today", "the first part's label: a plain role or its one-line message"),
@@ -119,7 +122,10 @@ export const situationComplicationResolution = defineBlock({
               sizing: { w: "fill", h: "hug" },
               layout: {
                 mode: "grid",
-                columns: [{ fr: rules.labels }, { fr: rules.words }],
+                columns: [
+                  { fr: "{layout.region.situationComplicationResolution.labelShare}" },
+                  { fr: "{layout.region.situationComplicationResolution.textShare}" },
+                ],
                 rows: ["hug"],
                 gap: "{gap.group}",
                 padding: inside,
@@ -149,7 +155,13 @@ export const situationComplicationResolution = defineBlock({
           form === "across"
             ? {
                 mode: "grid",
-                columns: [{ fr: 1 }, { fr: rules.gutter }, { fr: 1 }, { fr: rules.gutter }, { fr: 1 }],
+                columns: [
+                  { fr: 1 },
+                  { fr: "{layout.region.situationComplicationResolution.gutterShare}" },
+                  { fr: 1 },
+                  { fr: "{layout.region.situationComplicationResolution.gutterShare}" },
+                  { fr: 1 },
+                ],
                 rows: ["hug"],
                 gap: 0,
                 padding: flat,

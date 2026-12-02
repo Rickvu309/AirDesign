@@ -1,9 +1,9 @@
-import { BlockPropertyError, blockRules, choice, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 9, nameWords: 6, points: 3 }), names: 2, meanings: 5 })
+const rules = counts({ fewest: 2, most: 9, nameWords: 6, points: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Principle = Item<"name" | "explanation">
@@ -89,7 +89,7 @@ export const principles = defineBlock({
   guidance:
     "Give three to five principles, nine at most, numbered so people can cite one. Each name is six words or fewer, one idea, in the same grammatical form as the others, and takes a side someone could argue against. Each explanation says in one or two sentences what the principle means in practice or why it matters; up to three short points, one a line, may stand in for the sentences.",
   layout: "sequence",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.principles.minimum.w}" },
   props: {
     principles: items(
       ["name", "explanation"],
@@ -137,7 +137,7 @@ export const principles = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "grid",
-          columns: [{ fr: rules.names }, { fr: rules.meanings }],
+          columns: [{ fr: "{layout.region.principles.nameShare}" }, { fr: "{layout.region.principles.meaningShare}" }],
           rows: given.map(() => "hug" as const),
           gap: "{gap.section}",
           padding: flat,

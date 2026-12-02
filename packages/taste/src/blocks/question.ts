@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ words: 12 })
@@ -13,7 +13,7 @@ export const question = defineBlock({
   guidance:
     'Ask one open question (what, how, why, which) in the audience\'s own words, ten words or fewer, ending with a question mark. A follow-up line, smaller and beneath it, may carry the context; leave it "" to drop it. Give a section number as the lead when the deck numbers its sections. Several questions with their answers belong in questions-and-answers.',
   layout: "sequence",
-  minimum: blockRules({ w: 664 }),
+  minimum: { w: "{sizing.question.minimum.w}" },
   props: {
     lead: text("", 'a small lead above the question, such as the section number, or ""'),
     question: filled("What would double our exports by 2030?", "one question, ending with a question mark"),

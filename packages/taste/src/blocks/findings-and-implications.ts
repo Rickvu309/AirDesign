@@ -1,17 +1,14 @@
-import { BlockPropertyError, blockRules, filled, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 }),
-  gutter: 0.12,
-})
+const rules = counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const tracks = {
   mode: "grid",
-  columns: [{ fr: 1 }, { fr: rules.gutter }, { fr: 1 }],
+  columns: [{ fr: 1 }, { fr: "{layout.region.findingsAndImplications.gutterShare}" }, { fr: 1 }],
   rows: ["hug"],
   gap: 0,
   padding: flat,
@@ -66,7 +63,7 @@ export const findingsAndImplications = defineBlock({
   guidance:
     "Give two to six findings, each a specific fact with its number, level with what it means for the audience or what to do about it. Write the implications in one grammatical form, all actions or all consequences, and never restate the finding. Up to three short implications, one a line, may follow from one finding. Name the two columns in found and means.",
   layout: "sequence",
-  minimum: blockRules({ w: 1056 }),
+  minimum: { w: "{sizing.findingsAndImplications.minimum.w}" },
   props: {
     found: filled("What we found", "the findings column's heading"),
     means: filled("What it means for us", "the implications column's heading"),

@@ -1,5 +1,5 @@
 import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
-import { readdirSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
@@ -221,18 +221,21 @@ describe("part settings", () => {
   const named = parts.map(({ name, props }) => {
     const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
     const pairs = name === "leader-line" ? [{ backing: "photo", end: "arrow" }] : []
+    const source = readFileSync(new URL(`./parts/${name}.ts`, import.meta.url), "utf8")
+    const ownSettings = [...source.matchAll(/\bsettings\["(part\.[\w.-]+)"\]/g)].map(([, key]) => key!)
     return {
       part: name,
       settings: Object.keys(partVariablesByName[name] ?? {}),
       names: [
-        ...new Set(
-          [{}, ...choices(props), ...pairs].flatMap((choice) => namedBy(kit.part(name, { ...sample, ...choice }))),
-        ),
+        ...new Set([
+          ...ownSettings,
+          ...[{}, ...choices(props), ...pairs].flatMap((choice) => namedBy(kit.part(name, { ...sample, ...choice }))),
+        ]),
       ],
     }
   })
 
-  it("draws each part, in every choice it offers, with only its own settings, so a style can tune every one of them", () => {
+  it("draws each part, in every choice it offers, with only its own settings", () => {
     expect(named.flatMap(({ part, names }) => names.filter((name) => !name.startsWith(`part.${part}.`)))).toEqual([])
   })
 

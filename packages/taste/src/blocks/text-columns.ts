@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({ ...counts({ fewest: 2, most: 4, words: 60 }), column: 304, least: 624 })
+const rules = counts({ fewest: 2, most: 4, words: 60 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 type Column = Item<"heading" | "text">
@@ -54,7 +54,14 @@ export const textColumns = defineBlock({
   guidance:
     "Give two or three columns, four at most, in an order that means something. Each heading names its idea or states it, in the same grammatical form as the others and never as a question; each text is a few sentences of similar length, sixty words at most. For one-sentence points use takeaways; to compare the same attributes across options use options-table.",
   layout: "grid",
-  minimum: ({ columns }) => ({ w: Math.max(rules.least, rules.column * columns.length) }),
+  minimum: ({ columns }) => ({
+    w:
+      columns.length <= rules.fewest
+        ? "{sizing.textColumns.minimum.two.w}"
+        : columns.length < rules.most
+          ? "{sizing.textColumns.minimum.three.w}"
+          : "{sizing.textColumns.minimum.four.w}",
+  }),
   props: {
     columns: items(
       ["heading", "text"],

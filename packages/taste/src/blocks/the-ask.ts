@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, items, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, items, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -17,7 +17,7 @@ export const theAsk = defineBlock({
   guidance:
     "For a funding ask, give the amount as the figure and say in the ask what it pays for and over what period; give two or three uses, each with its share of the amount, or none when one use fits in the ask. For a decision, leave the figure empty and name what is approved. For an amount not yet set, write a placeholder figure such as $XM. Leave valuation and terms for their own slide.",
   layout: "sequence",
-  minimum: blockRules({ w: 960 }),
+  minimum: { w: "{sizing.theAsk.minimum.w}" },
   props: {
     figure: text("$14M", "the amount asked for, or empty for a decision"),
     ask: text("to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months"),

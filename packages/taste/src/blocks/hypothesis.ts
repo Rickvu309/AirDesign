@@ -1,8 +1,8 @@
-import { BlockPropertyError, blockRules, type Item, items, text, counts } from "../block-props.js"
+import { BlockPropertyError, type Item, items, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 import { ratedRows } from "./rated-rows.js"
 
-const rules = blockRules({ ...counts({ most: 7, words: 20 }), claimShare: 0.38, testShare: 0.38, statusShare: 0.24 })
+const rules = counts({ most: 7, words: 20 })
 const statuses = ["Not yet tested", "Testing", "Supported", "Rejected"] as const
 const undefinedTest = "Test to be defined"
 
@@ -45,7 +45,7 @@ export const hypothesis = defineBlock({
   guidance:
     'Give one to seven hypotheses, each one claim that could turn out false and would change what is done. Beside it say what would prove or disprove it, with the result that counts as proof; once tested, say what was found instead. Status is Not yet tested, Testing, Supported or Rejected; leave test "" and it reads Test to be defined.',
   layout: "grid",
-  minimum: blockRules({ w: 1248 }),
+  minimum: { w: "{sizing.hypothesis.minimum.w}" },
   props: {
     hypotheses: items(
       ["hypothesis", "test", "status"],
@@ -75,7 +75,11 @@ export const hypothesis = defineBlock({
     ratedRows(kit, {
       root: "Hypotheses",
       heads: ["Hypothesis", "What would prove it", "Status"],
-      columns: [{ fr: rules.claimShare }, { fr: rules.testShare }, { fr: rules.statusShare }],
+      columns: [
+        { fr: "{layout.region.hypothesis.claimShare}" },
+        { fr: "{layout.region.hypothesis.testShare}" },
+        { fr: "{layout.region.hypothesis.statusShare}" },
+      ],
       rows: checked(hypotheses).map(({ hypothesis: claim, test, status }, at) => ({
         claim,
         detail: test.trim() === "" ? undefinedTest : test,

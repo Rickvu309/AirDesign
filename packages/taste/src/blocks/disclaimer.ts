@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, items, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, items, keysOf, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const limits = counts({ notices: 2, lines: 12 })
@@ -12,7 +12,7 @@ export const disclaimer = defineBlock({
   guidance:
     "Give each distinct notice its own heading and approved wording. Name the material or period it covers and identify any document that contains additional risk factors. If the notice qualifies a specific claim, place it beside that claim at the same text size. Use up to two notices and 12 lines of notice text in total.",
   layout: "sequence",
-  minimum: blockRules({ w: 960, h: 320 }),
+  minimum: { w: "{sizing.disclaimer.minimum.w}", h: "{sizing.disclaimer.minimum.h}" },
   props: {
     notices: items(
       ["heading", "text"],

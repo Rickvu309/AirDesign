@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, keysOf, list, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const letters = ["A", "B", "C", "D", "E"] as const
@@ -14,7 +14,7 @@ export const quizQuestion = defineBlock({
   guidance:
     "Put the full problem and shared wording in the stem. Give three to five independent alternatives of similar length and emphasis, each matching the stem's grammar. Put numbers, dates and other ordered choices in natural order. Use binary for exactly two choices such as true and false. Leave answerKey empty for the prompt, or give its letter to show the correct answer.",
   layout: "sequence",
-  minimum: blockRules({ w: 920, h: 390 }),
+  minimum: { w: "{sizing.quizQuestion.minimum.w}", h: "{sizing.quizQuestion.minimum.h}" },
   advice:
     "Move repeated words into the stem. Shorten the alternatives or split the assessment into separate questions.",
   props: {

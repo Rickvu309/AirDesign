@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, items, keysOf, counts as itemCounts } from "../block-props.js"
+import { BlockPropertyError, choice, items, keysOf, counts as itemCounts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const counts = itemCounts({ fewest: 3, withSupport: 5, most: 9, leadWords: 20 })
@@ -12,7 +12,7 @@ export const takeaways = defineBlock({
   guidance:
     "Three to five points, most important first, each a conclusion its reader should keep in twenty words or fewer. A point's support holds the fact behind it; leave it empty to drop it. Six to nine points take leads only. Number the points only when the deck numbers its sections the same way.",
   layout: "sequence",
-  minimum: blockRules({ w: 960 }),
+  minimum: { w: "{sizing.takeaways.minimum.w}" },
   props: {
     points: items(
       ["lead", "support"],

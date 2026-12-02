@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, icon, items, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, icon, items, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
@@ -21,7 +21,7 @@ export const messageWithSupport = defineBlock({
   guidance:
     "Write the message as one sentence that states the conclusion. Give two to four supports in order of importance, each a heading of one to three words with a short body, or with no body at all. For five or more points, group them or use a list. Icons are optional: one name per support from one icon set, or none.",
   layout: "grid",
-  minimum: blockRules({ w: 1200 }),
+  minimum: { w: "{sizing.messageWithSupport.minimum.w}" },
   props: {
     message: text("Benelux is the right market for our next 40 stores"),
     supports: items(

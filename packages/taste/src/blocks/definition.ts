@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ words: 42 })
@@ -13,7 +13,7 @@ export const definition = defineBlock({
   guidance:
     'Give the term, its parts spelled out when it is an acronym, and its meaning in one or two plain sentences of about forty words or fewer that say what kind of thing it is and what sets it apart, without repeating the term. Quote a borrowed meaning word for word and name its source; leave source "" for your own working definition, which the block marks as one. For many terms use a glossary.',
   layout: "sequence",
-  minimum: blockRules({ w: 624 }),
+  minimum: { w: "{sizing.definition.minimum.w}" },
   props: {
     term: filled("NRR", "the term"),
     spelled: text("Net revenue retention", 'the acronym\'s parts spelled out, or ""'),
