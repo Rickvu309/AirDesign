@@ -44,6 +44,7 @@ export const twoByTwo = defineBlock({
       focus,
       given.map(({ action }) => action),
     )
+    const titled = title.trim() !== ""
     const up = kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" })
     return {
       type: "frame",
@@ -59,17 +60,22 @@ export const twoByTwo = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.related}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+        layout: {
+          mode: "column",
+          gap: titled ? "{space.100}" : "{gap.related}",
+          padding: { t: 0, r: 0, b: 0, l: 0 },
+          align: "top-left",
+        },
       },
       children: [
-        title.trim() === ""
+        !titled
           ? up
           : {
               type: "frame",
               name: "Heading",
               props: {
                 sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+                layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
               },
               children: [kit.part("header", { name: "Title", text: title, size }), up],
             },
@@ -100,7 +106,11 @@ export const twoByTwo = defineBlock({
                       columns: [{ fr: 1 }, { fr: 1 }],
                       rows: [{ fr: 1 }, { fr: 1 }],
                       gap: "{space.200}",
-                      padding: { t: "{space.100}", r: 0, b: "{space.200}", l: "{space.200}" },
+                      padding: {
+                        ...(titled ? { t: "{space.050}", b: "{space.050}" } : { t: "{space.100}", b: "{space.200}" }),
+                        r: 0,
+                        l: "{space.200}",
+                      },
                     },
                   },
                   children: given.map(({ action, members }, at) =>

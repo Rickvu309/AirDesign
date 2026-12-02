@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, styles } from "./index.js"
+import { block, formats, styles, variablesOf } from "./index.js"
 import { layersOf } from "./testing/layers.js"
 import { nearbyOfferings, sampleOf } from "./testing/samples.js"
 
@@ -33,6 +33,16 @@ it.each([
   ["two-by-two", undefined, "Invest in the Nordics and Benelux"],
 ])("shows the finding on the %s judged sample (%s)", (name, variant, title) => {
   expect(words(name, sampleOf(name, variant)).get("Title")).toBe(title)
+})
+
+it("separates the two-by-two title from its axis with the chart gap", () => {
+  for (const format of formats) {
+    const layers = layersOf("two-by-two", theme, format)
+    const title = layers.find(({ name }) => name === "Title")!
+    const axis = layers.find(({ name }) => name === "Y name")!
+    const gap = variablesOf(theme, format.size)["gap.group"]
+    expect(axis.box.y - (title.box.y + title.box.h)).toBe(gap)
+  }
 })
 
 describe("positioning map", () => {
