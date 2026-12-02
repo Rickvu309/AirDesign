@@ -65,11 +65,11 @@ function checkPath(path: readonly string[], links: readonly Link[]): void {
 
 function keyOf(kit: Kit, path: boolean): Child {
   const entries = [
-    { mark: "line", words: "Call or data flow: what [how]" },
-    ...(path ? [{ mark: "path", words: "Part on the path the title follows" }] : []),
-    { mark: "group", words: "Layer" },
+    { part: "arrow", words: "Call or data flow: what [how]" },
+    ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Part on the path the title follows" }] : []),
+    { part: "swatch", props: { mark: "group" }, words: "Layer" },
   ]
-  return kit.part("legend", { name: "Key", entries }, { sizing: { w: "fill", h: "hug" } })
+  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
 }
 
 export const architecture = defineBlock({

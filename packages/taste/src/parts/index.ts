@@ -74,6 +74,7 @@ import { spokeAxis } from "./spoke-axis.js"
 import { statusMark } from "./status-mark.js"
 import { stepIndicator } from "./step-indicator.js"
 import { stepLine } from "./step-line.js"
+import { swatch } from "./swatch.js"
 import { swimlane } from "./swimlane.js"
 import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
@@ -172,6 +173,7 @@ export const parts: readonly Part[] = [
   statusMark,
   stepIndicator,
   stepLine,
+  swatch,
   swimlane,
   tag,
   takeaway,
@@ -195,19 +197,20 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 
 export function kitFor(
   owner: { readonly name: string; readonly tier?: Part["tier"] },
-  used: (part: string) => void = () => {},
+  used: (part: string, owner: string) => void = () => {},
 ): Kit {
   return {
     part(name, props = {}, { children, layout, ...at } = {}) {
       const part = registered.get(name)
       if (part === undefined) throw new Error(`${owner.name}: unknown part ${name}`)
+      if (name === "swatch" && owner.name !== "legend") throw new Error(`${owner.name}: place swatch through legend`)
       if (owner.tier === "compound" && part.tier !== "simple")
         throw new Error(`${owner.name}: use a simple part in place of ${name}`)
       const holds = children !== undefined || layout !== undefined
       if (holds && part.group !== "container") throw new Error(`${owner.name}: ${name} holds no content`)
       const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
       checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
-      used(name)
+      used(name, owner.name)
       const node = part.build(props, kitFor(part, used), children)
       if (layout !== undefined && node.props?.layout !== undefined)
         throw new Error(`${owner.name}: ${name} lays out its own content`)

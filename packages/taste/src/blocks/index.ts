@@ -130,7 +130,9 @@ export function partsOf(name: string): readonly string[] {
   const used = new Set<string>()
   definition.build(
     {},
-    kitFor(definition, (part) => used.add(part)),
+    kitFor(definition, (part, owner) => {
+      if (owner !== "legend" || part !== "label") used.add(part)
+    }),
   )
   return [...used]
 }

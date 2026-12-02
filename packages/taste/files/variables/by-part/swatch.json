@@ -1,0 +1,7 @@
+{
+  "part.swatch.group": "{stroke.thin}",
+  "part.swatch.highlight.opacity": "{part.node.done}",
+  "part.swatch.highlight.weight": "{part.node.weight}",
+  "part.swatch.path": "{stroke.regular}",
+  "part.swatch.size": "{sizing.marker.small}"
+}
