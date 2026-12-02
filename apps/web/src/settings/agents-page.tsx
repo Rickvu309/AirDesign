@@ -142,52 +142,50 @@ export function AgentsPage({ navigate }: { navigate: (path: string) => void }) {
         </>
       }
     >
-      {listing?.agents.length === 0 ? (
-        <AgentsEmpty onConnect={() => setConnecting(true)} />
-      ) : (
-        <Card title={settingsCopy.agents} description={settingsCopy.agentsBody} actions={connect}>
-          {listing === null && unavailable ? (
-            <div
-              role="alert"
-              className="flex items-center justify-between gap-4 py-3 shadow-[inset_0_1px_0_0_var(--line)]"
+      <Card title={settingsCopy.agents} description={settingsCopy.agentsBody} actions={connect}>
+        {listing?.agents.length === 0 ? (
+          <AgentsEmpty />
+        ) : listing === null && unavailable ? (
+          <div
+            role="alert"
+            className="flex items-center justify-between gap-4 py-3 shadow-[inset_0_1px_0_0_var(--line)]"
+          >
+            <span className="text-[length:var(--type-body)] leading-ui text-muted-foreground">
+              {productCopy.agentsFailed}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="dense-action"
+              className={settingsAction}
+              onClick={() => void refresh()}
             >
-              <span className="text-[length:var(--type-body)] leading-ui text-muted-foreground">
-                {productCopy.agentsFailed}
-              </span>
-              <Button
-                type="button"
-                variant="outline"
-                size="dense-action"
-                className={settingsAction}
-                onClick={() => void refresh()}
-              >
-                {productCopy.payTryAgain}
-              </Button>
-            </div>
-          ) : listing === null ? undefined : (
-            <div className="flex flex-col">
-              {listing.agents.map((item) => (
-                <ModuleRow
-                  key={item.id}
-                  title={agentLabel(item)}
-                  mark={tileOf(item)}
-                  action={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="dense-action"
-                      className={settingsAction}
-                      onClick={() => setDisconnecting(item)}
-                    >
-                      {productCopy.disconnect}
-                    </Button>
-                  }
-                />
-              ))}
-            </div>
-          )}
-        </Card>
-      )}
+              {productCopy.payTryAgain}
+            </Button>
+          </div>
+        ) : listing === null ? undefined : (
+          <div className="flex flex-col">
+            {listing.agents.map((item) => (
+              <ModuleRow
+                key={item.id}
+                title={agentLabel(item)}
+                mark={tileOf(item)}
+                action={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="dense-action"
+                    className={settingsAction}
+                    onClick={() => setDisconnecting(item)}
+                  >
+                    {productCopy.disconnect}
+                  </Button>
+                }
+              />
+            ))}
+          </div>
+        )}
+      </Card>
     </SettingsPage>
   )
 }

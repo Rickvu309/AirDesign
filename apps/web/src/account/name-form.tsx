@@ -11,16 +11,17 @@ export function NameForm({
   onSave,
   joining = false,
 }: {
-  name: string
+  name: string | null
   onSave: (name: string) => void
   joining?: boolean
 }) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
-  const [value, setValue] = useState(name)
+  const [value, setValue] = useState(name ?? "")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [saved, setSaved] = useState(false)
+  const loading = name === null
   const unchanged = !joining && value.trim() === name
   async function save() {
     const parsed = readAccountName({ name: value })
@@ -50,13 +51,14 @@ export function NameForm({
   }
   return (
     <form
+      aria-busy={loading || undefined}
       className={cn(
         "grid gap-x-6 gap-y-2",
         joining ? "grid-cols-1" : "-mb-2.5 grid-cols-[minmax(0,1fr)_minmax(0,360px)] max-sm:grid-cols-1",
       )}
       onSubmit={(event) => {
         event.preventDefault()
-        if (!busy && !unchanged) void save()
+        if (!loading && !busy && !unchanged) void save()
       }}
     >
       <div>
@@ -79,6 +81,7 @@ export function NameForm({
               autoComplete="name"
               required
               maxLength={accountNameLimit}
+              disabled={loading}
               readOnly={busy}
               value={value}
               className={cn(
@@ -116,7 +119,8 @@ export function NameForm({
               joining ? "h-11 w-full text-[length:var(--type-section)]" : "h-9 min-w-32 px-3.5 max-sm:h-11",
             )}
             aria-busy={busy}
-            aria-disabled={busy || unchanged}
+            aria-disabled={loading || busy || unchanged}
+            disabled={loading}
           >
             {busy && <Loader2Icon aria-hidden="true" className="absolute start-3 size-4 motion-safe:animate-spin" />}
             {joining ? accountCopy.nameContinue : accountCopy.nameSave}

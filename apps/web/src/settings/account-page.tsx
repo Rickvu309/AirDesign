@@ -46,9 +46,10 @@ export function AccountPage({
       overlay={deleting ? <DeleteAccountDialog email={email} onCancel={() => setDeleting(false)} /> : undefined}
     >
       <Card title={accountCopy.profile}>
-        {loaded?.kind === "account" && (
+        {(loaded === null || loaded.kind === "account") && (
           <NameForm
-            name={loaded.name ?? ""}
+            key={loaded === null ? "loading" : "account"}
+            name={loaded === null ? null : (loaded.name ?? "")}
             onSave={(name) => {
               setLoaded((current) => (current?.kind === "account" ? { ...current, name } : current))
               profile?.save(name)
@@ -56,10 +57,11 @@ export function AccountPage({
           />
         )}
       </Card>
-      {loaded?.kind === "account" && (
+      {(loaded === null || loaded.kind === "account") && (
         <Card title={settingsCopy.preferences}>
           <SlideSizeRow
-            format={loaded.format}
+            key={loaded === null ? "loading" : "account"}
+            format={loaded?.format}
             onSaved={(format) =>
               setLoaded((current) => (current?.kind === "account" ? { ...current, format } : current))
             }

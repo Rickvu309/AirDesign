@@ -1,4 +1,5 @@
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
+import { Skeleton } from "@/components/ui/skeleton"
 import gemini from "@/components/ui/gemini-art.svg"
 import { ClaudeMark, CodexMark } from "@/connect/agent-marks"
 
@@ -6,7 +7,7 @@ export type ConsentAgent = "claude" | "codex" | "gemini"
 
 const lightTile = "flex size-12 items-center justify-center rounded-xl bg-white shadow-[0_0_0_1px_var(--field-edge)]"
 
-export function AgentPair({ agent }: { agent: ConsentAgent | null }) {
+export function AgentPair({ agent }: { agent: ConsentAgent | null | undefined }) {
   return (
     <div className="flex items-center gap-3">
       <span className={lightTile}>
@@ -17,6 +18,7 @@ export function AgentPair({ agent }: { agent: ConsentAgent | null }) {
         <span className="size-1 rounded-full bg-[var(--dot)]" />
         <span className="size-1 rounded-full bg-[var(--dot)]" />
       </span>
+      {agent === undefined && <Skeleton aria-hidden="true" className="size-12" />}
       {agent === "gemini" && (
         <span className={lightTile}>
           <img src={gemini} alt="" width={26} height={26} />

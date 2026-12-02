@@ -64,7 +64,7 @@ function StarredRow({ name }: { name: string }) {
   )
 }
 
-const accountButton = "flex h-8 max-w-full items-center gap-2 rounded-md px-2 text-left hover:bg-black/4"
+const accountButton = "flex h-8 w-full items-center gap-2 rounded-md px-2 text-left hover:bg-black/4"
 
 function AccountFace({ account: realAccount }: { account?: { email: string } }) {
   const profile = useAccountProfile()
@@ -84,7 +84,7 @@ function AccountFace({ account: realAccount }: { account?: { email: string } }) 
         data-account-name
         data-sidebar-label
         title={realAccount?.email || name}
-        className="min-w-0 truncate text-[length:var(--type-dense)] leading-[var(--leading-body)] font-medium text-foreground"
+        className="min-w-0 flex-1 truncate text-[length:var(--type-dense)] leading-[var(--leading-body)] font-medium text-foreground"
       >
         {name}
       </span>

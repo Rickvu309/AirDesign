@@ -1,8 +1,5 @@
-import { Button } from "@/components/ui/button"
-import { connectAgentCopy } from "@/copy/connect-agent-copy"
 import { settingsCopy } from "@/copy/settings-copy"
 import { AgentMark } from "@/decks/agent-mark"
-import { DeckGlyph } from "@/decks/deck-glyph"
 import { cn } from "@/lib/class-names"
 
 const middle = 95
@@ -25,9 +22,9 @@ function placed(size: number, from = 0) {
   return { left: `calc(50% + ${from - size / 2}px)`, top: middle - size / 2 }
 }
 
-export function AgentsEmpty({ onConnect }: { onConnect: () => void }) {
+export function AgentsEmpty() {
   return (
-    <section className="flex w-215 max-w-full flex-col items-center overflow-hidden rounded-xl bg-canvas pb-9">
+    <div className="flex flex-col items-center overflow-hidden pb-4">
       <div
         aria-hidden="true"
         className="relative h-41.25 self-stretch overflow-hidden [mask-image:linear-gradient(black_78%,transparent)]"
@@ -52,10 +49,6 @@ export function AgentsEmpty({ onConnect }: { onConnect: () => void }) {
       <h2 className="text-[length:var(--type-section)] leading-5 font-semibold text-foreground">
         {settingsCopy.noAgents}
       </h2>
-      <Button type="button" variant="signature" size="action" className="mt-4" onClick={onConnect}>
-        <DeckGlyph name="plug" size={14} />
-        {connectAgentCopy.title}
-      </Button>
-    </section>
+    </div>
   )
 }

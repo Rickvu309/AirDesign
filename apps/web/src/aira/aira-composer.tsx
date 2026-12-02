@@ -138,12 +138,10 @@ export function AiraComposer({
               <Paperclip size={16} aria-hidden="true" />
             </PromptInputButton>
             {working ? (
-              <PromptInputButton
-                className={cn("size-7 rounded-full bg-ink", buttonRing)}
-                aria-label="Stop"
-                onClick={onStop}
-              >
-                <span className="block size-2.5 rounded-xs bg-white" />
+              <PromptInputButton className={cn("size-8 rounded-full", buttonRing)} aria-label="Stop" onClick={onStop}>
+                <span className="grid size-7 place-items-center rounded-full bg-ink">
+                  <span className="size-2.5 rounded-xs bg-white" />
+                </span>
               </PromptInputButton>
             ) : null}
             {!working || answering ? (

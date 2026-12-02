@@ -20,7 +20,11 @@ export function AccountCard({
       <div className="flex flex-col gap-3.5">
         <ModuleRow
           title={settingsCopy.signedIn}
-          status={email}
+          status={
+            <span className="block truncate" title={email || undefined} aria-hidden={email === "" || undefined}>
+              {email || "\u00a0"}
+            </span>
+          }
           action={
             <Button
               type="button"
@@ -44,6 +48,7 @@ export function AccountCard({
               size="dense-action"
               className={cn(settingsAction, "text-danger-text hover:text-danger-text")}
               style={{ width: 122.75 }}
+              disabled={email === ""}
               onClick={onDelete}
             >
               {settingsCopy.deleteAccount}

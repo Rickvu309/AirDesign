@@ -23,7 +23,7 @@ export function SlideSizeRow({
   onSaved,
   send = fetch,
 }: {
-  format: SlideFormat
+  format: SlideFormat | undefined
   onSaved: (format: SlideFormat) => void
   send?: typeof fetch
 }) {
@@ -47,9 +47,13 @@ export function SlideSizeRow({
         choices={choices}
         onPick={(next) => void pick(next)}
       />
-      <p role="alert" className="text-[length:var(--type-dense)] leading-ui-tight text-danger-text empty:hidden">
-        {failed ? settingsCopy.slideSizeFailed : ""}
-      </p>
+      <div className="min-h-4.5">
+        {failed && (
+          <p role="alert" className="text-[length:var(--type-dense)] leading-ui-tight text-danger-text">
+            {settingsCopy.slideSizeFailed}
+          </p>
+        )}
+      </div>
     </div>
   )
 }

@@ -208,6 +208,28 @@ test("the connect dialog gives an app the address and a coding agent a prompt, t
   await expect(page.getByRole("button", { name: productCopy.disconnect, exact: true })).toHaveCount(1)
 })
 
+test("Connect an agent stays in place as the list loads", async ({ page }) => {
+  await mockHome(page)
+  let release = () => {}
+  const listing = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route("**/account/agents", async (route) => {
+    await listing
+    await route.fulfill({
+      json: { ok: true, account: { email: "person@example.com" }, mcp: mcpAddress, agents: [] },
+    })
+  })
+  await page.goto("/settings/agents")
+  const connect = page.getByRole("button", { name: connectAgentCopy.title, exact: true })
+  await expect(connect).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  const pending = await connect.boundingBox()
+  release()
+  await expect(page.getByRole("heading", { name: settingsCopy.noAgents, exact: true })).toBeVisible()
+  expect(await connect.boundingBox()).toEqual(pending)
+})
+
 test("a list answer that arrives late never replaces a newer one, so a connected agent stays listed", async ({
   page,
 }) => {
