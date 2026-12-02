@@ -39,18 +39,16 @@ export function ChatDeckView() {
   const [chat, setChat] = useState<ChatHost | null>(null)
 
   useEffect(() => {
-    let live = true
-    void connectChatHost(parentLine()).then(
+    const stop = new AbortController()
+    void connectChatHost(parentLine(), stop.signal).then(
       (connected) => {
-        if (live) setChat(connected)
+        if (!stop.signal.aborted) setChat(connected)
       },
       (error: unknown) => {
         if (!(error instanceof DOMException && error.name === "AbortError")) throw error
       },
     )
-    return () => {
-      live = false
-    }
+    return () => stop.abort()
   }, [])
 
   const { shown, context } = useSyncExternalStore(chat?.subscribe ?? nothingToWatch, chat?.state ?? stillUnconnected)

@@ -1,7 +1,7 @@
 import { doomRoutes, viewTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { connectChatHost, modelContextOf, type HostLine } from "./chat-host"
 import { chatAssets, chatDoomRemote } from "./chat-remote"
 
@@ -260,6 +260,48 @@ describe("the deck view's line to the chat that shows it", () => {
     expect(chat.state().shown).toBeUndefined()
     host.tell("ui/notifications/tool-cancelled", {})
     expect(chat.state().shown).toBeNull()
+  })
+
+  it("disconnects an abandoned mount before another connection starts", async () => {
+    const host = fakeHost(() => unanswered)
+    const unlisten = vi.fn()
+    const line: HostLine = {
+      ...host.line,
+      listen: (listener) => {
+        host.line.listen(listener)
+        return unlisten
+      },
+    }
+    const stop = new AbortController()
+    const opening = connectChatHost(line, stop.signal)
+    const refused = expect(opening).rejects.toMatchObject({ name: "AbortError" })
+    stop.abort()
+    await refused
+    expect(unlisten).toHaveBeenCalledOnce()
+    expect(host.sent.map((each) => each.method)).toEqual(["ui/initialize"])
+  })
+
+  it("cancels held calls and removes the listener when its mount closes", async () => {
+    const host = fakeHost((sent) => (sent.method === "tools/call" ? unanswered : {}))
+    const unlisten = vi.fn()
+    const stop = new AbortController()
+    const chat = await connectChatHost(
+      {
+        ...host.line,
+        listen: (listener) => {
+          host.line.listen(listener)
+          return unlisten
+        },
+      },
+      stop.signal,
+    )
+    const held = chat.callTool(viewTools.since, { deck: "d1", rev: 1, wait: true })
+    const refused = expect(held).rejects.toMatchObject({ name: "AbortError" })
+    stop.abort()
+    await refused
+    expect(chat.closed.aborted).toBe(true)
+    expect(unlisten).toHaveBeenCalledOnce()
+    expect(host.sent.at(-1)).toMatchObject({ method: "notifications/cancelled" })
   })
 
   it("lets go of every held call before it answers the chat's teardown, and calls nothing after", async () => {

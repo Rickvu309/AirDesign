@@ -44,7 +44,7 @@ window.frameView = (name, { takesContext = true, streams = false, modes = ["inli
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin")
   frame.src = ${JSON.stringify(view)}
   document.body.append(frame)
-  const seen = { holdReplies: false, init: null, heard: [], calls: [], pending: [], cancelled: [], contexts: [], opened: [], sizes: [], modes: [] }
+  const seen = { init: null, heard: [], calls: [], pending: [], cancelled: [], contexts: [], opened: [], sizes: [], modes: [] }
   window.host[name] = seen
   const held = new Map()
   const send = (message) => frame.contentWindow.postMessage(message, "*")
@@ -71,9 +71,7 @@ window.frameView = (name, { takesContext = true, streams = false, modes = ["inli
       seen.pending.push(message.id)
       try {
         const answer = await (await fetch("/tools-call", { method: "POST", body: JSON.stringify(message.params), signal: stop.signal })).json()
-        if (seen.holdReplies && !stop.signal.aborted)
-          await new Promise((resolve) => stop.signal.addEventListener("abort", resolve, { once: true }))
-        if (!stop.signal.aborted) send({ ...answer, id: message.id })
+        send({ ...answer, id: message.id })
       } catch (error) {
         if (error.name !== "AbortError") throw error
       } finally {
@@ -117,8 +115,6 @@ window.ask = (name, method, params) =>
   })
 window.tearDown = async (name) => {
   const seen = window.host[name]
-  seen.holdReplies = true
-  await window.ask(name, "ping", {})
   const pending = [...seen.pending]
   const heard = seen.heard.length
   const cancelled = seen.cancelled.length

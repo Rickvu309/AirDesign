@@ -171,7 +171,8 @@ export function parentLine(): HostLine {
 
 const stopped = () => new DOMException("The view stopped waiting", "AbortError")
 
-export async function connectChatHost(line: HostLine): Promise<ChatHost> {
+export async function connectChatHost(line: HostLine, signal?: AbortSignal): Promise<ChatHost> {
+  if (signal?.aborted) throw stopped()
   let next = 0
   const waiting = new Map<number | string, { resolve: (result: unknown) => void; reject: (error: Error) => void }>()
   const watchers = new Set<() => void>()
@@ -208,7 +209,7 @@ export async function connectChatHost(line: HostLine): Promise<ChatHost> {
     )
       fit()
   }
-  line.listen((message) => {
+  const unlisten = line.listen((message) => {
     if (message?.jsonrpc !== "2.0") return
     if (closing.signal.aborted && message.method !== "ui/resource-teardown") return
     if (message.method === undefined) {
@@ -236,6 +237,16 @@ export async function connectChatHost(line: HostLine): Promise<ChatHost> {
       show(deck === undefined ? null : slide === undefined ? { deck } : { deck, slide })
     } else if (message.method === "ui/notifications/tool-cancelled" && state.shown === undefined) show(null)
   })
+  const close = () => closing.abort()
+  signal?.addEventListener("abort", close, { once: true })
+  closing.signal.addEventListener(
+    "abort",
+    () => {
+      unlisten()
+      signal?.removeEventListener("abort", close)
+    },
+    { once: true },
+  )
   const request = (method: string, params: object, stop = closing.signal) =>
     new Promise<unknown>((resolve, reject) => {
       if (stop.aborted) return reject(stopped())
