@@ -95,7 +95,9 @@ async function readFile(file: File): Promise<Attachment | FileRefusal> {
       const source = await readPicture(file, bytes)
       return typeof source === "string" ? source : { details: { name, bytes: file.size, kind: "image" }, source }
     }
-    const contents = pdf ? await (await import("./aira-pdf")).readPdf(bytes) : { text: decodeText(bytes) }
+    const contents = pdf
+      ? await (await import("./aira-pdf")).readPdf(bytes, { bytesOf, textLimit: airaSourceBytes })
+      : { text: decodeText(bytes) }
     if (typeof contents === "string") return contents
     if (contents.text.trim() === "" || contents.text.includes("\u0000")) return "unreadable"
     if (bytesOf(contents.text) > airaSourceBytes) return "budget"
