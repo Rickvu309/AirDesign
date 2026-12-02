@@ -175,7 +175,7 @@ export function playArrival(
   arrival: Arrival,
   order: number,
   screenScale = 1,
-): Playing {
+): Playing & { box: Box; round: boolean } {
   const delay = Math.min(order * traceSpark.stagger, traceSpark.staggerCap)
   const round = element.dataset.geometry === "ellipse"
   const rect = arrival === "slide" || arrival === "thumb" ? element.getBoundingClientRect() : paintedBox(element)
@@ -235,5 +235,5 @@ export function playArrival(
   }
   const settled = reveal === null ? marks : [...marks, reveal]
   const ended = Promise.all(settled.map((mark) => mark.finished)).then(stop, stop)
-  return { stop, ended }
+  return { stop, ended, box, round }
 }

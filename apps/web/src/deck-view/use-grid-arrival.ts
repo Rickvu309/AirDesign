@@ -57,20 +57,22 @@ export function useGridArrival(
         running.delete(id)
       }
 
-    const { made } = agentArrivals(before, view, caught())
-    if (made.size > 0) {
+    const arrivals = agentArrivals(before, view, caught())
+    if (arrivals.size > 0) {
       const surfaces = new Map(
         [...root.querySelectorAll<HTMLElement>("[data-view-paint]")]
           .filter((surface) => inView(root, surface))
           .map((surface) => [surface.dataset.viewPaint, surface]),
       )
-      for (const id of made) {
+      for (const [id, arrival] of arrivals) {
+        if (arrival.kind !== "made") continue
         const surface = surfaces.get(doom.slideOf(view, id) ?? undefined)
         const layer = surface?.querySelector<HTMLElement>("[data-view-arrival]")
         if (surface !== undefined && layer != null) waiting.set(id, { layer, surface })
       }
     }
-    for (const id of waiting.keys()) if (!made.has(id) && view.revs.get(id) !== before.revs.get(id)) waiting.delete(id)
+    for (const id of waiting.keys())
+      if (arrivals.get(id)?.kind !== "made" && view.revs.get(id) !== before.revs.get(id)) waiting.delete(id)
     if (waiting.size === 0 && running.size === 0) return
 
     let order = 0
