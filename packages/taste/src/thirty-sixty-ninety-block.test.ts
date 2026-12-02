@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, style } from "./index.js"
+import { sampleOf } from "./testing/samples.js"
 
 const estimate = doom.measureWith({})
 
@@ -11,9 +12,8 @@ function drawn(props: object) {
   const grown = doom.doomFromTree({ theme, size: formats[0]!.size, slides: [{ children: [tree] }] })
   const [root] = doom.resolveSlide(grown.doom, grown.slides[0]!, estimate)
   const stored = (node: doom.Resolved) => grown.doom.nodes.get(node.id as doom.NodeId)!
-  const textOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.chars.replaceAll("\u00a0", " ")
   const all = (node: doom.Resolved): doom.Resolved[] => [node, ...node.children.flatMap(all)]
-  const texts = (node: doom.Resolved) => all(node).flatMap((each) => (textOf(each) === undefined ? [] : [textOf(each)]))
+  const texts = (node: doom.Resolved) => all(node).flatMap((each) => doom.propOf(stored(each), "text") ?? [])
   return root!.children.map(texts)
 }
 
@@ -32,13 +32,46 @@ const window = (focus: string, result = "Plan approved") => ({
   result,
 })
 
+const markersOf = (lines: ReturnType<typeof drawn>[number]) =>
+  lines.flatMap(({ paras }) =>
+    paras.flatMap<number | "bullet">(({ list, startAt }) =>
+      list === "number" ? [startAt ?? 1] : list === "bullet" ? [list] : [],
+    ),
+  )
+
 describe("the 30-60-90 plan", () => {
   it("prints the three windows' days with each focus, its actions and the result that closes it", () => {
-    expect(drawn({ windows: [window("Learn"), window("Decide", ""), window("Deliver")] })).toEqual([
+    const windows = drawn({ windows: [window("Learn"), window("Decide", ""), window("Deliver")] })
+    expect(windows.map((lines) => lines.map(({ chars }) => chars.replaceAll("\u00a0", " ")))).toEqual([
       ["Days 1–30: Learn", "Meet the team", "Review the costs", "Result", "Plan approved"],
       ["Days 31–60: Decide", "Meet the team", "Review the costs", "Result", "Result to be agreed"],
       ["Days 61–90: Deliver", "Meet the team", "Review the costs", "Result", "Plan approved"],
     ])
+  })
+
+  it("numbers each ordered window from one and keeps independent actions bulleted", () => {
+    const windows = drawn({
+      marker: "number",
+      windows: [
+        window("Prepare"),
+        { ...window("Decide"), marker: "bullet" },
+        { ...window("Deliver"), marker: "number", actions: "Train the crews\nLaunch the pilot\nReport results" },
+      ],
+    })
+    expect(windows.map(markersOf)).toEqual([
+      [1, 2],
+      ["bullet", "bullet"],
+      [1, 2, 3],
+    ])
+  })
+
+  it("titles the sample with the outcome and numbers its delivery steps", () => {
+    const [heading, ...windows] = drawn(sampleOf("30-60-90"))
+    expect(heading?.map(({ chars }) => chars.replaceAll("\u00a0", " "))).toEqual([
+      "Three stores will offer two-day delivery by day 90",
+    ])
+    const bullets = ["bullet", "bullet", "bullet", "bullet"]
+    expect(windows.map(markersOf)).toEqual([bullets, bullets, [1, 2, 3, 4]])
   })
 
   it("refuses other than three windows, a repeated focus, one action and six actions", () => {
@@ -48,5 +81,9 @@ describe("the 30-60-90 plan", () => {
     expect(refusal({ windows: [one, window("Decide"), window("Deliver")] }).message).toMatch(/two to five actions/)
     const six = { ...window("Learn"), actions: "a\nb\nc\nd\ne\nf" }
     expect(refusal({ windows: [six, window("Decide"), window("Deliver")] }).message).toMatch(/plan table/)
+    const unmarked = { ...window("Learn"), marker: "none" }
+    expect(refusal({ windows: [unmarked, window("Decide"), window("Deliver")] }).message).toMatch(
+      /marker for Days 1–30/,
+    )
   })
 })

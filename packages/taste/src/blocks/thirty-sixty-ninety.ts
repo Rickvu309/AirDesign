@@ -1,11 +1,21 @@
-import { itemOrder, type ListMarker, BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import {
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  counts,
+  text,
+} from "../block-props.js"
+import type { Child, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-type Window = Item<"focus" | "actions" | "result">
+type Window = Item<"focus" | "actions" | "result", "marker">
 
 const windowRules = counts({ windows: 3, fewest: 2, most: 5 })
+const actionOrder = itemOrder()
 const spans = ["Days 1–30", "Days 31–60", "Days 61–90"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const noResult = "Result to be agreed"
@@ -16,7 +26,12 @@ const linesOf = (said: string) =>
     .map((line) => line.trim())
     .filter((line) => line !== "")
 
-function windowFrame(window: Window, at: number, kit: Kit, marker: ListMarker): Child {
+function windowFrame(
+  window: Window,
+  at: number,
+  kit: Kit,
+  { planMarker, cell }: { readonly planMarker: ListMarker; readonly cell?: Place["cell"] },
+): Child {
   const span = spans[at]!
   const focus = window.focus.trim()
   if (focus === "")
@@ -32,11 +47,15 @@ function windowFrame(window: Window, at: number, kit: Kit, marker: ListMarker): 
     )
   const result = window.result.trim()
   const keys = keysOf(actions)
+  const marker = window.marker ?? planMarker
+  if (!actionOrder.accepts(marker))
+    throw new BlockPropertyError("windows", `30-60-90: set the marker for ${span} to ${actionOrder.type}.`)
   return kit.part(
     "titled-box",
     { name: `Window: ${span}`, title: `${span}: ${focus}` },
     {
       sizing: { w: "fill", h: "fill" },
+      ...(cell === undefined ? {} : { cell }),
       children: [
         {
           type: "frame",
@@ -83,6 +102,7 @@ export const thirtySixtyNinety = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.thirtySixtyNinety.minimum.w}" },
   props: {
+    title: text("", 'the outcome to reach by day 90, or "" if the slide title already states it'),
     windows: items(
       ["focus", "actions", "result"],
       [
@@ -104,11 +124,13 @@ export const thirtySixtyNinety = defineBlock({
         },
       ],
       { min: 1, max: 6 },
+      ["marker"],
+      `Set a window's marker to ${actionOrder.type}. Omit it to use the plan's marker.`,
     ),
-    marker: itemOrder(),
+    marker: actionOrder,
   },
   variants: [],
-  build: ({ windows, marker }, kit) => {
+  build: ({ title, windows, marker }, kit) => {
     if (windows.length !== windowRules.windows)
       throw new BlockPropertyError(
         "windows",
@@ -120,15 +142,38 @@ export const thirtySixtyNinety = defineBlock({
         "windows",
         "30-60-90: give each window its own focus, such as Learn, Decide and Deliver.",
       )
+    const heading = title.trim()
+    const titled = heading !== ""
     return {
       type: "frame",
       name: "First 90 days",
       props: {
         box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
+        layout: titled
+          ? {
+              mode: "grid",
+              columns: windows.map(() => ({ fr: 1 })),
+              rows: ["hug", "hug"],
+              gap: "{gap.group}",
+              padding: flat,
+            }
+          : { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
-      children: windows.map((window, at) => windowFrame(window, at, kit, marker)),
+      children: [
+        ...(titled
+          ? [
+              kit.part(
+                "header",
+                { name: "Title", text: heading, size: "small" },
+                { cell: { row: 0, col: 0, colSpan: windows.length } },
+              ),
+            ]
+          : []),
+        ...windows.map((window, at) =>
+          windowFrame(window, at, kit, { planMarker: marker, cell: titled ? { row: 1, col: at } : undefined }),
+        ),
+      ],
     }
   },
   advice: "Keep the actions that close each window and move the detail to a plan table.",
