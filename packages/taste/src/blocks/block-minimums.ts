@@ -1,5 +1,5 @@
-import type { Variables } from "@airdesign/doom"
-import { kitFor } from "../parts/index.js"
+import type { Theme, Variables } from "@airdesign/doom"
+import type { Kit } from "../parts/define-part.js"
 import { styles } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import type { definitions } from "./block-list.js"
@@ -19,13 +19,16 @@ const themes = styles.flatMap(({ theme, variants }) => [theme, ...variants.map((
 
 type Description = Pick<(typeof definitions)[number], "name" | "forms" | "minimumOf" | "variantProps">
 
-export function guideVariantMinimums(definition: Description): readonly string[] {
+export function guideVariantMinimums(
+  definition: Description,
+  kitIn: (theme: Theme, variables: Variables) => Kit,
+): readonly string[] {
   return definition.variantProps.flatMap(({ variant, props }) => {
     const form = definition.forms.at(-1)!
     const floors = formats.map(({ size }) => {
       const widths = themes.map((theme) => {
         const variables = variablesOf(theme, size)
-        const kit = kitFor(definition, { theme, variables })
+        const kit = kitIn(theme, variables)
         const plain = resolvedMinimum(definition.minimumOf(form, kit), variables)
         const chosen = resolvedMinimum(definition.minimumOf(form, kit, props), variables)
         return { plain, chosen }
