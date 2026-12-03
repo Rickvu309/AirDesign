@@ -45,7 +45,7 @@
   height: 14px;
   border: 1.5px solid var(--primary);
   border-radius: 50%;
-  background: color-mix(in oklch, var(--primary) 12%, transparent);
+  background: var(--primary-15);
   opacity: 0;
   pointer-events: none;
 }
@@ -60,7 +60,7 @@
   bottom: 4px;
   padding: 2px 3px;
   border-radius: 3px;
-  background: color-mix(in oklch, var(--background) 88%, transparent);
+  background: var(--white-88);
   color: var(--muted-foreground);
   font-size: 10px;
   line-height: 1;
