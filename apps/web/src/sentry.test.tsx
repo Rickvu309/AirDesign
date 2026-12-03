@@ -15,6 +15,8 @@ vi.mock("@sentry/react", async (actual) => {
 
 const dsn = "https://public@o1.ingest.us.sentry.io/2"
 const person = { webdriver: false } as Navigator
+const agent = { webdriver: true } as Navigator
+const production = { hostname: "studio.airdesign.app" }
 const origin = "https://studio.example"
 let window: Window & typeof globalThis
 let close = () => {}
@@ -51,21 +53,29 @@ function started() {
   return options
 }
 
-it("stays off without a DSN or in an automated browser", () => {
+it("stays off without a DSN or away from the production host", () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
-  startSentry({ MODE: "production" }, person)
-  startSentry({ MODE: "production", VITE_SENTRY_DSN: "" }, person)
-  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, { webdriver: true } as Navigator)
+  startSentry({ MODE: "production" }, person, production)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: "" }, person, production)
+  for (const hostname of ["localhost", "127.0.0.1", "airdesign-pr-12.up.railway.app", "airdesign.app"])
+    startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person, { hostname })
   expect(Sentry.init).not.toHaveBeenCalled()
   expect(Sentry.addIntegration).not.toHaveBeenCalled()
 })
 
+it("starts on the production host for an automated browser and tags it automated", () => {
+  vi.mocked(Sentry.init).mockImplementation(() => undefined)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, agent, production)
+  expect(started()).toMatchObject({ dsn, initialScope: { tags: { automated: "true" } } })
+})
+
 it("starts in production with a tenth of traces and replays, every replay with an error", async () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
-  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person, production)
   expect(Sentry.init).toHaveBeenCalledOnce()
   expect(started()).toMatchObject({
     dsn,
+    initialScope: { tags: { automated: "false" } },
     environment: "production",
     tracesSampleRate: 0.1,
     tracePropagationTargets: [/^\//],
@@ -84,7 +94,7 @@ it("starts in production with a tenth of traces and replays, every replay with a
 
 it("traces every development page load", () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
-  startSentry({ MODE: "development", VITE_SENTRY_DSN: dsn }, person)
+  startSentry({ MODE: "development", VITE_SENTRY_DSN: dsn }, person, production)
   expect(started()).toMatchObject({ environment: "development", tracesSampleRate: 1 })
 })
 

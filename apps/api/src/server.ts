@@ -61,7 +61,7 @@ import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { crashReportRoute } from "./crash-route.js"
-import { answerThrow } from "./throw-answer.js"
+import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
 
 export type ApiOptions = {
@@ -194,6 +194,7 @@ async function signedIn({ options, req, res, body }: Visit): Promise<string | un
   if (access !== undefined) {
     if (readAccountCookie(req.headers.cookie) !== access.device)
       res.setHeader("set-cookie", accountCookie(access.device, keptSeconds, options.cookieDomain))
+    rememberSignedIn(req, access.email)
     return access.email
   }
   await body()
@@ -228,6 +229,7 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
   const secret = readBearer(authorization)
   const bearer = secret === undefined ? undefined : await bearerPrincipal(options.session, secret, now())
   if (bearer?.ok === true) {
+    rememberSignedIn(req, bearer.principal)
     return {
       email: bearer.principal,
       agentKey: agentKey("grant", bearer.grant),

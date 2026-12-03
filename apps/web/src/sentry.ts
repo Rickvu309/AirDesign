@@ -5,11 +5,18 @@ type Settings = { readonly MODE: string; readonly VITE_SENTRY_DSN?: string | und
 type Reports = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableError", (error: unknown) => void>
 type ErrorOptions = Required<Pick<RootOptions, "onUncaughtError" | "onCaughtError" | "onRecoverableError">>
 
-export function startSentry({ MODE, VITE_SENTRY_DSN }: Settings, browser: Pick<Navigator, "webdriver">): void {
-  if (!VITE_SENTRY_DSN || browser.webdriver) return
+const productionHost = "studio.airdesign.app"
+
+export function startSentry(
+  { MODE, VITE_SENTRY_DSN }: Settings,
+  browser: Pick<Navigator, "webdriver">,
+  page: Pick<Location, "hostname">,
+): void {
+  if (!VITE_SENTRY_DSN || page.hostname !== productionHost) return
   Sentry.init({
     dsn: VITE_SENTRY_DSN,
     environment: MODE,
+    initialScope: { tags: { automated: String(browser.webdriver) } },
     integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: MODE === "production" ? 0.1 : 1,
     tracePropagationTargets: [/^\//],

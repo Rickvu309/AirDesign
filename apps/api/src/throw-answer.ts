@@ -3,6 +3,12 @@ import * as Sentry from "@sentry/node"
 import { sendJson } from "./http-response.js"
 import type { ReportCrash } from "./signals/signals.js"
 
+const signedInEmails = new WeakMap<IncomingMessage, string>()
+
+export function rememberSignedIn(req: IncomingMessage, email: string): void {
+  signedInEmails.set(req, email)
+}
+
 function causedByInput(error: unknown): boolean {
   if (error instanceof URIError) return true
   const code = failureCode(error)
@@ -31,7 +37,8 @@ export function answerThrow({ options, req, res }: Failed, name: string, error: 
   if (error instanceof Error && error.stack !== undefined) {
     options.crash({ source: "api", type: error.name, stack: error.stack, handled: true })
   }
-  Sentry.captureException(error)
+  const email = signedInEmails.get(req)
+  Sentry.captureException(error, email === undefined ? undefined : { user: { email } })
   if (res.headersSent) {
     res.destroy()
     return
