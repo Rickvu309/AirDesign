@@ -9,6 +9,7 @@ export const pictureWithCaption = definePart({
   tier: "compound",
   props: {
     name: text("Picture"),
+    title: text(""),
     picture: picture(),
     caption: filled("Night shift at the Rotterdam terminal, where most of the delays start."),
     shape: choice(["rectangle", "rounded"], "rectangle"),
@@ -16,7 +17,7 @@ export const pictureWithCaption = definePart({
   },
   variants: emphases,
   settings: { gap: "{part.picture-with-caption.gap}", room: "{part.picture-with-caption.room}" },
-  build: ({ name, picture, caption, shape, emphasis }, { gap, room }, kit) => ({
+  build: ({ name, title, picture, caption, shape, emphasis }, { gap, room }, kit) => ({
     type: "frame",
     name,
     props: {
@@ -24,6 +25,7 @@ export const pictureWithCaption = definePart({
       layout: { mode: "column", gap, padding: flat, align: "top-left" },
     },
     children: [
+      ...(title.trim() === "" ? [] : [kit.part("header", { name: `${name} title`, text: title })]),
       kit.part("picture-mask", { name: `${name} picture`, picture, shape, emphasis }),
       {
         type: "frame",

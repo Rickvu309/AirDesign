@@ -1,4 +1,4 @@
-import { choice, filled, picture } from "../block-props.js"
+import { choice, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 export const pictureWithCaption = defineBlock({
@@ -10,6 +10,7 @@ export const pictureWithCaption = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.pictureWithCaption.minimum.w}", h: "{sizing.pictureWithCaption.minimum.h}" },
   props: {
+    title: text(""),
     picture: picture(),
     caption: filled(
       "A container ship loads under floodlit cranes at dusk in the Port of Rotterdam, seen from across the harbour.",
@@ -17,10 +18,10 @@ export const pictureWithCaption = defineBlock({
     shape: choice(["rectangle", "rounded"], "rectangle"),
   },
   variants: [],
-  build: ({ picture, caption, shape }, kit) =>
+  build: ({ title, picture, caption, shape }, kit) =>
     kit.part(
       "picture-with-caption",
-      { name: "Evidence", picture, caption, shape },
+      { name: "Evidence", title, picture, caption, shape },
       {
         box: {
           x: 0,
