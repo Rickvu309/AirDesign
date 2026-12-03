@@ -29,6 +29,7 @@ export type StartSettings = {
     readonly host: string | undefined
     readonly internalEmails: string | undefined
   }
+  readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
 }
 
 export type LinearSettings = {
@@ -48,6 +49,13 @@ function linearSettings(env: Environment): LinearSettings | undefined {
     LINEAR_AGENT_LABEL_ID: agent,
   } = env
   return key && teamId && stateId && feedback && agent ? { key, teamId, stateId, feedback, agent } : undefined
+}
+
+function intercomSettings(
+  messengerSecret: string | undefined,
+  userSecret: string | undefined,
+): StartSettings["intercom"] {
+  return messengerSecret && userSecret ? { messengerSecret, userSecret } : undefined
 }
 
 export type AiraStart = {
@@ -146,5 +154,6 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
       host: nonEmpty(env.POSTHOG_HOST),
       internalEmails: nonEmpty(env.INTERNAL_EMAILS),
     },
+    intercom: intercomSettings(nonEmpty(env.INTERCOM_MESSENGER_SECRET), airaSecret),
   }
 }

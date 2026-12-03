@@ -5,7 +5,17 @@ dependencies:
   - apps/api/src/platform
   - apps/api/src/signals
 public:
-  runtime: [feedback.ts, linear-feedback.ts, account-route.ts, account.ts, admit.ts, caller-log.ts, session-cookie.ts]
+  runtime:
+    [
+      feedback.ts,
+      linear-feedback.ts,
+      account-route.ts,
+      account.ts,
+      admit.ts,
+      caller-log.ts,
+      session-cookie.ts,
+      intercom-token.ts,
+    ]
   testing: [testing/read-sign-in-mail.ts]
 owns_tables:
   - session.feedback

@@ -9,12 +9,13 @@ export const accountFuzzGood = {
     { shape: "json", answers: 403, says: '"refusal":"owner"', fields: { id: "missing" } },
   ],
   "POST /account/delete": [{ shape: "json", answers: 400, fields: { email: "wrong@example.com" } }],
+  "GET /intercom/token": [{ shape: "none", answers: 404 }],
 } satisfies Record<
   string,
   readonly {
-    shape: "json"
+    shape: "json" | "none"
     answers: number
-    fields: object
+    fields?: object
     says?: string
   }[]
 >

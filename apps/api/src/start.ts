@@ -38,6 +38,7 @@ const {
   forwardSecret,
   aira,
   signals,
+  intercom,
   compareFontLayout,
 } = settings
 const session = openPool(sessionUrl, "api-session")
@@ -68,6 +69,7 @@ const server = createApi({
   aira: { ...aira, transport: anthropicTransport() },
   track,
   crash: track.crash,
+  ...(intercom && { intercom }),
   ...(compareFontLayout
     ? {
         recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),

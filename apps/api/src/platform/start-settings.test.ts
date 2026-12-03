@@ -102,6 +102,20 @@ describe("readStartSettings", () => {
       aira: { on: false, key: undefined, secret: undefined },
       compareFontLayout: false,
       signals: { key: undefined, host: undefined, internalEmails: undefined },
+      intercom: undefined,
+    })
+  })
+
+  it("signs Intercom tokens only with both the Messenger secret and the account id secret", () => {
+    const userSecret = "u".repeat(32)
+    expect(
+      readStartSettings({ ...good, INTERCOM_MESSENGER_SECRET: "messenger", AIRA_USER_SECRET: userSecret }),
+    ).toMatchObject({ intercom: { messengerSecret: "messenger", userSecret } })
+    expect(readStartSettings({ ...good, INTERCOM_MESSENGER_SECRET: "messenger" })).toMatchObject({
+      intercom: undefined,
+    })
+    expect(readStartSettings({ ...good, INTERCOM_MESSENGER_SECRET: "", AIRA_USER_SECRET: userSecret })).toMatchObject({
+      intercom: undefined,
     })
   })
 
