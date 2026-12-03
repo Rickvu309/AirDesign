@@ -37,6 +37,7 @@ export {
 } from "./aira-turn.js"
 export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
 export { browserApiPaths } from "./browser-api-paths.js"
+export { crashRoute, crashStackLimit, type CrashReport } from "./crash.js"
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"
 export { readCreateDeck } from "./create-wire.js"

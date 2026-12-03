@@ -1,5 +1,6 @@
 export const accountFuzzGood = {
   "POST /feedback": [{ shape: "json", answers: 200, says: '"ok":true', fields: { text: "Feedback" } }],
+  "POST /crash": [{ shape: "json", answers: 204, fields: { type: "TypeError", stack: "", handled: false } }],
   "POST /account/profile": [{ shape: "json", answers: 200, fields: {} }],
   "POST /account/name": [{ shape: "json", answers: 200, fields: { name: "Ada Lovelace" } }],
   "POST /account/format": [{ shape: "json", answers: 200, fields: { format: "standard" } }],
