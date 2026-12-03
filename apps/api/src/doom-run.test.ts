@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto"
 import { doomRoutes, mcpRoutes, readDeckId } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
+import { starts } from "@airdesign/doom/testing"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -88,6 +89,23 @@ async function deckWithRun() {
   return deck
 }
 
+async function connectAgent() {
+  const client = new McpClient({ name: "airdesign-test", version: "0.0.0" })
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(mcpRoutes.mcp.path, base), {
+      requestInit: { headers: { cookie: owner.cookie } },
+    }),
+  )
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const { structuredContent: answer } = await client.callTool({ name: `airdesign_${name}`, arguments: args })
+    if (typeof answer !== "object" || answer === null || !("ok" in answer) || answer.ok !== true)
+      throw new Error(JSON.stringify(answer))
+    const fields: Record<string, unknown> = { ...answer }
+    return fields
+  }
+  return { client, call }
+}
+
 describe("a run's edits and the values each one replaced", () => {
   it("answers the run's edits in order, each at its revision, with the value and revision each write replaced", async () => {
     const deck = await deckWithRun()
@@ -140,19 +158,7 @@ describe("a run's edits and the values each one replaced", () => {
   it.each(["compact", "original"])(
     "undoes a two-year calendar insert from the %s run record",
     async (record) => {
-      const client = new McpClient({ name: "airdesign-test", version: "0.0.0" })
-      await client.connect(
-        new StreamableHTTPClientTransport(new URL(mcpRoutes.mcp.path, base), {
-          requestInit: { headers: { cookie: owner.cookie } },
-        }),
-      )
-      const call = async (name: string, args: Record<string, unknown>) => {
-        const { structuredContent: answer } = await client.callTool({ name: `airdesign_${name}`, arguments: args })
-        if (typeof answer !== "object" || answer === null || !("ok" in answer) || answer.ok !== true)
-          throw new Error(JSON.stringify(answer))
-        const fields: Record<string, unknown> = { ...answer }
-        return fields
-      }
+      const { client, call } = await connectAgent()
       try {
         const { deck } = await call("execute", { script: 'createDeck({ name: "Board" })' })
         const blank = await call("execute", { deck, script: 'insert({ kind: "slide" })' })
@@ -210,6 +216,48 @@ describe("a run's edits and the values each one replaced", () => {
     },
     30_000,
   )
+
+  it("undoes a block insert down to the layer a person edited after detaching the block", async () => {
+    const { client, call } = await connectAgent()
+    try {
+      const { deck } = await call("execute", { script: 'createDeck({ name: "Board" })' })
+      const blank = await call("execute", { deck, script: 'insert({ kind: "slide" })' })
+      const inserted = await call("execute", {
+        deck,
+        script: `insert({ kind: "block", block: "kpi", parent: ${JSON.stringify(blank.result)}, box: { x: 120, y: 280, w: 1200, h: 0 } })`,
+      })
+      const opened = async () => {
+        const fold = doom.readFold((await post(doomRoutes.open.path, { deck })).fold)
+        if (fold === undefined) throw new Error("Unable to open the deck")
+        return fold
+      }
+      const fold = await opened()
+      const root = doom.readNodeId(inserted.result)
+      if (root === undefined) throw new Error("Unable to open the KPI")
+      const layer = (name: string) => doom.childrenOf(fold, root).find((child) => child.name === name)!.id
+      const measure = layer("Measure")
+      const number = layer("Number")
+      const text = { ...doom.propOf(fold.nodes.get(measure), "text")!, chars: "Peer review kept this measure" }
+      const peer = doom.land(
+        fold,
+        [
+          { node: measure, prop: "name", value: "Peer-owned measure" },
+          { node: measure, prop: "text", value: text },
+        ],
+        { author: person, once: "peer", measure: doom.measureWith({}), starts },
+      )
+      if (doom.isRefusal(peer)) throw new Error(JSON.stringify(peer))
+      expect(await post(doomRoutes.edit.path, { deck, edit: doom.onTop(fold, peer.edit) })).toMatchObject({ ok: true })
+      expect(doom.propOf((await opened()).nodes.get(root), "origin")).toBeUndefined()
+
+      expect(await call("undo_run", { deck, runId: inserted.runId })).toMatchObject({ kept: [root] })
+      const undone = await opened()
+      expect(undone.nodes.get(measure)).toMatchObject({ name: "Peer-owned measure", parent: { id: root }, text })
+      expect(undone.nodes.get(number)).toMatchObject({ parent: null })
+    } finally {
+      await client.close()
+    }
+  })
 })
 
 it("reads a layer's rotation and ancestors as of the start of its run, for the owner alone", async () => {
