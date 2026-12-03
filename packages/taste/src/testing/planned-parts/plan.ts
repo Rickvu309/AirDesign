@@ -278,7 +278,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   "terminal-output": ["panel", "code-snippet", "code-mark"],
   "test-result": ["card", "picture-mask", "big-number", "delta", "tag", "whisker"],
   "text-columns": ["header", "list-item", "rule", "icon-badge"],
-  "the-ask": ["big-number", "header", "list-item", "tag"],
+  "the-ask": ["big-number", "header", "list-item", "value-label"],
   themes: ["card", "header", "quote", "tag"],
   "then-and-now": ["card", "header", "list-item", "arrow"],
   tiers: ["card", "header", "big-number", "list-item", "tag"],

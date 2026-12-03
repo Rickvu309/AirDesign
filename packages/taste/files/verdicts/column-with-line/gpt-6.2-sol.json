@@ -1,698 +1,13 @@
 {
   "block": "column-with-line",
-  "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+  "definition": "sha256:e636172fd9b8a2fcb17b9215239237dea448674a95440d222bc7fec844b3c562",
   "checklist": "sha256:3e04b557d643ea56ab10794cf561541765393f018f3e75af73f77a5796b314b2",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Passenger counts are paired with their annual percentage growth over the same five years."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "The 1958 trough and the other points are centred above their own columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The two implicit scales are named Annual growth, % and Passengers, millions."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "Columns share an unbroken baseline and the 3.94 and 5.71 heights are proportional to their values."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "A single dark line runs above the blue column series."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The series are named Annual growth, % and Passengers, millions on the right."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "1956 is both first and highest at 15.6%, 1958 is lowest at 3.4%, and 1960 last at 11.2%."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The categories are yearly periods from 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit has vertical columns and a line."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The vertical series belongs to a historical public-data chart without IBCS reporting identified."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Annual percentages are line values, with no separately plotted variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The growth line appears in a general-audience historical exhibit."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The historical chart contains no negative labels."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The historical series appears in a general-audience chart."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark numbers beside the line and above the bars all sit on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Years, passenger values and line values align with the marks they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Passengers and Annual growth repeat the two measures named in the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All years, values and series names run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are four-digit years."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Years are centred below columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Year labels are dark slate and series names dark navy on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline about airline traffic sits above the plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Column labels increase every year and the growth line reaches its 3.4% trough in 1958."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states international passenger totals and annual growth for 1956–1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports historical airline statistics without an IBCS context."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is deep navy and the subtitle slate on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The attribution uses dark blue-grey on white."
-      }
-    },
-    "consulting": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "The blue columns show passenger volume and the line its annual growth."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Line bends and endpoints align over the five column centres."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The line and columns use different units and both right-hand series labels specify them."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The 3.94 and 5.71 columns rise from the same intact baseline, with proportionate heights."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "Only one line appears over the five bars."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "Both right-side labels include the measure and its unit."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "15.6%, 3.4% and 11.2% label the first and peak, trough, and last points."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The shared axis is marked 1956 through 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart is an airline statistic without identifiable IBCS presentation."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS style or reporting context is identified on the line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All the printed counts and growth values are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS framework is indicated."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark figures stand on the white background around both series."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The measure names are at each band's height and values sit next to their marks."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Series labels preserve the subtitle's terminology."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The chart text sits on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All five categories have short year labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with side labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey years and black series labels stand out on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The first bold line is the chart title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The passenger columns rise throughout while the line makes its deepest dip in 1958."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The measure, international coverage and period appear in the subtitle."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide shows no IBCS reporting unit or scenario."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black title and dark grey subtitle sit on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The citation identifies the AirPassengers series and its authors."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey source text sits on white."
-      }
-    },
-    "editorial": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "The rust columns show millions of passengers and the line shows related annual growth."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Each line vertex shares the horizontal position of its labelled year and column."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The separate line band is in percent and the rust columns are in millions of passengers, as labelled."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The uninterrupted baseline and the rust column heights agree with a zero origin."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "One growth line sits above the group of rust columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The side labels give annual growth in percent and passenger totals in millions."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The line labels its first and highest 1956 point, its lowest 1958 point, and its 1960 endpoint."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "Five successive years are printed below the baseline."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The passenger bars are vertical."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns describe historical passenger totals, with no IBCS context shown."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The line shows year-over-year rates outside an IBCS variance exhibit."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The line depicts public historical growth outside IBCS."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative label appears."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart reports historical traffic rather than identified IBCS figures."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The amount and rate labels use near-black text on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The right-side labels identify the two bands and the years label the columns individually."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label names use Passengers and Annual growth, as in the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both labels at right and all plotted text are unrotated."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "1956 through 1960 fit without shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The labels sit below vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dates and the dark series names contrast with cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The prominent line above the subtitle states the trend."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "3.94 to 5.71 rises every year in the columns, and the growth low is 3.4% in 1958."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives international airline passengers, annual growth and 1956–1960."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title reports a public historical traffic trend."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title and subtitle are dark on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "AirPassengers is named as the particular series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source line is dark brown-grey on cream."
-      }
-    },
-    "midnight": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "The white line shows growth in the passenger series shown by the blue columns."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "The 1956 and 1960 endpoints and interior bends align with their column centres."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "Annual growth is labelled in percent and the columns are labelled in millions of passengers."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The first and last bar heights are proportional to 3.94 and 5.71 above the same baseline."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "One white line spans all five columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The white side labels name the line in percent and count in millions."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The white line shows labels at the peak at left, the 1958 trough and the right endpoint."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "All five categories are years."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This is a public historical time series without IBCS reporting."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear in the historical line and column chart."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The growth series is a public-data line, with no IBCS context."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The lowest plotted growth label is positive 3.4%."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values are historical statistics outside IBCS."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white percentages and passenger values sit against navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each percentage is by its vertex, and the count labels are above the relevant bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The names at right match the subtitle's passengers and annual growth."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All chart labels read left to right across the canvas."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category name is longer than a year."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The chart has no horizontal bar categories."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Series labels are white and the years light slate against navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large white headline heads the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline matches the sequence of rising columns and the obvious centre trough."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Both measures, the international scope and the five-year period are stated."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit is identified."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white title and light slate subtitle stand out on navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names the three authors and their AirPassengers series."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The light slate citation is on navy."
-      }
-    },
-    "neutral": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "The two series show passenger volume and its year-to-year growth for matching years."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "The line points sit on the same five year positions as the columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The distinct growth and volume scales are identified by percentage and millions labels."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The columns start on one continuous baseline and visible height grows in proportion to the values."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "There is one growth trace above the passenger columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The labels at the right identify growth (%) and passengers (millions)."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "15.6% labels the first and highest point, 3.4% the trough, and 11.2% the last point."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The columns are keyed to annual time periods."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Passenger counts use columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows statistical airline counts rather than identified IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows a growth line rather than IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart reports historical airline statistics and has no identified IBCS treatment."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The two quantitative series have no negative labels."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is an airline statistics exhibit without IBCS reporting."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "All printed values are dark on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Annual growth, % sits level with the line, and Passengers, millions with the columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The header and the plot both identify passengers and annual growth."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The year and series text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The time categories have compact labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The dates belong to an axis under columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The date and measure text has dark ink on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The trend statement is clearly the headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Passenger values rise from 3.94 to 5.71 and 1958 has the labelled 3.4% slowdown."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the international scope, passenger and growth measures, and year range."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart's content is public airline data."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Both dark header lines contrast with the white background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footline identifies AirPassengers (R datasets) and the cited authors."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The citation is dark grey on the white backdrop."
-      }
-    },
-    "technical": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Both series cover 1956–1960, with growth as the companion rate to passenger counts."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "The shared run of years is centred under both the line vertices and the columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The two right-side series labels specify percent for growth and millions for the count."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "There is no break, and column heights match the printed passenger amounts from the common baseline."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "One continuous blue-black line runs across the plot above the columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "Both direct series labels include measure and unit."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The visible 15.6%, 3.4% and 11.2% cover both endpoints and the global high and low."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The category labels run consecutively from 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The quantitative marks are a line and upright columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting context accompanies the passenger series."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance series is identified."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The airline growth line is not identified as an IBCS exhibit."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The public exhibit shows positive totals and growth rates."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The series are public-facing historical statistics."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric labels are navy on the pale background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The years and numbers are aligned to their marks, and each series name is on its own band."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The short series names use the same terms as the explanatory subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No values, dates or series names are rotated."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only four-digit years label the categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The year labels sit beneath their columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark blue-grey years and navy series labels stand out on the pale field."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold first line identifies the airline traffic finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Growth bottoms at 3.4% in 1958 despite the increase from 4.42 to 4.57 million."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line names the two measures, international traffic and the 1956–1960 period."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline concerns passenger levels and growth in a historical exhibit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy title and blue-grey subtitle appear on the pale slide."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The visible attribution names the exact series, its collection and authors."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The bottom source uses dark slate on a pale background."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
     "consulting": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
@@ -720,21 +35,21 @@
       "judgedHash": "sha256:2782a6ced486ff6d1dc25827f450f453cd596c8527c1af463182b234becfdd16",
       "freshHash": "sha256:7f4c141b55a3d52febc6eaeac9f2987b7242b438781559521a202db585397e73",
       "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
+      "percentOverDelta": 4.8225308641975306e-5,
       "maxChannelDelta": 27
     },
     "midnight": {
       "judgedHash": "sha256:b297deaeea76b896e9dbbb5e55c60cf196032c58b28d58187805cf9de3f85697",
       "freshHash": "sha256:975e6816f96fe962976df5bbfd958e83ad664dfe4990de5a6e73c03dab82281b",
       "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
+      "percentOverDelta": 4.8225308641975306e-5,
       "maxChannelDelta": 39
     },
     "neutral": {
       "judgedHash": "sha256:47f1c5c07689818c67e2af02272a1e9be48f2332d6e0034703a212b0a587ad20",
       "freshHash": "sha256:f4870b5df26020e85fe87f52b6df4c65028ddd9a9fcb7fcfe5ae050bd97a6617",
       "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
+      "percentOverDelta": 4.8225308641975306e-5,
       "maxChannelDelta": 29
     },
     "technical": {
@@ -980,6 +295,1707 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+      "checklist": "sha256:3e04b557d643ea56ab10794cf561541765393f018f3e75af73f77a5796b314b2",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Passenger counts are paired with their annual percentage growth over the same five years."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "The 1958 trough and the other points are centred above their own columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The two implicit scales are named Annual growth, % and Passengers, millions."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "Columns share an unbroken baseline and the 3.94 and 5.71 heights are proportional to their values."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "A single dark line runs above the blue column series."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The series are named Annual growth, % and Passengers, millions on the right."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "1956 is both first and highest at 15.6%, 1958 is lowest at 3.4%, and 1960 last at 11.2%."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The categories are yearly periods from 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit has vertical columns and a line."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The vertical series belongs to a historical public-data chart without IBCS reporting identified."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Annual percentages are line values, with no separately plotted variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The growth line appears in a general-audience historical exhibit."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The historical chart contains no negative labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The historical series appears in a general-audience chart."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numbers beside the line and above the bars all sit on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years, passenger values and line values align with the marks they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Passengers and Annual growth repeat the two measures named in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All years, values and series names run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are four-digit years."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Years are centred below columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Year labels are dark slate and series names dark navy on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline about airline traffic sits above the plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Column labels increase every year and the growth line reaches its 3.4% trough in 1958."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states international passenger totals and annual growth for 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports historical airline statistics without an IBCS context."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is deep navy and the subtitle slate on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The attribution uses dark blue-grey on white."
+          }
+        },
+        "consulting": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "The blue columns show passenger volume and the line its annual growth."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Line bends and endpoints align over the five column centres."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The line and columns use different units and both right-hand series labels specify them."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The 3.94 and 5.71 columns rise from the same intact baseline, with proportionate heights."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "Only one line appears over the five bars."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "Both right-side labels include the measure and its unit."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "15.6%, 3.4% and 11.2% label the first and peak, trough, and last points."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The shared axis is marked 1956 through 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart is an airline statistic without identifiable IBCS presentation."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS style or reporting context is identified on the line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All the printed counts and growth values are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS framework is indicated."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark figures stand on the white background around both series."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The measure names are at each band's height and values sit next to their marks."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Series labels preserve the subtitle's terminology."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The chart text sits on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All five categories have short year labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with side labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey years and black series labels stand out on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The first bold line is the chart title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The passenger columns rise throughout while the line makes its deepest dip in 1958."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The measure, international coverage and period appear in the subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide shows no IBCS reporting unit or scenario."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and dark grey subtitle sit on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The citation identifies the AirPassengers series and its authors."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey source text sits on white."
+          }
+        },
+        "editorial": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "The rust columns show millions of passengers and the line shows related annual growth."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Each line vertex shares the horizontal position of its labelled year and column."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The separate line band is in percent and the rust columns are in millions of passengers, as labelled."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The uninterrupted baseline and the rust column heights agree with a zero origin."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "One growth line sits above the group of rust columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The side labels give annual growth in percent and passenger totals in millions."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The line labels its first and highest 1956 point, its lowest 1958 point, and its 1960 endpoint."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "Five successive years are printed below the baseline."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The passenger bars are vertical."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns describe historical passenger totals, with no IBCS context shown."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The line shows year-over-year rates outside an IBCS variance exhibit."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The line depicts public historical growth outside IBCS."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative label appears."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart reports historical traffic rather than identified IBCS figures."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The amount and rate labels use near-black text on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The right-side labels identify the two bands and the years label the columns individually."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label names use Passengers and Annual growth, as in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both labels at right and all plotted text are unrotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "1956 through 1960 fit without shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The labels sit below vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dates and the dark series names contrast with cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The prominent line above the subtitle states the trend."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "3.94 to 5.71 rises every year in the columns, and the growth low is 3.4% in 1958."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives international airline passengers, annual growth and 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title reports a public historical traffic trend."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title and subtitle are dark on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "AirPassengers is named as the particular series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line is dark brown-grey on cream."
+          }
+        },
+        "midnight": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "The white line shows growth in the passenger series shown by the blue columns."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "The 1956 and 1960 endpoints and interior bends align with their column centres."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "Annual growth is labelled in percent and the columns are labelled in millions of passengers."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The first and last bar heights are proportional to 3.94 and 5.71 above the same baseline."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "One white line spans all five columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The white side labels name the line in percent and count in millions."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The white line shows labels at the peak at left, the 1958 trough and the right endpoint."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "All five categories are years."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This is a public historical time series without IBCS reporting."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear in the historical line and column chart."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The growth series is a public-data line, with no IBCS context."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The lowest plotted growth label is positive 3.4%."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values are historical statistics outside IBCS."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white percentages and passenger values sit against navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each percentage is by its vertex, and the count labels are above the relevant bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The names at right match the subtitle's passengers and annual growth."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All chart labels read left to right across the canvas."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is longer than a year."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The chart has no horizontal bar categories."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Series labels are white and the years light slate against navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large white headline heads the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline matches the sequence of rising columns and the obvious centre trough."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Both measures, the international scope and the five-year period are stated."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit is identified."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white title and light slate subtitle stand out on navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names the three authors and their AirPassengers series."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The light slate citation is on navy."
+          }
+        },
+        "neutral": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "The two series show passenger volume and its year-to-year growth for matching years."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "The line points sit on the same five year positions as the columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The distinct growth and volume scales are identified by percentage and millions labels."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The columns start on one continuous baseline and visible height grows in proportion to the values."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "There is one growth trace above the passenger columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The labels at the right identify growth (%) and passengers (millions)."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "15.6% labels the first and highest point, 3.4% the trough, and 11.2% the last point."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The columns are keyed to annual time periods."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Passenger counts use columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows statistical airline counts rather than identified IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows a growth line rather than IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart reports historical airline statistics and has no identified IBCS treatment."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The two quantitative series have no negative labels."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is an airline statistics exhibit without IBCS reporting."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All printed values are dark on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Annual growth, % sits level with the line, and Passengers, millions with the columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The header and the plot both identify passengers and annual growth."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The year and series text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The time categories have compact labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The dates belong to an axis under columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The date and measure text has dark ink on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The trend statement is clearly the headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Passenger values rise from 3.94 to 5.71 and 1958 has the labelled 3.4% slowdown."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the international scope, passenger and growth measures, and year range."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart's content is public airline data."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Both dark header lines contrast with the white background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footline identifies AirPassengers (R datasets) and the cited authors."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The citation is dark grey on the white backdrop."
+          }
+        },
+        "technical": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Both series cover 1956–1960, with growth as the companion rate to passenger counts."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "The shared run of years is centred under both the line vertices and the columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The two right-side series labels specify percent for growth and millions for the count."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "There is no break, and column heights match the printed passenger amounts from the common baseline."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "One continuous blue-black line runs across the plot above the columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "Both direct series labels include measure and unit."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The visible 15.6%, 3.4% and 11.2% cover both endpoints and the global high and low."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The category labels run consecutively from 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The quantitative marks are a line and upright columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting context accompanies the passenger series."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance series is identified."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The airline growth line is not identified as an IBCS exhibit."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The public exhibit shows positive totals and growth rates."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The series are public-facing historical statistics."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric labels are navy on the pale background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The years and numbers are aligned to their marks, and each series name is on its own band."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The short series names use the same terms as the explanatory subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No values, dates or series names are rotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only four-digit years label the categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The year labels sit beneath their columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue-grey years and navy series labels stand out on the pale field."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold first line identifies the airline traffic finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Growth bottoms at 3.4% in 1958 despite the increase from 4.42 to 4.57 million."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line names the two measures, international traffic and the 1956–1960 period."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline concerns passenger levels and growth in a historical exhibit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title and blue-grey subtitle appear on the pale slide."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The visible attribution names the exact series, its collection and authors."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The bottom source uses dark slate on a pale background."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-related-measures",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-shared-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-second-axis",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-zero",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-names-units",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-line-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-time",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

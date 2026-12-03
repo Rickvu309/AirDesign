@@ -126,7 +126,7 @@ export const comparison = defineBlock({
             sizing: { w: "hug", h: "fill" },
             layout: { mode: "column", gap: 0, padding: flat, align: "center-center" },
           },
-          children: [kit.part("tag", { name: "Versus", text: "VS", emphasis: "muted" })],
+          children: [kit.part("operator", { name: "Versus", sign: "vs" })],
         },
         ...rows.flatMap((index) =>
           options.map((_, at) =>

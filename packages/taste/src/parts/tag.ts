@@ -1,7 +1,7 @@
 import { type ColorVar, textFromMarkdown } from "@airdesign/doom"
 
 import type { TemplateNode } from "../block-tree.js"
-import { type Emphasis, choice, emphasis, emphases, text } from "../block-props.js"
+import { BlockPropertyError, type Emphasis, choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { aligns, textLayer } from "./text-layer.js"
 
@@ -59,6 +59,8 @@ export const tag = definePart({
     inline: { style: "caption" },
   },
   build: ({ name, text: words, emphasis, appearance, align }, { fills, inks, across, down, radius, ...looks }) => {
+    if (words.includes("\n"))
+      throw new BlockPropertyError("text", "tag: keep a tag to one line; put longer words in a label beside it.")
     if (appearance !== "pill") return textLayer({ name, text: words, emphasis, align }, looks[appearance])
     return tagBadge({ name, words, emphasis }, { fills, inks, across, down, radius })
   },

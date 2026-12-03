@@ -1,15 +1,16 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import type { Child, LayoutFrame, LayoutProps, PartNode } from "../block-tree.js"
 import { type MapBounds, type MapRegion, ukMapLicence, ukRegions, worldCountries } from "../map-geography.js"
 import { sourceLine } from "./source-line.js"
 import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
 import type { Kit } from "../parts/define-part.js"
+import type { LegendAnchor } from "../parts/legend.js"
 import { type Plotted, plotted } from "../plotted-property.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ most: 12, direct: 2, keyColumn: 6, directCharacters: 18 })
+const rules = counts({ most: 12, keyColumn: 6 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const guidance =
   "Use separate location maps for the regional overview and detail, or the comparison block for a site list."
@@ -65,8 +66,7 @@ function mapPlot(
   regions: readonly MapRegion[],
   bounds: MapBounds,
   { size, padding }: { readonly size: ReturnType<typeof dimensions>; readonly padding: MapPadding },
-  sites: readonly Site[],
-  keyed: boolean,
+  pins: readonly PartNode[],
   kit: Kit,
 ): LayoutFrame {
   const { west, east, south, north } = bounds
@@ -140,9 +140,7 @@ function mapPlot(
         type: "frame",
         name: "Pins",
         props: plot,
-        children: sites.map(({ key, name, number, point: [, x, y] }) =>
-          kit.part("map-pin", { name: `Pin: ${key}`, label: keyed ? String(number) : name }, { plot: { x, y } }),
-        ),
+        children: pins,
       },
     ],
   }
@@ -171,34 +169,51 @@ function keyOf(sites: readonly Site[], compact: boolean, kit: Kit): LayoutFrame 
   }
 }
 
-function pixelsApart(a: Site, b: Site, bounds: MapBounds, size: ReturnType<typeof dimensions>) {
-  return {
-    x: (Math.abs(a.point[1] - b.point[1]) * size.w) / (bounds.east - bounds.west),
-    y: (Math.abs(a.point[2] - b.point[2]) * size.h) / (bounds.north - bounds.south),
-  }
-}
+type PinRoom = Readonly<{ sides: number; band: number; pinWidth: number; pinHeight: number }>
 
-function needsKey(
+function namesBeside(
   sites: readonly Site[],
   bounds: MapBounds,
   size: ReturnType<typeof dimensions>,
-  { sides, labelClearance, pinClearance }: Readonly<{ sides: number; labelClearance: number; pinClearance: number }>,
-) {
-  if (
-    sites.some(
-      ({ name, point: [, x] }) =>
-        [...name].length > rules.directCharacters ||
-        (Math.min(x - bounds.west, bounds.east - x) * size.w) / (bounds.east - bounds.west) + sides <
-          labelClearance / 2,
+  { sides, band, pinWidth, pinHeight }: PinRoom,
+): readonly LegendAnchor[] {
+  const across = ([, x]: Coordinates) => ((x - bounds.west) * size.w) / (bounds.east - bounds.west)
+  const up = ([, , y]: Coordinates) => ((y - bounds.south) * size.h) / (bounds.north - bounds.south)
+  const near = (site: Site) =>
+    sites.filter((other) => other !== site && Math.abs(up(other.point) - up(site.point)) < band)
+  const ahead = (site: Site, side: "left" | "right", other: Site) =>
+    side === "right" ? across(other.point) - across(site.point) : across(site.point) - across(other.point)
+  const open = (site: Site, side: "left" | "right") =>
+    Math.min(
+      (side === "right" ? size.w - across(site.point) : across(site.point)) + sides,
+      ...near(site)
+        .map((other) => ahead(site, side, other))
+        .filter((distance) => distance >= 0),
     )
+  const sideOf = new Map(
+    sites.map((site) => [site, open(site, "right") >= open(site, "left") ? "right" : "left"] as const),
   )
-    return true
-  return sites.some((a, index) =>
-    sites.slice(index + 1).some((b) => {
-      const { x, y } = pixelsApart(a, b, bounds, size)
-      return x < labelClearance && y < pinClearance
-    }),
-  )
+  return sites.map((site) => {
+    const x = across(site.point)
+    const side = sideOf.get(site)!
+    const obstacles = near(site)
+      .map((other) => [other, ahead(site, side, other)] as const)
+      .filter(([, distance]) => distance >= 0)
+      .map(([other, distance]) => (sideOf.get(other) === side ? distance - pinWidth / 2 : distance / 2))
+    const edge = (side === "right" ? size.w - x : x) + sides
+    const [, longitude, latitude] = site.point
+    return {
+      place: {
+        plot: { x: longitude, y: latitude + ((pinHeight / 2) * (bounds.north - bounds.south)) / size.h },
+      },
+      w: Math.min(edge, ...obstacles) - pinWidth / 2,
+      h: band,
+      part: "value-label",
+      side,
+      from: "centre",
+      text: site.name,
+    }
+  })
 }
 
 export const locationMap = defineBlock({
@@ -272,10 +287,11 @@ export const locationMap = defineBlock({
       above: kit.number("{layout.region.locationMap.plot.pinHeadroom}"),
       below: kit.number("{layout.region.locationMap.plot.landClearance}"),
     }
-    const labelRoom = {
+    const pinRoom = {
       sides: padding.sides,
-      labelClearance: kit.number("{layout.region.locationMap.plot.labelClearance}"),
-      pinClearance: kit.number("{layout.region.locationMap.plot.pinClearance}"),
+      band: kit.number("{layout.region.locationMap.plot.pinClearance}"),
+      pinWidth: kit.number("{part.map-pin.width}"),
+      pinHeight: kit.number("{part.map-pin.height}"),
     }
     const plotHeight = kit.number(
       compact ? "{layout.region.locationMap.plot.compact.h}" : "{layout.region.locationMap.plot.h}",
@@ -296,10 +312,27 @@ export const locationMap = defineBlock({
             insetWidth - padding.sides * 2,
             height * kit.number("{layout.region.locationMap.inset.heightShare}"),
           )
-    const keyed =
-      known.length > rules.direct ||
-      needsKey(main, bounds, mainSize, labelRoom) ||
-      (insetBounds !== undefined && insetSize !== undefined && needsKey(inset, insetBounds, insetSize, labelRoom))
+    const room = new Map([
+      ...namesBeside(main, bounds, mainSize, pinRoom).map((anchor, at) => [main[at]!, anchor] as const),
+      ...(insetBounds === undefined || insetSize === undefined
+        ? []
+        : namesBeside(inset, insetBounds, insetSize, pinRoom).map((anchor, at) => [inset[at]!, anchor] as const)),
+    ])
+    const { labels, key } = kit.legendNames(
+      known.map(({ name, key }) => ({ part: "map-pin", words: name, key, label: `Name: ${key}` })),
+      [known.map((site) => room.get(site)!)],
+      "native",
+      () => keyOf(known, compact, kit),
+    )
+    const pinsOf = (sites: readonly Site[]) =>
+      sites.flatMap((site) => {
+        const [, x, y] = site.point
+        const label = key === undefined ? "" : String(site.number)
+        return [
+          kit.part("map-pin", { name: `Pin: ${site.key}`, label }, { plot: { x, y } }),
+          ...(key === undefined ? [labels[known.indexOf(site)]!] : []),
+        ]
+      })
     const unmapped = items.filter((point) => !located(point)).map(([name]) => name)
     const mapSource = [
       ...([...regions, ...insetRegions].some((code) => ukCodes.has(code))
@@ -313,7 +346,7 @@ export const locationMap = defineBlock({
     const attribution = [siteSource, siteSource === "" ? mapSource : `Boundaries: ${mapSource}`]
       .filter(Boolean)
       .join("\n")
-    const map = mapPlot("Main map", land, bounds, { size: mainSize, padding }, main, keyed, kit)
+    const map = mapPlot("Main map", land, bounds, { size: mainSize, padding }, pinsOf(main), kit)
     const insetFrame: Child[] =
       insetBounds === undefined || insetSize === undefined
         ? []
@@ -339,14 +372,12 @@ export const locationMap = defineBlock({
                   insetLand,
                   insetBounds,
                   { size: insetSize, padding },
-                  inset,
-                  keyed,
+                  pinsOf(inset),
                   kit,
                 ),
               ],
             },
           ]
-    const key = keyed ? [keyOf(known, compact, kit)] : []
     const exhibit: LayoutFrame = {
       type: "frame",
       name: "Map exhibit",
@@ -378,7 +409,7 @@ export const locationMap = defineBlock({
             layout: { mode: "column", gap: "{gap.related}", align: "top-left", padding: flat },
           },
           children: [
-            ...key,
+            ...(key === undefined ? [] : [key]),
             ...(unmapped.length === 0
               ? []
               : [kit.part("label", { name: "Unmapped", text: `Unmapped: ${unmapped.join(", ")}`, size: "caption" })]),

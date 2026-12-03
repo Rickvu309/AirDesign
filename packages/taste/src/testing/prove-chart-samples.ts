@@ -192,7 +192,7 @@ export const proveChartSamples = {
   },
   "column-with-line": {
     title: "Airline traffic rose every year, but growth slowed sharply in 1958",
-    subtitle: "International airline passengers and annual growth, 1956–1960",
+    subtitle: "International airline passengers and annual growth, 1956–1960, millions and %",
     periods: ["1956", "1957", "1958", "1959", "1960"],
     columns: [["Passengers, millions", [3.94, 4.42, 4.57, 5.14, 5.71]]],
     line: [["Annual growth, %", [15.6, 12.2, 3.4, 12.4, 11.2]]],
@@ -366,7 +366,7 @@ export const proveChartVariantSamples = {
   },
   "stacked-column/100%": {
     title: "Only two departments admitted a majority of applicants",
-    subtitle: "UC Berkeley graduate admissions by department and outcome, autumn 1973",
+    subtitle: "UC Berkeley graduate admissions by department, autumn 1973, % of applicants",
     periods: ["A", "B", "C", "D", "E", "F"],
     parts: [
       ["Admitted", [601, 370, 322, 269, 147, 46]],

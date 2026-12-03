@@ -23,6 +23,7 @@ export type Kit = LayerKit & {
     entries: readonly LegendEntry[],
     groups: LegendGroups,
     sampleSize?: LegendSampleSize,
+    fallback?: () => PartNode | LayoutFrame,
   ) => LegendPlacement
   readonly directNameWidth: (text: string) => number
   readonly labelSize: (text: string) => { readonly w: number; readonly h: number }

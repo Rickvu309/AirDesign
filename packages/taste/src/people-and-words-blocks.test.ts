@@ -29,22 +29,20 @@ describe("people and words", () => {
 
   it("names each speaker in order and sets transcriber notes apart", () => {
     const words = wordsOf("conversation")
-    expect(words.filter((line) => line === "Driver" || line === "Dispatch")).toEqual([
-      "Driver",
-      "Dispatch",
-      "Dispatch",
-      "Driver",
+    expect(words.filter((line) => line === "Commander" || line === "Capsule communicator")).toEqual([
+      "Commander",
+      "Capsule communicator",
+      "Commander",
     ])
-    expect(words).toContain("((Checks the slot board))")
+    expect(words).toContain("((Then reports a main B bus undervolt))")
     const layers = layersOf("conversation", theme, format)
     const transcript = layers.find(({ name }) => name === "Transcript")!
     const bubbles = layers.filter(({ name }) => name.startsWith("Turn: "))
-    const [driver, dispatch, directions, confirmation] = bubbles
-    expect(driver!.box.x).toBe(transcript.box.x)
-    expect(dispatch!.box.x + dispatch!.box.w).toBe(transcript.box.x + transcript.box.w)
-    expect(driver!.box.w / transcript.box.w).toBeCloseTo(0.78, 2)
-    expect(directions!.box.x).toBe(dispatch!.box.x)
-    expect(confirmation!.box.x).toBe(driver!.box.x)
+    const [report, again, problem] = bubbles
+    expect(report!.box.x).toBe(transcript.box.x)
+    expect(again!.box.x + again!.box.w).toBe(transcript.box.x + transcript.box.w)
+    expect(report!.box.w / transcript.box.w).toBeCloseTo(0.78, 2)
+    expect(problem!.box.x).toBe(report!.box.x)
     expect(() => draw("conversation", { turns: repeat(7, { speaker: "Driver", words: "Is bay 4 free?" }) })).toThrow(
       /transcript/,
     )

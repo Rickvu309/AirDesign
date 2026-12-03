@@ -83,7 +83,17 @@ export const theAsk = defineBlock({
                       align: "top-left",
                     },
                     children: [
-                      ...(priced === 0 ? [] : [kit.part("tag", { name: "Amount", text: amount })]),
+                      ...(priced === 0
+                        ? []
+                        : [
+                            kit.part("value-label", {
+                              name: "Amount",
+                              text: amount,
+                              side: "none",
+                              size: "large",
+                              emphasis: "emphasised",
+                            }),
+                          ]),
                       kit.part("list-item", { name: "Pays for", text: use, size: "small" }),
                     ],
                   },

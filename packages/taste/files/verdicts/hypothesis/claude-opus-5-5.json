@@ -1,0 +1,464 @@
+{
+  "block": "hypothesis",
+  "definition": "sha256:05e0013846035ab179f3f254b1f47bd29c4e7e999da2fc9542fa7a781da3fd09",
+  "checklist": "sha256:ee5d68da998e8a8acd0f32d8db99447798765fc535b46b2b5b70257d7f510a23",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:4a879b927e2eb81004c066c0244a8b7dc9d54420cf2b6a81f320b3ce1057c7c9",
+    "consulting": "sha256:8fde15bf8f7f1a67cb547991d84b098404da9fe40f4894adc5dd389ec46624b3",
+    "editorial": "sha256:2769fba253adf584706d336d567768f93dc572d76bb1984f03e93ac820cee32f",
+    "midnight": "sha256:9bffd6efab58de6b27f7b9cbf9c7a0440a77dc67a37c725a00f0874ac1af2c13",
+    "neutral": "sha256:183462d66cccebec11c8d7cef2cd3fe88cc9ace03b903fd581844fc300c4262f",
+    "technical": "sha256:ed1a899bfe06b2bba176b199f4eaba7af60c918a17ea9f53b9baa2af3129a3a7"
+  },
+  "answers": {
+    "clinical": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Rows are falsifiable statements, e.g. 'Same-day delivery raises basket size by at least 10% in our city stores'."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "'Test or result' column gives pilot data, a planned 3,000-order test, and a sales result for each row."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds stated: at least 10%, holds if volume falls less than 15%, cuts sales by less than 2%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each row tests one claim: basket size, willingness to pay €4.90, sales impact of closing two Lyon stores."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Status tags from one set: Supported, Not yet tested, Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Answers drive rollout of same-day delivery, a €4.90 price and the Lyon closures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column labels 'Hypothesis', 'Test or result', 'Status' sit above their columns over a dark rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain column labels match the content: hypotheses, tests/results, statuses."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a three-column text table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate column labels on white are readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows separated by thin grey rules and padding; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black hypothesis text and dark regular test text on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are 'Supported', 'Not yet tested', 'Rejected', all under 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each grey pill renders on one line, 'Not yet tested' included."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Descriptive status wording: Supported, Not yet tested, Rejected."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words carry the status, backed by plus/equals/minus icon shapes beside each pill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: Supported, Not yet tested and Rejected each appear once in light grey pills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold tag text on light grey pills is readable."
+      }
+    },
+    "consulting": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Statements such as 'Customers pay €4.90 for delivery within two hours' on one line can prove false."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Each row has a test or result: matched-store pilot, March app-order test, 3.4% sales drop."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Row 2 test says 'The claim holds if order volume falls by less than 15%'; rows 1 and 3 state 10% and 2%."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Single claims per row; none joins two claims with 'and'."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested, Rejected used as the fixed set."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Results decide delivery rollout, delivery pricing and store closures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey header labels sit directly above their three columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hypothesis', 'Test or result', 'Status' are plain and match column content."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a three-column table of Hypothesis, Test or result and Status rows separated by thin grey rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey header labels on white are readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules divide rows; no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold and regular cell text on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Three short tags, longest 'Not yet tested' at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All pills render on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Status words are adjectival: Supported, Not yet tested, Rejected."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Readable words plus dark-green plus, grey equals, red minus icons."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: three different statuses, one each, the Rejected pill near y593."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The Supported, Not yet tested and Rejected tags print dark navy text on light grey chips at about 15:1, beside green plus, grey and red minus circle icons."
+      }
+    },
+    "editorial": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Falsifiable statements; row 2 wraps 'Customers pay €4.90 for delivery within / two hours'."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Test column lists evidence or planned test for every row."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "At least 10%, less than 15% volume fall, less than 2% sales cut."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each row tests one claim; 'Closing two Lyon stores cuts group sales by / less than 2%' is a single effect."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported / Not yet tested / Rejected in beige pills."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each answer changes a delivery, pricing or closure decision."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Warm grey letter-spaced header labels above each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain header terms match the column contents."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a text table on cream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey labels on cream are readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row rules and padding only; no empty rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark brown cell text on cream."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Short tags: Supported, Not yet tested, Rejected."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each beige pill stays on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Descriptive status wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Status reads from text, with dark-green plus, grey equals and crimson minus icons."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: Supported, Not yet tested and Rejected each appear once, on square beige chips with green, grey and red circle icons."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark tag text on beige pills is readable."
+      }
+    },
+    "midnight": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "White bold statements like 'Closing two Lyon stores cuts group sales by less than 2%'."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Each row's test column gives data or a planned test."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds of 10%, 15% and 2% stated."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "One claim per row in white bold; row 2 is only the €4.90 delivery-price claim."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported / Not yet tested / Rejected pills on navy."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Outcomes decide delivery, pricing and closures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey-blue header labels above columns over a white rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms 'Hypothesis', 'Test or result', 'Status'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: dark table of text rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue labels on navy are legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Dim row rules separate rows; no spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white body cells measure about 16.7:1 on the navy page, and the blue-grey column heads about 7.3:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "White tags on dark pills, 'Not yet tested' the longest at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each dark rounded pill keeps its status on one line beside the icon."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "White tag words 'Supported', 'Not yet tested', 'Rejected' are status adjectives/participles."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text carries meaning, plus mint plus, grey equals and pink minus icon shapes."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: each of the three statuses appears once in dark navy pills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White tag text on slightly lighter navy pills reads about 14.3:1; the mint plus and coral minus icons sit beside the pills."
+      }
+    },
+    "neutral": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Three falsifiable black bold statements in the left column."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Test column gives evidence or a planned test per row."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "10%, 15% and 2% thresholds appear."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Rows hold single claims: basket size, €4.90 price acceptance, Lyon closure sales effect; no 'and' joins two claims."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported / Not yet tested / Rejected in rounded pills."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each answer changes a business decision."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey labels above each column, separated by a black rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Grey headers 'Hypothesis', 'Test or result', 'Status' name exactly what each column holds."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: bold hypothesis statements sit left of plain result text and rounded status pills in a ruled table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey labels on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light grey row rules; no empty rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text is near-black on white at about 17.6:1, and the grey column heads such as Hypothesis still reach about 6:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one to three words; 'Not yet tested' is the longest at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Rounded very light grey pills, each status on a single line next to its icon."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Descriptive status words."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words plus dark-green plus, grey equals, red minus icons."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: three distinct statuses in very light grey rounded pills, one each."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Black tag text on very light grey pills."
+      }
+    },
+    "technical": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Statements; row 1 wraps 'by at / least 10% in our city stores'."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Test column filled for each row; row 3 wraps 'after the two / stores closed'."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "10%, 15% and 2% thresholds stated."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "One claim per row; the only 'and' sits in the row 1 result ('pilot and … matched stores'), not in a hypothesis."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Supported / Not yet tested / Rejected pills."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each answer changes rollout, pricing or closure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slate labels above each column over a dark rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slate headers use plain words matching the three columns of claims, evidence and status pills."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the technical table wraps Group sales fell 3.4% after the two stores closed over two lines in the result column; there are no bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate labels on pale blue-white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row rules and padding only."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy cell text on pale background."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Bold navy tags 'Supported' (9), 'Not yet tested' (14), 'Rejected' (8) characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey pills; 'Not yet tested' fits on one line at about y479."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tags read as states, 'Supported', 'Not yet tested', 'Rejected', in bold navy."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text plus dark-teal plus, slate equals, red minus icons."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: each status appears once in pale blue-grey pills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate tag text on pale blue-grey rounded chips measures about 14.8:1 for Supported and Not yet tested, and Rejected uses the same chip."
+      }
+    }
+  }
+}

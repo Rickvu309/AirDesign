@@ -8,10 +8,12 @@ export const operator = definePart({
   name: "operator",
   group: "connector",
   tier: "simple",
-  props: { name: text("Operator"), sign: choice(signs, "="), emphasis },
+  props: { name: text("Operator"), sign: choice([...signs, "vs"], "="), emphasis },
   variants: emphases,
-  settings: { width: "{part.operator.width}", style: "title", color: { var: "text2" } },
-  build: ({ name, sign, emphasis }, { width, ...look }) => {
+  settings: { width: "{part.operator.width}", style: "title", wordStyle: "heading", color: { var: "text2" } },
+  build: ({ name, sign, emphasis }, { width, wordStyle, ...look }) => {
+    if (sign === "vs")
+      return textLayer({ name, text: sign, emphasis, align: "center" }, { ...look, style: wordStyle, hug: true })
     const layer = textLayer({ name, text: sign, emphasis, align: "center" }, { ...look, alignV: "center" })
     return {
       ...layer,

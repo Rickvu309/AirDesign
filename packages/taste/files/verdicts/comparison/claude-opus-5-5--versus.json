@@ -1,0 +1,1408 @@
+{
+  "block": "comparison",
+  "variant": "versus",
+  "definition": "sha256:4b5187b971e0fc3e11788412838d36f92d832012dbdd6ec39f573906670866fe",
+  "checklist": "sha256:8a4fbc2a271e8ddac1667602c62f5e8538c9dbc86ef446b904bd1d49117acf63",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:f50b3067022c9d7992545b1725303f32a1d32bcc8adfe657bdb4599392e6ce98",
+    "consulting": "sha256:650299d32a73e9501f8fbf721bd0029e2fe911abc1ea32d7bc0004f4055a91e9",
+    "editorial": "sha256:18b6c0cd78fdd06549b09f7bbf696234b6295bb82f54af19cd5572db4d395524",
+    "midnight": "sha256:d9b2f38d157c37035d7b63f501955443505ccba750ff3d0dcb495ef23272203f",
+    "neutral": "sha256:d02a183075e4506e624a7b741ce12f416b6f62d5a2e20f24a913b004c8bc9f64",
+    "technical": "sha256:48426e01be2ff599b70abcffef3a830f263d788e65363f546ad7ae9fe9e64055"
+  },
+  "answers": {
+    "clinical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects only, Current Branch dispatch at left and Proposed Shared dispatch at right of a small slate 'vs'."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Each column opens with a bold sans heading at y≈401 naming its state, 'Current · Branch dispatch' and 'Proposed · Shared dispatch', above three bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Rows pair one to one: overnight assignment vs assign as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Both columns share one grid: rules at y≈348, headings at y≈401, bullets at 471/538/606 on both sides, no cards or boxes."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Each column is rule, heading, three bullets; the only difference is the right rule drawn blue and thicker than the thin grey left rule."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both headings sit on the same baseline under rules at one height, and both first bullets start at y≈471."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the Proposed column carries the accent: a heavy medium-blue rule; the Current column has a thin light-grey rule and identical dark text."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "'Current · Branch dispatch' sits left and 'Proposed · Shared dispatch' right, both headings prefixed with their state word."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title 'Shared dispatch would assign jobs as calls arrive' and dark column headings on a pure white slide, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All six bullets are plain subject-verb clauses in present tense, e.g. 'Each branch uses its own queue' / 'All branches use a shared queue'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the three points per side are unranked aspects shown with small round bullet dots, no numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked points use small black bullet dots at x≈125 and x≈1007 before each line."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet list is introduced by its column heading, e.g. 'Current · Branch dispatch' directly above 'Branches assign jobs overnight'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end cleanly, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew', with no semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each point is led by a plain small black dot, the same on both sides."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is dark charcoal regular-weight sans on white, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Exactly two subjects, the current branch model and the proposed shared model, split by a grey serif 'vs'."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' head each column at y≈408, above the sans bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Same three topics in the same order: who assigns jobs, which queue, where urgent calls go; each left point has a right counterpart."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two aligned columns of one grid with rules at y≈355 and bullets at 479/553/627 on both sides; no card frames."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns use top rule, serif heading and three bullets; neither has an extra box or image."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Rules start at the same height and the two serif headings share one line, so first bullets begin level at y≈479."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the proposed side has the bright electric-blue rule; the current side's rule is pale grey and its heading is the same navy as the other."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current is the left column and Proposed the right, each heading naming its state before the dot separator."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy bold sans title and serif headings on white give contrast well over 7:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every point is a short declarative clause, e.g. 'Branches assign jobs overnight' parallel with 'One team assigns jobs as calls arrive'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered sequence: the points are unranked attributes marked with small dark round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small round bullets sit left of each of the six sans-serif points, with wide indent to the text at x≈164 and x≈1046."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The serif state headings introduce each list, and the bold slide title 'Shared dispatch would assign jobs as calls arrive' frames both."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet stops on its last word, e.g. 'Each branch uses its own queue' finishes plainly at 'queue'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: plain dark dot bullets precede every line in both columns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is dark navy-black sans on a white background, comfortably above 4.5:1."
+      }
+    },
+    "editorial": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects side by side on the cream slide, branch dispatch and shared dispatch, with a brown-grey serif 'vs' between."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Large serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column at y≈405."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Three matched rows: overnight vs as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Both subjects are text columns on one grid with rules at y≈351 and bullets level at 477/548/618; no card backgrounds on the cream."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Each side has the same rule, serif heading and three-bullet list, with no extra element on either side."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Left grey rule and right rust rule share one top edge; headings on one baseline so the first bullets align."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the proposed column has the rust-orange rule; the current column's rule is light warm grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Baseline 'Current' sits on the left, 'Proposed' on the right, both naming the state in the heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and serif headings on a warm off-white background, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets follow subject + present verb + object, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: points are unranked and marked with larger filled round bullets, not numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Larger filled round bullets at x≈128 and x≈1010 mark each unranked point."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif column headings sit directly above each list as its lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every item finishes on a noun, as in 'All branches use a shared queue' and 'Urgent calls wait for a planner'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each point uses the same solid dark round bullet on the cream background."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black sans bullet text on cream (#faf7f2-like) reads at well over 4.5:1."
+      }
+    },
+    "midnight": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects on the dark navy slide, Current and Proposed dispatch, with a pale slate-blue 'vs' between them."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "White semibold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column at y≈405."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Each left point has a right counterpart in the same row: assigning, queue, urgent calls."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Columns share one grid on the navy: rules at y≈350, bullets at 475/544/612 on both sides; no panels or cards."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns are rule, white heading, three white bullets; no extra box on either side."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Dark-grey left rule and periwinkle right rule are at one height; headings share a baseline so first points start level."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the proposed column has the bright periwinkle-blue rule; the current column's rule is a dim grey line."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current branch dispatch on the left, proposed shared dispatch on the right, each heading names its state."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and white headings on very dark navy (#0f172a-like) exceed 12:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Six bullets all present-tense clauses, e.g. 'Branches assign jobs overnight' / 'One team assigns jobs as calls arrive'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered items: unranked points marked with white round dots on navy."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White filled round bullets precede each point in both columns."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White column headings introduce each list directly above the first bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing commas, semicolons or 'and'; e.g. 'Each branch uses its own queue' ends bare."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: identical white dot bullets on every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is off-white on dark navy, high contrast well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects only on the white slide, branch dispatch vs shared dispatch, separated by a mid-grey sans 'vs'."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Large bold grotesque headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' at y≈403 head each column."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Points pair by row: job assignment, queue, urgent call handling, same order both sides."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Aligned columns on one grid: rules at y≈348, bullets at 473/540/608 left and right; no cards."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Same structure each side: rule, heading, three bullets; nothing extra in either column."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both rules start at the same height and the headings sit on one line; first bullets level at y≈473."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Proposed has the royal-blue rule; Current has a thin light-grey rule."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current left, Proposed right, each heading opening with its state word."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and headings on white, contrast near 18:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All points are short subject-verb clauses such as 'All branches use a shared queue'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: unranked points led by black round bullets, no numerals."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Black filled round bullets mark the three points in each column."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Column headings sit immediately above each list as its lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No terminal punctuation; 'Urgent calls go to the next free crew' ends at 'crew'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: the same plain black dot marks all six items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black regular sans bullet text on white, well above 4.5:1."
+      }
+    },
+    "technical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects on the pale blue-white slide, Current and Proposed dispatch, with a slate 'vs' at x≈960."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Compact bold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' sit at y≈397 above the bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Rows match: overnight vs as calls arrive, own queue vs shared queue, planner vs next free crew."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "One grid with rules at y≈346 and bullets at 461/526/591 in both columns; no boxed cards."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Rule, heading and three bullets per column; neither side carries an extra part."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Grey left rule and dark-blue right rule share one top edge; headings on one baseline so bullets start level at y≈461."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only the Proposed column has the dark cobalt-blue rule; Current's rule is light grey."
+      },
+      "comparison-versus-order": {
+        "answer": "yes",
+        "evidence": "Current branch dispatch at left, proposed shared dispatch at right, both headings naming the state."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and headings on a near-white bluish background, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets share one clause form, e.g. 'Each branch uses its own queue' and 'All branches use a shared queue'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: unranked points use tiny dot bullets, not numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Tiny dark dot bullets at x≈125 and x≈1008 lead each of the three points."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its bold column heading directly above."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullet items close on their final word, e.g. 'Branches assign jobs overnight' ends at 'overnight'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each line has the same tiny dark dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate-navy bullet text on the very light bluish background, well above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b0a58fa0014fc37fb874cc5d5428a560517b3b594a8b3837e0b763dd743515d0",
+      "checklist": "sha256:8a4fbc2a271e8ddac1667602c62f5e8538c9dbc86ef446b904bd1d49117acf63",
+      "images": {
+        "clinical": "sha256:4ca550e37d78d565e9292cb19644f59e3a2f90167d7250df341f45ebf342b244",
+        "consulting": "sha256:7b45947bb15a07fccb1bf48aa422347c65ce296770f0a09288b157cf100c933b",
+        "editorial": "sha256:c6e4517ecf4a0f4514142bfee6c06e95fdbd79cd8b2b5dd95ed5ab305033eeca",
+        "midnight": "sha256:807ab8b682a0a50bb8885d65c8af83114b0369faa63e5b5da89009c737fbd87f",
+        "neutral": "sha256:3040d7b5789aac1154a80937490358f5ff71c220540997d2e0f1887185484037",
+        "technical": "sha256:59f17f4761112855494326c67ea8af3c3d976cb6baf64d7445ddd54a79aa7c35"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects: Current · Branch dispatch and Proposed · Shared dispatch."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Each column opens with a sans heading naming its subject above its bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Rows match: who assigns (overnight vs as calls arrive), queue (own vs shared), urgent calls (wait vs next free crew)."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Two columns of one grid with top rules at the same height and bullets aligned row by row."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns have rule, heading, three bullets; no extra box or picture."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both headings sit on one baseline near y400 and first bullets start level near y471."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the Proposed column has the thicker blue rule; Current has a thin grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current on left, Proposed on right, with a slate 'vs' between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark title 'Shared dispatch would assign jobs as calls arrive' and dark headings on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All six bullets are subject + present-tense verb clauses."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: attribute bullets that pair across columns, not a sequence."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Small dot bullets precede every point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Column headings introduce each bullet set."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets end bare, e.g. 'Urgent calls wait for a planner'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: six small slate dots in Source Sans columns."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bullet text such as Urgent calls wait for a planner reads about 14:1 on white, and the blue-grey bold vs marker about 6.4:1."
+          }
+        },
+        "consulting": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects side by side."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Three paired points in the same order: assignment, queue, urgent calls."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Aligned two-column grid; bullet rows line up at y479, y553, y627."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each column: top rule, serif heading, three bullets."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both serif headings share one top edge and baseline; first bullets level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Bright royal-blue rule only over Proposed; Current gets a light grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, serif 'VS' between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The serif column heads Current · Branch dispatch and Proposed · Shared dispatch are dark navy on white at about 17:1, and the grey serif VS between them reaches about 5.8:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Subject + verb clauses throughout, e.g. 'All branches use a shared queue'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: paired attributes with dot bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets on every point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Serif column headings introduce the items."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All six bullets end cleanly, from Branches assign jobs overnight to Urgent calls go to the next free crew, with no trailing comma, semicolon or and."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: plain dots before sans bullets under serif headings."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy sans bullets on white are readable."
+          }
+        },
+        "editorial": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects: branch vs shared dispatch."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Serif headings name each state above the bullets on cream."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Matched pairs: overnight vs as calls arrive; own vs shared queue; wait vs next free crew."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "One grid: both rules at about y351, bullet rows aligned."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Same parts in both columns: rule, heading, three bullets."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both serif headings sit level and first bullets start at the same y."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Rust rule only over Proposed; Current has a thin warm-grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, serif 'VS' in warm grey between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black serif headers sit on the cream page at about 15:1 under a grey rule (left) and a rust rule (right); the warm grey VS measures about 6:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Subject + verb clauses in all six bullets."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: paired comparison points with filled round bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Filled round bullets on each line."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Headings introduce each column's bullets."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets end bare."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: filled dark round bullets on cream."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black sans text on cream is readable."
+          }
+        },
+        "midnight": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects on the navy slide."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "White headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Three counterpart points in the same order across both columns."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Aligned two-column grid; bullets at matching heights."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns carry a top rule, a white heading and three white-bulleted points; no extra panel."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Headings share a top edge near y405; first bullets level near y475."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Periwinkle rule only above Proposed; Current has a dim slate rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, grey 'VS' between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title and headings on near-black navy."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All bullets are subject + verb clauses."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: paired attributes with white round bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "White round bullets before each point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "White column headings introduce the bullets."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing commas or semicolons."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: white round bullets on navy."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white bullet text on navy is clear."
+          }
+        },
+        "neutral": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects, Current and Proposed, split either side of a dark grey 'VS'."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Black sans headings name each state above its points."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Points pair one-to-one: assignment timing, queue, urgent calls."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Two aligned columns with rules at about y348 and bullet rows level."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Identical structure in both columns."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Headings share one baseline near y403; first bullets level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Cobalt rule only above Proposed; Current rule is light grey."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, dark grey 'VS' between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title and headings on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Subject + verb clauses, e.g. 'Each branch uses its own queue' / 'All branches use a shared queue'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: paired points with black dot bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Black dot bullets on every point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Column headings lead in."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "In the grotesque two-column layout, each bullet stops on its last noun (overnight, queue, planner, arrive, queue, crew) without punctuation or a joining conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: solid black dots before each of six points."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white is readable."
+          }
+        },
+        "technical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects only, Branch dispatch and Shared dispatch, around a bold slate 'VS'."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Grotesque headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' above bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Same three points in the same order across columns."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "One grid; bullet rows align at y461, y526, y591."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each column is rule, grotesque heading, three bullets; the Proposed side adds only the accent colour, no extra part."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Headings on one baseline near y397; first bullets level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Dark navy-blue rule only over Proposed; Current rule light grey."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, a larger bold slate 'VS' between."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title and headings on pale background."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Subject + verb clauses throughout."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: paired attributes with tiny dot bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Small dot bullets before each point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Column headings introduce the items."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: tiny navy dots set well left of the text."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy item text on the pale blue-white page measures about 16:1 for both columns of bullets; the slate VS glyph between the headers is about 7:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
+    }
+  ]
+}

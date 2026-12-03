@@ -1,362 +1,13 @@
 {
   "block": "location-map",
-  "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
-  "checklist": "sha256:563ce514bd52933d046f2ce38e801abf2ab7fb43a1785fc0ebb740e43ff9a94c",
+  "definition": "sha256:a2a64f0d30a5b29943d6b0180bb5d25ed9d179e4765568923b077de97161f8b9",
+  "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Four numbered pins link to the matching Birmingham, Norwich, Newport and Plymouth entries."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "All pins represent the same depot type, with numbers identifying individual sites."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Muted land, coastline and thin regional boundaries place the sites without road or town layers."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "The key lists four sites of a single marker type without a hierarchy."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "The four markers are spread out and fully within the map."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "There are no crowded markers, and each number is directly above its pin."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The numbered key identifies individual sites and does not name data series."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The four point markers have no stacked segments."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The unboxed list to the right keys map locations, with no chart key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Numerals 1 through 4 above the pins match the numerals in the list."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text sits on white, and each pin number has a white backing."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy heading and slate subtitle appear against white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names Office for National Statistics and UK ITL1 boundaries, Jan 2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The two-line boundary credit uses dark blue-gray lettering on white."
-      }
-    },
-    "consulting": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "The four blue pins use individual numbers that correspond to named depots in the right-hand list."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "All four symbols are blue drops for depots of one type."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Gray geography shows the coast and region outlines without the visual noise of roads, towns or rivers."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "The 1–4 list indexes sites, and the map distinguishes no types or priorities."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "Birmingham, Norwich, Newport and Plymouth are separated within a single view."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "All map numbers sit right above their well-separated pins."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The right-hand list maps site numbers to individual depot names, with no series to name."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacks occur in a display of four separate pins."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The four bare lines are a locator map index and there is no chart key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The black number above each vivid blue pin repeats in the key."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The list uses dark navy on white and the pin numbers have white chips."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large navy heading and dark gray subheading have a white background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The two-line source cites the January 2025 UK ITL1 boundaries and ONS."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The lower source lines use dark gray type on white."
-      }
-    },
-    "editorial": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Numbers on the four terracotta pins match the numbered depot names at right."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "The map draws all four depots as one terracotta pin type."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "The gray land and fine boundaries on cream leave the terracotta pins as the strongest marks."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "The key lists individual depots only and the map marks no depot as a separate priority type."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "All four sites fit comfortably within one map rectangle."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "The four number chips are close to their individual pins and none is moved to resolve crowding."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The numbered list is a lookup for four locations, with no data series to label."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key names individual points rather than stack segments."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The four names sit on the cream canvas as a map index rather than a chart key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each numbered list entry has a matching number above a pin."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black lettering is used on cream, and the pin numbers sit on clean light chips."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The black title and brown-gray subtitle sit on warm off-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source specifies UK ITL1 boundaries, Jan 2025, from the Office for National Statistics."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The dark brown-gray credit remains clear against the lighter cream background."
-      }
-    },
-    "midnight": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "The index names four depots and matches the white numbers above the four pins."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "Four matching bright blue pins depict one category of depot."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Dark water, muted slate land and subtle regional outlines let the brighter markers lead."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "The indexed entries all represent the same depot marker type."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "Each site is inside the main dark map with ample separation."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "The dark number chips sit just above their respective pins, with no displaced label."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The list resolves sites by numeral and does not identify series."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The map has four point symbols rather than ordered stack segments."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The white numbered list on navy is a map key without an accompanying chart."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each white numeral in the list is repeated on a dark chip over its blue pin."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The key is white on navy and on-map numbers are white on very dark chips."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headline text and pale slate subtitle text are strongly differentiated from the navy fill."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The credit identifies ONS and its January 2025 UK ITL1 boundary dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source letters are light blue-gray over a much darker navy background."
-      }
-    },
-    "neutral": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "The key pairs Birmingham, Norwich, Newport and Plymouth with the 1–4 marker labels."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "All markers are identical blue depot pins and no second type is used."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "Only the coast and fine regional boundaries remain behind the blue pins."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "The key distinguishes four locations but no categories of differing importance."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "The markers are visible and separated on the main map."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "Each white number chip sits immediately above a pin, and there is no crowded cluster."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The key links numbers to named sites and there are no chart series."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There are no stacked marks on the map."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The freestanding depot index accompanies a map and there is no chart key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The index and the pins are matched by the same four numerals."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark site names sit on white, as do the dark numerals in their marker chips."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large black heading and dark-gray subtitle sit on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source identifies the Office for National Statistics and the January 2025 UK ITL1 boundaries."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The credit uses dark gray on the white area under the map."
-      }
-    },
-    "technical": {
-      "location-map-labels": {
-        "answer": "yes",
-        "evidence": "Each numbered blue marker has a matching numbered depot name in the key."
-      },
-      "location-map-not-colour-only": {
-        "answer": "n/a",
-        "evidence": "The four matching pins stand for one depot category without type differences."
-      },
-      "location-map-simple-base": {
-        "answer": "yes",
-        "evidence": "A subdued gray outline and very light boundary strokes frame the four darker blue pins, with no street or river layer."
-      },
-      "location-map-legend-order": {
-        "answer": "n/a",
-        "evidence": "No higher-priority type is defined among the four individually indexed depots."
-      },
-      "location-map-inset": {
-        "answer": "n/a",
-        "evidence": "All pins are inside the main map and their annotations are separated."
-      },
-      "location-map-traceable-label": {
-        "answer": "n/a",
-        "evidence": "The number bubbles are immediately adjacent to the corresponding pins without displacement from crowding."
-      },
-      "legend-only-if-needed": {
-        "answer": "n/a",
-        "evidence": "The key gives individual locations on the map rather than series names."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No chart stacks or segments appear in the locator exhibit."
-      },
-      "legend-unboxed": {
-        "answer": "n/a",
-        "evidence": "The numbered list keys geographic pins, and no chart key is shown."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The chip above each pin shows the same numeral as its depot entry."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black key text and chip numbers sit on very light backgrounds."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy heading text and slate subtitle text are set on a very pale blue-gray canvas."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The attribution names Office for National Statistics, UK ITL1 boundaries, and Jan 2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate citation text sits over the light blue-gray slide fill."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
     "consulting": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
@@ -740,6 +391,867 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
+      "checklist": "sha256:563ce514bd52933d046f2ce38e801abf2ab7fb43a1785fc0ebb740e43ff9a94c",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Four numbered pins link to the matching Birmingham, Norwich, Newport and Plymouth entries."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "All pins represent the same depot type, with numbers identifying individual sites."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Muted land, coastline and thin regional boundaries place the sites without road or town layers."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "The key lists four sites of a single marker type without a hierarchy."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "The four markers are spread out and fully within the map."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "There are no crowded markers, and each number is directly above its pin."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The numbered key identifies individual sites and does not name data series."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The four point markers have no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The unboxed list to the right keys map locations, with no chart key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numerals 1 through 4 above the pins match the numerals in the list."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text sits on white, and each pin number has a white backing."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy heading and slate subtitle appear against white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names Office for National Statistics and UK ITL1 boundaries, Jan 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The two-line boundary credit uses dark blue-gray lettering on white."
+          }
+        },
+        "consulting": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "The four blue pins use individual numbers that correspond to named depots in the right-hand list."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "All four symbols are blue drops for depots of one type."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Gray geography shows the coast and region outlines without the visual noise of roads, towns or rivers."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "The 1–4 list indexes sites, and the map distinguishes no types or priorities."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "Birmingham, Norwich, Newport and Plymouth are separated within a single view."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "All map numbers sit right above their well-separated pins."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The right-hand list maps site numbers to individual depot names, with no series to name."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacks occur in a display of four separate pins."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The four bare lines are a locator map index and there is no chart key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The black number above each vivid blue pin repeats in the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The list uses dark navy on white and the pin numbers have white chips."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large navy heading and dark gray subheading have a white background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The two-line source cites the January 2025 UK ITL1 boundaries and ONS."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The lower source lines use dark gray type on white."
+          }
+        },
+        "editorial": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Numbers on the four terracotta pins match the numbered depot names at right."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "The map draws all four depots as one terracotta pin type."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "The gray land and fine boundaries on cream leave the terracotta pins as the strongest marks."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "The key lists individual depots only and the map marks no depot as a separate priority type."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "All four sites fit comfortably within one map rectangle."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "The four number chips are close to their individual pins and none is moved to resolve crowding."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The numbered list is a lookup for four locations, with no data series to label."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key names individual points rather than stack segments."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The four names sit on the cream canvas as a map index rather than a chart key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each numbered list entry has a matching number above a pin."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black lettering is used on cream, and the pin numbers sit on clean light chips."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black title and brown-gray subtitle sit on warm off-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source specifies UK ITL1 boundaries, Jan 2025, from the Office for National Statistics."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-gray credit remains clear against the lighter cream background."
+          }
+        },
+        "midnight": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "The index names four depots and matches the white numbers above the four pins."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "Four matching bright blue pins depict one category of depot."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Dark water, muted slate land and subtle regional outlines let the brighter markers lead."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "The indexed entries all represent the same depot marker type."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "Each site is inside the main dark map with ample separation."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "The dark number chips sit just above their respective pins, with no displaced label."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The list resolves sites by numeral and does not identify series."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The map has four point symbols rather than ordered stack segments."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The white numbered list on navy is a map key without an accompanying chart."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each white numeral in the list is repeated on a dark chip over its blue pin."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key is white on navy and on-map numbers are white on very dark chips."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline text and pale slate subtitle text are strongly differentiated from the navy fill."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The credit identifies ONS and its January 2025 UK ITL1 boundary dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source letters are light blue-gray over a much darker navy background."
+          }
+        },
+        "neutral": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "The key pairs Birmingham, Norwich, Newport and Plymouth with the 1–4 marker labels."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "All markers are identical blue depot pins and no second type is used."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "Only the coast and fine regional boundaries remain behind the blue pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "The key distinguishes four locations but no categories of differing importance."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "The markers are visible and separated on the main map."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "Each white number chip sits immediately above a pin, and there is no crowded cluster."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The key links numbers to named sites and there are no chart series."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stacked marks on the map."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The freestanding depot index accompanies a map and there is no chart key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The index and the pins are matched by the same four numerals."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark site names sit on white, as do the dark numerals in their marker chips."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large black heading and dark-gray subtitle sit on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies the Office for National Statistics and the January 2025 UK ITL1 boundaries."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The credit uses dark gray on the white area under the map."
+          }
+        },
+        "technical": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Each numbered blue marker has a matching numbered depot name in the key."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "The four matching pins stand for one depot category without type differences."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "A subdued gray outline and very light boundary strokes frame the four darker blue pins, with no street or river layer."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "No higher-priority type is defined among the four individually indexed depots."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "All pins are inside the main map and their annotations are separated."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "The number bubbles are immediately adjacent to the corresponding pins without displacement from crowding."
+          },
+          "legend-only-if-needed": {
+            "answer": "n/a",
+            "evidence": "The key gives individual locations on the map rather than series names."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No chart stacks or segments appear in the locator exhibit."
+          },
+          "legend-unboxed": {
+            "answer": "n/a",
+            "evidence": "The numbered list keys geographic pins, and no chart key is shown."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The chip above each pin shows the same numeral as its depot entry."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black key text and chip numbers sit on very light backgrounds."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy heading text and slate subtitle text are set on a very pale blue-gray canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution names Office for National Statistics, UK ITL1 boundaries, and Jan 2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate citation text sits over the light blue-gray slide fill."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-labels",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-not-colour-only",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-simple-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-legend-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-inset",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "location-map-traceable-label",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

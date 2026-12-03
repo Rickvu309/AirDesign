@@ -1,0 +1,200 @@
+{
+  "block": "picture-with-caption",
+  "definition": "sha256:6c9591345265560111d1cf6577dfcedb400eb792cf2026a34ded94f7bd87d808",
+  "checklist": "sha256:51460a721f553529756bfd0f69ed8951e9ef1b7e38e66da3f4f06ae2a1fa67f7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:bd8a71fa94bd9f59167867c9fa28beb08ecf321f53c1f930f08d5d94c3279dae",
+    "consulting": "sha256:886d3a584536bce61251d8f2cddc36634f25a8f8329920df77eb37383e195a47",
+    "editorial": "sha256:14d75a0ac7a544fbd1baa8ba4c00153a697eb1725fd147261e30960a9c610330",
+    "midnight": "sha256:4d652906ee7e308cd8cbb34ed171f2b3d227f9e50b065260d96a25039638f1c9",
+    "neutral": "sha256:5b12bb1f9354253f07df17e191fb49a327cb09cb97690391ead5b4983993f1da",
+    "technical": "sha256:43be51b7f635422a74b5819c1c90a44f55f26f1f17adb6f57455a75d6431ab9e"
+  },
+  "answers": {
+    "clinical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The photo shows a CMA CGM container ship under lit gantry cranes at dusk, exactly what the caption describes; the slide has no separate header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a full sentence describing the scene."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Slate-grey caption sits on white below the photo's bottom edge, not over the image."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Crane lattices and the 'CMA CGM' hull lettering are crisp; no pixelation at the drawn size."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Caption ends 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Caption wraps to three lines ending 'Commons, CC0.'"
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Caption is live text; the only words in the photo are the hull lettering, which is part of the scene."
+      }
+    },
+    "consulting": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Picture of the ship being loaded under cranes at sunset matches the caption; no header on the slide."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption opens with a complete sentence naming the ship, action, place and date."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Grey caption text starts just below the photo on white space."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Fine crane structure and light reflections on the water render sharp, no blocky edges."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Credit 'Photo: Alf van Beem, Wikimedia Commons, CC0.' in the caption."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Three lines: '...in the Port' / 'of Rotterdam... Wikimedia' / 'Commons, CC0.'"
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "All readable words are set as grey live text below the image."
+      }
+    },
+    "editorial": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Photo shows the floodlit cranes over the loaded ship and water, as captioned; no header is present."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a complete sentence."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Brown-grey caption sits on the cream background below the photo."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Container stacks and crane trusses are clearly defined; no visible upscaling blur."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Caption credits 'Alf van Beem, Wikimedia Commons, CC0'."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Three lines ending 'Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Caption is live sans text on cream; no text baked into the image beyond the ship's own name."
+      }
+    },
+    "midnight": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The image is the dusk port scene with the CMA CGM ship, matching the caption; no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption is a full descriptive sentence followed by the photo credit."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Light grey caption below the photo on the dark navy ground."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Crane outlines against the pink sky are crisp at the drawn size."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Caption runs exactly three lines."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Caption is live light-grey text on navy, not part of the picture."
+      }
+    },
+    "neutral": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Container ship loading under cranes at dusk is shown, as the caption says; slide carries no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption is a complete sentence with subject 'The CMA CGM Tosca' and verb 'loads'."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Mid-grey caption on white beneath the photo."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Hull lights and crane girders crisp; no pixel stepping."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Credit to Alf van Beem, Wikimedia Commons, CC0 in the third line."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Three caption lines, last 'Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Caption is live grotesque text below the image."
+      }
+    },
+    "technical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Photo shows the floodlit cranes loading the CMA CGM ship as captioned; no header on the slide."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "Caption gives a complete sentence about the ship loading at dusk in Rotterdam on 29 January 2006."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Slate-blue caption begins below the photo's bottom edge on pale blue-white."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Crane lattice and container stacks render sharp; photo is slightly taller here but not soft."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Caption ends 'Photo: Alf van / Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Three lines, the last starting 'Beem, Wikimedia Commons'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "Caption is live text in the technical sans face."
+      }
+    }
+  }
+}

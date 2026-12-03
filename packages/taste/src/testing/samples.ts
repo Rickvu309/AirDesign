@@ -3,6 +3,7 @@ import { blocks } from "../blocks/index.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
 import { stateSamples, stateVariantSamples } from "./state-samples.js"
+import { apollo13Exchange } from "./apollo-13-exchange.js"
 
 export const nearbyOfferings = {
   focal: "Hazel",
@@ -186,7 +187,7 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   "cohort-table": {
     subtitle: "Share of paying subscribers still active, by first-paid month, January to September 2025",
   },
-  conversation: { source: "AirDesign · fictional dispatch call" },
+  conversation: apollo13Exchange,
   "customer-quote": {
     title: "Astronauts treat Orion as their home on deep space missions",
     words: "Basically Orion is kind of like our RV, you could say, on these deep space missions.",
@@ -306,7 +307,11 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
       { picture: samplePictures["yard-tractor.jpg"], label: "Yard tractor" },
     ],
   },
-  "picture-with-caption": { picture: samplePictures["rotterdam-ship-at-night.jpg"] },
+  "picture-with-caption": {
+    picture: samplePictures["rotterdam-ship-at-night.jpg"],
+    caption:
+      "The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.",
+  },
   persona: { picture: samplePictures["warehouse-dispatcher.jpg"] },
   "positioning-map": {
     source: "U.S. EPA and DOE, 2025 Fuel Economy Guide data",
