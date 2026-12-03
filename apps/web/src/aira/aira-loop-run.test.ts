@@ -196,9 +196,12 @@ describe("Aira's Run", () => {
   })
 
   it("waits for the complete model turn before creating the Run", async () => {
-    const link = scripted([{ lines: [{ type: "tool", id: "plan", name: "airdesign_plan" }] }], [])
+    const link = scripted(
+      [{ lines: [{ type: "tool", id: "plan", name: "airdesign_plan" }] }, { status: 502, body: {} }],
+      [],
+    )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
-    expect(done.exchanges[0]).toMatchObject({ end: "connection-lost", steps: [] })
+    expect(done.exchanges[0]).toMatchObject({ end: "failed", steps: [] })
     expect(done.exchanges[0]).not.toHaveProperty("run")
     expect(link.toolsSent()).toEqual([])
   })

@@ -85,7 +85,7 @@ it("continues the same exchange with the first unfinished row and preserves comp
 
 it("preserves a full-length request when the chat has only its visible history and its Run", async () => {
   const asked = "a".repeat(8_000)
-  const link = scripted([{ lines: [ended([{ type: "text", text: "Done" }])] }], [])
+  const link = scripted([{ lines: [ended([{ type: "text", text: "Done" }])] }, { status: 502, body: {} }], [])
   await resumeAira(
     { ...chat, exchanges: [{ ...working, asked, end: "overloaded" }] },
     {

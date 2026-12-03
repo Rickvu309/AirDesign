@@ -10,6 +10,7 @@ import {
   edited,
   ended,
   read,
+  said,
   scripted,
   stop,
   usage,
@@ -68,8 +69,107 @@ describe("long Aira requests", () => {
   })
 
   it.each([
+    { name: "a stream that ends early", turn: { lines: [said("Working on it")] } },
+    { name: "a dropped stream", turn: { lines: [said("Working on it")], then: "drop" as const } },
+    { name: "a call the server dropped", turn: { lines: [{ type: "end", ok: false, refusal: "dropped", usage }] } },
+    {
+      name: "a model call that never started",
+      turn: { lines: [{ type: "end", ok: false, refusal: "unavailable", usage }] },
+    },
+  ])("re-sends the same request after $name and shows only the reply that came through", async ({ turn }) => {
+    vi.useFakeTimers()
+    try {
+      const link = scripted(
+        [{ lines: [ended([editCall])] }, turn, { lines: [said("Done"), ended([{ type: "text", text: "Done" }])] }],
+        [edited],
+      )
+      const pending = asking(airaChat(deck), "Retitle", link)
+      await vi.advanceTimersByTimeAsync(1_999)
+      expect(link.turnsSent()).toHaveLength(2)
+      await vi.advanceTimersByTimeAsync(1)
+      const { done } = await pending
+      expect(link.turnsSent()).toHaveLength(3)
+      expect(link.turnsSent()[2]).toEqual(link.turnsSent()[1])
+      expect(link.toolsSent()).toEqual([edit, stop])
+      expect(done.exchanges[0]).toMatchObject({
+        end: "done",
+        steps: [
+          { kind: "tool", id: "call_1", state: "done" },
+          { kind: "text", text: "Done" },
+        ],
+      })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("keeps retrying while the server still holds the dropped call open", async () => {
+    vi.useFakeTimers()
+    try {
+      const link = scripted(
+        [
+          { lines: [said("Half")] },
+          { status: 409, body: { refusal: "open", usage } },
+          { lines: [said("Done"), ended([{ type: "text", text: "Done" }])] },
+        ],
+        [],
+      )
+      const pending = asking(airaChat(deck), "Retitle", link)
+      await vi.advanceTimersByTimeAsync(7_000)
+      const { done } = await pending
+      expect(link.turnsSent()).toHaveLength(3)
+      expect(done.exchanges[0]).toMatchObject({ end: "done", steps: [{ kind: "text", text: "Done" }] })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("ends as connection lost after three retries spaced 2, 5 and 10 seconds apart", async () => {
+    vi.useFakeTimers()
+    try {
+      const drop = { lines: [said("Half")] }
+      const link = scripted([drop, drop, drop, drop, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
+      const pending = asking(airaChat(deck), "Retitle", link)
+      for (const [wait, sent] of [
+        [0, 1],
+        [2_000, 2],
+        [5_000, 3],
+        [10_000, 4],
+      ] as const) {
+        await vi.advanceTimersByTimeAsync(wait)
+        expect(link.turnsSent()).toHaveLength(sent)
+      }
+      const { done } = await pending
+      expect(done.exchanges[0]).toMatchObject({ end: "connection-lost", steps: [{ kind: "text", text: "Half" }] })
+      expect(link.turnsSent()).toHaveLength(4)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("stops while waiting to re-send a dropped request", async () => {
+    vi.useFakeTimers()
+    try {
+      const link = scripted([{ lines: [said("Half")], then: "drop" }], [])
+      const controller = new AbortController()
+      const pending = askAira(airaChat(deck), "Retitle", {
+        signal: controller.signal,
+        fetch: link.send,
+        show: () => {},
+      })
+      await vi.advanceTimersByTimeAsync(1)
+      controller.abort()
+      const done = await pending
+      expect(done.exchanges[0]?.end).toBe("stopped")
+      expect(link.turnsSent()).toHaveLength(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it.each([
     { turn: { lines: [{ type: "end", ok: false, refusal: "overloaded", usage }] }, end: "overloaded" },
-    { turn: { lines: [{ type: "text", text: "Working on it" }] }, end: "connection-lost" },
+    { turn: { status: 502, body: {} }, end: "failed" },
     { turn: { status: 409, body: { refusal: "open", usage } }, end: "turn-open" },
     { turn: { status: 402, body: { refusal: "allowance", usage } }, end: "out-of-usage" },
   ])("ends a refused or interrupted turn as $end", async ({ turn, end }) => {

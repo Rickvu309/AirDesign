@@ -196,28 +196,35 @@ describe("Aira's loop in the browser", () => {
     ])
   })
 
-  it("fails when the stream drops and sends the answers it holds with the next ask", async () => {
-    const link = scripted(
-      [
-        { lines: [ended([editCall])] },
-        { lines: [said("Half")], then: "drop" },
-        { lines: [{ type: "end", ok: false, refusal: "dropped", usage }] },
-        { lines: [ended([{ type: "text", text: "Ok" }])] },
-      ],
-      [edited],
-    )
-    const { done } = await asking(airaChat(deck), "Retitle", link)
-    expect(done.exchanges[0]?.end).toBe("connection-lost")
-    expect(done.exchanges[0]?.runs).toEqual(["run-1"])
-    expect(done.answers.map((answer) => answer.tool_use_id)).toEqual(["call_1"])
-    const again = await asking(done, "Again", link)
-    expect(again.done.exchanges[1]?.end).toBe("connection-lost")
-    expect(link.turnsSent()[2]?.at(-1)).toEqual({
-      role: "user",
-      content: [done.answers[0], { type: "text", text: "Again" }],
-    })
-    const last = await asking(again.done, "Once more", link)
-    expect(last.done.exchanges[2]?.end).toBe("done")
+  it("ends as connection lost when every retry drops, and sends the answers it holds with the next ask", async () => {
+    vi.useFakeTimers()
+    try {
+      const link = scripted(
+        [
+          { lines: [ended([editCall])] },
+          { lines: [said("Half")], then: "drop" },
+          { lines: [{ type: "end", ok: false, refusal: "dropped", usage }] },
+          { lines: [said("Half")], then: "drop" },
+          { lines: [{ type: "end", ok: false, refusal: "dropped", usage }] },
+          { lines: [ended([{ type: "text", text: "Ok" }])] },
+        ],
+        [edited],
+      )
+      const pending = asking(airaChat(deck), "Retitle", link)
+      await vi.runAllTimersAsync()
+      const { done } = await pending
+      expect(done.exchanges[0]?.end).toBe("connection-lost")
+      expect(done.exchanges[0]?.runs).toEqual(["run-1"])
+      expect(done.answers.map((answer) => answer.tool_use_id)).toEqual(["call_1"])
+      const again = await asking(done, "Again", link)
+      expect(link.turnsSent()[5]?.at(-1)).toEqual({
+        role: "user",
+        content: [done.answers[0], { type: "text", text: "Again" }],
+      })
+      expect(again.done.exchanges[1]?.end).toBe("done")
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it("names a call that never reached the server as unreached", async () => {
@@ -238,7 +245,7 @@ describe("Aira's loop in the browser", () => {
     const link = scripted(
       [
         { lines: [ended([editCall])] },
-        { lines: [{ type: "end", ok: false, refusal: "unavailable", usage }] },
+        { status: 502, body: {} },
         { lines: [said("Done"), ended([{ type: "text", text: "Done" }])] },
       ],
       [edited],

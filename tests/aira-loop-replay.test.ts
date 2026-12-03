@@ -107,8 +107,7 @@ function loop() {
         return new Response(ended([{ type: "tool_use", id: "call_1", name: edit, input: { deck, script: "get()" } }]))
       }
       const how = await Promise.race([finish.promise, stopped(init?.signal)])
-      if (how === "failed")
-        return new Response(`${JSON.stringify({ type: "end", ok: false, refusal: "unavailable", usage })}\n`)
+      if (how === "failed") return new Response("{}", { status: 502 })
       return new Response(ended([{ type: "text", text: "Done" }]))
     }
     if (where === mcpRoutes.mcp.path) {

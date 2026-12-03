@@ -17,6 +17,7 @@ type Turned =
       readonly usage: WeekUsage
     }
   | { readonly kind: "wait"; readonly ms: number }
+  | { readonly kind: "dropped"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
   | { readonly kind: "ended"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
 
 type TurnInput =
@@ -47,7 +48,7 @@ async function takeTurn(
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
 ): Promise<Turned> {
-  const cut: Turned = { kind: "ended", end: "connection-lost" }
+  const cut: Turned = { kind: "dropped", end: "connection-lost" }
   try {
     const response = await send(airaRoutes.turn.path, {
       method: airaRoutes.turn.method,
@@ -63,11 +64,9 @@ async function takeTurn(
       else if (line.type === "tool") update?.({ type: "tool", id: line.id, name: line.name })
       else if (signal.aborted) return { kind: "ended", end: "stopped", usage: line.usage }
       else if (line.ok) return { kind: "replied", stop: line.stop, content: line.content, usage: line.usage }
-      else {
-        const end =
-          line.refusal === "overloaded" ? "overloaded" : line.refusal === "dropped" ? "connection-lost" : "failed"
-        return { kind: "ended", end, usage: line.usage }
-      }
+      else if (line.refusal === "dropped") return { kind: "dropped", end: "connection-lost", usage: line.usage }
+      else if (line.refusal === "unavailable") return { kind: "dropped", end: "failed", usage: line.usage }
+      else return { kind: "ended", end: line.refusal === "overloaded" ? "overloaded" : "failed", usage: line.usage }
     }
   } catch {
     return signal.aborted ? { kind: "ended", end: "stopped" } : cut
@@ -88,6 +87,8 @@ function waitForTurn(ms: number, signal: AbortSignal): Promise<void> {
   })
 }
 
+const droppedRetryWaits = [2_000, 5_000, 10_000]
+
 export async function nextTurn(
   send: typeof fetch,
   ask: string,
@@ -95,11 +96,21 @@ export async function nextTurn(
   input: TurnInput,
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
-): Promise<Exclude<Turned, { kind: "wait" }>> {
+  dropped?: () => void,
+): Promise<Exclude<Turned, { kind: "wait" | "dropped" }>> {
+  let retries = 0
   while (!signal.aborted) {
-    const turned = await takeTurn(send, ask, deck, input, signal, update)
-    if (turned.kind !== "wait") return turned
-    await waitForTurn(turned.ms, signal)
+    const taken = await takeTurn(send, ask, deck, input, signal, update)
+    const stillOpen = retries > 0 && taken.kind === "ended" && taken.end === "turn-open"
+    const turned: Turned = stillOpen ? { kind: "dropped", end: "connection-lost", usage: taken.usage } : taken
+    if (turned.kind === "replied" || turned.kind === "ended") return turned
+    if (turned.kind === "dropped") {
+      const wait = droppedRetryWaits[retries]
+      if (wait === undefined) return { kind: "ended", end: turned.end, usage: turned.usage }
+      retries += 1
+      dropped?.()
+      await waitForTurn(wait, signal)
+    } else await waitForTurn(turned.ms, signal)
   }
   return { kind: "ended", end: "stopped" }
 }
