@@ -10,6 +10,21 @@
   inset: 0 auto 0 0;
 }
 
+.aira-hop-text {
+  width: fit-content;
+  max-width: 100%;
+  min-block-size: calc(2lh + 10px);
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: var(--shape-control);
+  padding: 4px 8px;
+  font-size: var(--type-dense);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
 .aira-sheen {
   position: relative;
   display: block;
@@ -46,6 +61,10 @@
   .aira-step-enter {
     animation: aira-step-enter 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
+
+  .aira-hop-fold {
+    animation: aira-hop-fold 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,6 +83,10 @@
 
   .aira-step-enter {
     animation: aira-fade-in 150ms ease both;
+  }
+
+  .aira-hop-fold {
+    animation: aira-fade-out 150ms ease both;
   }
 }
 
@@ -104,6 +127,14 @@
     opacity: 0;
     filter: blur(4px);
     transform: translateY(8px);
+  }
+}
+
+@keyframes aira-hop-fold {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-12px);
   }
 }
 

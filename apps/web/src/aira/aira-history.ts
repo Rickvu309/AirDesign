@@ -247,6 +247,8 @@ function readStep(raw: unknown): AiraStep | undefined {
     toolStates.has(step.state)
   ) {
     const bakedLayouts = stringList(step.bakedLayouts)
+    const lone = stringList(step.lone)
+    const cleared = stringList(step.cleared)
     const summary = stepSummary(step.summary)
     const read = {
       kind: "tool",
@@ -256,6 +258,8 @@ function readStep(raw: unknown): AiraStep | undefined {
       ...(summary === undefined ? {} : { summary }),
       ...(step.redo === true ? { redo: true as const } : {}),
       ...(bakedLayouts.length === 0 ? {} : { bakedLayouts }),
+      ...(lone.length === 0 ? {} : { lone }),
+      ...(cleared.length === 0 ? {} : { cleared }),
     } as const
     if (typeof step.refusal !== "string") return read
     const fontIssue = step.refusal === "fonts" ? readFontIssue(step.fontIssue) : undefined

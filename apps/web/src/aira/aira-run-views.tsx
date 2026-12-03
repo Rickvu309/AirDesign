@@ -8,8 +8,11 @@ import { cn } from "@/lib/class-names"
 import { MessageResponse } from "@/components/ai-elements/message"
 import "./aira-run-views.css"
 
+export type LineEnd = { readonly slide?: number; readonly text?: string }
+
 export type RunSlides = {
   readonly numberOf: (slide: string) => number | undefined
+  readonly lineEnd?: (node: string) => LineEnd
   readonly paint: (slide: string, width: number) => ReactNode
   readonly select: (slide: string) => void
   readonly changed: (runs: readonly string[]) => readonly string[]

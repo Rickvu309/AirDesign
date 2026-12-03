@@ -18,6 +18,7 @@ import { AiraReviewLine } from "@/aira/aira-review-line"
 import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraOutline, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
+import { latestFixes, wordFixes } from "@/aira/aira-word-hops"
 import { fontRefusal, refusedLast, remainingSteps, replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { settingsPaths } from "@/account/settings-paths"
@@ -41,15 +42,20 @@ function PieceView({
   inking,
   nib,
   onAnswer,
+  lineEnd,
+  hopsAtOpen,
 }: {
   piece: ReplyPiece
   activeTool: string | undefined
   inking: boolean
   nib: boolean
   onAnswer: ((id: string, text: string) => void) | undefined
+  lineEnd: RunSlides["lineEnd"]
+  hopsAtOpen: readonly string[]
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
-  if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
+  if (piece.kind === "steps")
+    return <StepsRow row={piece} activeTool={activeTool} lineEnd={lineEnd} hopsAtOpen={hopsAtOpen} />
   if (piece.kind === "review") return <AiraReviewLine piece={piece} status={statusOf[piece.state]} />
   return (
     <MessageResponse inking={inking} nib={nib}>
@@ -426,6 +432,8 @@ export function ExchangeView({
           .map((step) => (step.kind === "text" ? step.text : ""))
           .join("\n\n")
   const parts = segments({ ...exchange, steps })
+  const fixes = wordFixes(exchange.steps)
+  const hopsAtOpen = exchange.end === "working" ? latestFixes(exchange.steps, fixes) : []
   const ending = endingOf(
     exchange,
     resets,
@@ -466,7 +474,7 @@ export function ExchangeView({
             {index === outlineAt && exchange.run !== undefined && exchange.unplanned !== true ? (
               <AiraOutline run={exchange.run} onExpand={onExpandOutline} />
             ) : null}
-            {replyPieces(part.steps).map((piece, at, pieces) => (
+            {replyPieces(part.steps, fixes).map((piece, at, pieces) => (
               <PieceView
                 key={at}
                 piece={piece}
@@ -479,6 +487,8 @@ export function ExchangeView({
                   at === pieces.length - 1
                 }
                 onAnswer={onAnswer}
+                lineEnd={runSlides?.lineEnd}
+                hopsAtOpen={hopsAtOpen}
               />
             ))}
             {index === parts.length - 1 ? ending : null}
