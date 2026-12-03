@@ -9,7 +9,17 @@ export type Minimum = { readonly w: Measure | number; readonly h?: Measure | num
 export type Room = Partial<Pick<Props["box"], "w" | "h">>
 export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly variables: Variables }
 
-function withCurrentNames(raw: unknown, renamed: Readonly<Record<string, string>> = {}): unknown {
+type VariantPreset = {
+  readonly variant: string
+  readonly field: string
+  readonly props: Readonly<Record<string, unknown>>
+}
+
+function withDefaults(
+  raw: unknown,
+  renamed: Readonly<Record<string, string>> = {},
+  presets: readonly VariantPreset[],
+): unknown {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return raw
   const given: Record<string, unknown> = { ...raw }
   for (const [old, current] of Object.entries(renamed)) {
@@ -17,7 +27,8 @@ function withCurrentNames(raw: unknown, renamed: Readonly<Record<string, string>
     if (!Object.hasOwn(given, current)) given[current] = given[old]
     delete given[old]
   }
-  return given
+  const preset = presets.find(({ field, variant }) => given[field] === variant)
+  return preset === undefined ? given : { ...preset.props, ...given }
 }
 
 export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
@@ -31,6 +42,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly props: S
   readonly renamed?: Readonly<Record<string, keyof S & string>>
   readonly variants: readonly string[]
+  readonly variantDefaults?: Readonly<Partial<Record<string, Partial<Values<S>>>>>
   readonly forms?: readonly [F, ...F[]]
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
   readonly advice?: string
@@ -43,23 +55,26 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     if (typeof minimum === "function") return minimum(props, form as F, kit)
     return "w" in minimum ? minimum : (minimum as Readonly<Record<string, Minimum>>)[form]!
   }
-  const defaults = readProps(definition.name, definition.props, {})
   const variantProps = definition.variants.map((variant) => {
     const selectors = Object.entries(definition.props).filter(([, property]) => property.options?.includes(variant))
     if (selectors.length !== 1) throw new Error(`${definition.name}: variant ${variant} needs one property selector`)
     const [field] = selectors[0]!
-    return { variant, props: { [field]: variant } }
+    return { variant, field, props: { ...definition.variantDefaults?.[variant], [field]: variant } }
   })
+  const presets = variantProps.filter(({ variant }) => definition.variantDefaults?.[variant] !== undefined)
+  const read = (raw: unknown) =>
+    readProps(definition.name, definition.props, withDefaults(raw, definition.renamed, presets))
+  const defaults = read({})
   return {
     ...definition,
     forms,
     variantProps,
     minimumOf(form: string, kit: Kit, raw?: unknown): Minimum {
-      const props = raw === undefined ? defaults : readProps(definition.name, definition.props, raw)
+      const props = raw === undefined ? defaults : read(raw)
       return minimumFor(form, props, kit)
     },
     build(raw: unknown, kit: Kit, form = forms[0]!) {
-      const props = readProps(definition.name, definition.props, withCurrentNames(raw, definition.renamed))
+      const props = read(raw)
       const drawn = definition.build(props, kit, form as F)
       if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
       checkLayout(drawn)

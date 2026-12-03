@@ -43,7 +43,7 @@ import { keyValue } from "./key-value.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { leaderLine } from "./leader-line.js"
-import { directNameWidth, legend, legendNames } from "./legend.js"
+import { directNameWidth, legend, legendNames, seriesKeyEntryWidth } from "./legend.js"
 import { lifeline } from "./lifeline.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
@@ -196,4 +196,10 @@ export const parts: readonly Part[] = [
   whisker,
 ]
 
-export const kitFor = partKits({ parts, namesForLegend: legendNames, nameWidth: directNameWidth, checkLayout })
+export const kitFor = partKits({
+  parts,
+  namesForLegend: legendNames,
+  nameWidth: directNameWidth,
+  keyEntryWidth: seriesKeyEntryWidth,
+  checkLayout,
+})

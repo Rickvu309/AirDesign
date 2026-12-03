@@ -36,10 +36,12 @@ export const bar = defineBlock({
     const w = "{sizing.bar.minimum.w}"
     const h = "{sizing.bar.minimum.h}"
     if (variant === "single") return { w, h }
-    if (variant === "grouped") {
+    if (variant !== "stacked") {
       const input = { categories, series, suffix, orientation: "horizontal", mode: variant } as const
-      const widths = seriesBarWidths(input, kit, Infinity)
-      return { w: Math.ceil(preferredPlotWidth(widths, seriesPlot(kit))), h }
+      const plotWidth = preferredPlotWidth(seriesBarWidths(input, kit, Infinity), seriesPlot(kit))
+      if (variant === "grouped") return { w: Math.ceil(plotWidth), h }
+      const keyEntryWidth = Math.max(...series.map(([name]) => kit.seriesKeyEntryWidth(name)))
+      return { w: Math.ceil(Math.max(plotWidth, keyEntryWidth)), h }
     }
     const digits = digitsOf(series.flatMap(([, values]) => values))
     const categoryWidth = Math.max(...categories.map((name) => kit.labelSize(name).w))

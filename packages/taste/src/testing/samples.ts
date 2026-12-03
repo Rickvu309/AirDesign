@@ -1,7 +1,7 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
+import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
 import { fixtureVariants, type Sample } from "./fixture-variants.js"
-import { orgChartComparisonSample } from "./org-chart-comparison-sample.js"
 import { samplePictures } from "./sample-pictures.js"
 import { proveChartSamples, proveChartVariantSamples } from "./prove-chart-samples.js"
 import { stateSamples, stateVariantSamples } from "./state-samples.js"

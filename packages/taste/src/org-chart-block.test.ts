@@ -46,6 +46,13 @@ const teams = ["Cash", "Risk", "Budget", "Forecast"]
 const post = (role: string, reports: readonly object[] = [], more: object = {}) => ({ role, ...more, reports })
 
 describe("org chart", () => {
+  it("draws the comparison with current and proposed posts when none are supplied", () => {
+    const chart = drawn({ variant: "comparison" })
+    expect(chart.sites("Current: Finance to Current: Planning")).toBe("bt")
+    expect(chart.sites("Proposed: Finance to Proposed: Budget")).toBe("bt")
+    expect(chart.problems()).toEqual([])
+  })
+
   it("places current and proposed reporting trees side by side with separate reporting lines", () => {
     const chart = drawn({
       variant: "comparison",

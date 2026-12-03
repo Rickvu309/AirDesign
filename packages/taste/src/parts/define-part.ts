@@ -28,6 +28,7 @@ export type Kit = LayerKit & {
     fallback?: () => PartNode | LayoutFrame,
   ) => LegendPlacement
   readonly directNameWidth: (text: string) => number
+  readonly seriesKeyEntryWidth: (text: string) => number
   readonly labelSize: (text: string, style?: TextStyleName) => { readonly w: number; readonly h: number }
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }
