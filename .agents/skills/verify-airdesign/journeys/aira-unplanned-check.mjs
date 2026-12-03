@@ -96,7 +96,7 @@ export default async function drive(kit) {
   const summary = log.locator("[data-aira-summary]")
   await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(2, 3, 2))
   await expect(summary).toContainText(overlapping)
-  await expect(log.locator("[data-aira-outline]")).toHaveCount(0)
+  await expect(log.locator("[data-aira-plan-rows]")).toHaveCount(0)
   const reviews = requests.filter((body) => body.review !== undefined)
   expect(reviews).toHaveLength(1)
   expect(reviews[0].review.rows.map(({ key }) => key)).toEqual(slides)
