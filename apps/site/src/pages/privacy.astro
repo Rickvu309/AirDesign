@@ -21,7 +21,7 @@ import LegalPage from "../legal/legal-page.astro";
     <li>Feedback reports from you or your agent. We and Linear receive the report text, your email, the deck ID and page if provided, the app version, and whether you or your agent sent it.</li>
     <li>The ordinary technical data a host logs to deliver a page, such as an IP address and a time.</li>
   </ul>
-  <p>We use PostHog to count page loads and see which sites referred visitors. Each page view sends the page and referrer addresses without query strings or fragments, the page title, browser and operating system, screen and window size, language, time zone, and temporary IDs. PostHog uses no cookies or session recording for these page views. It does not store your IP address or use it to look up your location.</p>
+  <p>We use PostHog to count page loads and see which sites referred visitors. Each page view sends the page and referrer addresses without query strings or fragments, the page title, browser and operating system, screen and window size, language, time zone, and temporary IDs. PostHog uses no cookies or session recording for these page views. It does not store your IP address or use it to look up your location. If the editor or our server hits an error, PostHog receives a crash report with the error type and where in our code it happened. A report from the editor also carries the opaque ID. A crash report never includes the error message, deck content, or your email address.</p>
   <p>We do not ask for a card. We do not take payment at launch.</p>
   <p>
     We do not ask you to send health data, government identity numbers, or similar sensitive information. Do not put that in a deck if you do not want it stored and, if you use Aira, sent to the model.
@@ -109,7 +109,7 @@ import LegalPage from "../legal/legal-page.astro";
         </tr>
         <tr>
           <td>PostHog</td>
-          <td>Count site page views and measure product use. Product events include the opaque ID, event names, counts, timings, costs, outcomes, deck creation source, Aira model, agent client and tool names, and a flag for internal accounts. They carry no name, email address, deck content, or prompts and create no person profile.</td>
+          <td>Count site page views, measure product use, and receive crash reports. Product events include the opaque ID, event names, counts, timings, costs, outcomes, deck creation source, Aira model, agent client and tool names, and a flag for internal accounts. They carry no name, email address, deck content, or prompts and create no person profile. Crash reports carry the error type and where in our code it happened, never the error message.</td>
         </tr>
       </tbody>
     </table>
@@ -127,7 +127,7 @@ import LegalPage from "../legal/legal-page.astro";
     We keep the account, the decks, and the Aira transcript until you delete them. Deleting the account removes the account rows, the stored files, and the agent connections. A backup may keep a deleted deck for up to {legalFacts.backupWindow}.
   </p>
   <p>Deleting your account removes the feedback reports we store. Reports already sent to Linear stay there until we delete them.</p>
-  <p>Product events stay in PostHog under the opaque ID, without your name or email address. If you sign up again with the same email address, new events are linked to the earlier ones.</p>
+  <p>Product events and crash reports stay in PostHog under the opaque ID, without your name or email address. If you sign up again with the same email address, new events are linked to the earlier ones.</p>
   <p>Anthropic's copy of an Aira turn follows the 30-day rule above, including the longer hold if they flag it.</p>
   <p>Host logs are kept for {legalFacts.logWindow}.</p>
 

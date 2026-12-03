@@ -1,0 +1,14 @@
+import { readFileSync } from "node:fs"
+import { expect, it } from "vitest"
+
+const policy = readFileSync(new URL("../pages/privacy.astro", import.meta.url), "utf8")
+
+it("tells people PostHog gets crash reports with the error type and code location, never the message", () => {
+  const row = /<td>PostHog<\/td>\s*<td>([^<]*)<\/td>/.exec(policy)?.[1]
+  expect(row).toContain("crash reports")
+  expect(row).toContain(
+    "Crash reports carry the error type and where in our code it happened, never the error message.",
+  )
+  expect(policy).toContain("A crash report never includes the error message, deck content, or your email address.")
+  expect(policy).toContain("Product events and crash reports stay in PostHog")
+})
