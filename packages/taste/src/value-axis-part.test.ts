@@ -1,12 +1,16 @@
 import { propOf } from "@airdesign/doom"
 import { expect, it } from "vitest"
 
-import { valueTicks } from "./blocks/chart.js"
 import type { Child, LayoutFrame } from "./block-tree.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import type { Kit } from "./parts/define-part.js"
 
-const ticks = { low: -10, high: 20, at: [-10, 0, 10, 20], printed: ["−10", "0", "10", "20"] }
+const ticks = [
+  { at: -10, text: "−10" },
+  { at: 0, text: "0" },
+  { at: 10, text: "10" },
+  { at: 20, text: "20" },
+]
 
 const plot =
   (children: (kit: Kit) => readonly Child[]) =>
@@ -18,7 +22,7 @@ const plot =
       layout: {
         mode: "plot",
         x: { kind: "band", count: 2, share: 1 },
-        y: { kind: "linear", min: ticks.low, max: ticks.high },
+        y: { kind: "linear", min: -10, max: 20 },
         padding: { t: 12, r: 28, b: 32, l: 8 },
       },
     },
@@ -28,15 +32,11 @@ const plot =
     ],
   })
 
-it.each(looks)("fits the same ticks, gridlines and data mark as valueTicks in $label", (look) => {
-  const old = drawnPart(
-    plot((kit) => valueTicks(ticks, kit)),
-    look,
-  )
+it.each(looks)("aligns numeric ticks, nonzero gridlines and the data mark in $label", (look) => {
   const axis = drawnPart(
     plot((kit) => [
       kit.part("value-axis", {
-        ticks: ticks.at.map((at, i) => ({ at, text: ticks.printed[i] })),
+        ticks,
         side: "left",
         emphasis: "muted",
         gridlines: "nonzero",
@@ -44,9 +44,22 @@ it.each(looks)("fits the same ticks, gridlines and data mark as valueTicks in $l
     ]),
     look,
   )
-  expect(axis.layers.map(({ box, stored }) => ({ box, text: propOf(stored, "text")?.chars }))).toEqual(
-    old.layers.map(({ box, stored }) => ({ box, text: propOf(stored, "text")?.chars })),
-  )
+  const labels = axis.layers.flatMap(({ stored }) => propOf(stored, "text")?.chars ?? [])
+  expect(labels).toEqual(ticks.map(({ text }) => text))
+  expect(axis.layers.filter(({ name }) => name.includes("gridline")).map(({ name }) => name)).toEqual([
+    "left axis gridline 1",
+    "left axis gridline 3",
+    "left axis gridline 4",
+  ])
+  const centerY = (name: string) => {
+    const { y, h } = axis.layer(name).box
+    return y + h / 2
+  }
+  for (const index of [1, 3, 4])
+    expect(centerY(`left axis tick ${index}`)).toBeCloseTo(centerY(`left axis gridline ${index}`))
+  const bar = axis.layer("Data").box
+  expect(bar.y).toBeCloseTo(centerY("left axis tick 3"))
+  expect(bar.y + bar.h).toBeCloseTo(centerY("left axis tick 2"))
 })
 
 it("keeps thinned labels and a second scale aligned to the shared grid", () => {

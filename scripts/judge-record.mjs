@@ -122,6 +122,19 @@ function retirementsOf({ verdictsDir, sheets, writes, retireSettled, date }) {
   })
 }
 
+const judgeVendors = [
+  ["claude-", "anthropic"],
+  ["gpt-", "openai"],
+  ["gemini-", "google"],
+  ["hy4", "tencent"],
+]
+
+export function assertJudgeVendor({ model, vendor }) {
+  const expected = judgeVendors.find(([prefix]) => model.startsWith(prefix))?.[1]
+  if (expected === undefined) throw new Error(`Unknown judge model "${model}".`)
+  if (vendor !== expected) throw new Error(`Judge model "${model}" requires vendor "${expected}". Got "${vendor}".`)
+}
+
 export function recordAnswers({
   folder,
   answersFile,
@@ -140,6 +153,7 @@ export function recordAnswers({
   answersOutside = false,
 }) {
   if (!vendor?.trim() || !model?.trim()) throw new Error("Give --vendor and --model.")
+  assertJudgeVendor({ model, vendor })
   const inside = path.relative(path.resolve(folder), path.resolve(answersFile))
   if (!answersOutside && (inside.startsWith("..") || path.isAbsolute(inside)))
     throw new Error(

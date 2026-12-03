@@ -181,8 +181,8 @@ const record = (answers, current = sheets) => {
   return recordAnswers({
     folder: judgeFolder,
     answersFile: answerFile,
-    vendor: "test",
-    model: "judge",
+    vendor: "openai",
+    model: "gpt-judge",
     verdictsDir: verdicts,
     answerIssues,
     currentSheet: ({ block, variant }) => current.find((sheet) => sheet.block === block && sheet.variant === variant),
@@ -215,18 +215,18 @@ writeFileSync(png, "kpi-editorial.png")
 
 record(fullAnswers)
 const stored = (relative) => JSON.parse(readFileSync(path.join(verdicts, relative), "utf8"))
-const recorded = stored("kpi/judge.json")
+const recorded = stored("kpi/gpt-judge.json")
 assert.equal(recorded.definition, sheets[0].definition)
 assert.equal(recorded.checklist, sheets[0].checklist)
 assert.deepEqual(recorded.images, { standard: hashes["kpi-standard.png"], editorial: hashes["kpi-editorial.png"] })
 assert.deepEqual(recorded.answers, { standard: fullKpi, editorial })
-assert.equal(existsSync(path.join(verdicts, "callout-box/judge.json")), true)
+assert.equal(existsSync(path.join(verdicts, "callout-box/gpt-judge.json")), true)
 
 freezeFixture(partial)
 const replacement = { answer: "yes", evidence: "Nordics gross margin is printed under 41%." }
 assert.throws(() => record({ "kpi-standard.png": fullKpi }), /Unexpected rule ids/)
 record({ "kpi-standard.png": { "label.rule": replacement } })
-const updated = stored("kpi/judge.json")
+const updated = stored("kpi/gpt-judge.json")
 assert.deepEqual(updated.answers, { standard: { ...fullKpi, "label.rule": replacement }, editorial })
 assert.deepEqual(updated.history[0].answers, { standard: { "label.rule": yes } })
 assert.deepEqual(updated.history[0].images, recorded.images)
@@ -242,7 +242,7 @@ assert.throws(
 )
 freezeFixture([{ ...changed, asks: partial[0].asks }])
 record({ "kpi-standard.png": { "label.rule": replacement } }, [changed])
-const rejudged = stored("kpi/judge.json")
+const rejudged = stored("kpi/gpt-judge.json")
 assert.deepEqual(rejudged.answers, { standard: { "label.rule": replacement } })
 assert.deepEqual(rejudged.history[1].answers, updated.answers)
 
@@ -265,8 +265,8 @@ assert.throws(
 const dryRun = recordAnswers({
   folder: judgeFolder,
   answersFile: answerFile,
-  vendor: "test",
-  model: "judge",
+  vendor: "openai",
+  model: "gpt-judge",
   verdictsDir: verdicts,
   answerIssues,
   dryRun: true,
@@ -305,7 +305,7 @@ for (const [evidence, reason] of [
     reason,
   )
 }
-assert.equal(existsSync(path.join(verdicts, "list/judge.json")), false)
+assert.equal(existsSync(path.join(verdicts, "list/gpt-judge.json")), false)
 record({ "list-standard.png": { [unordered.id]: { answer: "yes", evidence: "Each row starts with a round dot." } } }, [
   bullet,
 ])
@@ -314,7 +314,7 @@ const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)
 const inHistory = (...args) => execFileSync("git", args, { cwd: history, encoding: "utf8" }).trim()
 inHistory("init", "-q")
-const verdictFile = "verdicts/kpi/judge.json"
+const verdictFile = "verdicts/kpi/gpt-judge.json"
 const commitVerdict = (verdict, message) => {
   mkdirSync(path.join(history, "verdicts/kpi"), { recursive: true })
   writeFileSync(path.join(history, verdictFile), JSON.stringify(verdict))
