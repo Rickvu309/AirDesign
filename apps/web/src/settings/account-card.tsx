@@ -23,23 +23,6 @@ export function AccountCard({
       <div className="grid [&>div]:[grid-area:1/1]">
         <div className={cn("flex flex-col gap-3.5", onRetry && "invisible")}>
           <ModuleRow
-            title={settingsCopy.deleteAccount}
-            status={accountCopy.deleteRowBody}
-            action={
-              <Button
-                type="button"
-                variant="outline"
-                size="dense-action"
-                className={cn(settingsAction, "text-danger-text hover:text-danger-text")}
-                style={{ width: 122.75 }}
-                disabled={email === ""}
-                onClick={onDelete}
-              >
-                {settingsCopy.deleteAccount}
-              </Button>
-            }
-          />
-          <ModuleRow
             title={settingsCopy.signedIn}
             status={
               <span className="block [overflow-wrap:anywhere]" aria-hidden={email === "" || undefined}>
@@ -56,6 +39,23 @@ export function AccountCard({
                 onClick={onSignOut}
               >
                 {settingsCopy.signOut}
+              </Button>
+            }
+          />
+          <ModuleRow
+            title={settingsCopy.deleteAccount}
+            status={accountCopy.deleteRowBody}
+            action={
+              <Button
+                type="button"
+                variant="outline"
+                size="dense-action"
+                className={cn(settingsAction, "text-danger-text hover:text-danger-text")}
+                style={{ width: 122.75 }}
+                disabled={email === ""}
+                onClick={onDelete}
+              >
+                {settingsCopy.deleteAccount}
               </Button>
             }
           />

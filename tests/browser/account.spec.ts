@@ -310,7 +310,9 @@ test("A slide size save error leaves Delete account in place at 320px", async ({
   expect(await remove.boundingBox()).toEqual(initial)
 })
 
-test("The full account email wraps without moving the account actions at 390px", async ({ page }) => {
+test("The full account email wraps at 390px, keeps Sign out still and Delete account off until it shows", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const email = "north-america-quarterly-planning-review@example.com"
   await mockApp(page, email)
@@ -324,8 +326,9 @@ test("The full account email wraps without moving the account actions at 390px",
   const content = page.locator("[data-settings-content]")
   const signOut = content.getByRole("button", { name: settingsCopy.signOut, exact: true })
   const remove = content.getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
-  const initial = [await signOut.boundingBox(), await remove.boundingBox()]
-  expect(initial.every(Boolean)).toBe(true)
+  const initial = await signOut.boundingBox()
+  expect(initial).not.toBeNull()
+  await expect(remove).toBeDisabled()
   profile.release()
   const address = content.getByText(email, { exact: true })
   await expect(address).toBeVisible()
@@ -337,5 +340,6 @@ test("The full account email wraps without moving the account actions at 390px",
   })
   expect(lines.length).toBeGreaterThan(1)
   expect(lines.every(Boolean)).toBe(true)
-  expect([await signOut.boundingBox(), await remove.boundingBox()]).toEqual(initial)
+  expect(await signOut.boundingBox()).toEqual(initial)
+  await expect(remove).toBeEnabled()
 })
