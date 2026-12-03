@@ -77,6 +77,8 @@ const arm: Property<Arm> = {
 
 const increasing = (values: readonly number[]) => values.every((value, at) => at === 0 || value > values[at - 1]!)
 const startOf = (rising: boolean) => (rising ? 0 : fixedFacts.percentPerWhole)
+const probabilitySpanShare = (distance: number, floor: number) =>
+  Math.min(distance, fixedFacts.percentPerWhole) / (fixedFacts.percentPerWhole - floor)
 const wraps = (name: string) => name.length > rules.labelLetters
 
 function minimumHeight(arms: readonly Arm[]): `{${string}}` {
@@ -411,9 +413,7 @@ export const survivalCurve = defineBlock({
               place: { plot: { x: end, y } },
               side: "right",
               w: rightRoom,
-              h:
-                (Math.min(separation, fixedFacts.percentPerWhole) / (fixedFacts.percentPerWhole - floor)) *
-                plotLabelHeight(kit),
+              h: probabilitySpanShare(separation, floor) * plotLabelHeight(kit),
             },
           ]
         }),

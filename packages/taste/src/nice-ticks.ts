@@ -1,7 +1,16 @@
-const niceSteps = [1, 2, 2.5, 5, 10] as const
-const intervals = 4
-const decimal = 10
-const precision = 6
+import core from "../files/variables/core.json" with { type: "json" }
+import { fixedFacts } from "./fixed-facts.js"
+
+const niceSteps = [
+  core["chart.axis.tickStep.one"],
+  core["chart.axis.tickStep.two"],
+  core["chart.axis.tickStep.twoAndHalf"],
+  core["chart.axis.tickStep.five"],
+  core["chart.axis.tickStep.ten"],
+]
+const intervals = core["chart.axis.tickIntervals"]
+const decimal = fixedFacts.decimalBase
+const precision = fixedFacts.axisTickSignificantDigits
 
 export type Ticks = {
   readonly low: number

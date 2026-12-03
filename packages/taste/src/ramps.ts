@@ -1,10 +1,16 @@
+import { counts } from "./block-props.js"
+
 export const ramps = ["sequential", "diverging"] as const
 export type Ramp = (typeof ramps)[number]
 
-export const rampSteps = [1, 2, 3, 4, 5] as const
+const step = counts({ first: 1, second: 2, third: 3, fourth: 4, fifth: 5 })
+export const rampSteps = [step.first, step.second, step.third, step.fourth, step.fifth] as const
 export type RampStep = (typeof rampSteps)[number]
 
-export const strongSteps: Readonly<Record<Ramp, readonly RampStep[]>> = { sequential: [4, 5], diverging: [1, 5] }
+export const strongSteps: Readonly<Record<Ramp, readonly RampStep[]>> = {
+  sequential: [step.fourth, step.fifth],
+  diverging: [step.first, step.fifth],
+}
 
 export type RampFill = `${Ramp} ${RampStep}`
 

@@ -1,5 +1,7 @@
 import { bytesOf, limits, type Props, readLinkAddress } from "@airdesign/doom"
 
+import { fixedFacts } from "./fixed-facts.js"
+
 type Value = Props["origin"]["props"][string]
 
 export type Swap = (name: string, field: string) => unknown
@@ -92,7 +94,8 @@ export function aspect(fallback: number): Property<number> {
   return {
     type: "a picture's width over its height, from 0.1 to 20",
     default: fallback,
-    accepts: (value): value is number => typeof value === "number" && value >= 0.1 && value <= 20,
+    accepts: (value): value is number =>
+      typeof value === "number" && value >= fixedFacts.pictureAspectMin && value <= fixedFacts.pictureAspectMax,
   }
 }
 
@@ -117,7 +120,10 @@ export const share: Property<number> = {
   type: "a number from 0.01 to 1000",
   default: 1,
   accepts: (value): value is number =>
-    typeof value === "number" && Number.isFinite(value) && value >= 0.01 && value <= 1_000,
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= fixedFacts.shareInputMin &&
+    value <= fixedFacts.shareInputMax,
 }
 
 export const gridMost = { rows: 64, columns: 24 } as const
@@ -279,7 +285,7 @@ export type AreaPoint = readonly [x: number, top: number, bottom: number]
 
 export function areaPoints(): Property<readonly (AreaPoint | null)[]> {
   const isPoint = (value: unknown): value is AreaPoint =>
-    Array.isArray(value) && value.length === 3 && value.every(finite)
+    Array.isArray(value) && value.length === fixedFacts.areaPointFields && value.every(finite)
   return {
     type: "a list of [x, top, bottom] points, each from 0 to 1 across and down the part's box, null for a gap",
     default: [],
@@ -417,7 +423,7 @@ export function records(
   }
 }
 
-const keyLength = 60
+const keyLength = fixedFacts.blockKeyLength
 
 export function keysOf(
   labels: readonly string[],

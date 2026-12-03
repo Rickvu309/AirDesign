@@ -1,7 +1,14 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame, LayoutProps, PartNode } from "../block-tree.js"
-import { type MapBounds, type MapRegion, ukMapLicence, ukRegions, worldCountries } from "../map-geography.js"
+import {
+  type MapBounds,
+  type MapRegion,
+  radiansOfDegrees,
+  ukMapLicence,
+  ukRegions,
+  worldCountries,
+} from "../map-geography.js"
 import { sourceLine } from "./source-line.js"
 import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
 import type { Kit } from "../parts/define-part.js"
@@ -47,7 +54,7 @@ function viewport(regions: readonly MapRegion[]): MapBounds {
 
 function dimensions(bounds: MapBounds, width: number, height: number) {
   const { west, east, south, north } = bounds
-  const standardParallel = ((south + north) / 2) * (Math.PI / fixedFacts.longitudeLimitDegrees)
+  const standardParallel = radiansOfDegrees((south + north) / 2)
   const aspect = ((east - west) * Math.cos(standardParallel)) / (north - south)
   const h = Math.min(height, width / aspect)
   return { w: h * aspect, h }

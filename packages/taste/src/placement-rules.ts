@@ -1,5 +1,6 @@
 import { numberVariable, type PlacementRules } from "@airdesign/doom"
 
+import core from "../files/variables/core.json" with { type: "json" }
 import { restyledBlocks } from "./restyled-blocks.js"
 import { variablesOf } from "./variables.js"
 
@@ -20,9 +21,12 @@ export const placementRules: PlacementRules = {
       shadowOpacity: number("opacity.300"),
     }
   },
-  smallestFreeShare: { w: 0.1, h: 0.05 },
-  edgeShare: 1 / 13.5,
-  freeMarginShare: 0.04,
-  strokeReachShare: 0.02,
-  iconStrokeDivisor: 12,
+  smallestFreeShare: {
+    w: core["layout.placement.smallestFreeWidthShare"],
+    h: core["layout.placement.smallestFreeHeightShare"],
+  },
+  edgeShare: core["layout.placement.edgeShare"],
+  freeMarginShare: core["layout.placement.freeMarginShare"],
+  strokeReachShare: core["layout.placement.strokeReachShare"],
+  iconStrokeDivisor: core["layout.placement.iconStrokeDivisor"],
 }

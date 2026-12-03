@@ -40,4 +40,13 @@ export const fixedFacts = facts({
   numberFormatMaxFractionDigits: 100,
   histogramEdgeTolerance: 1e-9,
   sankeyFlowTolerance: 1e-10,
+  axisTickSignificantDigits: 6,
+  mapArcUnitsPerDegree: 1_000,
+  earthKilometresPerDegree: 111.195,
+  pictureAspectMin: 0.1,
+  pictureAspectMax: 20,
+  shareInputMin: 0.01,
+  shareInputMax: 1_000,
+  areaPointFields: 3,
+  blockKeyLength: 60,
 })

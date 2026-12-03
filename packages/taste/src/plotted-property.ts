@@ -1,17 +1,22 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { filled, type Property } from "./block-props.js"
+import { counts, filled, type Property } from "./block-props.js"
 
 type Count = { readonly min: number; readonly max: number }
 
 export type Plotted = readonly [name: string, x: number | null, y: number | null]
 
 const named = filled("")
+const fields = counts({ plotted: 3, sized: 4 })
 const measured = (value: unknown) => value === null || (typeof value === "number" && Number.isFinite(value))
 
 export function plotted(fallback: readonly Plotted[], { min, max }: Count): Property<readonly Plotted[]> {
   const isItem = (each: unknown): each is Plotted =>
-    Array.isArray(each) && each.length === 3 && named.accepts(each[0]) && measured(each[1]) && measured(each[2])
+    Array.isArray(each) &&
+    each.length === fields.plotted &&
+    named.accepts(each[0]) &&
+    measured(each[1]) &&
+    measured(each[2])
   return {
     type: `a list of ${String(min)} to ${String(max)} [name, x, y] items with different names, x and y numbers or null when unknown`,
     default: fallback,
@@ -29,7 +34,7 @@ export type Sized = readonly [name: string, x: number | null, y: number | null, 
 
 export function sized(fallback: readonly Sized[], { min, max }: Count): Property<readonly Sized[]> {
   const isItem = (each: unknown): each is Sized =>
-    Array.isArray(each) && each.length === 4 && named.accepts(each[0]) && each.slice(1).every(measured)
+    Array.isArray(each) && each.length === fields.sized && named.accepts(each[0]) && each.slice(1).every(measured)
   return {
     type: `a list of ${String(min)} to ${String(max)} [name, x, y, size] items with different names, numbers or null when unknown`,
     default: fallback,

@@ -1,9 +1,10 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
+import core from "../files/variables/core.json" with { type: "json" }
 import { type Property, text } from "./block-props.js"
 
 export const codeLineLimit = 99
-const tabWidth = 4
+const tabWidth = core["layout.code.tabColumns"]
 const linesOf = (code: string) => code.split(/\r\n?|\n/u)
 
 export function codeLines(code: string): readonly string[] {
