@@ -66,7 +66,7 @@ Sync: `specs/doom-runs/covers.json`.
 
 Tab A queues a compact undo of a calendar insert. Tab B edits a cell and can rename it, detaching the calendar. If undo lands first, the cell edit is refused with a notice. If the edit lands first, compact undo is stale. Per-layer undo reads the original insert and keeps the edited cell and its ancestors after detach.
 
-`NoOrphans`, `EditRemains`, `RefusalIsVisible` and `UndoRemovesUntouchedLayers` hold in nine states. Run `pnpm check:specs block-undo` and `tests/block-undo-replay.test.ts`. The replay checks both step and run undo. `apps/api/src/doom-deck-discard.test.ts` checks ordering, ownership and refusal after detach. `packages/live/src/doom-undo-steps.test.ts` checks device retry and redo. The model represents a notice as a flag.
+`NoOrphans`, `EditRemains`, `RefusalIsVisible` and `UndoRemovesUntouchedLayers` hold in nine states. Run `pnpm check:specs block-undo` and `tests/block-undo-replay.test.ts`. The replay checks both step and run undo. `apps/api/src/doom-deck-discard.test.ts` checks ordering, ownership and refusal after detach. `apps/api/src/doom-run.test.ts` checks run undo over MCP from the compact run record, which keeps each insert's `origin` so `linkedInserts` still finds a detached block's root. `packages/live/src/doom-undo-steps.test.ts` checks device retry and redo. The model represents a notice as a flag.
 
 Sync: `specs/block-undo/covers.json`.
 

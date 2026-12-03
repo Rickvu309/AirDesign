@@ -43,7 +43,9 @@ export async function readRunRecord(db: Sql, deck: DeckId, run: string) {
   for (const row of rows) {
     const cells = row.replaced
     if (cells === null) return { ok: false, refusal: "payload" } as const
-    const writes = insertsOnly ? row.edit.writes.filter(({ prop }) => prop === "type") : row.edit.writes
+    const writes = insertsOnly
+      ? row.edit.writes.filter(({ prop }) => prop === "type" || prop === "origin")
+      : row.edit.writes
     const edit = { ...row.edit, writes, rev: doom.rev(row.rev) }
     bytes += doom.bytesOf(JSON.stringify(edit)) + doom.bytesOf(JSON.stringify(cells)) + 2
     if (bytes > doom.limits.body) return { ok: false, refusal: "size" } as const
