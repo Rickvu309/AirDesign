@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process"
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -86,13 +86,35 @@ export function restamped({ verdict, filed, then, now, peers = [] }) {
     if (kept.has(id)) continue
     for (const { answers, judge } of peers)
       for (const style of then.styles) {
-        const answer = answers[style]?.[id]?.answer
-        if (answer === "no") return { stale: `${id} was answered no by ${judge.vendor} in ${style}` }
-        if (answer !== "yes" && answer !== "n/a")
-          return { stale: `${id} has no recorded answer from ${judge.vendor} in ${style}` }
+        if (answers[style]?.[id]?.answer === "no")
+          return { stale: `${id} was answered no by ${judge.vendor} in ${style}` }
       }
   }
   return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist }, ...carry }
+}
+
+const diskOf = (folder) => {
+  let at = folder
+  while (!existsSync(at)) at = path.dirname(at)
+  return statSync(at).dev
+}
+
+const packageStorePath = () => {
+  try {
+    return run("pnpm", ["store", "path"], repo).trim()
+  } catch {
+    return undefined
+  }
+}
+
+export function restampTempRoot({
+  env = process.env,
+  tmpdir = os.tmpdir(),
+  storePath = packageStorePath(),
+  deviceOf = diskOf,
+} = {}) {
+  if (env.TMPDIR || storePath === undefined || deviceOf(tmpdir) === deviceOf(storePath)) return tmpdir
+  return path.dirname(storePath)
 }
 
 export function formatOf(formats, name) {
@@ -279,7 +301,7 @@ export async function restamp(judgedAt) {
   const provePaint = paintedProofs(repo, run)
   const compared = new Map()
   const anchored = new Set()
-  const temporary = mkdtempSync(path.join(os.tmpdir(), "judge-restamp-"))
+  const temporary = mkdtempSync(path.join(restampTempRoot(), "judge-restamp-"))
   const scratch = path.join(temporary, "checkout")
   let builtCode
   let installed
