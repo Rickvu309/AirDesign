@@ -104,6 +104,75 @@ function rowOf(fold: doom.Doom, shown: string): number {
   return middle
 }
 
+it.each([
+  {
+    name: "ranked-list",
+    key: "rows",
+    label: "Paris",
+    renamed: "Greater Paris",
+    words: "196",
+  },
+  {
+    name: "goal-tree",
+    key: "subgoals",
+    label: "Reduce energy costs",
+    renamed: "Cut energy costs",
+    words: "Target €5M, now €2.1M",
+  },
+  {
+    name: "card-grid",
+    key: "cards",
+    label: "Ship-to-shore crane",
+    renamed: "Quay crane",
+    words: "Lifts each box between the ship and the quay.",
+  },
+])("keeps a hand edit when a $name item is renamed", ({ name, key, label, renamed, words }) => {
+  const items = blocks().find((definition) => definition.name === name)?.props[key]?.default
+  if (!Array.isArray(items)) throw new Error(`${name} needs ${key}`)
+  const next = JSON.parse(JSON.stringify(items).replace(JSON.stringify(label), JSON.stringify(renamed)))
+  const before = placed(name, {})
+  const { w, h } = doom.propOf(rootOf(before), "box")!
+  const fresh = typedOver(placed(name, { [key]: next }, { w, h }), words, typedWords)
+  const after = rebuilt(typedOver(before, words, typedWords), { [key]: next })
+  expect(textsOf(after)).toEqual(textsOf(fresh))
+})
+
+it.each([
+  {
+    rows: [
+      ["Region", "Sales", "Sales"],
+      ["North", "11", "22"],
+      ["West", "33", "44"],
+    ],
+    edited: "22",
+  },
+  {
+    rows: [
+      ["Region", "Stores", "Sales"],
+      ["West", "11", "22"],
+      ["West", "33", "44"],
+    ],
+    edited: "44",
+  },
+])("keeps a table edit in place when a rename repeats an existing label", ({ rows, edited }) => {
+  const original = [
+    ["Region", "Stores", "Sales"],
+    ["North", "11", "22"],
+    ["West", "33", "44"],
+  ]
+  const before = placed("table", { rows: original })
+  const after = rebuilt(typedOver(before, edited, typedWords), { rows })
+  expect(textsOf(after)).toEqual(textsOf(typedOver(placed("table", { rows }), edited, typedWords)))
+})
+
+it("leaves an edit on its old row when a different row replaces it", () => {
+  const header = ["Region", "Stores"]
+  const before = placed("table", { rows: [header, ["North", "11"], ["West", "22"]] })
+  const rows = [header, ["East", "33"], ["West", "22"]]
+  const after = rebuilt(typedOver(before, "11", typedWords), { rows })
+  expect(textsOf(after)).toEqual(textsOf(placed("table", { rows })))
+})
+
 describe("a rebuild that reorders a block's items", () => {
   it("keeps a hand-edited survival curve label on its treatment when the arms swap", () => {
     const sample = sampleOf("survival-curve")

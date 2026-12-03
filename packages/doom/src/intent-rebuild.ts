@@ -79,6 +79,32 @@ function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): Readonl
   return matches
 }
 
+function labelRenamed(base: unknown, next: unknown): boolean {
+  let rename: readonly [string, string] | undefined
+  const matches = (was: unknown, wanted: unknown): boolean => {
+    if (was === wanted) return true
+    if (typeof was === "string" && typeof wanted === "string") {
+      rename ??= [was, wanted]
+      return rename[0] === was && rename[1] === wanted
+    }
+    if (
+      typeof was !== "object" ||
+      was === null ||
+      typeof wanted !== "object" ||
+      wanted === null ||
+      Array.isArray(was) !== Array.isArray(wanted)
+    )
+      return false
+    const fields = Object.entries(was)
+    const updated = new Map<string, unknown>(Object.entries(wanted))
+    return (
+      fields.length === updated.size &&
+      fields.every(([key, value]) => updated.has(key) && matches(value, updated.get(key)))
+    )
+  }
+  return matches(base, next) && rename !== undefined
+}
+
 function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
   const field = (from: T, key: string) => (from as Readonly<Record<string, unknown>>)[key]
   const keys = new Set([...Object.keys(now), ...Object.keys(wanted)])
@@ -145,13 +171,18 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const onceNext = namedOnce(next.doom, next.root)
   const matches = keyedMatches(draft.doom, target, base, next)
   const reserved = new Set([...matches.values()].map(({ current }) => current.id))
+  const oldOrigin = propOf(base.root, "origin")
+  const newOrigin = propOf(next.root, "origin")
+  const sameForm = oldOrigin?.block === newOrigin?.block && oldOrigin?.form === newOrigin?.form
+  const keepRenamedSlots = sameForm && labelRenamed(oldOrigin?.props, newOrigin?.props)
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     pairs.push({ current, base: was, next: wanted })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
     const bases = was === undefined ? [] : childrenOf(base.doom, was.id)
-    for (const child of childrenOf(next.doom, wanted.id)) {
+    const children = childrenOf(next.doom, wanted.id)
+    for (const [at, child] of children.entries()) {
       const keyed = matches.get(child.id)
       if (keyed !== undefined) {
         pair(keyed.current, keyed.base, child)
@@ -161,8 +192,26 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       const once = name !== undefined && onceNext.has(name) && onceNow.has(name) && onceBase.has(name)
       const now = once ? matchingLayer([onceNow.get(name)!], child) : matchingLayer(nows, child)
       const before = once ? onceBase.get(name) : bases.find((each) => nameOf(each) === name)
-      if (now === undefined || reserved.has(now.id)) pair(undefined, undefined, child)
-      else pair(now, before, child)
+      if (now !== undefined && !reserved.has(now.id)) {
+        pair(now, before, child)
+        continue
+      }
+      const former =
+        keepRenamedSlots && before === undefined && bases.length === children.length ? bases[at] : undefined
+      const formerName = former === undefined ? undefined : nameOf(former)
+      if (
+        former?.type === child.type &&
+        formerName !== undefined &&
+        !children.some((each) => nameOf(each) === formerName) &&
+        !onceNext.has(formerName)
+      ) {
+        const live = matchingLayer(nows, former)
+        if (live !== undefined && !kept.has(live.id) && !reserved.has(live.id)) {
+          pair(live, former, child)
+          continue
+        }
+      }
+      pair(undefined, undefined, child)
     }
   }
   pair(target, base.root, next.root)

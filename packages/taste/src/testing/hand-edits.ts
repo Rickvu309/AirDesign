@@ -104,10 +104,17 @@ type Change = {
   readonly change: string
   readonly base: readonly unknown[]
   readonly next: readonly unknown[]
+}
+
+type Move = Change & {
   readonly moved: readonly unknown[]
 }
 
-function changesOf(list: readonly unknown[], header: number): readonly Change[] {
+type Rename = Change & {
+  readonly labels: readonly (readonly [before: string, after: string])[]
+}
+
+function changesOf(list: readonly unknown[], header: number): readonly (Move | Rename)[] {
   const [head, items] = [list.slice(0, header), list.slice(header)]
   const without = (gone: number) => [...head, ...items.filter((_, at) => at !== gone)]
   const middle = Math.floor(items.length / 2)
@@ -121,6 +128,49 @@ function changesOf(list: readonly unknown[], header: number): readonly Change[] 
     })),
     { change: "a middle item deleted", base: list, next: without(middle), moved: items.slice(middle + 1) },
     { change: "the items reversed", base: list, next: [...head, ...items.toReversed()], moved: turned },
+    ...tableRenames(list, header),
+  ]
+}
+
+const isRow = (value: unknown): value is readonly unknown[] => Array.isArray(value)
+
+function tableRenames(list: readonly unknown[], header: number): readonly Rename[] {
+  const [head, ...rows] = list
+  if (header !== 1 || !isRow(head) || !rows.every(isRow)) return []
+  const rename = (row: readonly unknown[], column: number) =>
+    row.map((cell, at) => (at === column ? "New label" : cell))
+  const unchanged = (cells: readonly unknown[]) =>
+    cells.flatMap((cell) => (typeof cell === "string" ? [[cell, cell] as const] : []))
+  return [
+    ...head
+      .flatMap((label, column) =>
+        typeof label !== "string" || label.trim() === ""
+          ? []
+          : [
+              {
+                change: "header cell renamed",
+                base: list,
+                next: [rename(head, column), ...rows],
+                labels: [...unchanged(rows.map((row) => row[column])), [label, "New label"] as const],
+              },
+            ],
+      )
+      .toReversed(),
+    ...rows
+      .flatMap((row, at) => {
+        const label = row[0]
+        return typeof label !== "string" || label.trim() === ""
+          ? []
+          : [
+              {
+                change: "row label renamed",
+                base: list,
+                next: [head, ...rows.map((each, index) => (at === index ? rename(each, 0) : each))],
+                labels: [...unchanged(row.slice(1)), [label, "New label"] as const],
+              },
+            ]
+      })
+      .toReversed(),
   ]
 }
 
@@ -138,16 +188,30 @@ function checkHandEdit(
   name: string,
   key: string,
   list: readonly unknown[],
-  { change, base, next, moved }: Change,
+  change: Move | Rename,
   fixture: Readonly<Record<string, unknown>>,
 ) {
-  if (moved.length === 0) return false
+  const { base, next } = change
+  if ("moved" in change && change.moved.length === 0) return false
   const props = (items: readonly unknown[]) => ({ ...fixture, [key]: items })
   const before = refusedOr(() => placed(name, props(base)))
   if (before === undefined) return false
   const { w, h } = doom.propOf(rootOf(before), "box")!
   const fresh = refusedOr(() => placed(name, props(next), { w, h }))
   if (fresh === undefined) return false
+  if ("labels" in change) {
+    const words = change.labels.find(
+      ([was, wanted]) =>
+        was.trim() !== "" && drawnOnceAlone(before, was, new Set()) && drawnOnceAlone(fresh, wanted, new Set()),
+    )
+    if (words === undefined) return false
+    const [was, wanted] = words
+    const after = rebuilt(typedOver(before, was, typedWords), props(next))
+    expect(textsOf(after), `${name}: ${change.change}, ${JSON.stringify(was)} typed over`).toEqual(
+      textsOf(typedOver(fresh, wanted, typedWords)),
+    )
+    return true
+  }
   const labelOf = (item: unknown) => {
     const others = new Set(
       list
@@ -163,11 +227,11 @@ function checkHandEdit(
         drawnOnceAlone(fresh, words, others),
     )
   }
-  for (const item of moved) {
+  for (const item of change.moved) {
     const label = labelOf(item)
     if (label === undefined) continue
     const after = rebuilt(typedOver(before, label, typedWords), props(next))
-    expect(textsOf(after), `${name} ${key}: ${change}, ${JSON.stringify(label)} typed over`).toEqual(
+    expect(textsOf(after), `${name} ${key}: ${change.change}, ${JSON.stringify(label)} typed over`).toEqual(
       textsOf(typedOver(fresh, label, typedWords)),
     )
     return true
@@ -282,7 +346,20 @@ export function testHandEdits(need: Need) {
         return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
       })
       const checksIn = ({ key, items, header, fixture }: (typeof lists)[number]) =>
-        changesOf(items, header).filter((change) => checkHandEdit(name, key, items, change, fixture)).length
+        changesOf(items, header)
+          .filter((change) => "moved" in change)
+          .filter((change) => checkHandEdit(name, key, items, change, fixture)).length
+
+      for (const { key, items, header, fixture } of lists.filter(({ header }) => header > 0)) {
+        const changes = changesOf(items, header).filter((change) => "labels" in change)
+        for (const kind of ["header cell renamed", "row label renamed"]) {
+          it(`${name} keeps hand edits with a ${kind}`, () => {
+            expect(
+              changes.some((change) => change.change === kind && checkHandEdit(name, key, items, change, fixture)),
+            ).toBe(true)
+          })
+        }
+      }
 
       if (name === "roadmap") {
         it.each(lists)("roadmap keeps hand edits to its $key after insertions, deletions and reordering", (list) => {

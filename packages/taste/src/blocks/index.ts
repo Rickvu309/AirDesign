@@ -28,6 +28,7 @@ import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import type { Laid, Room } from "./define-block.js"
 import { type Need, needs } from "./needs.js"
 import { jobsOf } from "./slide-jobs.js"
+import { keepTableSlots } from "./table-rebuild.js"
 
 export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
@@ -445,8 +446,7 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
-  return {
-    base: drawing(definition, origin.props, deck)(was),
-    next: fitted(definition, drawing(definition, given, deck), room, deck),
-  }
+  const base = drawing(definition, origin.props, deck)(was)
+  const next = fitted(definition, drawing(definition, given, deck), room, deck)
+  return keepTableSlots(origin, base, next)
 }
