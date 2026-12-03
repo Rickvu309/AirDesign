@@ -33,7 +33,7 @@ it("hands other packs only the Doom names they import", () => {
     mediaSize mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
     overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems placeArrowheads placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
-    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance routeSpots
+    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots rev revsToJson routeDistance routeSpots
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideLayoutProblems slideOf
     slideStartWrites slideStarts slidesOf solveLayout spotAlong staleBindings storedFace strokeDash styleWrite
     textArea textFont textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo unfittedBox
