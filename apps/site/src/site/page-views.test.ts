@@ -21,12 +21,13 @@ it.each(["production", "development", "preview", "test"])(
         env: {
           ...process.env,
           NODE_ENV: "production",
-          ...(mode === "production" ? {} : { PUBLIC_POSTHOG_KEY: "phc_test" }),
+          ...(mode === "production" ? {} : { PUBLIC_POSTHOG_KEY: "phc_test", PUBLIC_INTERCOM_APP_ID: "test_app" }),
         },
       })
       const scripts = globSync("_astro/*.js", { cwd: output }).map((file) => readFileSync(join(output, file), "utf8"))
       expect(scripts.some((script) => script.includes(postHogHost))).toBe(mode === "production")
       expect(scripts.some((script) => /\$geoip_disable:\s*(?:true|!0)/.test(script))).toBe(mode === "production")
+      expect(scripts.some((script) => script.includes("widget.intercom.io"))).toBe(mode === "production")
     } finally {
       rmSync(output, { recursive: true, force: true })
     }
