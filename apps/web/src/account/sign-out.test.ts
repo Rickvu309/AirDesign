@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/react"
 import { afterAll, expect, it, vi } from "vitest"
 import { signOutRoutes } from "@airdesign/catalog"
 
@@ -14,13 +15,15 @@ vi.stubGlobal("fetch", fetch)
 
 const { signOut } = await import("./sign-out")
 const { messengerState, startMessenger } = await import("./messenger")
+const { nameSentryPerson } = await import("./sentry-person")
 
 afterAll(() => {
   vi.unstubAllGlobals()
   window.close()
 })
 
-it("shuts the Messenger down and clears Intercom's cookies before leaving", async () => {
+it("shuts the Messenger down, clears Intercom's cookies and forgets the Sentry person before leaving", async () => {
+  nameSentryPerson({ email: "ada@example.com", name: null })
   const shutdown = vi.fn()
   await startMessenger({
     appId: "n4l1ah7n",
@@ -32,5 +35,6 @@ it("shuts the Messenger down and clears Intercom's cookies before leaving", asyn
   expect(shutdown).toHaveBeenCalledOnce()
   expect(window.document.cookie).toBe("")
   expect(messengerState()).toEqual({ ready: false, unread: 0 })
+  expect(Sentry.getIsolationScope().getUser()).toEqual({})
   expect(assign).toHaveBeenCalledOnce()
 })

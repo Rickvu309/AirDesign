@@ -6,7 +6,7 @@ import { watchCrashes } from "./crash-report"
 import { quietFocusUntilTab } from "./lib/quiet-focus"
 import { startSentry, withSentry } from "./sentry"
 
-startSentry(import.meta.env, navigator)
+startSentry(import.meta.env, navigator, location)
 quietFocusUntilTab(document.documentElement)
 
 createRoot(document.getElementById("root")!, withSentry(watchCrashes(window))).render(

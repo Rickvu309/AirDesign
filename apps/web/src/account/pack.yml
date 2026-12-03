@@ -12,6 +12,7 @@ public:
   - messenger.ts
   - messenger-route.ts
   - name-form.tsx
+  - sentry-person.ts
   - settings-paths.ts
   - sign-in-address.ts
   - sign-out.ts

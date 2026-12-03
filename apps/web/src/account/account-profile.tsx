@@ -2,6 +2,7 @@ import { AccountNamePage } from "@/account/account-name-page"
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 import { loadAccount, type AccountLoad } from "@/account/account-load"
 import { signOut } from "@/account/sign-out"
+import { nameSentryPerson } from "@/account/sentry-person"
 
 type Profile = { name: string | null; save: (name: string) => void }
 const ProfileContext = createContext<Profile | null>(null)
@@ -18,6 +19,9 @@ export function AccountProfile({ children }: { children: ReactNode }) {
   useEffect(() => {
     void Promise.resolve().then(refresh)
   }, [])
+  useEffect(() => {
+    if (account?.kind === "account") nameSentryPerson(account)
+  }, [account])
   function save(name: string) {
     if (account?.kind !== "account") {
       void refresh()
