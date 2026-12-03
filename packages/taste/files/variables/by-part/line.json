@@ -3,7 +3,5 @@
   "part.line.weight.emphasised": "{stroke.heavy}",
   "part.line.weight.muted": "{stroke.regular}",
   "part.line.weight.onColumns": "{stroke.regular}",
-  "part.line.faded": "{opacity.400}",
-  "part.line.weight.grid": "{sizing.rule}",
-  "part.line.gridOpacity": "{opacity.100}"
+  "part.line.faded": "{opacity.400}"
 }

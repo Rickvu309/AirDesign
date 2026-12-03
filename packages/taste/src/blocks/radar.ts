@@ -288,15 +288,7 @@ export const radar = defineBlock({
       props: { plot: {}, sizing: { w: "fill", h: "fill" }, layout: plot },
       children: [
         ...rings.map((ring, at) =>
-          kit.part(
-            "line",
-            {
-              name: `Grid: ${String(at + 1)}`,
-              points: close(ring),
-              on: "grid",
-            },
-            inside,
-          ),
+          kit.part("gridline", { name: `Grid: ${String(at + 1)}`, points: close(ring) }, inside),
         ),
         ...spokes.map(({ name, text, x, y, side, labelX, labelY }) =>
           kit.part("spoke-axis", { name, text, x, y, side, labelX, labelY }),

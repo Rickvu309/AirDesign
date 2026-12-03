@@ -6,6 +6,7 @@ import { plotLabelHeight, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { groupChart } from "./group-plot.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
+import { plottedRow } from "./table.js"
 
 const rules = counts({
   labelLetters: 17,
@@ -440,30 +441,36 @@ export const survivalCurve = defineBlock({
         kit.part("reference-line", { name: "Time baseline" }, { plot: { y: 0 } }),
         ...arms.flatMap((arm, at) => drawnArm(arm, keys[at]!, end, kit)),
         ...labels,
-        ...columns.map(({ time }) =>
-          kit.part(
-            "label",
-            {
-              name: `Risk time: ${String(time)}`,
-              text: String(time),
-              size: "caption",
-              fit: "hug",
-            },
-            { plot: { x: time, y: timeRow } },
-          ),
-        ),
         kit.part(
-          "label",
-          { name: "Time unit", text: timeUnit, size: "caption", fit: "hug" },
+          "time-axis",
+          { name: "Time axis", mode: "plot" },
           {
-            plot: { x: end / 2, y: unitRow },
+            children: [
+              ...columns.map(({ time }) =>
+                kit.part(
+                  "label",
+                  {
+                    name: `Risk time: ${String(time)}`,
+                    text: String(time),
+                    size: "caption",
+                    fit: "hug",
+                  },
+                  { plot: { x: time, y: timeRow } },
+                ),
+              ),
+              kit.part(
+                "label",
+                { name: "Time unit", text: timeUnit, size: "caption", fit: "hug" },
+                { plot: { x: end / 2, y: unitRow } },
+              ),
+            ],
           },
         ),
         riskGroup(kit, "Risk heading", "**Number at risk**", unitRow),
-        ...arms.flatMap(([name, , , counts], at) => {
+        ...arms.map(([name, , , counts], at) => {
           const key = keys[at]!
           const y = positions[at]!
-          return [
+          return plottedRow(kit, `Risk row: ${key}`, [
             riskGroup(kit, `Group: ${key}`, name, y),
             ...columns.map(({ time, index }) =>
               kit.part(
@@ -477,7 +484,7 @@ export const survivalCurve = defineBlock({
                 { plot: { x: time, y } },
               ),
             ),
-          ]
+          ])
         }),
       ],
     }

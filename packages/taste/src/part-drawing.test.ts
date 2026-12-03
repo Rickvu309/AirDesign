@@ -226,6 +226,7 @@ const nonValueGridlines: Readonly<Record<string, string>> = {
   "blocks/diverging-bar.ts": "Total rule",
   "blocks/forest-plot.ts": "Pooled separator",
   "blocks/gantt.ts": "Gridline ",
+  "blocks/radar.ts": "Grid: ",
   "blocks/roadmap.ts": "Gridline ",
 }
 
