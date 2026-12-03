@@ -29,6 +29,20 @@ describe("source requirements for statistical charts", () => {
     expect(keyed).toEqual([])
   })
 
+  it("names the percentage unit and puts the source before the rounding note on the 100% bar sample", () => {
+    for (const { id, theme } of styles)
+      for (const format of formats) {
+        const layers = layersOf("bar", theme, format, "100%")
+        const layer = (name: string) => layers.find((entry) => entry.name === name)
+        const label = `${id} ${format.name}`
+        expect.soft(layer("Subtitle"), label).toMatchObject({
+          chars: expect.stringContaining("%"),
+          lines: 1,
+        })
+        expect.soft(layer("Source")?.box.y ?? Infinity, label).toBeLessThan(layer("Note")?.box.y ?? -Infinity)
+      }
+  })
+
   it("requires a box plot caption to disclose the whisker method under the journal standard", () => {
     expect(
       cards()

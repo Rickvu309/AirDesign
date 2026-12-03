@@ -102,7 +102,7 @@ export const bar = defineBlock({
       return chartFrame(
         "Bar chart",
         "{layout.region.body.w}",
-        { title, subtitle, source },
+        { title, subtitle, source, sourceBeforeNote: true },
         plot,
         kit,
         variant === "100%" ? "Shares are rounded to the nearest percentage point." : "",
