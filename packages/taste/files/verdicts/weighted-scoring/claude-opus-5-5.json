@@ -1,7 +1,7 @@
 {
   "block": "weighted-scoring",
   "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
+  "checklist": "sha256:f5904a15d347c37f6028b8ed7d8a1263443f443e35c28f9f9d01b935897e69e0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

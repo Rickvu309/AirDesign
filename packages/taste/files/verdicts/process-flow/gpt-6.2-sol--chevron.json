@@ -2,7 +2,7 @@
   "block": "process-flow",
   "variant": "chevron",
   "definition": "sha256:8e234d074cafd86f6db74b07b06007bced4eeb745d657ca175f37a2d93c0d5ae",
-  "checklist": "sha256:f546140ffd5e6f85ed31a69faf54023feee043515444b90cfd7b0a4b1b5cc78a",
+  "checklist": "sha256:88424c42c5fafa988bfd58919bc2b3c68975efc450e33d2828fd105184dfeeac",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

@@ -62,7 +62,13 @@ export const firstDifference = (then, now, at = []) => {
   return undefined
 }
 
+const isRetired = ({ answers = {}, images = {}, history = [] }) =>
+  Object.keys(answers).length === 0 &&
+  Object.keys(images).length === 0 &&
+  history.some(({ retired }) => retired?.length > 0)
+
 export function restamped({ verdict, filed, then, now, peers = [], asked }) {
+  if (isRetired(verdict)) return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist } }
   if (then?.own === undefined || then.own !== filed?.definition)
     return { stale: "its definition was not the block's own when its answers were written" }
   const spaces = then.definition === now.definition ? undefined : spaceChange(then, now)
@@ -253,8 +259,9 @@ export async function restamp(judgedAt) {
     throw new Error(
       `Commit these verdicts first, since restamp reads from git when their answers were written:\n${unfiled.map(({ file }) => file).join("\n")}`,
     )
+  const needingProof = behind.filter(({ verdict }) => !isRetired(verdict))
   const changedChecklists = new Set(
-    behind
+    needingProof
       .filter(({ verdict }) => verdict.checklist !== todayOf(verdict).checklist)
       .map(({ verdict }) => sheetKey(verdict)),
   )
@@ -263,12 +270,17 @@ export async function restamp(judgedAt) {
   const history = new Map()
   const peers = new Map()
   const exhibitKey = (verdict, then) => JSON.stringify([sheetKey(verdict), then.checklist, then.definition])
-  const jobs = filed.filter((job) => behind.includes(job) || changedChecklists.has(sheetKey(job.verdict)))
-  const judgments = judgedVerdicts(
-    jobs.map(({ file }) => file),
-    verdictsDir,
-    repo,
+  const jobs = filed.filter(
+    (job) => !isRetired(job.verdict) && (needingProof.includes(job) || changedChecklists.has(sheetKey(job.verdict))),
   )
+  const judgments =
+    jobs.length === 0
+      ? new Map()
+      : judgedVerdicts(
+          jobs.map(({ file }) => file),
+          verdictsDir,
+          repo,
+        )
   const rulesById = new Map(
     [...all].flatMap(([card, { rules }]) => rules.map(({ id, rule }) => [id, { card, id, rule }])),
   )
@@ -385,6 +397,12 @@ export async function restamp(judgedAt) {
     rmSync(temporary, { recursive: true, force: true })
   }
   for (const { file, verdict } of behind) {
+    if (isRetired(verdict)) {
+      const { verdict: refreshed } = restamped({ verdict, now: todayOf(verdict) })
+      writeFileSync(path.join(repo, file), `${JSON.stringify(refreshed, null, 2)}\n`)
+      process.stdout.write(`${file}: restamped (retired verdict)\n`)
+      continue
+    }
     const held = history.get(file)
     if (held === undefined) {
       stale.push(`${file}: no commit records its answers`)

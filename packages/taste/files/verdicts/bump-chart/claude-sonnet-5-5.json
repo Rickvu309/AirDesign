@@ -1,7 +1,7 @@
 {
   "block": "bump-chart",
   "definition": "sha256:f80483cc7671c9f0f487911767857f6304d9fd4c928b8d6829f7f6e3155c30de",
-  "checklist": "sha256:7af0eb098bc621a3106e4ad8225da6a8872a12d438bc90ba56822e8ed05f5997",
+  "checklist": "sha256:cc2ac0cfc44b7937b03caee3fa804917bae18f354f3e23bf20acdc557afd905a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

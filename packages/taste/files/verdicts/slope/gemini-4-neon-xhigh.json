@@ -1,7 +1,7 @@
 {
   "block": "slope",
   "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
-  "checklist": "sha256:48293352e3eb159dcbdbc3ce01eef91d6558916257aae5bafe1049603a532326",
+  "checklist": "sha256:5711d81d8a63bfc32c25e8b871fa2f9429fa65755bba8ba69423eebf95723df8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

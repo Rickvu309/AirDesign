@@ -1,7 +1,7 @@
 {
   "block": "share-box",
   "definition": "sha256:8f55ae55a33140125ea5690ccfa8e315cf4de27f4aea4e3394f0cee0a2e94b38",
-  "checklist": "sha256:06423548cab91639a0e2b6a18144a4e8401c8a86460a9a0167f218ef69fa1e1c",
+  "checklist": "sha256:0244f4aac7b2b7296c5bd9bbdb1ed8b03851d27c609ae86386a8a8fb3b816b43",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

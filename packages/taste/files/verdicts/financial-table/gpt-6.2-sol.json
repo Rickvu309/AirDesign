@@ -1,7 +1,7 @@
 {
   "block": "financial-table",
   "definition": "sha256:1c23c6cf7822672c4f1d5f6d730dba3f99fe2393fcfa5a44d6fd37bf02dc8293",
-  "checklist": "sha256:254483082a3b1d14243dc3738d9d7b7fa6357903cb3b7bf203dbbdb59132f512",
+  "checklist": "sha256:e0cd1557102b0ad61ea5b5c3cfd2d9fe81d33016adc419ed7dc6b2e752cc588b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

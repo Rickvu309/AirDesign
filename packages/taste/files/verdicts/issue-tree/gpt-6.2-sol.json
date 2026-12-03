@@ -1,7 +1,7 @@
 {
   "block": "issue-tree",
   "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
-  "checklist": "sha256:49f67d36e2e421628853bc52dee05e7a2cc8da7ebaab8423f9bc792d8ebc1cde",
+  "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

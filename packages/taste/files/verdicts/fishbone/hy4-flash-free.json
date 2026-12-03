@@ -1,7 +1,7 @@
 {
   "block": "fishbone",
   "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
+  "checklist": "sha256:7955ae506c85c639c93d01b55ba17bf7a4b56b776c6eaee5761e4278697061ad",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

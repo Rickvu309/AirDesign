@@ -1,7 +1,7 @@
 {
   "block": "positioning-map",
   "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
-  "checklist": "sha256:f02c329bb30c20657932a28d7092b61de8254f12e3e76990d21d321fd8e89522",
+  "checklist": "sha256:3e222e2eb19bfa717ce0c23ae39c091470a97fbe4672a54713b4856a214a5eaa",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

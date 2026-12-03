@@ -1,7 +1,7 @@
 {
   "block": "progress-tracker",
   "definition": "sha256:c9c587e6f112d32cc943e7d9b6711501accbe9ae80cd326848aaa14daa6b0bac",
-  "checklist": "sha256:c7872cf286206647702dbafb76c9272614747cd9be8d3241df937ad1da01646a",
+  "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

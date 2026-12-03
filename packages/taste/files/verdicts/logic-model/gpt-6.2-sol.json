@@ -1,7 +1,7 @@
 {
   "block": "logic-model",
   "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
-  "checklist": "sha256:a77f6f7d58ea392660b628e974b30183e9502df6bf0183f5fc2f527b6f614761",
+  "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

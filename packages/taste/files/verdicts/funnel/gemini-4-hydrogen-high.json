@@ -1,7 +1,7 @@
 {
   "block": "funnel",
   "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
-  "checklist": "sha256:4a7bfd6bda48f8d0b6423c554f83b26f677d76c8a9840aa72132bacb5bb208cd",
+  "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

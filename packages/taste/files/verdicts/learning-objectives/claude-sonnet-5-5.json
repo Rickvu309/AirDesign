@@ -1,7 +1,7 @@
 {
   "block": "learning-objectives",
   "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
-  "checklist": "sha256:6d428aed7333c94ac9fd60e50653cd68f612fe97b3ada8c8e2ba890c9818bf9f",
+  "checklist": "sha256:a7bafde36d3b6a29e042e33ca6adfb41aa7d1929b41cb7b79d2c98808c175fe5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

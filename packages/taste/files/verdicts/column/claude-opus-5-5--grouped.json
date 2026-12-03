@@ -2,7 +2,7 @@
   "block": "column",
   "variant": "grouped",
   "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
-  "checklist": "sha256:e588447fe2df5d5af99bea6445e8f9ab456a9e374835ce3f6c74281718a702c3",
+  "checklist": "sha256:527fee366f3d884d2b11259fc50b6a4cb94c218f8f82518462ef44276369fc56",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "sparkline-table",
   "definition": "sha256:214143dfe291d7ecef96d8e620073dd619ce126d58265969d7385aed2ac6bf0c",
-  "checklist": "sha256:cbee8802bc6bd92278b03dde5949af1bfc3502655601e3a4affdafcd1773446c",
+  "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

@@ -92,6 +92,27 @@ assert.match(
   "a scope change that adds a rule to the sheet does not carry",
 )
 
+const retirement = {
+  ...judged,
+  images: {},
+  answers: {},
+  history: [{ ...judged, retired: [{ style: "standard", rule: keptRule.id }] }],
+}
+assert.deepEqual(
+  restamped({ verdict: retirement, now: { ...today, definition: "sha256:new-tree" } }),
+  { verdict: { ...retirement, definition: "sha256:new-tree", checklist: today.checklist } },
+  "a retired verdict refreshes its empty ledger entry and keeps its history",
+)
+for (const verdict of [
+  { ...retirement, history: [] },
+  { ...retirement, answers: kept },
+])
+  assert.match(
+    restamped({ verdict, now: today }).stale,
+    /its definition was not/,
+    "an unjudged entry or a verdict with live answers still needs proof",
+  )
+
 const onStoreDisk = (folder) => (folder.startsWith("/data") ? 2 : 1)
 const tempRoot = (env, tmpdir) =>
   restampTempRoot({ env, tmpdir, storePath: "/data/.pnpm-store/v11", deviceOf: onStoreDisk })

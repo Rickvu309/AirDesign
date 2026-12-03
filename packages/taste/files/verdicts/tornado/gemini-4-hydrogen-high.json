@@ -1,7 +1,7 @@
 {
   "block": "tornado",
   "definition": "sha256:24f0d8365a8dd9fed2db0cb076caa7b2d1e1856ef1468c8719b05a2817adbcf2",
-  "checklist": "sha256:f4a8c191a7c3ed8f4271b0cbac5fce887f5bd135693f06532ad1df346c0b215d",
+  "checklist": "sha256:a472dadbfb488ee814c2aa69af6f1a0f9a0b206e636ee174ae541c97fbfab043",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

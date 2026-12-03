@@ -1,7 +1,7 @@
 {
   "block": "participant-flow",
   "definition": "sha256:bddf02afda7166ce9035301b69142e899af5dd0b11cc67445956136996a93f56",
-  "checklist": "sha256:a312ceadd15b455f4e5c999ce37ebddd385c1c1eabf6d795b6219b701b1f4ca8",
+  "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -2,7 +2,7 @@
   "block": "pie",
   "variant": "donut",
   "definition": "sha256:61e3ba6b5b48d2a62fb97b8c691affafb2fa4862faa050ed2a48af11e4e371bb",
-  "checklist": "sha256:98c5f7c2252c470e3b0211694df5621e11d2cb1dd61f8f2df8d16bdea315f83f",
+  "checklist": "sha256:c2d7e1d618723d075f15d865cad85e9a20be92254b526c829739ec15ffda7ae6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

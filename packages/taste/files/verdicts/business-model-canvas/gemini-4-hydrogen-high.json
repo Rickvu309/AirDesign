@@ -1,7 +1,7 @@
 {
   "block": "business-model-canvas",
   "definition": "sha256:040670ecf2a54a446f1efd68d326e0cf653a91ffc3a6ee7efd8436fd7eddebb5",
-  "checklist": "sha256:71ff2e011fd0854ffc6a9026b79f8dc287f26b5e7b0b0a3d4f818dd9c6506eb6",
+  "checklist": "sha256:d2a1d564f356b3c9fbab7c04f2156baed40bd6ef654967e4d0a2da7f98ed4f6b",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

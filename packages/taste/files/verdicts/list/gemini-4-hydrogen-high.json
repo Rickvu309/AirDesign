@@ -2,7 +2,7 @@
   "block": "list",
   "variant": "bullet",
   "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
-  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

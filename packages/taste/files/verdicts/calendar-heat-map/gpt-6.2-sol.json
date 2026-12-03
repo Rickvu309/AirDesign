@@ -1,7 +1,7 @@
 {
   "block": "calendar-heat-map",
   "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
-  "checklist": "sha256:d64603dcc212cc5b99717620b5e23d5a7eca1e88f2a35c0fed78f9575ca4f172",
+  "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

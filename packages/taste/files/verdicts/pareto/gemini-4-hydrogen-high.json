@@ -1,7 +1,7 @@
 {
   "block": "pareto",
   "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
-  "checklist": "sha256:82542a1a1b7ab3b288ac0b6792d3660c0fda076f30da04bb820377b0aabc2d79",
+  "checklist": "sha256:86c27be073e74ccb38eb2d1f7853924ccea1c15d6d0ae1c02b9d2720861b4d90",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

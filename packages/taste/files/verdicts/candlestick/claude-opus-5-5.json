@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
   "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
-  "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
+  "checklist": "sha256:eb63b7d5e763a65cbdec37391f903da9a7b1a331e96ba95a3b575c2001c52c87",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "cohort-table",
   "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
-  "checklist": "sha256:cd942c82f732f5a90284e0eb50738180d08864b9b2f08041ff1b7af27dba41db",
+  "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "pros-and-cons",
   "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
-  "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
+  "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

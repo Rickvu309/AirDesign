@@ -1,7 +1,7 @@
 {
   "block": "picture-and-text",
   "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
-  "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
+  "checklist": "sha256:afe57bd7d06d91b7cd1fc40dc9fe0743930a64ad2905ab97afa148cb7f89353c",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

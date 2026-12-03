@@ -1,7 +1,7 @@
 {
   "block": "pyramid",
   "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
-  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
+  "checklist": "sha256:2dae6d27cd239c1e25309cb1a830d1cbc90de4f168d890b2c5097fad8310eba4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

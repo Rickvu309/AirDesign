@@ -2,7 +2,7 @@
   "block": "list",
   "variant": "number",
   "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
-  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
+  "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

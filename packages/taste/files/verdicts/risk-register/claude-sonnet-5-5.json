@@ -1,7 +1,7 @@
 {
   "block": "risk-register",
   "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
-  "checklist": "sha256:9ae8198a570f9f941c08b9dde78b2719fa34077338e772e3556112318a92881b",
+  "checklist": "sha256:9b44054651af4e02c9839096331382c12695fba0dec6622b64fdd3647eed48c8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "fan-chart",
   "definition": "sha256:9eb20d3771aa2b086bda7d4e7235f91d66ca491303faa1aafe1ae15340d39537",
-  "checklist": "sha256:019118acf3830b7d7593cf510a3576e6357d47237353e3a73cdf546f64875152",
+  "checklist": "sha256:c43813ed11b1dad9c2ee7937d6561d36cf4f84ef9e266548cf6562f9eb7e5d2c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

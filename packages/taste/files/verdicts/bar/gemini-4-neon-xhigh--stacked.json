@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "stacked",
   "definition": "sha256:61603885ad76fb169f63ec8ef04e03af09abcd5d8c23e4eaffaef0413a8e4e99",
-  "checklist": "sha256:ef6b7f32ae93a606de8290eacbe2d4f95c1a266f4553d08bf0af72cbf73b61a4",
+  "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"

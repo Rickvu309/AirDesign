@@ -1,7 +1,7 @@
 {
   "block": "press-mentions",
   "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
-  "checklist": "sha256:6f2f4f1d97159b56f5f8a906642d92e4097fa83a7e4884a70e5791b7a67808dd",
+  "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

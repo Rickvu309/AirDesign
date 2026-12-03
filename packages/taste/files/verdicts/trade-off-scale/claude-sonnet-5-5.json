@@ -1,7 +1,7 @@
 {
   "block": "trade-off-scale",
   "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
-  "checklist": "sha256:03496dfcecd373c4c09979e5cb6038c7b269685c5105563bdaa8744f4329f941",
+  "checklist": "sha256:c2ee782da352bb9a2ebe86e97f17649c43de754487813b865cb0be7da5f8bc79",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

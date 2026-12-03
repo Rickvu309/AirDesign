@@ -1,7 +1,7 @@
 {
   "block": "customer-quote",
   "definition": "sha256:4412b69b2803286067ccff5a2ea92f22556670f28c375b63c0ef4e5d64dcab3a",
-  "checklist": "sha256:fb62da89ba9868d0bd607594fbdf8ed693710f68ab5e0bc55bfa17de55569bd2",
+  "checklist": "sha256:30089190dda4eccc88d7d1313312802d79181d3c8a704115ec2164d2b8b18197",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

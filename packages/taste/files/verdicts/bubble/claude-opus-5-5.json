@@ -1,7 +1,7 @@
 {
   "block": "bubble",
   "definition": "sha256:231cdaa9710c00374542cd4af092930fe258fc1c0dc5e8f7bc83c9cdccd836c6",
-  "checklist": "sha256:6ac385b5c5d9e3a48e6ec0b3de215ca85056e202c0c5870f6ea9af6a1f654196",
+  "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

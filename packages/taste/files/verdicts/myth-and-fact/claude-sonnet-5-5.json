@@ -1,7 +1,7 @@
 {
   "block": "myth-and-fact",
   "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
-  "checklist": "sha256:1a8eeda165d5e52e44624ff6169ffe7352c1294e0e8f15182d93a33fe5f10eab",
+  "checklist": "sha256:4e2ec181f38629456994213e39f3cf9b7711126395a2c0dbcb5199814fe7562f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

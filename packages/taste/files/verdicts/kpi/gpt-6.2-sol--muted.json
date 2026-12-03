@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "muted",
   "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
-  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

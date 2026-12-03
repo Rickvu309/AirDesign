@@ -1,7 +1,7 @@
 {
   "block": "kanban",
   "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
-  "checklist": "sha256:5502652566875470e36a52d4953a65c273c4742264d04a07bc1f08ea16ba9e6b",
+  "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

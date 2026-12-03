@@ -1,7 +1,7 @@
 {
   "block": "diverging-bar",
   "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
-  "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
+  "checklist": "sha256:4454847f7f342b0fc985ee476f818204e22d6d31ad607c5fa8c4d8948bdda826",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

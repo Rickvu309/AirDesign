@@ -1,7 +1,7 @@
 {
   "block": "mekko",
   "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
-  "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
+  "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

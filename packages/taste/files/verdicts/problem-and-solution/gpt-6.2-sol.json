@@ -1,7 +1,7 @@
 {
   "block": "problem-and-solution",
   "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
-  "checklist": "sha256:aa9279062669ed5f9dfb066f4bd610a283cd23377347a8d0ce536791b767bc62",
+  "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

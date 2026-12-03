@@ -1,7 +1,7 @@
 {
   "block": "lesson-plan",
   "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
-  "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
+  "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

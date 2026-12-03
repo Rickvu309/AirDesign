@@ -1,7 +1,7 @@
 {
   "block": "quote-wall",
   "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
-  "checklist": "sha256:0b3870aaca8df6910216b929979cc5683417b960663378321150e1edcbd2fb53",
+  "checklist": "sha256:53f003c494c3a0db18f2f3fee41fd7afef1f9ce022901af4986fa6c2d37cf6d7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

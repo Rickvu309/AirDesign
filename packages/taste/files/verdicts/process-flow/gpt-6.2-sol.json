@@ -1,7 +1,7 @@
 {
   "block": "process-flow",
   "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
-  "checklist": "sha256:8bbaca0624c9769ee7fbd4c27e37f3ed6b7a9ef5f53db1bbfc3c203ee0f806e1",
+  "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

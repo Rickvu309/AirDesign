@@ -1,7 +1,7 @@
 {
   "block": "dot-plot",
   "definition": "sha256:4b86dfbc3e9909c7987508e567464013ab8a9f19ffbbb348912c33b53a200d90",
-  "checklist": "sha256:6ac14696067022a18b7e7efec8b8c636f56f140cc69aad3d9f6bb011ad1035d3",
+  "checklist": "sha256:997fa994793924b28d4b7c5fdebb8275f5921fe1e0ae1c1b96333eb943773162",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

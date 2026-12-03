@@ -1,7 +1,7 @@
 {
   "block": "sequence-diagram",
   "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
-  "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
+  "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"

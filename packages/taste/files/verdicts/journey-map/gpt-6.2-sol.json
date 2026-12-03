@@ -1,7 +1,7 @@
 {
   "block": "journey-map",
   "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
-  "checklist": "sha256:0d97723c7e49f6761b3df4c004b49ceef95a152a56e4fa95c391d6d0affefed5",
+  "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

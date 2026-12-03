@@ -1,7 +1,7 @@
 {
   "block": "waterfall",
   "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
-  "checklist": "sha256:fc0b4520f0bfd8f16b8a0a8c081d5d17b022bef9724c7bc2e0f457997bffc0f0",
+  "checklist": "sha256:15be4f2ca5de5c14c77905b1f78d1652ec31b734f8a051c3c3b5832af6561666",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"

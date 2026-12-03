@@ -1,7 +1,7 @@
 {
   "block": "phases",
   "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
-  "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
+  "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
