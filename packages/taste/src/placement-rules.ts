@@ -1,9 +1,11 @@
 import { numberVariable, type PlacementRules } from "@airdesign/doom"
 
+import { restyledBlocks } from "./restyled-blocks.js"
 import { variablesOf } from "./variables.js"
 
 export const placementRules: PlacementRules = {
   variables: variablesOf,
+  restyle: restyledBlocks,
   defaults: (theme, size) => {
     const variables = variablesOf(theme, size)
     const number = (name: string) => numberVariable(variables, name)

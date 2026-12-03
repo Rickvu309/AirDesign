@@ -41,7 +41,7 @@ export function changingWrites(doom: Doom, writes: readonly Write[]): readonly W
     if (read.prop === "type") return false
     if (read.prop !== "parent" && values.parent === null) return true
     if (read.prop.startsWith("theme.") && values.theme === undefined) return true
-    if (sameValue(valueAt(values, read.prop), read.value)) return false
+    if (sameValue(valueAt(values, read.prop), read.value)) return read.prop === "origin" && read.base !== undefined
     now.set(write.node, withValue(values, read.prop, read.value))
     judged.set(write, propertyOf(read.prop))
     return true

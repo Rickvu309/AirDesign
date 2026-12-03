@@ -6,6 +6,8 @@ import { type Grown, type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Write } from "./doom.js"
 import type { Bound } from "./props.js"
 import { deckOf as deckLookOf } from "./deck-of.js"
+import { sameValue } from "./changing-writes.js"
+import { compileRebuild } from "./intent-rebuild.js"
 
 export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }>): void {
   for (const id of intent.targets) {
@@ -56,19 +58,18 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     fonts === undefined
   )
     stop("shape", deck.id, "deck", "missing", { code: "deck-look" })
-  const theme = newTheme ?? deckLookOf(draft.doom).theme
+  const before = deckLookOf(draft.doom).theme
+  const theme = newTheme ?? before
+  const next =
+    newTheme === undefined && colors === undefined && fonts === undefined
+      ? undefined
+      : { ...theme, colors: { ...theme.colors, ...colors }, fonts: { ...theme.fonts, ...fonts } }
   put(draft, deck.id, {
     ...(name === undefined ? {} : { name }),
     ...(language === undefined ? {} : { language }),
     ...(nameFollows === undefined ? {} : { nameFollows }),
-    ...(newTheme === undefined && colors === undefined && fonts === undefined
-      ? {}
-      : {
-          theme: {
-            ...theme,
-            colors: { ...theme.colors, ...colors },
-            fonts: { ...theme.fonts, ...fonts },
-          },
-        }),
+    ...(next === undefined ? {} : { theme: next }),
   })
+  if (next !== undefined && !sameValue(before, next))
+    for (const rebuild of draft.placement.restyle?.(draft.doom, next) ?? []) compileRebuild(draft, rebuild)
 }

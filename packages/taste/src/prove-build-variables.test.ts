@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { expect, it, vi } from "vitest"
 
-import { block, formats, newDeckTheme, placementRules, rebuildOf, startRules, style, variablesOf } from "./index.js"
+import { block, formats, newDeckTheme, startRules, style, variablesOf } from "./index.js"
+import { switchStyle } from "./testing/switch-style.js"
 
 vi.mock("../files/styles/technical.json", async (original) => {
   const { default: technical } = await original<{ default: typeof import("../files/styles/technical.json") }>()
@@ -178,26 +179,45 @@ const cases = [
   },
 ]
 
-it.each(cases)("$name rebuilds with the same geometry as a fresh block in the new style", ({ name, props }) => {
+it.each(cases)("$name matches fresh geometry immediately after a style switch", ({ name, props }) => {
   const before = place(name, props, newDeckTheme)
-  const deck = [...before.doom.nodes.values()].find(({ type }) => type === "deck")!
-  const switched = doom.land(before.doom, [{ node: deck.id, prop: "theme", value: theme }], by)
-  if (doom.isRefusal(switched)) throw new Error(JSON.stringify(switched))
   const fresh = geometryOf(place(name, props, theme).doom)
-  expect(geometryOf(switched.after)).not.toEqual(fresh)
+  expect(geometryOf(before.doom)).not.toEqual(fresh)
+  const { after } = switchStyle(before.doom, theme)
+  expect(geometryOf(after)).toEqual(fresh)
+  expect(doom.propOf(doom.childrenOf(after, before.slides[0]!)[0], "origin")).toBeDefined()
+})
 
-  const root = doom.childrenOf(switched.after, before.slides[0]!)[0]!
-  const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, {}, { theme, size, room: { w, h } })
-  let minted = 0
-  const compiled = doom.intentWrites(switched.after, [{ op: "rebuild", target: root.id, base, next }], {
-    mint: () => doom.nodeId(`rebuilt:${String((minted += 1))}`),
-    placement: placementRules,
-    starts: startRules,
-    measure,
-  })
-  if (doom.isRefusal(compiled)) throw new Error(JSON.stringify(compiled))
-  const rebuilt = doom.land(switched.after, compiled.writes, { ...by, once: "rebuild" })
-  if (doom.isRefusal(rebuilt)) throw new Error(JSON.stringify(rebuilt))
-  expect(geometryOf(rebuilt.after)).toEqual(fresh)
+it("undoes the geometry of a style switch and keeps hand-edited text and visibility", () => {
+  const before = place("bubble", {}, newDeckTheme)
+  const label = [...before.doom.nodes.values()].find((node) => doom.propOf(node, "text") !== undefined)!
+  const text = { ...doom.propOf(label, "text")!, chars: "Changed label", spans: [] }
+  const edited = doom.land(
+    before.doom,
+    [
+      { node: label.id, prop: "text", value: text },
+      { node: label.id, prop: "hidden", value: true },
+    ],
+    { ...by, once: "hand" },
+  )
+  if (doom.isRefusal(edited)) throw new Error(JSON.stringify(edited))
+
+  const { after, edit } = switchStyle(edited.after, theme)
+  expect(geometryOf(after)).toEqual(geometryOf(place("bubble", {}, theme).doom))
+  expect(doom.propOf(after.nodes.get(label.id), "text")?.chars).toBe(text.chars)
+  expect(doom.propOf(after.nodes.get(label.id), "hidden")).toBe(true)
+  const rev = after.rev
+  const undone = doom.undo(
+    after,
+    { before: edited.after, step: { ...edit, rev } },
+    {
+      ...by,
+      once: "undo",
+      owned: new Set([rev]),
+    },
+  )
+  if (doom.isRefusal(undone)) throw new Error(JSON.stringify(undone))
+  expect(geometryOf(undone.after)).toEqual(geometryOf(edited.after))
+  expect(doom.propOf(undone.after.nodes.get(label.id), "text")?.chars).toBe(text.chars)
+  expect(doom.propOf(undone.after.nodes.get(label.id), "hidden")).toBe(true)
 })

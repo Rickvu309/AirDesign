@@ -10,6 +10,7 @@ import {
   boundValue,
   doomFromTree,
   measureWith,
+  numberVariable,
   propOf,
   resolveSlide,
   resolveVariables,
@@ -26,7 +27,7 @@ import type { Laid, Minimum, Room } from "./define-block.js"
 import { type Need, needs } from "./needs.js"
 import { jobsOf } from "./slide-jobs.js"
 
-const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
+export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
 )
 
@@ -59,7 +60,7 @@ export function blocks(variables: Variables = defaults) {
 }
 
 export function blockGuide(name: string) {
-  const definition = registered.get(name)
+  const definition = blockDefinitions.get(name)
   if (definition === undefined) return undefined
   const { frame } = definition.build({}, kitFor(definition))
   const { box: rawBox, sizing: rawSizing } = frame.props ?? {}
@@ -130,7 +131,7 @@ export function partsOf(
   props: unknown = {},
   observe: (part: string, props: unknown) => void = () => {},
 ): readonly string[] {
-  const definition = registered.get(name)
+  const definition = blockDefinitions.get(name)
   if (definition === undefined) return []
   const used = new Set<string>()
   definition.build(
@@ -229,7 +230,7 @@ function closestBlocks(name: string): readonly string[] {
 const kitSkill = 'airdesign_read_skill({ name: "kit" }) lists every block.'
 
 function definitionOf(name: unknown): Definition {
-  const definition = typeof name === "string" ? registered.get(name) : undefined
+  const definition = typeof name === "string" ? blockDefinitions.get(name) : undefined
   if (definition !== undefined) return definition
   if (typeof name !== "string" || name === "") throw new BlockPropertyError("block", `Name a block. ${kitSkill}`)
   throw new BlockPropertyError(
@@ -238,12 +239,10 @@ function definitionOf(name: unknown): Definition {
   )
 }
 
-export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }: Deck): TreeNode {
-  const variables = variablesOf(theme, size)
+function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
   return resolved(frame, (key, field) => {
     if (field.join(".") === "text.chars") return `{${key}}`
-    if (key === "font.mono" && /^text\.spans\.\d+\.font$/.test(field.join("."))) return variables[key]
     const problem = bindingProblem(key, field)
     if (problem !== undefined) throw new Error(`${owner} ${field.join(".")}: ${problem}`)
     const value = boundValue(variables, key, field.join("."))
@@ -252,21 +251,31 @@ export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }
   })
 }
 
+export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }: Deck): TreeNode {
+  return resolvedWith(owner, frame, variablesOf(theme, size))
+}
+
+export function linkedTree(
+  definition: Definition,
+  { frame, props }: ReturnType<Definition["build"]>,
+  form: string,
+  variables: Variables,
+): TreeNode {
+  const advice = definition.bodyWidthAdvice
+  const tree = resolvedWith(definition.name, frame, variables)
+  const sizing = (tree.props as Settable).sizing
+  if (advice !== undefined && sizing?.minW !== undefined) {
+    const width = numberVariable(variables, "layout.region.body.w")
+    if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
+  }
+  const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
+  return { ...tree, props: { ...(tree.props as Settable), origin } }
+}
+
 function drawing(definition: Definition, raw: unknown, deck: Deck) {
   const variables = variablesOf(deck.theme, deck.size)
   const kit = kitFor(definition, { theme: deck.theme, variables })
-  return (form: string): TreeNode => {
-    const { frame, props } = definition.build(raw, kit, form)
-    const advice = definition.bodyWidthAdvice
-    const tree = resolvedTree(definition.name, frame, deck)
-    const sizing = (tree.props as Settable).sizing
-    if (advice !== undefined && sizing?.minW !== undefined) {
-      const width = kit.number("{layout.region.body.w}")
-      if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
-    }
-    const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
-    return { ...tree, props: { ...(tree.props as Settable), origin } }
-  }
+  return (form: string) => linkedTree(definition, definition.build(raw, kit, form), form, variables)
 }
 
 type Measured = Laid & { readonly fault: string | undefined }
@@ -403,7 +412,7 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
 type NamedPicture = { readonly name: string; readonly field: string }
 
 export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<string, string> = new Map()) {
-  const schema: Schema | undefined = typeof name === "string" ? registered.get(name)?.props : undefined
+  const schema: Schema | undefined = typeof name === "string" ? blockDefinitions.get(name)?.props : undefined
   const named: NamedPicture[] = []
   const swap: Swap = (picture, field) => {
     named.push({ name: picture, field })
