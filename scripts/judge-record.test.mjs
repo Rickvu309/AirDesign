@@ -347,3 +347,37 @@ assert.deepEqual(gone.skipped, [
   { image: "gauge-clinical.png", rule: "gauge.gone", why: "the rule left the checklist" },
 ])
 assert.equal(onlyGone.rules.length, 1)
+
+const outside = path.join(root, "answers-at-run-root.json")
+writeJson(outside, {
+  "gauge-clinical.png": { "gauge.gone": { answer: "yes", evidence: "The dropped rule's band reads clearly." } },
+})
+const recordOutside = (extra) => () =>
+  recordAnswers({
+    folder: judgeFolder,
+    answersFile: outside,
+    vendor: "anthropic",
+    model: "outside",
+    verdictsDir: verdicts,
+    answerIssues,
+    currentSheet: () => today,
+    ...extra,
+  })
+for (const dryRun of [true, false])
+  assert.throws(recordOutside({ dryRun }), /answers file is outside .*judges.*--answers-outside/)
+assert.equal(existsSync(path.join(verdicts, "gauge", "outside.json")), false)
+assert.equal(recordOutside({ dryRun: true, answersOutside: true })().skipped.length, 1)
+assert.throws(
+  () =>
+    recordAnswers({
+      folder: judgeFolder,
+      answersFile: path.join(judgeFolder, "..", "judges-other", "answers.json"),
+      vendor: "anthropic",
+      model: "sibling",
+      verdictsDir: verdicts,
+      answerIssues,
+      currentSheet: () => today,
+      dryRun: true,
+    }),
+  /answers file is outside/,
+)

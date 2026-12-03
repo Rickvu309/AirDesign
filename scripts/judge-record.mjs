@@ -137,8 +137,14 @@ export function recordAnswers({
   templatedEvidence = () => [],
   freshRoot,
   tolerance = { channelDelta: 8, maxPercent: 0.1 },
+  answersOutside = false,
 }) {
   if (!vendor?.trim() || !model?.trim()) throw new Error("Give --vendor and --model.")
+  const inside = path.relative(path.resolve(folder), path.resolve(answersFile))
+  if (!answersOutside && (inside.startsWith("..") || path.isAbsolute(inside)))
+    throw new Error(
+      `The answers file is outside ${folder}: ${answersFile}. Record each judge folder with the answers written in it, or pass --answers-outside when recording a file kept elsewhere on purpose.`,
+    )
   if (decides !== undefined && (!decides.rule?.trim() || !decides.reason?.trim()))
     throw new Error("Give --decides <rule id> and --reason <why the majority stands>.")
   const manifest = readJson(path.join(folder, "manifest.json"))
