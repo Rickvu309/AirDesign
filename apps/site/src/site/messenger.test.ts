@@ -13,7 +13,7 @@ it.each([
   expect(messengerShown(pathname)).toBe(shown)
 })
 
-it("boots the default launcher with the App ID, region and brand colour, and no person", async () => {
+it("boots the default launcher above the home page's 44px ticker strip, with the App ID, region and brand colour, and no person", async () => {
   const boot = vi.fn()
   await startSiteMessenger("n4l1ah7n", "primary-strong", async () => ({ default: boot }))
   expect(boot).toHaveBeenCalledExactlyOnceWith({
@@ -22,6 +22,7 @@ it("boots the default launcher with the App ID, region and brand colour, and no 
     action_color: "primary-strong",
     background_color: "primary-strong",
     theme_mode: "light",
+    vertical_padding: 64,
   })
 })
 
