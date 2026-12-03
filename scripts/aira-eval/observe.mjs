@@ -124,7 +124,7 @@ export async function watchVisible(button) {
   await button.evaluate((send) => {
     const paintBox = "[data-slide-paint] > div"
     const canvas = `[data-slide-box] ${paintBox}`
-    const plan = "[data-aira-tasks], [data-aira-run], [data-aira-plan], [data-aira-outline]"
+    const plan = "[data-aira-tasks], [data-aira-run], [data-aira-plan], [data-aira-plan-rows]"
     const visible = (element) => element?.checkVisibility() === true
     const paint = () => {
       const node = document.querySelector(canvas)

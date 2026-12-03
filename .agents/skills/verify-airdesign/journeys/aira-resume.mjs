@@ -80,7 +80,7 @@ async function driveCheckpoint(kit, point) {
   const panel = page.locator("[data-editor-panel]")
   const log = panel.getByRole("log")
   const dock = panel.locator("[data-aira-plan]")
-  const outline = panel.locator("[data-aira-outline]")
+  const outline = panel.locator("[data-aira-plan-rows]")
   const notify = dock.getByRole("button", { name: airaCopy.notifyWhenDone })
   const composer = panel.getByRole("textbox", { name: airaCopy.askAira })
   const asked = "Build the five-slide board update"

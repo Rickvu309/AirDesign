@@ -80,6 +80,7 @@ function PlanRow({
   return (
     <li
       data-plan-state={state}
+      aria-current={building ? "step" : undefined}
       data-plan-building={building ? "" : undefined}
       data-stamp-landed={lands ? "" : undefined}
       className="aira-plan-row relative grid min-h-8 grid-cols-[44px_minmax(0,1fr)_22px] items-center gap-2.5"
