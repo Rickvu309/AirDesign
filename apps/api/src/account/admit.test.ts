@@ -48,20 +48,20 @@ describe("admit", () => {
     expect(called.events).toHaveLength(90)
   })
 
-  it("allows the twentieth turn and refuses the twenty-first", () => {
-    const turned = take(emptyLog(), "turn", 20, (index) => index)
-    const refused = admit(turned, "turn", 19)
+  it("allows the hundred-twentieth turn and refuses the hundred-twenty-first", () => {
+    const turned = take(emptyLog(), "turn", 120, (index) => index)
+    const refused = admit(turned, "turn", 119)
     expect(refused.ok).toBe(false)
     if (refused.ok) return
     expect(refused.log).toBe(turned)
-    expect(refused.log.events).toHaveLength(20)
+    expect(refused.log.events).toHaveLength(120)
     expect(refused.resetsAt).toBe(300_000)
-    expect(refused.text).toBe("Twenty turns in five minutes. The next turn can start in 300 seconds.")
+    expect(refused.text).toBe("One hundred twenty turns in five minutes. The next turn can start in 300 seconds.")
     const next = admit(turned, "turn", 300_000)
     expect(next.ok).toBe(true)
     if (!next.ok) return
-    expect(next.log.events).toHaveLength(20)
-    expect(turned.events).toHaveLength(20)
+    expect(next.log.events).toHaveLength(120)
+    expect(turned.events).toHaveLength(120)
   })
 
   it("keeps five decks on one log from refusing a deck on another", () => {

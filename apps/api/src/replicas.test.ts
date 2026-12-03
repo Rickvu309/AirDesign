@@ -22,7 +22,7 @@ const turnCharge = 1_904_000
 const stoppedCharge = 412 * 2_000 + airaMaxTokens * 10_000 + 200 * 2_500 + 100 * 100
 const wednesday = Date.UTC(2026, 10, 11, 12)
 const toolLimit = "Ninety tool calls in five minutes. The next tool call can run in 300 seconds."
-const turnLimit = "Twenty turns in five minutes. The next turn can start in 300 seconds."
+const turnLimit = "One hundred twenty turns in five minutes. The next turn can start in 300 seconds."
 
 type Account = { readonly email: string; readonly cookie: string }
 type Replica = {
@@ -209,9 +209,9 @@ describe("the limits an account's calls share hold on every server and after a r
     }
   })
 
-  it("refuses the twenty-first Aira turn when the twenty ran on two servers, and on a server started after", async () => {
+  it("refuses the hundred-twenty-first Aira turn when the hundred twenty ran on two servers, and on a server started after", async () => {
     const account = await signIn()
-    for (let index = 0; index < 20; index += 1) {
+    for (let index = 0; index < 120; index += 1) {
       expect((await turn(account, index % 2 === 0 ? first : second)).status).toBe(200)
     }
     for (const on of [first, second, await replica()]) {
@@ -219,7 +219,7 @@ describe("the limits an account's calls share hold on every server and after a r
       expect(refused.status).toBe(429)
       expect(refused.json).toEqual({ ok: false, refusal: "rate", text: turnLimit })
     }
-    expect(await ledgerOf(account.email)).toEqual({ spent: String(20 * turnCharge), hold: "0", turn: null })
+    expect(await ledgerOf(account.email)).toEqual({ spent: String(120 * turnCharge), hold: "0", turn: null })
   })
 })
 
