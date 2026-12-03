@@ -5,6 +5,7 @@ import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
+import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
 import { Thumb } from "./thumb"
 import type { EditorClient } from "./use-deck"
 
@@ -20,7 +21,7 @@ export function AgentPanel({
   slides = [],
   onSlide,
 }: {
-  readonly deck: Pick<EditorClient, "deck" | "undoRun" | "view" | "server">
+  readonly deck: Pick<EditorClient, "deck" | "undoRun" | "view" | "server" | "subscribe">
   readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
   readonly start?: AiraStart
@@ -54,20 +55,9 @@ export function AgentPanel({
           const slide = byId.get(id)?.slide
           if (slide !== undefined) onSlide?.(slide)
         },
-        changed: (runs) => {
-          const changed = new Set<doom.NodeId>()
-          let appearanceAt = 0
-          for (const id of runs) {
-            const run = view.runs.get(id)
-            if (run === undefined || run.undone) continue
-            for (const slide of run.changedSlides ?? []) changed.add(slide)
-            appearanceAt = Math.max(appearanceAt, run.deckAppearanceRev ?? 0)
-          }
-          return slides.filter(
-            (slide) => changed.has(slide) || (view.revs.get(slide)?.get("type") ?? Infinity) <= appearanceAt,
-          )
-        },
+        changed: (runs) => slidesChangedByRuns(view, runs),
       }}
+      changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}
       {...(onFinishedAway === undefined ? {} : { onFinishedAway })}

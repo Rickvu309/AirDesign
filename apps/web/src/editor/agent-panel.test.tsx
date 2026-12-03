@@ -12,6 +12,7 @@ const deck = {
   deck: named.deck,
   view: () => doom.emptyDoom,
   server: () => doom.emptyDoom,
+  subscribe: () => () => undefined,
   undoRun: async () => ({ ok: false, reason: "nothing" }) as const,
 }
 const assetUrl = () => undefined

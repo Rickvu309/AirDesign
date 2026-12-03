@@ -12,6 +12,7 @@ import {
 import { cappedScreenshots, toolAnswer } from "@/aira/aira-answers"
 import { sendTool, type ToolOutcome } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
+import { airaCopy } from "@/copy/aira-copy"
 
 export type PlanEvent =
   | { readonly type: "plan-checking"; readonly run: Run; readonly key: string }
@@ -19,6 +20,7 @@ export type PlanEvent =
 
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
 const continuationLimit = 2
+const rowLimit = 40
 
 export function checkedCount(run: Run): number {
   return run.rows.filter((row) => row.state === "done").length
@@ -38,6 +40,49 @@ export function runEndGate(run: Run, continuations: number) {
     unfinished(row) ? { ...row, state: "left", reason: "not finished" } : row,
   )
   return { kind: "left", run: { ...run, rows } } as const
+}
+
+function unplannedBrief(asked: string): Run["brief"] {
+  const answer = asked.trim()
+  const fitted = answer.length > 500 ? `${answer.slice(0, 499)}…` : answer
+  return { audience: "Not stated", answer: fitted === "" ? "Not stated" : fitted, style: "Not stated" }
+}
+
+export async function changedSlidesRun({
+  asked,
+  slides,
+  deck,
+  send,
+  rpc,
+  signal,
+}: {
+  readonly asked: string
+  readonly slides: readonly string[]
+  readonly deck: string
+  readonly send: typeof fetch
+  readonly rpc: number
+  readonly signal: AbortSignal
+}): Promise<Run | undefined> {
+  if (slides.length < 2) return undefined
+  const rows: RunRow[] = []
+  for (const [at, slide] of slides.slice(0, rowLimit).entries()) {
+    const script = runCheckScript(slide, false)
+    const outcome = await sendTool(send, rpc + at, executeTool, { deck, script }, signal).catch(() => undefined)
+    if (signal.aborted) return undefined
+    const { validSlide, problems, measured, title } = slideReading(outcome, slide)
+    if (!validSlide) continue
+    rows.push({
+      key: slide,
+      job: "Changed slide",
+      title: (title ?? airaCopy.untitledSlide).slice(0, 240),
+      slide,
+      state: "checking",
+      attempts: 0,
+      ...(measured ? { problems } : {}),
+      looked: false,
+    })
+  }
+  return rows.length < 2 ? undefined : { brief: unplannedBrief(asked), rows }
 }
 
 export function reopenReviewedRows(run: Run, keys: ReadonlySet<string>): Run {
@@ -74,13 +119,25 @@ function replaceRunRow(run: Run, row: RunRow): Run {
   return { ...run, rows: run.rows.map((each) => (each.key === row.key ? row : each)) }
 }
 
-function runCheckScript(slide: string): string {
+function runCheckScript(slide: string, look = true): string {
   const target = JSON.stringify(slide)
   return [
-    `const { id, kind, measured, problems, children } = get({ target: ${target} })`,
-    `if (kind === "slide") { screenshot({ target: ${target} }) }`,
-    "({ id, kind, measured, problems, blank: children.length === 0 })",
+    `const { id, kind, measured, problems, children, nodes } = get({ target: ${target} });`,
+    ...(look ? [`if (kind === "slide") { screenshot({ target: ${target} }) }`] : []),
+    'const title = (nodes.find((node) => node.role === "title") ?? nodes.find((node) => node.text !== undefined))?.text;',
+    "({ id, kind, measured, problems, blank: children.length === 0, title })",
   ].join("\n")
+}
+
+function slideReading(outcome: ToolOutcome | undefined, slide: string) {
+  const result = fieldsOf(outcome?.fields?.result)
+  const validSlide = outcome?.ok === true && result?.kind === "slide" && result.id === slide
+  const reported = validSlide ? measuredProblems(result.problems) : undefined
+  const problems =
+    reported !== undefined && result?.blank === true ? [...reported, "This slide is blank. Add its content."] : reported
+  const measured = problems !== undefined && result?.measured !== false
+  const title = typeof result?.title === "string" ? result.title.split("\n")[0]?.trim() : undefined
+  return { validSlide, problems, measured, title: title === "" ? undefined : title }
 }
 
 function measuredProblems(raw: unknown): readonly string[] | undefined {
@@ -109,16 +166,11 @@ function checkedRunRow({
   readonly outcome: ToolOutcome | undefined
   readonly answers: readonly ToolAnswer[]
 }): { readonly row: RunRow; readonly answer: ToolAnswer } {
-  const result = fieldsOf(outcome?.fields?.result)
-  const validSlide = outcome?.ok === true && result?.kind === "slide" && result.id === slide
-  const reported = validSlide ? measuredProblems(result.problems) : undefined
-  const problems =
-    reported !== undefined && result?.blank === true ? [...reported, "This slide is blank. Add its content."] : reported
-  const measured = problems !== undefined && result?.measured !== false
+  const { validSlide, problems, measured } = slideReading(outcome, slide)
   const noPainter = outcome?.fields?.screenshotStatus === "no-painter"
   const image = validSlide ? checkImage(outcome, slide) : undefined
   const fits = image !== undefined && fitsImage(id, image, answers)
-  const done = measured && problems.length === 0 && (fits || noPainter)
+  const done = measured && problems?.length === 0 && (fits || noPainter)
   const note = !validSlide
     ? "The slide could not be read. Use the slide's node ID and try again."
     : !measured

@@ -513,7 +513,7 @@ export function ExchangeView({
         ) : (
           <Message key={index} from="assistant">
             {index === parts.length - 1 ? activity : null}
-            {index === outlineAt && exchange.run !== undefined ? (
+            {index === outlineAt && exchange.run !== undefined && exchange.unplanned !== true ? (
               <AiraOutline run={exchange.run} onExpand={onExpandOutline} />
             ) : null}
             {replyPieces(part.steps).map((piece, at) => (

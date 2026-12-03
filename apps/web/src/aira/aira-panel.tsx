@@ -50,6 +50,7 @@ export function AiraPanel({
   opened,
   pendingFonts,
   captureReview,
+  changedSlides,
   undo: undoRun,
   online = true,
   now = Date.now,
@@ -68,6 +69,7 @@ export function AiraPanel({
   opened?: () => Promise<unknown>
   pendingFonts?: () => readonly string[]
   captureReview?: AskOptions["captureReview"]
+  changedSlides?: AskOptions["changedSlides"]
   undo: UndoRun
   online?: boolean
   now?: () => number
@@ -238,6 +240,7 @@ export function AiraPanel({
       ...(opened === undefined ? {} : { opened: opened() }),
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
       ...(captureReview === undefined ? {} : { captureReview }),
+      ...(changedSlides === undefined ? {} : { changedSlides }),
     })
     finishing.current = asking
     const done = await asking.finally(() => clearTimeout(timer))

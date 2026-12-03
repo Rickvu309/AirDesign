@@ -133,6 +133,11 @@ describe("a saved chat", () => {
     const exchange = { ...chat.exchanges[0], asked, steps: [], runs: [], end: "working" as const, run }
     const read = readSavedChat(JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [exchange] }))), deck)
     expect(read && restoredChat(read).exchanges[0]).toMatchObject({ run, end: "stopped" })
+    const unplanned = readSavedChat(
+      JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [{ ...exchange, unplanned: true }] }))),
+      deck,
+    )
+    expect(unplanned?.exchanges[0]).toMatchObject({ run, unplanned: true })
   })
 
   it("keeps the first ask whole, the title from it, the steps, the runs, and no usage", () => {

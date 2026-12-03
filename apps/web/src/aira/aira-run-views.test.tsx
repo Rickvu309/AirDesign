@@ -84,3 +84,16 @@ it("summarizes an interrupted run from row states and keeps the reason and Undo"
   expect(summary).toContain(airaCopy.stoppedBeforeCheck)
   expect(summary).toContain(`>${productCopy.undo}</button>`)
 })
+
+it("shows no outline for rows built from the slides Aira changed without a plan, only the summary", () => {
+  const view = renderToStaticMarkup(
+    <ExchangeView
+      exchange={{ asked: "Build the deck", run, unplanned: true, steps: [], end: "done", runs: ["edit"] }}
+      resets={undefined}
+      onUndo={() => undefined}
+      onRetry={undefined}
+    />,
+  )
+  expect(view).not.toContain("data-aira-outline")
+  expect(view).toContain("data-aira-summary")
+})

@@ -22,7 +22,7 @@ import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { reviewInstructions, reviewRows, reviewSlides, type CaptureReview } from "@/aira/aira-review"
 export { airaStep } from "@/aira/aira-step"
 
-import { callPlan, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
+import { callPlan, changedSlidesRun, reopenReviewedRows, runEndGate, type PlanEvent } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, ToolState } from "@/aira/aira-chat"
 
@@ -43,6 +43,7 @@ export type AiraEvent =
   | PlanEvent
   | { readonly type: "continue-run" }
   | { readonly type: "run-left"; readonly run: Run }
+  | { readonly type: "run-unplanned"; readonly run: Run }
   | { readonly type: "review-start"; readonly slides: number }
   | { readonly type: "review-done"; readonly fixes: number; readonly usage: WeekUsage; readonly run: Run }
   | {
@@ -84,6 +85,7 @@ export type AskOptions = {
   readonly opened?: Promise<unknown>
   readonly pendingFonts?: () => readonly string[]
   readonly captureReview?: CaptureReview
+  readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<readonly string[]>
 }
 
 const continuationLimit = 2
@@ -213,6 +215,7 @@ async function converse(
   const closed = new Set<string>(first.type === "retry" ? (chat.exchanges.at(-1)?.runs ?? []) : [])
   let rpc = 1
   let continuations = 0
+  let landedRev = 0
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
   for (;;) {
@@ -252,6 +255,16 @@ async function converse(
     if (calls.length === 0 && !capped) {
       const exchange = chat.exchanges.at(-1)
       let run = exchange?.run
+      if (run === undefined && exchange !== undefined && options.changedSlides !== undefined) {
+        const slides = await options.changedSlides(exchange.runs, landedRev, signal)
+        run = await changedSlidesRun({ asked: exchange.asked, slides, deck: chat.deck, send, rpc, signal })
+        rpc += slides.length
+        if (signal.aborted) {
+          update({ type: "end", end: "stopped" })
+          break
+        }
+        if (run !== undefined) update({ type: "run-unplanned", run })
+      }
       if (run !== undefined) {
         const gate = runEndGate(run, exchange?.continuations ?? 0)
         if (gate.kind === "continue") {
@@ -343,6 +356,7 @@ async function converse(
       const runId = call.input.runId
       if (called.ok && call.name === stopTool && typeof runId === "string") closed.add(runId)
       if (called.cut !== undefined) cut = { once: called.cut, id: call.id }
+      if (called.landed?.deck === chat.deck) landedRev = Math.max(landedRev, called.landed.rev)
       const state = called.stopped === true ? "stopped" : called.ok ? "done" : "refused"
       update({
         type: "answered",
