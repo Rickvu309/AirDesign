@@ -13,7 +13,8 @@ it("lists Intercom as the customer messaging subprocessor and what it receives",
   expect(row).toContain("the messages you send us and our replies")
   expect(row).toContain("for people who are signed in, the opaque ID, email address, and name")
   expect(row).toContain("the page address, browser and device details, and IP address")
-  expect(row).toContain("Intercom sets cookies in the app and on the site.")
+  expect(row).toContain("Intercom sets cookies in the app.")
+  expect(policy).not.toContain("on the site")
 })
 
 it("names Intercom where the page says who gets the opaque ID", () => {
@@ -24,7 +25,7 @@ it("keeps the no-cookie promise to PostHog page views and states Intercom's cook
   expect(policy).toContain("PostHog sets no cookies and records no sessions for these page views.")
   expect(policy).not.toContain("PostHog uses no cookies")
   expect(policy).toContain(
-    "Intercom sets cookies in the app and on the site to remember your conversation and your device. When you sign out of the app, we clear them.",
+    "Intercom sets cookies in the app to remember your conversation and your device. When you sign out, we clear them.",
   )
 })
 

@@ -66,7 +66,6 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     <link rel="icon" type="image/svg+xml" href="/favicon-art.svg" />
     {serializedStructuredData && <script type="application/ld+json" set:html={serializedStructuredData} />}
     <script>
-      import { messengerShown, startSiteMessenger } from "./messenger"
       import { pageView } from "./page-view"
 
       const key = import.meta.env.PUBLIC_POSTHOG_KEY
@@ -90,17 +89,6 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
             before_send: pageView,
           })
         })
-      }
-
-      const intercomAppId = import.meta.env.PUBLIC_INTERCOM_APP_ID
-      if (import.meta.env.PROD && import.meta.env.MODE === "production" && intercomAppId && messengerShown(location.pathname)) {
-        const start = () => {
-          const brand = getComputedStyle(document.documentElement).getPropertyValue("--primary-strong").trim()
-          void startSiteMessenger(intercomAppId, brand)
-        }
-        const whenIdle = () => (typeof requestIdleCallback === "function" ? requestIdleCallback(start) : setTimeout(start, 0))
-        if (document.readyState === "complete") whenIdle()
-        else addEventListener("load", whenIdle, { once: true })
       }
     </script>
   </head>
