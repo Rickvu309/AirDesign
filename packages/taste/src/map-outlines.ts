@@ -1,13 +1,22 @@
 import { isRefusal, props } from "@airdesign/doom"
 
 import detail from "../files/maps/world-detail.json" with { type: "json" }
-import { type MapBounds, type MapRegion, worldCountries } from "./map-geography.js"
+import core from "../files/variables/core.json" with { type: "json" }
+import wide from "../files/variables/formats/wide.json" with { type: "json" }
+import { counts } from "./block-props.js"
+import { fixedFacts } from "./fixed-facts.js"
+import { type MapBounds, type MapRegion, radiansOfDegrees, worldCountries } from "./map-geography.js"
 
 type Point = { readonly x: number; readonly y: number }
 
-const width = 1920
-const height = 1080
-const bleed = 8
+const width = wide["layout.slide.w"]
+const height = wide["layout.slide.h"]
+const bleed = core["layout.map.outlineBleed"]
+const outlineDecimals = core["layout.map.outlineDecimals"]
+const maxSimplification = core["layout.map.maxSimplification"]
+const detailExtent = core["layout.map.detailExtentKilometres"]
+const ring = counts({ minimumVertices: 3 })
+const degreesOfArc = (units: number) => units / fixedFacts.mapArcUnitsPerDegree
 
 function distanceFromSegment(point: Point, first: Point, last: Point) {
   const dx = last.x - first.x
@@ -71,7 +80,7 @@ function area(ring: readonly Point[]) {
 }
 
 function fraction(value: number) {
-  return Number(value.toFixed(4)).toString().replace(/^0\./, ".")
+  return Number(value.toFixed(outlineDecimals)).toString().replace(/^0\./, ".")
 }
 
 function packRegion(rings: readonly (readonly Point[])[], viewport: MapBounds, name: string, code: string) {
@@ -90,12 +99,14 @@ function packRegion(rings: readonly (readonly Point[])[], viewport: MapBounds, n
     north: viewport.north - (top / height) * ySpan,
   }
   const outline = rings
-    .map((ring) => {
-      const path = ring.map(
+    .map((points) => {
+      const path = points.map(
         ({ x, y }) => `${fraction((x - left) / (right - left))} ${fraction((y - top) / (bottom - top))}`,
       )
       const [first, ...rest] = path.filter((point, index) => point !== path.at(index - 1))
-      return first === undefined || new Set([first, ...rest]).size < 3 ? "" : `M${first}L${rest.join(" ")}Z`
+      return first === undefined || new Set([first, ...rest]).size < ring.minimumVertices
+        ? ""
+        : `M${first}L${rest.join(" ")}Z`
     })
     .join("")
   return outline === "" ? [] : [{ name, code, bounds, outline }]
@@ -144,7 +155,7 @@ function detailedCountries(viewport: MapBounds): readonly MapRegion[] {
   const names = new Map(worldCountries.map(({ code, name }) => [code, name]))
   const projected = new Map<number, Point[]>()
 
-  for (let tolerance = 0; tolerance <= 64; tolerance = tolerance === 0 ? 1 : tolerance * 2) {
+  for (let tolerance = 0; tolerance <= maxSimplification; tolerance = tolerance === 0 ? 1 : tolerance * 2) {
     const simplified = new Map<number, readonly Point[]>()
     const arc = (id: number) => {
       const index = id < 0 ? ~id : id
@@ -159,7 +170,10 @@ function detailedCountries(viewport: MapBounds): readonly MapRegion[] {
           for (let i = 0; i < coordinates.length; i += 2) {
             longitude += coordinates[i] ?? 0
             latitude += coordinates[i + 1] ?? 0
-            input.push({ x: (longitude / 1_000 - viewport.west) * sx, y: (viewport.north - latitude / 1_000) * sy })
+            input.push({
+              x: (degreesOfArc(longitude) - viewport.west) * sx,
+              y: (viewport.north - degreesOfArc(latitude)) * sy,
+            })
           }
           projected.set(index, input)
         }
@@ -183,8 +197,10 @@ function detailedCountries(viewport: MapBounds): readonly MapRegion[] {
 }
 
 export function worldCountriesFor(viewport: MapBounds): readonly MapRegion[] {
-  const latitude = ((viewport.south + viewport.north) / 2) * (Math.PI / 180)
-  const width = (viewport.east - viewport.west) * 111.195 * Math.cos(latitude)
-  const height = (viewport.north - viewport.south) * 111.195
-  return Math.max(width, height) <= 5_000 && width > 0 && height > 0 ? detailedCountries(viewport) : worldCountries
+  const latitude = radiansOfDegrees((viewport.south + viewport.north) / 2)
+  const width = (viewport.east - viewport.west) * fixedFacts.earthKilometresPerDegree * Math.cos(latitude)
+  const height = (viewport.north - viewport.south) * fixedFacts.earthKilometresPerDegree
+  return Math.max(width, height) <= detailExtent && width > 0 && height > 0
+    ? detailedCountries(viewport)
+    : worldCountries
 }

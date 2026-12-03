@@ -1,5 +1,8 @@
 import uk from "../files/maps/uk.json" with { type: "json" }
 import world from "../files/maps/world.json" with { type: "json" }
+import { fixedFacts } from "./fixed-facts.js"
+
+export const radiansOfDegrees = (degrees: number) => degrees * (Math.PI / fixedFacts.longitudeLimitDegrees)
 
 export type MapBounds = {
   readonly west: number

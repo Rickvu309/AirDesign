@@ -196,6 +196,87 @@ function scanDefinitions(files) {
   }
 }
 
+for (const [field, expression] of [
+  ["w", 'Number("24")'],
+  ["w", 'parseFloat("24px")'],
+  ["w", '"abcdefghijklmnopqrstuvwx".length'],
+  ["w", "[t, t, t].length"],
+  ["barWidth", "2 ** 2 ** 2 * 2"],
+  ["radius", "Math.max(t, t) * t * t * t"],
+  ["gap", 'kit.number("{x}") + t + t + t'],
+  ["w", '"24"'],
+  ["x", "t * t * t * t * t"],
+  ["d", '"M0 0 " + "L0.23 1"'],
+  ["fontSize", "1e1"],
+  ["w", '+("24")'],
+  ["w", 'globalThis.Number("24")'],
+  ["w", 'new Number("24")'],
+  ["w", "Math.max(1, 2) ** Math.max(1, 2)"],
+  ["w", '"abcd".repeat(2).length'],
+  ["d", '["M0 0", "L0.23 1"].join(" ")'],
+  ["d", "`M0 0 L0.23 ${t}`"],
+]) {
+  it(`finds ${expression} used as ${field}`, (what) => {
+    const found = scanDefinitions({ "blocks/probe.ts": `const frame = (t, kit) => ({ ${field}: ${expression} })` })
+    same(what, found.length > 0, true)
+  })
+}
+
+it("finds a hard-coded offset split across additions to a variable", (what) => {
+  const found = scanDefinitions({
+    "blocks/probe.ts": 'const t = 2; const frame = (kit) => ({ gap: kit.number("{gap.group}") + t + t + t })',
+  })
+  same(what, found.length > 0, true)
+})
+
+it("finds geometry introduced by an imported spread and a scalar helper", (what) => {
+  same(
+    what,
+    scanDefinitions({
+      "dimensions.json": '{"w": 32}',
+      "helper.ts": 'export const gap = () => Number("24")',
+      "blocks/probe.ts": `
+import dimensions from "../dimensions.json" with { type: "json" }
+import { gap } from "../helper.js"
+export const frame = { ...dimensions, gap: gap() }
+`,
+    }).sort(),
+    [32, 'Number("24")'],
+  )
+})
+
+it("finds design values across JSON, helper modules and data declarations", (what) => {
+  same(
+    what,
+    scanDefinitions({
+      "blocks/probe.ts": `
+import dimensions from "../dimensions.json" with { type: "json" }
+import { box } from "../helper.js"
+import { fixedFacts } from "../fixed-facts.js"
+export const frame = { ...box(), h: dimensions.measure, radius: fixedFacts.cardCorner, gap: fixedFacts.barGap }
+`,
+      "dimensions.json": '{"measure": 31}',
+      "helper.ts": 'export { box } from "./draw.js"',
+      "draw.ts": "export const box = () => ({ w: 240, radius: 7 })",
+      "fixed-facts.ts":
+        "const facts = (values) => values; export const fixedFacts = facts({ cardCorner: 12, barGap: 18 })",
+    }).sort((left, right) => left - right),
+    [7, 12, 18, 31, 240],
+  )
+})
+
+it("scans placement defaults and map outlines outside the definition folders", (what) => {
+  same(
+    what,
+    scanDefinitions({
+      "placement-rules.ts":
+        "export const rules = { edgeShare: 1 / 13.5, freeMarginShare: 0.04, iconStrokeDivisor: 12 }",
+      "map-outlines.ts": "const bleed = 8; export const clip = (x) => x + bleed",
+    }).length,
+    4,
+  )
+})
+
 for (const [name, script, value] of [
   ["constant sum in a gap", "const layout = { gap: 1 + 2 }", 3],
   ["parenthesized arithmetic in a width", "const box = { w: (2 + (1 * 2)) }", 4],

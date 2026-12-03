@@ -91,7 +91,7 @@ export function pieces(): readonly Pick<Piece, "name" | "size">[] {
   return fs()
     .readdirSync(piecesDir())
     .filter((file) => file.endsWith(".json"))
-    .map((file) => file.slice(0, -5))
+    .map((file) => file.slice(0, -".json".length))
     .sort()
     .flatMap((name) => {
       const found = piece(name, shown)
