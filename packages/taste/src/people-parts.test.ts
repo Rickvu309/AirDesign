@@ -7,6 +7,7 @@ import { kitFor } from "./parts/index.js"
 import { markShare } from "./parts/logo.js"
 import { maskShapes } from "./parts/picture-mask.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
+import { layersOf } from "./testing/layers.js"
 import { variablesOf } from "./variables.js"
 
 const photo = "a".repeat(64)
@@ -159,6 +160,18 @@ describe("the picture mask", () => {
 })
 
 describe("the picture with caption", () => {
+  it.each(looks)("sets the titled sample above its credited photo in $label", ({ theme, format }) => {
+    const layers = layersOf("picture-with-caption", theme, format)
+    const title = layers.find(({ chars }) => chars === "The CMA CGM Tosca at dusk")
+    const picture = layers.find(({ name }) => name === "Evidence picture")
+    const caption = layers.find(({ name }) => name === "Evidence caption")
+
+    expect(title).toBeDefined()
+    expect(picture).toBeDefined()
+    expect(title!.box.y + title!.box.h).toBeLessThan(picture!.box.y)
+    expect(caption?.chars).toContain("Alf van Beem, Wikimedia Commons, CC0.")
+  })
+
   for (const look of looks)
     it(`sets the caption below the picture, a little narrower than it, alone in ${look.label} with no problems`, () => {
       for (const emphasis of emphases) {

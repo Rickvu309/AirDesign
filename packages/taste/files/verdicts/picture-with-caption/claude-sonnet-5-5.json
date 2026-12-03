@@ -1,202 +1,14 @@
 {
   "block": "picture-with-caption",
-  "definition": "sha256:6c9591345265560111d1cf6577dfcedb400eb792cf2026a34ded94f7bd87d808",
-  "checklist": "sha256:51460a721f553529756bfd0f69ed8951e9ef1b7e38e66da3f4f06ae2a1fa67f7",
+  "definition": "sha256:dabc736ddcb2a1692a8489858582a3019e07bc39bb740806c9ffd1cf638deff8",
+  "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:bd8a71fa94bd9f59167867c9fa28beb08ecf321f53c1f930f08d5d94c3279dae",
-    "consulting": "sha256:886d3a584536bce61251d8f2cddc36634f25a8f8329920df77eb37383e195a47",
-    "editorial": "sha256:14d75a0ac7a544fbd1baa8ba4c00153a697eb1725fd147261e30960a9c610330",
-    "midnight": "sha256:4d652906ee7e308cd8cbb34ed171f2b3d227f9e50b065260d96a25039638f1c9",
-    "neutral": "sha256:5b12bb1f9354253f07df17e191fb49a327cb09cb97690391ead5b4983993f1da",
-    "technical": "sha256:43be51b7f635422a74b5819c1c90a44f55f26f1f17adb6f57455a75d6431ab9e"
-  },
-  "answers": {
-    "clinical": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "The photo shows a lit container ship with CMA CGM on its hull under floodlit gantry cranes at dusk, exactly what the caption describes, on a white slide."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a full sentence with subject, verb, place and date, followed by the credit."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Slate-blue caption text starts below the photo's bottom edge at about y=850, in white space, and never overlaps the picture."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "Crane lattice, hull lettering and water glints are crisp at roughly 828 px wide, with no blockiness or blur from enlargement."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "The caption ends 'Photo: Alf van Beem, Wikimedia Commons, CC0.', naming photographer, source and licence."
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "The caption wraps to exactly three lines, ending at 'Commons, CC0.'"
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "The caption is live slate text that is crisp and uniform; only the incidental CMA CGM lettering inside the photo is pixels, and it is not needed for reading."
-      }
-    },
-    "consulting": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "A floodlit container ship under gantry cranes is the subject of the sentence below it, so the picture is the evidence, not decoration, on the white consulting slide."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "The caption reads as one complete sentence naming the ship, activity, port and date before a short photo credit."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Grey caption text sits underneath the image with clear white space between the water edge near y=828 and the first text line."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "Detail such as crane trusses and the CMA CGM lettering stays sharp at the drawn width of about 828 px."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "Credit 'Photo: Alf van Beem, Wikimedia Commons, CC0.' closes the grey caption."
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "Three lines of caption, the last just 'Commons, CC0.', within the limit."
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "The grey caption is selectable-style vector text with clean edges, distinct from the photograph."
-      }
-    },
-    "editorial": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "The dusk port scene of a loaded container ship and cranes on the cream slide is what the caption talks about, not a generic backdrop."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "The caption is a full sentence, 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam', with date and credit added."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Warm grey caption lines begin below the lower edge of the photo and sit on the cream background, nothing drawn over the water."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "The ship's lights, crane lattice and water sparkles are clean at about 828 px, not stretched."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "Caption text includes the photographer, 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "The caption breaks into three lines, ending on 'Wikimedia Commons, CC0.'"
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "Caption letters are rendered as live sans text with smooth antialiasing on the cream fill."
-      }
-    },
-    "midnight": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "A lit ship at dusk on the dark navy slide matches the caption about floodlit cranes at dusk, so the picture illustrates the stated subject."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "Caption is a grammatical sentence stating ship, action, place and date, then a credit sentence."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Pale blue-grey caption text sits on the navy below the picture, entirely outside the image frame."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "The photo's crane details and hull letters are sharp at its drawn 828 px width."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "The caption names 'Alf van Beem, Wikimedia Commons, CC0' as the photo credit."
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "Three caption lines only, last reading 'Wikimedia Commons, CC0.'"
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "The caption is live light-grey text over navy, with crisp glyph edges."
-      }
-    },
-    "neutral": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "The photo of the CMA CGM ship alongside gantry cranes at dusk is directly what the grey caption describes, on a white slide."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "The first caption sentence has a subject and verb, 'The CMA CGM Tosca loads under floodlit cranes', and carries place and date."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Charcoal-grey caption begins under the photo's lower edge, with white space between and none drawn over the water."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "Water ripples and crane lights look crisp at 828 px, no softness from upscaling."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "'Photo: Alf van Beem, Wikimedia Commons, CC0.' gives the credit in the caption."
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "The caption occupies three lines and no more."
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "The caption text has sharp vector edges and a uniform grey tone, so it is live text."
-      }
-    },
-    "technical": {
-      "picture-caption-evidence": {
-        "answer": "yes",
-        "evidence": "The photograph of a floodlit container ship and cranes on the pale blue-white slide is the very scene named in the caption."
-      },
-      "picture-caption-sentence": {
-        "answer": "yes",
-        "evidence": "The caption is a complete sentence about the CMA CGM Tosca loading at dusk in Rotterdam on a stated date, with the photo credit after."
-      },
-      "picture-caption-outside": {
-        "answer": "yes",
-        "evidence": "Navy-slate caption lines sit in the space under the picture, starting around y=870 and never on the image."
-      },
-      "picture-caption-sharp": {
-        "answer": "yes",
-        "evidence": "Hull markings, lights and wave texture are clean at the 828 px drawn width."
-      },
-      "picture-caption-credit": {
-        "answer": "yes",
-        "evidence": "Caption credit 'Photo: Alf van Beem, Wikimedia Commons, CC0.' wraps across lines two and three."
-      },
-      "picture-caption-short": {
-        "answer": "yes",
-        "evidence": "Three lines, finishing with 'Beem, Wikimedia Commons, CC0.'"
-      },
-      "picture-caption-no-text-image": {
-        "answer": "yes",
-        "evidence": "Caption in a geometric sans has crisp live-text edges, not a raster of words."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:2f07c8b9b5a162414172ab44452811c975a5c0c18539616ece77a6c26070869d",
@@ -384,6 +196,455 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6c9591345265560111d1cf6577dfcedb400eb792cf2026a34ded94f7bd87d808",
+      "checklist": "sha256:51460a721f553529756bfd0f69ed8951e9ef1b7e38e66da3f4f06ae2a1fa67f7",
+      "images": {
+        "clinical": "sha256:bd8a71fa94bd9f59167867c9fa28beb08ecf321f53c1f930f08d5d94c3279dae",
+        "consulting": "sha256:886d3a584536bce61251d8f2cddc36634f25a8f8329920df77eb37383e195a47",
+        "editorial": "sha256:14d75a0ac7a544fbd1baa8ba4c00153a697eb1725fd147261e30960a9c610330",
+        "midnight": "sha256:4d652906ee7e308cd8cbb34ed171f2b3d227f9e50b065260d96a25039638f1c9",
+        "neutral": "sha256:5b12bb1f9354253f07df17e191fb49a327cb09cb97690391ead5b4983993f1da",
+        "technical": "sha256:43be51b7f635422a74b5819c1c90a44f55f26f1f17adb6f57455a75d6431ab9e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The photo shows a lit container ship with CMA CGM on its hull under floodlit gantry cranes at dusk, exactly what the caption describes, on a white slide."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a full sentence with subject, verb, place and date, followed by the credit."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Slate-blue caption text starts below the photo's bottom edge at about y=850, in white space, and never overlaps the picture."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "Crane lattice, hull lettering and water glints are crisp at roughly 828 px wide, with no blockiness or blur from enlargement."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The caption ends 'Photo: Alf van Beem, Wikimedia Commons, CC0.', naming photographer, source and licence."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The caption wraps to exactly three lines, ending at 'Commons, CC0.'"
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The caption is live slate text that is crisp and uniform; only the incidental CMA CGM lettering inside the photo is pixels, and it is not needed for reading."
+          }
+        },
+        "consulting": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "A floodlit container ship under gantry cranes is the subject of the sentence below it, so the picture is the evidence, not decoration, on the white consulting slide."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption reads as one complete sentence naming the ship, activity, port and date before a short photo credit."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Grey caption text sits underneath the image with clear white space between the water edge near y=828 and the first text line."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "Detail such as crane trusses and the CMA CGM lettering stays sharp at the drawn width of about 828 px."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "Credit 'Photo: Alf van Beem, Wikimedia Commons, CC0.' closes the grey caption."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "Three lines of caption, the last just 'Commons, CC0.', within the limit."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The grey caption is selectable-style vector text with clean edges, distinct from the photograph."
+          }
+        },
+        "editorial": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The dusk port scene of a loaded container ship and cranes on the cream slide is what the caption talks about, not a generic backdrop."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption is a full sentence, 'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam', with date and credit added."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Warm grey caption lines begin below the lower edge of the photo and sit on the cream background, nothing drawn over the water."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The ship's lights, crane lattice and water sparkles are clean at about 828 px, not stretched."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "Caption text includes the photographer, 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The caption breaks into three lines, ending on 'Wikimedia Commons, CC0.'"
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "Caption letters are rendered as live sans text with smooth antialiasing on the cream fill."
+          }
+        },
+        "midnight": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "A lit ship at dusk on the dark navy slide matches the caption about floodlit cranes at dusk, so the picture illustrates the stated subject."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "Caption is a grammatical sentence stating ship, action, place and date, then a credit sentence."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Pale blue-grey caption text sits on the navy below the picture, entirely outside the image frame."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The photo's crane details and hull letters are sharp at its drawn 828 px width."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The caption names 'Alf van Beem, Wikimedia Commons, CC0' as the photo credit."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "Three caption lines only, last reading 'Wikimedia Commons, CC0.'"
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The caption is live light-grey text over navy, with crisp glyph edges."
+          }
+        },
+        "neutral": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The photo of the CMA CGM ship alongside gantry cranes at dusk is directly what the grey caption describes, on a white slide."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The first caption sentence has a subject and verb, 'The CMA CGM Tosca loads under floodlit cranes', and carries place and date."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Charcoal-grey caption begins under the photo's lower edge, with white space between and none drawn over the water."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "Water ripples and crane lights look crisp at 828 px, no softness from upscaling."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "'Photo: Alf van Beem, Wikimedia Commons, CC0.' gives the credit in the caption."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The caption occupies three lines and no more."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The caption text has sharp vector edges and a uniform grey tone, so it is live text."
+          }
+        },
+        "technical": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The photograph of a floodlit container ship and cranes on the pale blue-white slide is the very scene named in the caption."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption is a complete sentence about the CMA CGM Tosca loading at dusk in Rotterdam on a stated date, with the photo credit after."
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "Navy-slate caption lines sit in the space under the picture, starting around y=870 and never on the image."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "Hull markings, lights and wave texture are clean at the 828 px drawn width."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "Caption credit 'Photo: Alf van Beem, Wikimedia Commons, CC0.' wraps across lines two and three."
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "Three lines, finishing with 'Beem, Wikimedia Commons, CC0.'"
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "Caption in a geometric sans has crisp live-text edges, not a raster of words."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-evidence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-sentence",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-outside",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-sharp",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-credit",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "picture-caption-no-text-image",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
