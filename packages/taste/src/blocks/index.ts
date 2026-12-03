@@ -96,7 +96,7 @@ export function blockGuide(name: string) {
       "",
       ...properties,
       ...variants,
-      ...guideVariantMinimums(definition),
+      ...guideVariantMinimums(definition, (theme, variables) => kitFor(definition, { theme, variables })),
     ].join("\n"),
   }
 }
