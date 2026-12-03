@@ -183,7 +183,6 @@ export function AiraPlan({
         <p className="truncate text-muted-foreground">{airaCopy.planBrief(run.brief.audience, run.brief.style)}</p>
       </header>
       <PlanRows {...rows} rows={run.rows.slice(0, planLimit)} start={1} entering={entering} />
-      {expanded && <PlanRows {...rows} rows={run.rows.slice(planLimit)} start={planLimit + 1} entering={false} />}
       {run.rows.length <= planLimit ? null : (
         <Button
           type="button"
@@ -200,6 +199,7 @@ export function AiraPlan({
           <EditorIcon name={expanded ? "chevu" : "chev"} size={12} />
         </Button>
       )}
+      {expanded && <PlanRows {...rows} rows={run.rows.slice(planLimit)} start={planLimit + 1} entering={false} />}
     </section>
   )
 }
