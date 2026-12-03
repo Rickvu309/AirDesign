@@ -1,19 +1,34 @@
 import type { Doom, Node, Write } from "./doom.js"
 import { descendantsOf, parentOf, propOf } from "./doom-walk.js"
-import type { NodeId } from "./ids.js"
+import type { NodeId, Rev } from "./ids.js"
 import { readWriteKey } from "./read-write.js"
 
-export function changedBlockLayers(now: Doom, roots: Iterable<NodeId>, changed: (id: NodeId) => boolean) {
+export function linkedInserts(writes: readonly Write[]): ReadonlySet<NodeId> {
+  const created = new Set(writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
+  const roots = new Set<NodeId>()
+  for (const { node, prop, value } of writes) {
+    if (prop !== "origin" || !created.has(node)) continue
+    if (value === null) roots.delete(node)
+    else roots.add(node)
+  }
+  return roots
+}
+
+export function changedBlockLayers(now: Doom, roots: ReadonlySet<NodeId>, since: Rev, owned: ReadonlySet<Rev>) {
   const members = new Set<NodeId>()
   const kept = new Set<NodeId>()
   for (const root of roots) {
-    const node = now.nodes.get(root)
-    if (parentOf(node) == null || propOf(node, "origin") === undefined) continue
+    if (parentOf(now.nodes.get(root)) == null) continue
     const tree = [root, ...descendantsOf(now, root).map(({ id }) => id)]
     for (const id of tree) {
       members.add(id)
-      if (!changed(id)) continue
-      for (const child of descendantsOf(now, id)) kept.add(child.id)
+      const peerWrites = [...(now.revs.get(id) ?? [])].filter(([, at]) => at > since && !owned.has(at))
+      if (peerWrites.length === 0) continue
+      const onlyDetached =
+        roots.has(id) &&
+        peerWrites.every(([key]) => key === "origin") &&
+        propOf(now.nodes.get(id), "origin") === undefined
+      if (!onlyDetached) for (const child of descendantsOf(now, id)) kept.add(child.id)
       for (let at: NodeId | undefined = id; at !== undefined; at = parentOf(now.nodes.get(at))?.id) {
         kept.add(at)
         if (at === root) break

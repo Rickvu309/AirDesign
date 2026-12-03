@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
+import { starts } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
 import { dumpTopics } from "./spec-dump.js"
@@ -18,6 +19,14 @@ const [deck, row, slide, block, group, cell, sibling] = [
 ] as const
 const at = (id: doom.NodeId) => ({ id, at: doom.orderKeyBetween(null, null) })
 const measure = doom.measureWith({})
+const text = (chars: string): doom.Text => ({
+  chars,
+  spans: [],
+  paras: [{}],
+  style: "body",
+  resize: "height",
+  alignV: "top",
+})
 
 function land(fold: doom.Doom, edit: doom.Edit) {
   const next = doom.applyEdit(fold, { ...edit, rev: doom.rev(fold.rev + 1) })
@@ -25,7 +34,7 @@ function land(fold: doom.Doom, edit: doom.Edit) {
   return next
 }
 
-it("replays both landing orders of an inserted calendar's undo and a second tab's cell edit", async () => {
+it("replays both landing orders of a calendar undo and the second tab's text edit and detach", async () => {
   assertJar(jarPath())
   const spec = topics(fileURLToPath(new URL("..", import.meta.url))).find(
     (topic: { name: string }) => topic.name === "block-undo",
@@ -61,12 +70,14 @@ it("replays both landing orders of an inserted calendar's undo and a second tab'
       { node: group, prop: "parent", value: at(block) },
       { node: cell, prop: "type", value: "shape" },
       { node: cell, prop: "parent", value: at(group) },
+      { node: cell, prop: "text", value: text("Before") },
       { node: sibling, prop: "type", value: "shape" },
       { node: sibling, prop: "parent", value: at(group) },
     ],
   }
   const inserted = land(before, step)
   const by = { author, once: "undo", measure, owned: new Set<doom.Rev>() }
+  const run = [{ ...step, replaced: doom.replacedBy(before, step) }]
   const undo = doom.undo(inserted, { step, before }, by)
   if (doom.isRefusal(undo)) throw new Error(JSON.stringify(undo))
   const compact = undo.edit
@@ -92,23 +103,38 @@ it("replays both landing orders of an inserted calendar's undo and a second tab'
           once: "cell-edit",
           author: writer,
           rev,
-          writes: [{ node: cell, prop: "name", value: "Tab B" }],
+          writes: [{ node: cell, prop: "text", value: text("Peer edit"), base: step.rev }],
         })
         if (next.edit === "refused") expect(landed).toMatchObject({ refused: "missing", node: cell })
         else {
           if (doom.isRefusal(landed)) throw new Error(JSON.stringify(landed))
           saved = landed
         }
+      } else if (edge.action === "RenameCell") {
+        const renamed = doom.land(fold, [{ node: cell, prop: "name", value: "Tab B" }], {
+          author: writer,
+          once: "rename-cell",
+          measure,
+          starts,
+        })
+        if (doom.isRefusal(renamed)) throw new Error(JSON.stringify(renamed))
+        saved = renamed.after
       } else if (edge.action === "UndoLayers") {
         const rebuilt = doom.undo(fold, { step, before }, by)
         if (doom.isRefusal(rebuilt)) throw new Error(JSON.stringify(rebuilt))
         expect(rebuilt.edit.writes).toMatchObject([{ node: sibling, prop: "parent", value: null }])
+        const runUndo = doom.undo(fold, { run }, by)
+        if (doom.isRefusal(runUndo)) throw new Error(JSON.stringify(runUndo))
+        expect(runUndo.edit.writes).toEqual(rebuilt.edit.writes)
         saved = land(fold, rebuilt.edit)
       } else throw new Error(edge.action)
 
-      expect(saved.nodes.has(block), edge.action).toBe(next.root)
+      expect(doom.onDeck(saved.nodes, block), edge.action).toBe(next.root)
       expect(doom.onDeck(saved.nodes, cell), edge.action).toBe(next.cell)
-      expect(doom.propOf(saved.nodes.get(cell), "name") === "Tab B", edge.action).toBe(next.changed)
+      expect(doom.propOf(saved.nodes.get(cell), "text")?.chars === "Peer edit", edge.action).toBe(next.changed)
+      expect(doom.propOf(saved.nodes.get(cell), "name") === "Tab B", edge.action).toBe(next.detached)
+      if (next.root)
+        expect(doom.propOf(saved.nodes.get(block), "origin") === undefined, edge.action).toBe(next.detached)
       const untouched = saved.nodes.get(sibling)
       expect(untouched === undefined ? "absent" : doom.parentOf(untouched) === null ? "removed" : "live").toBe(
         next.sibling,
@@ -122,5 +148,5 @@ it("replays both landing orders of an inserted calendar's undo and a second tab'
   }
   replay(start[0], inserted)
   expect(seen.size).toBe(graph.edges.length)
-  expect(seen.size).toBeGreaterThanOrEqual(5)
+  expect(seen.size).toBeGreaterThanOrEqual(10)
 }, 30_000)

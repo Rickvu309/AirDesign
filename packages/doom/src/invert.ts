@@ -2,7 +2,7 @@ import type { NodeId, Rev } from "./ids.js"
 import { type PropName, type WriteKey } from "./props.js"
 import type { Landed, Doom, Write } from "./doom.js"
 import { propOf } from "./doom-walk.js"
-import { changedBlockLayers, keepInsertedRoots, restoreInsertedBlock } from "./inserted-roots.js"
+import { changedBlockLayers, keepInsertedRoots, linkedInserts, restoreInsertedBlock } from "./inserted-roots.js"
 import { lineEndsBack } from "./line-ends-back.js"
 import { onStandingLayers } from "./standing-layers.js"
 import { type Theme as ThemeValue, type ThemeKey, themeKeys, themeValueAt } from "./theme.js"
@@ -32,10 +32,8 @@ function depthIn(doom: Doom, node: NodeId): number {
 }
 
 export function invert(before: Doom, after: Doom, edit: Landed, owned: ReadonlySet<Rev> = new Set()): readonly Write[] {
-  const inserted = edit.writes.flatMap(({ node, prop }) => (prop === "type" && !before.nodes.has(node) ? [node] : []))
-  const { kept } = changedBlockLayers(after, inserted, (node) =>
-    [...(after.revs.get(node)?.values() ?? [])].some((at) => at > edit.rev && !owned.has(at)),
-  )
+  const roots = new Set([...linkedInserts(edit.writes)].filter((node) => !before.nodes.has(node)))
+  const { kept } = changedBlockLayers(after, roots, edit.rev, owned)
   const writes: Write[] = []
   for (const { node, key } of keysOf(edit)) {
     const writer = after.revs.get(node)?.get(key)

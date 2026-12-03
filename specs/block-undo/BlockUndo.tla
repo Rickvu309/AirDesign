@@ -1,11 +1,11 @@
 ---- MODULE BlockUndo ----
-VARIABLES root, cell, sibling, changed, undo, edit, notice
+VARIABLES root, cell, sibling, changed, detached, undo, edit, notice
 
-vars == <<root, cell, sibling, changed, undo, edit, notice>>
+vars == <<root, cell, sibling, changed, detached, undo, edit, notice>>
 
 Init ==
   /\ root = TRUE /\ cell = TRUE /\ sibling = "live" /\ changed = FALSE
-  /\ undo = "pending" /\ edit = "pending" /\ notice = FALSE
+  /\ detached = FALSE /\ undo = "pending" /\ edit = "pending" /\ notice = FALSE
 
 SyncUndo ==
   /\ undo = "pending"
@@ -13,21 +13,26 @@ SyncUndo ==
        THEN /\ undo' = "stale"
             /\ UNCHANGED <<root, cell, sibling>>
        ELSE /\ undo' = "discarded" /\ root' = FALSE /\ cell' = FALSE /\ sibling' = "absent"
-  /\ UNCHANGED <<changed, edit, notice>>
+  /\ UNCHANGED <<changed, detached, edit, notice>>
 
 SyncCell ==
   /\ edit = "pending"
   /\ IF cell
        THEN /\ edit' = "saved" /\ changed' = TRUE /\ UNCHANGED notice
        ELSE /\ edit' = "refused" /\ notice' = TRUE /\ UNCHANGED changed
-  /\ UNCHANGED <<root, cell, sibling, undo>>
+  /\ UNCHANGED <<root, cell, sibling, detached, undo>>
+
+RenameCell ==
+  /\ edit = "saved" /\ ~detached
+  /\ detached' = TRUE
+  /\ UNCHANGED <<root, cell, sibling, changed, undo, edit, notice>>
 
 UndoLayers ==
-  /\ undo = "stale"
+  /\ undo = "stale" \/ (undo = "pending" /\ changed)
   /\ undo' = "per-layer" /\ sibling' = "removed"
-  /\ UNCHANGED <<root, cell, changed, edit, notice>>
+  /\ UNCHANGED <<root, cell, changed, detached, edit, notice>>
 
-Next == SyncUndo \/ SyncCell \/ UndoLayers
+Next == SyncUndo \/ SyncCell \/ RenameCell \/ UndoLayers
 Spec == Init /\ [][Next]_vars
 
 NoOrphans == (cell \/ sibling = "live") => root

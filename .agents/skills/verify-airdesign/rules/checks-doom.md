@@ -64,9 +64,9 @@ Sync: `specs/doom-runs/covers.json`.
 
 ## Block undo
 
-Tab A prepares a compact undo of an untouched calendar. Tab B queues an edit to a cell. If the undo lands first, it removes the whole tree in one revision. A later cell edit is refused, and the editor shows a save notice. If the cell edit lands first, the compact undo is stale. Undo rebuilt on that revision removes untouched layers and keeps the edited cell and its ancestors on the slide.
+Tab A queues a compact undo of a calendar insert. Tab B edits a cell and can rename it, detaching the calendar. If undo lands first, the cell edit is refused with a notice. If the edit lands first, compact undo is stale. Per-layer undo reads the original insert and keeps the edited cell and its ancestors after detach.
 
-`NoOrphans`, `EditRemains`, `RefusalIsVisible` and `UndoRemovesUntouchedLayers` hold in six states. Run `pnpm check:specs block-undo`. The `tests/block-undo-replay.test.ts` replay drives all five edges through Doom with one edited cell and one untouched sibling under the same frame. PostgreSQL ordering and ownership are covered by `apps/api/src/doom-deck-discard.test.ts`. Device retry and redo are covered by `packages/live/src/doom-undo-steps.test.ts`. The model represents a save notice as a flag. The browser journey checks the visible notice.
+`NoOrphans`, `EditRemains`, `RefusalIsVisible` and `UndoRemovesUntouchedLayers` hold in nine states. Run `pnpm check:specs block-undo` and `tests/block-undo-replay.test.ts`. The replay checks both step and run undo. `apps/api/src/doom-deck-discard.test.ts` checks ordering, ownership and refusal after detach. `packages/live/src/doom-undo-steps.test.ts` checks device retry and redo. The model represents a notice as a flag.
 
 Sync: `specs/block-undo/covers.json`.
 

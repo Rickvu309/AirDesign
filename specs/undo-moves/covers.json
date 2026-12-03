@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/invert.ts",
       "names": ["invert"],
-      "digest": "1ffa1200ee9d",
-      "blob": "21c78df77f43dd1853e10da854460d13b52fc153"
+      "digest": "b4906c073f16",
+      "blob": "ed4d6edcecd2af2947009be61109b3273a70cc16"
     },
     {
       "file": "packages/doom/src/standing-layers.ts",

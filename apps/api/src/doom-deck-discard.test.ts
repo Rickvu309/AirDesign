@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { doomRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { starts } from "@airdesign/doom/testing"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -63,9 +64,9 @@ async function made(cookie = owner.cookie) {
 }
 
 const at = (id: doom.NodeId) => ({ id, at: doom.orderKeyBetween(null, null) })
-const edit = (writes: readonly doom.Write[]) => ({
+const edit = (writes: readonly doom.Write[], id = "tab") => ({
   once: randomUUID(),
-  author: { kind: "person", id: "tab" },
+  author: { kind: "person", id } satisfies doom.Author,
   writes,
 })
 const send = (deck: string, writes: readonly doom.Write[], cookie = owner.cookie) =>
@@ -82,6 +83,12 @@ const calendar: readonly doom.Write[] = [
 ]
 const discard: doom.Write = { node: block, prop: "parent", value: null, base: doom.rev(2), blockUndo: "discard" }
 const renameCell: doom.Write = { node: cell, prop: "name", value: "Tab B" }
+
+async function opened(deck: string) {
+  const read = doomRoutes.open.result((await post("open", { deck }, owner.cookie)).json)
+  if (!read.ok) throw new Error(JSON.stringify(read))
+  return read.fold
+}
 
 it("limits discard undo to untouched inserted rows in the caller's deck", async () => {
   const deck = await made()
@@ -146,4 +153,78 @@ it.each(["undo", "cell edit"] as const)("rechecks a calendar after the %s wins t
           { id: cell, name: "Tab B", parent: block, stored_parent: block },
         ],
   )
+})
+
+it("saves a per-layer undo after a second tab edits and detaches the inserted block", async () => {
+  const deck = await made()
+  const before = await opened(deck)
+  const sibling = doom.nodeId("calendar:3")
+  const text = (chars: string): doom.Text => ({
+    chars,
+    spans: [],
+    paras: [{}],
+    style: "body",
+    resize: "height",
+    alignV: "top",
+  })
+  const insert = edit(
+    [
+      ...calendar,
+      { node: cell, prop: "text", value: text("Before") },
+      { node: sibling, prop: "type", value: "shape" },
+      { node: sibling, prop: "parent", value: { id: block, at: doom.orderKeyBetween(at(block).at, null) } },
+    ],
+    "tab-a",
+  )
+  expect((await post("edit", { deck, edit: insert }, owner.cookie)).json).toMatchObject({ ok: true, rev: 2 })
+  const measure = doom.measureWith({})
+  const inserted = await opened(deck)
+  const peer = doom.land(inserted, [{ node: cell, prop: "text", value: text("Peer edit") }, renameCell], {
+    author: { kind: "person", id: "tab-b" },
+    once: randomUUID(),
+    measure,
+    starts,
+  })
+  if (doom.isRefusal(peer)) throw new Error(JSON.stringify(peer))
+  expect((await post("edit", { deck, edit: doom.onTop(inserted, peer.edit) }, owner.cookie)).json).toMatchObject({
+    ok: true,
+    rev: 3,
+  })
+  const detached = await opened(deck)
+  expect(doom.propOf(detached.nodes.get(block), "origin")).toBeUndefined()
+  expect((await send(deck, [discard])).json).toMatchObject({ ok: false, refusal: "edit", refused: "stale" })
+
+  await stack.admin.query("begin")
+  try {
+    const attempted = edit([discard], "tab-a")
+    await stack.admin.query("update deck.doom set rev = 4 where id = $1", [deck])
+    await stack.admin.query("insert into deck.doom_edit (deck, rev, once, edit) values ($1, 4, $2, $3)", [
+      deck,
+      attempted.once,
+      attempted,
+    ])
+    await stack.admin.query("set local role deck")
+    await expect(
+      stack.admin.query("select deck.discard_undo_rows($1, $2, 4, 3)", [deck, owner.email]),
+    ).rejects.toMatchObject({ code: "23514" })
+  } finally {
+    await stack.admin.query("rollback")
+  }
+
+  const logged = doomRoutes.since.result((await post("since", { deck, rev: before.rev }, owner.cookie)).json)
+  if (!logged.ok) throw new Error(JSON.stringify(logged))
+  const step = doom.readLanded(logged.edits[0], before)
+  if (doom.isRefusal(step)) throw new Error(JSON.stringify(step))
+  const undone = doom.undo(
+    detached,
+    { step, before },
+    { author: insert.author, once: randomUUID(), measure, owned: new Set() },
+  )
+  if (doom.isRefusal(undone)) throw new Error(JSON.stringify(undone))
+  expect((await post("edit", { deck, edit: undone.edit }, owner.cookie)).json).toMatchObject({ ok: true, rev: 4 })
+  const saved = await opened(deck)
+  expect(doom.onDeck(saved.nodes, cell)).toBe(true)
+  expect(saved.nodes.get(cell)).toMatchObject({ name: "Tab B", text: { chars: "Peer edit" } })
+  expect(saved.nodes.get(sibling)).toMatchObject({ parent: null })
+  expect(doom.propOf(saved.nodes.get(block), "origin")).toBeUndefined()
 })
