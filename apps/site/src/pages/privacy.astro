@@ -22,7 +22,8 @@ import LegalPage from "../legal/legal-page.astro";
     <li>Feedback reports from you or your agent. We and Linear receive the report text, your email, the deck ID and page if provided, the app version, and whether you or your agent sent it.</li>
     <li>The ordinary technical data a host logs to deliver a page, such as an IP address and a time.</li>
   </ul>
-  <p>We use PostHog to count page loads and see which sites referred visitors. Each page view sends the page and referrer addresses without query strings or fragments, the page title, browser and operating system, screen and window size, language, time zone, and temporary IDs. PostHog sets no cookies and records no sessions for these page views. It does not store your IP address or use it to look up your location. If the editor or our server hits an error, PostHog receives a crash report with the error type and where in our code it happened. A report from the editor also carries the opaque ID. A crash report never includes the error message, deck content, or your email address.</p>
+  <p>We use PostHog to count page loads and see which sites referred visitors. Each page view sends the page and referrer addresses without query strings or fragments, the page title, browser and operating system, screen and window size, language, time zone, and temporary IDs. PostHog sets no cookies and records no sessions for these page views. It does not store your IP address or use it to look up your location. If the editor or our server hits an error, PostHog receives a crash report with the error type and where in our code it happened. A report from the editor also carries the opaque ID. A PostHog crash report never includes the error message, deck content, or your email address.</p>
+  <p>We use Sentry to find and fix errors in the editor and on our server. When something fails, Sentry receives the error message, the stack trace, and the page or request where it happened. It also receives performance traces and our logs. For a sample of editor sessions, and for every session with an error, Sentry records a replay of the page with all text and media masked. Sentry receives your IP address and your browser and device details. An error message or a request can include your email address or deck content.</p>
   <p>We use Intercom so you can ask us a question in the app or on the site. Intercom receives the messages you send and our replies, the page address, your browser and device details, and your IP address. If you are signed in, it also receives the opaque ID, your email address, and your name if you set one. Intercom sets cookies in the app and on the site to remember your conversation and your device. When you sign out of the app, we clear them.</p>
   <p>We do not ask for a card. We do not take payment at launch.</p>
   <p>
@@ -52,7 +53,7 @@ import LegalPage from "../legal/legal-page.astro";
         </tr>
         <tr>
           <td>Keep the service up, stop abuse, and fix a break</td>
-          <td>Email, account events, host logs, crash reports, the opaque ID</td>
+          <td>Email, account events, host logs, crash reports, the opaque ID, and error reports, traces, logs, and replays in Sentry</td>
           <td>Legitimate interest in running a service that is not abused</td>
         </tr>
         <tr>
@@ -109,6 +110,10 @@ import LegalPage from "../legal/legal-page.astro";
         <tr>
           <td>Intercom</td>
           <td>Customer messaging. Intercom receives the messages you send us and our replies; for people who are signed in, the opaque ID, email address, and name; and the page address, browser and device details, and IP address. Intercom sets cookies in the app and on the site.</td>
+        </tr>
+        <tr>
+          <td>Sentry</td>
+          <td>Error monitoring for the editor and our server. Sentry receives error messages and stack traces, performance traces, and logs. For a sample of editor sessions, and for every session with an error, it receives a replay of the page with text and media masked. It also receives your IP address, your browser and device details, and your email address or deck content when an error or request carries them.</td>
         </tr>
         <tr>
           <td>Resend</td>
