@@ -117,6 +117,20 @@ export function restampTempRoot({
   return path.dirname(storePath)
 }
 
+export function installScratch(scratch, storePath, execute = run) {
+  const install = [
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts",
+    ...(storePath === undefined ? [] : ["--store-dir", storePath]),
+  ]
+  try {
+    execute("pnpm", ["install", "--frozen-lockfile", "--offline", ...install.slice(2)], scratch)
+  } catch {
+    execute("pnpm", install, scratch)
+  }
+}
+
 export function formatOf(formats, name) {
   const format = formats.find((format) => format.name === name)
   if (format === undefined) throw new Error(`Unknown slide format ${name}`)
@@ -298,10 +312,11 @@ export async function restamp(judgedAt) {
     queue(byCode, { ...each, judged, code, original })
   }
   const stale = [...missing]
+  const storePath = packageStorePath()
   const provePaint = paintedProofs(repo, run)
   const compared = new Map()
   const anchored = new Set()
-  const temporary = mkdtempSync(path.join(restampTempRoot(), "judge-restamp-"))
+  const temporary = mkdtempSync(path.join(restampTempRoot({ storePath }), "judge-restamp-"))
   const scratch = path.join(temporary, "checkout")
   let builtCode
   let installed
@@ -320,7 +335,7 @@ export async function restamp(judgedAt) {
         else git(["checkout", "--detach", "--force", code], scratch)
         const lockfile = git(["rev-parse", `${code}:pnpm-lock.yaml`]).trim()
         if (lockfile !== installed) {
-          run("pnpm", ["install", "--frozen-lockfile", "--offline", "--ignore-scripts"], scratch)
+          installScratch(scratch, storePath)
           installed = lockfile
         }
         for (const built of ["doom", "taste"])
