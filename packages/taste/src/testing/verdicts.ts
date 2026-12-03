@@ -119,6 +119,12 @@ export function auditSheet(sheet: Sheet, filed: readonly Filed[]) {
         if (counts.yes === 0 && counts["n/a"] === 2) reasons.add("two-na")
       }
       const vendors = vendorsOf(valid.map(({ verdict }) => verdict))
+      const anthropicModels = (list: readonly Verdict[]) =>
+        list.every(({ judge }) => judge.vendor === "anthropic") ? new Set(list.map(({ judge }) => judge.model)).size : 0
+      const provisional =
+        !agrees &&
+        ((yes.length === valid.length && anthropicModels(yes) >= 2) ||
+          (na.length === valid.length && anthropicModels(na) >= 2))
       return {
         style,
         rule: rule.id,
@@ -128,6 +134,7 @@ export function auditSheet(sheet: Sheet, filed: readonly Filed[]) {
         valid,
         vendors,
         agrees,
+        provisional,
         yes,
         no,
         reasons: [...reasons],
