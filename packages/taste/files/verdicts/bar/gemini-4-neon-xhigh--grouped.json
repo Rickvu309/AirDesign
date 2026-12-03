@@ -1,0 +1,845 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
+  "checklist": "sha256:44d885ef2ad6a38fb7e7eee0617bee61f71a40ad2eb1f2366270e067c37ee5d9",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-03",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the white clinical slide, the four US states rank strictly descending by the dark-navy Rape arrest bar from Nevada (46.0) to California (40.6), Florida (31.9), and North Carolina (16.1)."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight clinical bars in dark navy (#00386e) and sky blue (#80afdc) are flat 2D horizontal rectangles with crisp vertical right ends and no drop shadows, bevels, or 3D perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark navy (#00386e) singles out the four Rape bars against lighter sky-blue (#80afdc) Murder bars, highlighting the higher-rate series central to the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each state cluster in the clinical layout pairs its Rape and Murder bars 10 px apart directly adjacent to one another so within-state rate differences can be read side by side."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Every gap between adjacent state clusters measures 44 px, clearly wider than the 38 px height of a single clinical bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Not a stacked chart: the clinical slide renders two separate side-by-side bars per state for Rape and Murder with no segmented part-to-whole bars or row totals."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars exist in this clinical grouped chart; every Rape and Murder bar begins independently from the vertical baseline at x=285."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The clinical chart plots unnormalized arrest rates per 100,000 residents (9.0 to 46.0) as grouped bars of varying lengths rather than 100% stacked bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values (46.0, 12.2, 40.6, 9.0, 31.9, 15.4, 16.1, 13.0) sit outside to the right of their horizontal clinical bar ends with a clean 9-11 px gap; no negative values appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns appear on the clinical slide; all eight marks are horizontal bars extending rightward from a vertical axis."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance bars, pins, or delta marks appear on the clinical slide, which presents absolute 1973 arrest rates per 100,000 residents."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The clinical exhibit is a horizontal grouped bar chart with no line paths or plotted line data points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All eight arrest rates shown on the clinical slide range from 9.0 to 46.0 and are positive, so no negative values are present to check formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This clinical slide is an ONS-style statistical exhibit rather than an IBCS chart, and no long numbers exceed three digits (all displayed rates are small 2-3 digit figures from 9.0 to 46.0)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate value labels (#212b32) sit directly on the white (#ffffff) clinical background at 14.42:1 contrast, well above WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names sit centered beside each two-bar cluster, Rape and Murder appear inline on Nevada's top and bottom bars, and each rate sits immediately right of its bar end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Direct labels use Rape, Murder, and full state names (Nevada, California, Florida, North Carolina), matching the plain wording in the clinical headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every state name, inline series label (Rape, Murder), and numeric rate on the clinical slide is oriented strictly horizontally with zero rotation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears on the clinical slide; Nevada, California, Florida, and North Carolina are all short one- or two-word names that fit cleanly on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Nevada, California, Florida, and North Carolina are right-aligned along an identical right edge (x=265), 20 px left of the clinical vertical axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate category labels (#4c6272) reach 6.37:1 and dark slate Rape/Murder labels (#212b32) reach 14.42:1 on the #ffffff clinical background, both exceeding 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark-slate title sits cleanly at top left of the clinical slide: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The clinical headline directly states the visible takeaway—rape rates outstrip murder rates in Nevada (46.0 vs 12.2), California (40.6 vs 9.0), Florida (31.9 vs 15.4), and North Carolina (16.1 vs 13.0)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The clinical headline 'Rape arrest rates exceeded murder arrest rates in all four states' contains exactly 10 words, well within the 15-word ONS cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The clinical title opens directly with 'Rape arrest rates exceeded murder arrest rates', placing the core comparison ahead of the geographic qualifier 'in all four states'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The clinical subtitle 'Murder and rape arrests in four US states, 1973, per 100,000 residents' states the measure and rate unit, geographic scope, and year."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The clinical slide is a general-audience ONS-style public crime chart rather than an IBCS financial exhibit, with no corporate reporting unit or budget/actual scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the #ffffff clinical canvas, the #212b32 title achieves 14.42:1 and the #4c6272 subtitle achieves 6.37:1, both clearing WCAG AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The clinical footer names the specific dataset and scope: 'Source: R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source attribution sits directly beneath the bottom of the clinical chart axis (30 px below the vertical rule)."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The clinical source line starts flush left at x=120, aligned vertically with the left edge of the title and subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The clinical source line in slate #4c6272 on #ffffff provides 6.37:1 contrast, safely exceeding the 4.5:1 threshold for normal text."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "In the consulting style, state clusters descend monotonically by their cobalt Rape arrest bar: Nevada 46.0, California 40.6, Florida 31.9, then North Carolina 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Each of the eight royal-cobalt (#143199) and periwinkle (#91a8ff) horizontal bars is completely flat with sharp rectangular ends and zero shadow or perspective distortion."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Saturated royal cobalt (#143199) emphasizes every Rape bar over soft periwinkle (#91a8ff) Murder bars, visually reinforcing the headline's focus on higher rape arrest rates."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Inside every consulting cluster, the cobalt Rape bar sits directly above the periwinkle Murder bar separated by 10 px for immediate pair comparison."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Adjacent consulting state clusters are separated by 44 px gaps, wider than the 37 px height of each individual bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "The consulting image displays paired grouped bars rather than part-to-whole stacked bars, and no combined row total is represented."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "There are no stacked bar segments in the consulting layout; all eight bars anchor separately against the shared vertical zero line."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The consulting slide presents absolute rates per 100,000 residents on a linear scale rather than 100% normalized stacks."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Every positive rate in the consulting chart (from 9.0 to 46.0) sits outside to the right of its bar end (9-11 px clearance); no negative bars exist."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "This consulting exhibit uses horizontal bars exclusively, with no vertical columns present."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance markers or period-over-period delta bars appear in the consulting chart, only raw 1973 arrest rates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Because the consulting chart is a grouped horizontal bar exhibit, no trend lines or line-point labels exist."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Only positive arrest rates (46.0, 12.2, 40.6, 9.0, 31.9, 15.4, 16.1, 13.0) appear on the consulting slide; negative values are absent."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The consulting slide uses an ONS-style statistical layout rather than IBCS, and all eight rates are already concise 2-3 digit numbers (9.0 to 46.0) with no long numbers to scale."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy-black value numerals (#051c2c) against the white (#ffffff) consulting slide deliver 17.37:1 contrast, far exceeding 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each consulting state label aligns centrally to its two-bar cluster, Rape and Murder label the top Nevada pair inline, and every subsequent number sits directly beside its bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The consulting chart labels Rape, Murder, and full state names in everyday English that matches the title and subtitle verbatim."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All consulting state names, series labels, and rate values read strictly left-to-right on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four consulting category names (Nevada, California, Florida, North Carolina) are brief and fit comfortably on one line, so no long category name exists to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four state labels in the consulting view terminate at the exact same right boundary (x=265), 20 px before the vertical axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral gray state labels (#656565, 5.83:1) and deep navy Rape/Murder labels (#051c2c, 17.37:1) on white #ffffff both clear WCAG AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A wide, bold consulting-style headline sits prominently above the chart: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The consulting headline articulates the exact visual conclusion shown across all four cobalt-vs-periwinkle clusters."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "At 10 words, the consulting headline stays comfortably under the 15-word ONS maximum."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information ('Rape arrest rates exceeded murder arrest rates') leads the consulting title before the closing phrase 'in all four states'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Directly under the title, the consulting subtitle specifies the measure and unit ('Murder and rape arrests ... per 100,000 residents'), coverage ('four US states'), and period ('1973')."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Despite the consulting typography, the exhibit is a general-audience statistical crime chart rather than an IBCS financial statement with a reporting entity or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The #051c2c consulting headline (17.37:1) and #656565 subtitle (5.83:1) against white #ffffff both exceed the 4.5:1 WCAG AA requirement."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The consulting footer cites the exact dataset and time-scoped series: 'Source: R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source note appears immediately below the consulting chart region (30 px beneath the lower end of the axis rule)."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The consulting source line is left-aligned at x=120, matching the left margin of the headline and subtitle above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Medium gray #656565 source text on the #ffffff consulting background achieves 5.83:1 contrast, above the 4.5:1 WCAG AA floor."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the warm-paper editorial slide, states run cleanly from highest to lowest espresso Rape rate: Nevada (46.0), California (40.6), Florida (31.9), North Carolina (16.1)."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight espresso (#642e17) and dusty-tan (#d0a18c) horizontal bars are crisp, flat 2D fills with visible vertical ends and no shadows or perspective cues."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Deep espresso brown (#642e17) draws focus to the Rape bars against muted dusty-tan (#d0a18c) Murder bars, aligning with the headline's focal comparison."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each state in the editorial chart groups its espresso Rape bar and dusty-tan Murder bar 10 px apart inside the same cluster for direct comparison."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Between adjacent editorial state clusters the gaps measure 43-44 px, visibly wider than a single 37-38 px bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No part-to-whole stacked bars or row sums exist on the editorial slide, which pairs separate Rape and Murder bars per state."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "Because the editorial slide uses grouped horizontal bars rather than stacks, there is no stacked component edge to position."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The editorial slide shows unscaled rate bars (9.0 to 46.0 per 100,000) of distinct lengths and is not a 100% stacked chart."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive editorial values (46.0 through 13.0) appear outside to the right of their bar ends (8-10 px offset); there are no negative values."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The editorial exhibit contains horizontal bars only and has no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance markers or change pins are present on the editorial slide, which plots level arrest rates for 1973."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series or line-chart point labels appear in this editorial grouped bar chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Every value displayed on the warm-cream editorial slide is positive (9.0 to 46.0), so no negative number formatting can be assessed."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The editorial slide is a general-audience ONS-style chart rather than an IBCS exhibit, and none of its eight small rate values (9.0-46.0) is a long number needing scaling."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm near-black numerals (#231f1c) on the cream paper (#fbf8f3) editorial canvas reach 15.44:1 contrast, easily clearing WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State labels sit centered beside each two-bar editorial cluster, Rape and Murder sit inline on Nevada's pair, and all six remaining values sit directly beside their bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The editorial labels use Rape, Murder, and unabbreviated US state names, matching the plain vocabulary of the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text labels on the editorial slide—states, Rape/Murder tags, and numeric values—sit horizontally without tilt or rotation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "None of the four editorial state names (Nevada, California, Florida, North Carolina) is very long or requires shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "On the editorial slide, all four state labels share a uniform right edge at x=269, positioned 20 px left of the x=289 vertical axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe state names (#6b5d52, 5.98:1) and dark espresso-ink Rape/Murder tags (#231f1c, 15.44:1) against cream #fbf8f3 both pass WCAG AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The editorial slide displays a clear bold title at upper left: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The editorial headline captures the main pattern visible in the chart, where every state's espresso bar substantially exceeds its dusty-tan bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The editorial headline runs 10 words, within the 15-word ONS limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The editorial title leads immediately with 'Rape arrest rates exceeded murder arrest rates' rather than deferring the takeaway to the end."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm-taupe subtitle identifies arrests per 100,000 residents (measure and unit), four US states (geography), and 1973 (time period)."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The editorial exhibit is a public statistical chart about 1973 state crime rates rather than an IBCS business report with a financial reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against cream #fbf8f3, the #231f1c title measures 15.44:1 and the #6b5d52 subtitle measures 5.98:1, both well above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The editorial attribution explicitly identifies 'R datasets, USArrests (1973 state arrest rates)' as the underlying dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The editorial source line sits directly below the chart baseline (29 px under the bottom end of the vertical axis)."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The editorial source text aligns left at x=120, flush with the title and subtitle column above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe #6b5d52 source text against the warm #fbf8f3 editorial background achieves 5.98:1 contrast, meeting WCAG AA."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the dark-mode midnight slide, clusters order strictly largest to smallest by the bright ice-blue Rape bar: Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight ice-blue (#aec8ff) and muted slate-blue (#334a7a) bars on the dark navy canvas are flat horizontal rectangles with clean ends and no glow, shadow, or 3D perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "High-luminance ice blue (#aec8ff) highlights the four Rape bars while dark slate blue (#334a7a) recedes for Murder, matching the headline's core finding."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Within each dark-mode state cluster, the luminous Rape bar and muted Murder bar sit 10-11 px apart so readers compare the two crime rates directly per state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Inter-cluster gaps measure 44 px on the midnight slide, clearly exceeding the 37-38 px height of one bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "The midnight slide is a grouped chart with two separate horizontal bars per state and contains no part-to-whole stacked bars or totals."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacks appear on the dark-mode midnight slide; every Rape and Murder bar starts at the shared vertical baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The midnight slide plots raw arrest rates per 100,000 residents (9.0 to 46.0) as grouped bars of unequal length, not 100% stacked bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight off-white positive rate labels (46.0 down to 9.0) sit outside to the right of their horizontal bar ends (8-10 px gap); no negative bars exist."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The midnight slide uses horizontal bars rather than vertical columns, so column label placement does not apply."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance pins or deviation bars are drawn on the midnight slide, which depicts absolute 1973 arrest rates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The midnight chart is a grouped bar exhibit with no line series or line points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Every displayed rate on the midnight slide (9.0 to 46.0) is positive; no negative values appear to evaluate sign formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The midnight slide follows an ONS-style statistical format rather than IBCS, and no long numbers exceed three digits (all labels are 2-3 digit rates between 9.0 and 46.0)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white value labels (#f4f6fa) on the dark navy (#0e1626) midnight canvas achieve 16.71:1 contrast, well above WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Silver-blue state names align cleanly beside each pair, off-white Rape and Murder labels anchor the Nevada cluster inline, and every numeric rate sits right beside its bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape, Murder, and full state names in the midnight chart use the same plain terms as the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All midnight state labels, inline series names, and numeric figures run strictly horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The four state names on the midnight slide (Nevada, California, Florida, North Carolina) are all brief, leaving no very long category name to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four silver-blue state labels share an exact right alignment at x=272, 20 px left of the midnight vertical axis (x=292)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Silver-blue state labels (#9aa6ba, 7.35:1) and off-white Rape/Murder labels (#f4f6fa, 16.71:1) on #0e1626 navy far exceed WCAG AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A crisp off-white bold headline heads the midnight slide: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The midnight headline states the core finding immediately visible in every cluster, where the bright ice-blue Rape bar outstrips the slate-blue Murder bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The midnight title uses 10 words, comfortably meeting the 15-word ONS guideline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The midnight title starts with the finding ('Rape arrest rates exceeded murder arrest rates') before the scope ('in all four states')."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The silver-blue subtitle identifies the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), geography ('four US states'), and year ('1973')."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The midnight slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, lacking any corporate reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the #0e1626 midnight background, the #f4f6fa title hits 16.71:1 and the #9aa6ba subtitle hits 7.35:1, both well above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The midnight footer cites the exact source dataset: 'Source: R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The silver-blue source attribution sits directly under the midnight chart axis (30 px below its lower tip)."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The midnight source line begins left-aligned at x=120, matching the left edge of the title and subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Silver-blue #9aa6ba source text against the #0e1626 dark-navy midnight background delivers 7.35:1 contrast, easily passing WCAG AA."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "In the neutral theme, states descend strictly from largest to smallest dark-indigo Rape rate: Nevada (46.0), California (40.6), Florida (31.9), North Carolina (16.1)."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight dark-indigo (#1c377f) and soft-periwinkle (#97ade9) horizontal bars are flat 2D rectangles with sharp ends and no shadows or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Deep indigo (#1c377f) spotlights every Rape bar against softer periwinkle (#97ade9) Murder bars, mirroring the headline's focus on higher rape arrest rates."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each neutral state cluster places its Rape and Murder bars 10 px apart together so readers directly compare the two arrest types state by state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Gaps between adjacent neutral state clusters measure 44 px, wider than each 38 px bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "The neutral image plots grouped pairs of separate bars rather than part-to-whole stacked bars summing to a stated row total."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars exist in this neutral grouped layout; all eight bars originate directly from the shared vertical baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The neutral chart displays absolute arrest rates (9.0 to 46.0 per 100,000) of different lengths and is not presented as 100% stacked."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values (46.0, 12.2, 40.6, 9.0, 31.9, 15.4, 16.1, 13.0) lie outside to the right of their neutral bar ends (8-10 px gap); no negative values appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns appear on the neutral slide; values are encoded strictly with horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance bars or delta markers on the neutral slide, which displays standalone 1973 arrest rates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The neutral exhibit is a grouped horizontal bar chart with no lines or line data points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All eight values on the neutral slide are positive rates from 9.0 to 46.0, so no negative values exist to test formatting consistency."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This neutral exhibit is an ONS-style statistical chart rather than an IBCS chart, and no long numbers over three digits appear (rates span 9.0 to 46.0)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black value numerals (#16191d) on the white (#ffffff) neutral slide reach 17.63:1 contrast, far exceeding WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cool-gray state labels center beside each two-bar cluster, Rape and Murder sit directly next to Nevada's two bars, and every rate aligns immediately right of its bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Neutral chart labels (Rape, Murder, Nevada, California, Florida, North Carolina) match the plain-English phrasing in the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every state label, series tag, and numeric value on the neutral slide is strictly horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four state names in the neutral layout (Nevada, California, Florida, North Carolina) are short and fit cleanly on one line without needing shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Nevada, California, Florida, and North Carolina all share a crisp right edge at x=269, 20 px left of the x=289 neutral axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cool-gray category labels (#5f646b, 5.96:1) and near-black Rape/Murder tags (#16191d, 17.63:1) against white #ffffff both clear 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The neutral slide features an unmistakable bold grotesque title: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The neutral headline states the exact primary takeaway visible across all four indigo-and-periwinkle clusters."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The neutral headline is 10 words long, well below the 15-word ONS threshold."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The neutral title puts the main result ('Rape arrest rates exceeded murder arrest rates') first before narrowing to 'in all four states'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The neutral subtitle clearly states the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), geography ('four US states'), and time period ('1973')."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The neutral slide is a general-audience statistical crime chart rather than an IBCS financial exhibit, with no financial reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On the #ffffff neutral canvas, the #16191d title yields 17.63:1 and the #5f646b subtitle yields 5.96:1, both above WCAG AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The neutral source line identifies the specific dataset and coverage: 'Source: R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The neutral source attribution sits 29 px directly below the lower end of the vertical axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The neutral source line is flush left at x=120, aligned with the title and subtitle above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Medium gray #5f646b source text against white #ffffff achieves 5.96:1 contrast, satisfying WCAG AA."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the pale ice-tinted technical slide, states rank strictly largest to smallest by the dark-navy Rape bar: Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight dark-navy (#162f5f) and steel-blue (#92a7cf) horizontal bars are flat 2D fills with clean vertical ends and no shadows or 3D perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark navy (#162f5f) emphasizes the four Rape bars over muted steel blue (#92a7cf) for Murder, calling out the higher-rate series cited in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Within every technical state cluster, the Rape and Murder bars sit adjacent (10-11 px apart) so within-state comparisons are direct."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Gaps between adjacent technical state clusters measure 44-45 px, exceeding the 38-39 px height of a single bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "The technical image shows paired grouped bars rather than part-to-whole stacks, with no segmented bars or row totals."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars exist in this technical grouped chart; all eight bars start independently at the x=297 vertical baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The technical slide plots raw arrest rates (9.0 to 46.0 per 100,000) as grouped bars of varying length rather than 100% stacked bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values (46.0, 12.2, 40.6, 9.0, 31.9, 15.4, 16.1, 13.0) sit outside to the right of their technical bar ends (9-11 px gap); no negative values appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The technical chart uses horizontal bars only and contains no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance bars or deviation markers appear on the technical slide, which displays 1973 absolute arrest rates."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "This technical slide is a grouped horizontal bar chart without any line marks or plotted line points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "All eight rates shown on the technical slide are positive (9.0 to 46.0); no negative values exist to check formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "This technical slide is an ONS-style statistical exhibit rather than an IBCS chart, and all eight rates (9.0 to 46.0) are already short 2-3 digit figures with no long numbers present."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep ink value labels (#151e32) on the pale ice-tint (#f8faff) technical canvas reach 15.91:1 contrast, well above WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slate state names center neatly next to each cluster, Rape and Murder label Nevada's paired bars inline, and all remaining numbers sit directly right of their bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Technical chart labels use Rape, Murder, and full state names in plain English consistent with the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every state name, inline Rape/Murder label, and numeric rate on the technical slide is strictly horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name appears on the technical slide; Nevada, California, Florida, and North Carolina all fit comfortably on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four technical state labels share an identical right edge at x=278, 19 px left of the vertical axis (x=297)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cool slate category labels (#46556e, 7.22:1) and deep ink Rape/Murder tags (#151e32, 15.91:1) on #f8faff both exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A crisp bold technical headline anchors the top left: 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The technical headline clearly states the main visible pattern across all four navy-vs-steel state pairs."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The technical headline has 10 words, well within the 15-word ONS cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The technical title opens with the core finding ('Rape arrest rates exceeded murder arrest rates') before the scope ('in all four states')."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate-blue technical subtitle specifies the measure and rate unit ('Murder and rape arrests ... per 100,000 residents'), coverage ('four US states'), and year ('1973')."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The technical slide is a general-audience crime statistics chart rather than an IBCS financial report with a reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against #f8faff, the #151e32 technical headline achieves 15.91:1 and the #46556e subtitle achieves 7.22:1, both well above WCAG AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The technical footer cites the exact dataset and year: 'Source: R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The technical source line sits 29 px directly beneath the bottom of the vertical chart axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The technical source line starts flush left at x=121, directly aligned with the headline and subtitle above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue #46556e source text against the #f8faff technical background achieves 7.22:1 contrast, clearly exceeding 4.5:1."
+      }
+    }
+  },
+  "images": {
+    "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+    "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+    "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+    "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+    "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+    "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+      "freshHash": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+      "freshHash": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+      "freshHash": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+      "freshHash": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+      "freshHash": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731",
+      "freshHash": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  }
+}
