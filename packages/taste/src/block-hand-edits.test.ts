@@ -196,6 +196,40 @@ it("leaves an edit on its old row when a different row replaces it", () => {
 })
 
 describe("a rebuild that reorders a block's items", () => {
+  it.each([
+    { name: "two-by-two", key: "quadrants", words: "Nordics\nBenelux" },
+    { name: "30-60-90", key: "windows", words: "Cost and delivery baseline agreed" },
+  ])("keeps a hidden $name layer with its item", ({ name, key, words }) => {
+    const items = blocks().find((definition) => definition.name === name)?.props[key]?.default
+    if (!Array.isArray(items)) throw new Error(`${name} needs ${key}`)
+    const before = placed(name, {})
+    const layer = layersOf(before).find((node) => textOf(node)?.replaceAll("\u00a0", " ") === words)!
+    const hidden = doom.land(before, [{ node: layer.id, prop: "hidden", value: true }], {
+      author: { kind: "person", id: "quan" },
+      once: "hide-reordered-item",
+      measure,
+      starts: startRules,
+    })
+    if (doom.isRefusal(hidden)) throw new Error(JSON.stringify(hidden))
+    const after = rebuilt(hidden.after, { [key]: items.toReversed() })
+    expect(layersOf(after).filter((node) => doom.propOf(node, "hidden"))).toEqual([
+      expect.objectContaining({ id: layer.id, text: doom.propOf(layer, "text") }),
+    ])
+  })
+
+  it("keeps a quadrant's member edit when actions repeat", () => {
+    const quadrants = [
+      { action: "Hold", members: "Poland" },
+      { action: "Hold", members: "Nordics" },
+      { action: "Exit", members: "Baltics" },
+      { action: "Harvest", members: "Germany" },
+    ]
+    const before = placed("two-by-two", { quadrants, focus: "" })
+    const after = rebuilt(typedOver(before, "Nordics", typedWords), { quadrants: quadrants.toReversed() })
+    const fresh = placed("two-by-two", { quadrants: quadrants.toReversed(), focus: "" })
+    expect(textsOf(after)).toEqual(textsOf(typedOver(fresh, "Nordics", typedWords)))
+  })
+
   it("keeps a hand-edited survival curve label on its treatment when the arms swap", () => {
     const sample = sampleOf("survival-curve")
     const arms = sample.arms
