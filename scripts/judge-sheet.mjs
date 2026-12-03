@@ -24,7 +24,19 @@ export function requested(sheet, asks = undefined) {
   })
 }
 
-export function judgeText(sheets, conditionOf) {
+const selfCheck = ({ repo, folder }) => `
+## Self-check before you report
+
+Before reporting, run the recorder's dry run on your own answer file against this folder:
+
+\`\`\`sh
+node ${repo}/scripts/judge-blocks.mjs record ${folder} <your answer file> --vendor <vendor> --model <model> --dry-run
+\`\`\`
+
+Re-view the image and rewrite by hand every refused answer until the dry run reports 0 refused. Write no script that writes answers or evidence. Your report must include the dry run's final summary line.
+`
+
+export function judgeText(sheets, conditionOf, judged) {
   const requests = sheets.map((sheet) => ({ sheet, images: requested(sheet, sheet.asks) }))
   const total = requests.reduce(
     (sum, { images }) => sum + images.reduce((count, [, rules]) => count + rules.length, 0),
@@ -83,5 +95,5 @@ Write one JSON object, keyed by image and then by rule id, to the file you were 
 \`\`\`
 
 Every answer is exactly \`"yes"\`, \`"no"\` or \`"n/a"\`, lower case.
-`
+${judged === undefined ? "" : selfCheck(judged)}`
 }

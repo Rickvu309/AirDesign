@@ -142,7 +142,8 @@ export function planBatches(pairs, { blocks, sheetOf }) {
   })
 }
 
-function writeJudgeFiles(folder, sheets, conditionOf) {
+export function writeJudgeFiles(folder, sheets, conditionOf, finalFolder) {
+  const judged = { repo, folder: path.resolve(finalFolder) }
   const shown = Object.fromEntries(
     sheets.flatMap((sheet) => requested(sheet, sheet.asks).map(([style]) => [imageOf(sheet, style), sheetName(sheet)])),
   )
@@ -150,8 +151,8 @@ function writeJudgeFiles(folder, sheets, conditionOf) {
     Object.keys(shown).map((image) => [image, pngHash(path.join(folder, "images", image))]),
   )
   writeJson(path.join(folder, "images.json"), shown)
-  writeFileSync(path.join(folder, "judge.md"), judgeText(sheets, conditionOf))
-  writeJson(path.join(folder, "manifest.json"), { sheets, imageHashes })
+  writeFileSync(path.join(folder, "judge.md"), judgeText(sheets, conditionOf, judged))
+  writeJson(path.join(folder, "manifest.json"), { ...judged, sheets, imageHashes })
   return [
     "images",
     ...Object.keys(shown).map((image) => path.join("images", image)),
@@ -190,7 +191,7 @@ async function freeze(folder, sheets, blocks, run, conditionOf) {
     }
     verifying(["doctor", run])
     process.stdout.write(verifying(["journey", run, shots], env))
-    return writeJudgeFiles(partial, sheets, conditionOf)
+    return writeJudgeFiles(partial, sheets, conditionOf, folder)
   })
   process.stdout.write(
     `${folder}: ${total} answers, ${requests.reduce((total, { images }) => total + Object.keys(images).length, 0)} images.\n`,
