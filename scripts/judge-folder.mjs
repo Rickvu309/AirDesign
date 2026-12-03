@@ -43,7 +43,7 @@ export const commitFolder = async (folder, write) => {
   }
 }
 
-export async function copyFolder(from, to) {
+export async function copyFolder(from, to, { move = false } = {}) {
   const manifestFile = path.join(from, "manifest.json")
   if (!existsSync(manifestFile) || !existsSync(path.join(from, "judge.md")))
     throw new Error(`${from} is not a frozen judge folder.`)
@@ -56,5 +56,6 @@ export async function copyFolder(from, to) {
     if (at >= 0) writeFileSync(path.join(partial, "judge.md"), `${judge.slice(0, at)}${selfCheck(manifest)}`)
     return ["images", "images.json", "judge.md", "manifest.json"]
   })
-  process.stdout.write(`${to}: copied from ${from}.\n`)
+  if (move) rmSync(from, { recursive: true, force: true })
+  process.stdout.write(`${to}: ${move ? "moved" : "copied"} from ${from}.\n`)
 }

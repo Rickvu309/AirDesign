@@ -84,6 +84,18 @@ assert.ok(
 assert.equal(existsSync(path.join(copied, "answers.json")), false, "the copy carries the source's answers")
 assert.equal(existsSync(path.join(copied, "images", "kpi-standard.png")), true)
 assert.equal(JSON.parse(readFileSync(path.join(legacy, "manifest.json"), "utf8")).folder, legacy)
+const staging = path.join(root, "judge-f5", "reask-measure-opus-stage", name)
+const stagedPair = writeJudge(staging, sheets)
+renameSync(stagedPair, staging)
+assert.equal(JSON.parse(readFileSync(path.join(staging, "manifest.json"), "utf8")).folder, staging)
+const moved = path.join(root, "judge-f5", "reask-measure-opus")
+await copyFolder(staging, moved, { move: true })
+assertSelfChecked(moved, moved)
+assert.equal(existsSync(staging), false, "the staging folder is still there")
+assert.ok(
+  !readFileSync(path.join(moved, "judge.md"), "utf8").includes("-stage"),
+  "the moved folder names its staging path",
+)
 await assert.rejects(copyFolder(legacy, copied), /already contains files/)
 await assert.rejects(copyFolder(path.join(root, "missing"), path.join(root, "nowhere")), /not a frozen judge folder/)
 
