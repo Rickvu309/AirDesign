@@ -36,7 +36,7 @@ import {
   type SlideMarks,
 } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
-import type { AiraChat, AiraEnd, AiraExchange, ToolState } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
 export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
@@ -52,6 +52,7 @@ export type AiraEvent =
   | { readonly type: "question-answered"; readonly id: string; readonly text: string }
   | { readonly type: "text"; readonly text: string; readonly fresh?: true }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
+  | { readonly type: "reply-dropped"; readonly steps: readonly AiraStep[] }
   | PlanEvent
   | { readonly type: "run-left" | "run-reopened"; readonly run: Run }
   | { readonly type: "run-unplanned"; readonly run: Run }
@@ -253,7 +254,12 @@ async function converse(
       showText()
       update(event)
     }
-    const turned = await nextTurn(send, ask, chat.deck, context.request, signal, showTurn)
+    const shownBefore = chat.exchanges.at(-1)?.steps ?? []
+    const dropped = () => {
+      pending = ""
+      update({ type: "reply-dropped", steps: shownBefore })
+    }
+    const turned = await nextTurn(send, ask, chat.deck, context.request, signal, showTurn, dropped)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       update({ type: "end", end: turned.end, usage: turned.usage })

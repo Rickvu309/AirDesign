@@ -115,6 +115,8 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
         ...last,
         steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
       }))
+    case "reply-dropped":
+      return changeLast(chat, (last) => ({ ...last, steps: event.steps }))
     case "replied": {
       const { openingSources: _, ...before } = chat
       const next: AiraChat = {

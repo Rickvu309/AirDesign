@@ -153,7 +153,11 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
     .toEqual(["stopped"])
 })
 
-test("Aira names five interrupted replies and each card offers a working action", async ({ page, context, stack }) => {
+test("Aira re-sends a dropped reply and names each interruption with a working action", async ({
+  page,
+  context,
+  stack,
+}) => {
   const { airaRoutes, countryHeader } = await import("../../packages/catalog/src/index.ts")
   const opened = await openEditor(page, context, stack)
   const initial = (await saved(stack, opened)).rev
@@ -168,7 +172,7 @@ test("Aira names five interrupted replies and each card offers a working action"
     await expect(card).toContainText(airaCopy.noEdits)
     await expect(card.getByRole("button")).toHaveCount(1)
     await card.getByRole("button", { name: action }).click()
-    await expect(side.getByText(complete, { exact: true })).toHaveCount(failure === "connection-lost" ? 2 : 1)
+    await expect(side.getByText(complete, { exact: true })).toHaveCount(1)
     await expect(card).toHaveCount(0)
     await side.getByRole("button", { name: airaCopy.newChat }).click()
     await expect(side.getByText(airaCopy.welcome)).toBeVisible()
@@ -179,9 +183,13 @@ test("Aira names five interrupted replies and each card offers a working action"
   await recover("overloaded")
 
   stack.aira({ name: "dropped.sse" }, { name: "turn.sse" })
+  const dropFrom = paths.length
   await ask(page, asked)
-  await expect(side.getByText(complete, { exact: true })).toBeVisible()
-  await recover("connection-lost")
+  await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0, { timeout: 10_000 })
+  expect(paths.slice(dropFrom).filter((path) => path === airaRoutes.turn.path)).toHaveLength(2)
+  await expect(side.getByText(complete, { exact: true })).toHaveCount(1)
+  await expect(side.locator("[data-aira-failed]")).toHaveCount(0)
+  await side.getByRole("button", { name: airaCopy.newChat }).click()
 
   stack.aira({ name: "turn.sse", holdAfter: 3 }, { name: "turn.sse" })
   const held = stack.hold()
