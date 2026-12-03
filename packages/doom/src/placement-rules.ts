@@ -1,4 +1,5 @@
 import type { VariablesOf } from "./bound.js"
+import type { DeckLook } from "./deck-of.js"
 import type { Doom } from "./doom.js"
 import type { Intent } from "./intent-read.js"
 import type { Px } from "./paint.js"
@@ -18,7 +19,10 @@ export type Defaults = {
 export type PlacementRules = {
   readonly defaults: (theme: Theme, size: { readonly w: Px; readonly h: Px }) => Defaults
   readonly variables: VariablesOf
-  readonly restyle?: (doom: Doom, theme: Theme) => Iterable<Extract<Intent, { op: "rebuild" }>>
+  readonly restyle?: (
+    doom: Doom,
+    look: Pick<DeckLook, "theme" | "size">,
+  ) => Iterable<Extract<Intent, { op: "rebuild" }>>
   readonly smallestFreeShare: { readonly w: number; readonly h: number }
   readonly edgeShare: number
   readonly freeMarginShare: number

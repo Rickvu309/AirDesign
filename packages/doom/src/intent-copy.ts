@@ -48,18 +48,19 @@ export function compilePaste(draft: Draft, intent: Extract<Intent, { op: "paste"
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {
   const deck = deckOf(draft.doom) ?? stop("missing")
-  const { name, nameFollows, language, theme: newTheme, colors, fonts } = intent
+  const { name, nameFollows, language, size, theme: newTheme, colors, fonts } = intent
   if (
     name === undefined &&
     nameFollows === undefined &&
     language === undefined &&
+    size === undefined &&
     newTheme === undefined &&
     colors === undefined &&
     fonts === undefined
   )
     stop("shape", deck.id, "deck", "missing", { code: "deck-look" })
-  const before = deckLookOf(draft.doom).theme
-  const theme = newTheme ?? before
+  const before = deckLookOf(draft.doom)
+  const theme = newTheme ?? before.theme
   const next =
     newTheme === undefined && colors === undefined && fonts === undefined
       ? undefined
@@ -68,8 +69,10 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     ...(name === undefined ? {} : { name }),
     ...(language === undefined ? {} : { language }),
     ...(nameFollows === undefined ? {} : { nameFollows }),
+    ...(size === undefined ? {} : { size }),
     ...(next === undefined ? {} : { theme: next }),
   })
-  if (next !== undefined && !sameValue(before, next))
-    for (const rebuild of draft.placement.restyle?.(draft.doom, next) ?? []) compileRebuild(draft, rebuild)
+  const look = { theme: next ?? before.theme, size: size ?? before.size }
+  if (!sameValue(before.theme, look.theme) || !sameValue(before.size, look.size))
+    for (const rebuild of draft.placement.restyle?.(draft.doom, look) ?? []) compileRebuild(draft, rebuild)
 }

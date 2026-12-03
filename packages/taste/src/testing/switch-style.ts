@@ -2,10 +2,12 @@ import * as doom from "@airdesign/doom"
 
 import { placementRules, startRules, variablesOf } from "../index.js"
 
-export function switchStyle(before: doom.Doom, theme: doom.Theme) {
+export const switchStyle = (before: doom.Doom, theme: doom.Theme) => switchVariables(before, { op: "variables", theme })
+
+export function switchVariables(before: doom.Doom, intent: Extract<doom.Intent, { op: "variables" }>) {
   const measure = doom.measureWith({})
   let minted = 0
-  const compiled = doom.intentWrites(before, [{ op: "variables", theme }], {
+  const compiled = doom.intentWrites(before, [intent], {
     mint: () => doom.nodeId(`switched:${String(++minted)}`),
     placement: placementRules,
     starts: startRules,

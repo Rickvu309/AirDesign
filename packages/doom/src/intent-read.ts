@@ -48,6 +48,7 @@ import { pathLimit, readPathData } from "./geometry.js"
 import { shapeNames } from "./preset-geometry.js"
 import { cropField } from "./intent-crop.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
+import type { Props } from "./props.js"
 import type { Variables } from "./variables.js"
 
 export type { IntentBox, IntentColor, IntentFill, IntentGradient, IntentLook } from "./intent-look-types.js"
@@ -98,7 +99,7 @@ export type Intent =
   | ({ readonly op: "remove" } & Targets)
   | ({ readonly op: "group" } & Targets & IntentLook & Named)
   | { readonly op: "ungroup"; readonly target: NodeId }
-  | ({ readonly op: "variables" } & DeckLook)
+  | ({ readonly op: "variables"; readonly size?: Props["size"] } & DeckLook)
 
 export type IntentRefusal = Refusal & {
   readonly change: string
