@@ -1,7 +1,7 @@
 {
   "block": "five-forces",
   "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
-  "checklist": "sha256:cd2a6b0794d6ba7b9917b1ccb596d160a7c6ac6d381a9c6b5ad68555bcc31551",
+  "checklist": "sha256:5a040e31bfcbd5e7ac93da93e87b114d40f1d287a8920bb4ba720188e535a291",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

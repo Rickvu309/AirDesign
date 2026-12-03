@@ -4,6 +4,10 @@ import { cellRoles, cellText, cellWeights } from "./cell.js"
 import { definePart } from "./define-part.js"
 import { aligns, textBeside, textLayer } from "./text-layer.js"
 
+export function nodeDetailText(words: Parameters<typeof textLayer>[0], inset: `{${string}}`) {
+  return textLayer(words, { style: "caption", alignV: "center", inset })
+}
+
 export const valueLabel = definePart({
   name: "value-label",
   group: "text",
@@ -57,10 +61,7 @@ export const valueLabel = definePart({
     if (table !== "none")
       return cellText({ name, text, emphasis, role: table, align: align === "right" ? "end" : "start", weight })
     if (treatment === "node-detail" || treatment === "compact-node-detail")
-      return textLayer(
-        { name, text, align, emphasis },
-        { style: "caption", alignV: "center", inset: nodeInsets[treatment] },
-      )
+      return nodeDetailText({ name, text, align, emphasis }, nodeInsets[treatment])
     if (treatment !== "value") {
       const written = treatment === "table" && text.trim() === "" ? missing : text
       const label = textLayer(

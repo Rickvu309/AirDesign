@@ -1,7 +1,7 @@
 {
   "block": "flowchart",
   "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
-  "checklist": "sha256:7ca91d6423351a9bbd377b8427e62f4670f0344916138cbf6ca4b97ef5437dbc",
+  "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

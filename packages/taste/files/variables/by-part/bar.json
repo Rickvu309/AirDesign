@@ -1,3 +1,10 @@
 {
-  "part.bar.faded": "{opacity.200}"
+  "part.bar.faded": "{opacity.200}",
+  "part.bar.candle.flatWeight": "{part.range-bar.candle.flatWeight}",
+  "part.bar.candle.weight": "{part.range-bar.candle.weight}",
+  "part.bar.range.fade.start": "{part.range-bar.fade.start}",
+  "part.bar.range.radius": "{part.range-bar.radius}",
+  "part.bar.range.tint": "{part.range-bar.tint}",
+  "part.bar.range.tint.emphasised": "{part.range-bar.tint.emphasised}",
+  "part.bar.range.tint.muted": "{part.range-bar.tint.muted}"
 }

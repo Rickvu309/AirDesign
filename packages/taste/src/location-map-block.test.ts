@@ -1,14 +1,13 @@
 import { propOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { markPart } from "./block-tree.js"
 import { ukMapLicence, ukRegions } from "./map-geography.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { locationMap } from "./blocks/location-map.js"
 
 const look = looks[0]!
 const chars = (layer: ReturnType<ReturnType<typeof drawnPart>["layer"]>) => propOf(layer.stored, "text")?.chars
-const draw = (props: unknown) => drawnPart((kit) => markPart(locationMap.build(props, kit).frame), look)
+const draw = (props: unknown) => drawnPart((kit) => locationMap.build(props, kit).frame, look)
 
 describe("location map", () => {
   it("aligns the map with the title and key, and clips neighbouring land at the frame", () => {

@@ -111,7 +111,6 @@ export function ruledRows(
     total,
     grid,
     heading,
-    headingRule = "header-row",
     tableRules = false,
     separator = "rule",
     arrow,
@@ -122,7 +121,6 @@ export function ruledRows(
     readonly total: boolean
     readonly grid: Grid
     readonly heading?: (at: number) => boolean
-    readonly headingRule?: "header-row" | "rule"
     readonly tableRules?: boolean
     readonly separator?: "rule" | "space"
     readonly arrow?: (at: number) => RowArrow
@@ -133,10 +131,7 @@ export function ruledRows(
     children: readonly Child[],
     layout: LayoutProps,
     side: "bottom" | "top" = "bottom",
-  ) =>
-    headingRule === "rule"
-      ? kit.part("rule", { name, side, treatment: "table-heading" }, { ...layout, children })
-      : ruledHeading(kit, name, children, layout, side)
+  ) => ruledHeading(kit, name, children, layout, side)
   const rowOf = (cells: readonly Child[], at: number): Child => {
     const name = rowNames[at] ?? ""
     const link = arrow?.(at)

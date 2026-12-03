@@ -174,8 +174,8 @@ describe("container parts", () => {
     expect(() => checkLayout(held)).not.toThrow()
   })
 
-  it("draws the titled box's own title when there is no first child to promote", () => {
-    const box = kit.part("titled-box", { title: "Financial impact", titleMode: "first-child" })
+  it("draws a titled box with its title and empty content", () => {
+    const box = kit.part("titled-box", { title: "Financial impact" })
     expect(box.children?.[0]).toMatchObject({
       type: "shape",
       name: "Box title",
@@ -247,6 +247,14 @@ describe("part settings", () => {
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
   const presentations: Readonly<Record<string, readonly Readonly<Record<string, unknown>>[]>> = {
+    bar: [
+      { treatment: "candle", candle: "flat" },
+      { treatment: "range", end: "open" },
+      { treatment: "range", emphasis: "emphasised" },
+      { treatment: "range", emphasis: "muted" },
+    ],
+    "code-mark": [{ treatment: "line", line: "let count = 1" }],
+    rule: [{ treatment: "quote", emphasis: "muted" }],
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
     node: [{ treatment: "panel", emphasis: "emphasised" }],

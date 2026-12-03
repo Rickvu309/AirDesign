@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { orientation } from "./bar.js"
 import { definePart } from "./define-part.js"
+import { filledLine } from "./filled-line.js"
 
 export const gridline = definePart({
   name: "gridline",
@@ -13,16 +14,9 @@ export const gridline = definePart({
     colors: { ink: "text", gap: "background" },
     faded: "{part.gridline.faded}",
   },
-  build: ({ name, orientation, tone }, { weight, colors, faded }) => ({
-    type: "shape",
-    name,
-    props: {
-      geometry: { kind: "rect" },
-      box: { x: 0, y: 0, w: weight, h: weight, rotation: 0, flipH: false, flipV: false },
-      sizing: orientation === "horizontal" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
-      radius: 0,
-      fills: [{ kind: "solid", color: { var: colors[tone] } }],
-      ...(tone === "ink" ? { opacity: faded } : {}),
-    },
-  }),
+  build: ({ name, orientation, tone }, { weight, colors, faded }) =>
+    filledLine(
+      { name, orientation },
+      { weight, color: { var: colors[tone] }, opacity: tone === "ink" ? faded : undefined },
+    ),
 })

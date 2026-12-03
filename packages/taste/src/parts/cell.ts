@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, type Emphasis, text } from "../block-props.js"
+import { cardLayer } from "./card.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -59,10 +60,11 @@ export const cell = definePart({
   variants: emphases,
   settings: {
     ...settings,
+    calendar: { fill: "background2", outline: "accent1", weight: "{part.cell.calendar.weight}" },
     quadrant: { fill: { var: "background2" }, outline: { var: "accent1" }, weight: "{part.cell.quadrant.weight}" },
   },
-  build: ({ name, text, emphasis, role, align, weight }, { quadrant }, content, kit) => {
-    if (role === "calendar") return kit.part("card", { name, emphasis }, { children: content })
+  build: ({ name, text, emphasis, role, align, weight }, { calendar, quadrant }, content) => {
+    if (role === "calendar") return cardLayer({ name, emphasis }, calendar, content)
     if (role === "grid-slot") return { type: "frame", name, children: content }
     if (role === "quadrant") {
       const { fill, outline, weight } = quadrant

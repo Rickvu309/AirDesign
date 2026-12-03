@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { type LayoutFrame, markPart, type PartNode } from "../block-tree.js"
+import { type LayoutFrame, type PartNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { aligns } from "./text-layer.js"
 
@@ -28,11 +28,10 @@ export const axis = definePart({
     fit: choice(["wrap", "hug"], "wrap"),
   },
   variants: emphases,
-  settings: { arrow: "{part.axis.arrow}", weight: "{part.axis.weight}", color: "text2" },
-  build: ({ name, direction, treatment, text, align, fit }, { arrow, weight, color }, kit): LayoutFrame | PartNode => {
+  settings: { arrow: "{part.axis.arrow}", weight: "{part.axis.weight}" },
+  build: ({ name, direction, treatment, text, align, fit }, { arrow, weight }, kit): LayoutFrame | PartNode => {
     if (treatment === "ordinal")
       return kit.part("label", { name, text, align, fit, size: "caption", emphasis: "muted" })
-    const fills = [{ kind: "solid" as const, color: { var: color } }]
     if (direction === "up")
       return {
         type: "frame",
@@ -44,16 +43,13 @@ export const axis = definePart({
         },
         children: [
           kit.part("arrow", { name: "Y head", treatment: "axis-head", direction }),
-          markPart({
-            type: "shape",
-            name: "Y line",
-            props: { geometry: { kind: "rect" }, box: at(weight, 0), sizing: { w: "fixed", h: "fill" }, fills },
-          }),
+          kit.part(
+            "reference-line",
+            { name: "Y line", treatment: "axis", orientation: "vertical" },
+            { box: at(weight, 0) },
+          ),
         ],
       }
-    const halfStem = kit.number(weight) / kit.number(arrow) / 2
-    const inner = String(1 / 2 - halfStem)
-    const outer = String(1 / 2 + halfStem)
     return {
       type: "frame",
       name,
@@ -62,19 +58,7 @@ export const axis = definePart({
         layout: { mode: "row", gap: 0, padding: flat, align: "center-left" },
       },
       children: [
-        markPart({
-          type: "shape",
-          name: "Corner",
-          props: {
-            geometry: {
-              kind: "path",
-              d: `M${inner} 0 L${outer} 0 L${outer} ${inner} L1 ${inner} L1 ${outer} L${inner} ${outer} Z`,
-            },
-            box: at(arrow, arrow),
-            sizing: { w: "fixed", h: "fixed" },
-            fills,
-          },
-        }),
+        kit.part("arrow", { name: "Corner", treatment: "axis-corner" }),
         {
           type: "frame",
           name: "X track",
@@ -82,13 +66,7 @@ export const axis = definePart({
             sizing: { w: "fill", h: "hug" },
             layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
           },
-          children: [
-            markPart({
-              type: "shape",
-              name: "X line",
-              props: { geometry: { kind: "rect" }, box: at(0, weight), sizing: { w: "fill", h: "fixed" }, fills },
-            }),
-          ],
+          children: [kit.part("reference-line", { name: "X line", treatment: "axis" }, { box: at(0, weight) })],
         },
         kit.part("arrow", { name: "X head", treatment: "axis-head", direction }),
       ],

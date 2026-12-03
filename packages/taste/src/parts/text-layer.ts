@@ -43,6 +43,35 @@ export const textBeside = (words: Words, look: TextLook, placed: Beside): Templa
 
 type Written = Exclude<NonNullable<TemplateProps["text"]>, string>
 
+export function byline(name: string, person: string, role: string): TemplateNode {
+  const lines = [person.trim(), role.trim()].filter((line) => line !== "")
+  const chars = lines.join("\n")
+  const first = lines[0] ?? ""
+  return {
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "rect" },
+      sizing: { w: "fill", h: "hug" },
+      text: {
+        chars,
+        spans:
+          person.trim() === ""
+            ? [{ end: chars.length, color: { var: "text2" } }]
+            : [
+                { end: first.length, bold: true, color: { var: "text" } },
+                ...(lines.length > 1 ? [{ end: chars.length, color: { var: "text2" } } as const] : []),
+              ],
+        paras: lines.map(() => ({})),
+        style: "body2",
+        resize: "height",
+        alignV: "top",
+        wrap: "words",
+      },
+    },
+  }
+}
+
 export function textAfter(first: Written, next: Written): Written {
   if (first.chars === "") return next
   const offset = first.chars.length + 1

@@ -1,3 +1,4 @@
 {
-  "part.cell.quadrant.weight": "{part.card.weight}"
+  "part.cell.quadrant.weight": "{part.card.weight}",
+  "part.cell.calendar.weight": "{part.card.weight}"
 }

@@ -22,7 +22,7 @@ function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
       layout: { mode: "row", gap: "{space.250}", padding: flat, align: "top-left" },
     },
     children: [
-      kit.part("status-mark", { name: "Mark", treatment: "checkbox", answer: state }),
+      kit.part("tick-box", { name: "Mark", state }),
       {
         type: "frame",
         name: "Item",

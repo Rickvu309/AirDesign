@@ -116,8 +116,7 @@ Target: ${loop.goal}`
 }
 
 function curve(kit: Kit, edge: Link, direction: string, ports: { departure?: string; landing?: string } = {}) {
-  return kit.part("arrow", {
-    route: "curve",
+  return kit.part("cycle-arc", {
     name: edge.name,
     from: edge.start,
     to: edge.end,

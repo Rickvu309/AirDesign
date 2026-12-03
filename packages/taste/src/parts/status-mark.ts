@@ -3,7 +3,7 @@ import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { ratingGlyph, ratingLevels, ratingSizes } from "./rating.js"
 import { textLayer } from "./text-layer.js"
-import { answers, tickPath } from "./tick-box.js"
+import { tickPath } from "./tick-box.js"
 
 export const states = ["positive", "caution", "negative", "neutral"] as const
 export const markSizes = ["regular", "large"] as const
@@ -39,11 +39,9 @@ export const statusMark = definePart({
     name: text("Mark"),
     state: choice(states, "neutral"),
     size: choice([...markSizes, "small"], "regular"),
-    treatment: choice(["signal", "checkbox", "rating", "rating-glyph", "step-number", "step-dot"], "signal"),
-    answer: choice(answers, "to do"),
+    treatment: choice(["signal", "rating-glyph", "step-number", "step-dot"], "signal"),
     stepState: choice(stepStates, "later"),
     step: level(1, 9),
-    label: text(""),
     emphasis,
   },
   variants: emphases,
@@ -86,9 +84,7 @@ export const statusMark = definePart({
     },
     faded: "{part.status-mark.faded}",
   },
-  build: ({ name, state, size, emphasis, treatment, answer, stepState, step, label }, settings, _content, kit) => {
-    if (treatment === "checkbox") return kit.part("tick-box", { name, state: answer, emphasis })
-    if (treatment === "rating") return kit.part("tag", { name, text: label, emphasis })
+  build: ({ name, state, size, emphasis, treatment, stepState, step }, settings) => {
     if (treatment === "rating-glyph") {
       const { rating, ratingValues, unknown } = settings
       return state === "neutral"

@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import type { Child } from "../block-tree.js"
+import type { TemplateNode } from "../block-tree.js"
 import { resolvedTree } from "../blocks/index.js"
 import { iconProblems } from "../icon-problems.js"
 import type { Kit } from "../parts/define-part.js"
@@ -24,7 +24,7 @@ type DrawnLayer = {
 
 const estimate = doom.measureWith({})
 
-export function drawnPart(build: (kit: Kit) => Child, { theme, format }: Look) {
+export function drawnPart(build: (kit: Kit) => TemplateNode, { theme, format }: Look) {
   const sample = {
     type: "frame",
     name: "Sample",
