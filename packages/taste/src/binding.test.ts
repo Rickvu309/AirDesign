@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 import { block, formats, startRules, styles, variablesOf } from "./index.js"
 
 import midnight from "../files/styles/midnight.json" with { type: "json" }
+import { switchVariables } from "./testing/switch-style.js"
 
 const wide = formats.find((format) => format.name === "wide")!.size
 const standard = formats.find((format) => format.name === "standard")!.size
@@ -130,11 +131,11 @@ describe("bound layers follow a switch between any two styles and formats", () =
   it("leaves no old value when a deck switches from wide to 4:3 and back", () => {
     for (const { theme } of styles) {
       const { fold, card, kpi } = boundDeck(theme)
-      const narrow = landed(fold, [{ node: deckNode(fold), prop: "size", value: standard }])
+      const narrow = switchVariables(fold, { op: "variables", size: standard }).after
       expect(stale(narrow)).toEqual([])
       expect(lookOf(narrow, card)).toEqual(wanted(theme, standard))
       expect(doom.propOf(narrow.nodes.get(kpi), "box")?.w).toBe(variablesOf(theme, standard)["layout.region.kpi.w"])
-      const back = landed(narrow, [{ node: deckNode(fold), prop: "size", value: wide }])
+      const back = switchVariables(narrow, { op: "variables", size: wide }).after
       expect(lookOf(back, card)).toEqual(wanted(theme, wide))
     }
   })

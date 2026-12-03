@@ -48,7 +48,7 @@ import { pathLimit, readPathData } from "./geometry.js"
 import { shapeNames } from "./preset-geometry.js"
 import { cropField } from "./intent-crop.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
-import type { Props } from "./props.js"
+import { readDeckSize, type Props } from "./props.js"
 import type { Variables } from "./variables.js"
 
 export type { IntentBox, IntentColor, IntentFill, IntentGradient, IntentLook } from "./intent-look-types.js"
@@ -331,6 +331,7 @@ const read = variant("op", {
     {
       ...pickFrom(lookFields, ["name", "language"]),
       ...pickFrom(placeFields, ["theme", "colors", "fonts", "nameFollows"]),
+      size: readDeckSize,
     },
   ),
 })

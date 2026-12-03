@@ -157,7 +157,13 @@ describe("a bound field follows the deck's variables", () => {
       },
       { node: ids.side, prop: "bound", value: { "box.x": "layout.margin.side", "box.w": "layout.region.body.w" } },
     ]).after
-    const { after } = landed(doom, [{ node: ids.deck, prop: "size", value: { w: 1440, h: 1080 } }])
+    const changed = compileIntents(doom, [{ op: "variables", size: { w: 1440, h: 1080 } }], {
+      ...by(),
+      mint: minter(),
+      placement,
+    })
+    if (isRefusal(changed)) throw new Error(JSON.stringify(changed))
+    const { after } = changed
     expect(propOf(after.nodes.get(ids.side), "box")).toMatchObject({ x: 96, w: 1248, h: 100 })
     expect(stale(after)).toEqual([])
   })

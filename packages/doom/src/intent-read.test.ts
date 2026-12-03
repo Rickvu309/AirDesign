@@ -40,6 +40,15 @@ const valid: readonly Intent[] = [
 ]
 
 describe("readIntent", () => {
+  it("reads the deck size on variables and checks both dimensions", () => {
+    const change = { op: "variables", size: { w: 1440, h: 1080 } }
+    expect(readIntent(change)).toEqual(change)
+    expect(readIntent({ ...change, size: { w: 0, h: 1080 } })).toMatchObject({
+      refused: "shape",
+      field: "size.w",
+    })
+  })
+
   it("reads each op as the agent wrote it through JSON", () => {
     for (const change of valid) {
       const read = readIntent(json(change))

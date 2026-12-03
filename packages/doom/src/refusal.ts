@@ -50,6 +50,7 @@ type ExpectCode =
   | "unique-names"
   | "slide-or-frame"
   | "deck-look"
+  | "variables-intent"
   | "destination-slide"
   | "after-sibling"
   | "same-parent"

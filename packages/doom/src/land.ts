@@ -31,6 +31,13 @@ export function landOn(fold: Doom, edit: Edit): Doom | Refusal {
 }
 
 export function land(fold: Doom, asked: readonly Write[], by: LandBy): Landing | Refusal {
+  const size = asked.find(({ node, prop }) => prop === "size" && fold.nodes.get(node)?.type === "deck")
+  if (size !== undefined)
+    return { refused: "shape", node: size.node, prop: "size", field: "size", expect: { code: "variables-intent" } }
+  return landCompiled(fold, asked, by)
+}
+
+export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): Landing | Refusal {
   const edit = (writes: readonly Write[]): Edit => ({
     once: by.once,
     author: by.author,

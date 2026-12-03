@@ -47,7 +47,7 @@
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
       "digest": "a2d81b538131",
-      "blob": "8a013554851eaf8c224c2ffeb046a143964529f3"
+      "blob": "5cf76c0ec25bcac8c1bee5ee3de4471a83396f97"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
@@ -70,8 +70,8 @@
     {
       "file": "packages/doom/src/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "4f1926c1cebe",
-      "blob": "41c2ce24c7f4bc31a654019e88834500aa7a7aaa"
+      "digest": "2e129d0b27a6",
+      "blob": "1553e1e2059f8e68277173e103a502ba0eeb6558"
     }
   ]
 }

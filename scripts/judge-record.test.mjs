@@ -64,7 +64,7 @@ const settle = (overrides = {}) => {
     folder: judgeFolder,
     answersFile: answerFile,
     vendor: "anthropic",
-    model: "claude-opus",
+    model: "claude-opus-5-5",
     verdictsDir: verdicts,
     answerIssues,
     decides: { rule: "cycle.key", reason: "The hub names itself; steps and arcs are uniform." },
@@ -77,6 +77,23 @@ await test("record refuses a vendor that does not match the named model", () => 
 })
 await test("record refuses an unknown model by name", () => {
   assert.throws(() => settle({ model: "unknown-judge", dryRun: true }), /Unknown judge model.*unknown-judge/)
+})
+await test("record requires an exact model id, including its version and spacing", () => {
+  for (const [model, vendor] of [
+    ["claude-totally-made-up", "anthropic"],
+    ["gpt-", "openai"],
+    ["gpt-6.2-sol ", "openai"],
+  ])
+    assert.throws(() => settle({ model, vendor, dryRun: true }), /Unknown judge model/)
+})
+await test("legacy model ids validate historical verdicts but cannot record new ones", () => {
+  for (const [model, vendor] of [
+    ["claude-sonnet", "anthropic"],
+    ["gemini-4-hydrogen", "google"],
+  ]) {
+    assert.doesNotThrow(() => assertJudgeVendor({ model, vendor }))
+    assert.throws(() => settle({ model, vendor, dryRun: true }), /legacy.*exact model id/i)
+  }
 })
 test("every filed verdict names the vendor for its model", () => {
   const folder = fileURLToPath(new URL("../packages/taste/files/verdicts/", import.meta.url))
@@ -93,12 +110,12 @@ assert.throws(
 )
 filedBy("sonnet", "anthropic", "no")
 settle()
-const settled = stored("cycle/claude-opus.json")
+const settled = stored("cycle/claude-opus-5-5.json")
 assert.deepEqual(Object.keys(settled.answers.standard), ["cycle.key"])
 assert.deepEqual(settled.decisions, {
   "cycle.key": {
     decidedBy: "majority",
-    judges: ["gemini", "sonnet", "claude-opus"],
+    judges: ["gemini", "sonnet", "claude-opus-5-5"],
     reason: "The hub names itself; steps and arcs are uniform.",
   },
 })
@@ -212,7 +229,7 @@ const shares = (clinical, midnight) => {
     folder: judgeFolder,
     answersFile: answerFile,
     vendor: "anthropic",
-    model: "claude-templater",
+    model: "claude-sonnet-5-5",
     verdictsDir: verdicts,
     answerIssues,
     templatedEvidence,
@@ -296,7 +313,7 @@ const judgedOn = (png) => {
       folder: judgeFolder,
       answersFile: answerFile,
       vendor: "anthropic",
-      model: "claude-remapped",
+      model: "claude-opus-5-5",
       verdictsDir: verdicts,
       answerIssues,
       currentSheet: () => today,
@@ -309,19 +326,19 @@ const identical = judgedOn(bound)()
 assert.deepEqual(identical.skipped, [
   { image: "gauge-clinical.png", rule: "gauge.gone", why: "the rule left the checklist" },
 ])
-assert.deepEqual(stored("gauge/claude-remapped.json").images, { clinical: boundHash })
-assert.equal(stored("gauge/claude-remapped.json").imageDiffs, undefined)
-rmSync(path.join(verdicts, "gauge", "claude-remapped.json"))
+assert.deepEqual(stored("gauge/claude-opus-5-5.json").images, { clinical: boundHash })
+assert.equal(stored("gauge/claude-opus-5-5.json").imageDiffs, undefined)
+rmSync(path.join(verdicts, "gauge", "claude-opus-5-5.json"))
 judgedOn(softened)()
-const diff = stored("gauge/claude-remapped.json").imageDiffs.clinical
+const diff = stored("gauge/claude-opus-5-5.json").imageDiffs.clinical
 assert.equal(diff.freshHash, boundHash)
 assert.notEqual(diff.judgedHash, boundHash)
 assert.equal(diff.channelDelta, 8)
 assert.equal(diff.percentOverDelta, 0)
-assert.deepEqual(stored("gauge/claude-remapped.json").images, { clinical: boundHash })
-rmSync(path.join(verdicts, "gauge", "claude-remapped.json"))
+assert.deepEqual(stored("gauge/claude-opus-5-5.json").images, { clinical: boundHash })
+rmSync(path.join(verdicts, "gauge", "claude-opus-5-5.json"))
 assert.throws(judgedOn(reworded), /gauge-clinical\.png changed beyond the pixel tolerance since it was judged/)
-assert.equal(existsSync(path.join(verdicts, "gauge", "claude-remapped.json")), false)
+assert.equal(existsSync(path.join(verdicts, "gauge", "claude-opus-5-5.json")), false)
 
 const reordered = { ...today, rules: [...moved.rules].reverse(), checklist: "sha256:reordered" }
 const sameSet = { ...today, rules: [...moved.rules], checklist: "sha256:same-set" }
@@ -338,7 +355,7 @@ const recordAs = (current) => () =>
     folder: judgeFolder,
     answersFile: answerFile,
     vendor: "anthropic",
-    model: "claude-reordered",
+    model: "claude-opus-5-5",
     verdictsDir: verdicts,
     answerIssues,
     currentSheet: () => current,
@@ -355,7 +372,7 @@ const gone = recordAnswers({
   folder: judgeFolder,
   answersFile: answerFile,
   vendor: "anthropic",
-  model: "claude-gone",
+  model: "claude-opus-5-5",
   verdictsDir: verdicts,
   answerIssues,
   currentSheet: () => today,
@@ -375,7 +392,7 @@ const recordOutside = (extra) => () =>
     folder: judgeFolder,
     answersFile: outside,
     vendor: "anthropic",
-    model: "claude-outside",
+    model: "claude-opus-5-5",
     verdictsDir: verdicts,
     answerIssues,
     currentSheet: () => today,
@@ -383,7 +400,7 @@ const recordOutside = (extra) => () =>
   })
 for (const dryRun of [true, false])
   assert.throws(recordOutside({ dryRun }), /answers file is outside .*judges.*--answers-outside/)
-assert.equal(existsSync(path.join(verdicts, "gauge", "claude-outside.json")), false)
+assert.equal(existsSync(path.join(verdicts, "gauge", "claude-opus-5-5.json")), false)
 assert.equal(recordOutside({ dryRun: true, answersOutside: true })().skipped.length, 1)
 assert.throws(
   () =>
@@ -391,7 +408,7 @@ assert.throws(
       folder: judgeFolder,
       answersFile: path.join(judgeFolder, "..", "judges-other", "answers.json"),
       vendor: "anthropic",
-      model: "claude-sibling",
+      model: "claude-opus-5-5",
       verdictsDir: verdicts,
       answerIssues,
       currentSheet: () => today,

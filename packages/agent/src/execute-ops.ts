@@ -136,7 +136,7 @@ export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
   remove: ["target", "targets"],
   group: ["target", "targets", ...looks],
   ungroup: ["target"],
-  variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language"],
+  variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
   get: ["target", "find", "cursor"],
   screenshot: ["target"],
 }

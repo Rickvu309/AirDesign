@@ -9,7 +9,7 @@ import { rev } from "./ids.js"
 import { kindOf } from "./layer-kind.js"
 import { applyStep, countsOf } from "./apply-edit.js"
 import { changingWrites } from "./changing-writes.js"
-import { land } from "./land.js"
+import { landCompiled } from "./land.js"
 import { measureWith } from "./measure.js"
 import { isRefusal } from "./refusal.js"
 import type { Author, Edit, Doom, Write } from "./doom.js"
@@ -135,7 +135,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
         fault: "missing",
         expect: { code: "batch" },
       }
-    const landing = land(doom, writes, {
+    const landing = landCompiled(doom, writes, {
       author: by.author,
       once: by.once,
       measure,

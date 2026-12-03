@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import type { Intent } from "./intent-read.js"
 import { intentSession } from "./intent-edit.js"
-import { land } from "./land.js"
+import { landCompiled } from "./land.js"
 import { type Measure, measureWith } from "./measure.js"
 import { agent, ids } from "./sample-deck.js"
 import { agentDeck, minter, runName } from "./testing/agent-fixtures.js"
@@ -10,7 +10,7 @@ import { starts } from "./testing/start-rules.js"
 
 vi.mock("./land.js", async (original) => {
   const real = await original<typeof import("./land.js")>()
-  return { ...real, land: vi.fn(real.land) }
+  return { ...real, landCompiled: vi.fn(real.landCompiled) }
 })
 
 const estimate = measureWith({})
@@ -36,14 +36,14 @@ function deleted(by: { readonly measure?: Measure } = {}) {
 
 describe("intentSession finish", () => {
   it("lands with the measure it is given, so freed line ends follow the fonts that painted them", () => {
-    vi.mocked(land).mockClear()
+    vi.mocked(landCompiled).mockClear()
     expect(deleted().finish(wide)).not.toHaveProperty("refused")
-    expect(vi.mocked(land).mock.calls.at(-1)?.[2].measure).toBe(wide)
+    expect(vi.mocked(landCompiled).mock.calls.at(-1)?.[2].measure).toBe(wide)
   })
 
   it("lands with the session's own measure when it is given none", () => {
-    vi.mocked(land).mockClear()
+    vi.mocked(landCompiled).mockClear()
     expect(deleted({ measure: wide }).finish()).not.toHaveProperty("refused")
-    expect(vi.mocked(land).mock.calls.at(-1)?.[2].measure).toBe(wide)
+    expect(vi.mocked(landCompiled).mock.calls.at(-1)?.[2].measure).toBe(wide)
   })
 })
