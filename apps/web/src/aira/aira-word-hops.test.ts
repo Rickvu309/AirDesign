@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { toolAnswer } from "@/aira/aira-answers"
 import type { AiraStep } from "@/aira/aira-chat"
 import { airaChat } from "@/aira/aira-loop"
-import { hoppedWord, namedNodes, wordFixes, wordReport } from "@/aira/aira-word-hops"
+import { cutMark, hoppedWord, namedNodes, wordFixes, wordReport } from "@/aira/aira-word-hops"
 import { asking, call, deck, edit, ended, read, scripted } from "@/aira/testing/aira-loop-script"
 
 const lone = (node: string) => ({ code: "lone-word", node, note: `${node}: Shorten the text.` })
@@ -99,16 +99,30 @@ describe("wordFixes", () => {
 })
 
 describe("hoppedWord", () => {
-  it("reads the last word and the words before it", () => {
+  it("reads the whole line, its last word apart", () => {
     expect(hoppedWord("No more missed pickup slots at the port.")).toEqual({
+      before: "No more missed pickup slots at the",
+      word: "port.",
+      cut: false,
+    })
+  })
+
+  it("drops words from the start until the line fits", () => {
+    const fits = (line: string) => line.length <= 24
+    expect(hoppedWord("No more missed pickup slots at the port.", fits)).toEqual({
       before: "slots at the",
       word: "port.",
       cut: true,
     })
+    expect(`${cutMark}slots at the port.`.length).toBeLessThanOrEqual(24)
   })
 
-  it("keeps a short line whole", () => {
-    expect(hoppedWord("Ship it")).toEqual({ before: "Ship", word: "it", cut: false })
+  it("keeps one word before the hop when nothing fits", () => {
+    expect(hoppedWord("Profitable growth everywhere", () => false)).toEqual({
+      before: "growth",
+      word: "everywhere",
+      cut: true,
+    })
   })
 
   it("reads no word from text with more than one paragraph", () => {

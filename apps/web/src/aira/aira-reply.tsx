@@ -1,7 +1,7 @@
 import { undoStaysNote } from "@airdesign/catalog"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { cn } from "@/lib/class-names"
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import type { StepStatus } from "@/components/ai-elements/chain-of-thought"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
@@ -16,7 +16,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 import { AiraReviewLine } from "@/aira/aira-review-line"
 import { AiraQuestionCard } from "@/aira/aira-question"
-import { AiraOutline, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
+import { AiraPlan, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import { latestFixes, wordFixes } from "@/aira/aira-word-hops"
 import { fontRefusal, refusedLast, remainingSteps, replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
@@ -454,47 +454,55 @@ export function ExchangeView({
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
   const reviewLatest = steps.at(-1)?.kind === "review"
+  const shownByItself = exchange.end === "working" && !slow && (phase === "writing" || phase === "tool")
   const activity =
-    (exchange.end === "working" && !waiting && !reviewLatest) ||
+    (exchange.end === "working" && !waiting && !reviewLatest && !shownByItself) ||
     (exchange.end === "stopped" && resume === undefined) ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null || exchange.run !== undefined)) {
     parts.push({ from: "assistant", steps: [] })
   }
-  const outlineAt = parts.findIndex((part) => part.from === "assistant")
+  const planAt = parts.findIndex((part) => part.from === "assistant")
+  const plan =
+    exchange.run === undefined || exchange.unplanned === true ? null : (
+      <AiraPlan run={exchange.run} slides={runSlides} live={exchange.end === "working"} onExpand={onExpandOutline} />
+    )
   return (
     <>
-      {parts.map((part, index) =>
-        part.from === "user" ? (
-          <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
-        ) : (
+      {parts.map((part, index) => {
+        if (part.from === "user")
+          return <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
+        const pieces = replyPieces(part.steps, fixes)
+        const planned = index === planAt ? plan : null
+        const planAfter = planned !== null && pieces[0]?.kind === "text" ? 1 : 0
+        return (
           <Message key={index} from="assistant">
-            {index === parts.length - 1 ? activity : null}
-            {index === outlineAt && exchange.run !== undefined && exchange.unplanned !== true ? (
-              <AiraOutline run={exchange.run} onExpand={onExpandOutline} />
-            ) : null}
-            {replyPieces(part.steps, fixes).map((piece, at, pieces) => (
-              <PieceView
-                key={at}
-                piece={piece}
-                activeTool={activeTool}
-                inking={exchange.end === "working"}
-                nib={
-                  exchange.end === "working" &&
-                  phase === "writing" &&
-                  index === parts.length - 1 &&
-                  at === pieces.length - 1
-                }
-                onAnswer={onAnswer}
-                lineEnd={runSlides?.lineEnd}
-                hopsAtOpen={hopsAtOpen}
-              />
+            {pieces.map((piece, at) => (
+              <Fragment key={at}>
+                {at === planAfter ? planned : null}
+                <PieceView
+                  piece={piece}
+                  activeTool={activeTool}
+                  inking={exchange.end === "working"}
+                  nib={
+                    exchange.end === "working" &&
+                    phase === "writing" &&
+                    index === parts.length - 1 &&
+                    at === pieces.length - 1
+                  }
+                  onAnswer={onAnswer}
+                  lineEnd={runSlides?.lineEnd}
+                  hopsAtOpen={hopsAtOpen}
+                />
+              </Fragment>
             ))}
+            {planAfter >= pieces.length ? planned : null}
+            {index === parts.length - 1 ? activity : null}
             {index === parts.length - 1 ? ending : null}
           </Message>
-        ),
-      )}
+        )
+      })}
     </>
   )
 }

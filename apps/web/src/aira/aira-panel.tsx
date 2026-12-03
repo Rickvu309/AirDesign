@@ -494,7 +494,6 @@ export function AiraPanel({
           working && last.run !== undefined ? (
             <AiraPlanDock
               run={last.run}
-              slides={runSlides}
               checking={checking}
               onNotify={
                 isLongRun(last.run) && history.current?.notifyAsked !== true && requestNotification !== undefined

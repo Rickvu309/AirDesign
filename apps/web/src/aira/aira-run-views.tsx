@@ -1,5 +1,5 @@
 import type { Run, RunRow, RunRowState } from "@airdesign/catalog"
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react"
+import { useCallback, useState, type CSSProperties, type ReactNode } from "react"
 import { airaCopy } from "@/copy/aira-copy"
 import { checkedCount } from "@/aira/aira-run"
 import { Button } from "@/components/ui/button"
@@ -8,7 +8,9 @@ import { cn } from "@/lib/class-names"
 import { MessageResponse } from "@/components/ai-elements/message"
 import "./aira-run-views.css"
 
-export type LineEnd = { readonly slide?: number; readonly text?: string }
+export type LineFace = { readonly family: string; readonly weight: number }
+
+export type LineEnd = { readonly slide?: number; readonly text?: string; readonly face?: LineFace }
 
 export type RunSlides = {
   readonly numberOf: (slide: string) => number | undefined
@@ -18,68 +20,176 @@ export type RunSlides = {
   readonly changed: (runs: readonly string[]) => readonly string[]
 }
 
-const outlineLimit = 6
-const thumbWidth = 60
-const marks = { planned: null, checking: "search", done: "check", left: "minus" } as const
+const planLimit = 6
+const rowThumbWidth = 42
+const rowEnterDelays = [0, 40, 90, 120, 170, 200]
 const runCard = "min-w-0 rounded-[var(--shape-card)] border border-line bg-background px-3 py-2.5 text-xs"
 
-function OutlineRows({ rows, start }: { readonly rows: readonly RunRow[]; readonly start: number }) {
+function useLandsLive(on: boolean, fresh: boolean): boolean {
+  const [armed, setArmed] = useState(fresh || !on)
+  if (!on && !armed) setArmed(true)
+  return on && armed
+}
+
+function activeRow(run: Run, live: boolean): string | undefined {
+  if (!live) return undefined
+  return (run.rows.find(({ state }) => state === "checking") ?? run.rows.find(({ state }) => state === "planned"))?.key
+}
+
+function RowMark({ state, looked }: { readonly state: RunRowState; readonly looked: boolean }) {
+  const mark =
+    state === "done" && looked ? (
+      <span aria-hidden="true" className="aira-stamp" data-aira-stamp>
+        {airaCopy.stamp}
+      </span>
+    ) : state === "done" ? (
+      <EditorIcon name="check" size={13} tone="quiet" />
+    ) : state === "left" ? (
+      <EditorIcon name="minus" size={13} tone="quiet" />
+    ) : null
   return (
-    <ol start={start} className="flex flex-col">
-      {rows.map(({ key, title, state }, index) => {
-        const mark = marks[state]
-        return (
-          <li
-            key={key}
-            data-plan-state={state}
-            className={cn(
-              "flex items-start gap-2 rounded-[var(--shape-control)] px-1 py-1 leading-4.5",
-              state === "checking" && "bg-line/60",
-            )}
+    <span className="flex size-5.5 items-center justify-center" title={airaCopy.rowState[state]}>
+      {mark}
+      <span className="sr-only">{airaCopy.rowState[state]}</span>
+    </span>
+  )
+}
+
+function PlanRow({
+  row,
+  number,
+  slides,
+  building,
+  live,
+  fresh,
+  enter,
+}: {
+  readonly row: RunRow
+  readonly number: number
+  readonly slides: RunSlides | undefined
+  readonly building: boolean
+  readonly live: boolean
+  readonly fresh: boolean
+  readonly enter: number | undefined
+}) {
+  const { slide, state, looked, title } = row
+  const stamped = state === "done" && looked
+  const flashes = useLandsLive(looked, fresh)
+  const lands = useLandsLive(stamped, fresh)
+  const shown = slide === undefined ? undefined : slides?.numberOf(slide)
+  return (
+    <li
+      data-plan-state={state}
+      data-plan-building={building ? "" : undefined}
+      data-stamp-landed={lands ? "" : undefined}
+      className="aira-plan-row relative grid min-h-8 grid-cols-[44px_minmax(0,1fr)_22px] items-center gap-2.5"
+      data-row-enter={enter === undefined ? undefined : ""}
+      style={enter === undefined ? undefined : ({ "--row-enter": `${String(enter)}ms` } as CSSProperties)}
+    >
+      <span className="aira-plan-thumb relative flex">
+        {slide === undefined || shown === undefined || slides === undefined ? (
+          <span aria-hidden="true" className="aira-plan-empty" />
+        ) : (
+          <Button
+            type="button"
+            variant="slide-preview"
+            size="bare"
+            aria-label={airaCopy.openRunSlide(shown)}
+            data-aira-slide={slide}
+            onClick={() => slides.select(slide)}
           >
-            <span aria-hidden="true" className="w-4 shrink-0 text-right text-muted-foreground tabular-nums">
-              {start + index}
-            </span>
-            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{title}</span>
-            <span
-              className={cn(
-                "flex h-4.5 w-4 shrink-0 items-center justify-center text-muted-foreground",
-                state === "checking" && "text-foreground",
-              )}
-              title={airaCopy.rowState[state]}
-            >
-              {mark === null ? (
-                <span aria-hidden="true" className="size-1.5 rounded-full border border-current" />
-              ) : (
-                <EditorIcon name={mark} size={13} />
-              )}
-              <span className="sr-only">{airaCopy.rowState[state]}</span>
-            </span>
-          </li>
-        )
-      })}
+            <div aria-hidden="true" className="pointer-events-none relative">
+              {slides.paint(slide, rowThumbWidth)}
+              {flashes ? <span className="aira-look-flash absolute inset-0 bg-white" data-aira-look /> : null}
+            </div>
+          </Button>
+        )}
+      </span>
+      {live && state === "checking" && !looked ? (
+        <span aria-hidden="true" className="aira-lens" data-aira-lens />
+      ) : null}
+      <span
+        className={cn(
+          "truncate text-[length:var(--type-dense)] text-muted-foreground",
+          state === "done" && "text-foreground",
+        )}
+        title={title}
+      >
+        {`${String(number)}. ${title}`}
+      </span>
+      <RowMark state={state} looked={looked} />
+    </li>
+  )
+}
+
+function PlanRows({
+  run,
+  rows,
+  start,
+  slides,
+  live,
+  entering,
+  lookedAtOpen,
+}: {
+  readonly run: Run
+  readonly rows: readonly RunRow[]
+  readonly start: number
+  readonly slides: RunSlides | undefined
+  readonly live: boolean
+  readonly entering: boolean
+  readonly lookedAtOpen: ReadonlySet<string>
+}) {
+  const building = activeRow(run, live)
+  return (
+    <ol className="flex flex-col gap-1.5">
+      {rows.map((row, index) => (
+        <PlanRow
+          key={row.key}
+          row={row}
+          number={start + index}
+          slides={slides}
+          building={row.key === building}
+          live={live}
+          fresh={!lookedAtOpen.has(row.key)}
+          enter={entering ? (rowEnterDelays[index] ?? undefined) : undefined}
+        />
+      ))}
     </ol>
   )
 }
 
-export function AiraOutline({ run, onExpand }: { readonly run: Run; readonly onExpand: (() => void) | undefined }) {
+export function AiraPlan({
+  run,
+  slides,
+  live = false,
+  onExpand,
+}: {
+  readonly run: Run
+  readonly slides?: RunSlides | undefined
+  readonly live?: boolean
+  readonly onExpand: (() => void) | undefined
+}) {
   const [expanded, setExpanded] = useState(false)
+  const [entering] = useState(live)
+  const [lookedAtOpen] = useState(() => new Set(run.rows.flatMap(({ key, looked }) => (looked ? [key] : []))))
+  const rows = { run, slides, live, lookedAtOpen }
   return (
-    <section aria-label={airaCopy.outline} className={runCard} data-aira-outline>
-      <header className="mb-2 border-b border-line pb-2">
-        <p className="font-semibold text-foreground">{airaCopy.outline}</p>
-        <p className="mt-0.5 text-muted-foreground [overflow-wrap:anywhere]">
-          {airaCopy.outlineBrief(run.brief.audience, run.brief.style)}
-        </p>
+    <section aria-label={airaCopy.plan} className={cn(runCard, "flex flex-col gap-1.5 p-2.5")} data-aira-plan-rows>
+      <header className="mb-0.5 flex min-w-0 items-baseline gap-2">
+        <h3 className="shrink-0 text-[length:var(--type-dense)] font-semibold text-foreground">
+          {airaCopy.planTitle(run.rows.length)}
+        </h3>
+        <p className="truncate text-muted-foreground">{airaCopy.planBrief(run.brief.audience, run.brief.style)}</p>
       </header>
-      <OutlineRows rows={run.rows.slice(0, outlineLimit)} start={1} />
-      {run.rows.length <= outlineLimit ? null : (
+      <PlanRows {...rows} rows={run.rows.slice(0, planLimit)} start={1} entering={entering} />
+      {expanded && <PlanRows {...rows} rows={run.rows.slice(planLimit)} start={planLimit + 1} entering={false} />}
+      {run.rows.length <= planLimit ? null : (
         <Button
           type="button"
           variant="ghost-line"
           size="xs"
           aria-expanded={expanded}
-          className="mt-1"
+          className="self-start"
           onClick={() => {
             if (!expanded) onExpand?.()
             setExpanded(!expanded)
@@ -89,119 +199,13 @@ export function AiraOutline({ run, onExpand }: { readonly run: Run; readonly onE
           <EditorIcon name={expanded ? "chevu" : "chev"} size={12} />
         </Button>
       )}
-      {expanded && <OutlineRows rows={run.rows.slice(outlineLimit)} start={outlineLimit + 1} />}
     </section>
-  )
-}
-
-export type RunThumb = {
-  readonly slide: string
-  readonly state?: RunRowState
-  readonly looked?: boolean
-}
-
-function useLandsLive(on: boolean, fresh: boolean): boolean {
-  const [armed, setArmed] = useState(fresh || !on)
-  if (!on && !armed) setArmed(true)
-  return on && armed
-}
-
-function RunThumbnail({
-  slide,
-  number,
-  state,
-  looked,
-  slides,
-  current,
-  active,
-  fresh,
-}: RunThumb & {
-  readonly fresh: boolean
-  readonly number: number
-  readonly slides: RunSlides
-  readonly current: boolean
-  readonly active: RefObject<HTMLButtonElement | null>
-}) {
-  const stamped = state === "done" && looked === true
-  const flashes = useLandsLive(looked === true, fresh)
-  const lands = useLandsLive(stamped, fresh)
-  return (
-    <span className="aira-run-thumb relative flex shrink-0" data-stamp-landed={lands ? "" : undefined}>
-      <Button
-        ref={current ? active : undefined}
-        type="button"
-        variant="slide-preview"
-        size="bare"
-        aria-current={current ? "step" : undefined}
-        aria-label={airaCopy.openRunSlide(number)}
-        aria-description={state === undefined ? undefined : airaCopy.rowState[state]}
-        title={state === undefined ? airaCopy.openRunSlide(number) : airaCopy.rowState[state]}
-        data-aira-slide={slide}
-        data-slide-state={state}
-        onClick={() => slides.select(slide)}
-      >
-        <div aria-hidden="true" className="pointer-events-none relative">
-          {slides.paint(slide, thumbWidth)}
-          {flashes ? <span className="aira-look-flash absolute inset-0 bg-white" data-aira-look /> : null}
-        </div>
-      </Button>
-      {stamped ? (
-        <span aria-hidden="true" className="aira-stamp" data-aira-stamp>
-          {airaCopy.stamp}
-        </span>
-      ) : null}
-    </span>
-  )
-}
-
-export function RunThumbnails({
-  items,
-  slides,
-  current,
-}: {
-  readonly items: readonly RunThumb[]
-  readonly slides: RunSlides | undefined
-  readonly current?: string | undefined
-}) {
-  const strip = useRef<HTMLDivElement>(null)
-  const active = useRef<HTMLButtonElement>(null)
-  const activeVisible = current !== undefined && slides?.numberOf(current) !== undefined
-  const [lookedAtOpen] = useState(() => new Set(items.flatMap(({ slide, looked }) => (looked === true ? [slide] : []))))
-  useEffect(() => {
-    const row = strip.current
-    const button = active.current
-    if (row === null || button === null || row.contains(document.activeElement)) return
-    const room = row.getBoundingClientRect()
-    const thumb = button.getBoundingClientRect()
-    if (thumb.right > room.right) row.scrollLeft += thumb.right - room.right + 4
-    if (thumb.left < room.left) row.scrollLeft -= room.left - thumb.left + 4
-  }, [current, activeVisible])
-
-  if (slides === undefined) return null
-  const available = items.flatMap((item) => {
-    const number = slides.numberOf(item.slide)
-    return number === undefined ? [] : [{ ...item, number }]
-  })
-  if (available.length === 0) return null
-  return (
-    <div ref={strip} className="-mx-1 flex min-w-0 gap-1.5 overflow-x-auto overscroll-x-contain p-1 pt-1.5 pr-2">
-      {available.map((item) => (
-        <RunThumbnail
-          key={item.slide}
-          {...item}
-          slides={slides}
-          current={item.slide === current}
-          active={active}
-          fresh={!lookedAtOpen.has(item.slide)}
-        />
-      ))}
-    </div>
   )
 }
 
 const dealDelays = [0, 60, 110, 150, 200, 230]
 const dealColumns = 3
-const receiptThumbWidth = 96
+const dealGap = 8
 
 function dealFrom(at: number, count: number): CSSProperties {
   const rows = Math.ceil(count / dealColumns)
@@ -209,11 +213,27 @@ function dealFrom(at: number, count: number): CSSProperties {
   const row = Math.floor(at / dealColumns)
   const tilt = Math.max(-21, Math.min(21, (at - (count - 1) / 2) * 7))
   return {
-    "--deal-x": `calc(${String(1 - column)} * (100% + 6px))`,
-    "--deal-y": `calc(${String(rows - row)} * (100% + 6px))`,
+    "--deal-x": `calc(${String(1 - column)} * (100% + ${String(dealGap)}px))`,
+    "--deal-y": `calc(${String(rows - row - 0.5)} * (100% + ${String(dealGap)}px) + ${String(30 - dealGap / 2)}px)`,
     "--deal-tilt": `${String(tilt)}deg`,
     "--deal-delay": `${String(dealDelays[at] ?? Math.min(400, 230 + (at - 5) * 25))}ms`,
   } as CSSProperties
+}
+
+function useCardWidth() {
+  const [width, setWidth] = useState<number>()
+  const grid = useCallback((element: HTMLDivElement | null) => {
+    if (element === null) return
+    const measure = () => {
+      const room = element.clientWidth - dealGap * (dealColumns - 1)
+      setWidth(room > 0 ? Math.floor(room / dealColumns) - 2 : undefined)
+    }
+    measure()
+    const watcher = new ResizeObserver(measure)
+    watcher.observe(element)
+    return () => watcher.disconnect()
+  }, [])
+  return { grid, cardWidth: width }
 }
 
 function ReceiptSlides({
@@ -225,6 +245,7 @@ function ReceiptSlides({
   readonly slides: RunSlides | undefined
   readonly changed: readonly string[]
 }) {
+  const { grid, cardWidth } = useCardWidth()
   if (slides === undefined) return null
   const titles = new Map(run.rows.flatMap(({ slide, title }) => (slide === undefined ? [] : [[slide, title]])))
   const dealt = slides
@@ -237,9 +258,9 @@ function ReceiptSlides({
   if (dealt.length === 0) return null
   return (
     <>
-      <div className="aira-deal grid grid-cols-[repeat(auto-fill,96px)] gap-1.5" data-aira-dealt-slides>
+      <div ref={grid} className="aira-deal grid grid-cols-3 gap-2" data-aira-dealt-slides>
         {dealt.map(({ slide, number }, at) => (
-          <span key={slide} className="aira-deal-card flex" style={dealFrom(at, dealt.length)}>
+          <span key={slide} className="aira-deal-card relative flex" style={dealFrom(at, dealt.length)}>
             <Button
               type="button"
               variant="slide-preview"
@@ -249,26 +270,26 @@ function ReceiptSlides({
               onClick={() => slides.select(slide)}
             >
               <div aria-hidden="true" className="pointer-events-none">
-                {slides.paint(slide, receiptThumbWidth)}
+                {cardWidth === undefined ? null : slides.paint(slide, cardWidth)}
               </div>
             </Button>
+            <span aria-hidden="true" className="aira-deal-number">
+              {number}
+            </span>
           </span>
         ))}
       </div>
-      <ol className="flex flex-col gap-1 leading-4.5 text-muted-foreground">
+      <ul className="flex flex-col gap-1 text-[length:var(--type-dense)] leading-4.5 text-muted-foreground">
         {dealt.map(({ slide, number }, at) => (
           <li
             key={slide}
-            className="aira-deal-line flex min-w-0 gap-1.5"
+            className="aira-deal-line min-w-0 [overflow-wrap:anywhere]"
             style={{ "--deal-line": `${String(420 + at * 50)}ms` } as CSSProperties}
           >
-            <span className="w-4 shrink-0 text-right tabular-nums">{number}</span>
-            <span className="min-w-0 [overflow-wrap:anywhere] text-foreground">
-              {titles.get(slide) ?? airaCopy.changedSlide(number)}
-            </span>
+            {`${String(number)}. ${titles.get(slide) ?? airaCopy.changedSlide(number)}`}
           </li>
         ))}
-      </ol>
+      </ul>
     </>
   )
 }

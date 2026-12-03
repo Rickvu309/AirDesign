@@ -6,7 +6,6 @@ const nodeIds = /(?<![a-z0-9])[a-z0-9]{1,16}:[0-9]{1,12}(?![0-9])/g
 const problemsListedAtMost = 10
 const landedLead = "Landed as one undo step."
 const layoutUnknown = "unknown"
-const wordsShownBefore = 3
 
 export function namedNodes(input: unknown): readonly string[] {
   const script = fieldsOf(input)?.script
@@ -78,12 +77,22 @@ export function latestFixes(steps: readonly AiraStep[], fixes: readonly WordFix[
 
 export type HoppedWord = { readonly before: string; readonly word: string; readonly cut: boolean }
 
-export function hoppedWord(text: string | undefined): HoppedWord | undefined {
+export const cutMark = "… "
+
+export function hoppedWord(
+  text: string | undefined,
+  fits: (line: string) => boolean = () => true,
+): HoppedWord | undefined {
   const line = text?.trim() ?? ""
   if (line.includes("\n")) return undefined
   const words = line.split(/\s+/).filter((word) => word !== "")
   const word = words.at(-1)
   if (word === undefined || words.length < 2) return undefined
   const before = words.slice(0, -1)
-  return { before: before.slice(-wordsShownBefore).join(" "), word, cut: before.length > wordsShownBefore }
+  for (let dropped = 0; ; dropped += 1) {
+    const kept = before.slice(dropped)
+    const cut = dropped > 0
+    if (kept.length === 1 || fits(`${cut ? cutMark : ""}${[...kept, word].join(" ")}`))
+      return { before: kept.join(" "), word, cut }
+  }
 }

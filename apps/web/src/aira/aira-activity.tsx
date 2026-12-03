@@ -5,10 +5,10 @@ import { stepLine } from "@/aira/aira-steps"
 import "./aira-activity.css"
 
 export const airaActivityCopy = {
-  waiting: airaCopy.waiting,
+  waiting: airaCopy.thinking,
   writing: airaCopy.writing,
   tool: airaCopy.runningStep,
-  next: airaCopy.waitingForNext,
+  next: airaCopy.thinking,
   stopped: airaCopy.requestStopped,
   reconnecting: airaCopy.reconnecting,
 }

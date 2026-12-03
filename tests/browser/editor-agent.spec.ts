@@ -248,7 +248,7 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
   const dock = side.locator("[data-aira-plan]")
-  const outline = side.locator("[data-aira-outline]")
+  const outline = side.locator("[data-aira-plan-rows]")
   const rows = outline.getByRole("listitem")
   const first = rows.filter({ hasText: "Revenue is on plan" })
   const beforeEdit = pauseCall()
@@ -422,7 +422,7 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   const stopped = page.waitForResponse((response) => new URL(response.url()).pathname === "/aira/stop")
   await ask(page, asked)
   await inFlight
-  const outline = side.locator("[data-aira-outline]")
+  const outline = side.locator("[data-aira-plan-rows]")
   const dock = side.locator("[data-aira-plan]")
   await expect(outline.getByText(airaCopy.rowState.planned)).toHaveCount(3)
   await side.getByRole("button", { name: "Stop" }).click()
