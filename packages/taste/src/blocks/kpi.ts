@@ -28,7 +28,13 @@ export const kpi = defineBlock({
   need: "prove",
   purpose: "Benchmark a metric or a few related metrics.",
   layout: "sequence",
-  minimum: { w: "{sizing.kpi.minimum.w}" },
+  minimum: ({ variant, figures }, _form, kit) => {
+    if (variant === "single") return { w: "{sizing.kpi.minimum.w}" }
+    const figureWidth = Math.max(...figures.map(({ value }) => kit.labelSize(value, "bigNumber").w))
+    const columnWidth = figureWidth * kit.number("{sizing.kpi.row.figureWidthReserve}")
+    const gap = kit.number("{gap.group}")
+    return { w: Math.ceil(figures.length * columnWidth + (figures.length - 1) * gap) }
+  },
   props: {
     value: text("41%"),
     label: text("Gross margin in the Nordics"),

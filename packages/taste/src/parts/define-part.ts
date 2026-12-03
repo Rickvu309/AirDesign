@@ -1,3 +1,5 @@
+import type { TextStyleName } from "@airdesign/doom"
+
 import { type emphasis, type Schema, type Values, readProps } from "../block-props.js"
 import {
   checkLayout,
@@ -26,7 +28,7 @@ export type Kit = LayerKit & {
     fallback?: () => PartNode | LayoutFrame,
   ) => LegendPlacement
   readonly directNameWidth: (text: string) => number
-  readonly labelSize: (text: string) => { readonly w: number; readonly h: number }
+  readonly labelSize: (text: string, style?: TextStyleName) => { readonly w: number; readonly h: number }
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }
 

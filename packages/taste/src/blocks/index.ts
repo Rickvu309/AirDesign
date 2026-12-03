@@ -20,9 +20,11 @@ import { childrenOf, type TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
+import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
 import { definitions } from "./block-list.js"
-import type { Laid, Minimum, Room } from "./define-block.js"
+import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
+import type { Laid, Room } from "./define-block.js"
 import { type Need, needs } from "./needs.js"
 import { jobsOf } from "./slide-jobs.js"
 
@@ -32,42 +34,44 @@ const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
 
 const defaults = resolveVariables([baseVariables]).variables
 
-function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
-  const pixels = (value: Minimum["w"]) => {
-    const named = variables[value.slice(1, -1)]
-    if (typeof named !== "number") throw new Error(`Minimum box ${value} needs a number`)
-    return named
-  }
-  return { w: pixels(w), ...(h === undefined ? {} : { h: pixels(h) }) }
-}
-
-export function blocks(variables: Variables = defaults) {
-  return definitions.map(({ name, need, purpose, layout, fills, minimum, minimumOf, forms, props, variants }) => ({
-    name,
-    need,
-    jobs: jobsOf(name),
-    purpose,
-    layout,
-    ...(fills === undefined ? {} : { fills }),
-    minimum: resolvedMinimum(minimum, variables),
-    forms: forms.map((form) => ({ form, minimum: resolvedMinimum(minimumOf(form), variables) })),
-    props: Object.fromEntries(
-      Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
-    ),
-    variants,
-  }))
+export function blocks(variables: Variables = defaults, theme = newDeckTheme) {
+  return definitions.map((definition) => {
+    const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
+    const kit = kitFor(definition, { theme, variables })
+    const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
+    return {
+      name,
+      need,
+      jobs: jobsOf(name),
+      purpose,
+      layout,
+      ...(fills === undefined ? {} : { fills }),
+      minimum: minimum(forms.at(-1)!),
+      forms: forms.map((form) => ({ form, minimum: minimum(form) })),
+      props: Object.fromEntries(
+        Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
+      ),
+      variants,
+      variantMinimums: variantProps.map(({ variant, props }) => ({
+        variant,
+        props,
+        minimum: minimum(forms.at(-1)!, props),
+      })),
+    }
+  })
 }
 
 export function blockGuide(name: string) {
   const definition = registered.get(name)
   if (definition === undefined) return undefined
-  const { frame } = definition.build({}, kitFor(definition))
+  const kit = kitFor(definition)
+  const { frame } = definition.build({}, kit)
   const { box: rawBox, sizing: rawSizing } = frame.props ?? {}
   const box = typeof rawBox === "object" ? rawBox : undefined
   const sizing = typeof rawSizing === "object" ? rawSizing : undefined
   const measure = (value: number | string | undefined) =>
     typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
-  const { w: least, h: lowest } = resolvedMinimum(definition.minimum, defaults)
+  const { w: least, h: lowest } = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), defaults)
   const minimum = `Width ${String(least)} px${lowest === undefined ? "" : `, height ${String(lowest)} px`}.`
   const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
   const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
@@ -91,6 +95,7 @@ export function blockGuide(name: string) {
       "",
       ...properties,
       ...variants,
+      ...guideVariantMinimums(definition),
     ].join("\n"),
   }
 }
@@ -374,11 +379,15 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
   const variables = variablesOf(deck.theme, deck.size)
-  if ((room.w ?? Infinity) < width && width > resolvedMinimum(definition.minimum, variables).w)
-    throw new BlockPropertyError(
-      "box.w",
-      `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
-    )
+  if ((room.w ?? Infinity) < width) {
+    const kit = kitFor(definition, { theme: deck.theme, variables })
+    const minimum = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), variables)
+    if (width > minimum.w)
+      throw new BlockPropertyError(
+        "box.w",
+        `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
+      )
+  }
   if (laid === undefined) return tree
   definition.fit?.(laid)
   const limit = limitOf(definition.fills, laid.variables)

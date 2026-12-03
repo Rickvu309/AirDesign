@@ -86,7 +86,7 @@ export function partKits({
       directNameWidth(text) {
         return nameWidth(this, text)
       },
-      labelSize: (text) => estimateLabel(textFromMarkdown(text, "caption"), theme, null),
+      labelSize: (text, style = "caption") => estimateLabel(textFromMarkdown(text, style), theme, null),
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       part(name, props = {}, { children, layout, ...at } = {}) {
         if (owner.tier === "simple") throw new Error(`${owner.name}: a simple part draws only layers`)

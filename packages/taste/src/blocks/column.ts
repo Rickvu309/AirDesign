@@ -23,7 +23,10 @@ export const column = defineBlock({
   need: "prove",
   purpose: "Chart values over time.",
   layout: "plot",
-  minimum: { w: "{sizing.column.minimum.w}", h: "{sizing.column.minimum.h}" },
+  minimum: ({ variant }) => ({
+    w: variant === "grouped" ? "{sizing.column.minimum.grouped.w}" : "{sizing.column.minimum.w}",
+    h: "{sizing.column.minimum.h}",
+  }),
   props: {
     title: text("Revenue rose every quarter to $59M in Q4 26", titleMeaning),
     subtitle: text("Group revenue by quarter, Q1 25–Q4 26, $M", subtitleMeaning),

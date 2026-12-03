@@ -43,22 +43,20 @@ export function blockPainter(code: typeof ownCode = ownCode) {
     name,
     theme,
     size,
-    width,
+    room,
     input,
   }: {
     readonly name: string
     readonly theme: doom.Theme
     readonly size: doom.Props["size"]
-    readonly width: number | undefined
+    readonly room: Partial<Pick<doom.Props["box"], "w" | "h">>
     readonly input: unknown
   }) => {
-    const room = width === undefined ? {} : { w: width }
     const tree = code.block(name, input, { theme, size, room })
     const { props } = tree
     if (props === undefined || typeof props === "function") throw new Error(`${name} needs resolved props`)
     if (props.box === undefined) throw new Error(`${name} has no box`)
-    const placed =
-      width === undefined ? tree : { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0, w: width } } }
+    const placed = { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0, ...room } } }
     const {
       doom: fold,
       slides: [slide],
@@ -74,7 +72,7 @@ export function blockPainter(code: typeof ownCode = ownCode) {
     )
     if (measure === "fonts") throw new Error(`${name} could not load offline fonts`)
     const painted = paint(measure)
-    const actualWidth = width ?? props.box.w
+    const actualWidth = room.w ?? props.box.w
     if (painted[0]?.box.w !== actualWidth)
       throw new Error(`${name} resolved at ${String(painted[0]?.box.w)} px instead of ${String(actualWidth)} px`)
     const texts = resolvedTexts(painted, fold, code.doom)

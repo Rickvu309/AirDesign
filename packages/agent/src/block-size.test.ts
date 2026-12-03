@@ -1,9 +1,43 @@
-import { blocks, formats, styles } from "@airdesign/taste"
+import { blocks, formats, styles, variablesOf } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { agent, ignoringEmptyPictures } from "./testing/block-size.js"
 
 describe("a block's size", () => {
+  it.each([
+    { name: "bar", variant: "stacked" },
+    { name: "kpi", variant: "row" },
+  ])(
+    "places the $name $variant variant's defaults at its listed minimum in both formats",
+    async ({ name, variant }) => {
+      const clinical = styles.find(({ id }) => id === "clinical")!
+      const { theme } = clinical.variants.find(({ name }) => name === "dense")!
+      const guide = await agent(formats[0]!.size).readGuide(`kit/${name}`)
+      expect(guide.fields.text).toContain(`\`${variant}\` with its defaults needs`)
+      for (const { name: format, size } of formats) {
+        const entry = blocks(variablesOf(theme, size), theme).find((entry) => entry.name === name)!
+        const { minimum } = entry.variantMinimums.find((entry) => entry.variant === variant)!
+        const by = agent(size)
+        const { fields } = await by.execute(`createDeck(${JSON.stringify({ format, style: "clinical" })})`)
+        const { deck, slides } = fields
+        const chosen = await by.execute('variables({ style: "clinical", variant: "dense" })', deck)
+        expect(chosen.ok, JSON.stringify(chosen.fields)).toBe(true)
+        const place = (w: number) =>
+          by.execute(
+            `insert(${JSON.stringify({ kind: "block", block: name, variant, parent: slides[0], box: { x: 120, y: 0, ...minimum, w } })})`,
+            deck,
+          )
+        expect((await place(minimum.w - 1)).fields).toMatchObject({
+          field: "box.w",
+          note: expect.stringContaining(`${String(minimum.w)} px wide`),
+        })
+        const placed = await place(minimum.w)
+        expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+        expect(ignoringEmptyPictures(placed.fields.problems ?? [])).toEqual([])
+      }
+    },
+  )
+
   it("refuses content that runs past the slide's body in the box it is placed in, on insert and on update, naming the room and the fix", async () => {
     const by = agent(formats[0]!.size)
     const { deck, slides } = await by.made()
